@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Display plate positions – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Below — SolidCraft capture Front — SolidCraft capture Rear — SolidCraft capture Service — SolidCraft capture Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Below — SolidCraft capture Front — SolidCraft capture Rear — SolidCraft capture Service — SolidCraft capture Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configuration_position/model.py
 from cbpf import Assembly, Box, Component, Parameter plate_y_mm = Parameter(&#34;plate_y_mm&#34;, 8) plate_z_mm = Parameter(&#34;plate_z_mm&#34;, 0) with Assembly(&#34;Display&#34;) as model: with Component(&#34;Screen&#34;): Box(80, 10, 50) with Component(&#34;Plate&#34;) as plate: Box(80, 2, 50) plate.at(y=plate_y_mm, z=plate_z_mm) model.configure( active=&#34;Front&#34;, columns=(plate_y_mm, plate_z_mm), rows={ &#34;Front&#34;: (8, 0), &#34;Rear&#34;: (-8, 0), &#34;Below&#34;: (0, -55), &#34;Service&#34;: (25, 0), }, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit plate_y_mm 8 mm plate_z_mm 0 mm Configurations Active configuration: Front
 Configuration parameter:plate_y_mm parameter:plate_z_mm Below 0 -55 Front 8 0 Rear -8 0 Service 25 0 Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Front&#34;, &#34;columns&#34;: [ &#34;parameter:plate_y_mm&#34;, &#34;parameter:plate_z_mm&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Below&#34;: [ 0, -55 ], &#34;Front&#34;: [ 8, 0 ], &#34;Rear&#34;: [ -8, 0 ], &#34;Service&#34;: [ 25, 0 ] } }, &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Display&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Screen&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;plate_y_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0 }, &#34;name&#34;: &#34;plate_z_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;plate_y_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0 }, &#34;name&#34;: &#34;plate_z_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;execution_id&#34;: &#34;1d0eaf1b-dcb3-4939-8208-deb1c4315e98&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Below&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 1, -30 ], &#34;minimum&#34;: [ -40, -1, -80 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Front&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Rear&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Service&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 26, 25 ], &#34;minimum&#34;: [ -40, 24, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ] } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Complete published geometry report { &#34;execution_id&#34;: &#34;4f0b1b30-c398-49bf-9d05-7e7026710a36&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Below&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 1, -30 ], &#34;minimum&#34;: [ -40, -1, -80 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Front&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Rear&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Service&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 26, 25 ], &#34;minimum&#34;: [ -40, 24, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ] } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference configure Define configurations for a completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Define named configuration rows that set editable parameters and suppress or restore named modeling features. Supply the actual Parameter and Feature references as columns, and provide row values in the same order. The active row selects the initial configuration. Use drives to define independent checkbox overrides of configured parameters. Parameter columns can also change occurrence positions. **Shared definitions.** Linked occurrences share the feature history of their component definition; suppressing each occurrence independently is not supported. An independent component consisting of one Box may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence itself. Apply the configuration to the completed final component. Only one configuration is attached to that component.
@@ -246,7 +246,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Moved sphere
+            
+          
             
           
             
@@ -515,6 +523,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Ellipse2D
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -919,6 +935,20 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+          
+            
+              Scale a rectangular solid independently along XYZ
+            
+          
+            
+              Compose scale, move and rotation
+            
+          
+            
+              Partition a rectangular solid
             
           
             
@@ -1354,6 +1384,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Named polygon
             
           
@@ -1670,6 +1708,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               moved cut
             
           
@@ -1681,6 +1725,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               nested cut
+            
+          
             
           
             
@@ -2002,6 +2048,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Mirror an asymmetric body
             
           
@@ -2023,6 +2075,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+              Linear component row
             
           
             
@@ -2350,11 +2406,19 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Post-construction length
             
           
             
               Post-construction length
+            
+          
             
           
             
@@ -2728,6 +2792,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Ordered occurrence placement
             
           
@@ -3050,6 +3122,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Move a box
             
           
@@ -3065,6 +3143,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Move the result of a nested union
+            
+          
             
           
             
@@ -3410,7 +3490,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Nested named components
+            
+          
             
           
             
@@ -3625,6 +3713,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Configured child definition
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -4154,6 +4250,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Editable sheet blank
             
           
@@ -4224,6 +4328,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -5041,6 +5153,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
     
       
     
+      
+    
+      
+    
+      
+    
     
       Separate authored model explanation is not available. See the linked API documentation and expected model setup.
     
@@ -5243,7 +5361,7 @@ model.configure(
     
     Complete published geometry report
       {
-  &#34;execution_id&#34;: &#34;1d0eaf1b-dcb3-4939-8208-deb1c4315e98&#34;,
+  &#34;execution_id&#34;: &#34;4f0b1b30-c398-49bf-9d05-7e7026710a36&#34;,
   &#34;result&#34;: &#34;passed&#34;,
   &#34;rows&#34;: {
     &#34;Below&#34;: [
@@ -5383,8 +5501,8 @@ model.configure(
     Execution evidenceGeometry verificationIRNative modelNative session traceReopened and restored modelSaved-edit trace
   
   Qualification context
-  step0163 · passed
-  Source revision: 3e434af854b29e33844d47468c124160f933efc9
+  step0167 · passed
+  Source revision: 3df9af3124684bd891601a6eec5164e444162bea
   
   
 
@@ -5444,6 +5562,14 @@ Apply the configuration to the completed final component. Only one configuration
             Exactly two closed bodies retain volumes of 40000 and 8000 mm3 within 0.001 mm3.The screen bounds remain fixed; the plate follows the Front, Rear, Below and Service Y/Z coordinates within 0.001 mm.The same two child occurrence IDs persist, the native table matches every requested row, and Front is restored.Save the native document, row previews and measured geometry evidence.
             Linked specifications and requirements
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -5816,6 +5942,12 @@ Apply the configuration to the completed final component. Only one configuration
               
                 
               
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -6111,6 +6243,8 @@ Apply the configuration to the completed final component. Only one configuration
               
                 
               
+                
+              
             
             
             
@@ -6137,6 +6271,14 @@ Apply the configuration to the completed final component. Only one configuration
   
   
     Linked specifications
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -6512,6 +6654,12 @@ Apply the configuration to the completed final component. Only one configuration
       
         
       
+        
+      
+        
+      
+        
+      
     
       
         
@@ -6811,6 +6959,8 @@ Apply the configuration to the completed final component. Only one configuration
       
         
       
+        
+      
     
   
   
@@ -6832,14 +6982,14 @@ Apply the configuration to the completed final component. Only one configuration
 
 	<meta itemprop="name" content="Display plate positions">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Below — SolidCraft capture Front — SolidCraft capture Rear — SolidCraft capture Service — SolidCraft capture Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Below — SolidCraft capture Front — SolidCraft capture Rear — SolidCraft capture Service — SolidCraft capture Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configuration_position/model.py
 from cbpf import Assembly, Box, Component, Parameter plate_y_mm = Parameter(&#34;plate_y_mm&#34;, 8) plate_z_mm = Parameter(&#34;plate_z_mm&#34;, 0) with Assembly(&#34;Display&#34;) as model: with Component(&#34;Screen&#34;): Box(80, 10, 50) with Component(&#34;Plate&#34;) as plate: Box(80, 2, 50) plate.at(y=plate_y_mm, z=plate_z_mm) model.configure( active=&#34;Front&#34;, columns=(plate_y_mm, plate_z_mm), rows={ &#34;Front&#34;: (8, 0), &#34;Rear&#34;: (-8, 0), &#34;Below&#34;: (0, -55), &#34;Service&#34;: (25, 0), }, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit plate_y_mm 8 mm plate_z_mm 0 mm Configurations Active configuration: Front
 Configuration parameter:plate_y_mm parameter:plate_z_mm Below 0 -55 Front 8 0 Rear -8 0 Service 25 0 Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Front&#34;, &#34;columns&#34;: [ &#34;parameter:plate_y_mm&#34;, &#34;parameter:plate_z_mm&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Below&#34;: [ 0, -55 ], &#34;Front&#34;: [ 8, 0 ], &#34;Rear&#34;: [ -8, 0 ], &#34;Service&#34;: [ 25, 0 ] } }, &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Display&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Screen&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;plate_y_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0 }, &#34;name&#34;: &#34;plate_z_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;plate_y_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0 }, &#34;name&#34;: &#34;plate_z_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;execution_id&#34;: &#34;1d0eaf1b-dcb3-4939-8208-deb1c4315e98&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Below&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 1, -30 ], &#34;minimum&#34;: [ -40, -1, -80 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Front&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Rear&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Service&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 26, 25 ], &#34;minimum&#34;: [ -40, 24, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ] } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Complete published geometry report { &#34;execution_id&#34;: &#34;4f0b1b30-c398-49bf-9d05-7e7026710a36&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Below&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 1, -30 ], &#34;minimum&#34;: [ -40, -1, -80 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Front&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Rear&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Service&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 26, 25 ], &#34;minimum&#34;: [ -40, 24, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ] } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference configure Define configurations for a completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Define named configuration rows that set editable parameters and suppress or restore named modeling features. Supply the actual Parameter and Feature references as columns, and provide row values in the same order. The active row selects the initial configuration. Use drives to define independent checkbox overrides of configured parameters. Parameter columns can also change occurrence positions. **Shared definitions.** Linked occurrences share the feature history of their component definition; suppressing each occurrence independently is not supported. An independent component consisting of one Box may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence itself. Apply the configuration to the completed final component. Only one configuration is attached to that component.
@@ -6854,18 +7004,18 @@ tests/integration/forge/test_configuration_native.py::test_display_plate_configu
 Linked specifications SPEC-CONFIG-ROWS Define ordered named rows with a declared active row and one cell per column. Parameter cells accept finite numbers in declared display units or nonempty native expression text; suppression cells are boolean. Selecting a row applies its parameter and suppression values. Full specification
 SPEC-OCCURRENCE-EDITABLE-TRANSLATION Preserve typed length coordinates in occurrence placement. An editable first placement of an identity occurrence retains native translation dependencies with a literal rigid orientation. Fixed length constants retain the existing numeric path. Reject copying an editable pose or composing a subsequent placement until qualified.
 Full specification">
-	<meta itemprop="wordCount" content="1627">
+	<meta itemprop="wordCount" content="1646">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Display plate positions">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Below — SolidCraft capture Front — SolidCraft capture Rear — SolidCraft capture Service — SolidCraft capture Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Below — SolidCraft capture Front — SolidCraft capture Rear — SolidCraft capture Service — SolidCraft capture Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/configuration_position/model.py
 from cbpf import Assembly, Box, Component, Parameter plate_y_mm = Parameter(&#34;plate_y_mm&#34;, 8) plate_z_mm = Parameter(&#34;plate_z_mm&#34;, 0) with Assembly(&#34;Display&#34;) as model: with Component(&#34;Screen&#34;): Box(80, 10, 50) with Component(&#34;Plate&#34;) as plate: Box(80, 2, 50) plate.at(y=plate_y_mm, z=plate_z_mm) model.configure( active=&#34;Front&#34;, columns=(plate_y_mm, plate_z_mm), rows={ &#34;Front&#34;: (8, 0), &#34;Rear&#34;: (-8, 0), &#34;Below&#34;: (0, -55), &#34;Service&#34;: (25, 0), }, ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit plate_y_mm 8 mm plate_z_mm 0 mm Configurations Active configuration: Front
 Configuration parameter:plate_y_mm parameter:plate_z_mm Below 0 -55 Front 8 0 Rear -8 0 Service 25 0 Expected model setup (IR) { &#34;configuration&#34;: { &#34;active&#34;: &#34;Front&#34;, &#34;columns&#34;: [ &#34;parameter:plate_y_mm&#34;, &#34;parameter:plate_z_mm&#34; ], &#34;drives&#34;: [], &#34;rows&#34;: { &#34;Below&#34;: [ 0, -55 ], &#34;Front&#34;: [ 8, 0 ], &#34;Rear&#34;: [ -8, 0 ], &#34;Service&#34;: [ 25, 0 ] } }, &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Display&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Screen&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 50, &#34;length&#34;: 80, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 2 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 0, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;plate_y_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0 }, &#34;name&#34;: &#34;plate_z_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 8 }, &#34;name&#34;: &#34;plate_y_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0 }, &#34;name&#34;: &#34;plate_z_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 No body measurements are available in this report; see the complete report below.
-Complete published geometry report { &#34;execution_id&#34;: &#34;1d0eaf1b-dcb3-4939-8208-deb1c4315e98&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Below&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 1, -30 ], &#34;minimum&#34;: [ -40, -1, -80 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Front&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Rear&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Service&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 26, 25 ], &#34;minimum&#34;: [ -40, 24, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ] } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Complete published geometry report { &#34;execution_id&#34;: &#34;4f0b1b30-c398-49bf-9d05-7e7026710a36&#34;, &#34;result&#34;: &#34;passed&#34;, &#34;rows&#34;: { &#34;Below&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 1, -30 ], &#34;minimum&#34;: [ -40, -1, -80 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Front&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 9, 25 ], &#34;minimum&#34;: [ -40, 7, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Rear&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, -7, 25 ], &#34;minimum&#34;: [ -40, -9, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ], &#34;Service&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 5, 25 ], &#34;minimum&#34;: [ -40, -5, -25 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 40000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 26, 25 ], &#34;minimum&#34;: [ -40, 24, -25 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 8000 } ] } } Published files Execution evidence Geometry verification IR Native model Native session trace Reopened and restored model Saved-edit trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference configure Define configurations for a completed final component.
 component.configure(*, active, columns, rows, drives=None)
 Define named configuration rows that set editable parameters and suppress or restore named modeling features. Supply the actual Parameter and Feature references as columns, and provide row values in the same order. The active row selects the initial configuration. Use drives to define independent checkbox overrides of configured parameters. Parameter columns can also change occurrence positions. **Shared definitions.** Linked occurrences share the feature history of their component definition; suppressing each occurrence independently is not supported. An independent component consisting of one Box may be switched off and on through its named creation feature. This changes its physical geometry, not the occurrence itself. Apply the configuration to the completed final component. Only one configuration is attached to that component.
@@ -7637,7 +7787,15 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-sphere">Moved sphere</option>
+            
+          
             
           
             
@@ -7906,6 +8064,14 @@ Full specification">
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -8310,6 +8476,20 @@ Full specification">
           
             
           
+            
+          
+            
+          
+            
+              <option value="material-scale">Scale a rectangular solid independently along XYZ</option>
+            
+          
+            
+              <option value="material-scale-composition">Compose scale, move and rotation</option>
+            
+          
+            
+              <option value="material-split">Partition a rectangular solid</option>
             
           
             
@@ -8745,6 +8925,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -9061,6 +9249,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-cut">moved cut</option>
             
           
@@ -9072,6 +9266,8 @@ Full specification">
           
             
               <option value="nested-cut">nested cut</option>
+            
+          
             
           
             
@@ -9393,6 +9589,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9414,6 +9616,10 @@ Full specification">
           
             
           
+            
+          
+            
+              <option value="occurrence-pattern">Linear component row</option>
             
           
             
@@ -9741,11 +9947,19 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="model-set-component">Post-construction length</option>
             
           
             
               <option value="model-set-literal">Post-construction length</option>
+            
+          
             
           
             
@@ -10119,6 +10333,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10441,6 +10663,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -10456,6 +10684,8 @@ Full specification">
           
             
               <option value="moved-join">Move the result of a nested union</option>
+            
+          
             
           
             
@@ -10801,7 +11031,15 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
+            
+          
             
           
             
@@ -11151,6 +11389,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11279,6 +11525,14 @@ Full specification">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -11915,6 +12169,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -11955,7 +12217,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview.png" alt="Native preview of Display plate positions" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview.png" alt="Native preview of Display plate positions" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11966,25 +12228,25 @@ Full specification">
         
         
         
-        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview-below.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview-below.png" alt="Published configuration Below" loading="lazy"></a>
+        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview-below.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview-below.png" alt="Published configuration Below" loading="lazy"></a>
           <figcaption>Below — SolidCraft capture</figcaption></figure>
       
         
         
         
-        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview-front.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview-front.png" alt="Published configuration Front" loading="lazy"></a>
+        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview-front.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview-front.png" alt="Published configuration Front" loading="lazy"></a>
           <figcaption>Front — SolidCraft capture</figcaption></figure>
       
         
         
         
-        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview-rear.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview-rear.png" alt="Published configuration Rear" loading="lazy"></a>
+        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview-rear.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview-rear.png" alt="Published configuration Rear" loading="lazy"></a>
           <figcaption>Rear — SolidCraft capture</figcaption></figure>
       
         
         
         
-        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview-service.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/preview-service.png" alt="Published configuration Service" loading="lazy"></a>
+        <figure><a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview-service.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/preview-service.png" alt="Published configuration Service" loading="lazy"></a>
           <figcaption>Service — SolidCraft capture</figcaption></figure>
       
     </div>
@@ -12432,12 +12694,18 @@ Full specification">
     
       
     
+      
+    
+      
+    
+      
+    
     
       <p>Separate authored model explanation is not available. See the linked API documentation and expected model setup.</p>
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/examples/configuration_position/model.py"><code>examples/configuration_position/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/examples/configuration_position/model.py"><code>examples/configuration_position/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Assembly</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Parameter</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate_y_mm</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&#34;plate_y_mm&#34;</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
@@ -12634,7 +12902,7 @@ Full specification">
     
     <details class="forge-details"><summary>Complete published geometry report</summary>
       <pre>{
-  "execution_id": "1d0eaf1b-dcb3-4939-8208-deb1c4315e98",
+  "execution_id": "4f0b1b30-c398-49bf-9d05-7e7026710a36",
   "result": "passed",
   "rows": {
     "Below": [
@@ -12771,11 +13039,11 @@ Full specification">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/restored.sc">Reopened and restored model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0163 · passed</p>
-  <p>Source revision: <code>3e434af854b29e33844d47468c124160f933efc9</code></p>
+  <p>step0167 · passed</p>
+  <p>Source revision: <code>3df9af3124684bd891601a6eec5164e444162bea</code></p>
   
   
 </section>
@@ -12835,6 +13103,14 @@ Apply the configuration to the completed final component. Only one configuration
             <ul><li>Exactly two closed bodies retain volumes of 40000 and 8000 mm3 within 0.001 mm3.</li><li>The screen bounds remain fixed; the plate follows the Front, Rear, Below and Service Y/Z coordinates within 0.001 mm.</li><li>The same two child occurrence IDs persist, the native table matches every requested row, and Front is restored.</li><li>Save the native document, row previews and measured geometry evidence.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
+            
+              
+            
+              
+            
+              
             
               
             
@@ -13207,6 +13483,12 @@ Apply the configuration to the completed final component. Only one configuration
               
                 
               
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -13502,6 +13784,8 @@ Apply the configuration to the completed final component. Only one configuration
               
                 
               
+                
+              
             
             
             
@@ -13512,10 +13796,10 @@ Apply the configuration to the completed final component. Only one configuration
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-CONFIG-PUBLIC-POSITION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/forge/test_configuration_native.py#L464">Test source</a></p>
-                <code>tests/integration/forge/test_configuration_native.py::test_display_plate_configuration</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-CONFIG-PUBLIC-POSITION</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/tests/integration/forge/test_configuration_native.py#L464">Test source</a></p>
+                <code>tests/integration/forge/test_configuration_native.py::test_display_plate_configuration</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/configuration_position/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/configuration_position/session.json">Wire trace</a>
 
 
               
@@ -13528,6 +13812,14 @@ Apply the configuration to the completed final component. Only one configuration
   
   
     <h2>Linked specifications</h2>
+    
+      
+    
+      
+    
+      
+    
+      
     
       
     
@@ -13903,6 +14195,12 @@ Apply the configuration to the completed final component. Only one configuration
       
         
       
+        
+      
+        
+      
+        
+      
     
       
         
@@ -14202,6 +14500,8 @@ Apply the configuration to the completed final component. Only one configuration
       
         
       
+        
+      
     
   
   
@@ -14328,7 +14628,7 @@ Apply the configuration to the completed final component. Only one configuration
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d750fe4d4685e425ce701a827bd02e7bfd086e543153915fc1f13641e579a553.js" integrity="sha256-11D&#43;TUaF5CXOcBqCe9Aue/0IblQxU5FfwfE2QeV5pVM="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3f32abec317e215977c6ef8a0fc0017e0aa973e3527b098bf91a1ee3292718b4.js" integrity="sha256-PzKr7DF&#43;IVl3xu&#43;KD8ABfgqpc&#43;NSewmL&#43;Roe4yknGLQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Mirror an applied cutter on the same body – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/feature_mirror/model.py
 from cbpf import Box, Cylinder, Plane plate = Box(60, 40, 10) cutter = Cylinder(d=8, h=20).move(x=15, y=8) cut = plate - cutter model = cut.mirror(Plane.YZ, source=cutter) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;operation_refs&#34;: [ 0 ], &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;feature_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 22994.690350851262 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22994.690350851262 } ], &#34;execution_id&#34;: &#34;4b648986-b8ff-4657-9c78-29435a53c12b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22994.690350851262 } ], &#34;execution_id&#34;: &#34;7a41d330-7095-40a5-921c-b4986d2f7893&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference mirror Reflect a body or selected applied features across a plane.
 shape.mirror(plane, *, source=None, feature=None)
 **Whole-body mirror.** Without a source or feature selector, reflect one solid across a standard Plane or a ConstructionPlane. The reflection plane is defined in the body&#39;s owning component coordinate system. For example, Plane.YZ reflects the X coordinate while leaving Y and Z unchanged. The reflected solid replaces the source in the final model. The source remains in the SolidCraft feature history. To retain both solids, copy the source before reflecting it. **Applied feature mirror.** Supply the exact applied Hole, cut or modifier result, or a sequence of distinct sources. The original and reflected features remain on the same body. Use the completed named Feature handle instead of source if desired; do not combine both selectors. The selected operations are reflected in their original order. **Limitations.** The supported feature mirror cases are applied cuts and associated fillets or chamfers. An earlier applied pattern or feature mirror can be selected as one source, referring only to its generated members. Include the original operations explicitly to mirror them as well. An explicitly selected unnamed cylinder/cone cutter union retains its complete cut span. A complete cylinder join followed by cut(s) and optional modifiers can also be reflected. A direct drafted cut and its own immediately following start-aligned, unreversed linear row without omissions can be reflected together across YZ. Other additive groups, arbitrary composite tools and independent copied body histories are not supported. The operation reflects geometry, not component or occurrence placement. Parameters plane · Plane | ConstructionPlane Reflection plane in the owning coordinate system. source · Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None Previously applied source or sequence of distinct operation sources; omit for whole-body reflection. feature · Feature | None Completed named feature handle; mutually exclusive with source. Full API Reference
@@ -252,7 +252,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Moved sphere
+            
+          
             
           
             
@@ -521,6 +529,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Ellipse2D
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -925,6 +941,20 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+          
+            
+              Scale a rectangular solid independently along XYZ
+            
+          
+            
+              Compose scale, move and rotation
+            
+          
+            
+              Partition a rectangular solid
             
           
             
@@ -1360,6 +1390,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Named polygon
             
           
@@ -1676,6 +1714,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               moved cut
             
           
@@ -1687,6 +1731,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               nested cut
+            
+          
             
           
             
@@ -2008,6 +2054,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Mirror an asymmetric body
             
           
@@ -2029,6 +2081,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+              Linear component row
             
           
             
@@ -2356,11 +2412,19 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Post-construction length
             
           
             
               Post-construction length
+            
+          
             
           
             
@@ -2734,6 +2798,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Ordered occurrence placement
             
           
@@ -3056,6 +3128,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Move a box
             
           
@@ -3071,6 +3149,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Move the result of a nested union
+            
+          
             
           
             
@@ -3416,7 +3496,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Nested named components
+            
+          
             
           
             
@@ -3631,6 +3719,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Configured child definition
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -4160,6 +4256,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Editable sheet blank
             
           
@@ -4230,6 +4334,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -4936,6 +5048,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
       
     
       
+    
+      
         
           
         
@@ -4945,6 +5059,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
           
         
+      
+    
+      
+    
       
     
       
@@ -5152,7 +5270,7 @@ model = cut.mirror(Plane.YZ, source=cutter)
       &#34;volume_mm3&#34;: 22994.690350851262
     }
   ],
-  &#34;execution_id&#34;: &#34;4b648986-b8ff-4657-9c78-29435a53c12b&#34;,
+  &#34;execution_id&#34;: &#34;7a41d330-7095-40a5-921c-b4986d2f7893&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5162,8 +5280,8 @@ model = cut.mirror(Plane.YZ, source=cutter)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0163 · passed
-  Source revision: 3e434af854b29e33844d47468c124160f933efc9
+  step0167 · passed
+  Source revision: 3df9af3124684bd891601a6eec5164e444162bea
   
   
 
@@ -5424,19 +5542,15 @@ The reflected solid replaces the source in the final model. The source remains i
             
               
             
+              
+            
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -5449,13 +5563,15 @@ The reflected solid replaces the source in the final model. The source remains i
               
                 
               
-                
-              
-                
-              
-                
-              
             
+              
+                
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -5489,6 +5605,16 @@ The reflected solid replaces the source in the final model. The source remains i
               
                 
               
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
             
               
                 
@@ -5570,6 +5696,12 @@ The reflected solid replaces the source in the final model. The source remains i
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -5896,6 +6028,8 @@ The reflected solid replaces the source in the final model. The source remains i
               
                 
               
+                
+              
             
             
             
@@ -6125,6 +6259,14 @@ The reflected solid replaces the source in the final model. The source remains i
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -6270,6 +6412,12 @@ The reflected solid replaces the source in the final model. The source remains i
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -6608,6 +6756,8 @@ The reflected solid replaces the source in the final model. The source remains i
       
         
       
+        
+      
     
   
   
@@ -6629,14 +6779,14 @@ The reflected solid replaces the source in the final model. The source remains i
 
 	<meta itemprop="name" content="Mirror an applied cutter on the same body">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/feature_mirror/model.py
 from cbpf import Box, Cylinder, Plane plate = Box(60, 40, 10) cutter = Cylinder(d=8, h=20).move(x=15, y=8) cut = plate - cutter model = cut.mirror(Plane.YZ, source=cutter) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;operation_refs&#34;: [ 0 ], &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;feature_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 22994.690350851262 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22994.690350851262 } ], &#34;execution_id&#34;: &#34;4b648986-b8ff-4657-9c78-29435a53c12b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22994.690350851262 } ], &#34;execution_id&#34;: &#34;7a41d330-7095-40a5-921c-b4986d2f7893&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference mirror Reflect a body or selected applied features across a plane.
 shape.mirror(plane, *, source=None, feature=None)
 **Whole-body mirror.** Without a source or feature selector, reflect one solid across a standard Plane or a ConstructionPlane. The reflection plane is defined in the body&#39;s owning component coordinate system. For example, Plane.YZ reflects the X coordinate while leaving Y and Z unchanged. The reflected solid replaces the source in the final model. The source remains in the SolidCraft feature history. To retain both solids, copy the source before reflecting it. **Applied feature mirror.** Supply the exact applied Hole, cut or modifier result, or a sequence of distinct sources. The original and reflected features remain on the same body. Use the completed named Feature handle instead of source if desired; do not combine both selectors. The selected operations are reflected in their original order. **Limitations.** The supported feature mirror cases are applied cuts and associated fillets or chamfers. An earlier applied pattern or feature mirror can be selected as one source, referring only to its generated members. Include the original operations explicitly to mirror them as well. An explicitly selected unnamed cylinder/cone cutter union retains its complete cut span. A complete cylinder join followed by cut(s) and optional modifiers can also be reflected. A direct drafted cut and its own immediately following start-aligned, unreversed linear row without omissions can be reflected together across YZ. Other additive groups, arbitrary composite tools and independent copied body histories are not supported. The operation reflects geometry, not component or occurrence placement. Parameters plane · Plane | ConstructionPlane Reflection plane in the owning coordinate system. source · Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None Previously applied source or sequence of distinct operation sources; omit for whole-body reflection. feature · Feature | None Completed named feature handle; mutually exclusive with source. Full API Reference
@@ -6657,18 +6807,18 @@ SPEC-FMIRROR-IR Encode a feature mirror as a typed plane and nonempty distinct r
 Full specification
 SPEC-FMIRROR-SCOPE Direct feature mirror supports applied cuts and associated fillets or chamfers. Applied repeat sources follow SPEC-SOLPAT-RECURSIVE; supported composed cut spans and complete cylinder join/cut groups follow SPEC-SOLPAT-SPAN. Other additive groups, arbitrary multi-command sources and sheet-metal continuation remain outside the supported mirror scope.
 Full specification">
-	<meta itemprop="wordCount" content="1597">
+	<meta itemprop="wordCount" content="1616">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Mirror an applied cutter on the same body">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/feature_mirror/model.py
 from cbpf import Box, Cylinder, Plane plate = Box(60, 40, 10) cutter = Cylinder(d=8, h=20).move(x=15, y=8) cut = plate - cutter model = cut.mirror(Plane.YZ, source=cutter) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;operation_refs&#34;: [ 0 ], &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;axis&#34;: &#34;Z&#34;, &#34;diameter&#34;: 8, &#34;height&#34;: 20, &#34;type&#34;: &#34;cylinder&#34; }, &#34;position&#34;: [ 15, 8, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;feature_mirror&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 22994.690350851262 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22994.690350851262 } ], &#34;execution_id&#34;: &#34;4b648986-b8ff-4657-9c78-29435a53c12b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 22994.690350851262 } ], &#34;execution_id&#34;: &#34;7a41d330-7095-40a5-921c-b4986d2f7893&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference mirror Reflect a body or selected applied features across a plane.
 shape.mirror(plane, *, source=None, feature=None)
 **Whole-body mirror.** Without a source or feature selector, reflect one solid across a standard Plane or a ConstructionPlane. The reflection plane is defined in the body&#39;s owning component coordinate system. For example, Plane.YZ reflects the X coordinate while leaving Y and Z unchanged. The reflected solid replaces the source in the final model. The source remains in the SolidCraft feature history. To retain both solids, copy the source before reflecting it. **Applied feature mirror.** Supply the exact applied Hole, cut or modifier result, or a sequence of distinct sources. The original and reflected features remain on the same body. Use the completed named Feature handle instead of source if desired; do not combine both selectors. The selected operations are reflected in their original order. **Limitations.** The supported feature mirror cases are applied cuts and associated fillets or chamfers. An earlier applied pattern or feature mirror can be selected as one source, referring only to its generated members. Include the original operations explicitly to mirror them as well. An explicitly selected unnamed cylinder/cone cutter union retains its complete cut span. A complete cylinder join followed by cut(s) and optional modifiers can also be reflected. A direct drafted cut and its own immediately following start-aligned, unreversed linear row without omissions can be reflected together across YZ. Other additive groups, arbitrary composite tools and independent copied body histories are not supported. The operation reflects geometry, not component or occurrence placement. Parameters plane · Plane | ConstructionPlane Reflection plane in the owning coordinate system. source · Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None Previously applied source or sequence of distinct operation sources; omit for whole-body reflection. feature · Feature | None Completed named feature handle; mutually exclusive with source. Full API Reference
@@ -7446,7 +7596,15 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-sphere">Moved sphere</option>
+            
+          
             
           
             
@@ -7715,6 +7873,14 @@ Full specification">
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -8119,6 +8285,20 @@ Full specification">
           
             
           
+            
+          
+            
+          
+            
+              <option value="material-scale">Scale a rectangular solid independently along XYZ</option>
+            
+          
+            
+              <option value="material-scale-composition">Compose scale, move and rotation</option>
+            
+          
+            
+              <option value="material-split">Partition a rectangular solid</option>
             
           
             
@@ -8554,6 +8734,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -8870,6 +9058,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-cut">moved cut</option>
             
           
@@ -8881,6 +9075,8 @@ Full specification">
           
             
               <option value="nested-cut">nested cut</option>
+            
+          
             
           
             
@@ -9202,6 +9398,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9223,6 +9425,10 @@ Full specification">
           
             
           
+            
+          
+            
+              <option value="occurrence-pattern">Linear component row</option>
             
           
             
@@ -9550,11 +9756,19 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="model-set-component">Post-construction length</option>
             
           
             
               <option value="model-set-literal">Post-construction length</option>
+            
+          
             
           
             
@@ -9928,6 +10142,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10250,6 +10472,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -10265,6 +10493,8 @@ Full specification">
           
             
               <option value="moved-join">Move the result of a nested union</option>
+            
+          
             
           
             
@@ -10610,7 +10840,15 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
+            
+          
             
           
             
@@ -10960,6 +11198,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11088,6 +11334,14 @@ Full specification">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -11724,6 +11978,14 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -11764,7 +12026,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/feature_mirror/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/feature_mirror/preview.png" alt="Native preview of Mirror an applied cutter on the same body" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/feature_mirror/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/feature_mirror/preview.png" alt="Native preview of Mirror an applied cutter on the same body" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12130,6 +12392,8 @@ Full specification">
       
     
       
+    
+      
         
           
         
@@ -12139,6 +12403,10 @@ Full specification">
         
           
         
+      
+    
+      
+    
       
     
       
@@ -12224,7 +12492,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/examples/feature_mirror/model.py"><code>examples/feature_mirror/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/examples/feature_mirror/model.py"><code>examples/feature_mirror/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Cylinder</span><span class="p">,</span> <span class="n">Plane</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
@@ -12346,18 +12614,18 @@ Full specification">
       "volume_mm3": 22994.690350851262
     }
   ],
-  "execution_id": "4b648986-b8ff-4657-9c78-29435a53c12b",
+  "execution_id": "7a41d330-7095-40a5-921c-b4986d2f7893",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/feature_mirror/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/feature_mirror/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/feature_mirror/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/feature_mirror/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/feature_mirror/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/feature_mirror/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/feature_mirror/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/feature_mirror/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/feature_mirror/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/feature_mirror/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0163 · passed</p>
-  <p>Source revision: <code>3e434af854b29e33844d47468c124160f933efc9</code></p>
+  <p>step0167 · passed</p>
+  <p>Source revision: <code>3df9af3124684bd891601a6eec5164e444162bea</code></p>
   
   
 </section>
@@ -12618,19 +12886,15 @@ The reflected solid replaces the source in the final model. The source remains i
             
               
             
+              
+            
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -12643,13 +12907,15 @@ The reflected solid replaces the source in the final model. The source remains i
               
                 
               
-                
-              
-                
-              
-                
-              
             
+              
+                
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -12683,6 +12949,16 @@ The reflected solid replaces the source in the final model. The source remains i
               
                 
               
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
             
               
                 
@@ -12764,6 +13040,12 @@ The reflected solid replaces the source in the final model. The source remains i
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -13090,6 +13372,8 @@ The reflected solid replaces the source in the final model. The source remains i
               
                 
               
+                
+              
             
             
             
@@ -13100,10 +13384,10 @@ The reflected solid replaces the source in the final model. The source remains i
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-FMIRROR-PUBLIC-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/forge/test_shape_patterns_native.py#L73">Test source</a></p>
-                <code>tests/integration/forge/test_shape_patterns_native.py::test_feature_mirror_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-FMIRROR-PUBLIC-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/tests/integration/forge/test_shape_patterns_native.py#L73">Test source</a></p>
+                <code>tests/integration/forge/test_shape_patterns_native.py::test_feature_mirror_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/feature_mirror/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/feature_mirror/session.json">Wire trace</a>
 
 
               
@@ -13319,6 +13603,14 @@ The reflected solid replaces the source in the final model. The source remains i
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -13464,6 +13756,12 @@ The reflected solid replaces the source in the final model. The source remains i
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -13802,6 +14100,8 @@ The reflected solid replaces the source in the final model. The source remains i
       
         
       
+        
+      
     
   
   
@@ -13928,7 +14228,7 @@ The reflected solid replaces the source in the final model. The source remains i
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d750fe4d4685e425ce701a827bd02e7bfd086e543153915fc1f13641e579a553.js" integrity="sha256-11D&#43;TUaF5CXOcBqCe9Aue/0IblQxU5FfwfE2QeV5pVM="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3f32abec317e215977c6ef8a0fc0017e0aa973e3527b098bf91a1ee3292718b4.js" integrity="sha256-PzKr7DF&#43;IVl3xu&#43;KD8ABfgqpc&#43;NSewmL&#43;Roe4yknGLQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

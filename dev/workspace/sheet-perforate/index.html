@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Perforate – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Specify a sheet perforation pattern.
 Model source examples/sheet_perforate/model.py
 from cbpf import Rectangle2D, Sketch diameter_mm = 5 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(60, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;square&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;margin&#34;: 5, &#34;pattern&#34;: &#34;square&#34;, &#34;pitch&#34;: 10, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_perforate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 4210.951377451914 Min: [-30,-20,0]
-Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;31041109-a8d5-4612-b296-4cf05b296ef5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;1c1b6d78-5743-4211-90ad-e143187eec48&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference perforate Specify a manufacturing perforation pattern on a sheet.
 shape.perforate(*, diameter, pitch, margin=None, pattern=&#39;staggered&#39;)
 Define round perforations by their positive diameter and center-to-center pitch in millimeters. The pitch must exceed the diameter. Choose staggered or square spacing and optionally specify a positive edge clearance. **Manufacturing output.** The operation affects the flat pattern, DXF and reported net material volume. It does not create physical holes in the 3D boundary representation of the sheet. Use supported cutting operations when actual 3D openings are required. Parameters diameter · Scalar (mm) Positive perforation diameter. pitch · Scalar (mm) Positive center spacing. margin · Scalar | None (mm) Optional positive edge clearance. pattern · str Staggered or square pattern. Full API Reference
@@ -244,7 +244,15 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               Moved sphere
+            
+          
             
           
             
@@ -513,6 +521,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               Ellipse2D
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -917,6 +933,20 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
           
+            
+          
+            
+          
+            
+              Scale a rectangular solid independently along XYZ
+            
+          
+            
+              Compose scale, move and rotation
+            
+          
+            
+              Partition a rectangular solid
             
           
             
@@ -1352,6 +1382,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Named polygon
             
           
@@ -1668,6 +1706,12 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               moved cut
             
           
@@ -1679,6 +1723,8 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               nested cut
+            
+          
             
           
             
@@ -2000,6 +2046,12 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               Mirror an asymmetric body
             
           
@@ -2021,6 +2073,10 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
           
+            
+          
+            
+              Linear component row
             
           
             
@@ -2348,11 +2404,19 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               Post-construction length
             
           
             
               Post-construction length
+            
+          
             
           
             
@@ -2726,6 +2790,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Ordered occurrence placement
             
           
@@ -3048,6 +3120,12 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               Move a box
             
           
@@ -3063,6 +3141,8 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               Move the result of a nested union
+            
+          
             
           
             
@@ -3408,7 +3488,15 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               Nested named components
+            
+          
             
           
             
@@ -3623,6 +3711,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               Configured child definition
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -4152,6 +4248,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Editable sheet blank
             
           
@@ -4222,6 +4326,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -4894,11 +5006,17 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
       
     
       
+    
+      
         
           
             
           
         
+      
+    
+      
+    
       
     
       
@@ -5166,7 +5284,7 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
       &#34;volume_mm3&#34;: 4210.951377451914
     }
   ],
-  &#34;execution_id&#34;: &#34;31041109-a8d5-4612-b296-4cf05b296ef5&#34;,
+  &#34;execution_id&#34;: &#34;1c1b6d78-5743-4211-90ad-e143187eec48&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5176,8 +5294,8 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0163 · passed
-  Source revision: 3e434af854b29e33844d47468c124160f933efc9
+  step0167 · passed
+  Source revision: 3df9af3124684bd891601a6eec5164e444162bea
   
   
 
@@ -5431,19 +5549,15 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
             
               
             
+              
+            
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -5456,13 +5570,15 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
               
                 
               
-                
-              
-                
-              
-                
-              
             
+              
+                
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -5496,6 +5612,16 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
               
                 
               
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
             
               
                 
@@ -5577,6 +5703,12 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -5906,6 +6038,8 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
               
                 
               
+                
+              
             
             
             
@@ -6129,6 +6263,14 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -6274,6 +6416,12 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -6615,6 +6763,8 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
       
         
       
+        
+      
     
   
   
@@ -6636,14 +6786,14 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;s
 
 	<meta itemprop="name" content="Perforate">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Specify a sheet perforation pattern.
 Model source examples/sheet_perforate/model.py
 from cbpf import Rectangle2D, Sketch diameter_mm = 5 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(60, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;square&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;margin&#34;: 5, &#34;pattern&#34;: &#34;square&#34;, &#34;pitch&#34;: 10, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_perforate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 4210.951377451914 Min: [-30,-20,0]
-Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;31041109-a8d5-4612-b296-4cf05b296ef5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;1c1b6d78-5743-4211-90ad-e143187eec48&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference perforate Specify a manufacturing perforation pattern on a sheet.
 shape.perforate(*, diameter, pitch, margin=None, pattern=&#39;staggered&#39;)
 Define round perforations by their positive diameter and center-to-center pitch in millimeters. The pitch must exceed the diameter. Choose staggered or square spacing and optionally specify a positive edge clearance. **Manufacturing output.** The operation affects the flat pattern, DXF and reported net material volume. It does not create physical holes in the 3D boundary representation of the sheet. Use supported cutting operations when actual 3D openings are required. Parameters diameter · Scalar (mm) Positive perforation diameter. pitch · Scalar (mm) Positive center spacing. margin · Scalar | None (mm) Optional positive edge clearance. pattern · str Staggered or square pattern. Full API Reference
@@ -6656,18 +6806,18 @@ tests/integration/forge/test_public_sheet_continuation.py::test_documented_addit
 Linked specifications SPEC-SHEET-HEM Fold existing sheet edges back through 180 degrees with fixed XYZ picks, cardinal pairs or explicit named single-skin profiles under the same boundary-selection contract as an edge flange. Preserve positive length, optional gap, flip and the exact receiver. Full specification
 SPEC-SHEET-PATH-FLANGE Consume an exact completed line-only open sketch chain and fixed XYZ edge pick, with optional positive bend radius. Retain the receiver. Full specification
 SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter, pitch, optional margin and staggered or square pattern. Preserve the physical boundary representation; report the net material and flat hole field. Full specification">
-	<meta itemprop="wordCount" content="1229">
+	<meta itemprop="wordCount" content="1248">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Perforate">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Specify a sheet perforation pattern.
 Model source examples/sheet_perforate/model.py
 from cbpf import Rectangle2D, Sketch diameter_mm = 5 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(60, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern=&#34;square&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit diameter_mm 5 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;diameter&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;margin&#34;: 5, &#34;pattern&#34;: &#34;square&#34;, &#34;pitch&#34;: 10, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_perforate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;diameter_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 4210.951377451914 Min: [-30,-20,0]
-Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;31041109-a8d5-4612-b296-4cf05b296ef5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [30,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 2 ], &#34;minimum&#34;: [ -30, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 4210.951377451914 } ], &#34;execution_id&#34;: &#34;1c1b6d78-5743-4211-90ad-e143187eec48&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference perforate Specify a manufacturing perforation pattern on a sheet.
 shape.perforate(*, diameter, pitch, margin=None, pattern=&#39;staggered&#39;)
 Define round perforations by their positive diameter and center-to-center pitch in millimeters. The pitch must exceed the diameter. Choose staggered or square spacing and optionally specify a positive edge clearance. **Manufacturing output.** The operation affects the flat pattern, DXF and reported net material volume. It does not create physical holes in the 3D boundary representation of the sheet. Use supported cutting operations when actual 3D openings are required. Parameters diameter · Scalar (mm) Positive perforation diameter. pitch · Scalar (mm) Positive center spacing. margin · Scalar | None (mm) Optional positive edge clearance. pattern · str Staggered or square pattern. Full API Reference
@@ -7437,7 +7587,15 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-sphere">Moved sphere</option>
+            
+          
             
           
             
@@ -7706,6 +7864,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -8110,6 +8276,20 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
           
+            
+          
+            
+          
+            
+              <option value="material-scale">Scale a rectangular solid independently along XYZ</option>
+            
+          
+            
+              <option value="material-scale-composition">Compose scale, move and rotation</option>
+            
+          
+            
+              <option value="material-split">Partition a rectangular solid</option>
             
           
             
@@ -8545,6 +8725,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -8861,6 +9049,12 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-cut">moved cut</option>
             
           
@@ -8872,6 +9066,8 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               <option value="nested-cut">nested cut</option>
+            
+          
             
           
             
@@ -9193,6 +9389,12 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9214,6 +9416,10 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
           
+            
+          
+            
+              <option value="occurrence-pattern">Linear component row</option>
             
           
             
@@ -9541,11 +9747,19 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="model-set-component">Post-construction length</option>
             
           
             
               <option value="model-set-literal">Post-construction length</option>
+            
+          
             
           
             
@@ -9919,6 +10133,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10241,6 +10463,12 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -10256,6 +10484,8 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
           
             
               <option value="moved-join">Move the result of a nested union</option>
+            
+          
             
           
             
@@ -10601,7 +10831,15 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
+            
+          
             
           
             
@@ -10951,6 +11189,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11079,6 +11325,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -11715,6 +11969,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -11755,7 +12017,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_perforate/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_perforate/preview.png" alt="Native preview of Perforate" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_perforate/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_perforate/preview.png" alt="Native preview of Perforate" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12087,11 +12349,17 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
       
     
       
+    
+      
         
           
             
           
         
+      
+    
+      
+    
       
     
       
@@ -12214,7 +12482,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/examples/sheet_perforate/model.py"><code>examples/sheet_perforate/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/examples/sheet_perforate/model.py"><code>examples/sheet_perforate/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">diameter_mm</span> <span class="o">=</span> <span class="mi">5</span>
@@ -12359,18 +12627,18 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
       "volume_mm3": 4210.951377451914
     }
   ],
-  "execution_id": "31041109-a8d5-4612-b296-4cf05b296ef5",
+  "execution_id": "1c1b6d78-5743-4211-90ad-e143187eec48",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_perforate/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_perforate/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_perforate/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_perforate/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_perforate/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_perforate/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_perforate/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_perforate/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_perforate/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_perforate/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0163 · passed</p>
-  <p>Source revision: <code>3e434af854b29e33844d47468c124160f933efc9</code></p>
+  <p>step0167 · passed</p>
+  <p>Source revision: <code>3df9af3124684bd891601a6eec5164e444162bea</code></p>
   
   
 </section>
@@ -12624,19 +12892,15 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             
               
             
+              
+            
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -12649,13 +12913,15 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
               
                 
               
-                
-              
-                
-              
-                
-              
             
+              
+                
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -12689,6 +12955,16 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
               
                 
               
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
             
               
                 
@@ -12770,6 +13046,12 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -13099,6 +13381,8 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
               
                 
               
+                
+              
             
             
             
@@ -13109,10 +13393,10 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
-                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_perforate]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
+                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_perforate]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_perforate/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_perforate/session.json">Wire trace</a>
 
 
               
@@ -13322,6 +13606,14 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -13467,6 +13759,12 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -13808,6 +14106,8 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
       
         
       
+        
+      
     
   
   
@@ -13934,7 +14234,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d750fe4d4685e425ce701a827bd02e7bfd086e543153915fc1f13641e579a553.js" integrity="sha256-11D&#43;TUaF5CXOcBqCe9Aue/0IblQxU5FfwfE2QeV5pVM="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3f32abec317e215977c6ef8a0fc0017e0aa973e3527b098bf91a1ee3292718b4.js" integrity="sha256-PzKr7DF&#43;IVl3xu&#43;KD8ABfgqpc&#43;NSewmL&#43;Roe4yknGLQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

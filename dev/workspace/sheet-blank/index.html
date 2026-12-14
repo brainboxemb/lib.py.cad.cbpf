@@ -10,13 +10,13 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Editable sheet blank – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sheet_blank/model.py
 from cbpf import Rectangle2D, Sketch thickness_mm = 2 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit thickness_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.44, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [40,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 2 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;13a4267f-aaf4-4af6-877d-625fe0517edf&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [40,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 2 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;6a844214-b9a6-4da4-b8d8-e5c43d413a65&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference sheet_metal Create a sheet-metal blank from a closed sketch.
 sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name=&#39;Forge Sheet&#39;)
 Create sheet material with an explicit sheet rule rather than a solid extrusion. Use a completed, unshifted and unrotated XY sketch containing exactly one closed profile and no sketch patterns. **Sheet rule.** Thickness and inside bend radius are positive dimensions in millimeters. The K-factor is the ratio of the neutral-axis distance from the inside surface to the material thickness; it must lie strictly between zero and one. These dimensions and the K-factor may depend on parameters. Give the rule an explicit name. **Body ownership.** A sheet can be a standalone body or one of several independent sheet or solid bodies within a component. **Subsequent operations.** Standard Hole and CounterboreHole operations and supported direct finite sketch and cylinder cuts retain the sheet body. Full-depth XY cuts on the original flat blank can use independent linear sketch patterns with the original included in each count. Folding and other forming operations are separate methods. A final move or rotation within a component is supported without further forming. Parameters thickness · Scalar (mm) Positive sheet thickness. bend_radius · Scalar (mm) Positive default inside bend radius. k_factor · Scalar Unitless neutral-axis ratio. rule_name · str Explicit sheet rule name. Full API Reference
@@ -242,7 +242,15 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               Moved sphere
+            
+          
             
           
             
@@ -511,6 +519,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
               Ellipse2D
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -915,6 +931,20 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
           
+            
+          
+            
+          
+            
+              Scale a rectangular solid independently along XYZ
+            
+          
+            
+              Compose scale, move and rotation
+            
+          
+            
+              Partition a rectangular solid
             
           
             
@@ -1350,6 +1380,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Named polygon
             
           
@@ -1666,6 +1704,12 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               moved cut
             
           
@@ -1677,6 +1721,8 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
               nested cut
+            
+          
             
           
             
@@ -1998,6 +2044,12 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               Mirror an asymmetric body
             
           
@@ -2019,6 +2071,10 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
           
+            
+          
+            
+              Linear component row
             
           
             
@@ -2346,11 +2402,19 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               Post-construction length
             
           
             
               Post-construction length
+            
+          
             
           
             
@@ -2724,6 +2788,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Ordered occurrence placement
             
           
@@ -3046,6 +3118,12 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               Move a box
             
           
@@ -3061,6 +3139,8 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
               Move the result of a nested union
+            
+          
             
           
             
@@ -3406,7 +3486,15 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               Nested named components
+            
+          
             
           
             
@@ -3621,6 +3709,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
               Configured child definition
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -4150,6 +4246,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               Editable sheet blank
             
           
@@ -4220,6 +4324,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
         
       
         
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -4910,9 +5022,15 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
       
     
       
+    
+      
         
           
         
+      
+    
+      
+    
       
     
       
@@ -5145,7 +5263,7 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
       &#34;volume_mm3&#34;: 6400
     }
   ],
-  &#34;execution_id&#34;: &#34;13a4267f-aaf4-4af6-877d-625fe0517edf&#34;,
+  &#34;execution_id&#34;: &#34;6a844214-b9a6-4da4-b8d8-e5c43d413a65&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5155,8 +5273,8 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0163 · passed
-  Source revision: 3e434af854b29e33844d47468c124160f933efc9
+  step0167 · passed
+  Source revision: 3df9af3124684bd891601a6eec5164e444162bea
   
   
 
@@ -5414,19 +5532,15 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
             
               
             
+              
+            
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -5439,13 +5553,15 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
               
                 
               
-                
-              
-                
-              
-                
-              
             
+              
+                
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -5479,6 +5595,16 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
               
                 
               
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
             
               
                 
@@ -5560,6 +5686,12 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -5885,6 +6017,8 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
               
                 
               
+                
+              
             
             
             
@@ -6108,6 +6242,14 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -6253,6 +6395,12 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -6586,6 +6734,8 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
       
         
       
+        
+      
     
   
   
@@ -6607,13 +6757,13 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44)
 
 	<meta itemprop="name" content="Editable sheet blank">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sheet_blank/model.py
 from cbpf import Rectangle2D, Sketch thickness_mm = 2 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit thickness_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.44, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [40,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 2 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;13a4267f-aaf4-4af6-877d-625fe0517edf&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [40,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 2 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;6a844214-b9a6-4da4-b8d8-e5c43d413a65&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference sheet_metal Create a sheet-metal blank from a closed sketch.
 sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name=&#39;Forge Sheet&#39;)
 Create sheet material with an explicit sheet rule rather than a solid extrusion. Use a completed, unshifted and unrotated XY sketch containing exactly one closed profile and no sketch patterns. **Sheet rule.** Thickness and inside bend radius are positive dimensions in millimeters. The K-factor is the ratio of the neutral-axis distance from the inside surface to the material thickness; it must lie strictly between zero and one. These dimensions and the K-factor may depend on parameters. Give the rule an explicit name. **Body ownership.** A sheet can be a standalone body or one of several independent sheet or solid bodies within a component. **Subsequent operations.** Standard Hole and CounterboreHole operations and supported direct finite sketch and cylinder cuts retain the sheet body. Full-depth XY cuts on the original flat blank can use independent linear sketch patterns with the original included in each count. Folding and other forming operations are separate methods. A final move or rotation within a component is supported without further forming. Parameters thickness · Scalar (mm) Positive sheet thickness. bend_radius · Scalar (mm) Positive default inside bend radius. k_factor · Scalar Unitless neutral-axis ratio. rule_name · str Explicit sheet rule name. Full API Reference
@@ -6625,17 +6775,17 @@ Observed cases for this example TEST-SC-SHEET-EXAMPLE · Test source
 tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_blank] — passed · Report · Wire trace Find in Verification Matrix
 Linked specifications SPEC-SHEET-BLANK Consume one completed standalone closed XY sketch as a sheet blank. The thickness and default inside radius are positive length expressions; the K-factor is a unitless expression strictly between zero and one. Full specification
 SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and tangent arcs after a straight segment. A tangent arc endpoint is fixed numeric. Create a contour flange along the completed chain with positive distance, explicit rule and optional flip or reverse. Do not close the chain or replace the sheet with an ordinary solid extrusion. Full specification">
-	<meta itemprop="wordCount" content="1301">
+	<meta itemprop="wordCount" content="1320">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Editable sheet blank">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sheet_blank/model.py
 from cbpf import Rectangle2D, Sketch thickness_mm = 2 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2, k_factor=0.44) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit thickness_mm 2 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.44, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;thickness_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [40,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 2 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;13a4267f-aaf4-4af6-877d-625fe0517edf&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0163 · passed
-Source revision: 3e434af854b29e33844d47468c124160f933efc9
+Max: [40,20,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 2 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;6a844214-b9a6-4da4-b8d8-e5c43d413a65&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
+Source revision: 3df9af3124684bd891601a6eec5164e444162bea
 Related record Overview API Reference sheet_metal Create a sheet-metal blank from a closed sketch.
 sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name=&#39;Forge Sheet&#39;)
 Create sheet material with an explicit sheet rule rather than a solid extrusion. Use a completed, unshifted and unrotated XY sketch containing exactly one closed profile and no sketch patterns. **Sheet rule.** Thickness and inside bend radius are positive dimensions in millimeters. The K-factor is the ratio of the neutral-axis distance from the inside surface to the material thickness; it must lie strictly between zero and one. These dimensions and the K-factor may depend on parameters. Give the rule an explicit name. **Body ownership.** A sheet can be a standalone body or one of several independent sheet or solid bodies within a component. **Subsequent operations.** Standard Hole and CounterboreHole operations and supported direct finite sketch and cylinder cuts retain the sheet body. Full-depth XY cuts on the original flat blank can use independent linear sketch patterns with the original included in each count. Folding and other forming operations are separate methods. A final move or rotation within a component is supported without further forming. Parameters thickness · Scalar (mm) Positive sheet thickness. bend_radius · Scalar (mm) Positive default inside bend radius. k_factor · Scalar Unitless neutral-axis ratio. rule_name · str Explicit sheet rule name. Full API Reference
@@ -7404,7 +7554,15 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-sphere">Moved sphere</option>
+            
+          
             
           
             
@@ -7673,6 +7831,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -8077,6 +8243,20 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
           
+            
+          
+            
+          
+            
+              <option value="material-scale">Scale a rectangular solid independently along XYZ</option>
+            
+          
+            
+              <option value="material-scale-composition">Compose scale, move and rotation</option>
+            
+          
+            
+              <option value="material-split">Partition a rectangular solid</option>
             
           
             
@@ -8512,6 +8692,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -8828,6 +9016,12 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-cut">moved cut</option>
             
           
@@ -8839,6 +9033,8 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
               <option value="nested-cut">nested cut</option>
+            
+          
             
           
             
@@ -9160,6 +9356,12 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9181,6 +9383,10 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
           
+            
+          
+            
+              <option value="occurrence-pattern">Linear component row</option>
             
           
             
@@ -9508,11 +9714,19 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="model-set-component">Post-construction length</option>
             
           
             
               <option value="model-set-literal">Post-construction length</option>
+            
+          
             
           
             
@@ -9886,6 +10100,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10208,6 +10430,12 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -10223,6 +10451,8 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
           
             
               <option value="moved-join">Move the result of a nested union</option>
+            
+          
             
           
             
@@ -10568,7 +10798,15 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="nested-components">Nested named components</option>
+            
+          
             
           
             
@@ -10918,6 +11156,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11046,6 +11292,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
+          
+            
+          
+            
           
             
           
@@ -11682,6 +11936,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -11722,7 +11984,7 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_blank/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_blank/preview.png" alt="Native preview of Editable sheet blank" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_blank/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_blank/preview.png" alt="Native preview of Editable sheet blank" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12072,9 +12334,15 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
       
     
       
+    
+      
         
           
         
+      
+    
+      
+    
       
     
       
@@ -12176,7 +12444,7 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/examples/sheet_blank/model.py"><code>examples/sheet_blank/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/examples/sheet_blank/model.py"><code>examples/sheet_blank/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">thickness_mm</span> <span class="o">=</span> <span class="mi">2</span>
@@ -12307,18 +12575,18 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
       "volume_mm3": 6400
     }
   ],
-  "execution_id": "13a4267f-aaf4-4af6-877d-625fe0517edf",
+  "execution_id": "6a844214-b9a6-4da4-b8d8-e5c43d413a65",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_blank/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_blank/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_blank/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_blank/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_blank/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_blank/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_blank/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_blank/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_blank/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_blank/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0163 · passed</p>
-  <p>Source revision: <code>3e434af854b29e33844d47468c124160f933efc9</code></p>
+  <p>step0167 · passed</p>
+  <p>Source revision: <code>3df9af3124684bd891601a6eec5164e444162bea</code></p>
   
   
 </section>
@@ -12576,19 +12844,15 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             
               
             
+              
+            
+              
+            
+              
+            
+              
             
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -12601,13 +12865,15 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
               
                 
               
-                
-              
-                
-              
-                
-              
             
+              
+                
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -12641,6 +12907,16 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
               
                 
               
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
             
               
                 
@@ -12722,6 +12998,12 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -13047,6 +13329,8 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
               
                 
               
+                
+              
             
             
             
@@ -13057,10 +13341,10 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/forge/test_sheet_metal_native.py#L103">Test source</a></p>
-                <code>tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_blank]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/native-workers/worker-3/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/tests/integration/forge/test_sheet_metal_native.py#L103">Test source</a></p>
+                <code>tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_blank]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c4e42372854501c32ab2d917c7fa80a558da495c/step0163/examples/sheet_blank/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/sheet_blank/session.json">Wire trace</a>
 
 
               
@@ -13270,6 +13554,14 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -13415,6 +13707,12 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -13748,6 +14046,8 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
       
         
       
+        
+      
     
   
   
@@ -13874,7 +14174,7 @@ SPEC-SHEET-CONTOUR Author one open connected chain with straight segments and ta
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d750fe4d4685e425ce701a827bd02e7bfd086e543153915fc1f13641e579a553.js" integrity="sha256-11D&#43;TUaF5CXOcBqCe9Aue/0IblQxU5FfwfE2QeV5pVM="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3f32abec317e215977c6ef8a0fc0017e0aa973e3527b098bf91a1ee3292718b4.js" integrity="sha256-PzKr7DF&#43;IVl3xu&#43;KD8ABfgqpc&#43;NSewmL&#43;Roe4yknGLQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
