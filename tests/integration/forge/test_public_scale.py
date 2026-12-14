@@ -27,7 +27,11 @@ def test_scale_documented_example(native_case, forge_session, snapshot_examples)
         assert result.created_bodies == (body.name,)
         wire = [item.to_dict() for item in backend.last_commands]
         (args,) = [row["params"] for row in wire if row["command"] == "solid.scale"]
-        assert args == {"bodies": [body.name], "origin": [0, 0, 0], "factors": [2, 0.5, 1]}
+        assert args == {
+            "bodies": [body.name],
+            "origin": [0, 0, 0],
+            "factors": [2, 0.5, 1],
+        }
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
