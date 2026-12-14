@@ -221,7 +221,9 @@ class ShapeTranslator:
                 or model.configuration is not None
                 or switches
             ):
-                raise _copy_error("Joint cut requires an unconfigured, unannotated root result.")
+                raise _copy_error(
+                    "Joint cut requires an unconfigured, unannotated root result."
+                )
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue

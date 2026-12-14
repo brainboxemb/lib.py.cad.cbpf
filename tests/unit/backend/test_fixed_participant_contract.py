@@ -310,13 +310,17 @@ def test_component_fixed_transition_checks_exact_ownership(empty):
     before = observe_fixed_owner(_owner_snapshot(), 1, live, completed)
     response = _response()
     response.update(
-        bodies=["Completed", "Sentinel"] if empty else ["Completed", "Sentinel", "A", "A2"],
+        bodies=["Completed", "Sentinel"]
+        if empty
+        else ["Completed", "Sentinel", "A", "A2"],
         removed_bodies=["A", "B"] if empty else ["B"],
         changed_bodies=[] if empty else ["A"],
         created_bodies=[] if empty else ["A2"],
     )
     after = _owner_snapshot()
-    after["components"][1]["bodies"] = ["Sentinel"] if empty else ["Sentinel", "A", "A2"]
+    after["components"][1]["bodies"] = (
+        ["Sentinel"] if empty else ["Sentinel", "A", "A2"]
+    )
     expected = () if empty else ("A", "A2")
     assert _validate(
         response, native_owner=1, fixed_owner_before=before, fixed_owner_after=after

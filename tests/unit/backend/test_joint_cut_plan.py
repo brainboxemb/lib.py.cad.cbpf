@@ -180,7 +180,9 @@ def test_joint_cut_scope_rejects_unproven_histories(kind):
         root = replace(root, name="Joint")
     elif kind == "continuation":
         root = ShapeIR(BooleanIR(root, ShapeIR(BoxIR(1, 1, 1)), "cut"))
-    owner = ComponentIR("Local", (root,), appearance="#FF0000") if kind == "owner" else None
+    owner = (
+        ComponentIR("Local", (root,), appearance="#FF0000") if kind == "owner" else None
+    )
     with pytest.raises(ForgeError, match="Joint cut|Joint material|joint material"):
         ShapeTranslator().plan_model(ModelIR((root,)), owner=owner)
 

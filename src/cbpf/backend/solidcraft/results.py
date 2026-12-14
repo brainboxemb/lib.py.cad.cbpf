@@ -93,8 +93,12 @@ def validate_transition(
             if fixed_owner_before is None or fixed_owner_after is None:
                 raise _invalid("Missing fixed participant ownership observations.")
             _verify_fixed_owner_transition(
-                native_owner, live, completed, transition,
-                fixed_owner_before, fixed_owner_after,
+                native_owner,
+                live,
+                completed,
+                transition,
+                fixed_owner_before,
+                fixed_owner_after,
             )
         elif fixed_owner_before is not None or fixed_owner_after is not None:
             raise _invalid("Unexpected fixed participant ownership observations.")
@@ -533,16 +537,12 @@ def _verify_fixed_owner_transition(
     after: dict[str, Any],
 ) -> None:
     """Check all retained and generated ownership before the ledger commits."""
-    if before.keys() != live | completed or any(
-        before[body] != owner for body in live
-    ):
+    if before.keys() != live | completed or any(before[body] != owner for body in live):
         raise _invalid("Invalid prior fixed participant ownership.")
     local = (live - set(transition.consumed)) | set(transition.identities)
     observed = observe_fixed_owner(after, owner, local, completed)
     expected = {
-        body: before[body]
-        for body in before
-        if body not in transition.consumed
+        body: before[body] for body in before if body not in transition.consumed
     }
     expected.update((body, owner) for body in transition.identities)
     if observed != expected:
