@@ -161,6 +161,8 @@ class OccurrenceDatum:
             item is self.shape for item in definition_of(self.path[-1]).objects
         ):
             raise _invalid_datum("Datum must refer to an exact final owned body.")
+        if isinstance(self.shape.geometry, JointCutIR):
+            raise _invalid_datum("Joint material result has no single body datum.")
 
     def _to_dict(self, indices: dict[int, int]) -> dict[str, object]:
         path = [indices[id(self.path[0])]]
