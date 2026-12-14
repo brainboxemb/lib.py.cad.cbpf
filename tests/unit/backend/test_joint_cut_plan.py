@@ -235,9 +235,7 @@ def test_joint_cut_rejects_external_datum_reference_before_execution():
     """
     left, right, tool = _operands()
     root = ShapeIR(JointCutIR((left, right), tool))
-    supported_sketch = SketchIR(
-        "Other", Face(left, Faces.TOP), (Rectangle2DIR(2, 2),)
-    )
+    supported_sketch = SketchIR("Other", Face(left, Faces.TOP), (Rectangle2DIR(2, 2),))
     other = ShapeIR(ExtrudeIR(supported_sketch, 2))
     model = ModelIR((root, other))
     with pytest.raises(ForgeError, match="exclusive authored use"):
