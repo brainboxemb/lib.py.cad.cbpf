@@ -2107,3 +2107,123 @@ pattern, or claim that arbitrary occurrence paths are supported.
 This is a research-supported scope proposal, not implementation
 authorization. Cross-owner copy and independent clone remain later
 P3d obligations.
+
+
+### Free placements are linked, but not a saved pattern
+
+Research #1026 at `525eb2b61efc93b5be8f87846a72cf12d299ef1a`,
+[run 49235810637](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49235810637)
+passed the independent fallback control and all selected static checks.
+Three occurrences retain their exact IDs and centers (0,0,0),
+(0,50,0), (15,50,0). After saved reopening, count 2 to 4, pitch
+15 to 18 and count 4 to 1 do not change these placements or
+membership. Height 4 to 6 changes the three measured volumes from
+96 to 144 mm³ and their upper bounds. The feature remains absent
+and the copies are explicitly reported as placed once.
+A linked occurrence is therefore not evidence of a parametric
+occurrence pattern. The failed editable-pattern oracle remains valid.
+
+
+## 26. IR/backend boundary review and P3b integration gate (2026-12-14)
+
+The maintainer explicitly asked whether the neutral IR/backend
+separation remains intact before continuing P3. Review the exact
+#1028 and #1027 diffs and the existing architecture rules, rather
+than introducing a new abstraction or framework. #1028 remains
+Ready and unmerged; #1027 remains an independent draft. No numbered
+step, merge or dependent product modification is authorized.
+
+### Responsibility review
+
+| Layer | Owns | Must not own |
+| --- | --- | --- |
+| Frontend | Authored object identity, root registration, user-facing operation intent | Backend capability branching or observed handles |
+| Neutral IR | Immutable authored geometry, dependency and lineage, semantic selection and component relationships | Command indices, engine feature/body IDs, response order or adapter restrictions |
+| Backend core | Owner-local execution result versions, opaque handles, generic operand resolution and validated transitions | SolidCraft commands, feature names as persistent selectors or adapter capability policy |
+| SolidCraft adapter | Typed command plan, exact lowering, feature binding, response validation and supported scope | Changes to authored intent or silent alternative geometry |
+| Other adapters | Independent lowering or explicit unsupported diagnostic | Dependency on SolidCraft implementation |
+
+Reviewed sources: S161 software architecture sections 2, 3 and 5,
+`tests/static/test_architecture.py`, #1028 head
+`3be9084ee86cb3727391fa857369379306d73f5d`, and #1027 head
+`681cf29f56d69b884df968dad075bc5a81926b23`.
+Both candidate diffs leave frontend and IR unchanged and introduce no
+new imports across these boundaries. The existing static checks
+enumerate every source module and restrict imports, independently
+enforce package directions and executor dependencies, and test the
+boundary policy itself. #1028's seven architecture tests passed in
+its Ready run. This is evidence of import separation, not proof of
+semantic correctness or geometric parity on every adapter.
+
+In #1027, neutral BodyPatternIR still has an ordinary material
+source when has_feature_source is false. Lowering may select the
+producer feature on the wire to obtain its dynamic material set.
+That transport choice must not turn the authored ordinary pattern
+into a selected applied-feature repetition. Retain the existing
+neutral serialization and lineage; verify them explicitly before
+and after planning. No backend IDs may be written to the model.
+
+### Concrete reconciliation defect and next implementation
+
+The independent #1027 BodyExecution.operands currently checks
+that all historical names are present in the live handle set. It
+can incorrectly resolve an obsolete result after the same names
+are retained by or recreated in a later result. This is precisely
+the lifetime defect corrected for scalar operands by #1028.
+Do not carry that set-subset predicate into the integrated candidate.
+After #1028 is merged and its permanent evidence verified, resolve
+the complete ordered nonempty material result only when every
+handle is still owned by the requested result index. Reject None,
+empty, missing, transferred and partially consumed results. Feature
+history remains independently available. An empty material result
+may be valid as a model root but is not a nonempty operand.
+
+Keep the implementation in the existing generic ledger. The
+adapter owns which operation demands a complete result and how
+the producer feature is bound. Do not copy the ledger into the
+adapter or add another live-handle registry.
+
+The draft currently derives target_demand from PatternCommand and
+retains a terminal_pattern result role. These are bounded adapter
+implementation choices, not a general neutral taxonomy. When a
+second independent set consumer is implemented, review explicit
+operand demand in the typed plan separately from result kind and
+observed cardinality. A pattern with count one does not become an
+authored scalar receiver. Never use a backend feature ID to infer
+authored selection. Do not add a public group or selector class
+until a reviewed caller requires it.
+
+The current rectangular-to-circular restrictions (outer literal
+count 2, full turn, positive Z, start alignment, no suppression,
+root scope) are an evidence envelope only. Do not propagate this
+list into IR or frontend. Keep unsupported combinations rejected
+until measured; extend by demonstrated capability families, not
+consumer model exceptions. In particular do not remove the scalar
+terminal guard merely because the currently observed set has one
+member. Named-member selection and arbitrary occurrence paths have
+separate demonstrated engine limitations; no name repair or free
+placement fallback is acceptable.
+
+### Ordered acceptance checklist after owner integration
+
+| Check | Expected outcome |
+| --- | --- |
+| Whole set transferred with identical handles | Old operand rejected; new ordered operand resolves; both feature histories remain accessible |
+| Whole set removed and names later recreated | Old operand rejected; new result resolves |
+| Partial loss followed by recreation of the missing name | Old complete operand remains rejected |
+| Empty versus no-material result, including one-member pattern | Both nonempty operand refusals; one-member set remains semantically a set for adapter eligibility |
+| Failed transition, independent owner using the same display names | No partial ledger mutation or cross-owner resolution |
+| Ordinary pattern lowered via a producer feature | Neutral source remains ordinary; serialization unchanged; exact producer selected in command plan |
+| Unsupported set operation | Explicit translation diagnostic before geometry commands; no scalar or snapshot-name fallback |
+| Public and direct IR construction of supported case | Same intent and exact geometry oracle, including count-one, count growth/shrink, pitch, orientation, sentinel and saved edits |
+| Architecture and other adapters | Existing import rules unchanged; shared-core tests with opaque handles; existing Mitcad source tests, no claim of unmeasured geometric support |
+
+First reconcile and verify the shared lifetime contract, then
+replay existing measured complete-set cases and review scope
+before a normal Ready gate. Do not promote the narrow prototype
+as a complete P3 implementation. Further P3c/P3d product work
+follows the established dependency order. S161 remains the
+accepted baseline; S162 remains parked.
+
+No product source, public contract, acceptance criteria or
+accepted snapshot has been changed by this review.
