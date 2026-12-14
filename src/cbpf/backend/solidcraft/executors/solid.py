@@ -23,12 +23,12 @@ from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
+from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetHemCommand,
     SheetPerforateCommand,
 )
-from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.configuration import ConfigurationCommand
