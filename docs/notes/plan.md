@@ -22,7 +22,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S165 | P3e — Editable complete material partition | Accepted; permanent evidence and exact archive verified |
 | S166 | P3f — Fixed-point positive scalar Scale | Accepted; permanent evidence and exact archive verified |
 | S167 | P3f — Ordered scalar Scale and rigid transform composition | Accepted; permanent evidence and exact archive verified |
-| S168 | P3f — Scale of stable analytic primitives | Candidate; qualification pending (#1062) |
+| S168 | P3f — Scale of stable analytic primitives | Accepted; permanent evidence and exact archive verified |
 | Subsequent steps | Oriented side retention/selection, associative Scale pivots and other composition | Research and approved target; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
@@ -43,10 +43,15 @@ record accepted fixed-point Scale, permanent 49350892898, evidence
 9fae918a and exact snapshot 492a0b16. [Change 0436](../dhf/changes/0436-scale-transform-composition.md) and
 [S167 review](../dhf/history/reviews/step0167-scale-transform-composition.md)
 record accepted ordered Scale/Move/Rotate, permanent 49367910431,
-evidence e9fdbc71 and exact snapshot 9f9ccef8. Curved-source research
-#1059 passed sixteen measured cases; next bounded same-signature
-extension is stable analytic primitives. Associative pivot and dynamic
-side selection remain separate contracts. Preserve the earlier cylinder-grid work
+evidence e9fdbc71 and exact snapshot 9f9ccef8.
+[Change 0437](../dhf/changes/0437-primitive-scale.md) and the
+[S168 review](../dhf/history/reviews/step0168-primitive-scale.md)
+record the accepted five analytic primitive sources, permanent 49375899140,
+evidence 4ade6496 and exact snapshot d6a720b2. Independent associative
+pivot research #1064–#1066 passed thirteen measured cases, including
+exact owner-qualified corners after affine history and asymmetric bounds
+centre followed by authored-origin rotation. The public point-only pivot
+contract requires review (#1048); dynamic side selection remains separate. Preserve the earlier cylinder-grid work
 (Change 0430 / #1024) on its branch without an assigned step number.
 It may receive a new number when the general architecture permits it.
 No historical snapshot or tag is rewritten.
