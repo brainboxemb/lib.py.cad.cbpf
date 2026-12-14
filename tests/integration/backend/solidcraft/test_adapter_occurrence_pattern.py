@@ -8,7 +8,9 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
 
-@pytest.mark.verifies("VER-OCCURRENCE-PATTERN-REPLAY", id="TEST-OCCURRENCE-PATTERN-REPLAY")
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-PATTERN-REPLAY", id="TEST-OCCURRENCE-PATTERN-REPLAY"
+)
 @pytest.mark.parametrize("axis", [0, 1, 2, 3, 4])
 @pytest.mark.parametrize("sign", [1, -1])
 @pytest.mark.parametrize("initial_count", [1, 2])
@@ -59,7 +61,9 @@ def test_root_occurrence_row_in_parent_axes(
         "count_n": initial_count,
         "pitch_mm": 15,
     }
-    component = seed = sibling_id = other_component = other_id = feature = feature_name = None
+    component = seed = sibling_id = other_component = other_id = feature = (
+        feature_name
+    ) = None
 
     def inventory(backend):
         entries = native_query(backend, "component.list", {})["components"]
@@ -150,7 +154,11 @@ def test_root_occurrence_row_in_parent_axes(
             "name"
         ]
         assert feature_name and feature in result.created_features
-        assert (pattern.component, pattern.source, pattern.parent) == (component, seed, 0)
+        assert (pattern.component, pattern.source, pattern.parent) == (
+            component,
+            seed,
+            0,
+        )
         after = verify(backend)
         added = pattern.generated_occurrences
         assert len(added) == len(set(added)) == initial_count - 1
@@ -193,7 +201,9 @@ def test_root_occurrence_row_in_parent_axes(
             verify(backend)
 
 
-@pytest.mark.verifies("VER-OCCURRENCE-PATTERN-REPLAY", id="TEST-OCCURRENCE-PATTERN-ASSEMBLY")
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-PATTERN-REPLAY", id="TEST-OCCURRENCE-PATTERN-ASSEMBLY"
+)
 @pytest.mark.parametrize("initial_count", [1, 2])
 def test_root_subassembly_pattern_preserves_nested_definitions(
     initial_count, native_case, native_session, native_query
@@ -343,7 +353,9 @@ def test_root_subassembly_pattern_preserves_nested_definitions(
             verify(backend)
 
 
-@pytest.mark.verifies("VER-OCCURRENCE-PATTERN-REPLAY", id="TEST-OCCURRENCE-PATTERN-IDENTITY")
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-PATTERN-REPLAY", id="TEST-OCCURRENCE-PATTERN-IDENTITY"
+)
 def test_root_pattern_retained_member_identity(
     native_case, native_session, native_query
 ):
@@ -436,7 +448,11 @@ def test_root_pattern_retained_member_identity(
             "name"
         ]
         assert feature_name and feature in result.created_features
-        assert (pattern.component, pattern.source, pattern.parent) == (component, seed, 0)
+        assert (pattern.component, pattern.source, pattern.parent) == (
+            component,
+            seed,
+            0,
+        )
         previous = verify(backend)
         assert set(pattern.generated_occurrences) == set(previous) - {seed}
         backend.save(design)

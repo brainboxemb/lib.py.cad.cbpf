@@ -7,7 +7,9 @@ from cbpf.frontend.authoring import collect_roots
 from cbpf.ir import ModelIR, OccurrencePatternIR
 
 
-@pytest.mark.verifies("VER-OCCURRENCE-PATTERN-INTENT", id="TEST-OCCURRENCE-PATTERN-INTENT")
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-PATTERN-INTENT", id="TEST-OCCURRENCE-PATTERN-INTENT"
+)
 def test_terminal_pattern_preserves_source_and_parameters():
     """Given: A completed root component and editable count and pitch.
     When: Author a linear occurrence pattern.

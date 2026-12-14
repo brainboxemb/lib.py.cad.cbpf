@@ -46,7 +46,10 @@ def test_pattern_plan_and_exact_wire_binding():
 
 
 def _snapshots():
-    source = {"id": 7, "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]}
+    source = {
+        "id": 7,
+        "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
+    }
     before = {
         "components": [
             {"id": 0, "bodies": ["Sentinel"], "children": [{"id": 7}]},
@@ -68,7 +71,9 @@ def _snapshots():
     return before, after
 
 
-@pytest.mark.verifies("VER-OCCURRENCE-PATTERN-EFFECTS", id="TEST-OCCURRENCE-PATTERN-EFFECTS")
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-PATTERN-EFFECTS", id="TEST-OCCURRENCE-PATTERN-EFFECTS"
+)
 @pytest.mark.parametrize("count", [1, 2])
 def test_exact_pattern_effects(count):
     """Given: An observed root source and managed feature.
@@ -95,7 +100,8 @@ def test_exact_pattern_effects(count):
 
 
 @pytest.mark.parametrize(
-    "defect", ["missing-feature", "duplicate", "foreign", "body", "root", "pose", "warning"]
+    "defect",
+    ["missing-feature", "duplicate", "foreign", "body", "root", "pose", "warning"],
 )
 def test_reject_inconsistent_pattern_effects(defect):
     before, after = _snapshots()

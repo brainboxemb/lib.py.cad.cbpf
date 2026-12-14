@@ -5,14 +5,18 @@ from pathlib import Path
 import pytest
 
 
-@pytest.mark.verifies("VER-OCCURRENCE-PATTERN-PUBLIC", id="TEST-OCCURRENCE-PATTERN-PUBLIC")
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-PATTERN-PUBLIC", id="TEST-OCCURRENCE-PATTERN-PUBLIC"
+)
 def test_public_component_row_example(native_case, forge_session):
     """Given: The public three-occurrence example.
     When: Compile and execute it through Forge.
     Then: Measure three closed solids and one shared definition.
     """
     output, command = native_case("public_occurrence_pattern")
-    example = Path(__file__).resolve().parents[3] / "examples/occurrence_pattern/model.py"
+    example = (
+        Path(__file__).resolve().parents[3] / "examples/occurrence_pattern/model.py"
+    )
     with forge_session(output, command) as (forge, backend):
         model = forge.load_file_model(example)
         authored = model.to_dict()

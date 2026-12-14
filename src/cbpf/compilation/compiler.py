@@ -164,7 +164,10 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         pattern_intent = model.to_ir()
         if any(
             isinstance(obj, JointIR)
-            and (obj.parent is pattern_intent.source or obj.child is pattern_intent.source)
+            and (
+                obj.parent is pattern_intent.source
+                or obj.child is pattern_intent.source
+            )
             for obj in roots.values()
         ):
             raise ForgeError(
@@ -182,7 +185,10 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             for obj in roots.values()
             if isinstance(obj, Component) and obj.to_ir() is pattern_intent.source
         )
-        result = ModelIR((pattern_intent.source, *pattern_actions, pattern_intent), drawings=_drawings(sources))
+        result = ModelIR(
+            (pattern_intent.source, *pattern_actions, pattern_intent),
+            drawings=_drawings(sources),
+        )
         _validate_edit_scope(result, loaded)
         if logger is not None:
             loaded.report_parameters(result, logger)

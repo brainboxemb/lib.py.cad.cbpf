@@ -19,7 +19,9 @@ Box(2, 2, 2, name="Sentinel").move(x=100)
 """
 
 
-@pytest.mark.verifies("VER-OCCURRENCE-PATTERN-SOURCE", id="TEST-OCCURRENCE-PATTERN-SOURCE")
+@pytest.mark.verifies(
+    "VER-OCCURRENCE-PATTERN-SOURCE", id="TEST-OCCURRENCE-PATTERN-SOURCE"
+)
 def test_implicit_and_explicit_pattern_selection():
     """Given: A placed component pattern and an independent solid.
     When: Compile implicitly and select either the source or producer.
