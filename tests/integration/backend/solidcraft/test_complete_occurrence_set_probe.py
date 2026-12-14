@@ -7,14 +7,15 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
 
+@pytest.mark.parametrize("initial_count", [1, 2])
 def test_complete_occurrence_set_follows_producer_across_saved_edits(
-    native_case, native_session, native_query
+    initial_count, native_case, native_session, native_query
 ):
     """Given: A rectangular pattern of two independent component definitions.
     When: Circularly repeat the complete occurrence feature and edit its source.
     Then: Retain every current placement, shared geometry and exact definition.
     """
-    output, command = native_case("complete_occurrence_set_replay")
+    output, command = native_case(f"complete_occurrence_set_replay_{initial_count}")
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(4), "mm")
     a = ComponentIR(
@@ -32,8 +33,8 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
     sentinel = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
     model = ModelIR((sentinel, a, b))
     values = {
-        "nx_count": 2,
-        "ny_count": 2,
+        "nx_count": initial_count,
+        "ny_count": initial_count,
         "pitch_x_mm": 12,
         "pitch_y_mm": 10,
         "height_mm": 4,
@@ -120,7 +121,8 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
                 "name": "RectComp",
             },
         )
-        assert len(rect["occurrences"]) == 6 and type(rect["feature"]) is int
+        assert len(rect["occurrences"]) == 2 * (initial_count**2 - 1)
+        assert type(rect.get("feature")) is int, rect
         circ = native_query(
             backend,
             "solid.pattern.circular",
@@ -132,7 +134,8 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
                 "name": "CircComp",
             },
         )
-        assert len(circ["occurrences"]) == 8 and type(circ["feature"]) is int
+        assert len(circ["occurrences"]) == 2 * initial_count**2
+        assert type(circ.get("feature")) is int, circ
         assert rect["feature"] != circ["feature"]
         features = {"RectComp": rect["feature"], "CircComp": circ["feature"]}
         verify(backend)
