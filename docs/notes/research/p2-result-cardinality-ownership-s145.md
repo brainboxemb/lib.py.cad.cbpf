@@ -1960,3 +1960,32 @@ claimed to pass on a multi-participant CBPF implementation.
 The independent geometry tests on #1026 remain the external oracle
 for volume, bounds, saved replay and unrelated-body preservation;
 a syntactically valid response is not itself proof of correct geometry.
+
+
+### All selected bodies initially miss the cutter
+
+Research #1026 at `2471484c8fb755381792038d4b5574a801af2310`,
+[run 49234255962](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49234255962)
+passed the independent no-initial-contact case. Two explicitly selected
+5 x 5 x 10 mm bodies initially lie outside the cutter; only an unselected
+sentinel intersects it. The cut is saved with both selected bodies
+unchanged. An upstream shared Move then brings both selected bodies
+into contact, changes their overlap and cut depth, moves them away
+and back. The exact volumes, bounds, sentinel inventory and feature
+identity pass through saved reopening after each edit.
+
+The valid initial result is two unchanged selected bodies, not an
+empty material result and not a no-material operation. This supports
+the proposed ownership transfer of all explicitly selected bodies
+regardless of changed_bodies. It does not broaden dynamic set or
+member support. The earlier formatting-only failure was corrected
+without changing assertions.
+
+### Checkpoint
+
+Three new research files cover five measured cases: four pass and
+the two-dimensional named-member downstream cut fails on the wrong
+station geometry. All retained older research oracles remain unchanged.
+No accepted test inventory, product code, active milestone, public
+API, or candidate #1028/#1027 was modified in this iteration.
+The owner merge of #1028 remains the next product integration gate.
