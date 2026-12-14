@@ -5,6 +5,7 @@ import math
 import pytest
 
 from cbpf.backend.solidcraft.edges import (
+    adjacent_faces,
     generated_faces,
     select_edges,
     select_operation_edges,
@@ -116,8 +117,20 @@ def test_dogbone_operation_edges_replay(
             Edges.from_operation("Pocket"), created, edges, faces
         )
         parallel = set(select_edges(Edges.parallel(Axis.Z), edges, faces))
-        selected = tuple(index for index in candidates if index in parallel)
-        assert len(selected) == corners
+        axial = tuple(index for index in candidates if index in parallel)
+        assert len(axial) == 4
+        # Open grooves also expose two axial edges at the outer stock face.
+        # For this rectangular cut, require both adjacent faces to originate
+        # from the cut; do not infer general concavity from face provenance.
+        observed = {edge["index"]: edge for edge in edges}
+        face_names = {face["name"] for face in faces}
+        selected = []
+        for index in axial:
+            pair = adjacent_faces(observed[index]["name"], face_names)
+            assert pair is not None and len(pair) == 2
+            if pair <= created:
+                selected.append(index)
+        assert len(selected) == corners, (axial, selected, created, observed)
         result = native_query(
             backend,
             "solid.dogbone",
