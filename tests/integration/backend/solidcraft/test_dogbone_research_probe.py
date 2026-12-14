@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
 
 
 @pytest.mark.parametrize(
@@ -336,3 +336,183 @@ def test_dogbone_openings_follow_cut_edges(
             assert floor.volume_mm3 == pytest.approx(4800)
             assert floor.minimum == pytest.approx((0, 0, 0))
             assert floor.maximum == pytest.approx((40, 30, 4))
+
+
+@pytest.mark.parametrize("side", ["longer", "shorter"])
+def test_t_bone_shared_definition_and_rotated_occurrences(
+    side, native_case, native_session, native_query
+):
+    """Given: A plate definition and a separate witness.
+    When: Author corner reliefs before placing two linked occurrences.
+    Then: Shared geometry and local wall selection survive saved edits and poses.
+    """
+    output, command = native_case(f"t_bone_linked_{side}")
+    design = output / "model.sc"
+    plate = ShapeIR(
+        BoxIR(40, 30, 10), position=(20, 15, 0), anchor="bottom", name="Plate"
+    )
+    part = ComponentIR("Part", (plate,))
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((witness, part))
+    values = {"pocket_width": 20, "bit_diameter": 3}
+    component = first = second = feature = body_name = None
+
+    def station(x, y, positive):
+        return (100 - y, 10 + x) if positive else (200 + y, 20 - x)
+
+    def verify(backend):
+        width, diameter = (values[key] for key in ("pocket_width", "bit_diameter"))
+        radius = diameter / 2
+        volume = 12000 - width * 14 * 6 - 4 * (math.pi * radius**2 / 2) * 6
+        expected = [
+            ((49, -1, 0), (51, 1, 2), 8),
+            ((70, 10, 0), (100, 50, 10), volume),
+            ((200, -20, 0), (230, 20, 10), volume),
+        ]
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, vol) in zip(measured, expected, strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(vol, rel=1e-7)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, component}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        definition = nodes[component]
+        assert definition["parent"] == 0 and definition["bodies"] == [body_name]
+        occurrences = {item["id"]: item for item in definition["occurrences"]}
+        assert set(occurrences) == {first, second}
+        assert {item["id"] for item in nodes[0]["children"]} == set(occurrences)
+        for identity, sign, translation in (
+            (first, 1, (100, 10, 0)),
+            (second, -1, (200, 20, 0)),
+        ):
+            transform = occurrences[identity]["transform"]
+            assert transform[0][:3] == pytest.approx((0, sign, 0), abs=1e-6)
+            assert transform[1][:3] == pytest.approx((-sign, 0, 0), abs=1e-6)
+            assert transform[2][:3] == pytest.approx((0, 0, 1), abs=1e-6)
+            assert transform[3][:3] == pytest.approx(translation, abs=1e-6)
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "Reliefs"
+        )
+        x_wall = (width > 14) == (side == "longer")
+        local = [(10 + width / 2, 15, 4), (2, 2, 10)]
+        for x, y, sx, sy in (
+            (10, 8, 1, 1),
+            (10 + width, 8, -1, 1),
+            (10 + width, 22, -1, -1),
+            (10, 22, 1, -1),
+        ):
+            local.extend(
+                (
+                    (x + sx * radius, y - sy * radius / 3, 4 if x_wall else 10),
+                    (x - sx * radius / 3, y + sy * radius, 10 if x_wall else 4),
+                )
+            )
+        points = [
+            (*station(x, y, positive), z)
+            for positive in (True, False)
+            for x, y, z in local
+        ]
+        picks = native_query(
+            backend,
+            "view.pick",
+            {
+                "clouds": False,
+                "rays": [
+                    {"origin": [x, y, 20], "dir": [0, 0, -1]} for x, y, _ in points
+                ],
+            },
+        )
+        assert picks["frame"] == "rays" and not picks.get("warnings")
+        assert len(picks["hits"]) == len(points)
+        for hit, point in zip(picks["hits"], points, strict=True):
+            assert hit["point"] == pytest.approx(point, abs=1e-5)
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (definition,) = result.created_components
+        component, first = definition.component, definition.occurrence
+        (body_name,) = definition.bodies
+        native_query(backend, "component.activate", {"component": component})
+        for key, value in values.items():
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": value, "unit": "mm"},
+            )
+        native_query(
+            backend,
+            "solid.box",
+            {
+                "length": "pocket_width",
+                "width": 14,
+                "height": 7,
+                "corner": [10, 8, 4],
+                "operation": "cut",
+                "targets": [body_name],
+            },
+        )
+        reply = native_query(
+            backend,
+            "solid.dogbone",
+            {
+                "body": body_name,
+                "faces": [[20, 15, 4]],
+                "diameter": "bit_diameter",
+                "style": "t_bone",
+                "side": side,
+                "name": "Reliefs",
+            },
+        )
+        feature = reply["feature"]
+        assert type(feature) is int
+        assert reply["relieved"] == 4 and reply["skipped"] == []
+        assert reply["changed_bodies"] == [body_name]
+        assert not reply.get("created_bodies") and not reply.get("removed_bodies")
+        native_query(backend, "component.activate", {"component": 0})
+        copy = native_query(backend, "occurrence.copy", {"occurrence": first})
+        second = copy["occurrence"]
+        assert copy["component"] == component and second != first
+        for identity, matrix in (
+            (first, [[0, -1, 0, 100], [1, 0, 0, 10], [0, 0, 1, 0], [0, 0, 0, 1]]),
+            (second, [[0, 1, 0, 200], [-1, 0, 0, 20], [0, 0, 1, 0], [0, 0, 0, 1]]),
+        ):
+            native_query(
+                backend,
+                "occurrence.move",
+                {
+                    "occurrence": identity,
+                    "capture": True,
+                    "move_grounded": True,
+                    "to_matrix": matrix,
+                },
+            )
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("bit_diameter", 4.5),
+            ("pocket_width", 12),
+            ("bit_diameter", 2),
+            ("pocket_width", 20),
+            ("bit_diameter", 3),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
