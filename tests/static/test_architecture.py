@@ -237,6 +237,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/mitcad/plan.py": {
             "dataclasses",
+            "cbpf.ir.component",
             "cbpf.ir.model",
             "cbpf.ir.parameter",
             "cbpf.ir.primitives3d",
