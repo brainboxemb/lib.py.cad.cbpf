@@ -7,7 +7,7 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.scalar import LiteralIR, ScalarIR
-from cbpf.ir.shape import Depth, EdgeModifierIR, HoleIR, ScaleIR, ShapeIR, SplitIR
+from cbpf.ir.shape import Depth, EdgeModifierIR, HoleIR, ShapeIR, SplitIR, has_scale_history
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Faces
 
@@ -35,7 +35,7 @@ class Plan:
                 raise unsupported("Only literal millimeter parameters are qualified.")
         shapes = []
         shape = model.objects[0]
-        if isinstance(shape.geometry, ScaleIR):
+        if has_scale_history(shape):
             raise unsupported("Material scale requires a supported backend.")
         if isinstance(shape.geometry, SplitIR):
             raise unsupported("Material partition requires a supported backend.")
