@@ -1,5 +1,7 @@
 """Measure an editable plane partition and its exact material inventory."""
 
+import math
+
 import pytest
 
 from cbpf.ir import (
@@ -125,8 +127,16 @@ def test_partition_concave_changes_cardinality(native_case, native_session, nati
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(8), "mm")
-    points = ((0, -6), (20, -6), (20, -2), (5, -2),
-              (5, 2), (20, 2), (20, 6), (0, 6))
+    points = (
+        (0, -6),
+        (20, -6),
+        (20, -2),
+        (5, -2),
+        (5, 2),
+        (20, 2),
+        (20, 6),
+        (0, 6),
+    )
     contour = ContourIR(
         tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(f"s{i}") for i in range(len(points))),
@@ -136,9 +146,8 @@ def test_partition_concave_changes_cardinality(native_case, native_session, nati
         name="Stock",
     )
     witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    model = ModelIR(
-        (witness, ShapeIR(SplitIR(stock, ConstructionPlaneIR(Plane.YZ, (section, 0, 0)))))
-    )
+    root = ShapeIR(SplitIR(stock, ConstructionPlaneIR(Plane.YZ, (section, 0, 0))))
+    model = ModelIR((witness, root))
     values = {"height_mm": 6, "section_mm": 8}
 
     def verify(backend):
@@ -298,6 +307,119 @@ def test_partition_linked_definition_before_placement(
             ("section_mm", 2),
             ("height_mm", 6),
             ("offset_mm", 100),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+                == feature_name
+            )
+
+
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-OBLIQUE"
+)
+def test_partition_editable_angle(native_case, native_session, native_query):
+    """Given: A rectangular stock and an editable angled plane.
+    When: Change angle, origin and height in the saved document.
+    Then: Measure both exact half-space volumes and bounds after reopening.
+    """
+    output, command = native_case("split_angled_adapter")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    section = ParameterIR("section_mm", LiteralIR(2), "mm")
+    angle = ParameterIR("angle_deg", LiteralIR(30), "deg")
+    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    model = ModelIR((witness, ShapeIR(SplitIR(stock, plane))))
+    values = {"height_mm": 6, "section_mm": 2, "angle_deg": 30}
+
+    def expected(side):
+        theta = math.radians(values["angle_deg"])
+        nx, ny = math.cos(theta), math.sin(theta)
+        x, h = values["section_mm"], values["height_mm"]
+        corners = [(-10, -4), (10, -4), (10, 4), (-10, 4)]
+        polygon = []
+        for a, b in zip(corners, corners[1:] + corners[:1], strict=True):
+            da = side * (nx * (a[0] - x) + ny * a[1])
+            db = side * (nx * (b[0] - x) + ny * b[1])
+            if da >= 0:
+                polygon.append(a)
+            if (da < 0 < db) or (db < 0 < da):
+                fraction = da / (da - db)
+                polygon.append(
+                    tuple(u + fraction * (v - u) for u, v in zip(a, b, strict=True))
+                )
+        assert len(polygon) >= 3
+        area = (
+            abs(
+                sum(
+                    a[0] * b[1] - a[1] * b[0]
+                    for a, b in zip(polygon, polygon[1:] + polygon[:1], strict=True)
+                )
+            )
+            / 2
+        )
+        xs, ys = zip(*polygon, strict=True)
+        return (min(xs), min(ys), 0), (max(xs), max(ys), h), area * h
+
+    def verify(backend):
+        measured = {body.name: body for body in backend.measure()}
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1
+        assert set(nodes[0]["bodies"]) == set(measured)
+        witness_body = measured.pop("Sentinel")
+        assert witness_body.closed and witness_body.volume_mm3 == pytest.approx(8)
+        assert witness_body.minimum == pytest.approx((49, -1, 0))
+        assert witness_body.maximum == pytest.approx((51, 1, 2))
+        assert len(measured) == 2
+        # Match measured geometry without assuming which engine identity is a side.
+        for lo, hi, volume in (expected(-1), expected(1)):
+            matches = [
+                body
+                for body in measured.values()
+                if body.minimum == pytest.approx(lo, abs=1e-5)
+                and body.maximum == pytest.approx(hi, abs=1e-5)
+                and body.volume_mm3 == pytest.approx(volume)
+            ]
+            (body,) = matches
+            assert body.closed
+        assert sum(body.volume_mm3 for body in measured.values()) == pytest.approx(
+            160 * values["height_mm"]
+        )
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        assert len(result.created_bodies) == 3
+        feature = result.created_features[-1]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("angle_deg", 60),
+            ("section_mm", -1),
+            ("height_mm", 9),
+            ("angle_deg", -45),
+            ("angle_deg", 90),
+            ("angle_deg", 135),
+            ("section_mm", 2),
+            ("height_mm", 6),
+            ("angle_deg", 30),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
