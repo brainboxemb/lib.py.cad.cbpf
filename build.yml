@@ -1,4 +1,7 @@
 schema: 1
-branch: issue/483-s161-symbolic-pattern-tool
-steps: [step0161]
-layers: [static, unit, docs, integration, backend]
+branch: issue/947-s165-followup-probes
+steps: [step0165]
+layers: [static, backend]
+library_tests:
+  - integration/backend/solidcraft/test_split_keep_followup.py
+  - integration/backend/solidcraft/test_dogbone_subset_followup.py
