@@ -1365,3 +1365,49 @@ not authorize component-local set consumption.
 The candidate remains draft; S161 stays active, S162 parked.
 No general lifetime implementation, new step or production Forge
 change has been made.
+
+
+### Concrete review boundary for the internal lifetime change
+
+A proposed minimal representation is the existing ordered operation
+history plus a replacement for its live-handle set:
+
+- `_results[index]`: an ordered tuple of handles for a material result,
+  including an explicitly valid empty tuple, or None for a planned
+  no-material-result command.
+- `_live[handle]`: the index that currently owns the observed handle.
+  Expose the existing immutable live-handle view from the mapping keys.
+- `_features[index]`: retain the existing independent feature-history
+  binding.
+
+The data structure is internal to the owner-local execution ledger,
+not a new public shape, persistent body ID or second execution registry.
+The adapter supplies the no-result classification from the existing
+planned result role, rather than inferring it from a zero body count.
+
+For a validated transition at index i, first check the complete
+observed and consumed tuples for duplicates, missing consumed handles
+and collisions with unrelated current results. Retire the consumed
+handles and assign every observed handle to i only after all checks
+succeed. A retained physical name therefore gets a new result owner.
+A copy or mirror that does not consume its source leaves that source's
+mapping unchanged. Partial physical consumption makes the earlier
+complete tuple unavailable; the initial material scope must still
+refuse partial authored source selection in planning. No silent
+filtering or implicit remainder root.
+
+Resolve an operand only if its earlier index exists, has the required
+material result/cardinality, and every selected handle still maps to
+that exact index. Resolve a final root only if it exists, is a material
+result, has not been listed twice, and every member is current at its
+index. The resulting union must account for the complete live inventory.
+An explicitly empty result can be a root; a no-result command cannot.
+Historical feature lookups do not consult the material ownership mapping.
+
+This is a proposed reviewable algorithm, not an implementation.
+The acceptance decision must specify whether the internal lifetime
+change precedes or is included in the first bounded complete-set
+milestone. Do not silently add it to the green candidate, since its
+scalar semantics and removal classification must be reviewed together
+with the existing dependency paths above. Preserve the active S161
+marker and the parked S162 branch.
