@@ -197,7 +197,13 @@ def test_independent_assembly_clone_preserves_internal_sharing(
             assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
 
         current = nodes(backend)
-        assert set(current) == {0, source_parent, source_child, clone_parent, clone_child}
+        assert set(current) == {
+            0,
+            source_parent,
+            source_child,
+            clone_parent,
+            clone_child,
+        }
         assert not current[0]["bodies"]
         assert {item["id"] for item in current[0]["children"]} == {
             source_root,
@@ -262,9 +268,7 @@ def test_independent_assembly_clone_preserves_internal_sharing(
         clone_root = copied["occurrence"]
         current = nodes(backend)
         (clone_child,) = (
-            entry["id"]
-            for entry in current.values()
-            if entry["parent"] == clone_parent
+            entry["id"] for entry in current.values() if entry["parent"] == clone_parent
         )
         clone_ids = {item["id"] for item in current[clone_child]["occurrences"]}
         (clone_feature_name,) = current[clone_child]["features"]
