@@ -8,6 +8,7 @@ from cbpf.ir import BoxIR, ConeIR, CylinderIR, ModelIR, ShapeIR, SphereIR, Torus
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.shared.geometry import Axis, Vector
 
 
 @pytest.mark.parametrize("kind", ["cylinder", "sphere", "frustum", "torus"])
@@ -259,6 +260,122 @@ def test_curved_scale_with_oblique_rotations(
             ("factor_n", 0.75),
             ("size_mm", 4),
             ("last_deg", -20),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+@pytest.mark.parametrize("kind", ["cylinder", "cone", "frustum"])
+@pytest.mark.parametrize("diagonal", [False, True])
+@pytest.mark.parametrize("uniform", [True, False])
+@pytest.mark.verifies("VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY", id="TEST-PRIMITIVE-SCALE-ANCHOR")
+def test_oriented_primitive_scale_preserves_bounds_anchor(
+    kind, diagonal, uniform, native_case, native_session, native_query
+):
+    """Given: A directly oriented, non-centre anchored axial primitive.
+    When: Apply scale and edit source dimensions, displacement and factor.
+    Then: Preserve the exact authored bounds anchor before the affine scale.
+    """
+    output, command = native_case(f"primitive_scale_anchor_{kind}_{diagonal}_{uniform}")
+    design = output / "model.sc"
+    size = ParameterIR("size_mm", LiteralIR(6), "mm")
+    height = ParameterIR("height_mm", LiteralIR(8), "mm")
+    position = ParameterIR("position_mm", LiteralIR(10), "mm")
+    factor = ParameterIR("factor_n", LiteralIR(1.5), "")
+    axis = Vector(1, -2, 3) if diagonal else Axis.X
+    geometry = (
+        CylinderIR(size, height, axis)
+        if kind == "cylinder"
+        else ConeIR(size, height, 0 if kind == "cone" else 2, axis)
+    )
+    source = ShapeIR(
+        geometry, position=(0, 3, 0), anchor="back_top_left", name="Stock"
+    )
+    moved = ShapeIR(BodyMoveIR(source, (position, 0, 0)), name="Stock")
+    pivot = (2, -1, 1)
+    result_shape = ShapeIR(
+        ScaleIR(moved, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    model = ModelIR((witness, result_shape))
+    values = {"size_mm": 6, "height_mm": 8, "position_mm": 10, "factor_n": 1.5}
+    unit = (1 / math.sqrt(14), -2 / math.sqrt(14), 3 / math.sqrt(14)) if diagonal else (1, 0, 0)
+
+    def verify(backend):
+        d, h, x, f = (
+            values[key] for key in ("size_mm", "height_mm", "position_mm", "factor_n")
+        )
+        r0 = d / 2
+        r1 = r0 if kind == "cylinder" else 0 if kind == "cone" else 1
+        half = []
+        for n in unit:
+            radial = math.sqrt(max(0, 1 - n * n))
+            low = min(-r0 * radial, h * n - r1 * radial)
+            high = max(r0 * radial, h * n + r1 * radial)
+            half.append((high - low) / 2)
+        center = (x + half[0], 3 - half[1], -half[2])
+        factors = (f, f, f) if uniform else (f, 0.5, 2)
+
+        def bound(sign):
+            return tuple(
+                o + k * (p + sign * extent - o)
+                for o, k, p, extent in zip(pivot, factors, center, half, strict=True)
+            )
+
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", "Sentinel"}
+        body = measured["Stock"]
+        assert body.closed
+        assert body.minimum == pytest.approx(bound(-1), abs=1e-5)
+        assert body.maximum == pytest.approx(bound(1), abs=1e-5)
+        expected = math.pi * h * (r0 * r0 + r0 * r1 + r1 * r1) / 3
+        assert body.volume_mm3 == pytest.approx(expected * math.prod(factors), rel=1e-6)
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((69, -1, 0))
+        assert sentinel.maximum == pytest.approx((71, 1, 2))
+        row = native_query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == feature_name
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {"Stock", "Sentinel"}
+        wire = [item.to_dict() for item in backend.last_commands]
+        (args,) = [row["params"] for row in wire if row["command"] == "solid.scale"]
+        expected = {"factor": "factor_n"} if uniform else {"factors": ["factor_n", 0.5, 2]}
+        assert args == {"bodies": ["Stock"], "origin": list(pivot), **expected}
+        feature = result.created_features[-1]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+        assert feature_name
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("size_mm", 8),
+            ("height_mm", 10),
+            ("position_mm", 15),
+            ("factor_n", 2),
+            ("size_mm", 4),
+            ("factor_n", 0.75),
+            ("height_mm", 8),
+            ("size_mm", 6),
+            ("position_mm", 10),
+            ("factor_n", 1.5),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
