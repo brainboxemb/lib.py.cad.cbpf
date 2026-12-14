@@ -243,3 +243,21 @@ verifications:
     criteria:
       - Two closed 200 mm³ bodies remain, centered at X -10 and 10 mm, with XY sizes of 5 mm and Z bounds from 2 to 10 mm.
       - One explicit finite extrusion cut binds exactly the two bodies; no Combine or independent cutting body is produced.
+  - id: VER-SHAPE-JOINT-CUT-UNSUPPORTED-BACKEND
+    verifies: [SPEC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Plan the valid neutral operation with the MitCAD adapter.
+    criteria:
+      - Refuse unsupported operation without selecting a scalar receiver or changing neutral serialization.
+  - id: VER-SHAPE-JOINT-CUT-LINKED-IR
+    verifies: [SPEC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Validate a joint-cut definition and two linked occurrences, then request a scalar occurrence datum.
+    criteria:
+      - Retain one material definition and exact linked source identities; refuse a single-body datum for the joint result.
+  - id: VER-SC-SHAPE-JOINT-CUT-EXTERNAL-REFERENCE
+    verifies: [SPEC-SHAPE-JOINT-CUT, BKS-SC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Plan a separate sketch extrusion referencing a face of a consumed joint operand.
+    criteria:
+      - Refuse the unresolved external dependency before any CAD commands.

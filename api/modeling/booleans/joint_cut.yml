@@ -9,7 +9,7 @@ description: |
 
   **Result.** The operation returns one Shape representing the remaining material of all selected shapes. A selected body may split, remain unchanged or disappear completely. Subsequent valid saved parameter edits may restore material. The result is terminal, even when only one body remains: it cannot be used for further geometry, single-body references, naming, configuration or presentation. Edit the existing model parameters in the saved SolidCraft model.
 
-  **Limitations.** No prior split or pattern target, individual member selection, cross-owner cut, attached or through-all tool, taper, sketch pattern, projected geometry, explicit region selection, or annotated component is supported. Use ordinary subtraction (-) for a single receiving shape. MitCAD execution is not supported.
+  **Limitations.** No prior split or pattern target, individual member selection, cross-owner cut, or annotated component is supported. Target material, appearance and feature metadata are excluded. The tool cannot have a name, feature metadata, material, appearance, attached face, through-all extent or taper. Sketch offset, origin, rotation, dimensions, patterns, projected geometry and explicit region selection are excluded. Use ordinary subtraction (-) for a single receiving shape. MitCAD execution is not supported.
 usage:
   - description: Remove a 2 mm layer from two separate 5 × 5 × 10 mm blocks.
     code: |

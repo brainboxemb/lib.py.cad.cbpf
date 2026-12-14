@@ -264,6 +264,9 @@ def test_joint_cut_rejects_unproven_tool_families(kind):
     assert model.to_dict() == authored
 
 
+@pytest.mark.verifies(
+    "VER-SHAPE-JOINT-CUT-UNSUPPORTED-BACKEND", id="TEST-JOINT-CUT-UNSUPPORTED-BACKEND"
+)
 def test_other_adapter_refuses_neutral_joint_cut():
     """Given: A valid neutral joint operation beyond the Mitcad adapter scope.
     When: Request a Mitcad plan.
@@ -278,6 +281,9 @@ def test_other_adapter_refuses_neutral_joint_cut():
     assert model.to_dict() == authored
 
 
+@pytest.mark.verifies(
+    "VER-SHAPE-JOINT-CUT-LINKED-IR", id="TEST-JOINT-CUT-LINKED-IR"
+)
 def test_linked_occurrences_do_not_duplicate_neutral_material_definition():
     """Given: A component containing a joint cut and two linked occurrences.
     When: Validate their neutral ownership.
@@ -310,6 +316,9 @@ def test_joint_cut_rejects_shared_material_ancestor():
         ModelIR((root,))
 
 
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-EXTERNAL-REFERENCE", id="TEST-JOINT-CUT-EXTERNAL-REFERENCE"
+)
 def test_joint_cut_rejects_external_datum_reference_before_execution():
     """Given: A separate root referencing the face of a consumed joint operand.
     When: Request a SolidCraft plan.
