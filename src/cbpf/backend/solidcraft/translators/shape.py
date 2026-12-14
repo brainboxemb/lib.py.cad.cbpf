@@ -247,7 +247,9 @@ class ShapeTranslator:
                 )
             if isinstance(step.command, ScaleCommand) or step.target in scale_history:
                 if (
-                    not isinstance(step.command, (ScaleCommand, MoveCommand, RotateCommand))
+                    not isinstance(
+                        step.command, (ScaleCommand, MoveCommand, RotateCommand)
+                    )
                     or step.tool is not None
                     or step.fixed_targets
                     or step.material is not None
@@ -256,7 +258,9 @@ class ShapeTranslator:
                     or step.feature_target is not None
                     or step.pattern_source
                 ):
-                    raise _copy_error("Scale history supports only ordered Scale, Move and Rotate.")
+                    raise _copy_error(
+                        "Scale history supports only ordered Scale, Move and Rotate."
+                    )
                 scale_history.add(index)
             if isinstance(step.command, SplitCommand) and (
                 index not in roots
@@ -280,7 +284,9 @@ class ShapeTranslator:
                 if dependency in scale_history and (
                     step.target != dependency or index not in scale_history
                 ):
-                    raise _copy_error("Scale history cannot be used as an independent operand.")
+                    raise _copy_error(
+                        "Scale history cannot be used as an independent operand."
+                    )
                 if source.result_role == "terminal_joint":
                     raise _copy_error("Joint material results are terminal.")
                 if source.result_role == "terminal_split":
