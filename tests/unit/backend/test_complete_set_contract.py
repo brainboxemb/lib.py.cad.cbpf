@@ -248,3 +248,21 @@ def test_equal_independent_sets_have_distinct_authored_identity():
     )
     assert left is not right and left.to_dict() == right.to_dict()
     ShapeTranslator().validate_pattern_tool_uses(ModelIR(roots))
+
+
+@pytest.mark.parametrize("target", ["producer", "repeat"])
+@pytest.mark.parametrize("annotation", ["name", "appearance"])
+def test_complete_set_rejects_named_or_annotated_results(target, annotation):
+    """Given: A name or appearance on either complete-set result.
+    When: Plan the ordinary nested repeat.
+    Then: Reject the unsupported annotation before executing any command.
+    """
+    kwargs = {"name": "Set"} if annotation == "name" else {"appearance": "#FF0000"}
+    producer = _pattern(2)
+    if target == "producer":
+        producer = replace(producer, **kwargs)
+    repeat = ShapeIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
+    if target == "repeat":
+        repeat = replace(repeat, **kwargs)
+    with pytest.raises(ForgeError, match="terminal|Presentation"):
+        ShapeTranslator().translate_shape(repeat)

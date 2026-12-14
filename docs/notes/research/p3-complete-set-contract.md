@@ -153,3 +153,18 @@ repeat after an independent root and component and before another component
 and root. Check every fixed body, exact component membership, root inventory,
 producer identity and saved count growth/shrink. This exercises the existing
 root-only contract in a mixed model, not component-local set consumption.
+
+## Annotation scope review
+
+The existing first caller excludes named or annotated set results. The
+outer repeat already rejects a body name and the presentation guard rejects
+appearance/material on a set. The earlier rectangular producer's authored
+name was not checked and could be ignored by pattern lowering. Refuse that
+name before execution and verify independent name/appearance cases on both
+producer and repeat. The original seed may still have its own body name.
+No change to the standalone rectangular pattern or existing scalar path.
+
+The completed-group measured run 49228257603 at 39a35a3c passed 1880
+unit, 479 source integration, seven architecture and 11/11 focused
+SolidCraft cases, including exact root/component inventory after reopening
+and count changes. This is draft feedback, not full acceptance.

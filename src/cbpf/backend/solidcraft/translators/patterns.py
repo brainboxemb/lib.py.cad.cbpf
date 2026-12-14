@@ -100,6 +100,8 @@ def plan_pattern(
             or not isinstance(prior, BodyPatternIR)
             or prior.kind != "rectangular"
             or prior.has_feature_source
+            or geometry.source.name is not None
+            or geometry.source.feature_name is not None
             or geometry.kind != "circular"
             or geometry.counts != (2,)
             or geometry.angle != 360
