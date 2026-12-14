@@ -2,4 +2,6 @@ schema: 1
 branch: issue/947-fixed-participant-contract
 steps: [step0161]
 layers: [static, unit, docs, integration, backend]
-library_tests: all
+library_tests:
+  - integration/backend/solidcraft/test_adapter_joint_cut_replay.py
+  - integration/backend/solidcraft/test_fixed_participant_contract_probe.py

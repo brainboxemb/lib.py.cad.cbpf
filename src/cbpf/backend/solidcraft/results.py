@@ -72,13 +72,14 @@ def validate_transition(
     join_required: bool = False,
     sheet_history: bool = False,
     expected_new_bodies: int = 1,
+    fixed_owner_before: dict[str, int] | None = None,
+    fixed_owner_after: dict[str, Any] | None = None,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
     if isinstance(command, ExtrudeCommand) and command.targets:
         if (
             target is not None
             or tool is not None
-            or native_owner is not None
             or expected_name is not None
             or dependent is not None
             or named_feature
@@ -87,7 +88,19 @@ def validate_transition(
             or expected_new_bodies != 1
         ):
             raise _invalid("Invalid fixed participant cut scope.")
-        return _fixed_participant_cut(command, response, live, completed)
+        transition = _fixed_participant_cut(command, response, live, completed)
+        if native_owner is not None:
+            if fixed_owner_before is None or fixed_owner_after is None:
+                raise _invalid("Missing fixed participant ownership observations.")
+            _verify_fixed_owner_transition(
+                native_owner, live, completed, transition,
+                fixed_owner_before, fixed_owner_after,
+            )
+        elif fixed_owner_before is not None or fixed_owner_after is not None:
+            raise _invalid("Unexpected fixed participant ownership observations.")
+        return transition
+    if fixed_owner_before is not None or fixed_owner_after is not None:
+        raise _invalid("Unexpected fixed participant ownership observations.")
     if isinstance(command, PatternCommand) and command.complete_set:
         if target is not None or tool is not None or native_owner is not None:
             raise _invalid("Invalid complete-set pattern scope.")
@@ -473,6 +486,67 @@ def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
     ]
     if owners != [owner]:
         raise _invalid("Observed body does not belong to its component.")
+
+
+def observe_fixed_owner(
+    snapshot: dict[str, Any], owner: int, live: Set[str], completed: Set[str]
+) -> dict[str, int]:
+    """Require the exact document inventory and the current local material owner."""
+    entries = snapshot.get("components")
+    if not isinstance(entries, list):
+        raise _invalid("Missing fixed participant ownership inventory.")
+    owners: dict[str, int] = {}
+    definitions: set[int] = set()
+    for entry in entries:
+        if (
+            not isinstance(entry, dict)
+            or type(entry.get("id")) is not int
+            or entry["id"] < 0
+            or entry["id"] in definitions
+            or not isinstance(entry.get("bodies"), list)
+        ):
+            raise _invalid("Invalid fixed participant ownership inventory.")
+        identity = entry["id"]
+        definitions.add(identity)
+        for body in entry["bodies"]:
+            if not isinstance(body, str) or not body or body in owners:
+                raise _invalid("Invalid fixed participant body membership.")
+            owners[body] = identity
+    if (
+        type(owner) is not int
+        or owner <= 0
+        or not {0, owner} <= definitions
+        or live & completed
+        or owners.keys() != live | completed
+        or any(owners[body] != owner for body in live)
+    ):
+        raise _invalid("Fixed participant owner or inventory mismatch.")
+    return owners
+
+
+def _verify_fixed_owner_transition(
+    owner: int,
+    live: Set[str],
+    completed: Set[str],
+    transition: ValidatedTransition,
+    before: dict[str, int],
+    after: dict[str, Any],
+) -> None:
+    """Check all retained and generated ownership before the ledger commits."""
+    if before.keys() != live | completed or any(
+        before[body] != owner for body in live
+    ):
+        raise _invalid("Invalid prior fixed participant ownership.")
+    local = (live - set(transition.consumed)) | set(transition.identities)
+    observed = observe_fixed_owner(after, owner, local, completed)
+    expected = {
+        body: before[body]
+        for body in before
+        if body not in transition.consumed
+    }
+    expected.update((body, owner) for body in transition.identities)
+    if observed != expected:
+        raise _invalid("Fixed participant ownership changed outside its result.")
 
 
 def _sheet_rule_names(response: dict[str, Any]) -> set[str]:

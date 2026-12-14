@@ -213,12 +213,15 @@ class ShapeTranslator:
                     "Independent lettering requires an unannotated terminal result."
                 )
             if step.fixed_targets and (
-                owner is not None
-                or index not in roots
+                index not in roots
+                or (
+                    owner is not None
+                    and (owner.material is not None or owner.appearance is not None)
+                )
                 or model.configuration is not None
                 or switches
             ):
-                raise _copy_error("Joint cut requires an unconfigured root result.")
+                raise _copy_error("Joint cut requires an unconfigured, unannotated root result.")
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue

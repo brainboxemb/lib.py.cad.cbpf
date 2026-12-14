@@ -180,7 +180,7 @@ def test_joint_cut_scope_rejects_unproven_histories(kind):
         root = replace(root, name="Joint")
     elif kind == "continuation":
         root = ShapeIR(BooleanIR(root, ShapeIR(BoxIR(1, 1, 1)), "cut"))
-    owner = ComponentIR("Local", (root,)) if kind == "owner" else None
+    owner = ComponentIR("Local", (root,), appearance="#FF0000") if kind == "owner" else None
     with pytest.raises(ForgeError, match="Joint cut|Joint material|joint material"):
         ShapeTranslator().plan_model(ModelIR((root,)), owner=owner)
 
@@ -240,3 +240,18 @@ def test_joint_cut_rejects_external_datum_reference_before_execution():
     model = ModelIR((root, other))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         ShapeTranslator().plan_model(model)
+
+
+def test_component_local_joint_cut_plan_retains_neutral_dependencies():
+    """Given: A joint result inside an unannotated component definition.
+    When: Plan the component's local material operations.
+    Then: Retain the same fixed targets and terminal result as at root.
+    """
+    left, right, tool = _operands()
+    root = ShapeIR(JointCutIR((right, left), tool))
+    part = ComponentIR("Local", (root,))
+    local = ModelIR.for_local_plan(part.objects)
+    plan, roots = ShapeTranslator().plan_model(local, owner=part)
+    assert roots == (2,)
+    assert plan[2].fixed_targets == (0, 1)
+    assert plan[2].result_role == "terminal_joint"

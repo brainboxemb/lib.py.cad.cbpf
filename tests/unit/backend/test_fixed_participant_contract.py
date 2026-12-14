@@ -6,7 +6,11 @@ import pytest
 
 from cbpf.backend.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
-from cbpf.backend.solidcraft.results import ValidatedTransition, validate_transition
+from cbpf.backend.solidcraft.results import (
+    ValidatedTransition,
+    observe_fixed_owner,
+    validate_transition,
+)
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -256,3 +260,97 @@ def test_fixed_participant_rejects_invalid_bound_command(changes):
     """
     with pytest.raises(ForgeError):
         _validate(_response(), command=replace(_command(), **changes))
+
+
+def _owner_snapshot():
+    return {
+        "components": [
+            {"id": 0, "bodies": ["Completed"]},
+            {"id": 1, "bodies": ["A", "B", "Sentinel"]},
+            {"id": 2, "bodies": []},
+        ]
+    }
+
+
+@pytest.mark.parametrize(
+    "defect", ["missing", "duplicate", "foreign", "wrong", "owner", "definition"]
+)
+def test_fixed_owner_observation_refuses_bad_inventory(defect):
+    """Given: An invalid component ownership snapshot before the cut.
+    When: Observe the exact current material owner.
+    Then: Refuse the invalid inventory before any material edit.
+    """
+    snapshot = _owner_snapshot()
+    root, local, other = snapshot["components"]
+    if defect == "missing":
+        local["bodies"].remove("B")
+    elif defect == "duplicate":
+        other["bodies"].append("A")
+    elif defect == "foreign":
+        root["bodies"].append("Unknown")
+    elif defect == "wrong":
+        local["bodies"].remove("B")
+        root["bodies"].append("B")
+    elif defect == "owner":
+        local["id"] = 3
+    else:
+        other["id"] = 1
+    with pytest.raises(ForgeError):
+        observe_fixed_owner(snapshot, 1, {"A", "B", "Sentinel"}, {"Completed"})
+
+
+@pytest.mark.parametrize("empty", [False, True])
+def test_component_fixed_transition_checks_exact_ownership(empty):
+    """Given: A component-local cut with split or completely consumed material.
+    When: Validate the command effects and independent ownership observation.
+    Then: Retain the unselected bodies and require the active definition.
+    """
+    live = {"A", "B", "Sentinel"}
+    completed = {"Completed"}
+    before = observe_fixed_owner(_owner_snapshot(), 1, live, completed)
+    response = _response()
+    response.update(
+        bodies=["Completed", "Sentinel"] if empty else ["Completed", "Sentinel", "A", "A2"],
+        removed_bodies=["A", "B"] if empty else ["B"],
+        changed_bodies=[] if empty else ["A"],
+        created_bodies=[] if empty else ["A2"],
+    )
+    after = _owner_snapshot()
+    after["components"][1]["bodies"] = ["Sentinel"] if empty else ["Sentinel", "A", "A2"]
+    expected = () if empty else ("A", "A2")
+    assert _validate(
+        response, native_owner=1, fixed_owner_before=before, fixed_owner_after=after
+    ) == ValidatedTransition(expected, ("B", "A"), 42, None)
+
+
+@pytest.mark.parametrize("defect", ["created", "completed", "retained", "duplicate"])
+def test_component_fixed_transition_refuses_reparenting(defect):
+    """Given: Correct cut effects but inconsistent post-cut body ownership.
+    When: Validate the proposed material transition.
+    Then: Reject incorrect ownership without committing the ledger.
+    """
+    before = observe_fixed_owner(
+        _owner_snapshot(), 1, {"A", "B", "Sentinel"}, {"Completed"}
+    )
+    response = _response() | {
+        "bodies": ["Completed", "Sentinel", "A", "A2"],
+        "removed_bodies": ["B"],
+        "changed_bodies": ["A"],
+        "created_bodies": ["A2"],
+    }
+    after = _owner_snapshot()
+    root, local, other = after["components"]
+    local["bodies"] = ["Sentinel", "A", "A2"]
+    if defect == "completed":
+        root["bodies"].remove("Completed")
+        other["bodies"].append("Completed")
+    elif defect == "duplicate":
+        other["bodies"].append("A")
+    else:
+        body = "A2" if defect == "created" else "A"
+        local["bodies"].remove(body)
+        other["bodies"].append(body)
+    with pytest.raises(ForgeError):
+        _validate(
+            response, native_owner=1, fixed_owner_before=before, fixed_owner_after=after
+        )

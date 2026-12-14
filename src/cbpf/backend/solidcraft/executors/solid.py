@@ -44,6 +44,7 @@ from cbpf.backend.solidcraft.presentation import apply_presentation
 from cbpf.backend.solidcraft.results import (
     feature_identity,
     has_direct_pattern_feature_result,
+    observe_fixed_owner,
     validate_transition,
     verify_body_owner,
 )
@@ -113,7 +114,6 @@ class SolidExecutor:
                     not isinstance(command, ExtrudeCommand)
                     or step.target is not None
                     or step.tool is not None
-                    or native_owner is not None
                 ):
                     raise invalid_response("Invalid fixed participant command.")
                 target, tool = None, None
@@ -329,6 +329,19 @@ class SolidExecutor:
             perforation_before = None
             if isinstance(command, SheetPerforateCommand):
                 perforation_before = self._sheets.observe_flat_pattern(target)
+            fixed_owner_before = None
+            fixed_owner_after = None
+            if step.fixed_targets and native_owner is not None:
+                fixed_owner_before = observe_fixed_owner(
+                    native_payload(
+                        session.call(
+                            "execute", {"command": "component.list", "params": {}}
+                        )
+                    ),
+                    native_owner,
+                    live,
+                    self._context.completed_body_names,
+                )
             suppressed_transition = None
             if step.initially_suppressed:
                 response, suppressed_transition = self._sheets.execute_suppressed(
@@ -406,6 +419,10 @@ class SolidExecutor:
             ):
                 # Removal may rebuild only the immediately preceding mirror.
                 dependent = execution.operand(index - 1)
+            if fixed_owner_before is not None:
+                fixed_owner_after = native_payload(
+                    session.call("execute", {"command": "component.list", "params": {}})
+                )
             transition = suppressed_transition or validate_transition(
                 command,
                 response,
@@ -420,6 +437,8 @@ class SolidExecutor:
                 join_required=join_required,
                 sheet_history=step.sheet_receiver,
                 expected_new_bodies=expected_new_bodies,
+                fixed_owner_before=fixed_owner_before,
+                fixed_owner_after=fixed_owner_after,
             )
             identities = transition.identities
             if isinstance(command, RemoveCommand) and target is not None:
