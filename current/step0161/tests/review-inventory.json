@@ -20,6 +20,51 @@
   {
     "owner": "backend",
     "scope": "primary",
+    "source": "tests/integration/backend/solidcraft/test_adapter_complete_set_replay.py",
+    "line": 19,
+    "test": "test_adapter_complete_set_count_replay",
+    "contract": "Given: A rectangular body set and an unrelated sentinel.\nWhen: Repeat the entire rectangular feature by 180 degrees and edit both counts.\nThen: Every current member is copied at its exact station through saved reopening.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "backend",
+    "scope": "primary",
+    "source": "tests/integration/backend/solidcraft/test_adapter_complete_set_replay.py",
+    "line": 175,
+    "test": "test_independent_complete_set_replays",
+    "contract": "Given: Two independent body sets with equal seed dimensions.\nWhen: Repeat both producers and edit only one source count at a time.\nThen: Preserve the other set and bind each exact observed producer.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "backend",
+    "scope": "primary",
+    "source": "tests/integration/backend/solidcraft/test_adapter_complete_set_replay.py",
+    "line": 281,
+    "test": "test_complete_set_replays_asymmetric_cut_seed",
+    "contract": "Given: A body with an off-center through hole, patterned as separate bodies.\nWhen: Repeat the entire grid by a half turn and edit the saved count and pitch.\nThen: Every copy retains the measured rotated hole offset and exact volume.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "backend",
+    "scope": "primary",
+    "source": "tests/integration/backend/solidcraft/test_adapter_complete_set_replay.py",
+    "line": 399,
+    "test": "test_root_complete_set_preserves_completed_groups",
+    "contract": "Given: A root set between separate root and component execution groups.\nWhen: Repeat the set and edit the saved count across those group boundaries.\nThen: The complete inventory and component membership remain exact.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "backend",
+    "scope": "primary",
+    "source": "tests/integration/backend/solidcraft/test_adapter_complete_set_replay.py",
+    "line": 512,
+    "test": "test_complete_set_replays_symbolic_outer_quantities",
+    "contract": "Given: A two-axis set and symbolic outer count and signed angle.\nWhen: Edit all quantities and reopen after each change.\nThen: Every current member follows its independently calculated station.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "backend",
+    "scope": "primary",
     "source": "tests/integration/backend/solidcraft/test_adapter_draft.py",
     "line": 18,
     "test": "test_draft_saved_geometry",
@@ -1802,6 +1847,24 @@
   {
     "owner": "forge",
     "scope": "primary",
+    "source": "tests/integration/forge/test_public_complete_set_replay.py",
+    "line": 13,
+    "test": "test_public_complete_set_pattern",
+    "contract": "Given: A public body pattern with both counts initially one.\nWhen: Repeat the whole set around Z and edit saved counts.\nThen: All physical centers and the exact producer feature are preserved.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
+    "source": "tests/integration/forge/test_public_complete_set_replay.py",
+    "line": 97,
+    "test": "test_public_complete_set_symbolic_outer",
+    "contract": "Given: Ordinary public composition with both outer quantities symbolic.\nWhen: Change the saved source count, outer count and signed angle.\nThen: All physical centers and the exact producer remain correct.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "forge",
+    "scope": "primary",
     "source": "tests/integration/forge/test_public_draft.py",
     "line": 13,
     "test": "test_documented_draft_box",
@@ -3372,6 +3435,150 @@
     "line": 11,
     "test": "test_bounded_compensation_native_expression",
     "contract": "Given: Neutral length expressions for a clamped and explicit correction.\nWhen: Translate them using the existing scalar translator.\nThen: Keep exact native parameter names, clamp operations and units.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 25,
+    "test": "test_complete_operand_preserves_order_and_requires_every_member",
+    "contract": "Given: A prior set, another body and an empty result.\nWhen: Resolve the complete set and then consume one of its members.\nThen: Preserve the original order; reject absent, empty and stale results.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 72,
+    "test": "test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy",
+    "contract": "Given: A body pattern whose current cardinality may be one or four.\nWhen: Plan the next full-turn ordinary circular pattern.\nThen: Bind the prior producer and request the complete result, not one member.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 118,
+    "test": "test_complete_set_repeat_quantity_and_scope",
+    "contract": "Given: A complete result and a measured or unsupported repeat mode.\nWhen: Plan that next pattern.\nThen: Preserve the complete operand or reject without scalar fallback.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 150,
+    "test": "test_complete_set_plan_preserves_symbolic_outer_quantities",
+    "contract": "Given: An ordinary set and symbolic outer count and signed extent.\nWhen: Plan the next repeat.\nThen: Keep the exact expressions and complete producer dependency.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 205,
+    "test": "test_complete_set_transition_transfers_all_members_and_not_the_sentinel",
+    "contract": "Given: Two members and a valid response with two additional copies.\nWhen: Bind the feature and record the validated transition.\nThen: The complete ordered result and unrelated root account for all bodies.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 246,
+    "test": "test_complete_set_rejects_inexact_effects",
+    "contract": "Given: A response that violates one body or feature effect.\nWhen: Validate it against the exact earlier owner-local set.\nThen: Refuse the transition before the ledger can be changed.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 260,
+    "test": "test_invalid_set_binding_or_membership_is_rejected",
+    "contract": "Given: Empty, repeated or foreign handles.\nWhen: Bind and validate a complete-set repeat.\nThen: Reject the invalid set rather than substituting a scalar operand.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 281,
+    "test": "test_complete_set_rejects_independent_authored_source",
+    "contract": "Given: A producer or seed with an independent authored use.\nWhen: Audit the complete-set material and nonmaterial paths.\nThen: Reject before execution rather than duplicating the producer.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 309,
+    "test": "test_equal_independent_sets_have_distinct_authored_identity",
+    "contract": "Given: Two equal-valued but independently authored body sets.\nWhen: Audit their complete-set consumers.\nThen: Neither consumes an alias of the other merely by geometric equality.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 328,
+    "test": "test_complete_set_rejects_named_or_annotated_results",
+    "contract": "Given: A name or appearance on either complete-set result.\nWhen: Plan the ordinary nested repeat.\nThen: Reject the unsupported annotation before executing any command.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 348,
+    "test": "test_complete_operand_rejects_stale_result_with_live_names",
+    "contract": "Given: A complete result and later ownership of one or more handles.\nWhen: Resolve the old result after the same display names are live again.\nThen: Reject its stale ownership without losing current results or history.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 384,
+    "test": "test_complete_operand_is_independent_of_handle_type_and_owner",
+    "contract": "Given: Two owner scopes with equal opaque integer body handles.\nWhen: Transfer the first owner's result and inspect the second owner.\nThen: The second owner and both historical feature bindings are independent.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 408,
+    "test": "test_empty_and_no_result_are_not_complete_operands",
+    "contract": "Given: A valid empty material result and an operation with no result.\nWhen: Resolve either as a complete operand.\nThen: Reject both, while preserving their independent feature histories.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 430,
+    "test": "test_failed_transfer_preserves_complete_set",
+    "contract": "Given: A complete result and an independently owned body.\nWhen: An invalid transition attempts to take the unrelated body.\nThen: Keep both operands and do not commit a new feature binding.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 450,
+    "test": "test_nonconsuming_copy_preserves_complete_source",
+    "contract": "Given: An existing set and a separate copy with distinct handles.\nWhen: Resolve both complete operands.\nThen: Preserve the original and the independent copy in authored order.",
+    "documentation_status": "documented"
+  },
+  {
+    "owner": "unit.backend",
+    "scope": "source",
+    "source": "tests/unit/backend/test_complete_set_contract.py",
+    "line": 466,
+    "test": "test_bound_feature_history_is_not_a_material_operand",
+    "contract": "Given: A producer whose feature was bound before recording material.\nWhen: Transfer the complete material result.\nThen: Keep historical feature identity separate from current ownership.",
     "documentation_status": "documented"
   },
   {

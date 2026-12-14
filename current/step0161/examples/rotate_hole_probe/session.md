@@ -97,7 +97,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 4.975415000000001,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Box\"\n  ],\n  \"feature\": 1,\n  \"ms\": 4.733265,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -153,7 +153,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 24.095084999999997,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 24.231124,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -226,7 +226,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 0.093405,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 0.086462,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
@@ -282,7 +282,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 15.192724,\n  \"name\": \"Cylinder2\",\n  \"removed_bodies\": [],\n  \"warning\": \"the cut removes no material; check that the cylinder overlaps a body\"\n}",
+        "text": "{\n  \"bodies\": [\n    \"Box\"\n  ],\n  \"changed_bodies\": [\n    \"Box\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 15.986344999999998,\n  \"name\": \"Cylinder2\",\n  \"removed_bodies\": [],\n  \"warning\": \"the cut removes no material; check that the cylinder overlaps a body\"\n}",
         "type": "text"
       }
     ]

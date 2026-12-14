@@ -2,56 +2,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 1,
-      "method": "initialize",
-      "params": {
-        "protocolVersion": "2025-06-18",
-        "capabilities": {},
-        "clientInfo": {
-          "name": "forge-dev",
-          "version": "0.1.0"
-        }
-      }
-    }
-  },
-  {
-    "response": {
-      "id": 1,
-      "jsonrpc": "2.0",
-      "result": {
-        "capabilities": {
-          "completions": {},
-          "prompts": {
-            "listChanged": false
-          },
-          "resources": {
-            "listChanged": true,
-            "subscribe": true
-          },
-          "tools": {
-            "listChanged": false
-          }
-        },
-        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
-        "protocolVersion": "2025-06-18",
-        "serverInfo": {
-          "name": "solidcraft",
-          "title": "SolidCraft",
-          "version": "0.61.0"
-        }
-      }
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "method": "notifications/initialized"
-    }
-  },
-  {
-    "request": {
-      "jsonrpc": "2.0",
-      "id": 2,
+      "id": 52,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -64,12 +15,12 @@
   },
   {
     "response": {
-      "id": 2,
+      "id": 52,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"12f49021061c7705e7898c6860d4730a-1\",\n  \"revision\": 3595256837440897\n}",
+            "text": "{\n  \"document_id\": \"e46073be0b2f4b825e45145ec648bd73-5\",\n  \"revision\": 1749731250911623\n}",
             "type": "text"
           }
         ]
@@ -79,7 +30,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 3,
+      "id": 53,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -92,7 +43,7 @@
   },
   {
     "response": {
-      "id": 3,
+      "id": 53,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -107,7 +58,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 4,
+      "id": 54,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -126,12 +77,12 @@
   },
   {
     "response": {
-      "id": 4,
+      "id": 54,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"12f49021061c7705e7898c6860d4730a-2\",\n  \"revision\": 3595256837440899\n}",
+            "text": "{\n  \"document_id\": \"e46073be0b2f4b825e45145ec648bd73-6\",\n  \"revision\": 1749731250911625\n}",
             "type": "text"
           }
         ]
@@ -141,7 +92,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 5,
+      "id": 55,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -153,7 +104,7 @@
   },
   {
     "response": {
-      "id": 5,
+      "id": 55,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -168,7 +119,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 6,
+      "id": 56,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -183,7 +134,7 @@
   },
   {
     "response": {
-      "id": 6,
+      "id": 56,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -198,7 +149,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 7,
+      "id": 57,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -214,7 +165,7 @@
   },
   {
     "response": {
-      "id": 7,
+      "id": 57,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -229,7 +180,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 8,
+      "id": 58,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -244,7 +195,7 @@
   },
   {
     "response": {
-      "id": 8,
+      "id": 58,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -259,7 +210,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 9,
+      "id": 59,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -274,7 +225,7 @@
   },
   {
     "response": {
-      "id": 9,
+      "id": 59,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -289,7 +240,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 10,
+      "id": 60,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -307,7 +258,7 @@
   },
   {
     "response": {
-      "id": 10,
+      "id": 60,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -322,7 +273,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 11,
+      "id": 61,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -378,7 +329,7 @@
   },
   {
     "response": {
-      "id": 11,
+      "id": 61,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -393,7 +344,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 12,
+      "id": 62,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -409,7 +360,7 @@
   },
   {
     "response": {
-      "id": 12,
+      "id": 62,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -424,7 +375,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 13,
+      "id": 63,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -436,7 +387,7 @@
   },
   {
     "response": {
-      "id": 13,
+      "id": 63,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -451,7 +402,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 14,
+      "id": 64,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -651,7 +602,7 @@
   },
   {
     "response": {
-      "id": 14,
+      "id": 64,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -666,7 +617,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 15,
+      "id": 65,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -679,12 +630,12 @@
   },
   {
     "response": {
-      "id": 15,
+      "id": 65,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 47201,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 47197,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -694,7 +645,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 16,
+      "id": 66,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -709,7 +660,7 @@
   },
   {
     "response": {
-      "id": 16,
+      "id": 66,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -724,7 +675,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 17,
+      "id": 67,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -742,7 +693,7 @@
   },
   {
     "response": {
-      "id": 17,
+      "id": 67,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -757,7 +708,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 18,
+      "id": 68,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -957,7 +908,7 @@
   },
   {
     "response": {
-      "id": 18,
+      "id": 68,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -972,7 +923,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 19,
+      "id": 69,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -988,7 +939,7 @@
   },
   {
     "response": {
-      "id": 19,
+      "id": 69,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1003,7 +954,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 20,
+      "id": 70,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -1015,7 +966,7 @@
   },
   {
     "response": {
-      "id": 20,
+      "id": 70,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1030,7 +981,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 21,
+      "id": 71,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1398,7 +1349,7 @@
   },
   {
     "response": {
-      "id": 21,
+      "id": 71,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1413,7 +1364,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 22,
+      "id": 72,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -1426,12 +1377,12 @@
   },
   {
     "response": {
-      "id": 22,
+      "id": 72,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 56010,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 56004,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -1441,7 +1392,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 23,
+      "id": 73,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1456,7 +1407,7 @@
   },
   {
     "response": {
-      "id": 23,
+      "id": 73,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1471,7 +1422,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 24,
+      "id": 74,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -1489,7 +1440,7 @@
   },
   {
     "response": {
-      "id": 24,
+      "id": 74,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1504,7 +1455,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 25,
+      "id": 75,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1872,7 +1823,7 @@
   },
   {
     "response": {
-      "id": 25,
+      "id": 75,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1887,7 +1838,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 26,
+      "id": 76,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -1903,7 +1854,7 @@
   },
   {
     "response": {
-      "id": 26,
+      "id": 76,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1918,7 +1869,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 27,
+      "id": 77,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -1930,7 +1881,7 @@
   },
   {
     "response": {
-      "id": 27,
+      "id": 77,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -1945,7 +1896,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 28,
+      "id": 78,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2313,7 +2264,7 @@
   },
   {
     "response": {
-      "id": 28,
+      "id": 78,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2328,7 +2279,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 29,
+      "id": 79,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -2341,12 +2292,12 @@
   },
   {
     "response": {
-      "id": 29,
+      "id": 79,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 55460,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 55457,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -2356,7 +2307,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 30,
+      "id": 80,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2371,7 +2322,7 @@
   },
   {
     "response": {
-      "id": 30,
+      "id": 80,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2386,7 +2337,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 31,
+      "id": 81,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -2404,7 +2355,7 @@
   },
   {
     "response": {
-      "id": 31,
+      "id": 81,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2419,7 +2370,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 32,
+      "id": 82,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2787,7 +2738,7 @@
   },
   {
     "response": {
-      "id": 32,
+      "id": 82,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2802,7 +2753,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 33,
+      "id": 83,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -2818,7 +2769,7 @@
   },
   {
     "response": {
-      "id": 33,
+      "id": 83,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2833,7 +2784,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 34,
+      "id": 84,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -2845,7 +2796,7 @@
   },
   {
     "response": {
-      "id": 34,
+      "id": 84,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -2860,7 +2811,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 35,
+      "id": 85,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3228,7 +3179,7 @@
   },
   {
     "response": {
-      "id": 35,
+      "id": 85,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3243,7 +3194,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 36,
+      "id": 86,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -3256,12 +3207,12 @@
   },
   {
     "response": {
-      "id": 36,
+      "id": 86,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 52743,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 52738,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -3271,7 +3222,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 37,
+      "id": 87,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3286,7 +3237,7 @@
   },
   {
     "response": {
-      "id": 37,
+      "id": 87,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3301,7 +3252,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 38,
+      "id": 88,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -3319,7 +3270,7 @@
   },
   {
     "response": {
-      "id": 38,
+      "id": 88,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3334,7 +3285,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 39,
+      "id": 89,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3702,7 +3653,7 @@
   },
   {
     "response": {
-      "id": 39,
+      "id": 89,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3717,7 +3668,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 40,
+      "id": 90,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -3733,7 +3684,7 @@
   },
   {
     "response": {
-      "id": 40,
+      "id": 90,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3748,7 +3699,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 41,
+      "id": 91,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -3760,7 +3711,7 @@
   },
   {
     "response": {
-      "id": 41,
+      "id": 91,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -3775,7 +3726,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 42,
+      "id": 92,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4143,7 +4094,7 @@
   },
   {
     "response": {
-      "id": 42,
+      "id": 92,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4158,7 +4109,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 43,
+      "id": 93,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -4171,12 +4122,12 @@
   },
   {
     "response": {
-      "id": 43,
+      "id": 93,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 52084,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 52085,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -4186,7 +4137,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 44,
+      "id": 94,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4201,7 +4152,7 @@
   },
   {
     "response": {
-      "id": 44,
+      "id": 94,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4216,7 +4167,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 45,
+      "id": 95,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -4234,7 +4185,7 @@
   },
   {
     "response": {
-      "id": 45,
+      "id": 95,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4249,7 +4200,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 46,
+      "id": 96,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4617,7 +4568,7 @@
   },
   {
     "response": {
-      "id": 46,
+      "id": 96,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4632,7 +4583,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 47,
+      "id": 97,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -4648,7 +4599,7 @@
   },
   {
     "response": {
-      "id": 47,
+      "id": 97,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4663,7 +4614,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 48,
+      "id": 98,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -4675,7 +4626,7 @@
   },
   {
     "response": {
-      "id": 48,
+      "id": 98,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -4690,7 +4641,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 49,
+      "id": 99,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5058,7 +5009,7 @@
   },
   {
     "response": {
-      "id": 49,
+      "id": 99,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5073,7 +5024,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 50,
+      "id": 100,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -5086,7 +5037,7 @@
   },
   {
     "response": {
-      "id": 50,
+      "id": 100,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5101,7 +5052,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 51,
+      "id": 101,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5116,7 +5067,7 @@
   },
   {
     "response": {
-      "id": 51,
+      "id": 101,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5131,7 +5082,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 52,
+      "id": 102,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -5149,7 +5100,7 @@
   },
   {
     "response": {
-      "id": 52,
+      "id": 102,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5164,7 +5115,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 53,
+      "id": 103,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5532,7 +5483,7 @@
   },
   {
     "response": {
-      "id": 53,
+      "id": 103,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5547,7 +5498,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 54,
+      "id": 104,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5563,7 +5514,7 @@
   },
   {
     "response": {
-      "id": 54,
+      "id": 104,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5578,7 +5529,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 55,
+      "id": 105,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -5590,7 +5541,7 @@
   },
   {
     "response": {
-      "id": 55,
+      "id": 105,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5605,7 +5556,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 56,
+      "id": 106,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5781,7 +5732,7 @@
   },
   {
     "response": {
-      "id": 56,
+      "id": 106,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5796,7 +5747,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 57,
+      "id": 107,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -5809,12 +5760,12 @@
   },
   {
     "response": {
-      "id": 57,
+      "id": 107,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 44740,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 44739,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -5824,7 +5775,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 58,
+      "id": 108,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -5839,7 +5790,7 @@
   },
   {
     "response": {
-      "id": 58,
+      "id": 108,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5854,7 +5805,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 59,
+      "id": 109,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -5872,7 +5823,7 @@
   },
   {
     "response": {
-      "id": 59,
+      "id": 109,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -5887,7 +5838,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 60,
+      "id": 110,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -6063,7 +6014,7 @@
   },
   {
     "response": {
-      "id": 60,
+      "id": 110,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6078,7 +6029,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 61,
+      "id": 111,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -6094,7 +6045,7 @@
   },
   {
     "response": {
-      "id": 61,
+      "id": 111,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6109,7 +6060,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 62,
+      "id": 112,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -6121,7 +6072,7 @@
   },
   {
     "response": {
-      "id": 62,
+      "id": 112,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6136,7 +6087,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 63,
+      "id": 113,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -6216,7 +6167,7 @@
   },
   {
     "response": {
-      "id": 63,
+      "id": 113,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6231,7 +6182,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 64,
+      "id": 114,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -6244,12 +6195,12 @@
   },
   {
     "response": {
-      "id": 64,
+      "id": 114,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 41314,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 41315,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -6259,7 +6210,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 65,
+      "id": 115,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -6274,7 +6225,7 @@
   },
   {
     "response": {
-      "id": 65,
+      "id": 115,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6289,7 +6240,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 66,
+      "id": 116,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -6307,7 +6258,7 @@
   },
   {
     "response": {
-      "id": 66,
+      "id": 116,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6322,7 +6273,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 67,
+      "id": 117,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -6402,7 +6353,7 @@
   },
   {
     "response": {
-      "id": 67,
+      "id": 117,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6417,7 +6368,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 68,
+      "id": 118,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -6433,7 +6384,7 @@
   },
   {
     "response": {
-      "id": 68,
+      "id": 118,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6448,7 +6399,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 69,
+      "id": 119,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -6460,7 +6411,7 @@
   },
   {
     "response": {
-      "id": 69,
+      "id": 119,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6475,7 +6426,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 70,
+      "id": 120,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -6747,7 +6698,7 @@
   },
   {
     "response": {
-      "id": 70,
+      "id": 120,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6762,7 +6713,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 71,
+      "id": 121,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -6775,12 +6726,12 @@
   },
   {
     "response": {
-      "id": 71,
+      "id": 121,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 49375,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 49373,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -6790,7 +6741,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 72,
+      "id": 122,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -6805,7 +6756,7 @@
   },
   {
     "response": {
-      "id": 72,
+      "id": 122,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6820,7 +6771,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 73,
+      "id": 123,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -6838,7 +6789,7 @@
   },
   {
     "response": {
-      "id": 73,
+      "id": 123,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -6853,7 +6804,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 74,
+      "id": 124,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -7125,7 +7076,7 @@
   },
   {
     "response": {
-      "id": 74,
+      "id": 124,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7140,7 +7091,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 75,
+      "id": 125,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -7156,7 +7107,7 @@
   },
   {
     "response": {
-      "id": 75,
+      "id": 125,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7171,7 +7122,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 76,
+      "id": 126,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -7183,7 +7134,7 @@
   },
   {
     "response": {
-      "id": 76,
+      "id": 126,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7198,7 +7149,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 77,
+      "id": 127,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -7470,7 +7421,7 @@
   },
   {
     "response": {
-      "id": 77,
+      "id": 127,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7485,7 +7436,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 78,
+      "id": 128,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -7498,12 +7449,12 @@
   },
   {
     "response": {
-      "id": 78,
+      "id": 128,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 50246,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 50248,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -7513,7 +7464,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 79,
+      "id": 129,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -7528,7 +7479,7 @@
   },
   {
     "response": {
-      "id": 79,
+      "id": 129,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7543,7 +7494,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 80,
+      "id": 130,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -7561,7 +7512,7 @@
   },
   {
     "response": {
-      "id": 80,
+      "id": 130,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7576,7 +7527,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 81,
+      "id": 131,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -7848,7 +7799,7 @@
   },
   {
     "response": {
-      "id": 81,
+      "id": 131,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7863,7 +7814,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 82,
+      "id": 132,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -7879,7 +7830,7 @@
   },
   {
     "response": {
-      "id": 82,
+      "id": 132,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7894,7 +7845,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 83,
+      "id": 133,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -7906,7 +7857,7 @@
   },
   {
     "response": {
-      "id": 83,
+      "id": 133,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -7921,7 +7872,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 84,
+      "id": 134,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8001,7 +7952,7 @@
   },
   {
     "response": {
-      "id": 84,
+      "id": 134,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8016,7 +7967,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 85,
+      "id": 135,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -8029,12 +7980,12 @@
   },
   {
     "response": {
-      "id": 85,
+      "id": 135,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 41312,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 41314,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -8044,7 +7995,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 86,
+      "id": 136,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8059,7 +8010,7 @@
   },
   {
     "response": {
-      "id": 86,
+      "id": 136,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8074,7 +8025,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 87,
+      "id": 137,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -8092,7 +8043,7 @@
   },
   {
     "response": {
-      "id": 87,
+      "id": 137,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8107,7 +8058,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 88,
+      "id": 138,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8187,7 +8138,7 @@
   },
   {
     "response": {
-      "id": 88,
+      "id": 138,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8202,7 +8153,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 89,
+      "id": 139,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8218,7 +8169,7 @@
   },
   {
     "response": {
-      "id": 89,
+      "id": 139,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8233,7 +8184,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 90,
+      "id": 140,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -8245,7 +8196,7 @@
   },
   {
     "response": {
-      "id": 90,
+      "id": 140,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8260,7 +8211,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 91,
+      "id": 141,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8316,7 +8267,7 @@
   },
   {
     "response": {
-      "id": 91,
+      "id": 141,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8331,7 +8282,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 92,
+      "id": 142,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -8344,12 +8295,12 @@
   },
   {
     "response": {
-      "id": 92,
+      "id": 142,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 37875,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 37877,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -8359,7 +8310,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 93,
+      "id": 143,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8374,7 +8325,7 @@
   },
   {
     "response": {
-      "id": 93,
+      "id": 143,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8389,7 +8340,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 94,
+      "id": 144,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -8407,7 +8358,7 @@
   },
   {
     "response": {
-      "id": 94,
+      "id": 144,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8422,7 +8373,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 95,
+      "id": 145,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8478,7 +8429,7 @@
   },
   {
     "response": {
-      "id": 95,
+      "id": 145,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8493,7 +8444,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 96,
+      "id": 146,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8509,7 +8460,7 @@
   },
   {
     "response": {
-      "id": 96,
+      "id": 146,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8524,7 +8475,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 97,
+      "id": 147,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -8536,7 +8487,7 @@
   },
   {
     "response": {
-      "id": 97,
+      "id": 147,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8551,7 +8502,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 98,
+      "id": 148,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8607,7 +8558,7 @@
   },
   {
     "response": {
-      "id": 98,
+      "id": 148,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8622,7 +8573,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 99,
+      "id": 149,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -8635,12 +8586,12 @@
   },
   {
     "response": {
-      "id": 99,
+      "id": 149,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 37875,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 37877,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -8650,7 +8601,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 100,
+      "id": 150,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8665,7 +8616,7 @@
   },
   {
     "response": {
-      "id": 100,
+      "id": 150,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8680,7 +8631,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 101,
+      "id": 151,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -8698,7 +8649,7 @@
   },
   {
     "response": {
-      "id": 101,
+      "id": 151,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8713,7 +8664,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 102,
+      "id": 152,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8769,7 +8720,7 @@
   },
   {
     "response": {
-      "id": 102,
+      "id": 152,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8784,7 +8735,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 103,
+      "id": 153,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8800,7 +8751,7 @@
   },
   {
     "response": {
-      "id": 103,
+      "id": 153,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8815,7 +8766,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 104,
+      "id": 154,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -8827,7 +8778,7 @@
   },
   {
     "response": {
-      "id": 104,
+      "id": 154,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8842,7 +8793,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 105,
+      "id": 155,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8898,7 +8849,7 @@
   },
   {
     "response": {
-      "id": 105,
+      "id": 155,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8913,7 +8864,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 106,
+      "id": 156,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -8926,12 +8877,12 @@
   },
   {
     "response": {
-      "id": 106,
+      "id": 156,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 37878,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 37876,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -8941,7 +8892,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 107,
+      "id": 157,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -8956,7 +8907,7 @@
   },
   {
     "response": {
-      "id": 107,
+      "id": 157,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -8971,7 +8922,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 108,
+      "id": 158,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -8989,7 +8940,7 @@
   },
   {
     "response": {
-      "id": 108,
+      "id": 158,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9004,7 +8955,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 109,
+      "id": 159,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9060,7 +9011,7 @@
   },
   {
     "response": {
-      "id": 109,
+      "id": 159,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9075,7 +9026,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 110,
+      "id": 160,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9091,7 +9042,7 @@
   },
   {
     "response": {
-      "id": 110,
+      "id": 160,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9106,7 +9057,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 111,
+      "id": 161,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -9118,7 +9069,7 @@
   },
   {
     "response": {
-      "id": 111,
+      "id": 161,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9133,7 +9084,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 112,
+      "id": 162,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9189,7 +9140,7 @@
   },
   {
     "response": {
-      "id": 112,
+      "id": 162,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9204,7 +9155,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 113,
+      "id": 163,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -9217,12 +9168,12 @@
   },
   {
     "response": {
-      "id": 113,
+      "id": 163,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 37812,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 37813,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-3/examples/ordinary_pattern_tool_join_grid_1/model.sc\"\n}",
             "type": "text"
           }
         ]
@@ -9232,7 +9183,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 114,
+      "id": 164,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9247,7 +9198,7 @@
   },
   {
     "response": {
-      "id": 114,
+      "id": 164,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9262,7 +9213,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 115,
+      "id": 165,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -9280,7 +9231,7 @@
   },
   {
     "response": {
-      "id": 115,
+      "id": 165,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9295,7 +9246,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 116,
+      "id": 166,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9351,7 +9302,7 @@
   },
   {
     "response": {
-      "id": 116,
+      "id": 166,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9366,7 +9317,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 117,
+      "id": 167,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9382,7 +9333,7 @@
   },
   {
     "response": {
-      "id": 117,
+      "id": 167,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9397,7 +9348,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 118,
+      "id": 168,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -9409,7 +9360,7 @@
   },
   {
     "response": {
-      "id": 118,
+      "id": 168,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9424,7 +9375,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 119,
+      "id": 169,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9480,7 +9431,7 @@
   },
   {
     "response": {
-      "id": 119,
+      "id": 169,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9495,7 +9446,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 120,
+      "id": 170,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -9508,7 +9459,7 @@
   },
   {
     "response": {
-      "id": 120,
+      "id": 170,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9523,7 +9474,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 121,
+      "id": 171,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9538,7 +9489,7 @@
   },
   {
     "response": {
-      "id": 121,
+      "id": 171,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9553,7 +9504,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 122,
+      "id": 172,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -9571,7 +9522,7 @@
   },
   {
     "response": {
-      "id": 122,
+      "id": 172,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -9586,7 +9537,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 123,
+      "id": 173,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -9642,7 +9593,7 @@
   },
   {
     "response": {
-      "id": 123,
+      "id": 173,
       "jsonrpc": "2.0",
       "result": {
         "content": [

@@ -9490,7 +9490,9 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 
 **Omitting instances.** Use suppress to omit zero-based initial positions in ascending signed angular order, without wrapping angles at 360 degrees. A negative angle or reversal changes the order. The angular pitch is angle/count for a full circle and angle/(count-1) for a partial circle. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
 
-**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+**Complete body sets.** An ordinary rectangular pattern result can be repeated as a whole by omitting source. The supported SolidCraft combination is a root-level rectangular set followed by a circular repeat about Axis.Z with start alignment and no reversal or omission. The outer count and signed angle may be literal or parameter-driven. The two pattern results must be unnamed and unannotated, and the producer and seed cannot also be used independently. All original and generated grid bodies participate, even when the initial grid count is one. The source grid counts, pitches, seed dimensions, outer count and angle remain editable after saving. Other set operations are not supported.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded as applied-feature sources.
 
 **Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types, body or sheet omission, additive joins and Boss patterns are not qualified.
 
@@ -9524,9 +9526,19 @@ seed = Box(10, 6, 4).move(x=30)
 seed = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 ```
 
+Repeat a rectangular body set as a whole.
+
+```python
+from cbpf import Box
+
+seed = Box(6, 6, 6).move(x=20, y=5)
+grid = seed.rectangular_pattern(count=(2, 2), spacing=(10, 10))
+model = grid.circular_pattern(count=2, angle=360)
+```
+
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
+| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body or a supported complete body set.  |
 | count | Scalar | — | Required | Number of instances including the original.  |
 | angle | Scalar | — | 360 | Angular extent in degrees.  |
 | axis | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) | — | Axis.Z | Axis through owner origin.  |
@@ -9795,7 +9807,7 @@ model = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 
 **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. An eligible applied additive tool may also be selected.
 
-**Ordinary Boolean tool.** Repeat an unnamed, unannotated and unshared cylinder without a source argument, then use the pattern as the right operand of a join or cut. Literal placement and parameter-dependent relative moves are supported with start alignment, no reversal and no omissions. Symbolic placement requires the default XY directions. A positive one-sided extrusion of a literal rectangle or concentric annulus on the exact receiver face may likewise be joined using the default XY grid; attached cutting patterns and other profile types are excluded. Other ordinary body sets remain independent and are not material operands.
+**Ordinary Boolean tool.** Repeat an unnamed, unannotated and unshared cylinder without a source argument, then use the pattern as the right operand of a join or cut. Literal placement and parameter-dependent relative moves are supported with start alignment, no reversal and no omissions. Symbolic placement requires the default XY directions. A positive one-sided extrusion of a literal rectangle or concentric annulus on the exact receiver face may likewise be joined using the default XY grid; attached cutting patterns and other profile types are excluded. Other ordinary body sets are not Boolean operands. See circular_pattern for the supported complete-set repeat.
 
 **Grid.** Count is a pair of positive integers for the two named axes of plane, with at most 500 total instances including the original. A count of one on an axis introduces no additional copies along that axis. Use one positive pitch in millimeters for both axes or supply a pair of pitches.
 

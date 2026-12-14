@@ -2,7 +2,56 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 114,
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.61.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -15,12 +64,12 @@
   },
   {
     "response": {
-      "id": 114,
+      "id": 2,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"4538565e3ea7429c6ef363c5824097b5-5\",\n  \"revision\": 3608933537509804\n}",
+            "text": "{\n  \"document_id\": \"e6c962c8e877f0cbfc70ac292f29c605-1\",\n  \"revision\": 3722708257613790\n}",
             "type": "text"
           }
         ]
@@ -30,7 +79,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 115,
+      "id": 3,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -43,7 +92,7 @@
   },
   {
     "response": {
-      "id": 115,
+      "id": 3,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -58,7 +107,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 116,
+      "id": 4,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -77,12 +126,12 @@
   },
   {
     "response": {
-      "id": 116,
+      "id": 4,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"document_id\": \"4538565e3ea7429c6ef363c5824097b5-6\",\n  \"revision\": 3608933537509806\n}",
+            "text": "{\n  \"document_id\": \"e6c962c8e877f0cbfc70ac292f29c605-2\",\n  \"revision\": 3722708257613792\n}",
             "type": "text"
           }
         ]
@@ -92,7 +141,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 117,
+      "id": 5,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -104,7 +153,7 @@
   },
   {
     "response": {
-      "id": 117,
+      "id": 5,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -119,7 +168,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 118,
+      "id": 6,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -134,7 +183,7 @@
   },
   {
     "response": {
-      "id": 118,
+      "id": 6,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -149,7 +198,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 119,
+      "id": 7,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -165,7 +214,7 @@
   },
   {
     "response": {
-      "id": 119,
+      "id": 7,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -180,7 +229,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 120,
+      "id": 8,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -195,7 +244,7 @@
   },
   {
     "response": {
-      "id": 120,
+      "id": 8,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -210,7 +259,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 121,
+      "id": 9,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -227,7 +276,7 @@
   },
   {
     "response": {
-      "id": 121,
+      "id": 9,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -242,7 +291,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 122,
+      "id": 10,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -259,7 +308,7 @@
   },
   {
     "response": {
-      "id": 122,
+      "id": 10,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -274,7 +323,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 123,
+      "id": 11,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -291,7 +340,7 @@
   },
   {
     "response": {
-      "id": 123,
+      "id": 11,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -306,7 +355,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 124,
+      "id": 12,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -323,7 +372,7 @@
   },
   {
     "response": {
-      "id": 124,
+      "id": 12,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -338,7 +387,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 125,
+      "id": 13,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -362,12 +411,12 @@
   },
   {
     "response": {
-      "id": 125,
+      "id": 13,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Slide\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Slide\"\n  ],\n  \"feature\": 1,\n  \"ms\": 6.032747,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Slide\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Slide\"\n  ],\n  \"feature\": 1,\n  \"ms\": 5.529753,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -377,7 +426,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 126,
+      "id": 14,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -401,7 +450,7 @@
   },
   {
     "response": {
-      "id": 126,
+      "id": 14,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -416,7 +465,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 127,
+      "id": 15,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -449,12 +498,12 @@
   },
   {
     "response": {
-      "id": 127,
+      "id": 15,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Slide\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 0.014376,\n  \"name\": \"ConstructionPlane1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Slide\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 0.025268,\n  \"name\": \"ConstructionPlane1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -464,7 +513,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 128,
+      "id": 16,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -485,7 +534,7 @@
   },
   {
     "response": {
-      "id": 128,
+      "id": 16,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -500,7 +549,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 129,
+      "id": 17,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -526,12 +575,12 @@
   },
   {
     "response": {
-      "id": 129,
+      "id": 17,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Slide\"\n  ],\n  \"changed_bodies\": [\n    \"Slide\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 56.230386,\n  \"name\": \"Draft1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Slide\"\n  ],\n  \"changed_bodies\": [\n    \"Slide\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 59.729999,\n  \"name\": \"Draft1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -541,7 +590,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 130,
+      "id": 18,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -571,12 +620,12 @@
   },
   {
     "response": {
-      "id": 130,
+      "id": 18,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bodies\": [\n    \"Slide\",\n    \"Other\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Other\"\n  ],\n  \"feature\": 4,\n  \"ms\": 3.810884,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "text": "{\n  \"bodies\": [\n    \"Slide\",\n    \"Other\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Other\"\n  ],\n  \"feature\": 4,\n  \"ms\": 2.76137,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
             "type": "text"
           }
         ]
@@ -586,7 +635,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 131,
+      "id": 19,
       "method": "tools/call",
       "params": {
         "name": "measure",
@@ -604,7 +653,7 @@
   },
   {
     "response": {
-      "id": 131,
+      "id": 19,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -619,7 +668,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 132,
+      "id": 20,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -735,7 +784,7 @@
   },
   {
     "response": {
-      "id": 132,
+      "id": 20,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -750,7 +799,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 133,
+      "id": 21,
       "method": "tools/call",
       "params": {
         "name": "execute",
@@ -765,7 +814,7 @@
   },
   {
     "response": {
-      "id": 133,
+      "id": 21,
       "jsonrpc": "2.0",
       "result": {
         "content": [
@@ -780,7 +829,7 @@
   {
     "request": {
       "jsonrpc": "2.0",
-      "id": 134,
+      "id": 22,
       "method": "tools/call",
       "params": {
         "name": "save",
@@ -793,12 +842,12 @@
   },
   {
     "response": {
-      "id": 134,
+      "id": 22,
       "jsonrpc": "2.0",
       "result": {
         "content": [
           {
-            "text": "{\n  \"bytes\": 32448,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "text": "{\n  \"bytes\": 32446,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0161/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
             "type": "text"
           }
         ]

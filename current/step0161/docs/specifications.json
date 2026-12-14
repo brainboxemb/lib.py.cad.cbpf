@@ -617,7 +617,7 @@
       "specifications": [
         {
           "id": "SPEC-SOLPAT-BODY",
-          "statement": "Omitting the feature source copies the entire body as distinct terminal bodies, including the original in the count."
+          "statement": "Omitting the feature source copies the entire body as distinct bodies forming a material set, including the original in the count. The set is not a single-body operand even when it has only one current member."
         },
         {
           "id": "SPEC-SOLPAT-PLACEMENT",
@@ -678,6 +678,10 @@
         {
           "id": "SPEC-DRAFT-REPEAT-JOIN",
           "statement": "Repeat the immediate consuming join of one supported direct drafted tool as a linear feature row on the exact receiver, retaining editable original-inclusive count and pitch. First scope is start alignment, unreversed and without omission."
+        },
+        {
+          "id": "SPEC-SOLPAT-COMPLETE-SET",
+          "statement": "A supported ordinary repeat of an earlier body-pattern result consumes that complete material set, including its original and generated bodies. Retain every current source member and add its requested copies, with original-inclusive quantities and editable source membership. Keep the authored ordinary material source distinct from selected applied features. Reject unsupported set operations, incomplete or stale results and independent uses of consumed operands rather than substituting a body."
         }
       ]
     },
@@ -2204,6 +2208,16 @@
         "SPEC-SOLPAT-COUNT-ONE"
       ],
       "statement": "Bind the exact observed consuming Combine feature of one immediate joined drafted box or named straight contour extrusion to the linear feature pattern; require one live material receiver and preserve consumed-tool validation. Do not select the standalone Draft or reconstruct copies.",
+      "backend": "solidcraft",
+      "source": "docs/dhf/specifications/backends/solidcraft/solid-patterns.yml"
+    },
+    {
+      "id": "BKS-SC-SOLPAT-COMPLETE-SET",
+      "realizes": [
+        "SPEC-SOLPAT-COMPLETE-SET",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "statement": "First supported scope is an ordinary root-owned rectangular body pattern followed by an ordinary circular pattern with literal or symbolic count and signed angular extent, positive Z axis, start alignment and no reversal or omission. Both pattern results must be unnamed and unannotated, with exclusive authored use of the producer and its seed. Bind the exact observed producer feature, not an enumerated body-name snapshot. Validate the complete current operand and exact document inventory, transfer retained members to the new result, and preserve unrelated bodies, components and historical feature identity. Other set consumers remain unsupported.",
       "backend": "solidcraft",
       "source": "docs/dhf/specifications/backends/solidcraft/solid-patterns.yml"
     },
@@ -5998,6 +6012,75 @@
       "method": "Execute parameter-dependent named Path2D socket and key with applied row and mirror inside a component owner.",
       "criteria": [
         "One closed receiver per owner has all original and generated measured sections and independent volume through saved count, pitch, ratio and dimension edits."
+      ],
+      "source": "docs/dhf/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-COMPLETE-SET-LIFETIME",
+      "verifies": [
+        "SPEC-SOLPAT-COMPLETE-SET"
+      ],
+      "owner": "unit.backend",
+      "method": "Resolve owner-local complete results after transfer, removal, recreation, copy and invalid transitions.",
+      "criteria": [
+        "Retain the ordered complete current set and independent feature history; reject missing, empty, absent, partially consumed and stale operands.",
+        "Equal opaque handles in different owners remain independent; invalid transitions preserve existing results and feature bindings."
+      ],
+      "source": "docs/dhf/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-COMPLETE-SET-PLAN",
+      "verifies": [
+        "SPEC-SOLPAT-COMPLETE-SET",
+        "BKS-SC-SOLPAT-COMPLETE-SET"
+      ],
+      "owner": "unit.backend",
+      "method": "Plan the supported ordinary nested pattern and independently invalid or out-of-scope source uses.",
+      "criteria": [
+        "The exact earlier producer is the complete operand, including at count one; neutral serialization and ordinary source selection are unchanged.",
+        "Scalar continuation, unsupported repeat modes, component-local scope, duplicate authored uses and unsupported annotations are rejected before execution."
+      ],
+      "source": "docs/dhf/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-COMPLETE-SET-EFFECT",
+      "verifies": [
+        "BKS-SC-SOLPAT-COMPLETE-SET"
+      ],
+      "owner": "unit.backend",
+      "method": "Validate complete-set repeat responses against independent body inventories and exact producer binding.",
+      "criteria": [
+        "Transfer all retained members in source order and add exactly the requested copies without modifying unrelated bodies.",
+        "Reject missing or additional inventory, foreign or duplicate members, incorrect effects and invalid feature identity."
+      ],
+      "source": "docs/dhf/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-COMPLETE-SET-EDIT",
+      "verifies": [
+        "SPEC-SOLPAT-COMPLETE-SET",
+        "BKS-SC-SOLPAT-COMPLETE-SET",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "owner": "integration.backend.solidcraft",
+      "method": "Repeat a complete rectangular body set around Z and edit saved source counts, pitches, dimensions, outer count and signed angular extent.",
+      "criteria": [
+        "Exact closed body counts, centers, bounds and independent volumes agree for count one, growth, shrink, restoration and saved reopening.",
+        "The exact observed producer is selected; asymmetric bore orientations, independent sets, sentinel and component ownership remain correct."
+      ],
+      "source": "docs/dhf/verification/features/solid-patterns.yml"
+    },
+    {
+      "id": "VER-SOLPAT-COMPLETE-SET-PUBLIC",
+      "verifies": [
+        "SPEC-SOLPAT-COMPLETE-SET",
+        "SPEC-SOLPAT-EDIT"
+      ],
+      "owner": "integration.forge",
+      "method": "Author ordinary rectangular and circular composition through the existing public Shape methods.",
+      "criteria": [
+        "The public model retains ordinary neutral pattern intent, no explicit applied-feature selection or backend identity.",
+        "Exact physical centers, volumes and body counts agree through saved count and dimension edits."
       ],
       "source": "docs/dhf/verification/features/solid-patterns.yml"
     },
