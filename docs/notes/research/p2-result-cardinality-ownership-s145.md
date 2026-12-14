@@ -1849,3 +1849,62 @@ feature paths and do not weaken their tests.
 
 This is design preparation only. Neither #1028 nor #1027 was changed;
 the research branch retains all earlier failing probes.
+
+
+### Named downstream member target changes the wrong geometry
+
+Research #1026 at `30d85fc7154aa8bb66901e3ce82e1096f613ca25`,
+[run 49233801810](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49233801810),
+passed static checks and the one-axis control. The two-axis case
+failed the independent material selection oracle.
+
+Author a rectangular pattern of 6 mm cubes, initially 2x2, with
+`body_name_template: "Grid_{i}"`. Select the measured station (1,0)
+using its observed name Grid_2. Apply a 2 mm bottom cut covering
+the full possible grid, with exactly that one target. Save/reopen,
+edit first pitch to 14 mm and first count to three; then change
+second count to three. Every parameter change reports no errors.
+
+| Logical station | Expected volume (mm³) | Observed volume (mm³) | Observed name |
+| --- | ---: | ---: | --- |
+| (1,0), selected | 144 | 216 | Grid_3 |
+| (0,2), unselected | 216 | 144 | Grid_2 |
+
+The cut now modifies the wrong body. This is stronger evidence than
+the previous name-renumbering probe: it is a silent geometry error
+when a downstream name-based material operand is assumed to identify
+a logical member. Both bodies are closed and their horizontal bounds
+and exact grid positions are correct. The one-axis control retains
+the selected station through the tested count/pitch edits and reopening;
+that limited success is not a general member reference.
+
+The first run 49233671510 stopped on formatting; the exact formatter
+diff was applied without changing any assertion. The failing geometry
+oracle is retained on #1026.
+
+### Requirements for a future engine-supported member selection
+
+Pinned SolidCraft 0.61.0 source confirms ExtrudeParams.targets and
+participants are StringList fields, and MoveParams.bodies is also a
+StringList. Occurrence paths in MoveParams identify component copies,
+not arbitrary body pattern members. In contrast, the existing
+PatternAddress can store placement steps and PatternMemberKey can store
+semantic source identity for omissions. It is not a general downstream
+material selector in the reviewed command schemas.
+
+An upstream capability request can therefore use the measured wrong-
+station case as the minimum independent witness. An exact saved body
+selection would need to bind the producer, logical placement and
+semantic source member within its owner, preserve that identity when
+counts or spacing change, and explicitly diagnose absence/ambiguity
+instead of choosing the current occupant of the old ordinal name.
+Whether an absent member should produce an inactive feature or a
+diagnostic needs review; it must never modify an unrelated member.
+A whole-producer selection is a separate demand: all current members,
+including new members, rather than one persistent station.
+
+Do not infer a transport format or public CBPF selector from the
+omission address representation. Do not repair names in an adapter
+after every parameter change: the saved model itself must rebuild
+correctly. This is a proposed capability requirement, not a change
+to the external repository or an assertion about later releases.
