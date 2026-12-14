@@ -16,8 +16,9 @@ from cbpf import Sphere model = Sphere(10).move(x=3, y=-2, z=6) Model parameters
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 3, -2, 6 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Sphere true 4188.790204786391 Min: [-7.000000000000005,-12.000000000000004,-4]
-Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;7dc6a87d-dc93-4de6-a3e6-580c435a1663&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0160 · passed
-Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/moved-sphere/" itemprop="url" />
+Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;322b2027-42cb-4944-8841-ecf2c1f9fe06&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0161 · passed (adopted)
+Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
+Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/moved-sphere/" itemprop="url" />
 
 <meta property="og:title" content="Moved sphere">
 <meta
@@ -561,7 +562,7 @@ model = Sphere(10).move(x=3, y=-2, z=6)
     &#34;minimum&#34;: true,
     &#34;volume_mm3&#34;: true
   },
-  &#34;execution_id&#34;: &#34;7dc6a87d-dc93-4de6-a3e6-580c435a1663&#34;,
+  &#34;execution_id&#34;: &#34;322b2027-42cb-4944-8841-ecf2c1f9fe06&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;closed&#34;: true,
@@ -606,9 +607,9 @@ model = Sphere(10).move(x=3, y=-2, z=6)
     Execution evidenceGeometry verificationIRNative session trace
   
   Qualification context
-  step0160 · passed
-  Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21
-  
+  step0161 · passed (adopted)
+  Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
+  Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
   
 
     
@@ -631,9 +632,10 @@ from cbpf import Sphere model = Sphere(10).move(x=3, y=-2, z=6) Model parameters
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 3, -2, 6 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Sphere true 4188.790204786391 Min: [-7.000000000000005,-12.000000000000004,-4]
-Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;7dc6a87d-dc93-4de6-a3e6-580c435a1663&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0160 · passed
-Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21">
-	<meta itemprop="wordCount" content="434">
+Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;322b2027-42cb-4944-8841-ecf2c1f9fe06&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0161 · passed (adopted)
+Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
+Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.">
+	<meta itemprop="wordCount" content="441">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Moved sphere">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -643,8 +645,9 @@ from cbpf import Sphere model = Sphere(10).move(x=3, y=-2, z=6) Model parameters
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;radius&#34;: 10, &#34;type&#34;: &#34;sphere&#34; }, &#34;position&#34;: [ 3, -2, 6 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Sphere true 4188.790204786391 Min: [-7.000000000000005,-12.000000000000004,-4]
-Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;7dc6a87d-dc93-4de6-a3e6-580c435a1663&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0160 · passed
-Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21">
+Max: [13.000000000000002,8.000000000000004,16] Complete published geometry report { &#34;checks&#34;: { &#34;body_count&#34;: true, &#34;closed&#34;: true, &#34;created_identity&#34;: true, &#34;maximum&#34;: true, &#34;minimum&#34;: true, &#34;volume_mm3&#34;: true }, &#34;execution_id&#34;: &#34;322b2027-42cb-4944-8841-ecf2c1f9fe06&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13, 8, 16 ], &#34;minimum&#34;: [ -7, -12, -4 ], &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;observed&#34;: { &#34;body_count&#34;: 1, &#34;closed&#34;: true, &#34;maximum&#34;: [ 13.000000000000002, 8.000000000000004, 16 ], &#34;minimum&#34;: [ -7.000000000000005, -12.000000000000004, -4 ], &#34;name&#34;: &#34;Sphere&#34;, &#34;volume_mm3&#34;: 4188.790204786391 }, &#34;result&#34;: &#34;passed&#34;, &#34;tolerances&#34;: { &#34;coordinates_mm&#34;: 0.000001, &#34;volume_mm3&#34;: 0.00001 } } Published files Execution evidence Geometry verification IR Native session trace Qualification context step0161 · passed (adopted)
+Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
+Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -1203,7 +1206,7 @@ Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/moved_sphere/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/moved_sphere/preview.png" alt="Native preview of Moved sphere" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/moved_sphere/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/moved_sphere/preview.png" alt="Native preview of Moved sphere" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1655,7 +1658,7 @@ Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91d5a3f1643b41ee5d36c55a1132abe73818ca21/examples/moved_sphere/model.py"><code>examples/moved_sphere/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/examples/moved_sphere/model.py"><code>examples/moved_sphere/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Sphere</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
@@ -1731,7 +1734,7 @@ Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21">
     "minimum": true,
     "volume_mm3": true
   },
-  "execution_id": "7dc6a87d-dc93-4de6-a3e6-580c435a1663",
+  "execution_id": "322b2027-42cb-4944-8841-ecf2c1f9fe06",
   "expected": {
     "body_count": 1,
     "closed": true,
@@ -1773,12 +1776,12 @@ Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/moved_sphere/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/moved_sphere/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/moved_sphere/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/moved_sphere/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/moved_sphere/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/moved_sphere/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/moved_sphere/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/moved_sphere/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0160 · passed</p>
-  <p>Source revision: <code>91d5a3f1643b41ee5d36c55a1132abe73818ca21</code></p>
-  
+  <p>step0161 · passed (adopted)</p>
+  <p>Source revision: <code>7b177e6d655ae8ccb9b2839d631ab430e3983e0e</code></p>
+  <p>Original execution: <code>12c5acf6f22a2a22c9dcf64d57419b6186b0ca03</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 
@@ -1945,7 +1948,7 @@ on the dimension parameters.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.6bcecdc181ee053cf9e811f2bafc532497222df2ff19cdebb763ba811efa5b1c.js" integrity="sha256-a87NwYHuBTz56BHyuvxTJJciLfL/Gc3rt2O6gR76Wxw="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d4d192a6f49582cafb1ab2740bfcc5d94604c507631d5f568cba282f0f994c12.js" integrity="sha256-1NGSpvSVgsr7GrJ0C/zF2UYExQdjHV9WjLooLw&#43;ZTBI="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

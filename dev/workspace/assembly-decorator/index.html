@@ -17,8 +17,9 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Plate:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;73e149c6-a3b3-4a8e-96e1-d86e7741e478&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0160 · passed
-Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;8ca079df-204c-4e86-b7a2-a7a395b49b03&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0161 · passed (adopted)
+Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
+Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
 Related record Overview API Reference assembly Turn a class with build() into a named assembly factory.
 assembly(cls=None, *, name=None)
 Decorate a class whose build() creates local component occurrences. Return None to retain the local members, return one local member, or return their complete local composition. The resulting named assembly is a reusable hierarchy that may contain other named assemblies. It does not create mechanical joints automatically. **Parameters.** Explicitly selected local and imported factories use the component root parameter binding. Child defaults remain fixed unless explicitly published. **Reuse and variants.** The callable factory also exposes instance(), with_material() and with_appearance(). Reuse compatible definitions within the same owning context with instance(); each occurrence starts at the origin without rotation. Use copy() to inherit an existing occurrence&#39;s pose. Presentation variants are separate callable factories, and their defaults do not override independently owned child geometry. Parameters cls · type | None Model class with build(). name · str | None Optional definition name. Full API Reference
@@ -5139,7 +5140,7 @@ model = Frame()
       &#34;volume_mm3&#34;: 24000
     }
   ],
-  &#34;execution_id&#34;: &#34;73e149c6-a3b3-4a8e-96e1-d86e7741e478&#34;,
+  &#34;execution_id&#34;: &#34;8ca079df-204c-4e86-b7a2-a7a395b49b03&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5149,9 +5150,9 @@ model = Frame()
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0160 · passed
-  Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21
-  
+  step0161 · passed (adopted)
+  Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
+  Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
   
 
 
@@ -5241,8 +5242,9 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Plate:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;73e149c6-a3b3-4a8e-96e1-d86e7741e478&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0160 · passed
-Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;8ca079df-204c-4e86-b7a2-a7a395b49b03&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0161 · passed (adopted)
+Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
+Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
 Related record Overview API Reference assembly Turn a class with build() into a named assembly factory.
 assembly(cls=None, *, name=None)
 Decorate a class whose build() creates local component occurrences. Return None to retain the local members, return one local member, or return their complete local composition. The resulting named assembly is a reusable hierarchy that may contain other named assemblies. It does not create mechanical joints automatically. **Parameters.** Explicitly selected local and imported factories use the component root parameter binding. Child defaults remain fixed unless explicitly published. **Reuse and variants.** The callable factory also exposes instance(), with_material() and with_appearance(). Reuse compatible definitions within the same owning context with instance(); each occurrence starts at the origin without rotation. Use copy() to inherit an existing occurrence&#39;s pose. Presentation variants are separate callable factories, and their defaults do not override independently owned child geometry. Parameters cls · type | None Model class with build(). name · str | None Optional definition name. Full API Reference
@@ -5251,7 +5253,7 @@ a &#43; b
 Use &#43; to collect independent Component, Occurrence or named Assembly members within their common owning context. An addition chain of unnamed selections remains flat. Explicitly named assemblies retain their nested hierarchy. The operation preserves the defined copy and placement order. It does not join material, create a CAD group for each addition or establish a mechanical joint. Raw Shape operands use the separate Boolean addition operation. Parameters a · Component | Occurrence First independent occurrence or composition. b · Component | Occurrence Another sibling occurrence or composition. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1106">
+	<meta itemprop="wordCount" content="1113">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Static assembly decorator">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
@@ -5262,8 +5264,9 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;assembly&#34;: true, &#34;name&#34;: &#34;Frame&#34;, &#34;objects&#34;: [ { &#34;name&#34;: &#34;Plate&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;name&#34;: &#34;Right&#34;, &#34;source&#34;: 0, &#34;type&#34;: &#34;occurrence&#34; }, { &#34;operation&#34;: &#34;at&#34;, &#34;target&#34;: 1, &#34;type&#34;: &#34;placement&#34;, &#34;xyz&#34;: [ 80, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 24000 Min: [-30,-20,-5]
 Max: [30,20,5] Box (Frame:1/Plate:2) true 24000 Min: [50,-20,-5]
-Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;73e149c6-a3b3-4a8e-96e1-d86e7741e478&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0160 · passed
-Source revision: 91d5a3f1643b41ee5d36c55a1132abe73818ca21
+Max: [110,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 24000 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 110, 20, 5 ], &#34;minimum&#34;: [ 50, -20, -5 ], &#34;name&#34;: &#34;Box (Frame:1/Plate:2)&#34;, &#34;volume_mm3&#34;: 24000 } ], &#34;execution_id&#34;: &#34;8ca079df-204c-4e86-b7a2-a7a395b49b03&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0161 · passed (adopted)
+Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
+Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
 Related record Overview API Reference assembly Turn a class with build() into a named assembly factory.
 assembly(cls=None, *, name=None)
 Decorate a class whose build() creates local component occurrences. Return None to retain the local members, return one local member, or return their complete local composition. The resulting named assembly is a reusable hierarchy that may contain other named assemblies. It does not create mechanical joints automatically. **Parameters.** Explicitly selected local and imported factories use the component root parameter binding. Child defaults remain fixed unless explicitly published. **Reuse and variants.** The callable factory also exposes instance(), with_material() and with_appearance(). Reuse compatible definitions within the same owning context with instance(); each occurrence starts at the origin without rotation. Use copy() to inherit an existing occurrence&#39;s pose. Presentation variants are separate callable factories, and their defaults do not override independently owned child geometry. Parameters cls · type | None Model class with build(). name · str | None Optional definition name. Full API Reference
@@ -10319,7 +10322,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/assembly_decorator/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/assembly_decorator/preview.png" alt="Native preview of Static assembly decorator" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/assembly_decorator/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/assembly_decorator/preview.png" alt="Native preview of Static assembly decorator" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -10775,7 +10778,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91d5a3f1643b41ee5d36c55a1132abe73818ca21/examples/assembly_decorator/model.py"><code>examples/assembly_decorator/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/examples/assembly_decorator/model.py"><code>examples/assembly_decorator/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">assembly</span><span class="p">,</span> <span class="n">component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
@@ -10927,19 +10930,19 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 24000
     }
   ],
-  "execution_id": "73e149c6-a3b3-4a8e-96e1-d86e7741e478",
+  "execution_id": "8ca079df-204c-4e86-b7a2-a7a395b49b03",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/assembly_decorator/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/assembly_decorator/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/assembly_decorator/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/assembly_decorator/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/assembly_decorator/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a0908cf394abbbeffc0498e371d5adedb23a9a4e/step0160/examples/assembly_decorator/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/assembly_decorator/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/assembly_decorator/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/assembly_decorator/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/assembly_decorator/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/assembly_decorator/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/assembly_decorator/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0160 · passed</p>
-  <p>Source revision: <code>91d5a3f1643b41ee5d36c55a1132abe73818ca21</code></p>
-  
+  <p>step0161 · passed (adopted)</p>
+  <p>Source revision: <code>7b177e6d655ae8ccb9b2839d631ab430e3983e0e</code></p>
+  <p>Original execution: <code>12c5acf6f22a2a22c9dcf64d57419b6186b0ca03</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -11127,7 +11130,7 @@ The operation preserves the defined copy and placement order. It does not join m
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.6bcecdc181ee053cf9e811f2bafc532497222df2ff19cdebb763ba811efa5b1c.js" integrity="sha256-a87NwYHuBTz56BHyuvxTJJciLfL/Gc3rt2O6gR76Wxw="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d4d192a6f49582cafb1ab2740bfcc5d94604c507631d5f568cba282f0f994c12.js" integrity="sha256-1NGSpvSVgsr7GrJ0C/zF2UYExQdjHV9WjLooLw&#43;ZTBI="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
