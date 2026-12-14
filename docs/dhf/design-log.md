@@ -1,4 +1,4 @@
-# Step0166 — Editable positive material scaling (Candidate)
+# Step0166 — Editable positive material scaling (Accepted)
 
 [Change 0435](changes/0435-material-scale.md), #1048.
 Maintainer-approved Scale target, first bounded fixed-point scalar
@@ -10,7 +10,10 @@ and owner inventory; no new registry. Pinned production SCPF
 0baee90cba948910821673293c2c58b8c58673f5 has no equivalent public API;
 no production, consumer or runtime changes. General side selection,
 associative pivots, downstream geometry and dynamic sets remain open.
-Candidate acceptance and permanent archive are pending.
+Full Ready 49347941817 and permanent 49350892898 passed: 2169 unit,
+492 integration, 539 tooling, 7 architecture, 807 SolidCraft.
+Accepted DEV 8210b09b, evidence 9fae918a, exact snapshot 492a0b16.
+[S166 review](history/reviews/step0166-material-scale.md).
 
 # Step0165 — Editable complete material partition (Accepted)
 
