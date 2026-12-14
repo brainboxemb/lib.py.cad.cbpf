@@ -303,3 +303,10 @@ verifications:
     method: Execute the exact documented public example and retain measured evidence.
     criteria:
       - Two closed 480 mm³ bodies occupy the expected adjacent bounds, with one managed split.
+  - id: VER-SHAPE-PLANE-PARTITION-SOURCE
+    verifies: [SPEC-SHAPE-PLANE-PARTITION, transformations.split]
+    owner: integration.source
+    method: Compile equivalent file and memory sources, select a complete result, and compile a linked component and an invalid stale source.
+    criteria:
+      - Preserve exact neutral intent, parameter units, selected roots and shared definition ownership.
+      - Reject consumed source reuse and keep the next compilation independent.
