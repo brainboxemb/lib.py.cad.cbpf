@@ -33,7 +33,9 @@ def test_scale_preserves_symbolic_factors_and_source():
         assert [(p.name, p.unit) for p in model.parameters] == [("factor_n", "")]
 
 
-@pytest.mark.parametrize("factor", [0, -1, True, float("inf"), float("nan"), (2, 0), (1, 0, 1)])
+@pytest.mark.parametrize(
+    "factor", [0, -1, True, float("inf"), float("nan"), (2, 0), (1, 0, 1)]
+)
 @pytest.mark.verifies("VER-SHAPE-SCALE-REJECTION", id="TEST-SCALE-FACTOR")
 def test_scale_rejects_invalid_factors(factor):
     """Given: One current stock.
