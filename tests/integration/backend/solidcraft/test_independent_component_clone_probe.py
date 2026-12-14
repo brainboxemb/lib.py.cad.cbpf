@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, OccurrenceIR, PlacementIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
@@ -133,6 +133,161 @@ def test_independent_component_clone_replays(native_case, native_session, native
                 h = value
             else:
                 lengths[index] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+def test_independent_assembly_clone_preserves_internal_sharing(
+    native_case, native_session, native_query
+):
+    """Given: A child definition placed twice inside one assembly.
+    When: Clone the assembly and edit each distinct child history.
+    Then: Preserve sharing inside each assembly, with independent definitions.
+    """
+    output, command = native_case("independent_assembly_clone")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    child = ComponentIR(
+        "Child", (ShapeIR(BoxIR(2, 3, height), name="Block", anchor="bottom"),)
+    )
+    sibling = OccurrenceIR(child, "Sibling")
+    assembly = ComponentIR(
+        "Assembly",
+        (child, sibling, PlacementIR(sibling, "at", (0, 20, 0))),
+        assembly=True,
+    )
+    model = ModelIR((assembly,))
+    source_parent = source_child = source_root = None
+    clone_parent = clone_child = clone_root = None
+    source_ids = set()
+    clone_ids = set()
+    source_length = clone_length = None
+    lengths = [2, 2]
+
+    def nodes(backend):
+        return {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+
+    def rows(backend):
+        response = native_query(backend, "parameters.list", {"filter": "feature"})
+        assert response["cycles"] == []
+        return {row["name"]: row for row in response["parameters"]}
+
+    def verify(backend):
+        expected = []
+        for x, length in zip((0, 60), lengths, strict=True):
+            for y in (0, 20):
+                expected.append(
+                    (
+                        (x - length / 2, y - 1.5, 0),
+                        (x + length / 2, y + 1.5, 4),
+                        12 * length,
+                    )
+                )
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+
+        current = nodes(backend)
+        assert set(current) == {0, source_parent, source_child, clone_parent, clone_child}
+        assert not current[0]["bodies"]
+        assert {item["id"] for item in current[0]["children"]} == {
+            source_root,
+            clone_root,
+        }
+        for parent, child_id, root, ids, x in (
+            (source_parent, source_child, source_root, source_ids, 0),
+            (clone_parent, clone_child, clone_root, clone_ids, 60),
+        ):
+            assert current[parent]["parent"] == 0
+            assert not current[parent]["bodies"]
+            (parent_placement,) = current[parent]["occurrences"]
+            assert parent_placement["id"] == root
+            assert parent_placement["transform"][3][:3] == pytest.approx((x, 0, 0))
+            assert current[child_id]["parent"] == parent
+            assert len(current[child_id]["bodies"]) == 1
+            assert len(current[child_id]["features"]) == 1
+            placements = current[child_id]["occurrences"]
+            assert len(placements) == 2
+            assert {item["id"] for item in placements} == ids
+            assert {item["id"] for item in current[parent]["children"]} == ids
+            assert all(item["parent"] == parent for item in placements)
+            centers = sorted(tuple(item["transform"][3][:3]) for item in placements)
+            assert centers[0] == pytest.approx((0, 0, 0))
+            assert centers[1] == pytest.approx((0, 20, 0))
+        assert source_ids.isdisjoint(clone_ids)
+        assert current[source_child]["bodies"] != current[clone_child]["bodies"]
+        assert current[source_child]["features"] != current[clone_child]["features"]
+        current_rows = rows(backend)
+        assert current_rows[source_length]["value"] == pytest.approx(lengths[0])
+        assert current_rows[clone_length]["value"] == pytest.approx(lengths[1])
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        definitions = {item.name: item for item in result.created_components}
+        source_parent = definitions["Assembly"].component
+        source_root = definitions["Assembly"].occurrence
+        source_child = definitions["Child"].component
+        (linked,) = result.created_occurrences
+        assert linked.component == source_child
+        source_ids = {definitions["Child"].occurrence, linked.occurrence}
+        current = nodes(backend)
+        (feature_name,) = current[source_child]["features"]
+        (source_length,) = (
+            name
+            for name, row in rows(backend).items()
+            if row["feature"] == feature_name and row["value"] == 2
+        )
+        copied = native_query(
+            backend,
+            "component.paste_new",
+            {
+                "component": source_parent,
+                "occurrence": source_root,
+                "path": [source_root],
+                "translate": [60, 0, 0],
+            },
+        )
+        assert copied["components"] == 2 and copied["bodies"] == 1
+        assert copied["frozen_bodies"] == []
+        clone_parent = copied["component"]
+        clone_root = copied["occurrence"]
+        current = nodes(backend)
+        (clone_child,) = (
+            entry["id"]
+            for entry in current.values()
+            if entry["parent"] == clone_parent
+        )
+        clone_ids = {item["id"] for item in current[clone_child]["occurrences"]}
+        (clone_feature_name,) = current[clone_child]["features"]
+        (clone_length,) = (
+            name
+            for name, row in rows(backend).items()
+            if row["feature"] == clone_feature_name and row["value"] == 2
+        )
+        assert source_length != clone_length
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for index, name, value in ((0, source_length, 3), (1, clone_length, 5)):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            lengths[index] = value
             verify(backend)
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
