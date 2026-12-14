@@ -572,6 +572,8 @@ class ShapeIR:
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
+        if isinstance(self.geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(self.geometry, SplitIR):
             raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
@@ -584,7 +586,6 @@ class ShapeIR:
                 (
                     BooleanIR,
                     JointCutIR,
-                ScaleIR,
                     BodyMoveIR,
                     BodyMirrorIR,
                     FeatureMirrorIR,
