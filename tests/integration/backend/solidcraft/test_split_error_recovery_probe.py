@@ -635,12 +635,15 @@ def test_split_follows_shared_angled_plane(native_case, native_session, native_q
                     tuple(x + fraction * (y - x) for x, y in zip(a, b, strict=True))
                 )
         assert len(polygon) >= 3
-        area = abs(
-            sum(
-                a[0] * b[1] - a[1] * b[0]
-                for a, b in zip(polygon, polygon[1:] + polygon[:1], strict=True)
+        area = (
+            abs(
+                sum(
+                    a[0] * b[1] - a[1] * b[0]
+                    for a, b in zip(polygon, polygon[1:] + polygon[:1], strict=True)
+                )
             )
-        ) / 2
+            / 2
+        )
         xs, ys = zip(*polygon, strict=True)
         return (min(xs), min(ys), 0), (max(xs), max(ys), h), area * h
 
