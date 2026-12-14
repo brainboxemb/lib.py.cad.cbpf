@@ -1481,3 +1481,9 @@ is evidence of a backend defect. No geometric tolerance relaxed.
 This is the same general dynamic-participation problem as #1032
 but a distinct transform operation. No public Scale implementation
 or numbered-step change is authorized by this probe.
+
+### Follow-up evidence (2026-12-14)
+
+- Root occurrence pattern: PR #1040, run 49303386759, 22 measured cases passed (signed principal/nonprincipal directions, initial counts 1/2, and whole named root subassembly preserving shared child identities/local placements). Public contract proposal: `s164-occurrence-pattern-contract.md`; no product API implemented.
+- Associative scale pivot: PR #1036, run 49304619706, both bounding-box centre and vertex reference cases passed, including dimension/factor edits and reopen. This verifies fixed participants, not dynamic pattern-set membership. The earlier dynamic-membership counterexample remains open and is not bypassed.
+- CNC: PR #1038, run 49301887660, six measured cases passed; through-slot and open-ended groove included. Separate reopened-floor intersection retained 4800 mm³. T-bone side-specific surface-station test is additional, not covered by this run.
