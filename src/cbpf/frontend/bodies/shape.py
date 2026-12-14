@@ -81,7 +81,7 @@ if TYPE_CHECKING:
     from cbpf.frontend.sketch import OpenSketchChain, Sketch
 
 
-__all__ = ["Shape", "cut"]
+__all__ = ["Shape"]
 
 
 def cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape:
