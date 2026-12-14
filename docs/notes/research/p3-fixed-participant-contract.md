@@ -424,3 +424,18 @@ paths produce fixed linked placements. The producer-feature route
 classifies occurrence composition separately from body composition.
 Do not implement occurrence repetition via the material BodyExecution
 ledger or substitute a definition name for an exact occurrence path.
+
+The full component-local draft regression at fe077605 passed run
+49265133183: 2006 unit, 479 source integration, 539 tooling, seven
+architecture and 768 measured SolidCraft cases. The new profile
+correction is a subsequent revision and needs its own verification.
+
+Independent direct-command run 49266287854 at b91f0ae7 passed both
+profile-selection controls. For concentric circles of diameter six
+and two, default selection removes an annular area of 8*pi square
+millimeters; explicit all-region selection removes 9*pi square
+millimeters. Both selected bodies follow the saved cut-depth edits,
+while the intersecting unselected body remains unchanged. This
+confirms the prototype's previous forced-all selection was incorrect
+for nested loops. The corrected neutral-to-adapter candidate is
+a3b2c505, under focused verification in run 49266533603.
