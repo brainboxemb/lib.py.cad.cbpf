@@ -12,6 +12,7 @@ from cbpf.frontend.authoring import (
     require_application,
     require_body_copy_source,
     require_final_configuration,
+    require_joint_cut_roots,
     require_owned,
     track_owned,
 )
@@ -30,6 +31,7 @@ from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.edits import parameter_edit
 from cbpf.frontend.provenance import contours
 from cbpf.frontend.transformations.rotation import rotation_arguments
+from cbpf.ir.component import validate_owner
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
     Relation,
@@ -52,6 +54,7 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
+    JointCutIR,
     Reference,
     ShapeIR,
     ShellIR,
@@ -1302,3 +1305,48 @@ class Shape:
         result = Shape(ShapeIR(intent))
         register(result, self)
         return result
+
+
+def _joint_cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape:
+    """Prepare a bounded joint material result without exporting a public API."""
+    if (
+        not isinstance(targets, tuple)
+        or len(targets) < 2
+        or not all(isinstance(target, Shape) for target in targets)
+        or not isinstance(tool, Shape)
+        or len({id(target) for target in targets}) != len(targets)
+        or any(target is tool for target in targets)
+    ):
+        raise ForgeError(
+            "INVALID_BOOLEAN",
+            "Joint cut requires distinct authored targets and a separate tool.",
+            "model_definition",
+        )
+    operands = (*targets, tool)
+    remaining = require_joint_cut_roots(*operands)
+    if any(operand._configuration is not None for operand in operands):
+        raise invalid_configuration("Configure after geometry is complete.")
+    if any(operand._parameter_edits for operand in operands):
+        raise ForgeError(
+            "INVALID_PARAMETER_EDIT",
+            "Set parameters after geometry is complete.",
+            "model_definition",
+        )
+    intent = ShapeIR(
+        JointCutIR(tuple(target.to_ir() for target in targets), tool.to_ir())
+    )
+    validate_owner(
+        (*tuple(root.to_ir() for root in remaining if isinstance(root, Shape)), intent)
+    )
+    (prepared,), scope = prepare_capture((intent,))
+    if scope is not None:
+        raise ForgeError(
+            "INVALID_FEATURE", "Joint cut cannot be named.", "model_definition"
+        )
+    result = Shape.__new__(Shape)
+    result._configuration = None
+    result._parameter_edits = ()
+    result._intent = prepared
+    with atomic_registration():
+        register(result, *operands, intent=prepared)
+    return result
