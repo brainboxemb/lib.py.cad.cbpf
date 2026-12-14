@@ -105,5 +105,12 @@ draft evidence, not acceptance of the S163 tree. Keep the failed
 upstream persistent-member/dynamic-participation controls in research
 #1026, #1030/#1032; do not broaden the bounded fixed-participant API.
 
-Status: approved S163 candidate; current Ready, integration, permanent
-primary and exact archive pending.
+## Accepted result
+
+Ready 49296490847 passed in 266.6 s. Owner-policy merge #1031
+integrated DEV at `3e434af854b29e33844d47468c124160f933efc9`.
+Permanent primary 49297727975 passed in 326.6 s and published
+`6b8a1c6d4d914069cee0de8e68e28addd3898aa7`. Snapshot
+`snapshot/step0163` at `2a335c7b8c2c7e0d6be45de9cece4884898912e9`
+retains the exact accepted tree `7c0dfe951853c46f97277501ca5fc10233e3ca54`.
+Extended 49299067360 passed independently. See the [S163 review](../history/reviews/step0163-joint-cut.md).
