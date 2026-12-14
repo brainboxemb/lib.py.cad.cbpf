@@ -370,3 +370,22 @@ verify a nested linked definition using repeated authored body names.
 This refinement is under verification. Component appearance/material
 inheritance and configured or nonterminal joint results remain excluded.
 The public API remains unchanged; no merge or numbered step is requested.
+
+The stronger ownership inventory and nested duplicate-label case passed
+run 49264737228 at 75653501: 2006 unit, 479 source integration, seven
+architecture and eighteen selected SolidCraft cases. The nested
+definition uses actual observed local body labels even when a preceding
+definition has the same authored labels. Saved complete removal and
+restoration leave both definitions and linked occurrence IDs/poses
+intact. The transient membership map includes empty definitions and
+rejects an added or missing empty definition. The root and component
+paths still share one material result ledger and one effect validator.
+
+Full draft regression requested at fe077605 (run 49265133183).
+The separate later-occurrence editable pattern limitation is tracked in
+#1033, with the original failing and free-placement control oracles
+retained. A separate complete-occurrence-set probe on #1026 checks
+two distinct definitions and a feature-based repeat through saved
+count, pitch and source height edits. This is not a material body set:
+the repeated results are linked placements of unchanged definitions.
+No public contract change or merge is requested.
