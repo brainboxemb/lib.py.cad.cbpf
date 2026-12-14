@@ -18,7 +18,6 @@ from cbpf.backend.solidcraft.commands.mirror import (
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
-from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetFoldCommand,
@@ -26,6 +25,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetPathFlangeCommand,
     SheetPerforateCommand,
 )
+from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick, plan_sheet_profile
 from cbpf.backend.solidcraft.pattern_sources import (
     moved_cylinder_chain,
