@@ -1,5 +1,7 @@
 """Measure complete occurrence-result repetition independently of body sets."""
 
+import math
+
 import pytest
 
 from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
@@ -7,15 +9,19 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
 
-@pytest.mark.parametrize("initial_count", [1, 2])
+@pytest.mark.parametrize(
+    ("initial_count", "initial_outer_count"), [(1, 2), (2, 2), (2, 1)]
+)
 def test_complete_occurrence_set_follows_producer_across_saved_edits(
-    initial_count, native_case, native_session, native_query
+    initial_count, initial_outer_count, native_case, native_session, native_query
 ):
     """Given: A rectangular pattern of two independent component definitions.
     When: Circularly repeat the complete occurrence feature and edit its source.
     Then: Retain every current placement, shared geometry and exact definition.
     """
-    output, command = native_case(f"complete_occurrence_set_replay_{initial_count}")
+    output, command = native_case(
+        f"complete_occurrence_set_replay_{initial_count}_{initial_outer_count}"
+    )
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(4), "mm")
     a = ComponentIR(
@@ -38,6 +44,8 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
         "pitch_x_mm": 12,
         "pitch_y_mm": 10,
         "height_mm": 4,
+        "outer_count": initial_outer_count,
+        "sweep_deg": 360,
     }
     definitions = {}
     seeds = set()
@@ -46,23 +54,32 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
     def verify(backend):
         nx, ny = values["nx_count"], values["ny_count"]
         dx, dy, h = (values[key] for key in ("pitch_x_mm", "pitch_y_mm", "height_mm"))
+        count, angle = values["outer_count"], values["sweep_deg"]
+        delta = 0 if count == 1 else angle / (count if abs(angle) == 360 else count - 1)
         expected = [((-1, 99, 0), (1, 101, 2), 8)]
         for x0, width, length in ((20, 6, 4), (100, 4, 2)):
             for ix in range(nx):
                 for iy in range(ny):
                     x, y = x0 + ix * dx, 5 + iy * dy
-                    for sign in (-1, 1):
-                        cx, cy = sign * x, sign * y
+                    for station in range(count):
+                        theta = math.radians(station * delta)
+                        cs, sn = math.cos(theta), math.sin(theta)
+                        cx, cy = cs * x - sn * y, sn * x + cs * y
+                        hx = (abs(cs) * width + abs(sn) * length) / 2
+                        hy = (abs(sn) * width + abs(cs) * length) / 2
                         expected.append(
                             (
-                                (cx - width / 2, cy - length / 2, 0),
-                                (cx + width / 2, cy + length / 2, h),
+                                (cx - hx, cy - hy, 0),
+                                (cx + hx, cy + hy, h),
                                 width * length * h,
                             )
                         )
-        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        measured = sorted(
+            backend.measure(), key=lambda body: tuple(round(v, 6) for v in body.minimum)
+        )
+        expected.sort(key=lambda item: tuple(round(v, 6) for v in item[0]))
         assert len(measured) == len(expected)
-        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+        for body, (lo, hi, volume) in zip(measured, expected, strict=True):
             assert body.closed
             assert body.minimum == pytest.approx(lo, abs=1e-5)
             assert body.maximum == pytest.approx(hi, abs=1e-5)
@@ -79,7 +96,7 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
             assert node["parent"] == 0 and node["bodies"] == [name]
             occurrences = node["occurrences"]
             ids = {item["id"] for item in occurrences}
-            assert len(occurrences) == len(ids) == 2 * nx * ny
+            assert len(occurrences) == len(ids) == count * nx * ny
             assert not current & ids
             current.update(ids)
         assert seeds <= current
@@ -97,14 +114,21 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
         }
         seeds = {item.occurrence for item in result.created_components}
         assert len(definitions) == len(seeds) == 2
-        for key in ("nx_count", "ny_count", "pitch_x_mm", "pitch_y_mm"):
+        for key, unit in (
+            ("nx_count", ""),
+            ("ny_count", ""),
+            ("pitch_x_mm", "mm"),
+            ("pitch_y_mm", "mm"),
+            ("outer_count", ""),
+            ("sweep_deg", "deg"),
+        ):
             native_query(
                 backend,
                 "parameters.add",
                 {
                     "name": key,
                     "expression": values[key],
-                    "unit": "" if key.endswith("_count") else "mm",
+                    "unit": unit,
                 },
             )
         rect = native_query(
@@ -129,12 +153,14 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
             {
                 "features": ["RectComp"],
                 "axis": "Z",
-                "count": 2,
-                "angle": 360,
+                "count": "outer_count",
+                "angle": "sweep_deg",
                 "name": "CircComp",
             },
         )
-        assert len(circ["occurrences"]) == 2 * initial_count**2
+        assert len(circ["occurrences"]) == 2 * initial_count**2 * (
+            initial_outer_count - 1
+        )
         assert type(circ.get("feature")) is int, circ
         assert rect["feature"] != circ["feature"]
         features = {"RectComp": rect["feature"], "CircComp": circ["feature"]}
@@ -155,6 +181,15 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
             ("ny_count", 1),
             ("nx_count", 3),
             ("ny_count", 2),
+            ("outer_count", 4),
+            ("outer_count", 2),
+            ("sweep_deg", 180),
+            ("outer_count", 3),
+            ("sweep_deg", -180),
+            ("outer_count", 1),
+            ("outer_count", 3),
+            ("sweep_deg", 360),
+            ("outer_count", 2),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
