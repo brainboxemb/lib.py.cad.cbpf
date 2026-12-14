@@ -22,6 +22,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S165 | P3e — Editable complete material partition | Accepted; permanent evidence and exact archive verified |
 | S166 | P3f — Fixed-point positive scalar Scale | Accepted; permanent evidence and exact archive verified |
 | S167 | P3f — Ordered scalar Scale and rigid transform composition | Accepted; permanent evidence and exact archive verified |
+| S168 | P3f — Scale of stable analytic primitives | Candidate; qualification pending (#1062) |
 | Subsequent steps | Oriented side retention/selection, associative Scale pivots and other composition | Research and approved target; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
