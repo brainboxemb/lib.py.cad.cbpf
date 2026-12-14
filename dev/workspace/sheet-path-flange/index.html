@@ -16,9 +16,9 @@ Model source examples/sheet_path_flange/model.py
 from cbpf import Plane, Rectangle2D, Sketch radius_mm = 3 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Path&#34;, plane=Plane.XZ) as sketch: path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish() model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 3 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edge&#34;: [ 40, 0, 2 ], &#34;path&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Path&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 40, 2 ], [ 40, 14 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XZ&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_path_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7062.6548245600015 Min: [-40,-20,-1.7763568394002505e-15]
-Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;d47e6057-8eac-4d80-b2bd-31a266320cf5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0161 · passed (adopted)
-Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
-Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
+Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;a5e7efc1-41ea-4198-9583-bd431b391cd3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0161 · passed (adopted)
+Source revision: ec81f71fc94a7998fdce9af3d3a139b9982b929e
+Original execution: b2c8386d110748b0c93ee81cf59db3555ba94f59 · Adoption evidence.
 Related record Overview API Reference path_flange Add a sheet flange along a connected straight-segment path.
 shape.path_flange(*, edge, path, radius=None)
 Select a source sheet edge with a fixed XYZ point. Supply a completed open sketch chain belonging to the same owning context. SolidCraft supports one to 64 connected straight segments in this chain; circular arcs are not supported. The optional radius is a positive inside bend radius in millimeters. If omitted, the sheet rule supplies the bend radius. The path is consumed by the operation, which adds the flange to the existing sheet. Parameters edge · XYZ Fixed XYZ edge pick. path · OpenSketchChain Completed owned line-only chain. radius · Scalar | None (mm) Optional positive bend radius. Full API Reference
@@ -5167,7 +5167,7 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
       &#34;volume_mm3&#34;: 7062.6548245600015
     }
   ],
-  &#34;execution_id&#34;: &#34;d47e6057-8eac-4d80-b2bd-31a266320cf5&#34;,
+  &#34;execution_id&#34;: &#34;a5e7efc1-41ea-4198-9583-bd431b391cd3&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5178,8 +5178,8 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
   
   Qualification context
   step0161 · passed (adopted)
-  Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
-  Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
+  Source revision: ec81f71fc94a7998fdce9af3d3a139b9982b929e
+  Original execution: b2c8386d110748b0c93ee81cf59db3555ba94f59 · Adoption evidence.
   
 
 
@@ -5235,6 +5235,8 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
             Authored IR matches the independently committed expected intent.Native body and manufacturing measurements match independent geometry.Retain model, execution, verification, saved design and preview.
             Linked specifications and requirements
             
+            
+              
             
               
             
@@ -5650,6 +5652,8 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
                 
               
             
+              
+                
               
                 
               
@@ -6118,6 +6122,8 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
     
       
     
+      
+    
     
       
         
@@ -6351,6 +6357,8 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
         
       
     
+      
+        
       
         
       
@@ -6627,9 +6635,9 @@ Model source examples/sheet_path_flange/model.py
 from cbpf import Plane, Rectangle2D, Sketch radius_mm = 3 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Path&#34;, plane=Plane.XZ) as sketch: path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish() model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 3 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edge&#34;: [ 40, 0, 2 ], &#34;path&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Path&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 40, 2 ], [ 40, 14 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XZ&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_path_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7062.6548245600015 Min: [-40,-20,-1.7763568394002505e-15]
-Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;d47e6057-8eac-4d80-b2bd-31a266320cf5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0161 · passed (adopted)
-Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
-Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
+Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;a5e7efc1-41ea-4198-9583-bd431b391cd3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0161 · passed (adopted)
+Source revision: ec81f71fc94a7998fdce9af3d3a139b9982b929e
+Original execution: b2c8386d110748b0c93ee81cf59db3555ba94f59 · Adoption evidence.
 Related record Overview API Reference path_flange Add a sheet flange along a connected straight-segment path.
 shape.path_flange(*, edge, path, radius=None)
 Select a source sheet edge with a fixed XYZ point. Supply a completed open sketch chain belonging to the same owning context. SolidCraft supports one to 64 connected straight segments in this chain; circular arcs are not supported. The optional radius is a positive inside bend radius in millimeters. If omitted, the sheet rule supplies the bend radius. The path is consumed by the operation, which adds the flange to the existing sheet. Parameters edge · XYZ Fixed XYZ edge pick. path · OpenSketchChain Completed owned line-only chain. radius · Scalar | None (mm) Optional positive bend radius. Full API Reference
@@ -6652,9 +6660,9 @@ Model source examples/sheet_path_flange/model.py
 from cbpf import Plane, Rectangle2D, Sketch radius_mm = 3 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Path&#34;, plane=Plane.XZ) as sketch: path = sketch.chain(start=(40, 2)).line_to((40, 14)).finish() model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit radius_mm 3 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;edge&#34;: [ 40, 0, 2 ], &#34;path&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Path&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 40, 2 ], [ 40, 14 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XZ&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;radius&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_path_flange&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;radius_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 7062.6548245600015 Min: [-40,-20,-1.7763568394002505e-15]
-Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;d47e6057-8eac-4d80-b2bd-31a266320cf5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0161 · passed (adopted)
-Source revision: 7b177e6d655ae8ccb9b2839d631ab430e3983e0e
-Original execution: 12c5acf6f22a2a22c9dcf64d57419b6186b0ca03 · Adoption evidence.
+Max: [40,20,11.99999999982041] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 40, 20, 11.99999999982041 ], &#34;minimum&#34;: [ -40, -20, -1.7763568394002505e-15 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 7062.6548245600015 } ], &#34;execution_id&#34;: &#34;a5e7efc1-41ea-4198-9583-bd431b391cd3&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0161 · passed (adopted)
+Source revision: ec81f71fc94a7998fdce9af3d3a139b9982b929e
+Original execution: b2c8386d110748b0c93ee81cf59db3555ba94f59 · Adoption evidence.
 Related record Overview API Reference path_flange Add a sheet flange along a connected straight-segment path.
 shape.path_flange(*, edge, path, radius=None)
 Select a source sheet edge with a fixed XYZ point. Supply a completed open sketch chain belonging to the same owning context. SolidCraft supports one to 64 connected straight segments in this chain; circular arcs are not supported. The optional radius is a positive inside bend radius in millimeters. If omitted, the sheet rule supplies the bend radius. The path is consumed by the operation, which adds the flange to the existing sheet. Parameters edge · XYZ Fixed XYZ edge pick. path · OpenSketchChain Completed owned line-only chain. radius · Scalar | None (mm) Optional positive bend radius. Full API Reference
@@ -11714,7 +11722,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/sheet_path_flange/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/sheet_path_flange/preview.png" alt="Native preview of Path flange" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/sheet_path_flange/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/sheet_path_flange/preview.png" alt="Native preview of Path flange" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12171,7 +12179,7 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/examples/sheet_path_flange/model.py"><code>examples/sheet_path_flange/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/examples/sheet_path_flange/model.py"><code>examples/sheet_path_flange/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">radius_mm</span> <span class="o">=</span> <span class="mi">3</span>
@@ -12346,19 +12354,19 @@ SPEC-SHEET-PERFORATE Annotate manufacturing perforations with positive diameter,
       "volume_mm3": 7062.6548245600015
     }
   ],
-  "execution_id": "d47e6057-8eac-4d80-b2bd-31a266320cf5",
+  "execution_id": "a5e7efc1-41ea-4198-9583-bd431b391cd3",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/sheet_path_flange/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/sheet_path_flange/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/sheet_path_flange/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/sheet_path_flange/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/sheet_path_flange/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/sheet_path_flange/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/sheet_path_flange/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/sheet_path_flange/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/sheet_path_flange/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/sheet_path_flange/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0161 · passed (adopted)</p>
-  <p>Source revision: <code>7b177e6d655ae8ccb9b2839d631ab430e3983e0e</code></p>
-  <p>Original execution: <code>12c5acf6f22a2a22c9dcf64d57419b6186b0ca03</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>ec81f71fc94a7998fdce9af3d3a139b9982b929e</code></p>
+  <p>Original execution: <code>b2c8386d110748b0c93ee81cf59db3555ba94f59</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -12414,6 +12422,8 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
             <ul><li>Authored IR matches the independently committed expected intent.</li><li>Native body and manufacturing measurements match independent geometry.</li><li>Retain model, execution, verification, saved design and preview.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
             
               
             
@@ -12862,6 +12872,8 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
               
                 
               
+                
+              
             
               
                 
@@ -13088,10 +13100,10 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
-                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_path_flange]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-ADDITIONAL-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_public_sheet_continuation.py#L58">Test source</a></p>
+                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_additional_sheet_continuation[sheet_path_flange]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/sheet_path_flange/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/sheet_path_flange/session.json">Wire trace</a>
 
 
               
@@ -13104,6 +13116,8 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
   
   
     <h2>Linked specifications</h2>
+    
+      
     
       
     
@@ -13563,6 +13577,8 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
       
         
       
+        
+      
     
       
         
@@ -13905,7 +13921,7 @@ The optional radius is a positive inside bend radius in millimeters. If omitted,
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.d4d192a6f49582cafb1ab2740bfcc5d94604c507631d5f568cba282f0f994c12.js" integrity="sha256-1NGSpvSVgsr7GrJ0C/zF2UYExQdjHV9WjLooLw&#43;ZTBI="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.4290d7e6d8930f5cbfb8a1cfe891698eb9b5ff6ba11642befd27aef71e89a554.js" integrity="sha256-QpDX5tiTD1y/uKHP6JFpjrm1/2uhFkK&#43;/Seu9x6JpVQ="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
