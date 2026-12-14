@@ -724,15 +724,15 @@ class ShapeTranslator:
                 _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
-        position = _position(shape, parent)
         if isinstance(geometry, SplitIR):
-            if position != (0, 0, 0) or not _stable_split_source(geometry.source):
+            if parent != (0, 0, 0) or not _stable_split_source(geometry.source):
                 raise _copy_error(
                     "Split requires a stable unannotated source in its owner frame."
                 )
-            source = self._realize(geometry.source, position, commands, copies)
+            source = self._realize(geometry.source, parent, commands, copies)
             commands.append(PlannedCommand(SplitCommand(geometry.plane), source))
             return len(commands) - 1
+        position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             return plan_pattern(
                 shape, geometry, parent, _PlanContext(self, commands, copies)
