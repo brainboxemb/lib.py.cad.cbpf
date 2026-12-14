@@ -18,17 +18,24 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | --- | --- | --- |
 | S162 | P3a/P3b — Material Result Architecture | Accepted; permanent evidence and exact archive verified |
 | S163 | P3c — Multi-body Material Operations | Accepted; permanent evidence and exact archive verified |
-| S164 | P3d — Component and Occurrence Ownership | Approved 15:08 UTC; candidate #1041, Change 0433 |
-| S165 onward | Remaining architecture work | Allocate in reviewed dependency order |
+| S164 | P3d — Component and Occurrence Ownership | Accepted; permanent evidence and exact archive verified |
+| S165 | P3e — Editable complete material partition | Accepted; permanent evidence and exact archive verified |
+| Subsequent steps | Oriented side retention/selection and P3f Scale | Research and approved target; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
 record the closed milestone. [Change 0432](../dhf/changes/0432-joint-cut.md)
 and the [S163 review](../dhf/history/reviews/step0163-joint-cut.md)
-record the closed joint-cut milestone. S164 is the active candidate. The maintainer approved the bounded
-root occurrence pattern public authoring and ownership contract at 15:08 UTC.
-[Change 0433](../dhf/changes/0433-root-occurrence-pattern.md) owns implementation
-and acceptance; no subsequent numbered product implementation before its archive. Preserve the earlier cylinder-grid work
+record the closed joint-cut milestone. [Change 0433](../dhf/changes/0433-root-occurrence-pattern.md)
+and the [S164 review](../dhf/history/reviews/step0164-root-occurrence-pattern.md)
+record the accepted occurrence pattern, permanent 49332358945 and exact
+snapshot ba29a81b. [Change 0434](../dhf/changes/0434-material-partition.md)
+and the [S165 review](../dhf/history/reviews/step0165-material-partition.md)
+record accepted terminal Split, permanent 49342210523, evidence 5e781f82
+and exact snapshot f0983202. Side retention research must prove its
+bounded replay; general dynamic side selection remains open (#1032).
+The independent fixed scalar Scale design may proceed in a separate
+ordered step without requiring general dynamic-side support. Preserve the earlier cylinder-grid work
 (Change 0430 / #1024) on its branch without an assigned step number.
 It may receive a new number when the general architecture permits it.
 No historical snapshot or tag is rewritten.
