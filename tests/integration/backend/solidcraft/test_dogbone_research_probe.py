@@ -8,28 +8,38 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
 @pytest.mark.parametrize(
-    ("style", "selection", "side", "initial_width"),
+    ("style", "selection", "side", "initial_width", "edited_width"),
     [
-        ("normal", "edges", None, 20),
-        ("normal", "faces", None, 20),
-        ("minimal", "faces", None, 20),
-        ("t_bone", "faces", "longer", 20),
-        ("t_bone", "faces", "shorter", 20),
-        ("t_bone", "faces", "longer", 10),
-        ("t_bone", "faces", "shorter", 10),
+        ("normal", "edges", None, 20, 24),
+        ("normal", "faces", None, 20, 24),
+        ("minimal", "faces", None, 20, 24),
+        ("t_bone", "faces", "longer", 20, 24),
+        ("t_bone", "faces", "shorter", 20, 24),
+        ("t_bone", "faces", "longer", 10, 12),
+        ("t_bone", "faces", "shorter", 10, 12),
+        ("t_bone", "faces", "longer", 20, 12),
+        ("t_bone", "faces", "shorter", 20, 12),
+        ("t_bone", "faces", "longer", 10, 18),
+        ("t_bone", "faces", "shorter", 10, 18),
     ],
 )
 def test_dogbone_blind_pocket_saved_edits(
-    style, selection, side, initial_width, native_case, native_session, native_query
+    style,
+    selection,
+    side,
+    initial_width,
+    edited_width,
+    native_case,
+    native_session,
+    native_query,
 ):
     """Given: A blind rectangular pocket in a plate and an independent cube.
     When: Apply reliefs and edit bit diameter and pocket width.
     Then: The same feature retains exact closed geometry and ownership.
     """
     output, command = native_case(
-        f"dogbone_pocket_{style}_{selection}_{side}_{initial_width}"
+        f"dogbone_pocket_{style}_{selection}_{side}_{initial_width}_{edited_width}"
     )
-    edited_width = 24 if initial_width > 14 else 12
     design = output / "model.sc"
     plate = ShapeIR(
         BoxIR(40, 30, 10), position=(20, 15, 0), anchor="bottom", name="Plate"
@@ -175,6 +185,9 @@ def test_dogbone_blind_pocket_saved_edits(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert reply["errors"] == [], reply
+            verify(backend, width, diameter)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
             verify(backend, width, diameter)
         backend.save(design)
         native_query(backend, "doc.open", {"path": str(design)})
