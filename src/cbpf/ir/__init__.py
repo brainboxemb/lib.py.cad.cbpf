@@ -27,6 +27,7 @@ from cbpf.ir.shape import (
     HoleIR,
     ShapeIR,
     ShellIR,
+    SplitIR,
 )
 from cbpf.ir.sketch import (
     ArcThroughSegmentIR,
@@ -72,6 +73,7 @@ __all__ = [
     "RevolveIR",
     "ShapeIR",
     "ShellIR",
+    "SplitIR",
     "SketchIR",
     "SphereIR",
     "TorusIR",

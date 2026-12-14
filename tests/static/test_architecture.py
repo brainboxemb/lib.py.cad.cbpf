@@ -756,6 +756,13 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
         },
+        "backend/solidcraft/commands/split.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.ir.construction_plane",
+            "cbpf.shared.geometry",
+            "cbpf.shared.geometry.plane",
+        },
         "backend/solidcraft/commands/mirror.py": {
             "cbpf.ir.construction_plane",
             "dataclasses",
@@ -1583,6 +1590,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/results.py": {
+            "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.commands.cone",
             "cbpf.backend.solidcraft.commands.cylinder",
@@ -1677,6 +1685,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.sketch_projection",
             "cbpf.backend.solidcraft.commands.box",
@@ -1857,6 +1866,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/plan.py": {
+            "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.extrude",
             "cbpf.backend.solidcraft.commands.cone",
             "cbpf.backend.solidcraft.commands.mirror",
@@ -1968,6 +1978,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/shape.py": {
+            "cbpf.backend.solidcraft.commands.split",
             "cbpf.ir.configuration",
             "cbpf.backend.solidcraft.commands.cylinder",
             "cbpf.backend.solidcraft.commands.sheet_metal",

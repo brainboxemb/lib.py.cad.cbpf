@@ -119,6 +119,11 @@ operations:
     symbols: [cbpf.frontend.bodies.shape.Shape.mirror]
     evidence: cbpf.ir.BodyMirrorIR
     evidence_case: mirror_shape
+  transformations.split:
+    symbols: [cbpf.frontend.bodies.shape.Shape.split]
+    evidence: cbpf.ir.SplitIR
+    evidence_case: material_split
+    stub: not verified
   transformations.move:
     symbols: [cbpf.frontend.bodies.shape.Shape.move]
     evidence: cbpf.ir.BodyMoveIR

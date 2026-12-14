@@ -1,0 +1,23 @@
+id: transformations.split
+name: split
+form: method
+summary: Partition a solid with an owner-local plane.
+description: |
+  Keep every material piece produced by one editable plane partition.
+  The source is consumed and the complete result replaces it.
+  The result is terminal, even when a particular partition contains only two pieces.
+  Individual side selection, scalar continuation and arbitrary source histories are outside this first implementation.
+usage:
+  - description: Partition a centered box across YZ.
+    code: |
+      from cbpf import Anchor, Box, Plane
+
+      model = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ)
+parameters:
+  - {name: plane, type: "Plane | ConstructionPlane", description: Standard or transformed plane in the owning coordinate system.}
+returns: Shape
+return_description: The complete terminal material partition.
+examples:
+  - name: Partition a rectangular solid
+    file: examples/material_split/model.py
+    expected_file: examples/material_split/expected-ir.yml

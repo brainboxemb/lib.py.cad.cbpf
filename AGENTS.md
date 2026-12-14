@@ -43,7 +43,12 @@ live issues/PRs; resume only the assigned workstream.
 - Preserve one active root package, immutable accepted snapshots, test
   assertions and exact qualification gates. Never change production Forge.
 - Use issue branches/PRs and the owner-authorized merge policy; no direct
-  API merge. Do not race another track's accepted step publication.
+  API merge. Approval of a bounded DEV change includes the controlled DEV
+  integration, using the existing `/merge` command through the authenticated
+  repository-owner account after exact acceptance. Do not ask for a second
+  approval or stop a batch solely for this routine action. MAIN promotion
+  remains a separate explicit maintainer decision. Do not race another
+  track's accepted step publication.
 - Write clear, ordinary engineering English in all new and revised prose.
   Do not use the word `native` as a descriptive term. Name the actual
   system and the object or operation being described: SolidCraft model for

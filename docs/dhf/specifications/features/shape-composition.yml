@@ -18,6 +18,7 @@ api:
   - booleans.union
   - booleans.cut
   - booleans.joint_cut
+  - transformations.split
   - booleans.intersect
   - geometry.reference
 specifications:
@@ -122,3 +123,12 @@ specifications:
       a terminal material result even when no body or only one body
       remains. Do not select an arbitrary single-body datum or permit
       further geometry, annotation or configuration on this result.
+  - id: SPEC-SHAPE-PLANE-PARTITION
+    title: Partition material by an oriented owner-local plane
+    statement: >-
+      Consume one exact current material source with a standard or
+      transformed owner-local plane. Preserve all resulting solids,
+      including multiple pieces on one side, without choosing a scalar
+      member. Preserve authored plane expressions, source ownership and
+      independent material. Refuse independent reuse of consumed
+      dependencies and unsupported scalar continuation.

@@ -1,0 +1,50 @@
+"""Execute the documented public material partition."""
+
+import json
+from dataclasses import asdict
+
+import pytest
+
+
+@pytest.mark.verifies("VER-SHAPE-PLANE-PARTITION-EXAMPLE", id="TEST-SPLIT-EXAMPLE")
+def test_split_documented_example(native_case, forge_session, snapshot_examples):
+    """Given: The public 20 by 8 by 6 mm box.
+    When: Partition along the centered YZ plane.
+    Then: Measure two closed 480 mm³ bodies and retain the evidence.
+    """
+    output, command = native_case("material_split")
+    folder = snapshot_examples / "material_split"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        authored = json.loads((folder / "expected-ir.yml").read_text())
+        assert model.to_dict() == authored
+        result = forge.execute(model)
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        assert len(measured) == 2
+        assert set(result.created_bodies) == {body.name for body in measured}
+        for body, x in zip(measured, (-10, 0), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx((x, -4, 0))
+            assert body.maximum == pytest.approx((x + 10, 4, 6))
+            assert body.volume_mm3 == pytest.approx(480)
+        wire = [item.to_dict() for item in backend.last_commands]
+        (split,) = [
+            row["params"] for row in wire if row["command"] == "solid.split_body"
+        ]
+        assert split["plane"] == {"normal": [1, 0, 0], "origin": [0, 0, 0]}
+        assert split["body"] in result.created_bodies
+        assert not any(row["command"] == "solid.combine" for row in wire)
+        assert model.to_dict() == authored
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    evidence = {
+        "ir.json": authored,
+        "execution.json": {**asdict(result), "status": "passed"},
+        "verification.json": {
+            "result": "passed",
+            "execution_id": result.execution_id,
+            "bodies": [asdict(body) for body in measured],
+        },
+    }
+    for name, value in evidence.items():
+        (output / name).write_text(json.dumps(value, indent=2))
