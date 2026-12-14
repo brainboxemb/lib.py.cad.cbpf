@@ -26,9 +26,7 @@ def test_linked_occurrence_pattern_replays(
     part = ComponentIR("Part", (block,))
     sibling = OccurrenceIR(part, "Sibling")
     sentinel = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
-    model = ModelIR(
-        (sentinel, part, sibling, PlacementIR(sibling, "at", (0, 50, 0)))
-    )
+    model = ModelIR((sentinel, part, sibling, PlacementIR(sibling, "at", (0, 50, 0))))
     values = {"count_n": 2, "pitch_mm": 15, "height_mm": 4}
     component_id = None
     original_ids = {}
