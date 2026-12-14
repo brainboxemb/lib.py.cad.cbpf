@@ -4,7 +4,7 @@ method_owners: [cbpf.Plane, cbpf.ConstructionPlane, cbpf.DrawingDimension, cbpf.
 result_types: [cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
-functions: [cbpf.grow, cbpf.shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
+functions: [cbpf.cut, cbpf.grow, cbpf.shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
 constructors:
   - cbpf.ComponentProperties
   - cbpf.Compensation
@@ -133,6 +133,12 @@ operations:
     symbols: [cbpf.frontend.bodies.shape.Shape.__sub__]
     evidence: cbpf.ir.BooleanIR
     evidence_case: cut
+  booleans.joint_cut:
+    symbols: [cbpf.cut]
+    value_return: Shape
+    evidence: cbpf.cut
+    evidence_case: joint_cut
+    stub: not verified
   booleans.intersect:
     symbols: [cbpf.frontend.bodies.shape.Shape.__and__]
     evidence: cbpf.ir.BooleanIR
