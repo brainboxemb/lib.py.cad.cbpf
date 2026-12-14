@@ -349,3 +349,24 @@ occurrences, initial full consumption, restoration, and splitting; verify
 geometry, owner membership and feature identity. Keep public contract
 review, dynamic membership, and arbitrary occurrence patterns separate.
 This is experimental design evidence, not approval of a public behavior.
+
+Component-local implementation c7aad207 passed focused run 49264051354:
+2004 unit, 479 source integration, seven architecture and all seventeen
+selected SolidCraft cases. The four added neutral-to-adapter cases
+combine initial depth five or ten with either complete removal of both
+bodies or splitting one while consuming the other. The exact linked
+definition and both occurrence poses survive zero material, save/reopen
+and restoration. An intersecting unselected root body remains unchanged.
+The adapter uses the existing fixed-target command and ledger, with two
+additional component ownership observations only for this scope. The
+pure response contract rejects incorrect owner, duplicate/missing
+members and changes to completed body ownership.
+
+The next refinement retains all component definition IDs in the transient
+ownership observation, even if they contain no bodies. It compares exact
+membership maps before and after the operation, not just the surviving
+body-name set. Additional tests retain unrelated empty definitions and
+verify a nested linked definition using repeated authored body names.
+This refinement is under verification. Component appearance/material
+inheritance and configured or nonterminal joint results remain excluded.
+The public API remains unchanged; no merge or numbered step is requested.
