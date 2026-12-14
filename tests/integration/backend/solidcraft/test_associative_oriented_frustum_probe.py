@@ -168,8 +168,7 @@ def test_oriented_frustum_associated_pivot(native_case, native_session, native_q
         )
         scales = (second, 1.25, 0.75) if stage != "initial" else (1, 1, 1)
         origin2 = tuple(
-            o + (1 - f) * m
-            for o, f, m in zip(origin1, scales, delta, strict=True)
+            o + (1 - f) * m for o, f, m in zip(origin1, scales, delta, strict=True)
         )
         rows2 = tuple(
             tuple(f * q for q in row) for f, row in zip(scales, rows1, strict=True)
@@ -190,7 +189,12 @@ def test_oriented_frustum_associated_pivot(native_case, native_session, native_q
         lo = tuple(q + b[0] for q, b in zip(base2, bounds, strict=True))
         hi = tuple(q + b[1] for q, b in zip(base2, bounds, strict=True))
         volume = (
-            math.pi * height * (d * d + d * top + top * top) / 12 * first * math.prod(scales)
+            math.pi
+            * height
+            * (d * d + d * top + top * top)
+            / 12
+            * first
+            * math.prod(scales)
         )
         return delta, origin2, lo, hi, volume
 
