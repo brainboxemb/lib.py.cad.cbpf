@@ -1180,3 +1180,35 @@ classifier-only synchronization run are not counted as geometric evidence.
 ### S163 Ready checkpoint
 
 Exact-head/current-base Ready [49296490847](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49296490847) passed on `05ce79b892129c40281a16acf645037145de0729` against DEV `25bd21ff2f050168e3eb384bbd6af17e344802b8`. All 2084 unit, 483 source integration, 539 tooling, seven architecture and 772 measured SolidCraft cases passed (266.6 s); API and historical contracts passed. Owner integration requested through #1031. Permanent and archive evidence must follow before S164 product changes.
+
+### S164 implementation inspection (design only)
+
+Review of the actual integrated S163 assembly code confirms that
+`plan_assembly` folds authored placements, then AssemblyExecutor creates
+all definitions, realizes explicit linked copies, captures placements and
+finally realizes joints. An initial terminal root pattern can run after
+its source placement without changing that ordering, provided the first
+scope refuses incompatible later source actions and joint dependencies
+before any model edits. Register one assembly operation alongside the
+source, not a replacement component definition; count one must still
+produce a managed feature. Do not silently drop it during explicit model
+root collection or component serialization.
+
+`verify_assembly_ownership` currently checks exact occurrence membership
+per definition and exact child membership for non-root owners; the root
+child check is a subset. For a managed pattern, measure the root
+before/after inventory and compare its delta exactly, including retained
+source and unrelated siblings. Extend the existing verifier to account
+for generated occurrences without inventing explicit copy ancestry or
+inserting unauthored members in the authored-instance lookup. Include
+malformed/duplicate/foreign IDs and incorrect transforms in inexpensive
+adapter controls before measured replay. This is a proposed bounded
+extension to the current assembly planner/executor, not new production
+code or approval for a public collection type.
+
+S163 #1031 integrated at `3e434af854b29e33844d47468c124160f933efc9`;
+its DEV tree equals the Ready candidate tree
+`7c0dfe951853c46f97277501ca5fc10233e3ca54`. Permanent execution
+[49297727975](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49297727975) was
+requested by the owner merge route. No S164 product changes before
+permanent acceptance and exact archive.
