@@ -24,7 +24,7 @@ from cbpf.ir.operations.history import (
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, Face, JointCutIR
+from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, Face, JointCutIR, Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces, Plane
 
@@ -64,6 +64,11 @@ def test_joint_cut_has_no_privileged_receiver():
     for datum in (root.origin_coordinates, root.center_position, root.local_frame):
         with pytest.raises(ForgeError, match="reference|datum"):
             datum()
+    with pytest.raises(ForgeError, match="single body datum"):
+        Face(root, Faces.TOP)
+    for name in ("origin", "center", "top", "bottom", "left", "right", "front", "back"):
+        with pytest.raises(ForgeError, match="single body datum"):
+            Reference(root, name)
 
 
 @pytest.mark.parametrize("kind", ["empty", "single", "repeat", "tool", "list"])
