@@ -62,9 +62,7 @@ def test_repeated_associated_pivots(
         anchor="front_bottom_left",
         name="Stock",
     )
-    shifted = ShapeIR(
-        BodyMoveIR(stock, (p["position_mm"], 0, 0)), name="Stock"
-    )
+    shifted = ShapeIR(BodyMoveIR(stock, (p["position_mm"], 0, 0)), name="Stock")
     angles = (p["rx_deg"], p["ry_deg"], p["rz_deg"])
     rotated = ShapeIR(BodyRotateIR(shifted, angles), name="Stock")
     fixed = (2, -1, 1)
@@ -77,13 +75,13 @@ def test_repeated_associated_pivots(
     # Independent numeric oracle: transform the entire vertex cloud plus the
     # authored origin, and obtain bounds centres from actual extrema.
     def numeric_stages():
-        l, w, h, x = (
+        length, width, height, x = (
             values[key]
             for key in ("length_mm", "width_mm", "height_mm", "position_mm")
         )
         points = [
             (x + a, 3 + b, -2 + c)
-            for a, b, c in itertools.product((0, l), (0, w), (0, h))
+            for a, b, c in itertools.product((0, length), (0, width), (0, height))
         ]
         points.append((x, 3, -2))
 
@@ -151,9 +149,7 @@ def test_repeated_associated_pivots(
         return result
 
     def scale_relative(point, factors):
-        return tuple(
-            scale_length_by(a, f) for a, f in zip(point, factors, strict=True)
-        )
+        return tuple(scale_length_by(a, f) for a, f in zip(point, factors, strict=True))
 
     def shifted_origin(origin, delta, factors):
         return add_xyz(
@@ -182,9 +178,7 @@ def test_repeated_associated_pivots(
     pivot_a_expr = add_xyz(origin, relative[first_vertex])
     origin_a_expr = shifted_origin(origin, relative[first_vertex], second)
     relative = {
-        key: rotate_relative(
-            scale_relative(delta, second), (0, p["middle_deg"], 0)
-        )
+        key: rotate_relative(scale_relative(delta, second), (0, p["middle_deg"], 0))
         for key, delta in relative.items()
     }
     third = (0.8, p["third_n"], 1.25)
@@ -280,7 +274,9 @@ def test_repeated_associated_pivots(
                 backend, operation, {"bodies": ["Stock"], "name": name, **params}
             )
             assert response["changed_bodies"] == ["Stock"]
-            assert not response.get("created_bodies") and not response.get("removed_bodies")
+            assert not response.get("created_bodies") and not response.get(
+                "removed_bodies"
+            )
             features.append((response["feature"], name))
 
         execute(
