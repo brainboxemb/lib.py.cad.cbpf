@@ -439,3 +439,38 @@ while the intersecting unselected body remains unchanged. This
 confirms the prototype's previous forced-all selection was incorrect
 for nested loops. The corrected neutral-to-adapter candidate is
 a3b2c505, under focused verification in run 49266533603.
+
+The neutral-to-adapter correction at a3b2c505 passed focused run
+49266533603: 2006 unit, 479 source integration, seven architecture
+and nineteen measured cases. The new annular test preserves the
+inner material at three saved depths and after reopening. All earlier
+root, linked-component, split/consume and nested-owner cases still pass.
+The direct-command tests retain their explicit all-region selections.
+A full draft regression is requested at ae7960da.
+
+### Design review checkpoint
+
+The proposed first public contract is one joint cut with an explicit
+tuple of distinct current material roots and one separately authored
+tool. All must belong to the same authoring owner; an occurrence
+placement is not a material root. The operation has no preferred
+receiver. The result is one authored material operation whose physical
+membership may be zero, one or several bodies. A linked definition
+may become empty without deleting or replacing its occurrences.
+
+| Proposed requirement | Acceptance evidence |
+| --- | --- |
+| Current-root identity, distinct targets and separate tool | Reject stale, repeated, cross-owner, configured or independently edited input before changing authoring state. |
+| Atomic authoring | Failure leaves the original ordered roots and all metadata intact; success consumes exactly the selected roots and tool. |
+| Neutral intent | Parameter references, authored ordering and tool geometry survive inspection; no engine names, handles or occurrence IDs enter the IR. |
+| Adapter realization | Bind observed stable scalar targets once; preserve ordinary sketch material semantics and validate exact inventory and owner membership before committing the material transition. |
+| Saved edits | Independent geometry and owner oracles cover initial partial/empty/split results, restoration, unrelated intersecting bodies, mixed profiles and primitives, linked and nested definitions. |
+| Unsupported composition | Reject dynamic participant history, individual pattern member selection, scalar datum/continuation of a joint result, unsupported configuration and inherited presentation rather than substituting a surviving body. |
+
+The initial public signature and return restrictions are still proposed.
+Do not expose an individual material member or a dynamic set selector
+as part of the bounded fixed-participant contract. Do not infer
+occurrence pattern support from this material operation. #1030,
+#1032 and #1033 retain distinct capability blockers; the complete
+occurrence-set research is separate. No numbered step, public API
+or production merge has been approved by this prototype.
