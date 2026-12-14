@@ -281,9 +281,7 @@ def test_other_adapter_refuses_neutral_joint_cut():
     assert model.to_dict() == authored
 
 
-@pytest.mark.verifies(
-    "VER-SHAPE-JOINT-CUT-LINKED-IR", id="TEST-JOINT-CUT-LINKED-IR"
-)
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-LINKED-IR", id="TEST-JOINT-CUT-LINKED-IR")
 def test_linked_occurrences_do_not_duplicate_neutral_material_definition():
     """Given: A component containing a joint cut and two linked occurrences.
     When: Validate their neutral ownership.
