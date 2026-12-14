@@ -130,3 +130,147 @@ def test_dogbone_blind_pocket_saved_edits(
         backend.save(design)
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend, 20, 3)
+        # Independently intersect the relieved plate with the entire floor slab.
+        # This is destructive verification in the reopened session only.
+        native_query(
+            backend,
+            "solid.box",
+            {
+                "length": 40,
+                "width": 30,
+                "height": 4,
+                "operation": "intersect",
+                "targets": ["Plate"],
+            },
+        )
+        floor = next(body for body in backend.measure() if body.name == "Plate")
+        assert floor.closed
+        assert floor.minimum == pytest.approx((0, 0, 0))
+        assert floor.maximum == pytest.approx((40, 30, 4))
+        assert floor.volume_mm3 == pytest.approx(40 * 30 * 4)
+
+
+@pytest.mark.parametrize("opening", ["through", "open_groove"])
+def test_dogbone_openings_follow_cut_edges(
+    opening, native_case, native_session, native_query
+):
+    """Given: A through-slot or open-ended blind groove and a separate witness.
+    When: Apply reliefs and edit bit diameter and cut length.
+    Then: Preserve the correct corner count, depth, volume and saved feature.
+    """
+    output, command = native_case(f"dogbone_{opening}")
+    design = output / "model.sc"
+    plate = ShapeIR(
+        BoxIR(40, 30, 10), position=(20, 15, 0), anchor="bottom", name="Plate"
+    )
+    witness = ShapeIR(
+        BoxIR(2, 2, 2), position=(60, 0, 0), anchor="bottom", name="Sentinel"
+    )
+    model = ModelIR((plate, witness))
+    through = opening == "through"
+    initial_length = 20 if through else 21
+    depth = 10 if through else 6
+    width = 6 if through else 14
+    corners = 4 if through else 2
+    feature = None
+
+    def verify(backend, length, diameter):
+        cut_length = length if through else length - 1
+        radius = diameter / 2
+        expected = 12000 - cut_length * width * depth
+        expected -= corners * (math.pi / 2 - 1) * radius**2 * depth
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Plate", "Sentinel"}
+        body = measured["Plate"]
+        assert body.closed
+        assert body.minimum == pytest.approx((0, 0, 0))
+        assert body.maximum == pytest.approx((40, 30, 10))
+        assert body.volume_mm3 == pytest.approx(expected, rel=1e-7)
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((59, -1, 0))
+        assert sentinel.maximum == pytest.approx((61, 1, 2))
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "Reliefs"
+        )
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        for key, value in (("cut_length", initial_length), ("bit_diameter", 3)):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": value, "unit": "mm"},
+            )
+        native_query(
+            backend,
+            "solid.box",
+            {
+                "length": "cut_length",
+                "width": width,
+                "height": 12 if through else 7,
+                "corner": [10, 12, -1] if through else [-1, 8, 4],
+                "operation": "cut",
+                "targets": ["Plate"],
+            },
+        )
+        args = {
+            "body": "Plate",
+            "diameter": "bit_diameter",
+            "style": "normal",
+            "name": "Reliefs",
+        }
+        if through:
+            args["faces"] = [[2, 2, 10]]
+        else:
+            args["edges"] = [[20, 8, 7], [20, 22, 7]]
+        reply = native_query(backend, "solid.dogbone", args)
+        feature = reply["feature"]
+        assert type(feature) is int
+        assert reply["relieved"] == corners, reply
+        assert reply["changed_bodies"] == ["Plate"]
+        assert len(reply["relieved_edges"]) == corners
+        if through:
+            assert len(reply["skipped"]) == 4
+            assert all(item["reason"] == "convex" for item in reply["skipped"])
+        else:
+            assert reply["skipped"] == []
+        verify(backend, initial_length, 3)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, initial_length, 3)
+        for key, value, length, diameter in (
+            ("bit_diameter", 2, initial_length, 2),
+            ("cut_length", initial_length + 4, initial_length + 4, 2),
+            ("bit_diameter", 3, initial_length + 4, 3),
+            ("cut_length", initial_length, initial_length, 3),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], edit
+            verify(backend, length, diameter)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, length, diameter)
+        if not through:
+            native_query(
+                backend,
+                "solid.box",
+                {
+                    "length": 40,
+                    "width": 30,
+                    "height": 4,
+                    "operation": "intersect",
+                    "targets": ["Plate"],
+                },
+            )
+            floor = next(body for body in backend.measure() if body.name == "Plate")
+            assert floor.closed
+            assert floor.volume_mm3 == pytest.approx(4800)
+            assert floor.minimum == pytest.approx((0, 0, 0))
+            assert floor.maximum == pytest.approx((40, 30, 4))
