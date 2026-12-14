@@ -306,7 +306,7 @@ class ShapeTranslator:
         joint_results: dict[int, tuple[ShapeIR, ...]] = {}
 
         def joint_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
-            members = []
+            members: list[ShapeIR] = []
             seen: set[int] = set()
 
             def collect(current: ShapeIR) -> None:
