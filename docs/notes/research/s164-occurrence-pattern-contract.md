@@ -79,8 +79,11 @@ later linked occurrence source, nested occurrence path, repeated
 producer, source-related subsequent placement or copy, relative
 placement dependency, joint, configuration, exploded view or drawing
 of the generated collection. Reject unverified combinations before
-execution. Whole root subassembly is a separate measured extension
-candidate, not a requirement for initial acceptance.
+execution. Whole named root subassembly with two independent leaf definitions
+and a supported prior local placement now has measured evidence.
+The same exact first-root producer mechanism applies. Proposed initial
+scope includes this bounded root subassembly case if approved; an
+arbitrary nested occurrence path as the source remains unsupported.
 
 The pinned engine's finish_pattern / first_root_placements
 implementation resolves exact first root paths to managed component
@@ -146,7 +149,7 @@ Do not use a Python loop or rebuild a document as a fallback.
 | Source | Implicit and explicit producer selection retain correct actions, parameter units, original-only explicit selection, neutral serialization and file/memory equality. |
 | Translation | Supported exact first root source and expression binding; fail before CAD commands for later linked/nested source and unsupported combinations. MitCAD rejects without altering neutral intent. |
 | Adapter effects | Managed feature, count-one empty additions, exact root and definition membership, original plus unrelated transforms unchanged, duplicate/foreign IDs or missing feature refused; no generated authored instance. |
-| Geometry/replay | Rotated 6 x 4 x h component, initial counts one/two, signed parent axes and nonprincipal vectors, count growth/shrink, pitch, source translation and definition height edits, saved reopen; exact geometry and poses with independent sibling/definition and root witness. |
+| Geometry/replay | Rotated 6 x 4 x h component, initial counts one/two, signed parent axes and nonprincipal vectors, count growth/shrink, pitch, source translation and definition height edits, saved reopen; exact geometry and poses with independent sibling/definition and root witness. Whole named root subassembly retains its two child definitions and local occurrence poses. |
 | Regression | Existing explicit copies, component placements, material patterns, joint cuts, drawings, exploded views and ownership unchanged. No production SCPF changes or consumer migration. |
 
 ## 6. Evidence and compatibility
@@ -157,6 +160,12 @@ Pinned SolidCraft 0.61.0 at 4779e45a4dc7e81bded1b43a708281fc55cd3988.
 #1026 run 49296874380 passed seven focused measured occurrence cases.
 #1040 runs 49301384463 and 49302546780 passed respectively twelve
 signed principal-axis and twenty principal/nonprincipal cases.
+Run 49303386759 at ffab1237 passed all twenty direction cases plus
+two whole root subassembly cases (52.7 s total, 13.09 s measured).
+The root assembly's child definitions and local occurrence identities
+remain shared across every generated root placement. Counts one/two,
+growth/shrink, source translation, pitch and child height edits and
+reopen passed. This does not imply nested child path pattern support.
 These are direct-engine results, not public CBPF acceptance.
 Pinned production SCPF 0baee90cba948910821673293c2c58b8c58673f5
 uses explicit ModelInstance.copy, semantic OccurrenceIR and ordered
