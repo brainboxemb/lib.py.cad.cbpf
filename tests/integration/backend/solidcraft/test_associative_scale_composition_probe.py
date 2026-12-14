@@ -42,9 +42,7 @@ def test_associative_scale_composes_with_affine_history(
         anchor="bottom",
         name="Stock",
     )
-    shifted = ShapeIR(
-        BodyMoveIR(stock, (parameter("position_mm"), 0, 0)), name="Stock"
-    )
+    shifted = ShapeIR(BodyMoveIR(stock, (parameter("position_mm"), 0, 0)), name="Stock")
     rotated = ShapeIR(
         BodyRotateIR(shifted, (0, 0, parameter("angle_deg"))), name="Stock"
     )
@@ -52,9 +50,7 @@ def test_associative_scale_composes_with_affine_history(
         ScaleIR(rotated, (parameter("first_n"), 0.5, 2), (2, -1, 1)),
         name="Stock",
     )
-    moved = ShapeIR(
-        BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock"
-    )
+    moved = ShapeIR(BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock")
     witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     model = ModelIR((witness, moved))
 
@@ -91,9 +87,7 @@ def test_associative_scale_composes_with_affine_history(
         c = math.cos(math.radians(values["last_deg"]))
         s = math.sin(math.radians(values["last_deg"]))
         corners = []
-        for point in itertools.product(
-            (-length / 2, length / 2), (-2, 2), (0, height)
-        ):
+        for point in itertools.product((-length / 2, length / 2), (-2, 2), (0, height)):
             px, py, pz = second_transform(point)
             corners.append(
                 (
@@ -141,7 +135,10 @@ def test_associative_scale_composes_with_affine_history(
                 },
             )
         features = [
-            (feature, native_query(backend, "timeline.inspect", {"feature": feature})["name"])
+            (
+                feature,
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"],
+            )
             for feature in result.created_features
         ]
         for name, command, params in (
@@ -179,7 +176,9 @@ def test_associative_scale_composes_with_affine_history(
                 backend, command, {"bodies": ["Stock"], "name": name, **params}
             )
             assert response["changed_bodies"] == ["Stock"]
-            assert not response.get("created_bodies") and not response.get("removed_bodies")
+            assert not response.get("created_bodies") and not response.get(
+                "removed_bodies"
+            )
             features.append((response["feature"], name))
         verify(backend)
         backend.save(design)
