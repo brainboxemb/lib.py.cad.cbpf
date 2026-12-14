@@ -21,15 +21,18 @@ from cbpf.ir.scalar import (
 from cbpf.ir.shape import BodyRotateIR, ScaleIR
 
 
-@pytest.mark.parametrize("vertex", [False, True])
+@pytest.mark.parametrize(
+    ("vertex", "before_placement"),
+    [(False, True), (True, True), (False, False), (True, False)],
+)
 def test_associated_scale_shared_definition(
-    vertex, native_case, native_session, native_query
+    vertex, before_placement, native_case, native_session, native_query
 ):
     """Given: A transformed box definition with two distinct occurrence poses.
     When: Apply a receiver-relative pivot and rotate within the definition.
     Then: Preserve shared local geometry, owner identities and occurrence poses.
     """
-    output, command = native_case(f"associated_linked_{vertex}")
+    output, command = native_case(f"associated_linked_{vertex}_{before_placement}")
     design = output / "model.sc"
     values = {
         "length_mm": 6,
@@ -68,6 +71,8 @@ def test_associated_scale_shared_definition(
             PlacementIR(linked, "at", (200, 20, 0), (0, 0, -90)),
         )
     )
+    if before_placement:
+        model = ModelIR((witness, part))
     authored = model.to_dict()
     cosine = FunctionIR("cos", (angle,))
     sine = FunctionIR("sin", (angle,))
@@ -96,7 +101,7 @@ def test_associated_scale_shared_definition(
         origin, tuple(scale_length_by(value, complement) for value in delta)
     )
 
-    def verify(backend):
+    def verify(backend, *, stage="final", placed=True):
         length, height, first, factor, pose, angle, last = (
             values[key]
             for key in (
@@ -109,6 +114,10 @@ def test_associated_scale_shared_definition(
                 "last_deg",
             )
         )
+        if stage == "initial":
+            factor = 1
+        if stage != "final":
+            last = 0
         c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
 
         def initial(p):
@@ -142,6 +151,8 @@ def test_associated_scale_shared_definition(
             [(pose - y, 10 + x, z) for x, y, z in local],
             [(200 + y, 20 - x, z) for x, y, z in local],
         )
+        if not placed:
+            clouds = (local,)
         expected = [((49, -1, 0), (51, 1, 2), 8)]
         for cloud in clouds:
             expected.append(
@@ -166,11 +177,17 @@ def test_associated_scale_shared_definition(
         assert set(nodes[0]["bodies"]) == {"Stock"}
         assert set(nodes[component]["bodies"]) == {receiver}
         occurrences = {row["id"]: row for row in nodes[component]["occurrences"]}
-        assert set(occurrences) == {source_id, linked_id}
-        assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
-            (pose, 10, 0)
-        )
-        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
+        if placed:
+            assert set(occurrences) == {source_id, linked_id}
+            assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
+                (pose, 10, 0)
+            )
+            assert occurrences[linked_id]["transform"][3][:3] == pytest.approx(
+                (200, 20, 0)
+            )
+        else:
+            assert set(occurrences) == {source_id}
+            assert occurrences[source_id]["transform"][3][:3] == pytest.approx((0, 0, 0))
         for feature, name in features:
             row = native_query(backend, "timeline.inspect", {"feature": feature})
             assert row["id"] == feature and row["name"] == name
@@ -179,11 +196,14 @@ def test_associated_scale_shared_definition(
         result = backend.execute(model)
         assert model.to_dict() == authored
         (definition,) = result.created_components
-        (copy,) = result.created_occurrences
         component, source_id = definition.component, definition.occurrence
-        linked_id = copy.occurrence
+        linked_id = None
+        if not before_placement:
+            (copy,) = result.created_occurrences
+            linked_id = copy.occurrence
+            assert copy.component == component
         (receiver,) = definition.bodies
-        assert receiver != "Stock" and copy.component == component
+        assert receiver != "Stock"
         features = [
             (
                 feature,
@@ -191,14 +211,22 @@ def test_associated_scale_shared_definition(
             )
             for feature in result.created_features
         ]
-        for key in ("factor_n", "last_deg"):
+        verify(backend, stage="initial", placed=not before_placement)
+        keys = (
+            ("factor_n", "last_deg", "pose_mm")
+            if before_placement
+            else ("factor_n", "last_deg")
+        )
+        for key in keys:
             native_query(
                 backend,
                 "parameters.add",
                 {
                     "name": key,
                     "expression": values[key],
-                    "unit": "deg" if key.endswith("_deg") else "",
+                    "unit": (
+                        "mm" if key.endswith("_mm") else "deg" if key.endswith("_deg") else ""
+                    ),
                 },
             )
         active = native_query(backend, "component.activate", {"component": component})
@@ -237,8 +265,36 @@ def test_associated_scale_shared_definition(
                 "removed_bodies"
             )
             features.append((response["feature"], name))
+            stage = "scaled" if operation == "solid.scale" else "final"
+            verify(backend, stage=stage, placed=not before_placement)
         active = native_query(backend, "component.activate", {"component": 0})
         assert active["active"] == 0
+        if before_placement:
+            copy = native_query(backend, "occurrence.copy", {"occurrence": source_id})
+            assert copy["component"] == component
+            linked_id = copy["occurrence"]
+            for occurrence, matrix in (
+                (
+                    source_id,
+                    [[0, -1, 0, "pose_mm"], [1, 0, 0, 10], [0, 0, 1, 0], [0, 0, 0, 1]],
+                ),
+                (
+                    linked_id,
+                    [[0, 1, 0, 200], [-1, 0, 0, 20], [0, 0, 1, 0], [0, 0, 0, 1]],
+                ),
+            ):
+                moved = native_query(
+                    backend,
+                    "occurrence.move",
+                    {
+                        "occurrence": occurrence,
+                        "capture": True,
+                        "move_grounded": True,
+                        "matrix": matrix,
+                        "space": "local",
+                    },
+                )
+                assert moved["occurrence"] == occurrence and moved["pending"] is False
         verify(backend)
         backend.save(design)
     with native_session(
