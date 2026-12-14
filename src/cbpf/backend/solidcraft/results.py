@@ -74,6 +74,20 @@ def validate_transition(
     expected_new_bodies: int = 1,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
+    if isinstance(command, ExtrudeCommand) and command.targets:
+        if (
+            target is not None
+            or tool is not None
+            or native_owner is not None
+            or expected_name is not None
+            or dependent is not None
+            or named_feature
+            or join_required
+            or sheet_history
+            or expected_new_bodies != 1
+        ):
+            raise _invalid("Invalid fixed participant cut scope.")
+        return _fixed_participant_cut(command, response, live, completed)
     if isinstance(command, PatternCommand) and command.complete_set:
         if target is not None or tool is not None or native_owner is not None:
             raise _invalid("Invalid complete-set pattern scope.")
@@ -474,6 +488,41 @@ def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
             raise _invalid("Invalid native sheet rule inventory.")
         names.add(name.casefold())
     return names
+
+
+def _fixed_participant_cut(
+    command: ExtrudeCommand,
+    response: dict[str, Any],
+    live: Set[str],
+    completed: Set[str],
+) -> ValidatedTransition:
+    """Validate one joint material effect on explicitly selected bodies."""
+    observed = normalize_response(response)
+    members = command.targets
+    selected = set(members)
+    created = set(observed.created)
+    changed = set(observed.changed)
+    removed = set(observed.removed)
+    if (
+        command.operation != "cut"
+        or command.target is not None
+        or command.body_name is not None
+        or command.through_all
+        or command.distance is None
+        or len(members) < 2
+        or len(selected) != len(members)
+        or not selected <= live
+        or live.intersection(completed)
+        or not changed <= selected
+        or not removed <= selected
+        or changed.intersection(removed)
+        or created.intersection(live | completed)
+        or set(observed.bodies) != ((live | completed) - removed) | created
+    ):
+        raise _invalid("Invalid fixed participant cut effects.")
+    identity = feature_identity(response, "Missing fixed participant feature identity.")
+    retained = tuple(member for member in members if member not in removed)
+    return ValidatedTransition((*retained, *observed.created), members, identity, None)
 
 
 def _complete_set_repeat(

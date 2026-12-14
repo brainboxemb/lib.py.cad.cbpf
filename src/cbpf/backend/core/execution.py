@@ -57,6 +57,26 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
             )
         return identities
 
+    def fixed_operands(self, indices: tuple[int, ...]) -> tuple[BodyHandle, ...]:
+        """Resolve distinct current scalar results in authored order.
+
+        The planner owns eligibility for fixed membership across saved edits.
+        Observed singleton cardinality alone does not establish that intent.
+        """
+        if (
+            len(indices) < 2
+            or any(type(index) is not int for index in indices)
+            or len(set(indices)) != len(indices)
+        ):
+            raise _invalid("Expected distinct fixed operand results.")
+        members: list[BodyHandle] = []
+        for index in indices:
+            handle = self.operand(index)
+            if handle is None:
+                raise _invalid("Missing fixed operand body.")
+            members.append(handle)
+        return tuple(members)
+
     def record(
         self,
         identities: tuple[BodyHandle, ...] | None,

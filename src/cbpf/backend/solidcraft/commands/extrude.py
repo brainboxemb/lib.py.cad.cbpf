@@ -21,12 +21,35 @@ class ExtrudeCommand(Command):
     all_profiles: bool = False
     points: tuple[tuple[float, float], ...] = ()
     taper: float | str = 0
+    targets: tuple[str, ...] = ()
 
     def bind(self, target: str | None, tool: str | None) -> "ExtrudeCommand":
         """Bind an explicit observed target for an attached Boolean."""
-        if tool is not None or (self.operation == "new") != (target is None):
+        if (
+            self.targets
+            or tool is not None
+            or (self.operation == "new") != (target is None)
+        ):
             raise ValueError("Invalid native extrusion target.")
         return replace(self, target=target)
+
+    def bind_targets(self, targets: tuple[str, ...]) -> "ExtrudeCommand":
+        """Bind an explicit fixed set for one finite material cut."""
+        if self.targets or not self._valid_targets(targets):
+            raise ValueError("Invalid fixed extrusion targets.")
+        return replace(self, targets=targets)
+
+    def _valid_targets(self, targets: tuple[str, ...]) -> bool:
+        return (
+            self.operation == "cut"
+            and self.target is None
+            and self.body_name is None
+            and not self.through_all
+            and self.distance is not None
+            and len(targets) >= 2
+            and all(isinstance(name, str) and name for name in targets)
+            and len(set(targets)) == len(targets)
+        )
 
     def bind_sketch(
         self, identity: int, profiles: tuple[tuple[str, ...], ...]
@@ -47,7 +70,11 @@ class ExtrudeCommand(Command):
             params["distance"] = self.distance
         if self.through_all:
             params["through_all"] = True
-        if self.target is not None:
+        if self.targets:
+            if not self._valid_targets(self.targets):
+                raise ValueError("Invalid fixed extrusion targets.")
+            params["targets"] = list(self.targets)
+        elif self.target is not None:
             params["targets"] = [self.target]
         if self.body_name is not None:
             params["body_name"] = self.body_name
