@@ -52,7 +52,8 @@ component definition including linked occurrences. Include repeated
 centre and vertex Scale in either order and subsequent rigid transforms.
 Build definition geometry before captured occurrence placement, as the
 existing AssemblyExecutor does. Both centre and vertex cases in this
-order passed #1069. Do not support editing an already placed definition
+order passed #1069, including initial factor one and invalid-factor
+recovery after saved reopening. Do not support editing an already placed definition
 via owner-local direct commands: SolidCraft 0.61.0 specifies world-space
 solid.move origin and axis. The retained post-placement test demonstrates
 the mismatch if owner-local coordinates are sent after placement.
@@ -100,7 +101,11 @@ feature history (49386993986, c56a4818). Further expression-sharing or
 lowering design is independent if required.
 Keep the existing fixed XYZ serialization; give associated selectors
 typed, distinguishable neutral serialization. Keep source and lineage
-exactly one same-receiver transform.
+exactly one same-receiver transform. The existing ShapeIR validation
+of scaled histories (zero wrapper position, unchanged receiver name,
+no feature annotation) remains intact. Do not weaken the existing
+center-position and orientation-frame reference guards: a derived
+material point does not make the scaled body a rigid datum.
 
 The current bounds centre of an asymmetric frustum needs analytic support
 intervals after its actual affine history, not the transformed original
@@ -152,7 +157,7 @@ Other adapters continue to reject unsupported Scale.
 | #1065 / 49376300749 | All eight edge-qualified Box corners after affine history and coincident witness |
 | #1066 / 49376774196 | Asymmetric frustum centre followed by derived-origin rotation |
 | #1068 / 49384678176 | Four repeated pivot cases using generated neutral expressions, inferred/explicit units and three-axis rotation |
-| #1069 / 49385807906 | Both centre/vertex definition-before-placement cases passed; retained post-placement centre rotation failed after scale stage passed (vertex post-placement not reached) |
+| #1069 / 49385807906, 49387389258 | Four centre/vertex definition-before-placement cases passed, including initial factor one, invalid-factor recovery and saved edits; retained post-placement centre rotation failed after scale stage passed (vertex post-placement not reached) |
 | #1070 / 49386086615 | Generated oriented asymmetric frustum support expressions and saved edits passed |
 | #1068 / 49386993986 | All four repeated pivot cases replayed; generated overlength rotation origin rejected without geometry, ownership or timeline changes (5/5 focused cases passed) |
 
