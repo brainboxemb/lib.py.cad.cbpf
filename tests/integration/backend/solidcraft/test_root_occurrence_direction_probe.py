@@ -348,3 +348,142 @@ def test_root_subassembly_pattern_preserves_nested_definitions(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_root_pattern_retained_member_identity(
+    native_case, native_session, native_query
+):
+    """Given: A managed root occurrence pattern and a linked sibling.
+    When: Edit count, pitch, source translation and definition height.
+    Then: Retained stations preserve their exact occurrence identities.
+    """
+    output, command = native_case("root_pattern_member_identity")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
+    part = ComponentIR(
+        "Part", (ShapeIR(BoxIR(6, 4, height), anchor="bottom", name="Block"),)
+    )
+    sibling = OccurrenceIR(part, "Sibling", inherit_pose=False)
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
+    model = ModelIR(
+        (
+            witness,
+            part,
+            sibling,
+            PlacementIR(part, "at", (offset, 5, 0), (0, 0, 90)),
+            PlacementIR(sibling, "at", (0, 50, 0)),
+        )
+    )
+    values = {"height_mm": 4, "offset_mm": 20, "count_n": 2, "pitch_mm": 15}
+    component = seed = sibling_id = feature = None
+
+    def verify(backend):
+        h, x, count, pitch = (
+            values[key] for key in ("height_mm", "offset_mm", "count_n", "pitch_mm")
+        )
+        entries = native_query(backend, "component.list", {})["components"]
+        nodes = {entry["id"]: entry for entry in entries}
+        assert len(entries) == len(nodes) == 2
+        assert set(nodes) == {0, component}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        node = nodes[component]
+        assert node["parent"] == 0 and node["bodies"] == ["Block"]
+        observed = {item["id"]: item for item in node["occurrences"]}
+        assert len(observed) == len(node["occurrences"]) == count + 1
+        assert {item["id"] for item in nodes[0]["children"]} == set(observed)
+        assert observed[sibling_id]["transform"][3][:3] == pytest.approx((0, 50, 0))
+        members = sorted(
+            (
+                (item["transform"][3][0], identity, item["transform"])
+                for identity, item in observed.items()
+                if identity != sibling_id
+            ),
+            key=lambda member: member[0],
+        )
+        assert len(members) == count
+        assert members[0][1] == seed
+        expected = [((-1, 99, 0), (1, 101, 2), 8), ((-3, 48, 0), (3, 52, h), 24 * h)]
+        for i, (station, identity, transform) in enumerate(members):
+            assert type(identity) is int
+            assert station == pytest.approx(x + i * pitch)
+            assert transform[3][1:3] == pytest.approx((5, 0))
+            assert transform[0][:3] == pytest.approx((0, 1, 0), abs=1e-5)
+            assert transform[1][:3] == pytest.approx((-1, 0, 0), abs=1e-5)
+            assert transform[2][:3] == pytest.approx((0, 0, 1), abs=1e-5)
+            center = x + i * pitch
+            expected.append(((center - 2, 2, 0), (center + 2, 8, h), 24 * h))
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume)
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "RootRow"
+        )
+        return tuple(identity for _, identity, _ in members)
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (source,) = result.created_components
+        component, seed = source.component, source.occurrence
+        (linked,) = result.created_occurrences
+        sibling_id = linked.occurrence
+        assert linked.component == component
+        for key, unit in (("count_n", ""), ("pitch_mm", "mm")):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": values[key], "unit": unit},
+            )
+        reply = native_query(
+            backend,
+            "solid.pattern.rectangular",
+            {
+                "occurrences": [[seed]],
+                "dir1": [1, 0, 0],
+                "count1": "count_n",
+                "spacing1": "pitch_mm",
+                "name": "RootRow",
+            },
+        )
+        feature = reply["feature"]
+        assert type(feature) is int
+        previous = verify(backend)
+        assert set(reply["occurrences"]) == set(previous) - {seed}
+        backend.save(design)
+    failures = []
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        assert verify(backend) == previous
+        for key, value in (
+            ("count_n", 4),
+            ("pitch_mm", 18),
+            ("offset_mm", -10),
+            ("height_mm", 6),
+            ("count_n", 3),
+            ("count_n", 1),
+            ("count_n", 4),
+            ("offset_mm", 20),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            current = verify(backend)
+            retained = min(len(previous), len(current))
+            if current[:retained] != previous[:retained]:
+                failures.append((key, value, previous, current))
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            reopened = verify(backend)
+            if reopened != current:
+                failures.append(("reopen", key, value, current, reopened))
+            previous = reopened
+    assert not failures, failures
