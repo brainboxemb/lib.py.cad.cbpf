@@ -92,7 +92,8 @@ each evaluated factor must satisfy `1e-9 < factor < 1e6`, and the
 participant list is resolved by individual body names. The neutral
 positive-factor contract must not promise successful execution outside
 the adapter's supported range. Preflight known initial values in the
-adapter; saved invalid edits need separate diagnostic/recovery evidence.
+adapter. Run 49329896095 now verifies saved invalid edits at 0, -1
+and both numeric endpoints, with exact recovery on a later valid edit.
 Nonidentity Scale also drops affected standard thread records: the
 [engine implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval.rs#L21979-L22015)
 explicitly warns because scaled thread geometry no longer represents its
@@ -134,7 +135,8 @@ when its initial bounds do not change. Run 49328972364 independently
 shows that a third member introduced by an upstream concave Split is
 not included in a pre-existing fixed-name Scale feature. Do not equate
 these fixed participants with a complete-set transform. Invalid saved
-factor edits and general nonuniform scaling across independently
-oriented definitions remain distinct acceptance questions. Preserve
+factor edits are verified at the engine level by run 49329896095.
+General nonuniform scaling across independently oriented definitions
+remains a distinct acceptance question. Preserve
 counterexamples and scope a later review to the observed behavior. No alternative framework or synthetic mesh
 transformation is needed.
