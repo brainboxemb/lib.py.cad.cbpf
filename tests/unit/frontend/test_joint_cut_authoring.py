@@ -39,6 +39,7 @@ def test_equal_geometry_keeps_distinct_authored_targets(collected):
     When: Prepare their joint operation with or without a collector.
     Then: Retain both identities without treating equality as reuse.
     """
+
     def build():
         a = Box(5, 5, 10)
         b = Box(5, 5, 10)
@@ -131,6 +132,7 @@ def test_joint_cut_keeps_operand_metadata_on_rejection(kind, collected):
     When: Select it for a joint cut in or outside a collector.
     Then: Reject the operation without discarding its metadata.
     """
+
     def build():
         size = Parameter("size_mm", 5)
         body, other, tool = Box(size, 5, 10), Box(6, 5, 10), Box(1, 2, 3)
@@ -142,7 +144,9 @@ def test_joint_cut_keeps_operand_metadata_on_rejection(kind, collected):
         with pytest.raises(ForgeError) as caught:
             _joint_cut(targets=(body, other), tool=tool)
         assert caught.value.code == (
-            "INVALID_CONFIGURATION" if kind == "configured" else "INVALID_PARAMETER_EDIT"
+            "INVALID_CONFIGURATION"
+            if kind == "configured"
+            else "INVALID_PARAMETER_EDIT"
         )
         assert body._configuration is config
         assert body._parameter_edits is edits
@@ -197,6 +201,7 @@ def test_joint_cut_rolls_back_failed_registration(monkeypatch):
     When: Commit the joint result using the existing transaction.
     Then: Restore the ordered roots and permit the same operands on retry.
     """
+
     def fail(result, *operands, intent=None):
         register(result, *operands, intent=intent)
         raise RuntimeError("registration failed")
