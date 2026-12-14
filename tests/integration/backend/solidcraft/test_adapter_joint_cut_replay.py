@@ -68,9 +68,7 @@ def test_joint_cut_adapter_replay(
 
     depth = ParameterIR("cut_depth_mm", LiteralIR(initial_depth), "mm")
     first = (
-        Rectangle2DIR(1, 7, (2.5, 2.5))
-        if split
-        else Rectangle2DIR(7, 7, (2.5, 2.5))
+        Rectangle2DIR(1, 7, (2.5, 2.5)) if split else Rectangle2DIR(7, 7, (2.5, 2.5))
     )
     sketch = SketchIR(
         "Cutters",

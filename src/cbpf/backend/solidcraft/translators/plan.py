@@ -111,7 +111,12 @@ class PlannedCommand:
     def result_role(
         self,
     ) -> Literal[
-        "single", "terminal_text", "terminal_pattern", "terminal_joint", "variable", "none"
+        "single",
+        "terminal_text",
+        "terminal_pattern",
+        "terminal_joint",
+        "variable",
+        "none",
     ]:
         """Describe the planned material result, not an observed body count."""
         if self.fixed_targets:

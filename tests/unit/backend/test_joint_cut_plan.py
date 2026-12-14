@@ -96,7 +96,9 @@ def test_equal_distinct_targets_are_not_duplicate_identity():
     assert material_dependencies(root)[1] is duplicate
 
 
-@pytest.mark.parametrize("shared", ["target", "tool", "joint", "other-owner", "other-cut"])
+@pytest.mark.parametrize(
+    "shared", ["target", "tool", "joint", "other-owner", "other-cut"]
+)
 def test_joint_cut_rejects_independent_reuse(shared):
     """Given: One joint cut and another independent use of its material inputs.
     When: Validate the complete authored model.

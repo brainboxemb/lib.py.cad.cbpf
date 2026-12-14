@@ -280,7 +280,9 @@ def plan_joint_cut(
         or intent.source.patterns
         or intent.source.projections
         or intent.source.dimensions is not None
-        or not all(isinstance(entity, Rectangle2DIR) for entity in intent.source.entities)
+        or not all(
+            isinstance(entity, Rectangle2DIR) for entity in intent.source.entities
+        )
         or not all(_stable_joint_target(target) for target in geometry.targets)
     ):
         raise planning_error(

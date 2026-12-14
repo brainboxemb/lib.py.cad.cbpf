@@ -225,7 +225,9 @@ class ShapeTranslator:
                 if source.result_role == "terminal_joint":
                     raise _copy_error("Joint material results are terminal.")
                 if dependency in step.fixed_targets and source.result_role != "single":
-                    raise _copy_error("Fixed participants require stable scalar results.")
+                    raise _copy_error(
+                        "Fixed participants require stable scalar results."
+                    )
                 if source.result_role == "terminal_text":
                     raise _copy_error(
                         "Independent lettering is not a single-body operand."
