@@ -56,6 +56,8 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     JointCutIR,
     Reference,
+    ScalarValue,
+    ScalarXYZ,
     ScaleIR,
     ShapeIR,
     ShellIR,
@@ -355,9 +357,12 @@ class Shape:
                 "Set parameters after geometry is complete.",
                 "model_definition",
             )
+        value: ScalarValue | ScalarXYZ
         if isinstance(factor, tuple):
             if len(factor) != 3:
-                raise ForgeError("INVALID_SCALE", "Expected three XYZ factors.", "model_definition")
+                raise ForgeError(
+                    "INVALID_SCALE", "Expected three XYZ factors.", "model_definition"
+                )
             x, y, z = factor
             value = (dimension_value(x), dimension_value(y), dimension_value(z))
         else:
