@@ -22,24 +22,33 @@ from cbpf.ir.shape import BodyRotateIR, ScaleIR
 
 
 @pytest.mark.parametrize(
-    ("vertex", "before_placement"),
-    [(False, True), (True, True), (False, False), (True, False)],
+    ("vertex", "before_placement", "identity"),
+    [
+        (False, True, False),
+        (True, True, False),
+        (False, True, True),
+        (True, True, True),
+        (False, False, False),
+        (True, False, False),
+    ],
 )
 def test_associated_scale_shared_definition(
-    vertex, before_placement, native_case, native_session, native_query
+    vertex, before_placement, identity, native_case, native_session, native_query
 ):
     """Given: A transformed box definition with two distinct occurrence poses.
     When: Apply a receiver-relative pivot and rotate within the definition.
     Then: Preserve shared local geometry, owner identities and occurrence poses.
     """
-    output, command = native_case(f"associated_linked_{vertex}_{before_placement}")
+    output, command = native_case(
+        f"associated_linked_{vertex}_{before_placement}_{identity}"
+    )
     design = output / "model.sc"
     values = {
         "length_mm": 6,
         "height_mm": 8,
         "angle_deg": 35,
         "first_n": 1.5,
-        "factor_n": 0.75,
+        "factor_n": 1 if identity else 0.75,
         "last_deg": -20,
         "pose_mm": 100,
     }
@@ -266,7 +275,10 @@ def test_associated_scale_shared_definition(
             response = native_query(
                 backend, operation, {"bodies": [receiver], "name": name, **params}
             )
-            assert response["changed_bodies"] == [receiver]
+            if identity and operation == "solid.scale":
+                assert response["changed_bodies"] in ([], [receiver])
+            else:
+                assert response["changed_bodies"] == [receiver]
             assert not response.get("created_bodies") and not response.get(
                 "removed_bodies"
             )
@@ -308,6 +320,25 @@ def test_associated_scale_shared_definition(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
+        if identity:
+            for invalid in (0, -1):
+                failed = native_query(
+                    backend,
+                    "parameters.change",
+                    {"name": "factor_n", "expression": invalid},
+                )
+                assert any(
+                    error["feature"] == "AssociatedScale"
+                    and "scale factors must be positive" in error["error"]
+                    for error in failed["errors"]
+                ), failed
+                recovered = native_query(
+                    backend,
+                    "parameters.change",
+                    {"name": "factor_n", "expression": values["factor_n"]},
+                )
+                assert recovered["errors"] == [], recovered
+                verify(backend)
         for key, value in (
             ("angle_deg", 65),
             ("length_mm", 9),
