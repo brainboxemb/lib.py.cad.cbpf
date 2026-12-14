@@ -1,3 +1,17 @@
+# Step0166 — Editable positive material scaling (Candidate)
+
+[Change 0435](changes/0435-material-scale.md), #1048.
+Maintainer-approved Scale target, first bounded fixed-point scalar
+implementation. Same material receiver, uniform or XYZ unitless
+positive expressions and fixed owner-local pivot. Box and relative
+moves only, terminal use; preserve identity even at factor one.
+Neutral ScaleIR, existing material ledger and exact SolidCraft effects
+and owner inventory; no new registry. Pinned production SCPF
+0baee90cba948910821673293c2c58b8c58673f5 has no equivalent public API;
+no production, consumer or runtime changes. General side selection,
+associative pivots, downstream geometry and dynamic sets remain open.
+Candidate acceptance and permanent archive are pending.
+
 # Step0165 — Editable complete material partition (Accepted)
 
 [Change 0434](changes/0434-material-partition.md), #1044, #1046.
