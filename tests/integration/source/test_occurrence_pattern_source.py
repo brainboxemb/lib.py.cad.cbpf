@@ -46,5 +46,9 @@ def test_implicit_and_explicit_pattern_selection():
 
 @pytest.mark.parametrize("action", ["part.move(x=5)", "part.copy()"])
 def test_later_source_actions_do_not_silently_disappear(action):
+    """Given: A terminal pattern followed by a source move or copy.
+    When: Compile an explicit selection of that pattern.
+    Then: Reject the later action instead of silently omitting it.
+    """
     with pytest.raises(ForgeError, match="before its terminal pattern"):
         compile_model_source(SOURCE + f"\n{action}\nmodel = row\n", "pattern.py")

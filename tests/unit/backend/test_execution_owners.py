@@ -527,7 +527,10 @@ def test_assembly_preflight_ordinary_pattern_tool(shared):
 
 @pytest.mark.parametrize("kind", ["linked", "nested", "multiple"])
 def test_occurrence_pattern_preflight_rejects_unmanaged_sources(kind):
-    """Reject unsupported neutral producers before issuing any CAD command."""
+    """Given: A linked, nested or multiple neutral pattern intent.
+    When: Execute the assembly plan.
+    Then: Reject the unsupported producer before any CAD command.
+    """
     part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
     other = ComponentIR("Other", (ShapeIR(BoxIR(3, 5, 2)),))
     linked = OccurrenceIR(part)

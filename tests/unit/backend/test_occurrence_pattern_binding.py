@@ -104,6 +104,10 @@ def test_exact_pattern_effects(count):
     ["missing-feature", "duplicate", "foreign", "body", "root", "pose", "warning"],
 )
 def test_reject_inconsistent_pattern_effects(defect):
+    """Given: A malformed managed pattern reply or changed ownership.
+    When: Validate the observed occurrence effects.
+    Then: Reject the inconsistent result explicitly.
+    """
     before, after = _snapshots()
     reply = {"feature": 11, "occurrences": [8]}
     if defect == "missing-feature":
