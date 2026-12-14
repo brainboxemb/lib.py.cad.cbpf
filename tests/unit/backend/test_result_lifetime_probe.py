@@ -48,7 +48,8 @@ def test_result_lifetime_review_matrix():
             probe(*args)
         except (AssertionError, pytest.fail.Exception) as error:
             failures.append(f"{label}: {error}")
-    assert not failures, failures
+    if failures:
+        pytest.fail("\n".join(failures))
 
 
 @pytest.mark.parametrize("recreated", [False, True])
