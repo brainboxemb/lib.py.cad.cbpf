@@ -172,3 +172,24 @@ uses explicit ModelInstance.copy, semantic OccurrenceIR and ordered
 Assembly occurrences. No parametric occurrence-pattern method was
 found in those component/assembly public contracts. Preserve existing
 copy/placement semantics; this is a CBPF extension, not parity.
+
+
+## 7. Additional observed member identity (2026-12-14)
+
+[49313773260](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49313773260)
+on #1040 at `bd0419352e1673165bef15548ea3ea27424a14fc` passed 23
+measured cases (16.33 s geometry). The additional root leaf case
+records the occurrence ID at each independently verified pattern
+station. Counts 2→4→3→1→4, pitch, source translation and definition
+height edits retain every surviving station's ID, including across
+saved reopening. The source and independently authored linked sibling
+remain unchanged as identities, all occurrences share the same
+definition, and geometry and root ownership remain exact.
+
+This is evidence for retention within this bounded linear occurrence
+pattern, not a guarantee of identity for removed/reintroduced members,
+arbitrary nested paths, or material body patterns. No member-selection,
+move/copy, indexing, or downstream pattern composition is added to the
+proposed terminal public handle. Keep producer-level evidence separate
+from future member-selector semantics. The S164 public contract and
+implementation still require the existing review.
