@@ -511,6 +511,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "__init__.py": {
+            "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameters.compensation",
             "cbpf.frontend.components.properties",

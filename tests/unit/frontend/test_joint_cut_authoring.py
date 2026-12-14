@@ -1,4 +1,4 @@
-"""Exercise the joint-cut authoring candidate through the public candidate."""
+"""Exercise the joint-cut operation through its public authoring entry point."""
 
 import pytest
 
