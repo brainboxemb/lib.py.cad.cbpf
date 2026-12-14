@@ -249,3 +249,38 @@ See the [P3 evidence and design review](p2-result-cardinality-ownership-s145.md#
 ### Final focused candidate evidence (2026-12-13)
 
 PR #1027, commit `564e7007a6ed16dd4f9c2a324d86cfec2cbf7a47`: run 49158645668 passed 8/8 focused SolidCraft cases in 33.6 s. The additional case verifies two independent complete-set producers with equal-sized members, distinct observed producer feature identities, separate count edits and save/reopen. Source run 49158425327 passed 1878 unit tests (+28), 479 integration tests and 7 architecture tests. The candidate remains draft; these are focused checks, not full acceptance. The stable-member-name and dynamic Move failures in #1026 remain open architecture boundaries.
+
+
+## 12. P3 architecture checkpoint (2026-12-14)
+
+The historical S161 matrix is retained above. The current integrated
+DEV revision remains `ec81f71fc94a7998fdce9af3d3a139b9982b929e`;
+#1028 (current result lifetime) and #1027 (complete material-set
+operand and editable circular repetition) are merged. S161 remains
+the accepted numbered step and S162 stays parked. The first fixed
+participant cut prototype and all new occurrence/copy probes are
+research drafts, not accepted public support.
+
+| General behavior | Current status and exact evidence | Remaining obligation |
+| --- | --- | --- |
+| Current material result lifetime | Integrated #1028, then #1027; owner-local ledger, exact observed operand resolution | Preserve one ledger; no stale-handle or first-member fallback. |
+| Complete material-set repetition | Integrated #1027; Ready 49252473195, permanent 49253899688, Extended 49254240575 | Additional complete-set operations require their own saved-edit evidence; no blanket transform support. |
+| Individual logical body-pattern member | Blocked #1030; two-axis count edit selects the wrong member | Persistent logical selector or explicit unsupported outcome, not generated-name repair. |
+| Joint material operation on stable scalar roots | #1031 at ae7960da, full draft 49266923819: 3,800 tests across five categories; measured root, nested and linked definition ownership, mixed stable primitives/profiles, empty/split/restored material | Review explicit same-owner public cut contract; terminal results only for first scope; full Ready and accepted evidence still required. |
+| Dynamic material participation after upstream topology change | Blocked #1032: four retained failures for targets/participants with upstream consumption or split | Persistent complete producer-result selection; no implicit all-body cut or replay workaround. |
+| Managed occurrence pattern of eligible first placements | Direct-command evidence 49235465408 (two positive cases) and 49266789647 (nested definition control) | Separate occurrence result contract, not material pattern; arbitrary selected path not covered. |
+| Complete occurrence-result composition | Direct-command 49265487570, two definitions, rectangular then circular repeat, count/pitch and saved edits | No public pattern producer or consumer yet. |
+| Arbitrary exact occurrence as managed pattern seed | Blocked #1033; later and nested exact paths return free linked placements | Require saved editable feature; do not silently substitute definition or first occurrence. |
+| Linked copy across owner frames | Direct-command 49276072733: local and world frames, explicit destination path, shared destination definition | Complete-model exact source/destination reference and copy-time pose review. |
+| Independent definition/history clone | Direct-command 49276072733: independent generated parameters and internally linked child graph; explicit global parameters remain shared | Review clone dependency policy; no public contract. |
+| Clone of transferred external-history body | Negative control 49276072733: reports frozen body, source edits do not change clone geometry | Cannot claim copied editable history from an initially equal shape. |
+| Cross-owner material copy | Direct-command 49271545149 and 49276072733: captured source frame, live material dependency, distinct new body/feature and destination owner | Exact placed-body reference, backend result mapping; no production implementation. |
+| Multiple placed bodies in different frames | Direct-command 49276072733: one command, two material results, two distinct feature IDs, per-body feature membership through edits | One authored operation is not necessarily one backend feature; no first-ID assumption. |
+
+Detailed evidence, bounded public proposal and the reference-resolution
+research are in [P3c/P3d fixed participant and ownership review](p3-fixed-participant-contract.md).
+This matrix distinguishes integrated behavior, direct engine capability,
+candidate IR-to-adapter support and blocked behavior. No public API or
+new numbered step is selected by this checkpoint. The next product
+decision remains the bounded P3c contract; do not advance to P4 or
+promote the parked S162 merely because the research cases pass.
