@@ -505,3 +505,24 @@ The next direct-engine probe on #1026 will compare a linked copy into a translat
 Subsequent independent-copy probes should distinguish generated feature parameters from intentionally shared external user parameters, require new definition and feature identities, edit source and copied dimensions separately, and check saved reopening. Treat frozen geometry and omitted boundary relationships as unsupported for a fully editable independent-copy contract, not as success.
 
 This is research within P3d, not approval of a public source-reference or placement API. Keep owner-local placement and material execution separate, and reuse the assembly planner and executor. Do not extend the material ledger to store occurrence paths. No product implementation or new numbered step is requested.
+
+
+### Cross-owner linked placement measurements and architecture review
+
+Draft research #1026, [run 49269856866](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49269856866) at `e8055436`, passed both cross-owner controls. In local mode the copied part is centered at world (80,10), with XY size (4,6); in world-preserving mode at (10,20), with XY size (6,4). The copy is a distinct occurrence of the original definition, with the destination owner verified independently through its children. The source and unrelated destination child remain unchanged. Both placements follow the height parameter 4 -> 6 -> 2 -> 4 mm, with exact bounds, volume, identity and save/reopen checks. The first run failed before execution because the new test file was not mapped in the draft test inventory; the mapping was corrected without changing the existing inventory or any assertions. These are direct-command measurements on the research branch, not CBPF public support.
+
+The same run's independent clone probe failed before cloning: it used the wrong key for an entry in parameters.users.drives. The pinned DrivenFeature schema uses id, not feature. Corrected in `d829a370`; do not treat the initial run as a clone result. The test retains the independent geometry and dependency assertions, including the intended shared design height parameter. Upstream clone source allocates new feature parameter names and explicitly leaves document-level user parameters shared for copies in the same design (component_clone.rs:652-760).
+
+Additional review of the integrated CBPF assembly source:
+
+| Existing owner | Cross-owner research obligation |
+| --- | --- |
+| ComponentIR.__post_init__ and validate_owner | Component-local construction validates its own roots immediately. An explicit reference to an external authored definition or occurrence needs complete-model resolution; do not make an owned root appear in two owners. Preserve all local chronology, cycle and identity checks. |
+| OccurrenceIR and owner_dict | Current serialization indexes only siblings. A cross-owner reference needs a stable model-local authored path or equivalent exact reference; never serialize a SolidCraft occurrence ID or infer a definition by display name. |
+| backend/core/assembly.py | Current pose fold is owner-local. For a world-preserving copy, resolve the exact source and destination frames at the authored point in time and compute the destination-local pose; do not use a later moved source. |
+| SolidCraft AssemblyExecutor | All definitions are realized before linked copies, then captured placements. A world-space command executed during the copy phase would see identity or otherwise incomplete placements. Review whether the existing neutral pose fold can supply an exact local pose for the subsequent existing placement phase before changing execution ordering. |
+| assembly_ownership.py | Existing verification already separates definition membership from parent children, including copies. Reuse this check; validate explicit destination ownership and unchanged material inventory. |
+
+Future shared-destination control: a destination definition has two distinct occurrences, one at (100,0) rotated +90 degrees and another at (200,0) rotated -90 degrees. A world-preserving copy into the second exact destination path must produce one new child in that shared definition, visible under both parent placements, not an additional independent definition or two unrelated children. Use analytic inverse-frame transforms and verify saved source height edits. Refuse ambiguous destination paths in a future public contract rather than guess the first occurrence. This control is planned, not executed.
+
+No production source, frontend, IR or accepted milestone changes. S161 remains the accepted step; the cross-owner and independent clone research remains distinct from the fixed-participant P3c public contract review.
