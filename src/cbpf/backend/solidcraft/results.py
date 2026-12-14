@@ -89,19 +89,20 @@ def validate_transition(
         ):
             raise _invalid("Invalid fixed participant cut scope.")
         transition = _fixed_participant_cut(command, response, live, completed)
-        if native_owner is not None:
-            if fixed_owner_before is None or fixed_owner_after is None:
-                raise _invalid("Missing fixed participant ownership observations.")
-            _verify_fixed_owner_transition(
-                native_owner,
-                live,
-                completed,
-                transition,
-                fixed_owner_before,
-                fixed_owner_after,
-            )
-        elif fixed_owner_before is not None or fixed_owner_after is not None:
-            raise _invalid("Unexpected fixed participant ownership observations.")
+        if fixed_owner_before is None or fixed_owner_after is None:
+            raise _invalid("Missing fixed participant ownership observations.")
+        if native_owner is not None and (
+            type(native_owner) is not int or native_owner <= 0
+        ):
+            raise _invalid("Invalid fixed participant component owner.")
+        _verify_fixed_owner_transition(
+            0 if native_owner is None else native_owner,
+            live,
+            completed,
+            transition,
+            fixed_owner_before,
+            fixed_owner_after,
+        )
         return transition
     if fixed_owner_before is not None or fixed_owner_after is not None:
         raise _invalid("Unexpected fixed participant ownership observations.")
@@ -519,7 +520,7 @@ def observe_fixed_owner(
         definitions[entry["id"]] = frozenset(members)
     if (
         type(owner) is not int
-        or owner <= 0
+        or owner < 0
         or not {0, owner} <= definitions.keys()
         or live & completed
         or seen != live | completed
