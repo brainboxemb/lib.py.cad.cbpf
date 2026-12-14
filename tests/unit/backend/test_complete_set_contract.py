@@ -321,3 +321,69 @@ def test_complete_operand_is_independent_of_handle_type_and_owner():
     with pytest.raises(ForgeError, match="complete live operand set"):
         left.operands(0)
     assert left.live == right.live == {10, 20}
+
+
+def test_empty_and_no_result_are_not_complete_operands():
+    """Given: A valid empty material result and an operation with no result.
+    When: Resolve either as a complete operand.
+    Then: Reject both, while preserving their independent feature histories.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record((), feature="Empty")
+    execution.record(None, feature="NoResult")
+    assert execution.final((0,)) == ()
+    for index in (0, 1):
+        with pytest.raises(ForgeError, match="complete live operand set"):
+            execution.operands(index)
+    for index in (-1, 2):
+        with pytest.raises(ForgeError, match="Missing earlier"):
+            execution.operands(index)
+    assert execution.feature(0) == "Empty"
+    assert execution.feature(1) == "NoResult"
+
+
+def test_failed_transfer_preserves_complete_set():
+    """Given: A complete result and an independently owned body.
+    When: An invalid transition attempts to take the unrelated body.
+    Then: Keep both operands and do not commit a new feature binding.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("A", "B"), feature="First")
+    execution.record(("C",), feature="Other")
+    with pytest.raises(ForgeError, match="Inconsistent"):
+        execution.record(("C",), consumed=("A", "B"), feature="Bad")
+    assert execution.operands(0) == ("A", "B")
+    assert execution.operands(1) == ("C",)
+    assert execution.final((0, 1)) == ("A", "B", "C")
+    with pytest.raises(ForgeError, match="Missing named feature"):
+        execution.feature(2)
+
+
+def test_nonconsuming_copy_preserves_complete_source():
+    """Given: An existing set and a separate copy with distinct handles.
+    When: Resolve both complete operands.
+    Then: Preserve the original and the independent copy in authored order.
+    """
+    execution: BodyExecution[int, int] = BodyExecution()
+    execution.record((10, 20), feature=1)
+    execution.record((30, 40), feature=2)
+    assert execution.operands(0) == (10, 20)
+    assert execution.operands(1) == (30, 40)
+    assert execution.final((0, 1)) == (10, 20, 30, 40)
+
+
+def test_bound_feature_history_is_not_a_material_operand():
+    """Given: A producer whose feature was bound before recording material.
+    When: Transfer the complete material result.
+    Then: Keep historical feature identity separate from current ownership.
+    """
+    execution: BodyExecution[str, int] = BodyExecution()
+    execution.record_feature(0, 100)
+    execution.record(("A", "B"))
+    execution.record(("B", "A", "C"), consumed=("A", "B"), feature=101)
+    assert execution.feature(0) == 100
+    assert execution.feature(1) == 101
+    with pytest.raises(ForgeError, match="complete live operand set"):
+        execution.operands(0)
+    assert execution.operands(1) == ("B", "A", "C")
+    assert execution.final((1,)) == ("B", "A", "C")

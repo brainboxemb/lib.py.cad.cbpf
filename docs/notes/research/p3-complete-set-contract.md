@@ -168,3 +168,30 @@ The completed-group measured run 49228257603 at 39a35a3c passed 1880
 unit, 479 source integration, seven architecture and 11/11 focused
 SolidCraft cases, including exact root/component inventory after reopening
 and count changes. This is draft feedback, not full acceptance.
+
+
+## Shared result lifetime integration (2026-12-14)
+
+The maintainer approved continuation of the existing architecture
+program. #1028 was integrated through the trusted owner merge route
+at `7b177e6d655ae8ccb9b2839d631ab430e3983e0e`. Its complete source tree matches the tested
+candidate. Permanent run 49248759089 passed and published the current
+evidence; no new milestone or archive was requested.
+
+The test-only #1027 commit `241f0b250a6bea21e34a79a2bafe397b3f9fa965` reproduced
+all four stale complete-operand counterexamples in run 49246914636.
+The unit failures blocked measured backend evidence, and subsequent
+API evidence validation also failed. No test assertion was removed.
+
+Reconcile this draft with the exact accepted DEV source. Preserve the
+shared owner-index mapping, the distinction between empty and absent
+material, and both feature-history binding paths. Change complete-set
+resolution to require that every ordered member belongs to the exact
+requested result index. Add controls for empty and absent material,
+invalid transfer, nonconsuming copy and separately bound feature
+history. No frontend or IR change, no additional registry, no
+backend-specific data in the shared ledger. Preserve the existing
+narrow adapter scope and all measured geometry assertions. Replay
+the previous 11 measured cases with source checks before wider
+acceptance. This is draft feedback, not a new numbered step.
+S161 remains the accepted milestone; S162 remains parked.
