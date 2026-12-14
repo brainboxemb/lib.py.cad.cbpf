@@ -6,7 +6,15 @@ import pytest
 
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.translators import ShapeTranslator
-from cbpf.ir import BoxIR, ComponentIR, ExtrudeIR, ModelIR, Rectangle2DIR, ShapeIR, SketchIR
+from cbpf.ir import (
+    BoxIR,
+    ComponentIR,
+    ExtrudeIR,
+    ModelIR,
+    Rectangle2DIR,
+    ShapeIR,
+    SketchIR,
+)
 from cbpf.ir.operations.history import (
     lineage_of,
     material_dependencies,
@@ -141,7 +149,9 @@ def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
     }
 
 
-@pytest.mark.parametrize("kind", ["pattern", "prior-cut", "annotation", "owner", "continuation"])
+@pytest.mark.parametrize(
+    "kind", ["pattern", "prior-cut", "annotation", "owner", "continuation"]
+)
 def test_joint_cut_scope_rejects_unproven_histories(kind):
     """Given: A joint material operation outside the measured stable-root scope.
     When: Plan it without making any geometry commands.

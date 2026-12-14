@@ -19,7 +19,6 @@ def test_joint_cut_adapter_replay(
     """Given: Two stable scalar roots and an unrelated intersecting body.
     When: Execute one neutral joint cut through the production adapter.
     Then: The exact result inventory and saved geometry agree across edits.
-
     """
     output, command = native_case(
         f"joint_cut_adapter_{split}_{initial_depth}_{include_sentinel}"
@@ -28,7 +27,6 @@ def test_joint_cut_adapter_replay(
     sources = (("A", 0), ("B", 10))
     if include_sentinel:
         sources += (("Sentinel", 30),)
-    names = tuple(name for name, _ in sources)
     roots = tuple(
         ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
         for name, x in sources
@@ -69,8 +67,10 @@ def test_joint_cut_adapter_replay(
         return set(bodies)
 
     depth = ParameterIR("cut_depth_mm", LiteralIR(initial_depth), "mm")
-    first = Rectangle2DIR(1, 7, (2.5, 2.5)) if split else Rectangle2DIR(
-        7, 7, (2.5, 2.5)
+    first = (
+        Rectangle2DIR(1, 7, (2.5, 2.5))
+        if split
+        else Rectangle2DIR(7, 7, (2.5, 2.5))
     )
     sketch = SketchIR(
         "Cutters",
