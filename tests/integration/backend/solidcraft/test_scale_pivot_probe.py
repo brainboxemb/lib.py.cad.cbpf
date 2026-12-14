@@ -385,3 +385,106 @@ def test_fixed_split_members_can_be_scaled(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("anisotropic", [False, True])
+def test_scale_identity_retains_editable_feature(
+    anisotropic, native_case, native_session, native_query
+):
+    """Given: A positive dimensionless factor initially equal to one.
+    When: Author Scale, change the factor and return to identity.
+    Then: Preserve the feature, body ownership and exact saved geometry.
+    """
+    output, command = native_case(f"scale_identity_{anisotropic}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    stock = ShapeIR(
+        BoxIR(10, 4, height), position=(8, 3, 0), anchor="bottom", name="Stock"
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((stock, witness))
+    values = {"height_mm": 6, "factor_n": 1}
+    feature = None
+    pivot = (1, -2, 0)
+
+    def verify(backend):
+        h, f = (values[key] for key in ("height_mm", "factor_n"))
+        factors = (f, 1, f) if anisotropic else (f, f, f)
+
+        def transform(point):
+            return tuple(
+                base + factor * (value - base)
+                for base, factor, value in zip(pivot, factors, point, strict=True)
+            )
+
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", "Sentinel"}
+        body = measured["Stock"]
+        assert body.closed
+        assert body.minimum == pytest.approx(transform((3, 1, 0)), abs=1e-5)
+        assert body.maximum == pytest.approx(transform((13, 5, h)), abs=1e-5)
+        assert body.volume_mm3 == pytest.approx(
+            40 * h * factors[0] * factors[1] * factors[2]
+        )
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1
+        assert set(nodes[0]["bodies"]) == set(measured)
+        observed = native_query(backend, "timeline.inspect", {"feature": feature})
+        assert observed["id"] == feature and observed["name"] == "IdentityScale"
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "factor_n", "expression": 1, "unit": ""},
+        )
+        factors = (
+            {"factors": ["factor_n", 1, "factor_n"]}
+            if anisotropic
+            else {"factor": "factor_n"}
+        )
+        reply = native_query(
+            backend,
+            "solid.scale",
+            {
+                "bodies": ["Stock"],
+                "origin": list(pivot),
+                "name": "IdentityScale",
+                **factors,
+            },
+        )
+        feature = reply["feature"]
+        assert type(feature) is int
+        assert not reply.get("created_bodies") and not reply.get("removed_bodies")
+        assert set(reply["changed_bodies"]) <= {"Stock"}
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("factor_n", 2),
+            ("height_mm", 9),
+            ("factor_n", 1),
+            ("factor_n", 0.5),
+            ("height_mm", 6),
+            ("factor_n", 1),
+        ):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": key, "expression": value},
+            )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
