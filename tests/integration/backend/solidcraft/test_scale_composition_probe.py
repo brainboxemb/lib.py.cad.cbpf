@@ -250,7 +250,11 @@ def test_rotate_before_scale_preserves_affine_geometry(
             native_query(
                 backend,
                 "parameters.add",
-                {"name": key, "expression": value, "unit": "deg" if key.endswith("_deg") else ""},
+                {
+                    "name": key,
+                    "expression": value,
+                    "unit": "deg" if key.endswith("_deg") else "",
+                },
             )
         features = []
 
