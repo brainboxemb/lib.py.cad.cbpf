@@ -262,6 +262,7 @@ def test_component_definition_scale_preserves_linked_placements(
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
 
+
 @pytest.mark.parametrize("selection", ["all", "positive", "negative"])
 def test_fixed_split_members_can_be_scaled(
     selection, native_case, native_session, native_query
