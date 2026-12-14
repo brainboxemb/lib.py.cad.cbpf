@@ -192,3 +192,161 @@ def test_root_occurrence_row_in_parent_axes(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("initial_count", [1, 2])
+def test_root_subassembly_pattern_preserves_nested_definitions(
+    initial_count, native_case, native_session, native_query
+):
+    """Given: A rotated root assembly with two distinct leaf definitions.
+    When: Repeat the entire root occurrence and change count, pitch and height.
+    Then: Share the nested definitions without flattening or duplicating them.
+    """
+    output, command = native_case(f"root_subassembly_pattern_{initial_count}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
+    a = ComponentIR(
+        "PartA", (ShapeIR(BoxIR(6, 4, height), anchor="bottom", name="BlockA"),)
+    )
+    b = ComponentIR(
+        "PartB", (ShapeIR(BoxIR(3, 5, 2), anchor="bottom", name="BlockB"),)
+    )
+    group = ComponentIR(
+        "Group", (a, b, PlacementIR(b, "at", (12, 0, 0))), assembly=True
+    )
+    sentinel = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
+    model = ModelIR(
+        (
+            sentinel,
+            group,
+            PlacementIR(group, "at", (offset, 5, 0), (0, 0, 90)),
+        )
+    )
+    values = {
+        "height_mm": 4,
+        "offset_mm": 20,
+        "count_n": initial_count,
+        "pitch_mm": 15,
+    }
+    parts = {}
+    feature = None
+
+    def inventory(backend):
+        entries = native_query(backend, "component.list", {})["components"]
+        nodes = {entry["id"]: entry for entry in entries}
+        owner = parts["Group"]
+        assert len(entries) == len(nodes) == 4
+        assert set(nodes) == {0, *(part.component for part in parts.values())}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        group_node = nodes[owner.component]
+        assert group_node["parent"] == 0 and group_node["bodies"] == []
+        assert {item["id"] for item in group_node["children"]} == {
+            parts["PartA"].occurrence,
+            parts["PartB"].occurrence,
+        }
+        for name, position in (("PartA", (0, 0, 0)), ("PartB", (12, 0, 0))):
+            part = parts[name]
+            node = nodes[part.component]
+            assert node["parent"] == owner.component
+            assert node["bodies"] == list(part.bodies)
+            (occurrence,) = node["occurrences"]
+            assert occurrence["id"] == part.occurrence
+            assert occurrence["transform"][3][:3] == pytest.approx(position)
+        observed = {item["id"]: item for item in group_node["occurrences"]}
+        assert len(observed) == len(group_node["occurrences"])
+        assert {item["id"] for item in nodes[0]["children"]} == set(observed)
+        return observed
+
+    def verify(backend):
+        h, x, count, pitch = (
+            values[key] for key in ("height_mm", "offset_mm", "count_n", "pitch_mm")
+        )
+        expected = [((-1, 99, 0), (1, 101, 2), 8)]
+        for i in range(count):
+            center = x + i * pitch
+            expected.extend(
+                (
+                    ((center - 2, 2, 0), (center + 2, 8, h), 24 * h),
+                    ((center - 2.5, 15.5, 0), (center + 2.5, 18.5, 2), 30),
+                )
+            )
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+        observed = inventory(backend)
+        seed = parts["Group"].occurrence
+        assert observed[seed]["transform"][3][:3] == pytest.approx((x, 5, 0))
+        assert len(observed) == count
+        stations = []
+        for occurrence in observed.values():
+            transform = occurrence["transform"]
+            assert transform[0][:3] == pytest.approx((0, 1, 0), abs=1e-5)
+            assert transform[1][:3] == pytest.approx((-1, 0, 0), abs=1e-5)
+            assert transform[3][1:3] == pytest.approx((5, 0))
+            stations.append(transform[3][0])
+        assert sorted(stations) == pytest.approx([x + i * pitch for i in range(count)])
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "GroupRow"
+        )
+        return observed
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        parts = {item.name: item for item in result.created_components}
+        assert set(parts) == {"Group", "PartA", "PartB"}
+        seed = parts["Group"].occurrence
+        for key, unit in (("count_n", ""), ("pitch_mm", "mm")):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": values[key], "unit": unit},
+            )
+        before = inventory(backend)
+        assert set(before) == {seed}
+        reply = native_query(
+            backend,
+            "solid.pattern.rectangular",
+            {
+                "occurrences": [[seed]],
+                "dir1": [1, 0, 0],
+                "count1": "count_n",
+                "spacing1": "pitch_mm",
+                "name": "GroupRow",
+            },
+        )
+        feature = reply.get("feature")
+        assert type(feature) is int and feature >= 0, reply
+        after = verify(backend)
+        added = reply["occurrences"]
+        assert len(added) == len(set(added)) == initial_count - 1
+        assert set(added) == after.keys() - before.keys()
+        assert after[seed] == before[seed]
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("offset_mm", 35),
+            ("count_n", 4),
+            ("pitch_mm", 18),
+            ("height_mm", 6),
+            ("count_n", 1),
+            ("count_n", 3),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
