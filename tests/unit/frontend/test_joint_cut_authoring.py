@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf import Box, ForgeError, Parameter, Rectangle2D, Sketch, feature
+from cbpf import Box, Faces, ForgeError, Parameter, Plane, Rectangle2D, Sketch, feature
 from cbpf.frontend.authoring import collect_component, collect_roots, register
 from cbpf.frontend.bodies.shape import _joint_cut
 from cbpf.ir.model import ModelIR
@@ -216,3 +216,106 @@ def test_joint_cut_rolls_back_failed_registration(monkeypatch):
         assert tuple(roots.values()) == before
         result = _joint_cut(targets=(a, b), tool=tool)
         assert tuple(roots.values()) == (result,)
+
+
+@pytest.mark.parametrize(
+    "operation",
+    [
+        "join",
+        "cut",
+        "intersect",
+        "union",
+        "tool",
+        "joint-target",
+        "joint-tool",
+        "move",
+        "at",
+        "rotate",
+        "mirror",
+        "copy",
+        "rename",
+        "material",
+        "appearance",
+        "linear",
+        "rectangular",
+        "circular",
+        "fillet",
+        "chamfer",
+        "draft",
+        "shell",
+        "set",
+        "configure",
+        "vertices",
+        "segments",
+        "face",
+        "origin",
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "front",
+        "back",
+    ],
+)
+def test_joint_result_is_not_a_scalar_operand(operation):
+    """Given: A completed joint result and two unrelated current bodies.
+    When: Request a scalar operation, configuration or body reference.
+    Then: Reject without replacing roots, assigning metadata or choosing a body.
+    """
+    with collect_roots() as roots:
+        a, b, tool = Box(5, 5, 10), Box(6, 5, 10), Box(1, 2, 3)
+        result = _joint_cut(targets=(a, b), tool=tool)
+        other, extra = Box(1, 2, 3), Box(2, 3, 4)
+        size = Parameter("size_mm", 5)
+        before = tuple(roots.values())
+        intent = result.to_ir()
+        actions = {
+            "join": lambda: result + other,
+            "cut": lambda: result - other,
+            "intersect": lambda: result & other,
+            "union": lambda: result | other,
+            "tool": lambda: other - result,
+            "joint-target": lambda: _joint_cut(targets=(result, other), tool=extra),
+            "joint-tool": lambda: _joint_cut(targets=(other, extra), tool=result),
+            "move": lambda: result.move(x=1),
+            "at": lambda: result.at(x=1),
+            "rotate": lambda: result.rotate(z=90),
+            "mirror": lambda: result.mirror(Plane.YZ),
+            "copy": lambda: result.copy(),
+            "rename": lambda: result.rename("Joint"),
+            "material": lambda: result.with_material("Steel", density_g_cm3=7.8),
+            "appearance": lambda: result.with_appearance("#FF0000"),
+            "linear": lambda: result.linear_pattern(count=1, spacing=20),
+            "rectangular": lambda: result.rectangular_pattern(
+                count=(2, 2), spacing=20
+            ),
+            "circular": lambda: result.circular_pattern(count=2),
+            "fillet": lambda: result.fillet(1),
+            "chamfer": lambda: result.chamfer(1),
+            "draft": lambda: result.draft(
+                5, faces=Faces.TOP, neutral_plane=Plane.XY
+            ),
+            "shell": lambda: result.shell(1),
+            "set": lambda: result.set(size_mm=6),
+            "configure": lambda: result.configure(
+                active="A", columns=(size,), rows={"A": (5,)}
+            ),
+            "vertices": lambda: result.vertices,
+            "segments": lambda: result.segments,
+            "face": lambda: result.face(Faces.TOP),
+            "origin": lambda: result.origin,
+            "center": lambda: result.center,
+            "top": lambda: result.top,
+            "bottom": lambda: result.bottom,
+            "left": lambda: result.left,
+            "right": lambda: result.right,
+            "front": lambda: result.front,
+            "back": lambda: result.back,
+        }
+        with pytest.raises(ForgeError, match="Joint material result"):
+            actions[operation]()
+        assert tuple(roots.values()) == before
+        assert result.to_ir() is intent
+        assert result._configuration is None
+        assert result._parameter_edits == ()
