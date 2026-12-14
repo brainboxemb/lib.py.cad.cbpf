@@ -114,15 +114,19 @@ def test_fixed_scale_follows_associative_pivot(
             verify(backend)
 
 
-@pytest.mark.parametrize("rotated_source", [False, True])
+@pytest.mark.parametrize(
+    ("rotated_source", "world_point"), [(False, False), (True, False), (True, True)]
+)
 def test_component_definition_scale_preserves_linked_placements(
-    rotated_source, native_case, native_session, native_query
+    rotated_source, world_point, native_case, native_session, native_query
 ):
     """Given: A body definition with two independent occurrence transforms.
-    When: Apply positive anisotropic scale about an owner-local point.
-    Then: Both occurrences share the scaled geometry and retain their poses.
+    When: Scale about a world point expressed in the source placement frame.
+    Then: The stored owner-local pivot and factors follow both linked placements.
     """
-    output, command = native_case(f"scale_component_local_{rotated_source}")
+    output, command = native_case(
+        f"scale_component_local_{rotated_source}_{world_point}"
+    )
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     offset = ParameterIR("offset_mm", LiteralIR(100), "mm")
@@ -153,7 +157,14 @@ def test_component_definition_scale_preserves_linked_placements(
         "fy": 0.5,
         "fz": 1.5,
     }
-    origin = (1, 2, 0)
+    # SolidCraft maps the supplied world point into the first body frame,
+    # but leaves the anisotropic factors in that body's local axes.
+    # The third case preserves the original failing request (1, 2, 0)
+    # on the rotated source and independently predicts its actual pivot.
+    origin = (-8, 99, 0) if world_point else (1, 2, 0)
+    wire_origin = (
+        (98, 11, 0) if rotated_source and not world_point else (1, 2, 0)
+    )
     component = source_id = linked_id = feature = body_name = None
 
     def verify(backend):
@@ -219,7 +230,7 @@ def test_component_definition_scale_preserves_linked_placements(
             "solid.scale",
             {
                 "bodies": [body_name],
-                "origin": list(origin),
+                "origin": list(wire_origin),
                 "factors": ["fx", "fy", "fz"],
                 "name": "LocalScale",
             },

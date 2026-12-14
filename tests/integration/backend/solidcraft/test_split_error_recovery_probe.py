@@ -459,7 +459,7 @@ def test_split_linked_component_in_local_frame(
     rotated_source, native_case, native_session, native_query
 ):
     """Given: A stock definition with two differently placed occurrences.
-    When: Split with an editable plane in the active component's frame.
+    When: Submit a world plane describing an editable owner-local partition.
     Then: Both occurrences share the exact partition without changing placement.
     """
     output, command = native_case(f"split_component_local_{rotated_source}")
@@ -545,15 +545,27 @@ def test_split_linked_component_in_local_frame(
             "parameters.add",
             {"name": "split_mm", "expression": 7, "unit": "mm"},
         )
+        # Explicit planes are world-space at the command boundary. The
+        # first placement is +90 degrees about Z and translated (100,10,0).
+        # Use the initial translation, not offset_mm, so the saved plane
+        # remains local when the placement is edited later.
+        plane = (
+            {
+                "normal": [0, 1, 0],
+                "origin": {"x": 100, "y": "split_mm + 10 mm", "z": 0},
+            }
+            if rotated_source
+            else {
+                "normal": [1, 0, 0],
+                "origin": {"x": "split_mm", "y": 0, "z": 0},
+            }
+        )
         reply = native_query(
             backend,
             "solid.split_body",
             {
                 "body": body_name,
-                "plane": {
-                    "normal": [1, 0, 0],
-                    "origin": {"x": "split_mm", "y": 0, "z": 0},
-                },
+                "plane": plane,
                 "name": "Partition",
             },
         )
