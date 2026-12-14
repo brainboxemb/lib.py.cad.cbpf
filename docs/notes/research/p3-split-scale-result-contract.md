@@ -66,6 +66,18 @@ Proposed review boundary:
   membership and separate witness throughout. If stable upstream binding
   is unavailable, preserve the counterexample and defer that selector.
 
+Additional [49307775971](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49307775971)
+at `36784b2ff03e8a9f10523868d82a5150a1c45037` passed five measured
+cases including the new oblique plane x+y=t. For t=2 and 3 the
+partition is triangular, with area (t+4)^2/2; for t=7 it is
+trapezoidal, with area 8t. The two closed bodies retained exact
+analytic bounds, conservation of total 160h volume, ownership
+and the same managed feature after edits and reopening. Both
+previous split-error recovery cases and both associative scale
+pivot cases also passed. This is complete partition evidence;
+it does not establish a stable semantic selector for an individual
+piece of the partition.
+
 ## 3. P3f: Scale
 
 [49294443103](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49294443103)
