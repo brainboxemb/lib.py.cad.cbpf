@@ -5,6 +5,7 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
+from cbpf.ir.component import OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
@@ -230,6 +231,142 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
             ("outer_count", 3),
             ("sweep_deg", 360),
             ("outer_count", 2),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+@pytest.mark.parametrize("selection", ["definition", "first"])
+def test_managed_occurrence_pattern_follows_editable_seed_pose(
+    selection, native_case, native_session, native_query
+):
+    """Given: A first root placement with editable X and a fixed sibling.
+    When: Pattern the exact managed source and edit pose, count and pitch.
+    Then: Every generated placement follows the source, not its sibling.
+    """
+    output, command = native_case(f"occurrence_seed_pose_{selection}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
+    part = ComponentIR(
+        "Part", (ShapeIR(BoxIR(6, 4, height), anchor="bottom", name="Block"),)
+    )
+    sibling = OccurrenceIR(part, "Sibling", inherit_pose=False)
+    sentinel = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
+    model = ModelIR(
+        (
+            sentinel,
+            part,
+            sibling,
+            PlacementIR(part, "at", (offset, 5, 0), (0, 0, 90)),
+            PlacementIR(sibling, "at", (0, 50, 0)),
+        )
+    )
+    values = {"height_mm": 4, "offset_mm": 20, "count_n": 2, "pitch_mm": 15}
+    component = seed = other = feature = None
+
+    def verify(backend):
+        h, x, count, pitch = (
+            values[key] for key in ("height_mm", "offset_mm", "count_n", "pitch_mm")
+        )
+        expected = [
+            ((-1, 99, 0), (1, 101, 2), 8),
+            ((-3, 48, 0), (3, 52, h), 24 * h),
+        ]
+        for index in range(count):
+            center = x + index * pitch
+            expected.append(((center - 2, 2, 0), (center + 2, 8, h), 24 * h))
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, component}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        definition = nodes[component]
+        assert definition["parent"] == 0 and definition["bodies"] == ["Block"]
+        occurrences = {item["id"]: item for item in definition["occurrences"]}
+        assert len(occurrences) == count + 1
+        assert len(occurrences) == len(definition["occurrences"])
+        assert {item["id"] for item in nodes[0]["children"]} == set(occurrences)
+        assert occurrences[other]["transform"][3][:3] == pytest.approx((0, 50, 0))
+        assert occurrences[seed]["transform"][3][:3] == pytest.approx((x, 5, 0))
+        stations = []
+        for identity, item in occurrences.items():
+            if identity == other:
+                continue
+            transform = item["transform"]
+            assert transform[0][:3] == pytest.approx((0, 1, 0), abs=1e-5)
+            assert transform[1][:3] == pytest.approx((-1, 0, 0), abs=1e-5)
+            assert transform[3][1:3] == pytest.approx((5, 0))
+            stations.append(transform[3][0])
+        assert sorted(stations) == pytest.approx([x + i * pitch for i in range(count)])
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "PoseRow"
+        )
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (definition,) = result.created_components
+        (linked,) = result.created_occurrences
+        component = definition.component
+        seed, other = definition.occurrence, linked.occurrence
+        assert linked.component == component
+        for key, unit in (("count_n", ""), ("pitch_mm", "mm")):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": values[key], "unit": unit},
+            )
+        scope = (
+            {"components": ["Part"]}
+            if selection == "definition"
+            else {"occurrences": [[seed]]}
+        )
+        reply = native_query(
+            backend,
+            "solid.pattern.rectangular",
+            {
+                **scope,
+                "dir1": [1, 0, 0],
+                "count1": "count_n",
+                "spacing1": "pitch_mm",
+                "name": "PoseRow",
+            },
+        )
+        feature = reply.get("feature")
+        assert type(feature) is int and feature >= 0, reply
+        assert len(reply["occurrences"]) == 1
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("offset_mm", 35),
+            ("count_n", 4),
+            ("pitch_mm", 18),
+            ("height_mm", 6),
+            ("count_n", 1),
+            ("offset_mm", -10),
+            ("count_n", 3),
+            ("offset_mm", 20),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
