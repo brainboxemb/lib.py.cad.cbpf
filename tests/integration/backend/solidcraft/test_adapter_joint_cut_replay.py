@@ -593,3 +593,120 @@ def test_component_local_joint_cut_replays(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend, height)
+
+
+def test_nested_joint_cut_uses_actual_owner_local_body_identities(
+    native_case, native_session, native_query
+):
+    """Given: Two definitions with the same authored body names and a linked child.
+    When: Cut the nested definition and edit through complete material removal.
+    Then: Resolve only its actual body identities and preserve the other owner.
+    """
+    output, command = native_case("nested_joint_cut_owner_local_labels")
+    design = output / "model.sc"
+
+    def box(name, x, y=0):
+        return ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, y + 2.5, 5), name=name)
+
+    first = ComponentIR("First", (box("A", 0, 100), box("B", 10, 100)))
+    a, b = box("A", 0), box("B", 10)
+    depth = ParameterIR("cut_depth_mm", LiteralIR(5), "mm")
+    sketch = SketchIR(
+        "Cutters",
+        Plane.XY,
+        (Rectangle2DIR(7, 7, (2.5, 2.5)), Rectangle2DIR(7, 7, (12.5, 2.5))),
+    )
+    tool = ShapeIR(ExtrudeIR(sketch, depth))
+    part = ComponentIR("Part", (ShapeIR(JointCutIR((b, a), tool)),))
+    link = OccurrenceIR(part, "Linked")
+    assembly = ComponentIR(
+        "Assembly", (part, link, PlacementIR(link, "at", (60, 0, 0))), assembly=True
+    )
+    model = ModelIR((first, assembly))
+    first_id = part_id = assembly_id = None
+    local_names = set()
+    occurrences = set()
+    feature = feature_name = None
+
+    def verify(backend, height):
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        expected = [
+            ((x, 100, 0), (x + 5, 105, 10), 250)
+            for x in (0, 10)
+        ]
+        if height < 10:
+            expected.extend(
+                ((x, 0, height), (x + 5, 5, 10), 25 * (10 - height))
+                for x in (0, 10, 60, 70)
+            )
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo)
+            assert body.maximum == pytest.approx(hi)
+            assert body.volume_mm3 == pytest.approx(volume)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, first_id, part_id, assembly_id}
+        assert set(nodes[first_id]["bodies"]) == {"A", "B"}
+        assert not nodes[0]["bodies"] and not nodes[assembly_id]["bodies"]
+        definition = nodes[part_id]
+        assert definition["parent"] == assembly_id
+        assert set(definition["bodies"]) == (local_names if height < 10 else set())
+        actual = {
+            item["id"]: tuple(item["transform"][3][:3])
+            for item in definition["occurrences"]
+        }
+        assert set(actual) == occurrences
+        assert set(actual.values()) == {(0, 0, 0), (60, 0, 0)}
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == feature_name
+        )
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        definitions = {item.name: item for item in result.created_components}
+        first_id = definitions["First"].component
+        part_id = definitions["Part"].component
+        assembly_id = definitions["Assembly"].component
+        local_names = set(definitions["Part"].bodies)
+        assert len(local_names) == 2 and not local_names & {"A", "B"}
+        (linked,) = result.created_occurrences
+        assert linked.component == part_id
+        occurrences = {definitions["Part"].occurrence, linked.occurrence}
+        assert len(occurrences) == 2
+        (wire,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.extrude"
+        ]
+        assert tuple(wire["targets"]) == definitions["Part"].bodies
+        assert set(result.created_bodies) == local_names | {"A", "B"}
+        feature = result.created_features[-1]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
+        verify(backend, 5)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 5)
+        for height in (10, 2, 10, 5):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "cut_depth_mm", "expression": height},
+            )
+            assert edit["errors"] == [], edit
+            verify(backend, height)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, height)
