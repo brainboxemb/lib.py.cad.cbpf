@@ -725,11 +725,7 @@ def test_joint_cut_retains_nested_sketch_material_selection(
     sketch = SketchIR(
         "Annuli",
         Plane.XY,
-        tuple(
-            Circle2DIR(diameter, (x, 0))
-            for x in (0, 20, 40)
-            for diameter in (6, 2)
-        ),
+        tuple(Circle2DIR(diameter, (x, 0)) for x in (0, 20, 40) for diameter in (6, 2)),
     )
     depth = ParameterIR("depth_mm", LiteralIR(2), "mm")
     tool = ShapeIR(ExtrudeIR(sketch, depth))
