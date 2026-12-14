@@ -151,3 +151,12 @@ specifications:
       current authored origin retains that origin. Keep derived length and
       unitless factor roles, operation order and editable dependencies.
       Refuse other consumers, annotations and external datums of the chain.
+  - id: SPEC-SHAPE-PRIMITIVE-SCALE
+    title: Scale stable analytic primitives
+    statement: >-
+      Retain the authored Box, Cylinder, Sphere, Cone or ring Torus
+      and its exact ordered scale, move and rotation history.
+      Preserve dimension expressions, bounds anchors and oriented axes.
+      The affine transform applies to the material rather than replacing
+      the primitive dimensions. Other histories and consumers remain
+      outside this bounded extension.
