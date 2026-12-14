@@ -29,6 +29,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetPerforateCommand,
 )
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
+from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.configuration import ConfigurationCommand
 from cbpf.backend.solidcraft.executors.context import (
     ExecutionContext,
@@ -136,7 +137,7 @@ class SolidExecutor:
                 command = command.bind(target, tool)
             live = execution.live
             if isinstance(
-                command, (MirrorCommand, FeatureMirrorCommand)
+                command, (MirrorCommand, FeatureMirrorCommand, SplitCommand)
             ) and isinstance(command.plane, ConstructionPlaneIR):
                 command = replace(
                     command, plane=self._context.plane_reference(command.plane)
@@ -329,7 +330,7 @@ class SolidExecutor:
                 perforation_before = self._sheets.observe_flat_pattern(target)
             fixed_owner_before = None
             fixed_owner_after = None
-            if step.fixed_targets:
+            if step.fixed_targets or isinstance(command, SplitCommand):
                 fixed_owner_before = observe_fixed_owner(
                     native_payload(
                         session.call(
