@@ -94,9 +94,10 @@ The pinned SolidCraft 0.61.0 move LengthExpr schema documents a maximum
 of 4096 characters per expression. The adapter must explicitly detect
 unsupported generated expressions before issuing geometry commands;
 never truncate, substitute initial values, or introduce hidden input
-parameters just to fit the limit. The long-chain probe #1068 measures
-whether the runtime also enforces that schema boundary. Further
-expression-sharing/lowering design is independent if required.
+parameters just to fit the limit. The long-chain probe #1068 confirms that the runtime rejects a generated
+overlength rotation origin without changing bodies, owner inventory, or
+feature history (49386993986, c56a4818). Further expression-sharing or
+lowering design is independent if required.
 Keep the existing fixed XYZ serialization; give associated selectors
 typed, distinguishable neutral serialization. Keep source and lineage
 exactly one same-receiver transform.
@@ -135,8 +136,9 @@ Other adapters continue to reject unsupported Scale.
    after affine history; centre/vertex in both orders; XYZ rotations and
    explicit/inferred units; length, width, height, displacement, rotation
    and factor edits, factor-one, saved reopening; coincident witness and
-   exact owner/feature identity. Shared-definition cases from #1069, preserving both rigid occurrence
-   poses and exact receiver despite duplicate authored labels.
+   exact owner/feature identity. Shared-definition cases from #1069,
+   preserving both rigid occurrence poses and exact receiver despite
+   duplicate authored labels.
 5. Update public API/specification/verification, documented examples and
    changelog, compare existing behavior, run focused cheap checks then
    complete Ready acceptance, controlled DEV merge, fresh permanent
@@ -152,7 +154,7 @@ Other adapters continue to reject unsupported Scale.
 | #1068 / 49384678176 | Four repeated pivot cases using generated neutral expressions, inferred/explicit units and three-axis rotation |
 | #1069 / 49385807906 | Both centre/vertex definition-before-placement cases passed; retained post-placement centre rotation failed after scale stage passed (vertex post-placement not reached) |
 | #1070 / 49386086615 | Generated oriented asymmetric frustum support expressions and saved edits passed |
-| #1068 follow-up | Generated expression-length boundary test pending |
+| #1068 / 49386993986 | All four repeated pivot cases replayed; generated overlength rotation origin rejected without geometry, ownership or timeline changes (5/5 focused cases passed) |
 
 Keep research branches unmerged. This proposal is not evidence that the
 public candidate works or that all geometry and owners are supported.
