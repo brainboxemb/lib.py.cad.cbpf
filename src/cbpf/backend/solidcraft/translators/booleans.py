@@ -289,7 +289,9 @@ def plan_joint_cut(
     targets = tuple(context.realize(target, parent) for target in geometry.targets)
     extrusion = translate(intent)
     command = replace(extrusion.command, operation="cut", all_profiles=True)
-    return context.emit(PlannedCommand(command, extrusion=extrusion, fixed_targets=targets))
+    return context.emit(
+        PlannedCommand(command, extrusion=extrusion, fixed_targets=targets)
+    )
 
 
 def _stable_joint_target(node: ShapeIR) -> bool:

@@ -1,0 +1,162 @@
+"""Verify the candidate neutral joint material operation and exact plan."""
+
+from dataclasses import replace
+
+import pytest
+
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
+from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.ir import BoxIR, ComponentIR, ExtrudeIR, ModelIR, Rectangle2DIR, ShapeIR, SketchIR
+from cbpf.ir.operations.history import (
+    lineage_of,
+    material_dependencies,
+    receiver_history,
+)
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, JointCutIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Plane
+
+
+def _operands():
+    depth = ParameterIR("depth_mm", LiteralIR(2), "mm")
+    width = ParameterIR("width_mm", LiteralIR(5), "mm")
+    left = ShapeIR(BoxIR(width, 5, 10), position=(2.5, 2.5, 5), name="A")
+    right = ShapeIR(BoxIR(5, 5, 10), position=(12.5, 2.5, 5), name="B")
+    sketch = SketchIR("Cutters", Plane.XY, (Rectangle2DIR(40, 7, (18, 2.5)),))
+    tool = ShapeIR(ExtrudeIR(sketch, depth))
+    return left, right, tool
+
+
+def test_joint_cut_has_no_privileged_receiver():
+    """Given: Distinct authored targets and a separate parameter-driven tool.
+    When: Construct and inspect a neutral joint material operation.
+    Then: Retain ordered dependencies and no scalar receiver or engine handles.
+    """
+    left, right, tool = _operands()
+    root = ShapeIR(JointCutIR((right, left), tool))
+    model = ModelIR((root,))
+    assert lineage_of(root) is None
+    assert tuple(receiver_history(root)) == ()
+    assert root.cut_history() == root.pattern_history() == ()
+    dependencies = material_dependencies(root)
+    assert all(
+        item is expected
+        for item, expected in zip(dependencies, (right, left, tool), strict=True)
+    )
+    assert root.geometry.to_dict() == {
+        "type": "joint_cut",
+        "targets": [right.to_dict(), left.to_dict()],
+        "tool": tool.to_dict(),
+    }
+    assert {item.name for item in model.parameters} == {"width_mm", "depth_mm"}
+    for datum in (root.origin_coordinates, root.center_position, root.local_frame):
+        with pytest.raises(ForgeError, match="reference|datum"):
+            datum()
+
+
+@pytest.mark.parametrize("kind", ["empty", "single", "repeat", "tool", "list"])
+def test_joint_cut_rejects_invalid_authored_dependencies(kind):
+    """Given: An invalid ordered target selection.
+    When: Construct joint material intent.
+    Then: Reject invalid or repeated authored identities before planning.
+    """
+    left, right, tool = _operands()
+    targets = {
+        "empty": (),
+        "single": (left,),
+        "repeat": (left, left),
+        "tool": (left, tool),
+        "list": [left, right],
+    }[kind]
+    with pytest.raises(ForgeError, match="distinct authored targets"):
+        JointCutIR(targets, tool)
+
+
+def test_equal_distinct_targets_are_not_duplicate_identity():
+    """Given: Two equal but separately authored body descriptions.
+    When: Construct neutral material intent.
+    Then: Keep both exact dependencies, rather than collapsing by equality.
+    """
+    left, _, tool = _operands()
+    duplicate = replace(left)
+    assert duplicate == left and duplicate is not left
+    root = ShapeIR(JointCutIR((left, duplicate), tool))
+    ModelIR((root,))
+    assert material_dependencies(root)[0] is left
+    assert material_dependencies(root)[1] is duplicate
+
+
+@pytest.mark.parametrize("shared", ["target", "tool", "joint", "other-owner", "other-cut"])
+def test_joint_cut_rejects_independent_reuse(shared):
+    """Given: One joint cut and another independent use of its material inputs.
+    When: Validate the complete authored model.
+    Then: Reject shared material ownership including across component definitions.
+    """
+    left, right, tool = _operands()
+    root = ShapeIR(JointCutIR((left, right), tool))
+    other = {
+        "target": left,
+        "tool": tool,
+        "joint": root,
+        "other-owner": ComponentIR("Other", (left,)),
+        "other-cut": ShapeIR(BooleanIR(left, ShapeIR(BoxIR(1, 1, 1)), "cut")),
+    }[shared]
+    with pytest.raises(ForgeError, match="exclusive material dependencies"):
+        ModelIR((root, other))
+
+
+def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
+    """Given: A joint cut with reverse-authored target order and a sentinel.
+    When: Plan the model and bind the actual observed target names.
+    Then: Produce one cut, no temporary tool, and an explicitly terminal result.
+    """
+    left, right, tool = _operands()
+    root = ShapeIR(JointCutIR((right, left), tool))
+    sentinel = ShapeIR(BoxIR(5, 5, 10), position=(32.5, 2.5, 5), name="Sentinel")
+    model = ModelIR((sentinel, root))
+    authored = model.to_dict()
+    plan, roots = ShapeTranslator().plan_model(model)
+    assert model.to_dict() == authored
+    assert roots == (0, 3) and len(plan) == 4
+    step = plan[3]
+    assert step.target is None and step.tool is None
+    assert step.fixed_targets == (1, 2) and step.target_demand == "fixed"
+    assert step.result_role == "terminal_joint"
+    assert step.extrusion is not None
+    assert step.extrusion.sketch is tool.geometry.source
+    command = step.bind(["Sentinel", "B", "A"])
+    assert isinstance(command, ExtrudeCommand)
+    assert command.bind_sketch(7, ()).to_dict() == {
+        "command": "solid.extrude",
+        "params": {
+            "sketch": 7,
+            "direction": "positive",
+            "operation": "cut",
+            "distance": "depth_mm",
+            "targets": ["B", "A"],
+            "profiles": "all",
+        },
+    }
+
+
+@pytest.mark.parametrize("kind", ["pattern", "prior-cut", "annotation", "owner", "continuation"])
+def test_joint_cut_scope_rejects_unproven_histories(kind):
+    """Given: A joint material operation outside the measured stable-root scope.
+    When: Plan it without making any geometry commands.
+    Then: Reject unsupported participation or scalar continuation explicitly.
+    """
+    left, right, tool = _operands()
+    if kind == "pattern":
+        left = ShapeIR(BodyPatternIR(left, "rectangular", (2,), (10,), (1, 0, 0)))
+    elif kind == "prior-cut":
+        left = ShapeIR(BooleanIR(left, ShapeIR(BoxIR(1, 1, 1)), "cut"))
+    root = ShapeIR(JointCutIR((left, right), tool))
+    if kind == "annotation":
+        root = replace(root, name="Joint")
+    elif kind == "continuation":
+        root = ShapeIR(BooleanIR(root, ShapeIR(BoxIR(1, 1, 1)), "cut"))
+    owner = ComponentIR("Local", (root,)) if kind == "owner" else None
+    with pytest.raises(ForgeError, match="Joint cut|Joint material|joint material"):
+        ShapeTranslator().plan_model(ModelIR((root,)), owner=owner)

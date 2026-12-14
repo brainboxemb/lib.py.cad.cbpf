@@ -650,7 +650,10 @@ class ShapeTranslator:
             return len(commands) - 1
         if isinstance(geometry, JointCutIR):
             return plan_joint_cut(
-                shape, geometry, parent, _PlanContext(self, commands, copies),
+                shape,
+                geometry,
+                parent,
+                _PlanContext(self, commands, copies),
                 self._extrude.translate,
             )
         position = _position(shape, parent)
