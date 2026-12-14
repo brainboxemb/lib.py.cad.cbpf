@@ -48,8 +48,12 @@ def test_scale_documented_example(native_case, forge_session, snapshot_examples)
         (output / name).write_text(json.dumps(value, indent=2))
 
 
-@pytest.mark.verifies("VER-SHAPE-SCALE-COMPOSITION-EXAMPLE", id="TEST-SCALE-COMPOSITION-EXAMPLE")
-def test_public_scale_composition_example(native_case, forge_session, snapshot_examples):
+@pytest.mark.verifies(
+    "VER-SHAPE-SCALE-COMPOSITION-EXAMPLE", id="TEST-SCALE-COMPOSITION-EXAMPLE"
+)
+def test_public_scale_composition_example(
+    native_case, forge_session, snapshot_examples
+):
     """Given: A displaced box scaled about a fixed point and moved.
     When: Rotate around the transformed authored origin.
     Then: Measure the expected 2 by 12 by 8 mm body at the affine location.
@@ -68,8 +72,14 @@ def test_public_scale_composition_example(native_case, forge_session, snapshot_e
         assert body.volume_mm3 == pytest.approx(192)
         assert result.created_bodies == (body.name,)
         wire = [item.to_dict() for item in backend.last_commands]
-        transforms = [row for row in wire if row["command"] in ("solid.scale", "solid.move")]
-        assert [row["command"] for row in transforms] == ["solid.scale", "solid.move", "solid.move"]
+        transforms = [
+            row for row in wire if row["command"] in ("solid.scale", "solid.move")
+        ]
+        assert [row["command"] for row in transforms] == [
+            "solid.scale",
+            "solid.move",
+            "solid.move",
+        ]
         assert all(row["params"]["bodies"] == [body.name] for row in transforms)
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
