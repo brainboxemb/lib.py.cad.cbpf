@@ -191,7 +191,7 @@ flowchart TD
     H --> B
     G --> I{"Current head, base and tested tree pass?"}
     I -- No --> A
-    I -- Yes --> J["Owner /merge"]
+    I -- Yes --> J["Authorized /merge via owner account"]
     D --> J
     J --> K["Integrate into permanent lane"]
     K --> V{"Software change?"}
@@ -211,7 +211,11 @@ flowchart TD
 Draft feedback is not acceptance. Ready software changes require every
 configured layer. The merge policy requires a successful
 `ci.yml / qualify-read-only` check for the current PR head, base and tested
-merge tree. Only the owner may request integration. Historical maintenance,
+merge tree. Only the authenticated owner account may issue the command.
+For an approved bounded DEV change, the agent may submit `/merge` through
+that account without a second approval (#1042). MAIN promotion, EXP and
+conflict recovery still require a separate explicit maintainer decision.
+Historical maintenance,
 Pages, and Extended qualification are not substitutes for this required
 check. Independent module checks must still be reviewed for the affected
 scope. Read the [merge policy](development-policy.md#merge-policy--maintainer-directed-2026-12-05)

@@ -1,4 +1,26 @@
-# Step0163 — Multi-body material operations (Candidate)
+# Step0164 — Root occurrence pattern (Accepted)
+
+[Change 0433](changes/0433-root-occurrence-pattern.md), #947, #1041.
+Maintainer approved the public extension on 2026-12-14 15:08 UTC.
+One terminal component or named root assembly row, original-inclusive
+count and positive spacing, signed parent-frame direction, shared
+definition. Neutral occurrence-pattern producer and exact authored
+source; managed SolidCraft root occurrence feature and independent
+ownership observations. No generated authored roots or material
+operands. Pinned production SCPF
+0baee90cba948910821673293c2c58b8c58673f5 uses explicit linked copies;
+this is an extension with no changes to existing model code.
+Nested source, individual selection, downstream composition,
+configuration, joints and other backend support remain deferred.
+Focused candidate 49323461766 passed 2118 unit, 487 integration,
+seven architecture and 24 measured SolidCraft cases. Full Ready
+49324194181 and permanent 49332358945 passed. Accepted DEV 33250bc60,
+published evidence ef4559d9 and exact snapshot ba29a81b verified.
+[S164 review](history/reviews/step0164-root-occurrence-pattern.md).
+Next P3e Split design: [Change 0434](changes/0434-material-partition.md),
+#1044. Its implementation is not yet accepted.
+
+# Step0163 — Multi-body material operations (Accepted)
 
 [Change 0432](changes/0432-joint-cut.md), #947, #1031.
 S162 permanent primary and exact immutable archive verified.
@@ -15,8 +37,9 @@ unchanged; pinned production SCPF
 0baee90cba948910821673293c2c58b8c58673f5 retains its scalar Boolean
 contract, and no production parity is claimed for the new joint
 operation. No consumer migration. Draft 49289319877 passed 3885
-cases including the public example; exact S163 Ready, permanent
-and archive pending.
+cases including the public example. Ready 49296490847 and permanent
+49297727975 passed; exact snapshot 2a335c7b8c2c7e0d6be45de9cece4884898912e9
+verified. [S163 review](history/reviews/step0163-joint-cut.md).
 
 # Step0162 — Material result architecture (Accepted)
 

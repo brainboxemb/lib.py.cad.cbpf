@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0163**
+Step: **step0165**
 
-Source revision: `3e434af854b29e33844d47468c124160f933efc9`
+Source revision: `fe3ee09f0051c91aac3b95f0dd2fa18bf2dbd5c8`
 
 Qualification: **passed**
 
@@ -146,6 +146,7 @@ Qualification: **passed**
 | [Component.feature](../api/components/#components-feature-component) | Method | `component.feature(name)` | Find a named feature in a component definition. |
 | [Occurrence.feature](../api/components/#components-feature-occurrence) | Method | `occurrence.feature(name)` | Find a named feature in the occurrence's shared definition. |
 | [ChildReference.feature](../api/components/#components-feature-reference) | Method | `child_reference.feature(name)` | Find a named feature in the referenced child's definition. |
+| [Component.linear_pattern](../api/components/#components-linear-pattern-component) | Method | `component.linear_pattern(*, count, spacing, direction=Axis.X)` | Repeat a complete component or named root assembly along a direction. |
 | [Component.move](../api/components/#components-move-component) | Method | `component.move(x=0, y=0, z=0)` | Translate an occurrence relative to its current position. |
 | [Occurrence.move](../api/components/#components-move-occurrence) | Method | `occurrence.move(x=0, y=0, z=0)` | Translate an occurrence relative to its current position. |
 | [Component.on](../api/components/#components-on-component) | Method | `component.on(target, *, x=0, y=0, child=None)` | Place an occurrence's bottom datum on another occurrence. |
@@ -256,6 +257,7 @@ Qualification: **passed**
 | [Plane.move](../api/transformations/#transformations-plane-move) | Method | `plane.move(x=0, y=0, z=0)` | Translate a plane along the owning X, Y and Z axes. |
 | [Plane.rotate](../api/transformations/#transformations-plane-rotate) | Method | `plane.rotate(x=0, y=0, z=0)` | Rotate a plane around its own origin. |
 | [Shape.rotate](../api/transformations/#transformations-rotate) | Method | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body about its local origin. |
+| [Shape.split](../api/transformations/#transformations-split) | Method | `shape.split(plane)` | Partition a solid with an owner-local plane. |
 
 ## Body operations
 

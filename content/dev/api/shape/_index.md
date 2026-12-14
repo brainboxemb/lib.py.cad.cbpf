@@ -35,6 +35,7 @@ See [primitives](../primitives3d/) for constructors.
 | [move](../transformations/#transformations-move) | `shape.move(x=0, y=0, z=0)` | Translate a body by relative XYZ distances. |
 | [on](../transformations/#transformations-on) | `shape.on(target, *, x=0, y=0)` | Place the bottom of a body on a target reference. |
 | [rotate](../transformations/#transformations-rotate) | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body about its local origin. |
+| [split](../transformations/#transformations-split) | `shape.split(plane)` | Partition a solid with an owner-local plane. |
 | [configure](../body/#body-configure) | `shape.configure(*, active, columns, rows, drives=None)` | Define editable configurations for a completed body. |
 | [copy](../body/#body-copy) | `shape.copy(*, name=None)` | Create an independent copy of a body. |
 | [face](../body/#body-face) | `shape.face(selector)` | Select a planar face of a body. |

@@ -77,9 +77,9 @@ Dimensions, math, reference geometry and path elements.
 
 ## Complete operation index {#modeling-api}
 
-Step: **step0163** · Qualification: **passed**
+Step: **step0165** · Qualification: **passed**
 
-Source revision: `3e434af854b29e33844d47468c124160f933efc9`
+Source revision: `fe3ee09f0051c91aac3b95f0dd2fa18bf2dbd5c8`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -199,6 +199,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "components-feature-component" "" >}} [Component.feature](components/#components-feature-component) — Method
 - {{< forge-anchor "components-feature-occurrence" "" >}} [Occurrence.feature](components/#components-feature-occurrence) — Method
 - {{< forge-anchor "components-feature-reference" "" >}} [ChildReference.feature](components/#components-feature-reference) — Method
+- {{< forge-anchor "components-linear-pattern-component" "" >}} [Component.linear_pattern](components/#components-linear-pattern-component) — Method
 - {{< forge-anchor "components-move-component" "" >}} [Component.move](components/#components-move-component) — Method
 - {{< forge-anchor "components-move-occurrence" "" >}} [Occurrence.move](components/#components-move-occurrence) — Method
 - {{< forge-anchor "components-on-component" "" >}} [Component.on](components/#components-on-component) — Method
@@ -289,6 +290,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "transformations-plane-move" "" >}} [Plane.move](transformations/#transformations-plane-move) — Method
 - {{< forge-anchor "transformations-plane-rotate" "" >}} [Plane.rotate](transformations/#transformations-plane-rotate) — Method
 - {{< forge-anchor "transformations-rotate" "" >}} [Shape.rotate](transformations/#transformations-rotate) — Method
+- {{< forge-anchor "transformations-split" "" >}} [Shape.split](transformations/#transformations-split) — Method
 
 ### Body operations
 
