@@ -615,9 +615,7 @@ def test_scale_reports_invalid_factor_and_recovers(
     """
     output, command = native_case(f"scale_invalid_factor_{invalid}")
     design = output / "model.sc"
-    stock = ShapeIR(
-        BoxIR(10, 4, 6), position=(8, 3, 0), anchor="bottom", name="Stock"
-    )
+    stock = ShapeIR(BoxIR(10, 4, 6), position=(8, 3, 0), anchor="bottom", name="Stock")
     witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     feature = None
 
