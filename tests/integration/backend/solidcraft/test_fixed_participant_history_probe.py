@@ -8,10 +8,10 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 @pytest.mark.parametrize(
     ("split", "selection_field"),
     [
-        (True, "targets"),
-        (False, "targets"),
         (False, "participants"),
         (True, "participants"),
+        (True, "targets"),
+        (False, "targets"),
     ],
 )
 def test_fixed_participants_after_upstream_cardinality_change(
