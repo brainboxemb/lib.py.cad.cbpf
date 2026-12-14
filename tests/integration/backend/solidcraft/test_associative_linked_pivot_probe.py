@@ -187,7 +187,9 @@ def test_associated_scale_shared_definition(
             )
         else:
             assert set(occurrences) == {source_id}
-            assert occurrences[source_id]["transform"][3][:3] == pytest.approx((0, 0, 0))
+            assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
+                (0, 0, 0)
+            )
         for feature, name in features:
             row = native_query(backend, "timeline.inspect", {"feature": feature})
             assert row["id"] == feature and row["name"] == name
@@ -225,7 +227,11 @@ def test_associated_scale_shared_definition(
                     "name": key,
                     "expression": values[key],
                     "unit": (
-                        "mm" if key.endswith("_mm") else "deg" if key.endswith("_deg") else ""
+                        "mm"
+                        if key.endswith("_mm")
+                        else "deg"
+                        if key.endswith("_deg")
+                        else ""
                     ),
                 },
             )
