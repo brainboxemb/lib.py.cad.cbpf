@@ -31,9 +31,7 @@ def test_fixed_scale_follows_associative_pivot(
     def verify(backend):
         h, w, factor = (values[key] for key in ("height_mm", "width_mm", "factor_n"))
         pivot = (
-            ((7 + 30 + w / 2) / 2, 0.5, h / 2)
-            if pivot_kind == "centre"
-            else (13, 7, h)
+            ((7 + 30 + w / 2) / 2, 0.5, h / 2) if pivot_kind == "centre" else (13, 7, h)
         )
 
         def transform(point):
