@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ComponentIR, ModelIR, PlacementIR, ShapeIR
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, OccurrenceIR, PlacementIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
@@ -112,6 +112,144 @@ def test_cross_owner_linked_copy_replays(
         assert type(copy_id) is int and copy_id not in {
             source_id,
             parent_occurrence,
+            sentinel_occurrence,
+        }
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for h in (6, 2, 4):
+            edit = native_query(
+                backend, "parameters.change", {"name": "height_mm", "expression": h}
+            )
+            assert edit["errors"] == []
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+def test_cross_owner_copy_into_shared_destination(
+    native_case, native_session, native_query
+):
+    """Given: Two differently transformed occurrences of a destination assembly.
+    When: Copy a part into the exact second destination path in world coordinates.
+    Then: Create one shared child with the correct local and both world poses.
+    """
+    output, command = native_case("cross_owner_shared_destination")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    part = ComponentIR(
+        "Part", (ShapeIR(BoxIR(6, 4, height), name="Block", anchor="bottom"),)
+    )
+    sentinel = ComponentIR(
+        "Sentinel",
+        (ShapeIR(BoxIR(2, 2, 2), name="Witness", anchor="bottom"),),
+    )
+    destination = ComponentIR(
+        "Destination",
+        (sentinel, PlacementIR(sentinel, "at", (0, 40, 0))),
+        assembly=True,
+    )
+    second = OccurrenceIR(destination, "Second", inherit_pose=False)
+    model = ModelIR(
+        (
+            part,
+            PlacementIR(part, "at", (10, 0, 0)),
+            destination,
+            PlacementIR(destination, "at", (100, 0, 0), rotation=(0, 0, 90)),
+            second,
+            PlacementIR(second, "at", (200, 0, 0), rotation=(0, 0, -90)),
+        )
+    )
+    part_id = parent_id = sentinel_id = None
+    source_id = first_id = second_id = sentinel_occurrence = copy_id = None
+    h = 4
+
+    def verify(backend):
+        expected = [
+            ((7, -2, 0), (13, 2, h), 24 * h),
+            ((7, 18, 0), (13, 22, h), 24 * h),
+            ((287, -22, 0), (293, -18, h), 24 * h),
+            ((59, -1, 0), (61, 1, 2), 8),
+            ((239, -1, 0), (241, 1, 2), 8),
+        ]
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, part_id, parent_id, sentinel_id}
+        assert not nodes[0]["bodies"] and not nodes[parent_id]["bodies"]
+        assert nodes[part_id]["bodies"] == ["Block"]
+        assert nodes[sentinel_id]["bodies"] == ["Witness"]
+        assert nodes[part_id]["parent"] == 0
+        assert nodes[sentinel_id]["parent"] == parent_id
+        assert {item["id"] for item in nodes[0]["children"]} == {
+            source_id,
+            first_id,
+            second_id,
+        }
+        assert {item["id"] for item in nodes[parent_id]["children"]} == {
+            sentinel_occurrence,
+            copy_id,
+        }
+        parents = {item["id"]: item for item in nodes[parent_id]["occurrences"]}
+        assert set(parents) == {first_id, second_id}
+        assert parents[first_id]["transform"][3][:3] == pytest.approx((100, 0, 0))
+        assert parents[second_id]["transform"][3][:3] == pytest.approx((200, 0, 0))
+        placements = {item["id"]: item for item in nodes[part_id]["occurrences"]}
+        assert set(placements) == {source_id, copy_id}
+        assert placements[source_id]["parent"] == 0
+        assert placements[copy_id]["parent"] == parent_id
+        assert placements[source_id]["transform"][3][:3] == pytest.approx((10, 0, 0))
+        assert placements[copy_id]["transform"][3][:3] == pytest.approx(
+            (-20, -190, 0), abs=1e-6
+        )
+        (witness,) = nodes[sentinel_id]["occurrences"]
+        assert witness["id"] == sentinel_occurrence
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        definitions = {item.name: item for item in result.created_components}
+        part_id = definitions["Part"].component
+        source_id = definitions["Part"].occurrence
+        parent_id = definitions["Destination"].component
+        first_id = definitions["Destination"].occurrence
+        sentinel_id = definitions["Sentinel"].component
+        sentinel_occurrence = definitions["Sentinel"].occurrence
+        (linked,) = result.created_occurrences
+        assert linked.component == parent_id
+        second_id = linked.occurrence
+        copied = native_query(
+            backend,
+            "occurrence.copy",
+            {
+                "occurrence": source_id,
+                "path": [source_id],
+                "parent": parent_id,
+                "parent_path": [second_id],
+                "translate": [0, 20, 0],
+                "in_place": True,
+            },
+        )
+        assert copied["component"] == part_id
+        copy_id = copied["occurrence"]
+        assert type(copy_id) is int and copy_id not in {
+            source_id,
+            first_id,
+            second_id,
             sentinel_occurrence,
         }
         verify(backend)
