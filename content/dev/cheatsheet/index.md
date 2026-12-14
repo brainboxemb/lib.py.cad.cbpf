@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0165**
+Step: **step0167**
 
-Source revision: `fe3ee09f0051c91aac3b95f0dd2fa18bf2dbd5c8`
+Source revision: `3df9af3124684bd891601a6eec5164e444162bea`
 
 Qualification: **passed**
 
@@ -257,6 +257,7 @@ Qualification: **passed**
 | [Plane.move](../api/transformations/#transformations-plane-move) | Method | `plane.move(x=0, y=0, z=0)` | Translate a plane along the owning X, Y and Z axes. |
 | [Plane.rotate](../api/transformations/#transformations-plane-rotate) | Method | `plane.rotate(x=0, y=0, z=0)` | Rotate a plane around its own origin. |
 | [Shape.rotate](../api/transformations/#transformations-rotate) | Method | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body about its local origin. |
+| [Shape.scale](../api/transformations/#transformations-scale) | Method | `shape.scale(factor, *, origin=(0, 0, 0))` | Scale material about a fixed owner-local point. |
 | [Shape.split](../api/transformations/#transformations-split) | Method | `shape.split(plane)` | Partition a solid with an owner-local plane. |
 
 ## Body operations

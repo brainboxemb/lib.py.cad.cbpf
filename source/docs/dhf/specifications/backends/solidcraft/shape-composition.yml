@@ -94,3 +94,23 @@ specifications:
       Do not infer the result from a fixed number of pieces. Retain the
       operation identity and geometry through valid saved parameter edits.
       Reject unsupported source histories and downstream scalar operations.
+  - id: BKS-SC-SHAPE-SCALE
+    title: Execute managed fixed-point scalar material scaling
+    realizes: [SPEC-SHAPE-SCALE]
+    statement: >-
+      Apply one managed scale to an exclusive stable box source, using
+      owner axes and a fixed point before occurrence placement. Retain
+      dimensionless expressions, receiver and feature identity and
+      unchanged owner inventory. Validate exact effects, allowing a
+      no-change body response only for an initially identity transform.
+      Refuse unsupported source histories and factors outside the
+      supported open numeric interval before execution.
+  - id: BKS-SC-SHAPE-SCALE-COMPOSITION
+    title: Execute an ordered affine and rigid transform chain
+    realizes: [SPEC-SHAPE-SCALE-COMPOSITION]
+    statement: >-
+      Plan the stable box-rooted chain of Scale, Move and Rotate in order
+      using the existing scalar receiver. Bind each scale to the exact
+      observed body and owner and preserve the derived rotation pivot
+      expression. Do not approximate anisotropic geometry with a rigid
+      orientation frame. Refuse unverified consumers before execution.

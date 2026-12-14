@@ -1,0 +1,31 @@
+id: transformations.scale
+name: scale
+form: method
+summary: Scale material about a fixed owner-local point.
+description: |
+  Scale a box uniformly or independently along owner-local X, Y and Z axes.
+  Factors are strictly positive dimensionless numbers or expressions.
+  The fixed origin is specified in millimeters in the owning coordinate system.
+  Factor one retains an editable scale feature.
+  The source body is retained, with its geometry transformed.
+  Supports a box with an ordered chain of Scale, Move and Rotate operations.
+  Rotation uses the transformed authored origin, not the original position or the owner origin.
+  Associative pivot references, other geometry operations and dynamic result sets are not yet supported.
+usage:
+  - description: Scale an asymmetric box along independent axes.
+    code: |
+      from cbpf import Box
+
+      model = Box(20, 10, 4).scale((2, 0.5, 1))
+parameters:
+  - {name: factor, type: "Scalar | tuple[Scalar, Scalar, Scalar]", description: Positive uniform factor or independent XYZ factors.}
+  - {name: origin, type: "XYZ", kind: keyword-only, default: [0, 0, 0], default_kind: tuple, description: Fixed owner-local pivot in mm.}
+returns: Shape
+return_description: The same material receiver with scaled geometry.
+examples:
+  - name: Scale a rectangular solid independently along XYZ
+    file: examples/material_scale/model.py
+    expected_file: examples/material_scale/expected-ir.yml
+  - name: Compose scale, move and rotation
+    file: examples/material_scale_composition/model.py
+    expected_file: examples/material_scale_composition/expected-ir.yml

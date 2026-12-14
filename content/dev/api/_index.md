@@ -77,9 +77,9 @@ Dimensions, math, reference geometry and path elements.
 
 ## Complete operation index {#modeling-api}
 
-Step: **step0165** · Qualification: **passed**
+Step: **step0167** · Qualification: **passed**
 
-Source revision: `fe3ee09f0051c91aac3b95f0dd2fa18bf2dbd5c8`
+Source revision: `3df9af3124684bd891601a6eec5164e444162bea`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -290,6 +290,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "transformations-plane-move" "" >}} [Plane.move](transformations/#transformations-plane-move) — Method
 - {{< forge-anchor "transformations-plane-rotate" "" >}} [Plane.rotate](transformations/#transformations-plane-rotate) — Method
 - {{< forge-anchor "transformations-rotate" "" >}} [Shape.rotate](transformations/#transformations-rotate) — Method
+- {{< forge-anchor "transformations-scale" "" >}} [Shape.scale](transformations/#transformations-scale) — Method
 - {{< forge-anchor "transformations-split" "" >}} [Shape.split](transformations/#transformations-split) — Method
 
 ### Body operations
