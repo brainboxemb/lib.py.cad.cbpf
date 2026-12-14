@@ -344,7 +344,9 @@ def test_cross_owner_material_copy_preserves_source_frame(
             assert placement["id"] == occurrence
             assert placement["transform"][3][:3] == pytest.approx((x, 0, 0))
         assert (
-            native_query(backend, "timeline.inspect", {"feature": copied_feature})["name"]
+            native_query(backend, "timeline.inspect", {"feature": copied_feature})[
+                "name"
+            ]
             == copied_name
         )
 
