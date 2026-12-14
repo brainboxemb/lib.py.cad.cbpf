@@ -12,6 +12,7 @@ from cbpf.ir import (
     ComponentIR,
     ExtrudeIR,
     ModelIR,
+    OccurrenceIR,
     Rectangle2DIR,
     ShapeIR,
     SketchIR,
@@ -23,9 +24,9 @@ from cbpf.ir.operations.history import (
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, JointCutIR
+from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, Face, JointCutIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Faces, Plane
 
 
 def _operands():
@@ -196,3 +197,48 @@ def test_other_adapter_refuses_neutral_joint_cut():
         MitcadPlan.from_model(model)
     assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert model.to_dict() == authored
+
+
+def test_linked_occurrences_do_not_duplicate_neutral_material_definition():
+    """Given: A component containing a joint cut and two linked occurrences.
+    When: Validate their neutral ownership.
+    Then: Count material dependencies only in the definition, not per occurrence.
+    """
+    left, right, tool = _operands()
+    root = ShapeIR(JointCutIR((left, right), tool))
+    definition = ComponentIR("JointBody", (root,))
+    occurrence = OccurrenceIR(definition, "Linked")
+    other = OccurrenceIR(occurrence, "Second")
+    model = ModelIR((definition, occurrence, other))
+    assert definition.objects == (root,)
+    assert model.objects[1].source is definition
+    assert model.objects[2].source is occurrence
+
+
+def test_joint_cut_rejects_shared_material_ancestor():
+    """Given: Two authored target snapshots that share one earlier body.
+    When: Validate a joint cut over both snapshots.
+    Then: Reject double consumption even though the target snapshots differ.
+    """
+    left, _, tool = _operands()
+    first = ShapeIR(BodyMoveIR(left, (ParameterIR("dx", LiteralIR(1), "mm"), 0, 0)))
+    second = ShapeIR(BodyMoveIR(left, (ParameterIR("dy", LiteralIR(2), "mm"), 0, 0)))
+    root = ShapeIR(JointCutIR((first, second), tool))
+    with pytest.raises(ForgeError, match="exclusive material dependencies"):
+        ModelIR((root,))
+
+
+def test_joint_cut_rejects_external_datum_reference_before_execution():
+    """Given: A separate root referencing the face of a consumed joint operand.
+    When: Request a SolidCraft plan.
+    Then: Refuse the unresolved external dependency before any CAD commands.
+    """
+    left, right, tool = _operands()
+    root = ShapeIR(JointCutIR((left, right), tool))
+    supported_sketch = SketchIR(
+        "Other", Face(left, Faces.TOP), (Rectangle2DIR(2, 2),)
+    )
+    other = ShapeIR(ExtrudeIR(supported_sketch, 2))
+    model = ModelIR((root, other))
+    with pytest.raises(ForgeError, match="exclusive authored use"):
+        ShapeTranslator().plan_model(model)

@@ -299,10 +299,26 @@ class ShapeTranslator:
         return commands, tuple(roots)
 
     def validate_pattern_tool_uses(self, model: ModelIR) -> None:
-        """Audit exclusive authored use of material tools and complete sets."""
+        """Audit exclusive authored use of tools, complete sets and joint results."""
         paths: dict[int, int] = {}
         candidates: dict[int, tuple[ShapeIR, ...]] = {}
         complete_sets: dict[int, tuple[ShapeIR, ...]] = {}
+        joint_results: dict[int, tuple[ShapeIR, ...]] = {}
+
+        def joint_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
+            members = []
+            seen: set[int] = set()
+
+            def collect(current: ShapeIR) -> None:
+                if id(current) in seen:
+                    return
+                seen.add(id(current))
+                members.append(current)
+                for dependency in material_dependencies(current):
+                    collect(dependency)
+
+            collect(node)
+            return tuple(members)
 
         def visit(node: ShapeIR) -> None:
             key = id(node)
@@ -329,6 +345,8 @@ class ShapeTranslator:
                     and not prior.has_feature_source
                 ):
                     complete_sets[key] = (geometry.source, prior.source)
+            if isinstance(geometry, JointCutIR):
+                joint_results[key] = joint_dependencies(node)
             for dependency in material_dependencies(node):
                 visit(dependency)
 
@@ -340,7 +358,7 @@ class ShapeTranslator:
                     roots(obj.objects)
 
         roots(model.objects)
-        if not candidates and not complete_sets:
+        if not candidates and not complete_sets and not joint_results:
             return
         incoming: dict[int, int] = {}
         seen: set[int] = set()
@@ -376,6 +394,15 @@ class ShapeTranslator:
             ):
                 raise _copy_error(
                     "A complete-set producer and its seed require exclusive authored use."
+                )
+
+        for members in joint_results.values():
+            if any(
+                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
+                for node in members
+            ):
+                raise _copy_error(
+                    "Joint cut dependencies require exclusive authored use."
                 )
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
