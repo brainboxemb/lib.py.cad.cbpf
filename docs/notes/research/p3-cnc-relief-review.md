@@ -61,8 +61,10 @@ The [pinned wedge implementation](https://github.com/tangency-labs/solidcraft/bl
 specifies equal-length walls using a relative tolerance of 1e-9 and
 a deterministic turn around the edge axis normalized to point up.
 The shorter choice is the complement of longer at a tie. The
-square-pocket research cases must establish that behavior geometrically
-before any corresponding public guarantee.
+square-pocket research cases in run 49329717677 independently verify
+that behavior during edits into and out of equality and saved reopening.
+This covers root rectangular pockets along +Z, not arbitrary edge axes
+or an approved public guarantee.
 
 ## Candidate acceptance questions
 
