@@ -2057,6 +2057,13 @@ def body_label(name: str | None) -> str | None:
     return name.strip()
 
 
+def has_scale_history(shape: ShapeIR) -> bool:
+    """Identify a scale within a contiguous same-receiver rigid transform chain."""
+    while isinstance(shape.geometry, (BodyMoveIR, BodyRotateIR)):
+        shape = shape.geometry.source
+    return isinstance(shape.geometry, ScaleIR)
+
+
 def _anchor(value: Anchor | str) -> Anchor:
     try:
         return Anchor(value)
@@ -2214,13 +2221,6 @@ def _split_result_reference() -> ForgeError:
 
 def _invalid_scale(message: str) -> ForgeError:
     return ForgeError("INVALID_SCALE", message, "model_definition")
-
-
-def has_scale_history(shape: ShapeIR) -> bool:
-    """Identify a scale within a contiguous same-receiver rigid transform chain."""
-    while isinstance(shape.geometry, (BodyMoveIR, BodyRotateIR)):
-        shape = shape.geometry.source
-    return isinstance(shape.geometry, ScaleIR)
 
 
 def _scale_result_reference() -> ForgeError:
