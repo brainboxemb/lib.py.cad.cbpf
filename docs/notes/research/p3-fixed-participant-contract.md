@@ -627,3 +627,15 @@ This removes the uncertainty about whether the pinned engine internally distingu
 ### Consolidated decision status
 
 The central composition matrix now distinguishes the two merged internal changes, the full-regression P3c draft and all measured P3d capability families. The next product boundary is the bounded P3c authoring contract, already described above. Keep the public decision, normative specification and normal full Ready acceptance separate from direct-engine research. Cross-owner material copies, linked occurrence patterns and clones are design preparations and do not authorize a dependent public implementation. No active step, accepted test inventory, runtime pin or production source changed.
+
+
+### Next P3c work batch: test the authoring boundary before public export
+
+The continuation request follows the concrete proposed cut(targets=(a, b), tool=cutter) syntax. Prepare the existing #1031 draft for a public-contract decision; do not infer approval of a new numbered step or publish the API. Add a private frontend authoring candidate in the existing Shape module, not a second result class or execution path. Its behavior and tests should be reusable when the entry point is approved.
+
+1. Reuse current scope identity, require_application and atomic_registration. Require two or more distinct Shape objects, separate tool, exact current roots when a collection is active, and no configured or independently edited input even outside a scope. Pure construction without an active collector remains possible.
+2. Build the existing JointCutIR before mutation. Reuse neutral owner validation for shared material ancestry, including any independently retained Shape roots in the active scope. Validate active named-feature capture without changing it. Preserve other roots and metadata on failure; register the final intent exactly once.
+3. Prove successful ordered identity and root replacement, equal-valued distinct targets, pure construction, repeated/tool/stale/cross-owner/configured/edited rejection, shared ancestry and named-feature rejection. Run the existing unit and architecture tests and keep all measured geometry criteria.
+4. Review the terminal result boundary separately. The first public contract must prevent treating a joint result as an ordinary scalar shape or changing its configuration, annotation or geometry while retaining existing scalar behavior. Do not invent a separate public set hierarchy; if necessary, report the remaining entry points before public export.
+
+Keep ci.yml at S161, S162 parked, and #1031 a research draft. No public import, API declaration, accepted behavior or merge is requested by this experiment. Update the issue and final review with exact test outcomes and any remaining design decisions.
