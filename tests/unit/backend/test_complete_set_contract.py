@@ -266,3 +266,58 @@ def test_complete_set_rejects_named_or_annotated_results(target, annotation):
         repeat = replace(repeat, **kwargs)
     with pytest.raises(ForgeError, match="terminal|Presentation"):
         ShapeTranslator().translate_shape(repeat)
+
+
+@pytest.mark.parametrize("transfer", ["retained", "recreated", "partial-recreated"])
+def test_complete_operand_rejects_stale_result_with_live_names(transfer):
+    """Given: A complete result and later ownership of one or more handles.
+    When: Resolve the old result after the same display names are live again.
+    Then: Reject its stale ownership without losing current results or history.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("A", "B"), feature="Producer")
+    execution.record(("Sentinel",))
+    if transfer == "retained":
+        execution.record(("B", "A", "C"), consumed=("A", "B"), feature="Repeat")
+        current = 2
+        expected = ("B", "A", "C")
+    elif transfer == "recreated":
+        execution.record((), consumed=("A", "B"))
+        execution.record(("B", "A"), feature="Repeat")
+        current = 3
+        expected = ("B", "A")
+    else:
+        execution.record((), consumed=("A",))
+        execution.record(("A",), feature="Repeat")
+        current = 3
+        expected = ("A",)
+
+    before = execution.live
+    assert execution.operands(current) == expected
+    assert execution.operands(1) == ("Sentinel",)
+    assert execution.feature(0) == "Producer"
+    assert execution.feature(current) == "Repeat"
+    with pytest.raises(ForgeError, match="complete live operand set"):
+        execution.operands(0)
+    assert execution.live == before
+
+
+def test_complete_operand_is_independent_of_handle_type_and_owner():
+    """Given: Two owner scopes with equal opaque integer body handles.
+    When: Transfer the first owner's result and inspect the second owner.
+    Then: The second owner and both historical feature bindings are independent.
+    """
+    left: BodyExecution[int, int] = BodyExecution()
+    right: BodyExecution[int, int] = BodyExecution()
+    left.record((10, 20), feature=100)
+    right.record((10, 20), feature=200)
+    left.record((20, 10), consumed=(10, 20), feature=101)
+
+    assert left.operands(1) == (20, 10)
+    assert right.operands(0) == (10, 20)
+    assert left.feature(0) == 100
+    assert right.feature(0) == 200
+    assert left.feature(1) == 101
+    with pytest.raises(ForgeError, match="complete live operand set"):
+        left.operands(0)
+    assert left.live == right.live == {10, 20}
