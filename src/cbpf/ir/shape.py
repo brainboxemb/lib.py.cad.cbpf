@@ -1295,6 +1295,8 @@ class Face:
                 "Expected a Shape and a cardinal Faces or shell-relative value.",
                 "model_definition",
             )
+        if isinstance(self.owner.geometry, JointCutIR):
+            raise _joint_result_reference()
 
 
 @dataclass(frozen=True)
@@ -1321,6 +1323,8 @@ class Reference:
                 "Expected a named object datum.",
                 "model_definition",
             )
+        if isinstance(self.owner.geometry, JointCutIR):
+            raise _joint_result_reference()
 
     @property
     def is_extrusion_datum(self) -> bool:
