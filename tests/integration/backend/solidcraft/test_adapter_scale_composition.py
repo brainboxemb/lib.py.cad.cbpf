@@ -14,7 +14,9 @@ from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
 
 @pytest.mark.parametrize("uniform", [True, False])
 @pytest.mark.parametrize("repeat_scale", [False, True])
-@pytest.mark.verifies("VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY", id="TEST-SCALE-COMPOSITION-REPLAY")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY", id="TEST-SCALE-COMPOSITION-REPLAY"
+)
 def test_scale_then_move_rotate_replay(
     uniform, repeat_scale, native_case, native_session, native_query
 ):
@@ -56,10 +58,16 @@ def test_scale_then_move_rotate_replay(
     fx = parameter("fx_n")
     factors = fx if uniform else (fx, parameter("fy_n"), parameter("fz_n"))
     scaled = ShapeIR(ScaleIR(moved, factors, pivot), name="Stock")
-    translated = ShapeIR(BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock")
+    translated = ShapeIR(
+        BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock"
+    )
     if repeat_scale:
-        translated = ShapeIR(ScaleIR(translated, parameter("repeat_n"), second_pivot), name="Stock")
-    root = ShapeIR(BodyRotateIR(translated, (0, 0, parameter("angle_deg"))), name="Stock")
+        translated = ShapeIR(
+            ScaleIR(translated, parameter("repeat_n"), second_pivot), name="Stock"
+        )
+    root = ShapeIR(
+        BodyRotateIR(translated, (0, 0, parameter("angle_deg"))), name="Stock"
+    )
     model = ModelIR((witness, root))
 
     def verify(backend):
@@ -117,7 +125,9 @@ def test_scale_then_move_rotate_replay(
         assert model.to_dict() == authored
         assert set(result.created_bodies) == {"Stock", "Sentinel"}
         wire = [item.to_dict() for item in backend.last_commands]
-        transforms = [row for row in wire if row["command"] in ("solid.scale", "solid.move")]
+        transforms = [
+            row for row in wire if row["command"] in ("solid.scale", "solid.move")
+        ]
         expected = ["solid.move", "solid.scale", "solid.move"]
         if repeat_scale:
             expected.append("solid.scale")
@@ -131,7 +141,10 @@ def test_scale_then_move_rotate_replay(
         if repeat_scale:
             assert "repeat_n" in transforms[-1]["params"]["origin"][0]
         features = [
-            (feature, native_query(backend, "timeline.inspect", {"feature": feature})["name"])
+            (
+                feature,
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"],
+            )
             for feature in result.created_features
         ]
         assert len(features) >= (3 if repeat_scale else 2)
@@ -168,7 +181,9 @@ def test_scale_then_move_rotate_replay(
 
 
 @pytest.mark.parametrize("uniform", [True, False])
-@pytest.mark.verifies("VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY", id="TEST-SCALE-ROTATE-FIRST")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY", id="TEST-SCALE-ROTATE-FIRST"
+)
 def test_rotate_before_scale_preserves_affine_geometry(
     uniform, native_case, native_session, native_query
 ):
@@ -187,7 +202,9 @@ def test_rotate_before_scale_preserves_affine_geometry(
     last = ParameterIR("last_deg", LiteralIR(-20), "deg")
     factor = ParameterIR("factor_n", LiteralIR(1.5), "")
     rotated = ShapeIR(BodyRotateIR(stock, (0, 0, first)), name="Stock")
-    scaled = ShapeIR(ScaleIR(rotated, factor if uniform else (factor, 0.5, 2), pivot), name="Stock")
+    scaled = ShapeIR(
+        ScaleIR(rotated, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"
+    )
     root = ShapeIR(BodyRotateIR(scaled, (0, 0, last)), name="Stock")
     model = ModelIR((root, witness))
 
@@ -242,14 +259,23 @@ def test_rotate_before_scale_preserves_affine_geometry(
         assert model.to_dict() == authored
         assert set(result.created_bodies) == {"Stock", "Sentinel"}
         wire = [item.to_dict() for item in backend.last_commands]
-        transforms = [row for row in wire if row["command"] in ("solid.scale", "solid.move")]
-        assert [row["command"] for row in transforms] == ["solid.move", "solid.scale", "solid.move"]
+        transforms = [
+            row for row in wire if row["command"] in ("solid.scale", "solid.move")
+        ]
+        assert [row["command"] for row in transforms] == [
+            "solid.move",
+            "solid.scale",
+            "solid.move",
+        ]
         assert all(row["params"]["bodies"] == ["Stock"] for row in transforms)
         assert transforms[0]["params"]["angle"] == "first_deg"
         assert transforms[-1]["params"]["angle"] == "last_deg"
         assert "factor_n" in transforms[-1]["params"]["origin"][0]
         features = [
-            (feature, native_query(backend, "timeline.inspect", {"feature": feature})["name"])
+            (
+                feature,
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"],
+            )
             for feature in result.created_features
         ]
         assert len(features) >= 3
@@ -280,8 +306,12 @@ def test_rotate_before_scale_preserves_affine_geometry(
             verify(backend)
 
 
-@pytest.mark.verifies("VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY", id="TEST-SCALE-COMPOSITION-LINKED")
-def test_scale_transform_chain_shared_definition(native_case, native_session, native_query):
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY", id="TEST-SCALE-COMPOSITION-LINKED"
+)
+def test_scale_transform_chain_shared_definition(
+    native_case, native_session, native_query
+):
     """Given: A shared definition containing a scale/move/rotate chain.
     When: Edit local factors, angle and one occurrence's placement.
     Then: Preserve the affine local geometry and both independent rigid poses.
@@ -328,11 +358,13 @@ def test_scale_transform_chain_shared_definition(native_case, native_session, na
         ]
         expected = [((69, -1, 0), (71, 1, 2), 8)]
         for corners in world:
-            expected.append((
-                tuple(min(p[i] for p in corners) for i in range(3)),
-                tuple(max(p[i] for p in corners) for i in range(3)),
-                192 * factor,
-            ))
+            expected.append(
+                (
+                    tuple(min(p[i] for p in corners) for i in range(3)),
+                    tuple(max(p[i] for p in corners) for i in range(3)),
+                    192 * factor,
+                )
+            )
         measured = sorted(backend.measure(), key=lambda item: item.minimum)
         assert len(measured) == len(expected)
         for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
@@ -340,14 +372,19 @@ def test_scale_transform_chain_shared_definition(native_case, native_session, na
             assert body.minimum == pytest.approx(lo, abs=1e-5)
             assert body.maximum == pytest.approx(hi, abs=1e-5)
             assert body.volume_mm3 == pytest.approx(volume)
-        nodes = {entry["id"]: entry for entry in native_query(backend, "component.list", {})["components"]}
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
         assert set(nodes) == {0, component}
         assert nodes[0]["bodies"] == ["Sentinel"]
         definition = nodes[component]
         assert set(definition["bodies"]) == local_bodies
         occurrences = {row["id"]: row for row in definition["occurrences"]}
         assert set(occurrences) == {source_id, linked_id}
-        assert occurrences[source_id]["transform"][3][:3] == pytest.approx((pose, 10, 0))
+        assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
+            (pose, 10, 0)
+        )
         assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
         for feature, name in features:
             row = native_query(backend, "timeline.inspect", {"feature": feature})
@@ -363,13 +400,18 @@ def test_scale_transform_chain_shared_definition(native_case, native_session, na
         local_bodies = set(definition.bodies)
         assert len(local_bodies) == 1
         features = [
-            (feature, native_query(backend, "timeline.inspect", {"feature": feature})["name"])
+            (
+                feature,
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"],
+            )
             for feature in result.created_features
         ]
         assert len(features) >= 2
         verify(backend)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
         for key, value in (
@@ -382,7 +424,9 @@ def test_scale_transform_chain_shared_definition(native_case, native_session, na
             ("angle_deg", 30),
             ("pose_mm", 100),
         ):
-            edit = native_query(backend, "parameters.change", {"name": key, "expression": value})
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
             assert edit["errors"] == [], edit
             values[key] = value
             verify(backend)
