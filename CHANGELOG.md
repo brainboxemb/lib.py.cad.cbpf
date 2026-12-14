@@ -49,6 +49,41 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0163] - 2026-12-14
+
+### Public API and behavior
+
+- **Added:** `cut(targets=(a, b, ...), tool=cutter)` applies one
+  cutting operation to two or more distinct independent shapes
+  in the same owner, without joining them. Unselected shapes are
+  unchanged even if the tool intersects them.
+
+  ```python
+  from cbpf import Anchor, Box, Rectangle2D, Sketch, cut
+
+  a = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=-10)
+  b = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=10)
+  with Sketch("Cutters") as sketch:
+      Rectangle2D(30, 7)
+  model = cut(targets=(a, b), tool=sketch.extrude(2))
+  ```
+
+  Each remaining block is 200 mm³. SolidCraft supports independent
+  Boxes and Z-axis Cylinders with supported relative moves, and an
+  untransformed positive finite default XY rectangle/circle extrusion.
+  Selected bodies may split or disappear, and valid saved parameter
+  edits can restore material in root or linked component definitions.
+  The existing `a - cutter` behavior is unchanged; no migration.
+
+### Known limitations
+
+- **Known limitation:** The joint result cannot be used for further
+  geometry, single-body references, naming, configuration or
+  presentation, even if only one body remains. Prior cardinality-changing
+  target histories, cross-owner cuts, nondefault cutter profiles and
+  annotated components are not supported. MitCAD execution is not
+  supported.
+
 ## [Step 0162] - 2026-12-14
 
 ### Public API and behavior

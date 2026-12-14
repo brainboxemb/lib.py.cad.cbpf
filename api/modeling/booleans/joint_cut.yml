@@ -1,0 +1,33 @@
+id: booleans.joint_cut
+name: cut
+form: function
+summary: Remove material from several separate solids in one operation.
+description: |
+  Select two or more distinct shapes and one separate cutting tool. The cut removes overlapping material from every selected shape, without joining them. A shape that is not selected remains unchanged even if the tool intersects it. All selected shapes and the tool must belong to the same owning model or component and must not be used independently elsewhere.
+
+  **Supported SolidCraft inputs.** Use independent Boxes or Z-axis Cylinders with supported relative moves, and an unnamed, untransformed positive finite extrusion of a rectangle or circle sketch on Plane.XY. Multiple rectangles or circles, including nested loops, use ordinary default extrusion profile selection. A component definition may be shared by linked occurrences; the cut changes that definition for every placement. Target and tool dimensions and supported placements remain editable.
+
+  **Result.** The operation returns one Shape representing the remaining material of all selected shapes. A selected body may split, remain unchanged or disappear completely. Subsequent valid saved parameter edits may restore material. The result is terminal, even when only one body remains: it cannot be used for further geometry, single-body references, naming, configuration or presentation. Edit the existing model parameters in the saved SolidCraft model.
+
+  **Limitations.** No prior split or pattern target, individual member selection, cross-owner cut, or annotated component is supported. Target material, appearance and feature metadata are excluded. The tool cannot have a name, feature metadata, material, appearance, attached face, through-all extent or taper. Sketch offset, origin, rotation, dimensions, patterns, projected geometry and explicit region selection are excluded. Use ordinary subtraction (-) for a single receiving shape. MitCAD execution is not supported.
+usage:
+  - description: Remove a 2 mm layer from two separate 5 × 5 × 10 mm blocks.
+    code: |
+      from cbpf import Anchor, Box, Rectangle2D, Sketch, cut
+
+      a = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=-10)
+      b = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=10)
+
+      with Sketch("Cutters") as sketch:
+          Rectangle2D(30, 7)
+
+      model = cut(targets=(a, b), tool=sketch.extrude(2))
+parameters:
+  - {name: targets, type: "tuple[Shape, ...]", kind: keyword-only, description: Two or more distinct current shapes in the same owner.}
+  - {name: tool, type: Shape, kind: keyword-only, description: Separate finite cutting extrusion.}
+returns: Shape
+return_description: The terminal remaining material of all selected shapes, including an empty result.
+examples:
+  - name: Shorten two independent blocks
+    file: examples/joint_cut/model.py
+    expected_file: examples/joint_cut/expected-ir.yml

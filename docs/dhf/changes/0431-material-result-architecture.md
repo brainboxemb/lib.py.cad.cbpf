@@ -91,3 +91,17 @@ design history and measured counterexamples.
 
 Status: proposed numbered checkpoint of integrated source; full Ready,
 owner integration, permanent evidence and exact archive pending.
+
+## Accepted result
+
+Full Ready 49292045898 passed in 352.1 s at `20a34b11`; owner merge
+#1035 integrated the exact tree on DEV at
+`43966f1ffb4712064ae368359dcaafc52b9f5fa7`. Permanent primary
+49293564272 passed in 320.1 s with 1904 unit, 479 source integration,
+539 tooling, seven architecture and 750 measured SolidCraft cases.
+Published evidence `4c485befe2f27f3e44e6f9f97fa6c0e1b3169991`.
+The immutable `snapshot/step0162` at
+`024337266d0959adf2b191302dfd76fc8247b95e` has the exact tested and
+accepted tree `d506fe15c5cf2bb734c6825b8ff54f106d4d7bc5`.
+Independent Extended 49294879631 was running at this checkpoint.
+See the [S162 review](../history/reviews/step0162-material-result-architecture.md).

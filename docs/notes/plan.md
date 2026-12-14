@@ -9,22 +9,23 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 
 The maintainer approved the numbered milestone sequence at 12:53 UTC.
 The general architecture program (#947 / #948) remains the modeling
-priority. S161 is the last archived milestone. P3a and P3b have already
-integrated into DEV via #1028 and #1027; close them together as S162
-without rewriting their history or the S161 archive.
+priority. S162 is the accepted and archived milestone, consolidating P3a/P3b
+without rewriting the history of #1028/#1027 or the S161 archive.
+Ready 49292045898, permanent 49293564272 and exact snapshot
+024337266d0959adf2b191302dfd76fc8247b95e are verified.
 
 | Step | Scope | Status |
 | --- | --- | --- |
-| S162 | P3a/P3b — Material Result Architecture | Current checkpoint; full acceptance and exact archive pending |
-| S163 | P3c — Multi-body Material Operations | Approved bounded joint-cut candidate #1031; activate after S162 archive |
+| S162 | P3a/P3b — Material Result Architecture | Accepted; permanent evidence and exact archive verified |
+| S163 | P3c — Multi-body Material Operations | Active; bounded joint-cut candidate #1031, full Ready pending |
 | S164 | P3d — Component and Occurrence Ownership | Planned first reviewed product scope; research only |
 | S165 onward | Remaining architecture work | Allocate in reviewed dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
-defines the S162 acceptance sequence. Advance ci.yml only through this
-approved checkpoint. P3c keeps its candidate branch and evidence; do
-not merge or activate it as S163 until S162 permanent acceptance and
-archive are verified. Preserve the earlier cylinder-grid work
+and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
+record the closed milestone. [Change 0432](../dhf/changes/0432-joint-cut.md)
+is the active S163 contract and acceptance sequence. Do not start a
+dependent S164 implementation before S163 archive. Preserve the earlier cylinder-grid work
 (Change 0430 / #1024) on its branch without an assigned step number.
 It may receive a new number when the general architecture permits it.
 No historical snapshot or tag is rewritten.
@@ -36,6 +37,13 @@ research may continue. P3b member identity and dynamic participation
 remain separate backend gaps. P2 public sketch authoring remains open.
 P4–P6 retain their approved order. Use consumer models as independent
 witnesses rather than the order of the library program.
+
+Maintainer wishlist 2026-12-14 13:07 UTC: retain Split, Scale and
+CNC dogbone/T-bone reliefs (#1034). Proposed architecture placement is
+P3e result partition/selection, P3f scale/complete-set transformations,
+and P5 machining feature/reference coverage. See #948 and #1036 for
+measured first split/scale feasibility. These are not new active steps
+or approved public signatures; preserve S163/S164 ordering.
 
 ## Completed compatibility work — Desktop Hole placement (#963)
 

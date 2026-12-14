@@ -11,6 +11,7 @@ from cbpf.backend.solidcraft.commands import (
     SphereCommand,
 )
 from cbpf.backend.solidcraft.commands.cone import ConeCommand
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.mirror import RemoveCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.torus import TorusCommand
@@ -81,10 +82,29 @@ class PlannedCommand:
     initially_suppressed: bool = False
     sheet_continuation_sketch: SketchIR | None = None
     projection_sources: tuple[int, ...] = ()
+    fixed_targets: tuple[int, ...] = ()
+
+    def __post_init__(self) -> None:
+        """Keep fixed participation distinct from scalar and complete-set inputs."""
+        if self.fixed_targets and (
+            self.target is not None
+            or self.tool is not None
+            or not isinstance(self.command, ExtrudeCommand)
+            or self.command.operation != "cut"
+            or self.command.target is not None
+            or self.command.targets
+            or self.extrusion is None
+            or len(self.fixed_targets) < 2
+            or any(type(index) is not int or index < 0 for index in self.fixed_targets)
+            or len(set(self.fixed_targets)) != len(self.fixed_targets)
+        ):
+            raise planning_error("Invalid fixed-participant command plan.")
 
     @property
-    def target_demand(self) -> Literal["single", "complete_set"]:
-        """Distinguish a scalar target from a complete result operand."""
+    def target_demand(self) -> Literal["single", "complete_set", "fixed"]:
+        """Distinguish scalar, complete-set and fixed material operands."""
+        if self.fixed_targets:
+            return "fixed"
         if isinstance(self.command, PatternCommand) and self.command.complete_set:
             return "complete_set"
         return "single"
@@ -92,8 +112,17 @@ class PlannedCommand:
     @property
     def result_role(
         self,
-    ) -> Literal["single", "terminal_text", "terminal_pattern", "variable", "none"]:
+    ) -> Literal[
+        "single",
+        "terminal_text",
+        "terminal_pattern",
+        "terminal_joint",
+        "variable",
+        "none",
+    ]:
         """Describe the planned material result, not an observed body count."""
+        if self.fixed_targets:
+            return "terminal_joint"
         if self.extrusion is not None and self.extrusion.independent_text:
             return "terminal_text"
         command = self.command
@@ -128,6 +157,11 @@ class PlannedCommand:
         Returns:
             The command with its required native inputs bound.
         """
+        if self.fixed_targets:
+            assert isinstance(self.command, ExtrudeCommand)
+            return self.command.bind_targets(
+                tuple(results[index] for index in self.fixed_targets)
+            )
         target = results[self.target] if self.target is not None else None
         tool = results[self.tool] if self.tool is not None else None
         return self.command.bind(target, tool)

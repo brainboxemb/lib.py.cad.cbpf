@@ -15,7 +15,7 @@ from cbpf.backend.solidcraft.translators.plan import (
 from cbpf.backend.solidcraft.translators.revolve import translate_revolve
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
-from cbpf.ir.primitives3d import ConeIR, CylinderIR
+from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import (
@@ -28,6 +28,7 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     Face,
     HoleIR,
+    JointCutIR,
     PlasticIR,
     PrimitiveIR,
     Reference,
@@ -38,7 +39,7 @@ from cbpf.ir.shape import (
 from cbpf.ir.sheet_metal import is_direct_sheet_cut, valid_sheet_history
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Direction, Plane
+from cbpf.shared.geometry import Axis, Direction, Plane
 
 
 def plan_boolean(
@@ -239,6 +240,77 @@ def plan_boolean(
         return _apply(geometry.left, position, "join", right, context)
     left = context.realize(geometry.left, position)
     return _apply(geometry.right, position, geometry.operation, left, context)
+
+
+def plan_joint_cut(
+    shape: ShapeIR,
+    geometry: JointCutIR,
+    parent: tuple[float, float, float],
+    context: PlanContext,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
+) -> int:
+    """Lower the measured fixed-scalar finite-cut family without tool bodies."""
+    tool = geometry.tool
+    intent = tool.geometry
+    if (
+        parent != (0, 0, 0)
+        or shape.position != (0, 0, 0)
+        or shape.name is not None
+        or shape.material is not None
+        or shape.appearance is not None
+        or tool.position != (0, 0, 0)
+        or tool.name is not None
+        or tool.feature_name is not None
+        or tool.operation_name is not None
+        or tool.material is not None
+        or tool.appearance is not None
+        or context.is_copy_dependency(tool)
+        or not isinstance(intent, ExtrudeIR)
+        or intent.through_all
+        or intent.direction not in (None, Direction.POSITIVE)
+        or isinstance(intent.distance, tuple)
+        or intent.bounds()[0] != 0
+        or intent.taper_deg != 0
+        or intent.profiles is not None
+        or not isinstance(intent.source, SketchIR)
+        or intent.source.plane is not Plane.XY
+        or intent.source.origin is not None
+        or intent.source.rotation is not None
+        or intent.source.offset != 0
+        or intent.source.patterns
+        or intent.source.projections
+        or intent.source.dimensions is not None
+        or not all(
+            isinstance(entity, (Rectangle2DIR, Circle2DIR))
+            for entity in intent.source.entities
+        )
+        or not all(_stable_joint_target(target) for target in geometry.targets)
+    ):
+        raise planning_error(
+            "Joint cut requires stable independent Box or axial Cylinder results and a finite XY sketch."
+        )
+    targets = tuple(context.realize(target, parent) for target in geometry.targets)
+    extrusion = translate(intent)
+    command = replace(extrusion.command, operation="cut")
+    return context.emit(
+        PlannedCommand(command, extrusion=extrusion, fixed_targets=targets)
+    )
+
+
+def _stable_joint_target(node: ShapeIR) -> bool:
+    """Recognize only the measured stable scalar source history."""
+    if (
+        node.material is not None
+        or node.appearance is not None
+        or node.feature_name is not None
+        or node.operation_name is not None
+    ):
+        return False
+    if isinstance(node.geometry, BodyMoveIR):
+        return _stable_joint_target(node.geometry.source)
+    return isinstance(node.geometry, BoxIR) or (
+        isinstance(node.geometry, CylinderIR) and node.geometry.axis is Axis.Z
+    )
 
 
 def _plan_pattern_tool(

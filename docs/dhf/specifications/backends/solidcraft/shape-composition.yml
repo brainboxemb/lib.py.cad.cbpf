@@ -68,3 +68,18 @@ specifications:
       independent tool bodies or freezing coordinates. Retain the single
       receiver and existing terminal pattern restrictions. Reject unsupported
       modes, independent use and single-feature demand on the composite.
+  - id: BKS-SC-SHAPE-JOINT-CUT
+    title: Apply one finite extrusion to fixed material participants
+    realizes: [SPEC-SHAPE-JOINT-CUT]
+    statement: >-
+      Support stable independent Boxes and Z-axis Cylinders with supported
+      relative moves, and a positive finite unshifted XY sketch extrusion
+      of rectangle or circle entities using ordinary default profile
+      selection. Use one explicit ordered target list, not a scalar
+      receiver or temporary tool body. Validate the complete inventory
+      and definition ownership before and after the operation, including
+      unchanged bodies and empty definitions. Retain the exact selected
+      participation during supported saved parameter edits, including
+      splitting, removal and restoration, also in linked definitions.
+      Reject unverified input and downstream result families before CAD
+      execution.

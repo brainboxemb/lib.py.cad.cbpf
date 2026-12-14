@@ -72,8 +72,40 @@ def validate_transition(
     join_required: bool = False,
     sheet_history: bool = False,
     expected_new_bodies: int = 1,
+    fixed_owner_before: dict[int, frozenset[str]] | None = None,
+    fixed_owner_after: dict[str, Any] | None = None,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
+    if isinstance(command, ExtrudeCommand) and command.targets:
+        if (
+            target is not None
+            or tool is not None
+            or expected_name is not None
+            or dependent is not None
+            or named_feature
+            or join_required
+            or sheet_history
+            or expected_new_bodies != 1
+        ):
+            raise _invalid("Invalid fixed participant cut scope.")
+        transition = _fixed_participant_cut(command, response, live, completed)
+        if fixed_owner_before is None or fixed_owner_after is None:
+            raise _invalid("Missing fixed participant ownership observations.")
+        if native_owner is not None and (
+            type(native_owner) is not int or native_owner <= 0
+        ):
+            raise _invalid("Invalid fixed participant component owner.")
+        _verify_fixed_owner_transition(
+            0 if native_owner is None else native_owner,
+            live,
+            completed,
+            transition,
+            fixed_owner_before,
+            fixed_owner_after,
+        )
+        return transition
+    if fixed_owner_before is not None or fixed_owner_after is not None:
+        raise _invalid("Unexpected fixed participant ownership observations.")
     if isinstance(command, PatternCommand) and command.complete_set:
         if target is not None or tool is not None or native_owner is not None:
             raise _invalid("Invalid complete-set pattern scope.")
@@ -461,6 +493,70 @@ def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
         raise _invalid("Observed body does not belong to its component.")
 
 
+def observe_fixed_owner(
+    snapshot: dict[str, Any], owner: int, live: Set[str], completed: Set[str]
+) -> dict[int, frozenset[str]]:
+    """Require the exact document inventory and the current local material owner."""
+    entries = snapshot.get("components")
+    if not isinstance(entries, list):
+        raise _invalid("Missing fixed participant ownership inventory.")
+    definitions: dict[int, frozenset[str]] = {}
+    seen: set[str] = set()
+    for entry in entries:
+        if (
+            not isinstance(entry, dict)
+            or type(entry.get("id")) is not int
+            or entry["id"] < 0
+            or entry["id"] in definitions
+            or not isinstance(entry.get("bodies"), list)
+        ):
+            raise _invalid("Invalid fixed participant ownership inventory.")
+        members: set[str] = set()
+        for body in entry["bodies"]:
+            if not isinstance(body, str) or not body or body in seen:
+                raise _invalid("Invalid fixed participant body membership.")
+            seen.add(body)
+            members.add(body)
+        definitions[entry["id"]] = frozenset(members)
+    if (
+        type(owner) is not int
+        or owner < 0
+        or not {0, owner} <= definitions.keys()
+        or live & completed
+        or seen != live | completed
+        or not live <= definitions[owner]
+    ):
+        raise _invalid("Fixed participant owner or inventory mismatch.")
+    return definitions
+
+
+def _verify_fixed_owner_transition(
+    owner: int,
+    live: Set[str],
+    completed: Set[str],
+    transition: ValidatedTransition,
+    before: dict[int, frozenset[str]],
+    after: dict[str, Any],
+) -> None:
+    """Check all retained and generated ownership before the ledger commits."""
+    prior = set().union(*before.values())
+    if (
+        not {0, owner} <= before.keys()
+        or prior != live | completed
+        or sum(map(len, before.values())) != len(prior)
+        or not live <= before[owner]
+    ):
+        raise _invalid("Invalid prior fixed participant ownership.")
+    local = (live - set(transition.consumed)) | set(transition.identities)
+    observed = observe_fixed_owner(after, owner, local, completed)
+    expected = dict(before)
+    expected[owner] = (before[owner] - frozenset(transition.consumed)) | frozenset(
+        transition.identities
+    )
+    if observed != expected:
+        raise _invalid("Fixed participant ownership changed outside its result.")
+
+
 def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
     """Read the actual case-insensitive document rule namespace."""
     rules = response.get("rules")
@@ -474,6 +570,41 @@ def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
             raise _invalid("Invalid native sheet rule inventory.")
         names.add(name.casefold())
     return names
+
+
+def _fixed_participant_cut(
+    command: ExtrudeCommand,
+    response: dict[str, Any],
+    live: Set[str],
+    completed: Set[str],
+) -> ValidatedTransition:
+    """Validate one joint material effect on explicitly selected bodies."""
+    observed = normalize_response(response)
+    members = command.targets
+    selected = set(members)
+    created = set(observed.created)
+    changed = set(observed.changed)
+    removed = set(observed.removed)
+    if (
+        command.operation != "cut"
+        or command.target is not None
+        or command.body_name is not None
+        or command.through_all
+        or command.distance is None
+        or len(members) < 2
+        or len(selected) != len(members)
+        or not selected <= live
+        or live & completed
+        or not changed <= selected
+        or not removed <= selected
+        or changed.intersection(removed)
+        or created.intersection(live | completed)
+        or set(observed.bodies) != ((live | completed) - removed) | created
+    ):
+        raise _invalid("Invalid fixed participant cut effects.")
+    identity = feature_identity(response, "Missing fixed participant feature identity.")
+    retained = tuple(member for member in members if member not in removed)
+    return ValidatedTransition((*retained, *observed.created), members, identity, None)
 
 
 def _complete_set_repeat(
