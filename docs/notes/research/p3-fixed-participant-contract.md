@@ -1505,3 +1505,20 @@ volumes and floor checks remain in the focused run. Equal wall
 lengths, edits that reverse the length ordering, rotated component
 ownership and R1 tangent blends remain separate unverified cases.
 No public CBPF machining API has been approved or implemented.
+
+
+### Parametric T-bone wall-order reversal (2026-12-14)
+
+[49313571195](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49313571195)
+at `633f9bb451e238792d437d6f824f7d9c7e0a6b11` passed all 13 measured
+cases (17.38 s geometry). Four new cases reverse the relative wall
+lengths while retaining the same relief feature: 20→12→20 mm and
+10→18→10 mm with the other wall fixed at 14 mm, for both longer and
+shorter selections. Independent surface-station rays verify that
+the relief transfers to the newly selected wall at all four corners.
+Exact volume, closed stock, the separate witness and the full pocket
+floor remain correct. Each intermediate model is saved and reopened.
+All nine earlier cases remain covered. This proves dynamic wall-length
+selection within the measured rectangular blind-pocket scope; equal
+lengths, transformed component ownership and tangent blends are still
+separate. No public API has been approved or implemented.
