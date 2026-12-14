@@ -10,7 +10,15 @@ from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.operations.history import material_dependencies
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR, scalar_value
-from cbpf.ir.shape import JointCutIR, ScaleIR, ShapeIR, SplitIR
+from cbpf.ir.shape import (
+    BodyMoveIR,
+    BodyRotateIR,
+    JointCutIR,
+    ScaleIR,
+    ShapeIR,
+    SplitIR,
+    has_scale_history,
+)
 from cbpf.ir.sketch import ProfileIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
@@ -226,8 +234,8 @@ class OccurrenceDatum:
             raise _invalid_datum("Datum must refer to an exact final owned body.")
         if isinstance(self.shape.geometry, JointCutIR):
             raise _invalid_datum("Joint material result has no single body datum.")
-        if isinstance(self.shape.geometry, ScaleIR):
-            raise _invalid_datum("Initial Scale result has no supported datum.")
+        if has_scale_history(self.shape):
+            raise _invalid_datum("Scale history has no supported occurrence datum.")
         if isinstance(self.shape.geometry, SplitIR):
             raise _invalid_datum("Split material result has no single body datum.")
 
@@ -625,10 +633,14 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
         for dependency in material_dependencies(node):
             mark(dependency, members)
 
-    def visit(node: ShapeIR, *, root: bool = False) -> None:
-        if isinstance(node.geometry, ScaleIR) and not root:
+    def visit(
+        node: ShapeIR, *, root: bool = False, scale_allowed: bool = False
+    ) -> None:
+        if isinstance(node.geometry, ScaleIR) and not scale_allowed:
             raise ForgeError(
-                "INVALID_SCALE", "Initial Scale result is terminal.", "model_definition"
+                "INVALID_SCALE",
+                "Scale history requires a final contiguous transform chain.",
+                "model_definition",
             )
         if isinstance(node.geometry, SplitIR) and not root:
             raise ForgeError(
@@ -648,12 +660,16 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
         if isinstance(node.geometry, ScaleIR):
             mark(node, scales)
         for dependency in material_dependencies(node):
-            visit(dependency)
+            visit(
+                dependency,
+                scale_allowed=scale_allowed
+                and isinstance(node.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR)),
+            )
 
     def walk(roots: tuple[OwnerObject, ...]) -> None:
         for root in roots:
             if isinstance(root, ShapeIR):
-                visit(root, root=True)
+                visit(root, root=True, scale_allowed=True)
             elif isinstance(root, ComponentIR):
                 walk(root.objects)
 

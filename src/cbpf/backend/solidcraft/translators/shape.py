@@ -203,6 +203,7 @@ class ShapeTranslator:
         for index in dict.fromkeys(copies.results.values()):
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
+        scale_history: set[int] = set()
         for index, step in enumerate(commands):
             if (
                 step.extrusion is not None
@@ -229,8 +230,7 @@ class ShapeTranslator:
                     "Joint cut requires an unconfigured, unannotated root result."
                 )
             if isinstance(step.command, ScaleCommand) and (
-                index not in roots
-                or step.target is None
+                step.target is None
                 or step.tool is not None
                 or commands[step.target].result_role != "single"
                 or model.configuration is not None
@@ -243,8 +243,25 @@ class ShapeTranslator:
                 )
             ):
                 raise _copy_error(
-                    "Scale requires an unannotated terminal result and stable scalar source."
+                    "Scale requires an unannotated transform chain and stable scalar source."
                 )
+            if isinstance(step.command, ScaleCommand) or step.target in scale_history:
+                if (
+                    not isinstance(
+                        step.command, (ScaleCommand, MoveCommand, RotateCommand)
+                    )
+                    or step.tool is not None
+                    or step.fixed_targets
+                    or step.material is not None
+                    or step.appearance is not None
+                    or step.named_feature is not None
+                    or step.feature_target is not None
+                    or step.pattern_source
+                ):
+                    raise _copy_error(
+                        "Scale history supports only ordered Scale, Move and Rotate."
+                    )
+                scale_history.add(index)
             if isinstance(step.command, SplitCommand) and (
                 index not in roots
                 or step.target is None
@@ -264,6 +281,12 @@ class ShapeTranslator:
                 if dependency is None:
                     continue
                 source = commands[dependency]
+                if dependency in scale_history and (
+                    step.target != dependency or index not in scale_history
+                ):
+                    raise _copy_error(
+                        "Scale history cannot be used as an independent operand."
+                    )
                 if source.result_role == "terminal_joint":
                     raise _copy_error("Joint material results are terminal.")
                 if source.result_role == "terminal_split":
@@ -291,6 +314,11 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
+        if any(
+            index not in roots and _available(index, commands)
+            for index in scale_history
+        ):
+            raise _copy_error("Scale history must end at one authored root.")
         _bind_projection_sources(commands, roots, model.objects, owner)
         _validate_sheet_plan(commands, roots)
         for switch in switches:
@@ -1361,7 +1389,7 @@ def _stable_scale_source(shape: ShapeIR) -> bool:
         ):
             return False
         geometry = shape.geometry
-        if isinstance(geometry, BodyMoveIR):
+        if isinstance(geometry, (BodyMoveIR, BodyRotateIR, ScaleIR)):
             shape = geometry.source
             continue
         return isinstance(geometry, BoxIR)

@@ -76,6 +76,14 @@ def resolve_parameters(
 
 def operand_units(value: BinaryIR, unit: str) -> tuple[str, str]:
     """Determine operand dimensions for the supported elementary arithmetic."""
+    if value.operand_roles is not None:
+        if unit != "mm":
+            raise ForgeError(
+                "PARAMETER_UNIT_MISMATCH",
+                "Derived length product requires a length result.",
+                "model_definition",
+            )
+        return value.operand_roles
     if value.operator in ("+", "-"):
         return unit, unit
     if value.operator == "/":
@@ -211,6 +219,8 @@ def _unit_hint(value: ScalarIR) -> str | None:
     if isinstance(value, NegateIR):
         return _unit_hint(value.operand)
     if isinstance(value, BinaryIR):
+        if value.operand_roles is not None:
+            return "mm"
         left, right = _unit_hint(value.left), _unit_hint(value.right)
         if value.operator in ("+", "-"):
             return left if left is not None else right

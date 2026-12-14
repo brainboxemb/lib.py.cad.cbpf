@@ -63,6 +63,7 @@ from cbpf.ir.shape import (
     ShellIR,
     SplitIR,
     body_label,
+    has_scale_history,
 )
 from cbpf.ir.sheet_metal import (
     FixedPoint,
@@ -277,7 +278,7 @@ class Shape:
         Returns:
             A translated shape without modifying the original.
         """
-        self._require_scalar_result()
+        self._require_scalar_result(allow_scale=True)
         require_owned(self)
         result = Shape(
             self._intent.translated(
@@ -317,7 +318,7 @@ class Shape:
         Raises:
             ForgeError: Invalid or mixed rotation forms, or invalid angles.
         """
-        self._require_scalar_result()
+        self._require_scalar_result(allow_scale=True)
         require_owned(self)
         angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
         result = Shape(
@@ -343,9 +344,9 @@ class Shape:
             origin: Fixed owner-local pivot in mm.
 
         Returns:
-            The same material receiver after the terminal scale operation.
+            The same material receiver, retaining ordered rigid-transform composition.
         """
-        self._require_scalar_result()
+        self._require_scalar_result(allow_scale=True)
         remaining = require_material_roots(
             self, operation="Scale", code="INVALID_SCALE"
         )
@@ -1281,11 +1282,13 @@ class Shape:
         """Return the immutable intent; no second tree is built."""
         return self._intent
 
-    def _require_scalar_result(self) -> None:
-        """Reject continuation of a terminal material result."""
-        if isinstance(self._intent.geometry, ScaleIR):
+    def _require_scalar_result(self, *, allow_scale: bool = False) -> None:
+        """Reject terminal results and unsupported uses of scale history."""
+        if not allow_scale and has_scale_history(self._intent):
             raise ForgeError(
-                "INVALID_SCALE", "Initial Scale result is terminal.", "model_definition"
+                "INVALID_SCALE",
+                "Scale history supports only ordered Scale, Move and Rotate operations.",
+                "model_definition",
             )
         if isinstance(self._intent.geometry, SplitIR):
             raise ForgeError(

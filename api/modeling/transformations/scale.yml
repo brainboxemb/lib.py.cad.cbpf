@@ -8,8 +8,9 @@ description: |
   The fixed origin is specified in millimeters in the owning coordinate system.
   Factor one retains an editable scale feature.
   The source body is retained, with its geometry transformed.
-  This first implementation supports a box with relative moves as a terminal result.
-  Later geometry operations, associative pivot references and dynamic result sets are not yet supported.
+  Supports a box with an ordered chain of Scale, Move and Rotate operations.
+  Rotation uses the transformed authored origin, not the original position or the owner origin.
+  Associative pivot references, other geometry operations and dynamic result sets are not yet supported.
 usage:
   - description: Scale an asymmetric box along independent axes.
     code: |
@@ -25,3 +26,6 @@ examples:
   - name: Scale a rectangular solid independently along XYZ
     file: examples/material_scale/model.py
     expected_file: examples/material_scale/expected-ir.yml
+  - name: Compose scale, move and rotation
+    file: examples/material_scale_composition/model.py
+    expected_file: examples/material_scale_composition/expected-ir.yml
