@@ -21,8 +21,10 @@ def test_partition_saved_plane_and_height(native_case, native_session, native_qu
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(7), "mm")
     stock = ShapeIR(
-        BoxIR(20, 8, height), position=(10, 0, 0),
-        anchor=Anchor.BOTTOM, name="Stock",
+        BoxIR(20, 8, height),
+        position=(10, 0, 0),
+        anchor=Anchor.BOTTOM,
+        name="Stock",
     )
     witness = ShapeIR(BoxIR(2, 2, 2), position=(40, 0, 0), name="Sentinel")
     plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0))
@@ -57,7 +59,9 @@ def test_partition_saved_plane_and_height(native_case, native_session, native_qu
         verify(backend)
         assert len(result.created_bodies) == 3
         wire = [item.to_dict() for item in backend.last_commands]
-        (split,) = [row["params"] for row in wire if row["command"] == "solid.split_body"]
+        (split,) = [
+            row["params"] for row in wire if row["command"] == "solid.split_body"
+        ]
         assert split["body"] == "Stock"
         assert type(split["plane"]) is int
         feature = result.created_features[-1]
@@ -67,12 +71,16 @@ def test_partition_saved_plane_and_height(native_case, native_session, native_qu
         assert feature_name
         backend.save(design)
 
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
         for key, value in (("section_mm", 13), ("height_mm", 9), ("section_mm", 7)):
             edit = native_query(
-                backend, "parameters.change", {"name": key, "expression": value},
+                backend,
+                "parameters.change",
+                {"name": key, "expression": value},
             )
             assert edit["errors"] == [], (key, edit)
             values[key] = value
@@ -80,6 +88,7 @@ def test_partition_saved_plane_and_height(native_case, native_session, native_qu
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
-            assert native_query(backend, "timeline.inspect", {"feature": feature})[
-                "name"
-            ] == feature_name
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+                == feature_name
+            )
