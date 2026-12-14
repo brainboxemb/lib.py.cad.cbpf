@@ -1908,3 +1908,55 @@ omission address representation. Do not repair names in an adapter
 after every parameter change: the saved model itself must rebuild
 correctly. This is a proposed capability requirement, not a change
 to the external repository or an assertion about later releases.
+
+
+### Exact adapter response requirements for the first fixed cut
+
+The S161 implementation of `validate_transition` uses the common
+`normalize_response` and `ValidatedTransition` records. Its current
+applied Extrude/Revolve/Loft check requires `identities == (target,)`.
+The existing PlannedCommand.result_role likewise classifies an
+ordinary applied extrusion as a single result. Preserve those scalar
+contracts. A reviewed multi-receiver extrusion would require an
+explicit distinct fixed-participant demand and a variable result role,
+not a blanket removal of the scalar check.
+
+For root-only fixed selection, let P be the ordered nonempty tuple
+of distinct selected current handles; L the owner-local live set;
+G the completed-group inventory; C, D and M the response's created,
+removed and changed sets. After the existing list normalization:
+
+- P must belong entirely to L; L and G must be disjoint.
+- D and M must be subsets of P and disjoint from one another.
+- C must be disjoint from the initial L and G, not just from the
+  surviving names. Do not silently interpret remove/create under
+  the same name as a retained handle in this bounded response contract.
+- The complete returned document inventory must equal
+  `((L | G) - D) | C`.
+- The new ordered material result is every retained handle in P
+  in authored order, followed by C in response order.
+- The ledger transition consumes all of P, including unchanged
+  selected handles, and commits the new result only after the
+  response and required feature identity have been validated.
+
+These rules permit no changed handles, no retained handles, and
+more output handles than selected inputs. The accepted scalar
+feature and dependent mirror-removal rules remain separate; no
+foreign or unrelated effects are permissible for the fixed cut.
+Component-local ownership checks are beyond this first scope.
+
+Proposed negative source tests: missing/duplicate selected index,
+foreign/completed participant, missing or duplicate response lists,
+undeclared extra or missing inventory member, removal/change of an
+unselected body, changed-and-removed overlap, created-name collision
+with a live or completed body, and invalid feature identity.
+The positive controls include unchanged selected members, full
+consumption, split and consume, and arbitrary response order with
+the specified retained-member order. After every rejected transition
+the current ledger and historical feature bindings must remain
+unchanged. These are reviewable future requirements, not tests
+claimed to pass on a multi-participant CBPF implementation.
+
+The independent geometry tests on #1026 remain the external oracle
+for volume, bounds, saved replay and unrelated-body preservation;
+a syntactically valid response is not itself proof of correct geometry.
