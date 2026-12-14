@@ -5,6 +5,7 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
@@ -442,6 +443,145 @@ def test_split_concave_stock_changes_result_count(
             ("height_mm", 6),
             ("split_mm", 8),
         ):
+            reply = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert reply["errors"] == [], reply
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+@pytest.mark.parametrize("rotated_source", [False, True])
+def test_split_linked_component_in_local_frame(
+    rotated_source, native_case, native_session, native_query
+):
+    """Given: A stock definition with two differently placed occurrences.
+    When: Split with an editable plane in the active component's frame.
+    Then: Both occurrences share the exact partition without changing placement.
+    """
+    output, command = native_case(f"split_component_local_{rotated_source}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    offset = ParameterIR("offset_mm", LiteralIR(100), "mm")
+    stock = ShapeIR(
+        BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    part = ComponentIR("Part", (stock,))
+    linked = OccurrenceIR(part, "Linked", inherit_pose=False)
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    first = (
+        (PlacementIR(part, "at", (offset, 10, 0), (0, 0, 90)),)
+        if rotated_source
+        else ()
+    )
+    model = ModelIR(
+        (
+            witness,
+            part,
+            *first,
+            linked,
+            PlacementIR(linked, "at", (200, 20, 0), (0, 0, -90)),
+        )
+    )
+    values = {"split_mm": 7, "height_mm": 6, "offset_mm": 100}
+    component = source_id = linked_id = feature = None
+    local_bodies = set()
+
+    def verify(backend):
+        x, h, offset_x = (
+            values[key] for key in ("split_mm", "height_mm", "offset_mm")
+        )
+        expected = [((49, -1, 0), (51, 1, 2), 8)]
+        for lo, hi in ((0, x), (x, 20)):
+            volume = 8 * (hi - lo) * h
+            if rotated_source:
+                expected.append(
+                    ((offset_x - 4, 10 + lo, 0), (offset_x + 4, 10 + hi, h), volume)
+                )
+            else:
+                expected.append(((lo, -4, 0), (hi, 4, h), volume))
+            expected.append(((196, 20 - hi, 0), (204, 20 - lo, h), volume))
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, component}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        definition = nodes[component]
+        assert definition["parent"] == 0
+        assert set(definition["bodies"]) == local_bodies
+        occurrences = {item["id"]: item for item in definition["occurrences"]}
+        assert set(occurrences) == {source_id, linked_id}
+        assert {item["id"] for item in nodes[0]["children"]} == set(occurrences)
+        expected_source = (offset_x, 10, 0) if rotated_source else (0, 0, 0)
+        assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
+            expected_source
+        )
+        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx(
+            (200, 20, 0)
+        )
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "Partition"
+        )
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (definition,) = result.created_components
+        (copy,) = result.created_occurrences
+        component, source_id = definition.component, definition.occurrence
+        linked_id = copy.occurrence
+        assert copy.component == component
+        (body_name,) = definition.bodies
+        native_query(backend, "component.activate", {"component": component})
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "split_mm", "expression": 7, "unit": "mm"},
+        )
+        reply = native_query(
+            backend,
+            "solid.split_body",
+            {
+                "body": body_name,
+                "plane": {
+                    "normal": [1, 0, 0],
+                    "origin": {"x": "split_mm", "y": 0, "z": 0},
+                },
+                "name": "Partition",
+            },
+        )
+        feature = reply["feature"]
+        assert type(feature) is int
+        (created,) = reply["created_bodies"]
+        assert created not in {body_name, "Sentinel"}
+        assert not reply.get("removed_bodies")
+        local_bodies = {body_name, created}
+        native_query(backend, "component.activate", {"component": 0})
+        verify(backend)
+        backend.save(design)
+    edits = [("split_mm", 13), ("height_mm", 9)]
+    if rotated_source:
+        edits.append(("offset_mm", 110))
+    edits += [("split_mm", 2), ("height_mm", 6), ("split_mm", 7)]
+    if rotated_source:
+        edits.append(("offset_mm", 100))
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in edits:
             reply = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
