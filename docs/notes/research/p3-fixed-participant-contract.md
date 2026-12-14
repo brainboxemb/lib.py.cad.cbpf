@@ -1001,3 +1001,44 @@ retain the existing neutral definition and placement ownership. The
 first scope may use a single root source and managed rectangular pattern
 before extending to multiple producer inputs or composed occurrence sets.
 No public method or result representation is approved by this experiment.
+
+
+### Maintainer wishlist and scope placement (2026-12-14 13:07 UTC)
+
+The requested additional general capabilities are Split, Scale and CNC
+router-bit corner reliefs (dogbone/T-bone). They are not a request for
+generic freeform splines or a change to the active S162–S164 order.
+
+| Proposed research slot | Requirement and independent evidence |
+| --- | --- |
+| P3e — Split and result selection | A plane can partition one closed body with conserved total volume, exact resulting bounds, independent unaffected bodies, parameter edits and reopening. Separate a complete terminal set from logical individual selection. Preserve #1030/#1032 failures; no index or generated-name selector as a persistent public contract. |
+| P3f — Scale and complete-set transforms | Uniform and per-axis positive scale with symbolic factors, explicit origin and reference-based origin considered separately. Verify analytic bounds and determinant-scaled volume, ownership, unrelated bodies and saved replay. Direct fixed body-list support does not establish dynamic complete-set selection or component scaling. |
+| P5 — Machining corner reliefs | Track #1034; preserve the actual router-bit intent, selected concave corners, normal/minimal/T-bone geometry, depth, symbolic diameter and replay. No consumer-only coordinate fallback. |
+
+Pinned SolidCraft 0.61.0 at
+`4779e45a4dc7e81bded1b43a708281fc55cd3988` provides
+`solid.split_body` (plane, tool face or sketch curve chain), and
+`solid.scale` (body names, scalar factor or three factors, fixed origin
+or centre/reference). The plane split unit recipe includes symbolic
+origin coordinates. None of this establishes CBPF public support.
+
+The pinned
+[dogbone schema](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/dogbone.rs)
+and
+[command](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/dogbone.rs)
+show an existing solid feature, not just a sketch construction. It
+accepts one body's concave edges and/or planar faces, diameter, normal,
+minimal or t_bone style, optional maximum angle and tool axis. Minimal
+gap stops short of the corner (not generic fit clearance); T-bone side
+is longer/shorter. The report includes relieved and skipped corners.
+The upstream unit tests independently derive normal relief volume
+`(pi/2 - 1) * radius**2 * depth` per square corner and T-bone volume
+`pi * radius**2 * depth / 2`. Blind-pocket floor preservation and
+through-opening cases already exist upstream. Review the existing
+edge/face selection and feature path before designing a new public
+sketch API. Distinguish CAM toolpaths, sketch profiles and solid reliefs.
+No claims about NRK R1 tangent blends or DXF curve export without
+independent measurement. Keep #1034 as the owning feature request.
+
+The wishlist is recorded in #947; it neither assigns new step numbers
+nor changes the approved S163/S164 implementation scope.
