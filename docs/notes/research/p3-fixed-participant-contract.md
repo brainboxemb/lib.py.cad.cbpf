@@ -11,7 +11,7 @@ experimental limits, but does not expand the accepted DEV API.
 
 | Contract element | Proposed public behavior and current measured scope |
 | --- | --- |
-| Entry point | `cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape`; candidate exists privately as `_joint_cut`. |
+| Entry point | `cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape`; public candidate now exported on draft #1031 only. |
 | Authoring | Two or more distinct current roots, one separate tool, same owner, exclusive material ancestry; atomic replacement, no primary receiver. |
 | Result | One terminal material result that may contain zero, one or several bodies. No scalar reference, annotation, configuration, transform or downstream material operation is promised. |
 | Target realization | Independent Box and Z-axis Cylinder histories, including supported relative moves. No cardinality-changing upstream producer, material member selector or cross-owner joint. |
@@ -25,10 +25,10 @@ The initial public review needs only the operation spelling, bounded
 terminal-result contract and the next numbered step decision. It does
 not need to settle persistent logical members, dynamic participants,
 general result transforms or cross-owner operations first. Those
-remain separate research families. After approval, add the public
-binding and its API/specification/verification records; run normal
-Ready acceptance on the exact resulting tree, then follow the existing
-owner-authorized merge and permanent/archive procedure.
+remain separate research families. The public binding and its API/specification/verification records are
+prepared on the draft for review. After the numbered-step decision, run
+normal Ready acceptance on the exact resulting tree, then follow the
+existing owner-authorized merge and permanent/archive procedure.
 
 The latest full draft regression [49280730245](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49280730245) at `e217a0da366a24aafa201eb7dde34b0e9ac5666c` passed 2071 unit, 483 source integration, 539 tooling, seven architecture and 771 measured SolidCraft cases (166 + 252 + 166 + 187). The 3871 cases and all API checks are successful draft evidence, not Ready acceptance. Publication and archive were skipped. Neither this result nor the earlier focused evidence authorizes public export or a milestone change.
 
@@ -838,3 +838,40 @@ for every station. Require a managed feature even when it initially
 adds no placements. Preserve the existing two initial-inner cases and
 their exact inventory/geometry/saved-edit expectations. No free-copy
 fallback, no product P3d implementation.
+
+
+### P3d — editable outer producer and exact occurrence effects
+
+Focused research run [49289263434](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49289263434)
+at `6dccad6e505d2e0bf11fee315dd69590cf8886fd` passed all three
+complete occurrence-set cases: initial inner/outer counts 1/2, 2/2,
+and 2/1 (inner count applies to both rectangular directions). The
+outer circular count grows and shrinks, including count one, and its
+sweep changes through +180, -180 and 360 degrees. Analytic rotated
+bounding boxes, closed volumes, exact shared definitions, original
+seed IDs, feature identity, and saved reopen all pass. This measures
+engine capability, not a public CBPF occurrence-pattern operation.
+
+The existing neutral assembly plan and AssemblyExecutor already own
+definition, placement, copy and joint relationships. A managed
+occurrence result is not a material BodyPatternIR result. In pinned
+SolidCraft 0.61.0, `crates/engine/src/cmd/features.rs:4776-4946`
+constructs managed occurrence patterns for eligible components and
+first root occurrence paths, and obtains their generated occurrence
+IDs from the pattern feature. A subsequent pattern can reference that
+producer feature. The returned list is not a source-occurrence
+mapping for each generated placement. In particular, several current
+placements can belong to the same component definition. Do not invent
+a scalar source ID from a name, list position or matching geometry.
+Keep the existing explicit linked-copy source contract unchanged.
+Review producer-level provenance and exact current membership before
+adding a neutral assembly result carrier or changing OccurrenceResult.
+
+The next independent probe strengthens the initial execution oracle:
+observe component.list before and after each pattern, require exactly
+the returned new occurrence IDs, no duplicates, no changes to retained
+placements, no new definitions or material bodies, exact root children
+and independently predicted additions per definition. Count one must
+still yield a managed feature, with an empty addition set. Retain all
+existing geometric and saved-edit assertions. This is a measurement on
+the research branch only, not a new product execution path.
