@@ -758,7 +758,11 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Scale requires a stable unannotated box source in its owner frame."
                 )
-            factors = geometry.factor if isinstance(geometry.factor, tuple) else (geometry.factor,)
+            factors = (
+                geometry.factor
+                if isinstance(geometry.factor, tuple)
+                else (geometry.factor,)
+            )
             values = tuple(scalar_value(value) for value in factors)
             if not all(1e-9 < value < 1e6 for value in values):
                 raise ForgeError(
@@ -769,12 +773,21 @@ class ShapeTranslator:
             if isinstance(geometry.factor, tuple):
                 x, y, z = geometry.factor
                 wire: float | str | tuple[float | str, float | str, float | str] = (
-                    native_scalar(x, ""), native_scalar(y, ""), native_scalar(z, "")
+                    native_scalar(x, ""),
+                    native_scalar(y, ""),
+                    native_scalar(z, ""),
                 )
             else:
                 wire = native_scalar(geometry.factor, "")
             source = self._realize(geometry.source, parent, commands, copies)
-            commands.append(PlannedCommand(ScaleCommand(wire, geometry.origin, all(value == 1 for value in values)), source))
+            commands.append(
+                PlannedCommand(
+                    ScaleCommand(
+                        wire, geometry.origin, all(value == 1 for value in values)
+                    ),
+                    source,
+                )
+            )
             return len(commands) - 1
         if isinstance(geometry, SplitIR):
             if parent != (0, 0, 0) or not _stable_split_source(geometry.source):
