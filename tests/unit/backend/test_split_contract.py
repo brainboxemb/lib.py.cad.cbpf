@@ -39,7 +39,9 @@ def test_partition_plan_and_exact_binding():
     }
 
 
-@pytest.mark.verifies("VER-SHAPE-PLANE-PARTITION-UNSUPPORTED-BACKEND", id="TEST-SPLIT-MITCAD")
+@pytest.mark.verifies(
+    "VER-SHAPE-PLANE-PARTITION-UNSUPPORTED-BACKEND", id="TEST-SPLIT-MITCAD"
+)
 def test_partition_is_not_lowered_as_scalar_on_mitcad():
     """Given: A valid neutral partition.
     When: Request a MitCAD plan.
@@ -54,10 +56,12 @@ def test_partition_is_not_lowered_as_scalar_on_mitcad():
 
 
 def _snapshot(members, completed=("Completed",)):
-    return {"components": [
-        {"id": 0, "bodies": list(members)},
-        {"id": 1, "bodies": list(completed)},
-    ]}
+    return {
+        "components": [
+            {"id": 0, "bodies": list(members)},
+            {"id": 1, "bodies": list(completed)},
+        ]
+    }
 
 
 def _response():
@@ -84,9 +88,9 @@ def _validate(response, after=None):
         expected_name=None,
         native_owner=None,
         fixed_owner_before=before,
-        fixed_owner_after=after if after is not None else _snapshot(
-            ("Stock", "Sentinel", "A", "B")
-        ),
+        fixed_owner_after=after
+        if after is not None
+        else _snapshot(("Stock", "Sentinel", "A", "B")),
     )
 
 
@@ -101,16 +105,21 @@ def test_partition_retains_every_observed_piece():
     )
 
 
-@pytest.mark.parametrize("changes", [
-    {"changed_bodies": ["Stock", "Sentinel"]},
-    {"created_bodies": ["A", "A"]},
-    {"created_bodies": ["A", "Completed"]},
-    {"created_bodies": []},
-    {"removed_bodies": ["Stock"]},
-    {"feature": None},
-    {"bodies": ["Stock", "Sentinel", "A", "B"]},
-])
-@pytest.mark.verifies("VER-SC-SHAPE-PLANE-PARTITION-EFFECT", id="TEST-SPLIT-EFFECT-INVALID")
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"changed_bodies": ["Stock", "Sentinel"]},
+        {"created_bodies": ["A", "A"]},
+        {"created_bodies": ["A", "Completed"]},
+        {"created_bodies": []},
+        {"removed_bodies": ["Stock"]},
+        {"feature": None},
+        {"bodies": ["Stock", "Sentinel", "A", "B"]},
+    ],
+)
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-PLANE-PARTITION-EFFECT", id="TEST-SPLIT-EFFECT-INVALID"
+)
 def test_partition_rejects_invalid_effects(changes):
     """Given: Inconsistent or foreign material effects.
     When: Validate the operation response.
@@ -120,11 +129,15 @@ def test_partition_rejects_invalid_effects(changes):
         _validate(_response() | changes)
 
 
-@pytest.mark.verifies("VER-SC-SHAPE-PLANE-PARTITION-EFFECT", id="TEST-SPLIT-EFFECT-OWNER")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-PLANE-PARTITION-EFFECT", id="TEST-SPLIT-EFFECT-OWNER"
+)
 def test_partition_rejects_foreign_definition_membership():
     """Given: An otherwise valid response with a piece in another owner.
     When: Validate the owner transition.
     Then: Reject the misplaced material.
     """
     with pytest.raises(ForgeError):
-        _validate(_response(), _snapshot(("Stock", "Sentinel", "A"), ("Completed", "B")))
+        _validate(
+            _response(), _snapshot(("Stock", "Sentinel", "A"), ("Completed", "B"))
+        )
