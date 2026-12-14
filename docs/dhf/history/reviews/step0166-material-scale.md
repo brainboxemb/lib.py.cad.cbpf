@@ -1,0 +1,69 @@
+# S166 — Editable positive material scaling
+
+Date: 2026-12-14 UTC. Change 0435, PR #1049, issue #1048.
+
+## Accepted scope
+
+`Shape.scale(factor, *, origin=(0, 0, 0))` retains one current
+material receiver, scaling a box and supported relative-move history
+uniformly or along owner-local XYZ axes. Positive finite dimensionless
+expressions and a fixed literal owner-local point are preserved.
+Factor one retains the managed feature. Root or unannotated linked
+definition geometry is realized before rigid occurrence placement.
+Initial use is terminal; no subsequent geometry, associative pivot,
+arbitrary source history, presentation, configuration, other adapter or
+dynamic-set participation is claimed. No existing signature changes,
+production SCPF changes, consumer migration or runtime upgrade.
+
+Neutral ScaleIR uses the existing material ownership and same-receiver
+transform lineage. The SolidCraft adapter validates exact response
+effects and the independent owner inventory before recording the
+retained receiver and managed feature. The neutral factor range is
+positive finite; SolidCraft's supported open interval is 1e-9 to 1e6.
+No engine handles enter IR and no second result registry is introduced.
+
+## Evidence
+
+| Check | Result |
+| --- | --- |
+| Focused candidate | 49347667581, 2169 unit and seven architecture tests |
+| Full Ready | 49347941817, exact head b4ce8d007d2b32b9b4e136f0710f1f389f262923 |
+| Accepted DEV | 8210b09bdc287ef1ea7df0f4ce7e2ac02261a06c |
+| Permanent primary | 49350892898, fresh execution, 352.1 s, backend 269.4 s |
+| Permanent counts | 2169 unit, 492 source integration, 539 tooling, 7 architecture, 807 measured SolidCraft |
+| Published evidence | 9fae918ad8eab8437a84635c03e92cc0a90252ed |
+| Immutable archive | snapshot/step0166, 492a0b16677df610b97fc64e44fc8220059760a6 |
+| Extended | 49352454349 requested independently; status not asserted |
+
+All 4014 counted tests passed in both Ready and permanent execution.
+The archive job checked the exact accepted source/evidence and published
+the immutable tag. Tests cover uniform and XYZ scale, initially one,
+offset origin, changes to dimensions and displacement, invalid saved
+factor recovery, linked rotated definitions, independent witness, and
+the documented public example and file/memory source equivalence.
+
+## Execution review
+
+Early checks found a stale active-step CI selection and import/format
+issues. The public fixed-point default exposed missing exact tuple
+support in the documentation contract. Explicit tuple metadata,
+strict type/value comparison and syntax rendering fixed the issue;
+the API gate was not relaxed. Focused static and unit checks then
+passed, followed by full Ready and fresh permanent execution.
+The controlled /merge used the authenticated owner account within the
+approved DEV scope, without further approval or direct API merge.
+
+Independent research #1050, 49347677027, measured ten cases including
+convex half-space retention and a concave fixed-removal counterexample:
+504 mm³ intended, 792 mm³ actual, leaving an unwanted 288 mm³ arm.
+Keep #1030 and #1032 open; neither public Keep nor dynamic side
+composition follows from the convex evidence. CNC selected corner
+probes pass, but public relief contract remains a separate decision.
+
+Research #1051, 49351686976, passed four ordered Scale/Move/optional
+Scale/Rotate cases at d9560ca401d5628272bb5829852b98f1b686b960 with
+exact affine bounds, volume, transformed authored origin and saved
+edits. Research of rotation before anisotropic scaling is separate.
+The next bounded Scale composition step must preserve the authored
+affine origin and unit roles; no rigid frame approximation or frozen
+initial coordinates. The complete productive duration is not measured.
