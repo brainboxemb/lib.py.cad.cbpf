@@ -166,6 +166,7 @@ def _validate(response, command=None, **options):
         (["A"], [], [], ("B",)),
     ],
 )
+@pytest.mark.verifies("VER-SC-SHAPE-JOINT-CUT-EFFECT", id="TEST-JOINT-CUT-EFFECT-ORDER")
 def test_fixed_participant_transition_preserves_exact_order(
     removed, created, changed, expected
 ):
@@ -220,6 +221,9 @@ def test_fixed_participant_transition_preserves_exact_order(
         {"feature": -1},
         {"feature": None},
     ],
+)
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-EFFECT", id="TEST-JOINT-CUT-EFFECT-INVALID"
 )
 def test_fixed_participant_rejects_inconsistent_effects(changes):
     """Given: A malformed or inconsistent complete document inventory or effect list.
@@ -316,6 +320,9 @@ def test_fixed_owner_observation_refuses_bad_inventory(defect):
 
 
 @pytest.mark.parametrize("empty", [False, True])
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-EFFECT", id="TEST-JOINT-CUT-EFFECT-COMPONENT"
+)
 def test_component_fixed_transition_checks_exact_ownership(empty):
     """Given: A component-local cut with split or completely consumed material.
     When: Validate the command effects and independent ownership observation.
@@ -346,6 +353,9 @@ def test_component_fixed_transition_checks_exact_ownership(empty):
 @pytest.mark.parametrize(
     "defect",
     ["created", "completed", "retained", "duplicate", "lost-empty", "extra-empty"],
+)
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-EFFECT", id="TEST-JOINT-CUT-EFFECT-COMPONENT-OWNER"
 )
 def test_component_fixed_transition_refuses_reparenting(defect):
     """Given: Correct cut effects but inconsistent post-cut body ownership.
@@ -395,6 +405,9 @@ def test_component_fixed_transition_refuses_reparenting(defect):
         "missing-before",
         "missing-after",
     ],
+)
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-EFFECT", id="TEST-JOINT-CUT-EFFECT-ROOT-OWNER"
 )
 def test_root_fixed_transition_refuses_reparenting(defect):
     """Given: Correct cut effects but an invalid root or foreign ownership partition.

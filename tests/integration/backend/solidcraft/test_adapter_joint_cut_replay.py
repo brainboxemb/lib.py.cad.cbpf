@@ -27,6 +27,7 @@ from cbpf.shared.geometry import Plane
     ("split", "initial_depth", "include_sentinel"),
     [(True, 2, True), (True, 10, True), (False, 10, True), (False, 10, False)],
 )
+@pytest.mark.verifies("VER-SC-SHAPE-JOINT-CUT-REPLAY", id="TEST-JOINT-CUT-REPLAY-ROOT")
 def test_joint_cut_adapter_replay(
     split, initial_depth, include_sentinel, native_case, native_session, native_query
 ):
@@ -140,6 +141,9 @@ def test_joint_cut_adapter_replay(
             )
 
 
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-REPLAY", id="TEST-JOINT-CUT-REPLAY-NO-CONTACT"
+)
 def test_joint_cut_adapter_without_initial_contact(
     native_case, native_session, native_query
 ):
@@ -234,6 +238,7 @@ def test_joint_cut_adapter_without_initial_contact(
 
 
 @pytest.mark.parametrize("mixed_profiles", [False, True])
+@pytest.mark.verifies("VER-SC-SHAPE-JOINT-CUT-REPLAY", id="TEST-JOINT-CUT-REPLAY-MIXED")
 def test_joint_cut_mixed_primitive_families(
     mixed_profiles, native_case, native_session, native_query
 ):
@@ -333,6 +338,7 @@ def test_joint_cut_mixed_primitive_families(
             verify(backend)
 
 
+@pytest.mark.verifies("VER-SC-SHAPE-JOINT-CUT-REPLAY", id="TEST-JOINT-CUT-REPLAY-THREE")
 def test_joint_cut_three_participants_and_completed_owners(
     native_case, native_session, native_query
 ):
@@ -459,6 +465,9 @@ def test_joint_cut_three_participants_and_completed_owners(
 
 @pytest.mark.parametrize("initial_depth", [5, 10])
 @pytest.mark.parametrize("split", [False, True])
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-REPLAY", id="TEST-JOINT-CUT-REPLAY-LINKED"
+)
 def test_component_local_joint_cut_replays(
     initial_depth, split, native_case, native_session, native_query
 ):
@@ -595,6 +604,9 @@ def test_component_local_joint_cut_replays(
             verify(backend, height)
 
 
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-REPLAY", id="TEST-JOINT-CUT-REPLAY-NESTED"
+)
 def test_nested_joint_cut_uses_actual_owner_local_body_identities(
     native_case, native_session, native_query
 ):
@@ -709,6 +721,9 @@ def test_nested_joint_cut_uses_actual_owner_local_body_identities(
             verify(backend, height)
 
 
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-JOINT-CUT-REPLAY", id="TEST-JOINT-CUT-REPLAY-PROFILE"
+)
 def test_joint_cut_retains_nested_sketch_material_selection(
     native_case, native_session, native_query
 ):

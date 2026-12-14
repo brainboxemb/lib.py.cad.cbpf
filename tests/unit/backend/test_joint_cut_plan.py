@@ -48,6 +48,7 @@ def _operands():
     return left, right, tool
 
 
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-IR", id="TEST-JOINT-CUT-IR-INTENT")
 def test_joint_cut_has_no_privileged_receiver():
     """Given: Distinct authored targets and a separate parameter-driven tool.
     When: Construct and inspect a neutral joint material operation.
@@ -81,6 +82,7 @@ def test_joint_cut_has_no_privileged_receiver():
 
 
 @pytest.mark.parametrize("kind", ["empty", "single", "repeat", "tool", "list"])
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-IR", id="TEST-JOINT-CUT-IR-INVALID")
 def test_joint_cut_rejects_invalid_authored_dependencies(kind):
     """Given: An invalid ordered target selection.
     When: Construct joint material intent.
@@ -98,6 +100,7 @@ def test_joint_cut_rejects_invalid_authored_dependencies(kind):
         JointCutIR(targets, tool)
 
 
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-IR", id="TEST-JOINT-CUT-IR-IDENTITY")
 def test_equal_distinct_targets_are_not_duplicate_identity():
     """Given: Two equal but separately authored body descriptions.
     When: Construct neutral material intent.
@@ -115,6 +118,7 @@ def test_equal_distinct_targets_are_not_duplicate_identity():
 @pytest.mark.parametrize(
     "shared", ["target", "tool", "joint", "other-owner", "other-cut"]
 )
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-IR", id="TEST-JOINT-CUT-IR-REUSE")
 def test_joint_cut_rejects_independent_reuse(shared):
     """Given: One joint cut and another independent use of its material inputs.
     When: Validate the complete authored model.
@@ -133,6 +137,7 @@ def test_joint_cut_rejects_independent_reuse(shared):
         ModelIR((root, other))
 
 
+@pytest.mark.verifies("VER-SC-SHAPE-JOINT-CUT-PLAN", id="TEST-JOINT-CUT-PLAN-ROOT")
 def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
     """Given: A joint cut with reverse-authored target order and a sentinel.
     When: Plan the model and bind the actual observed target names.
@@ -177,6 +182,7 @@ def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
         "continuation",
     ],
 )
+@pytest.mark.verifies("VER-SC-SHAPE-JOINT-CUT-SCOPE", id="TEST-JOINT-CUT-SCOPE-HISTORY")
 def test_joint_cut_scope_rejects_unproven_histories(kind):
     """Given: A joint material operation outside the measured stable-root scope.
     When: Plan it without making any geometry commands.
@@ -218,6 +224,7 @@ def test_joint_cut_scope_rejects_unproven_histories(kind):
         "shifted-sketch",
     ],
 )
+@pytest.mark.verifies("VER-SC-SHAPE-JOINT-CUT-SCOPE", id="TEST-JOINT-CUT-SCOPE-TOOL")
 def test_joint_cut_rejects_unproven_tool_families(kind):
     """Given: A valid neutral joint cut with an unsupported cutter variant.
     When: Translate the model without executing any CAD commands.
@@ -289,6 +296,7 @@ def test_linked_occurrences_do_not_duplicate_neutral_material_definition():
         OccurrenceDatum((occurrence,), root, Anchor.TOP)
 
 
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-IR", id="TEST-JOINT-CUT-IR-ANCESTOR")
 def test_joint_cut_rejects_shared_material_ancestor():
     """Given: Two authored target snapshots that share one earlier body.
     When: Validate a joint cut over both snapshots.
@@ -316,6 +324,7 @@ def test_joint_cut_rejects_external_datum_reference_before_execution():
         ShapeTranslator().plan_model(model)
 
 
+@pytest.mark.verifies("VER-SC-SHAPE-JOINT-CUT-PLAN", id="TEST-JOINT-CUT-PLAN-COMPONENT")
 def test_component_local_joint_cut_plan_retains_neutral_dependencies():
     """Given: A joint result inside an unannotated component definition.
     When: Plan the component's local material operations.

@@ -54,6 +54,7 @@ def test_collection_resets_on_error(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize("mode", ["implicit", "explicit", "linked"])
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-SOURCE", id="TEST-JOINT-CUT-COMPILER")
 def test_joint_cut_candidate_compiler_preserves_roots(tmp_path, mode):
     """Given: A joint authoring candidate with ordinary collected model roots.
     When: Compile equivalent memory and file sources.
@@ -110,6 +111,7 @@ joint = cut(targets=(right, left), tool=tool)
     assert [target.name for target in root.geometry.targets] == ["Right", "Left"]
 
 
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-SOURCE", id="TEST-JOINT-CUT-COMPILER-RESET")
 def test_rejected_joint_cut_does_not_leak_compiler_scope():
     """Given: A source selecting a stale consumed body.
     When: Reject the joint cut and load an independent model.

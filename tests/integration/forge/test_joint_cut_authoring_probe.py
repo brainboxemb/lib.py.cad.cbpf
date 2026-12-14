@@ -9,6 +9,7 @@ from cbpf.ir.shape import JointCutIR, ShapeIR
 
 
 @pytest.mark.parametrize("linked", [False, True])
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-AUTHORING", id="TEST-JOINT-CUT-PUBLIC")
 def test_joint_cut_authoring_replay(linked, native_case, forge_session, native_query):
     """Given: A compiled joint cut with an independent intersecting witness.
     When: Save and edit both target height and cutting depth.

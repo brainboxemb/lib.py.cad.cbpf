@@ -18,6 +18,7 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import JointCutIR
 
 
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-INTENT", id="TEST-JOINT-CUT-ORDER")
 def test_joint_cut_replaces_exact_roots_once():
     """Given: Two bodies, an extrusion tool and an independent witness.
     When: Author a joint cut with reverse-authored target order.
@@ -43,6 +44,7 @@ def test_joint_cut_replaces_exact_roots_once():
 
 
 @pytest.mark.parametrize("collected", [False, True])
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-INTENT", id="TEST-JOINT-CUT-IDENTITY")
 def test_equal_geometry_keeps_distinct_authored_targets(collected):
     """Given: Equal but separately constructed targets.
     When: Prepare their joint operation with or without a collector.
@@ -73,6 +75,7 @@ def test_equal_geometry_keeps_distinct_authored_targets(collected):
 @pytest.mark.parametrize(
     "defect", ["empty", "single", "repeat", "tool", "list", "wrong-type", "bad-tool"]
 )
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-REJECTION", id="TEST-JOINT-CUT-SELECTION")
 def test_invalid_joint_selection_keeps_scope(defect):
     """Given: An invalid ordered selection of targets or tool.
     When: Attempt joint-cut authoring.
@@ -97,6 +100,7 @@ def test_invalid_joint_selection_keeps_scope(defect):
 
 
 @pytest.mark.parametrize("defect", ["stale-target", "stale-tool", "untracked"])
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-REJECTION", id="TEST-JOINT-CUT-STALE")
 def test_joint_cut_requires_current_roots(defect):
     """Given: A consumed or untracked body in the requested selection.
     When: Prepare the joint cut.
@@ -117,6 +121,7 @@ def test_joint_cut_requires_current_roots(defect):
         assert tuple(roots.values()) == before
 
 
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-REJECTION", id="TEST-JOINT-CUT-OWNER")
 def test_cross_owner_joint_cut_keeps_both_scopes():
     """Given: One body in the parent and two current component roots.
     When: Select the parent body for the component's joint cut.
@@ -136,6 +141,7 @@ def test_cross_owner_joint_cut_keeps_both_scopes():
 
 @pytest.mark.parametrize("kind", ["configured", "edited"])
 @pytest.mark.parametrize("collected", [False, True])
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-REJECTION", id="TEST-JOINT-CUT-METADATA")
 def test_joint_cut_keeps_operand_metadata_on_rejection(kind, collected):
     """Given: A configured or independently edited operand.
     When: Select it for a joint cut in or outside a collector.
@@ -170,6 +176,7 @@ def test_joint_cut_keeps_operand_metadata_on_rejection(kind, collected):
 
 
 @pytest.mark.parametrize("selected", [False, True])
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-REJECTION", id="TEST-JOINT-CUT-ANCESTRY")
 def test_joint_cut_rejects_shared_material_ancestry(selected):
     """Given: A source and a copy that shares its material dependency.
     When: Select both or retain the copy independently.
@@ -185,6 +192,7 @@ def test_joint_cut_rejects_shared_material_ancestry(selected):
         assert tuple(roots.values()) == before
 
 
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-REJECTION", id="TEST-JOINT-CUT-CAPTURE")
 def test_joint_cut_cannot_capture_named_feature():
     """Given: An active named feature context and valid joint operands.
     When: Attempt the unsupported joint feature capture.
@@ -205,6 +213,7 @@ def test_joint_cut_cannot_capture_named_feature():
         assert handle._configuration_target() is extra.to_ir()
 
 
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-REJECTION", id="TEST-JOINT-CUT-ROLLBACK")
 def test_joint_cut_rolls_back_failed_registration(monkeypatch):
     """Given: Valid operands and a registration that fails after mutation.
     When: Commit the joint result using the existing transaction.
@@ -267,6 +276,7 @@ def test_joint_cut_rolls_back_failed_registration(monkeypatch):
         "back",
     ],
 )
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-REJECTION", id="TEST-JOINT-CUT-TERMINAL")
 def test_joint_result_is_not_a_scalar_operand(operation):
     """Given: A completed joint result and two unrelated current bodies.
     When: Request a scalar operation, configuration or body reference.
