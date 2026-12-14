@@ -20,7 +20,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S163 | P3c — Multi-body Material Operations | Accepted; permanent evidence and exact archive verified |
 | S164 | P3d — Component and Occurrence Ownership | Accepted; permanent evidence and exact archive verified |
 | S165 | P3e — Editable complete material partition | Accepted; permanent evidence and exact archive verified |
-| Subsequent steps | Oriented side retention/selection and P3f Scale | Research and approved target; allocate in dependency order |
+| S166 | P3f — Fixed-point positive scalar Scale | Candidate #1048, Change 0435 |
+| Subsequent steps | Oriented side retention/selection and broader Scale composition | Research and approved target; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)

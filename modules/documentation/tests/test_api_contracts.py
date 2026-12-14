@@ -8,7 +8,12 @@ import griffe
 import pytest
 
 from forge_dev_tools.layout import discover_steps, package_name, step_name
-from forge_dev_tools.modeling_api import load_contract, validate_bindings
+from forge_dev_tools.modeling_api import (
+    _default_matches,
+    _syntax,
+    load_contract,
+    validate_bindings,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -79,3 +84,22 @@ def test_real_contracts_and_bindings(step: Path, capsys) -> None:
             f"API contract {step_name(step)}: YAML {parsed - started:.3f}s, "
             f"Griffe {loaded - parsed:.3f}s, bindings {checked - loaded:.3f}s"
         )
+
+
+def test_exact_tuple_default_contract():
+    """YAML sequence metadata represents an exact Python tuple, not a list."""
+    spec = {
+        "name": "origin",
+        "type": "XYZ",
+        "kind": "keyword-only",
+        "default": [0, 0, 0],
+        "default_kind": "tuple",
+    }
+    assert _default_matches("(0, 0, 0)", spec)
+    assert not _default_matches("[0, 0, 0]", spec)
+    assert not _default_matches("(0, 1, 0)", spec)
+    assert not _default_matches("(0, 0)", spec)
+    with pytest.raises(ValueError, match="YAML sequence"):
+        _default_matches("(0, 0, 0)", spec | {"default": "0, 0, 0"})
+    operation = {"name": "scale", "form": "method", "parameters": [spec]}
+    assert _syntax(operation) == "shape.scale(*, origin=(0, 0, 0))"

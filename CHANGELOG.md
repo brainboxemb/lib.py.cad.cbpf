@@ -49,6 +49,31 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0166] - 2026-12-14
+
+### Public API and behavior
+
+- **Added:** `Shape.scale(factor, origin=(0, 0, 0))` scales a box
+  uniformly or independently along owner-local XYZ axes. Positive
+  dimensionless factors can contain parameter expressions. Factor one
+  retains an editable scale feature.
+
+  ```python
+  from cbpf import Box
+
+  model = Box(20, 10, 4).scale((2, 0.5, 1))
+  ```
+
+  The result is a 40 by 5 by 4 mm body. No existing model migration
+  is required.
+
+### Known limitations
+
+- The initial supported source is a box with relative moves, and the
+  scale result is terminal. Associative pivots, later geometry
+  operations, arbitrary histories, metadata, configuration, dynamic
+  result sets and MitCAD execution are not yet supported.
+
 ## [Step 0165] - 2026-12-14
 
 ### Public API and behavior
