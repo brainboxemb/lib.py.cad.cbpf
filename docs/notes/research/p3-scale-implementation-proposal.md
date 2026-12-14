@@ -127,9 +127,14 @@ its body count without becoming invalid. Do not expose a blanket
 `split(...).scale(...)` guarantee based on a fixed two-piece test.
 The direct-engine fixed split member probes are research only.
 
-Associative bounding-box centre and vertex references, factor-one
-replay, invalid saved factor edits, dynamic split-set scaling, and
-general nonuniform scaling across independently oriented definitions
-are distinct cases. Preserve counterexamples and scope a later review
-to the observed behavior. No alternative framework or synthetic mesh
+Associative bounding-box centre and vertex references are measured
+but remain outside the initial fixed-point public proposal. Factor-one
+replay is verified by run 49328470003; retain the managed transform even
+when its initial bounds do not change. Run 49328972364 independently
+shows that a third member introduced by an upstream concave Split is
+not included in a pre-existing fixed-name Scale feature. Do not equate
+these fixed participants with a complete-set transform. Invalid saved
+factor edits and general nonuniform scaling across independently
+oriented definitions remain distinct acceptance questions. Preserve
+counterexamples and scope a later review to the observed behavior. No alternative framework or synthetic mesh
 transformation is needed.
