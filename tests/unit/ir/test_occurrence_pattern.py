@@ -2,7 +2,14 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ComponentIR, ModelIR, OccurrenceIR, OccurrencePatternIR, ShapeIR
+from cbpf.ir import (
+    BoxIR,
+    ComponentIR,
+    ModelIR,
+    OccurrenceIR,
+    OccurrencePatternIR,
+    ShapeIR,
+)
 from cbpf.ir.component import PlacementIR
 from cbpf.shared.diagnostics import ForgeError
 
