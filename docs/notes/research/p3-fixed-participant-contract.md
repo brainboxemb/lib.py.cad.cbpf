@@ -1522,3 +1522,24 @@ All nine earlier cases remain covered. This proves dynamic wall-length
 selection within the measured rectangular blind-pocket scope; equal
 lengths, transformed component ownership and tangent blends are still
 separate. No public API has been approved or implemented.
+
+
+### Linked-definition T-bone wall selection (2026-12-14)
+
+[49327292998](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49327292998)
+at `501932e222cdc539ed58e3e6526172bfc7357733` on #1038 passed
+all fifteen measured CNC cases (20.2 s backend phase) and 2084
+unit tests. The earlier thirteen root cases include both wall-order
+crossing directions (20→12 and 10→18 mm width for a 14 mm pocket).
+Two new cases create the relief feature inside an unplaced component
+definition, then link and place it at +90° and -90° about Z.
+
+For both longer and shorter selection, twenty independent world-space
+rays (ten per occurrence) verify the pocket floor and relief stations
+on each wall, not just total volume. Geometry, the shared definition,
+the two independently captured rigid poses and the root witness
+remain correct during 20→12→20 mm pocket-width edits, 3→4.5→2→3 mm
+bit-diameter edits and reopening. These are geometry-before-placement
+tests consistent with the existing assembly executor. Equal wall
+length and tangent-blend semantics remain unverified. No public CNC
+API or production implementation is approved.
