@@ -86,3 +86,21 @@ def test_pattern_rejects_repeated_and_escaped_component_sources():
         with pytest.raises(ForgeError, match="design root"):
             foreign.linear_pattern(count=2, spacing=10)
         assert tuple(roots.values()) == (part, row)
+
+
+@pytest.mark.parametrize("operation", ["move", "copy"])
+def test_source_actions_after_pattern_are_atomic(operation):
+    """Given: A completed root with a terminal occurrence pattern.
+    When: Try to move or copy its original source afterward.
+    Then: Reject immediately and retain the same authored roots.
+    """
+    with collect_roots() as roots:
+        with Component("Part") as part:
+            Box(6, 4, 4)
+        row = part.linear_pattern(count=3, spacing=15)
+        with pytest.raises(ForgeError, match="before its terminal pattern"):
+            if operation == "move":
+                part.move(x=5)
+            else:
+                part.copy()
+        assert tuple(roots.values()) == (part, row)

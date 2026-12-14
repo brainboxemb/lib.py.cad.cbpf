@@ -1214,6 +1214,7 @@ def _relative_place(
             "Child datum must belong to the receiving occurrence.",
             "model_definition",
         )
+    _require_before_pattern(receiver.to_ir(), "Place")
     action = resolve_relative(relative, ordered_occurrence_roots(active_owner_roots()))
     register_placement(receiver, action)
 
@@ -1262,6 +1263,7 @@ def _copy_occurrence(
             "model_definition",
         )
     require_copy_source(source)
+    _require_before_pattern(intent, "Copy")
     result = Occurrence(intent, name)
     register(result)
     return result
@@ -1290,5 +1292,21 @@ def _place(
             )
         vector = Vector(*rotation)
         orientation = (vector.x, vector.y, vector.z)
-    action = PlacementIR(target.to_ir(), operation, (x, y, z), orientation)
+    intent = target.to_ir()
+    _require_before_pattern(intent, "Place")
+    action = PlacementIR(intent, operation, (x, y, z), orientation)
     register_placement(target, action)
+
+
+def _require_before_pattern(
+    source: ComponentIR | OccurrenceIR, operation: str
+) -> None:
+    if any(
+        isinstance(root, OccurrencePattern) and root.to_ir().source is source
+        for root in active_owner_roots(required=False)
+    ):
+        raise ForgeError(
+            "INVALID_OCCURRENCE_PATTERN",
+            f"{operation} the source before its terminal pattern.",
+            "model_definition",
+        )
