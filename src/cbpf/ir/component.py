@@ -633,7 +633,9 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
         for dependency in material_dependencies(node):
             mark(dependency, members)
 
-    def visit(node: ShapeIR, *, root: bool = False, scale_allowed: bool = False) -> None:
+    def visit(
+        node: ShapeIR, *, root: bool = False, scale_allowed: bool = False
+    ) -> None:
         if isinstance(node.geometry, ScaleIR) and not scale_allowed:
             raise ForgeError(
                 "INVALID_SCALE",
@@ -660,9 +662,8 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
         for dependency in material_dependencies(node):
             visit(
                 dependency,
-                scale_allowed=scale_allowed and isinstance(
-                    node.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR)
-                ),
+                scale_allowed=scale_allowed
+                and isinstance(node.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR)),
             )
 
     def walk(roots: tuple[OwnerObject, ...]) -> None:
