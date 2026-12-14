@@ -40,13 +40,13 @@ def test_curved_scale_saved_replay(
         size, x, f = (values[key] for key in ("size_mm", "position_mm", "factor_n"))
         if kind == "cylinder":
             half = (size / 2, size / 2, 4)
-            volume = math.pi * (size / 2)**2 * 8
+            volume = math.pi * (size / 2) ** 2 * 8
         elif kind == "sphere":
             half = (size, size, size)
             volume = 4 * math.pi * size**3 / 3
         elif kind == "frustum":
             half = (size / 2, size / 2, 4)
-            volume = math.pi * 8 * ((size / 2)**2 + size / 2 + 1) / 3
+            volume = math.pi * 8 * ((size / 2) ** 2 + size / 2 + 1) / 3
         else:
             half = (size + 1.5, size + 1.5, 1.5)
             volume = 2 * math.pi**2 * size * 1.5**2
