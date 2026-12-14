@@ -2066,3 +2066,44 @@ sibling selection on the pinned runtime. Require a single shared
 definition, exact source row, unaffected sibling and sentinel,
 editable count/pitch/height, surviving IDs and save/reopen. Retain
 any later-placement failure. This does not select a public syntax.
+
+
+### Exact source placement boundary
+
+Research #1026 at `bc6363d0273eb337037917e5a13c8ebb9a65fbb1`,
+[run 49235465408](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49235465408)
+passed two of three cases. Static checks also passed. The first
+formatting-only run was corrected without changing the assertions.
+
+| Direct SolidCraft source | Initial geometry | Editable saved feature |
+| --- | --- | --- |
+| Component definition name | Correct | Pass |
+| Exact first root occurrence path | Correct | Pass |
+| Exact later linked sibling path | Correct | Fail: no feature |
+
+The two positive cases preserve the one shared definition, its single
+owned body, exact original and independent sibling placements, the
+root sentinel and surviving occurrence IDs. Count changes from two
+to four, one and two, pitch from 15 to 18 mm and shared height from
+4 to 6 mm are verified after saved reopening at each edit.
+
+The later sibling case creates the correct initial additional
+placement but returns only an occurrence ID and a warning that
+the copies are placed once as free placements, with no timeline
+feature, no requested name and no following source movement.
+The research assertion requiring a real feature fails before
+saved edits; retain it unchanged. An independent fallback control
+has been prepared to measure what edits actually persist.
+
+Proposed future first occurrence-pattern scope: exact first
+root-level occurrence of one definition, one rectangular direction,
+original-inclusive count and editable pitch, no nested active
+placement or joint. Distinguish a pattern-produced occurrence set
+from a definition and from an independent free occurrence. Verify
+the feature identity, active membership and original/source
+identity, rather than relying on the initial returned list of copies.
+Do not silently substitute free placements for a requested saved
+pattern, or claim that arbitrary occurrence paths are supported.
+This is a research-supported scope proposal, not implementation
+authorization. Cross-owner copy and independent clone remain later
+P3d obligations.
