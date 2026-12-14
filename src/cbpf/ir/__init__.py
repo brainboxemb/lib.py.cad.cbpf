@@ -26,6 +26,7 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     HoleIR,
     ShapeIR,
+    ScaleIR,
     ShellIR,
     SplitIR,
 )
@@ -73,6 +74,7 @@ __all__ = [
     "RevolveIR",
     "ShapeIR",
     "ShellIR",
+    "ScaleIR",
     "SplitIR",
     "SketchIR",
     "SphereIR",
