@@ -174,3 +174,65 @@ verifications:
     method: Replace only the spacer construction of the pinned BusPrint base with two ordinary cylinder pattern tools. Reuse the independent S160 geometric oracle and preserve the original applied-spacer test separately.
     criteria:
       - Two cylinder joins and four distinct feature patterns leave the same closed base, six through bores, appearance, volume and bounds at PCB lengths 64 and 68 mm and after reopening.
+  - id: VER-SHAPE-JOINT-CUT-INTENT
+    verifies: [SPEC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: unit.frontend
+    method: Construct a joint cut with reverse-authored target order, independent witness and equal-valued distinct targets.
+    criteria:
+      - Retain the exact ordered target and tool identities, consume only selected roots, and discover the cutting parameter.
+      - Equal geometry authored separately retains distinct target identities.
+  - id: VER-SHAPE-JOINT-CUT-REJECTION
+    verifies: [SPEC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: unit.frontend
+    method: Attempt invalid selections, stale roots, cross-owner and shared dependencies, metadata, named capture and scalar continuation.
+    criteria:
+      - Reject the invalid operation without changing collected roots, existing metadata or named feature capture.
+      - Reject scalar use of a terminal result without choosing a body or changing its intent.
+  - id: VER-SHAPE-JOINT-CUT-IR
+    verifies: [SPEC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Construct the neutral joint operation directly and inspect exact ordered dependencies and references.
+    criteria:
+      - Preserve all target and tool identities, parameters and neutral serialization without a privileged receiver or scalar datum.
+      - Reject repeated operands or independent reuse of consumed material dependencies.
+  - id: VER-SC-SHAPE-JOINT-CUT-PLAN
+    verifies: [SPEC-SHAPE-JOINT-CUT, BKS-SC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Translate neutral fixed participants and bind an independent witness and actual ordered target names.
+    criteria:
+      - Plan a single finite cut with exact fixed indices and the ordinary sketch dependency, no scalar target or temporary tool.
+      - The same terminal result demand applies inside a component.
+  - id: VER-SC-SHAPE-JOINT-CUT-SCOPE
+    verifies: [BKS-SC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Plan unsupported target histories, cutter variants and scalar continuation.
+    criteria:
+      - Reject the unsupported operation during translation without changing authored neutral serialization.
+  - id: VER-SC-SHAPE-JOINT-CUT-EFFECT
+    verifies: [BKS-SC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Validate synthetic exact cut responses including removed, unchanged and created bodies, foreign effects and invalid definition membership.
+    criteria:
+      - Preserve ordered surviving and created members, unrelated material and historical features; consume both exact old results.
+      - Refuse malformed inventory and unexpected effects or owner changes, including empty definitions.
+  - id: VER-SC-SHAPE-JOINT-CUT-REPLAY
+    verifies: [BKS-SC-SHAPE-JOINT-CUT]
+    owner: integration.backend.solidcraft
+    method: Execute neutral fixed cuts and measure geometry and saved dimension, depth and placement edits across root and component ownership.
+    criteria:
+      - Measure independent expected volumes, bounds and selected membership after edits and reopening; preserve unaffected bodies and the exact operation identity.
+      - Verify the applicable split, removal, restoration, initially missed material, mixed primitives, profile and owner controls in their separate cases.
+  - id: VER-SHAPE-JOINT-CUT-SOURCE
+    verifies: [SPEC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: integration.source
+    method: Compile public joint-cut models from memory and file with implicit, explicit and linked roots; reject a stale operand.
+    criteria:
+      - Preserve the selected owner, root order, exact target order and both editable parameters in equivalent neutral models.
+      - A rejected source reports the original error and the next model has fresh root collection.
+  - id: VER-SHAPE-JOINT-CUT-AUTHORING
+    verifies: [SPEC-SHAPE-JOINT-CUT, BKS-SC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: integration.forge
+    method: Execute the public joint cut over two 5 by 5 mm blocks at X -10 and 10 mm, with a 2 mm cube witness, at root and in a linked component. Edit positive depth d and height h and reopen.
+    criteria:
+      - For d less than h, each block has volume 25(h-d) mm³ and Z bounds from d to h; for d at least h the selected material is empty. The witness stays at 8 mm³.
+      - Preserve the exact cut binding, selected owner, occurrence poses, feature identity, restored material and neutral serialization across saved edits.

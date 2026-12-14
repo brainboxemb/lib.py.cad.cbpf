@@ -17,6 +17,7 @@ api:
   - transformations.attach
   - booleans.union
   - booleans.cut
+  - booleans.joint_cut
   - booleans.intersect
   - geometry.reference
 specifications:
@@ -110,3 +111,14 @@ specifications:
       Support the default XY start grid, without reversal or omission,
       connected join and a single remaining cut solid. Count includes the
       original and remains editable at count one.
+  - id: SPEC-SHAPE-JOINT-CUT
+    title: Cut several separate shapes with one tool
+    statement: >-
+      Select at least two distinct current shapes and one distinct tool in
+      the same owner, with exclusive material dependencies. Remove the
+      tool's overlapping material from every selected shape, preserving
+      the authored order and without joining them or affecting unselected
+      material. Replace the selected roots and tool atomically. Preserve
+      a terminal material result even when no body or only one body
+      remains. Do not select an arbitrary single-body datum or permit
+      further geometry, annotation or configuration on this result.
