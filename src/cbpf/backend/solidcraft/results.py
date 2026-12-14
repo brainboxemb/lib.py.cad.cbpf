@@ -34,6 +34,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetRuleCommand,
 )
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
+from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -95,6 +96,35 @@ def validate_transition(
             type(native_owner) is not int or native_owner <= 0
         ):
             raise _invalid("Invalid fixed participant component owner.")
+        _verify_fixed_owner_transition(
+            0 if native_owner is None else native_owner,
+            live,
+            completed,
+            transition,
+            fixed_owner_before,
+            fixed_owner_after,
+        )
+        return transition
+    if isinstance(command, SplitCommand):
+        if (
+            target is None
+            or command.body_name != target
+            or tool is not None
+            or expected_name is not None
+            or dependent is not None
+            or named_feature
+            or join_required
+            or sheet_history
+            or expected_new_bodies != 1
+            or fixed_owner_before is None
+            or fixed_owner_after is None
+        ):
+            raise _invalid("Invalid material partition scope.")
+        if native_owner is not None and (
+            type(native_owner) is not int or native_owner <= 0
+        ):
+            raise _invalid("Invalid partition component owner.")
+        transition = _split_transition(response, target, live, completed)
         _verify_fixed_owner_transition(
             0 if native_owner is None else native_owner,
             live,
@@ -570,6 +600,26 @@ def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
             raise _invalid("Invalid native sheet rule inventory.")
         names.add(name.casefold())
     return names
+
+
+def _split_transition(
+    response: dict[str, Any], target: str, live: Set[str], completed: Set[str]
+) -> ValidatedTransition:
+    """Require one retained source and every additional partition identity."""
+    observed = normalize_response(response)
+    created = set(observed.created)
+    if (
+        target not in live
+        or live & completed
+        or not created
+        or created.intersection(live | completed)
+        or set(observed.changed) != {target}
+        or observed.removed
+        or set(observed.bodies) != (live | completed) | created
+    ):
+        raise _invalid("Invalid material partition effects.")
+    identity = feature_identity(response, "Missing managed split feature identity.")
+    return ValidatedTransition((target, *observed.created), (target,), identity, None)
 
 
 def _fixed_participant_cut(

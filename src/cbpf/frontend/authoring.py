@@ -118,7 +118,9 @@ def active_owner_roots(*, required: bool = True) -> tuple[object, ...]:
     return tuple(scope.roots.values())
 
 
-def require_joint_cut_roots(*operands: object) -> tuple[object, ...]:
+def require_material_roots(
+    *operands: object, operation: str, code: str
+) -> tuple[object, ...]:
     """Require exact current operands and return the other active roots."""
     require_application(*operands)
     scope = _SCOPE.get()
@@ -126,8 +128,8 @@ def require_joint_cut_roots(*operands: object) -> tuple[object, ...]:
         return ()
     if any(scope.roots.get(id(obj)) is not obj for obj in operands):
         raise ForgeError(
-            "INVALID_BOOLEAN",
-            "Joint cut requires current body roots in the active owner.",
+            code,
+            f"{operation} requires current body roots in the active owner.",
             "model_definition",
         )
     consumed = {id(obj) for obj in operands}

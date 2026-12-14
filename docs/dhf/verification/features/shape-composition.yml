@@ -261,3 +261,52 @@ verifications:
     method: Plan a separate sketch extrusion referencing a face of a consumed joint operand.
     criteria:
       - Refuse the unresolved external dependency before any CAD commands.
+  - id: VER-SHAPE-PLANE-PARTITION-INTENT
+    verifies: [SPEC-SHAPE-PLANE-PARTITION, transformations.split]
+    owner: unit.frontend
+    method: Author an exact partition with an unrelated root and an editable plane.
+    criteria:
+      - Consume only the exact source and preserve the plane and its parameter unit.
+  - id: VER-SHAPE-PLANE-PARTITION-REJECTION
+    verifies: [SPEC-SHAPE-PLANE-PARTITION]
+    owner: unit.frontend
+    method: Attempt stale and cross-owner sources, invalid planes and scalar continuation.
+    criteria:
+      - Refuse invalid intent without changing authored roots or selecting one result member.
+  - id: VER-SC-SHAPE-PLANE-PARTITION-PLAN
+    verifies: [BKS-SC-SHAPE-PLANE-PARTITION]
+    owner: unit.backend
+    method: Translate neutral stock and witness with a standard plane.
+    criteria:
+      - Emit one exact managed partition command with a terminal complete result.
+  - id: VER-SHAPE-PLANE-PARTITION-UNSUPPORTED-BACKEND
+    verifies: [SPEC-SHAPE-PLANE-PARTITION]
+    owner: unit.backend
+    method: Plan the same neutral partition with MitCAD.
+    criteria:
+      - Refuse unsupported lowering without altering neutral serialization.
+  - id: VER-SC-SHAPE-PLANE-PARTITION-EFFECT
+    verifies: [BKS-SC-SHAPE-PLANE-PARTITION]
+    owner: unit.backend
+    method: Validate retained and created identities, malformed effects and foreign membership.
+    criteria:
+      - Preserve all observed pieces and exact feature identity; reject unexpected effects.
+  - id: VER-SC-SHAPE-PLANE-PARTITION-REPLAY
+    verifies: [BKS-SC-SHAPE-PLANE-PARTITION]
+    owner: integration.backend.solidcraft
+    method: Execute a neutral 20 by 8 by h mm box and split at X x; edit h and x and reopen.
+    criteria:
+      - Volumes are 8hx and 8h(20-x) mm³, with exact bounds, unchanged witness and feature identity.
+  - id: VER-SHAPE-PLANE-PARTITION-EXAMPLE
+    verifies: [SPEC-SHAPE-PLANE-PARTITION, BKS-SC-SHAPE-PLANE-PARTITION, transformations.split]
+    owner: integration.forge
+    method: Execute the exact documented public example and retain measured evidence.
+    criteria:
+      - Two closed 480 mm³ bodies occupy the expected adjacent bounds, with one managed split.
+  - id: VER-SHAPE-PLANE-PARTITION-SOURCE
+    verifies: [SPEC-SHAPE-PLANE-PARTITION, transformations.split]
+    owner: integration.source
+    method: Compile equivalent file and memory sources, select a complete result, and compile a linked component and an invalid stale source.
+    criteria:
+      - Preserve exact neutral intent, parameter units, selected roots and shared definition ownership.
+      - Reject consumed source reuse and keep the next compilation independent.

@@ -24,6 +24,7 @@ class Relation(str, Enum):
     PATTERN = "pattern"
     COPY = "copy"
     MIRROR = "mirror"
+    PARTITION = "partition"
     ATTACH = "attach"
     ALIGN = "align"
 

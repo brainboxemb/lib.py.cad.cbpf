@@ -49,6 +49,26 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0165] - 2026-12-14
+
+### Public API and behavior
+
+- **Added:** `Shape.split(plane)` authors a complete material partition
+  using a standard or transformed owner-local plane. The source is consumed
+  and all resulting solids are retained.
+
+  ```python
+  from cbpf import Anchor, Box, Plane
+
+  model = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ)
+  ```
+
+### Known limitations
+
+- The result is terminal. Side selectors, keep modes, subsequent
+  scalar geometry, arbitrary histories and MitCAD execution are not
+  supported by this first implementation.
+
 ## [Step 0164] - 2026-12-14
 
 ### Public API and behavior

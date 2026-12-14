@@ -88,6 +88,7 @@ __all__ = [
     "BodyRotateIR",
     "BooleanIR",
     "JointCutIR",
+    "SplitIR",
     "CounterboreIR",
     "CountersinkIR",
     "Depth",
@@ -127,6 +128,7 @@ class ShapeIR:
         | SheetPerforateIR
         | BooleanIR
         | JointCutIR
+        | SplitIR
         | BodyMoveIR
         | BodyMirrorIR
         | FeatureMirrorIR
@@ -169,6 +171,7 @@ class ShapeIR:
                 SheetPerforateIR,
                 BooleanIR,
                 JointCutIR,
+                SplitIR,
                 BodyMoveIR,
                 BodyMirrorIR,
                 FeatureMirrorIR,
@@ -188,6 +191,16 @@ class ShapeIR:
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
+        if isinstance(self.geometry, SplitIR) and (
+            self.name is not None
+            or self.feature_name is not None
+            or self.operation_name is not None
+            or self.material is not None
+            or self.appearance is not None
+            or self.feature_suppressed
+            or self.position != (0, 0, 0)
+        ):
+            raise _split_result_reference()
         object.__setattr__(self, "name", body_label(self.name))
         if self.material is not None and not isinstance(self.material, MaterialIR):
             raise ForgeError(
@@ -237,6 +250,7 @@ class ShapeIR:
                 (
                     BooleanIR,
                     JointCutIR,
+                    SplitIR,
                     BodyMoveIR,
                     BodyMirrorIR,
                     FeatureMirrorIR,
@@ -412,6 +426,8 @@ class ShapeIR:
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
+        if isinstance(self.geometry, SplitIR):
+            raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
             raise _joint_result_reference()
         offset = scalar_coordinates(x, y, z)
@@ -461,6 +477,8 @@ class ShapeIR:
 
     def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
+        if isinstance(self.geometry, SplitIR):
+            raise _split_result_reference()
         angles = scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             return self
@@ -474,6 +492,8 @@ class ShapeIR:
         anchor: Anchor | str | None = None,
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
+        if isinstance(self.geometry, SplitIR):
+            raise _split_result_reference()
         authored = scalar_coordinates(x, y, z)
         primitive = self
         while isinstance(primitive.geometry, BodyMoveIR):
@@ -522,6 +542,8 @@ class ShapeIR:
     def origin_coordinates(self) -> ScalarXYZ:
         """Preserve the authored origin through ordered symbolic body moves."""
         geometry = self.geometry
+        if isinstance(geometry, SplitIR):
+            raise _split_result_reference()
         if isinstance(geometry, JointCutIR):
             raise _joint_result_reference()
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
@@ -532,6 +554,8 @@ class ShapeIR:
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
+        if isinstance(self.geometry, SplitIR):
+            raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
             raise _joint_result_reference()
         if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
@@ -596,6 +620,8 @@ class ShapeIR:
     def orientation_frame(self) -> Frame:
         """Resolve orientation without evaluating symbolic lengths or position."""
         geometry = self.geometry
+        if isinstance(geometry, SplitIR):
+            raise _split_result_reference()
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.orientation_frame()
         if isinstance(
@@ -768,6 +794,43 @@ class JointCutIR:
             "type": "joint_cut",
             "targets": [target.to_dict() for target in self.targets],
             "tool": self.tool.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
+class SplitIR:
+    """Partition one exact authored material source by an oriented owner-local plane."""
+
+    source: ShapeIR
+    plane: Plane | ConstructionPlaneIR
+
+    def __post_init__(self) -> None:
+        """Validate neutral intent without assigning a body count or engine identity."""
+        if not isinstance(self.source, ShapeIR) or not isinstance(
+            self.plane, (Plane, ConstructionPlaneIR)
+        ):
+            raise ForgeError(
+                "INVALID_SPLIT", "Expected a shape and plane.", "model_definition"
+            )
+        if isinstance(self.source.geometry, (JointCutIR, SplitIR)):
+            raise _split_result_reference()
+
+    def lineage(self) -> Lineage:
+        """Expose a material dependency, not a continuing scalar receiver."""
+        return Lineage(
+            self.source, relation=Relation.PARTITION, continuity=Continuity.BOUNDARY
+        )
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the complete partition intent and editable plane."""
+        return {
+            "type": "split",
+            "source": self.source.to_dict(),
+            "plane": (
+                self.plane.value
+                if isinstance(self.plane, Plane)
+                else self.plane.to_dict()
+            ),
         }
 
 
@@ -1295,6 +1358,8 @@ class Face:
                 "Expected a Shape and a cardinal Faces or shell-relative value.",
                 "model_definition",
             )
+        if isinstance(self.owner.geometry, SplitIR):
+            raise _split_result_reference()
         if isinstance(self.owner.geometry, JointCutIR):
             raise _joint_result_reference()
 
@@ -1323,6 +1388,8 @@ class Reference:
                 "Expected a named object datum.",
                 "model_definition",
             )
+        if isinstance(self.owner.geometry, SplitIR):
+            raise _split_result_reference()
         if isinstance(self.owner.geometry, JointCutIR):
             raise _joint_result_reference()
 
@@ -2030,5 +2097,13 @@ def _joint_result_reference() -> ForgeError:
     return ForgeError(
         "UNSUPPORTED_REFERENCE",
         "A joint material result has no single body datum.",
+        "model_definition",
+    )
+
+
+def _split_result_reference() -> ForgeError:
+    return ForgeError(
+        "INVALID_SPLIT",
+        "Split material result is terminal and has no single body datum.",
         "model_definition",
     )
