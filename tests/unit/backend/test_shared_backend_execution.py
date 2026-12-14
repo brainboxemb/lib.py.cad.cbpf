@@ -131,6 +131,7 @@ def test_independent_copy_preserves_both_current_roots():
     assert execution.feature(0) == "Original"
     assert execution.final((0, 1)) == ("A", "B")
 
+
 def test_complete_result_transfer_and_partial_loss():
     """Given: A multi-body result and an independent root.
     When: Transfer the full set and then consume one member.
