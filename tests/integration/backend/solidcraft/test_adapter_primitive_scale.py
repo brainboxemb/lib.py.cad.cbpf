@@ -13,7 +13,9 @@ from cbpf.shared.geometry import Axis, Vector
 
 @pytest.mark.parametrize("kind", ["cylinder", "sphere", "frustum", "torus"])
 @pytest.mark.parametrize("uniform", [True, False])
-@pytest.mark.verifies("VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY", id="TEST-PRIMITIVE-SCALE-REPLAY")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY", id="TEST-PRIMITIVE-SCALE-REPLAY"
+)
 def test_curved_scale_saved_replay(
     kind, uniform, native_case, native_session, native_query
 ):
@@ -37,7 +39,9 @@ def test_curved_scale_saved_replay(
     values = {"size_mm": 6, "position_mm": 10, "factor_n": 1.5}
     pivot = (2, -1, 1)
     factor = ParameterIR("factor_n", LiteralIR(1.5), "")
-    scaled = ShapeIR(ScaleIR(moved, factor if uniform else (factor, 0.5, 2), pivot), name="Stock")
+    scaled = ShapeIR(
+        ScaleIR(moved, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"
+    )
     model = ModelIR((witness, scaled))
 
     def verify(backend):
@@ -87,10 +91,14 @@ def test_curved_scale_saved_replay(
         assert set(result.created_bodies) == {"Stock", "Sentinel"}
         wire = [item.to_dict() for item in backend.last_commands]
         (args,) = [row["params"] for row in wire if row["command"] == "solid.scale"]
-        expected = {"factor": "factor_n"} if uniform else {"factors": ["factor_n", 0.5, 2]}
+        expected = (
+            {"factor": "factor_n"} if uniform else {"factors": ["factor_n", 0.5, 2]}
+        )
         assert args == {"bodies": ["Stock"], "origin": list(pivot), **expected}
         feature = result.created_features[-1]
-        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
         assert feature_name
         verify(backend)
         backend.save(design)
@@ -123,7 +131,9 @@ def test_curved_scale_saved_replay(
 
 @pytest.mark.parametrize("kind", ["cylinder", "sphere", "frustum", "torus"])
 @pytest.mark.parametrize("uniform", [True, False])
-@pytest.mark.verifies("VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY", id="TEST-PRIMITIVE-SCALE-ROTATED")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY", id="TEST-PRIMITIVE-SCALE-ROTATED"
+)
 def test_curved_scale_with_oblique_rotations(
     kind, uniform, native_case, native_session, native_query
 ):
@@ -156,7 +166,9 @@ def test_curved_scale_with_oblique_rotations(
     last = ParameterIR("last_deg", LiteralIR(-20), "deg")
     factor = ParameterIR("factor_n", LiteralIR(1.5), "")
     rotated = ShapeIR(BodyRotateIR(moved, (0, first, 0)), name="Stock")
-    scaled = ShapeIR(ScaleIR(rotated, factor if uniform else (factor, 0.5, 2), pivot), name="Stock")
+    scaled = ShapeIR(
+        ScaleIR(rotated, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"
+    )
     root = ShapeIR(BodyRotateIR(scaled, (0, 0, last)), name="Stock")
     model = ModelIR((witness, root))
 
@@ -230,15 +242,25 @@ def test_curved_scale_with_oblique_rotations(
         assert model.to_dict() == authored
         assert set(result.created_bodies) == {"Stock", "Sentinel"}
         wire = [item.to_dict() for item in backend.last_commands]
-        transforms = [row for row in wire if row["command"] in ("solid.scale", "solid.move")]
-        assert [row["command"] for row in transforms] == ["solid.move", "solid.move", "solid.scale", "solid.move"]
+        transforms = [
+            row for row in wire if row["command"] in ("solid.scale", "solid.move")
+        ]
+        assert [row["command"] for row in transforms] == [
+            "solid.move",
+            "solid.move",
+            "solid.scale",
+            "solid.move",
+        ]
         assert all(row["params"]["bodies"] == ["Stock"] for row in transforms)
         assert transforms[1]["params"]["angle"] == "first_deg"
         assert transforms[-1]["params"]["angle"] == "last_deg"
         assert "factor_n" in transforms[-1]["params"]["origin"][0]
         assert "position_mm" in transforms[-1]["params"]["origin"][0]
         features = [
-            (feature, native_query(backend, "timeline.inspect", {"feature": feature})["name"])
+            (
+                feature,
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"],
+            )
             for feature in result.created_features
         ]
         assert len(features) >= 3
@@ -275,7 +297,9 @@ def test_curved_scale_with_oblique_rotations(
 @pytest.mark.parametrize("kind", ["cylinder", "cone", "frustum"])
 @pytest.mark.parametrize("diagonal", [False, True])
 @pytest.mark.parametrize("uniform", [True, False])
-@pytest.mark.verifies("VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY", id="TEST-PRIMITIVE-SCALE-ANCHOR")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY", id="TEST-PRIMITIVE-SCALE-ANCHOR"
+)
 def test_oriented_primitive_scale_preserves_bounds_anchor(
     kind, diagonal, uniform, native_case, native_session, native_query
 ):
@@ -295,9 +319,7 @@ def test_oriented_primitive_scale_preserves_bounds_anchor(
         if kind == "cylinder"
         else ConeIR(size, height, 0 if kind == "cone" else 2, axis)
     )
-    source = ShapeIR(
-        geometry, position=(0, 3, 0), anchor="back_top_left", name="Stock"
-    )
+    source = ShapeIR(geometry, position=(0, 3, 0), anchor="back_top_left", name="Stock")
     moved = ShapeIR(BodyMoveIR(source, (position, 0, 0)), name="Stock")
     pivot = (2, -1, 1)
     result_shape = ShapeIR(
@@ -306,7 +328,11 @@ def test_oriented_primitive_scale_preserves_bounds_anchor(
     witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     model = ModelIR((witness, result_shape))
     values = {"size_mm": 6, "height_mm": 8, "position_mm": 10, "factor_n": 1.5}
-    unit = (1 / math.sqrt(14), -2 / math.sqrt(14), 3 / math.sqrt(14)) if diagonal else (1, 0, 0)
+    unit = (
+        (1 / math.sqrt(14), -2 / math.sqrt(14), 3 / math.sqrt(14))
+        if diagonal
+        else (1, 0, 0)
+    )
 
     def verify(backend):
         d, h, x, f = (
@@ -353,10 +379,14 @@ def test_oriented_primitive_scale_preserves_bounds_anchor(
         assert set(result.created_bodies) == {"Stock", "Sentinel"}
         wire = [item.to_dict() for item in backend.last_commands]
         (args,) = [row["params"] for row in wire if row["command"] == "solid.scale"]
-        expected = {"factor": "factor_n"} if uniform else {"factors": ["factor_n", 0.5, 2]}
+        expected = (
+            {"factor": "factor_n"} if uniform else {"factors": ["factor_n", 0.5, 2]}
+        )
         assert args == {"bodies": ["Stock"], "origin": list(pivot), **expected}
         feature = result.created_features[-1]
-        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
         assert feature_name
         verify(backend)
         backend.save(design)
