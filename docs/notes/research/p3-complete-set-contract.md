@@ -238,3 +238,18 @@ replay with symbolic outer quantities. Keep the unsupported axis,
 reversal and scalar guards and all earlier geometry tests.
 No neutral IR, new signature, new framework or consumer code.
 First rerun the source checks and 13 measured focused cases.
+
+## Formal acceptance candidate
+
+Focused run 49252053832 on `8782557a1da72af4ead072268c6201f7b482f35f`
+passed 1904 unit, 479 source integration, seven architecture and all
+13 selected measured SolidCraft cases, including the new symbolic
+outer count and signed extent via both neutral and public authoring.
+The existing source/feature distinction and exact producer binding
+are verified through saved edits. The only production change from
+the previous full-green draft is removal of the two experimental
+quantity predicates in the SolidCraft translator. Restore the
+inherited build request and submit the bounded candidate to the
+normal full Ready gate. No new milestone, owner merge request or
+broader member/Boolean/transform contract is implied. Issue #1030
+tracks the separate persistent logical member selection limitation.
