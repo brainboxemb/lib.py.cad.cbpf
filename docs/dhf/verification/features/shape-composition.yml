@@ -400,3 +400,27 @@ verifications:
     method: Compile equivalent file and memory source with inferred parameters.
     criteria:
       - Identical neutral serialization, correct units and exact transformed authored origin.
+  - id: VER-SC-SHAPE-PRIMITIVE-SCALE-PLAN
+    verifies: [BKS-SC-SHAPE-PRIMITIVE-SCALE]
+    owner: unit.backend
+    method: Plan all five supported primitive sources.
+    criteria:
+      - Preserve the primitive and exact scalar scale operation.
+  - id: VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY
+    verifies: [BKS-SC-SHAPE-PRIMITIVE-SCALE]
+    owner: integration.backend.solidcraft
+    method: Execute direct and rotated curved primitive scale and oriented anchored axial primitives with saved edits.
+    criteria:
+      - Analytic affine support bounds, determinant volume, unchanged witness and managed feature identity.
+  - id: VER-SHAPE-PRIMITIVE-SCALE-EXAMPLE
+    verifies: [SPEC-SHAPE-PRIMITIVE-SCALE, BKS-SC-SHAPE-PRIMITIVE-SCALE, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented scaled sphere.
+    criteria:
+      - Closed ellipsoid of dimensions 24 by 6 by 12 mm and volume 288 pi mm³.
+  - id: VER-SHAPE-PRIMITIVE-SCALE-SOURCE
+    verifies: [SPEC-SHAPE-PRIMITIVE-SCALE, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory sources with symbolic sphere radius and factor.
+    criteria:
+      - Exact neutral primitive and scale serialization, independent length and unitless roles.

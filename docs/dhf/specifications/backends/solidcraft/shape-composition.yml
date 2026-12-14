@@ -114,3 +114,12 @@ specifications:
       observed body and owner and preserve the derived rotation pivot
       expression. Do not approximate anisotropic geometry with a rigid
       orientation frame. Refuse unverified consumers before execution.
+  - id: BKS-SC-SHAPE-PRIMITIVE-SCALE
+    title: Execute analytic primitive rooted affine transformations
+    realizes: [SPEC-SHAPE-PRIMITIVE-SCALE]
+    statement: >-
+      Accept the five stable analytic primitive classes and their ordered
+      Scale, Move and Rotate histories through the existing scalar
+      receiver and exact owner validation. Retain the affine authored
+      origin, independent bodies and managed feature identity on saved
+      edits. Reject unsupported source histories before execution.

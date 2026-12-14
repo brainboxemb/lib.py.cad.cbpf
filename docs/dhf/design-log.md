@@ -1,4 +1,13 @@
-# Step0167 — Ordered scalar Scale and rigid transformation composition (Candidate)
+# Step0168 — Scale of stable analytic primitives (Candidate)
+
+[Change 0437](changes/0437-primitive-scale.md), #1062.
+Extend the existing exact scalar receiver guard to Box, Cylinder,
+Sphere, Cone and ring Torus with ordered Scale/Move/Rotate histories.
+No public signature, neutral IR or runtime change. Research #1059
+run 49369001357 passed sixteen curved affine cases. Product replay,
+oriented bounds anchors and full qualification pending.
+
+# Step0167 — Ordered scalar Scale and rigid transformation composition (Accepted)
 
 [Change 0436](changes/0436-scale-transform-composition.md), #1053.
 S166 permanent and archive verified. Existing public signatures;
@@ -7,7 +16,10 @@ and explicit derived length-by-factor operand roles. Preserve exact
 material identity and operation order; no rigid frame approximation,
 other geometry consumers, external datums, dynamic sets or runtime
 upgrade. Research #1051 run 49352460754 passed six affine replay cases.
-Product acceptance pending.
+Full Ready 49366584450 and permanent 49367910431 passed: 2182 unit,
+493 integration, 539 tooling, 7 architecture, 815 SolidCraft.
+Accepted DEV 3df9af31, evidence e9fdbc71, exact snapshot 9f9ccef8.
+[S167 review](history/reviews/step0167-scale-transform-composition.md).
 
 # Step0166 — Editable positive material scaling (Accepted)
 

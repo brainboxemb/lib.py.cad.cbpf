@@ -10,10 +10,10 @@ from cbpf.backend.solidcraft.results import (
     validate_transition,
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, CylinderIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ConeIR, CylinderIR, ModelIR, ShapeIR, SphereIR, TorusIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import ScaleIR
+from cbpf.ir.shape import BooleanIR, ScaleIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -56,13 +56,43 @@ def test_scale_adapter_rejects_numeric_limits(factor):
 
 @pytest.mark.verifies("VER-SC-SHAPE-SCALE-PLAN", id="TEST-SCALE-SOURCE-SCOPE")
 def test_scale_adapter_rejects_unverified_source():
-    """Given: A neutral cylindrical scale intent.
+    """Given: A neutral scale of a Boolean result.
     When: Plan with the first bounded adapter.
     Then: Explicitly refuse the unverified source history.
     """
-    result = ShapeIR(ScaleIR(ShapeIR(CylinderIR(4, 6)), 2))
-    with pytest.raises(ForgeError, match="stable unannotated box"):
+    source = ShapeIR(BooleanIR(ShapeIR(BoxIR(8, 8, 8)), ShapeIR(BoxIR(2, 2, 2)), "cut"))
+    result = ShapeIR(ScaleIR(source, 2))
+    with pytest.raises(ForgeError, match="stable unannotated analytic primitive"):
         ShapeTranslator().plan_model(ModelIR((result,)))
+
+
+@pytest.mark.parametrize(
+    "primitive",
+    [BoxIR(6, 4, 8), CylinderIR(6, 8), SphereIR(6), ConeIR(6, 8, 2), TorusIR(6, 1.5)],
+)
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-PRIMITIVE-SCALE-PLAN", id="TEST-PRIMITIVE-SCALE-PLAN"
+)
+def test_scale_preserves_analytic_source_operation(primitive):
+    """Given: One stable authored analytic primitive.
+    When: Plan an anisotropic scale about an offset point.
+    Then: Preserve the original primitive command and one managed scale.
+    """
+    source = ShapeIR(primitive, name="Stock")
+    authored = ShapeIR(ScaleIR(source, (2, 0.5, 1), (2, -1, 0)), name="Stock")
+    model = ModelIR((authored,))
+    original = model.to_dict()
+    commands, roots = ShapeTranslator().plan_model(model)
+    seed, scale = commands
+    assert roots == (1,)
+    assert seed.target is None and scale.target == 0
+    assert seed.command.to_dict()["command"] != "solid.scale"
+    assert isinstance(scale.command, ScaleCommand)
+    assert scale.command.bind("Stock", None).to_dict() == {
+        "command": "solid.scale",
+        "params": {"bodies": ["Stock"], "origin": [2, -1, 0], "factors": [2, 0.5, 1]},
+    }
+    assert model.to_dict() == original
 
 
 @pytest.mark.verifies("VER-SHAPE-SCALE-UNSUPPORTED-BACKEND", id="TEST-SCALE-MITCAD")
