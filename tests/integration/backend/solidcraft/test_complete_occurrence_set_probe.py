@@ -244,14 +244,15 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
 
 
 @pytest.mark.parametrize("selection", ["definition", "first"])
+@pytest.mark.parametrize("initial_count", [1, 2])
 def test_managed_occurrence_pattern_follows_editable_seed_pose(
-    selection, native_case, native_session, native_query
+    selection, initial_count, native_case, native_session, native_query
 ):
     """Given: A first root placement with editable X and a fixed sibling.
     When: Pattern the exact managed source and edit pose, count and pitch.
     Then: Every generated placement follows the source, not its sibling.
     """
-    output, command = native_case(f"occurrence_seed_pose_{selection}")
+    output, command = native_case(f"occurrence_seed_pose_{selection}_{initial_count}")
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(4), "mm")
     offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
@@ -269,7 +270,12 @@ def test_managed_occurrence_pattern_follows_editable_seed_pose(
             PlacementIR(sibling, "at", (0, 50, 0)),
         )
     )
-    values = {"height_mm": 4, "offset_mm": 20, "count_n": 2, "pitch_mm": 15}
+    values = {
+        "height_mm": 4,
+        "offset_mm": 20,
+        "count_n": initial_count,
+        "pitch_mm": 15,
+    }
     component = seed = other = feature = None
 
     def verify(backend):
@@ -318,6 +324,7 @@ def test_managed_occurrence_pattern_follows_editable_seed_pose(
             native_query(backend, "timeline.inspect", {"feature": feature})["name"]
             == "PoseRow"
         )
+        return set(occurrences)
 
     with native_session(output, command, role="build") as backend:
         result = backend.execute(model)
@@ -350,8 +357,10 @@ def test_managed_occurrence_pattern_follows_editable_seed_pose(
         )
         feature = reply.get("feature")
         assert type(feature) is int and feature >= 0, reply
-        assert len(reply["occurrences"]) == 1
-        verify(backend)
+        added = reply["occurrences"]
+        assert len(added) == len(set(added)) == initial_count - 1
+        assert not {seed, other} & set(added)
+        assert verify(backend) == {seed, other, *added}
         backend.save(design)
     with native_session(
         output, command, "reopen-session.json", role="verify"
