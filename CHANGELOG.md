@@ -49,6 +49,25 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0167] - 2026-12-14
+
+### Public API and behavior
+
+- **Changed:** Fixed-point `Shape.scale(...)` now composes with ordered
+  relative moves, rotations and additional scales on a stable box
+  history. Rotation uses the transformed authored origin and retains
+  scale and position parameter expressions.
+
+  ```python
+  from cbpf import Box
+
+  model = Box(6, 4, 8).move(x=10).scale(1.5).move(y=4).rotate(z=90)
+  ```
+
+  No public signature changes or model migration are required.
+  Other geometry consumers, associative pivots, external references
+  and dynamic material sets remain unsupported.
+
 ## [Step 0166] - 2026-12-14
 
 ### Public API and behavior
