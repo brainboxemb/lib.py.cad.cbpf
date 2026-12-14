@@ -298,7 +298,9 @@ def test_independent_assembly_clone_preserves_internal_sharing(
             verify(backend)
 
 
-def test_clone_reports_frozen_transferred_body(native_case, native_session, native_query):
+def test_clone_reports_frozen_transferred_body(
+    native_case, native_session, native_query
+):
     """Given: A body transferred into a component from an external feature.
     When: Clone the component and edit the original feature.
     Then: Report the frozen body and retain its independent geometric snapshot.
