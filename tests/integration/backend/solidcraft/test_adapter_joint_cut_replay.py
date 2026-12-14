@@ -7,6 +7,7 @@ import pytest
 from cbpf.ir import (
     BoxIR,
     Circle2DIR,
+    ComponentIR,
     CylinderIR,
     ExtrudeIR,
     ModelIR,
@@ -328,3 +329,127 @@ def test_joint_cut_mixed_primitive_families(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_joint_cut_three_participants_and_completed_owners(
+    native_case, native_session, native_query
+):
+    """Given: Three fixed targets between separate completed owner groups.
+    When: Apply one joint cut and restore a consumed body through saved edits.
+    Then: Preserve the unchanged participant and every unrelated owner.
+    """
+    output, command = native_case("joint_cut_three_participants")
+    design = output / "model.sc"
+
+    def box(name, x):
+        return ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
+
+    a, b, c = box("A", 0), box("B", 10), box("C", 20)
+    before, after = box("RootBefore", -20), box("RootAfter", 60)
+    first = ComponentIR("First", (box("LocalBefore", 30),))
+    second = ComponentIR("Second", (box("LocalAfter", 50),))
+    depth = ParameterIR("depth_mm", LiteralIR(10), "mm")
+    sketch = SketchIR(
+        "Cutters",
+        Plane.XY,
+        (
+            Rectangle2DIR(2, 2, (2.5, 2.5)),
+            Rectangle2DIR(7, 7, (12.5, 2.5)),
+            Rectangle2DIR(7, 7, (32.5, 2.5)),
+            Rectangle2DIR(7, 7, (-17.5, 2.5)),
+        ),
+    )
+    tool = ShapeIR(ExtrudeIR(sketch, depth))
+    root = ShapeIR(JointCutIR((c, b, a), tool))
+    model = ModelIR((before, first, root, second, after))
+    component_members = {}
+    feature = None
+    feature_name = None
+
+    def verify(backend, depth_mm):
+        measured = backend.measure()
+        bodies = {body.name: body for body in measured}
+        assert len(bodies) == len(measured)
+        for name, x in (
+            ("RootBefore", -20),
+            ("LocalBefore", 30),
+            ("LocalAfter", 50),
+            ("RootAfter", 60),
+            ("C", 20),
+        ):
+            body = bodies.pop(name)
+            assert body.closed and body.volume_mm3 == pytest.approx(250)
+            assert body.minimum == pytest.approx((x, 0, 0))
+            assert body.maximum == pytest.approx((x + 5, 5, 10))
+        a_body = bodies.pop("A")
+        assert a_body.closed
+        assert a_body.volume_mm3 == pytest.approx(250 - 4 * depth_mm)
+        assert a_body.minimum == pytest.approx((0, 0, 0))
+        assert a_body.maximum == pytest.approx((5, 5, 10))
+        if depth_mm < 10:
+            b_body = bodies.pop("B")
+            assert b_body.closed
+            assert b_body.volume_mm3 == pytest.approx(25 * (10 - depth_mm))
+            assert b_body.minimum == pytest.approx((10, 0, depth_mm))
+            assert b_body.maximum == pytest.approx((15, 5, 10))
+        assert not bodies
+        by_id = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert len(component_members) == 2
+        for identity, names in component_members.items():
+            assert set(by_id[identity]["bodies"]) == names
+        expected = {"RootBefore", "RootAfter", "A", "C"}
+        if depth_mm < 10:
+            expected.add("B")
+        assert set(by_id[0]["bodies"]) == expected
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == feature_name
+        )
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {body.name for body in backend.measure()}
+        component_members = {
+            item.component: set(item.bodies) for item in result.created_components
+        }
+        assert set(map(frozenset, component_members.values())) == {
+            frozenset({"LocalBefore"}),
+            frozenset({"LocalAfter"}),
+        }
+        (wire,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.extrude"
+        ]
+        assert wire["targets"] == ["C", "B", "A"]
+        assert wire["profiles"] == "all"
+        assert len(result.created_features) == len(set(result.created_features))
+        feature = result.created_features[-1]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
+        assert isinstance(feature_name, str) and feature_name
+        verify(backend, 10)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 10)
+        for value in (5, 10, 2, 10):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "depth_mm", "expression": value},
+            )
+            assert edit["errors"] == [], edit
+            verify(backend, value)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, value)
