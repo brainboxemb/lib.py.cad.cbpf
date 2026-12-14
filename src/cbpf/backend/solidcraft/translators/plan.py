@@ -83,6 +83,13 @@ class PlannedCommand:
     projection_sources: tuple[int, ...] = ()
 
     @property
+    def target_demand(self) -> Literal["single", "complete_set"]:
+        """Distinguish a scalar target from a complete result operand."""
+        if isinstance(self.command, PatternCommand) and self.command.complete_set:
+            return "complete_set"
+        return "single"
+
+    @property
     def result_role(
         self,
     ) -> Literal["single", "terminal_text", "terminal_pattern", "variable", "none"]:
@@ -90,7 +97,9 @@ class PlannedCommand:
         if self.extrusion is not None and self.extrusion.independent_text:
             return "terminal_text"
         command = self.command
-        if isinstance(command, PatternCommand) and not command.feature_sources:
+        if isinstance(command, PatternCommand) and (
+            command.complete_set or not command.feature_sources
+        ):
             return "terminal_pattern"
         if isinstance(command, RemoveCommand):
             return "none"
