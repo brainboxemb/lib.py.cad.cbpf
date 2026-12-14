@@ -100,8 +100,7 @@ def test_dogbone_blind_pocket_saved_edits(
                     "bodies": ["Plate"],
                     "clouds": False,
                     "rays": [
-                        {"origin": [x, y, 20], "dir": [0, 0, -1]}
-                        for x, y, _ in points
+                        {"origin": [x, y, 20], "dir": [0, 0, -1]} for x, y, _ in points
                     ],
                 },
             )
