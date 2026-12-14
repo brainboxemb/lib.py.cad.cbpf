@@ -67,7 +67,7 @@ from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.operations.history import material_dependencies
 from cbpf.ir.presentation import MaterialIR
-from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import add_scalar, scalar_value
 from cbpf.ir.shape import (
@@ -784,7 +784,7 @@ class ShapeTranslator:
         if isinstance(geometry, ScaleIR):
             if parent != (0, 0, 0) or not _stable_scale_source(geometry.source):
                 raise _copy_error(
-                    "Scale requires a stable unannotated box source in its owner frame."
+                    "Scale requires a stable unannotated analytic primitive in its owner frame."
                 )
             factors = (
                 geometry.factor
@@ -1378,7 +1378,7 @@ def _stable_split_source(shape: ShapeIR) -> bool:
 
 
 def _stable_scale_source(shape: ShapeIR) -> bool:
-    """Require a stable scalar box history, not an observed singleton."""
+    """Require a stable analytic primitive history, not an observed singleton."""
     while True:
         if (
             shape.material is not None
@@ -1392,4 +1392,4 @@ def _stable_scale_source(shape: ShapeIR) -> bool:
         if isinstance(geometry, (BodyMoveIR, BodyRotateIR, ScaleIR)):
             shape = geometry.source
             continue
-        return isinstance(geometry, BoxIR)
+        return type(geometry) in (BoxIR, CylinderIR, SphereIR, ConeIR, TorusIR)

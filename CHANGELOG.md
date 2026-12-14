@@ -49,6 +49,24 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0168] - 2026-12-14
+
+### Public API and behavior
+
+- **Changed:** Fixed-point `Shape.scale(...)` and the established ordered
+  scale, move and rotation chain accept Box, Cylinder, Sphere, Cone and
+  ring Torus sources. Primitive dimensions, anchors and axes remain
+  authored; the resulting geometry is transformed affinely.
+
+  ```python
+  from cbpf import Sphere
+
+  model = Sphere(6).scale((2, 0.5, 1))
+  ```
+
+  No public signature change is required. Associative pivots, arbitrary
+  source histories and downstream geometry remain unsupported.
+
 ## [Step 0167] - 2026-12-14
 
 ### Public API and behavior

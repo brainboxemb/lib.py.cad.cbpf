@@ -1,6 +1,7 @@
 """Execute the documented public material scale example."""
 
 import json
+import math
 from dataclasses import asdict
 
 import pytest
@@ -81,6 +82,50 @@ def test_public_scale_composition_example(
             "solid.move",
         ]
         assert all(row["params"]["bodies"] == [body.name] for row in transforms)
+        assert model.to_dict() == authored
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    evidence = {
+        "ir.json": authored,
+        "execution.json": {**asdict(result), "status": "passed"},
+        "verification.json": {
+            "result": "passed",
+            "execution_id": result.execution_id,
+            "bodies": [asdict(body)],
+        },
+    }
+    for name, value in evidence.items():
+        (output / name).write_text(json.dumps(value, indent=2))
+
+
+@pytest.mark.verifies(
+    "VER-SHAPE-PRIMITIVE-SCALE-EXAMPLE", id="TEST-PRIMITIVE-SCALE-EXAMPLE"
+)
+def test_public_primitive_scale_example(native_case, forge_session, snapshot_examples):
+    """Given: A public sphere of radius 6 mm.
+    When: Scale XYZ by 2, 0.5 and 1.
+    Then: Measure the closed ellipsoid with unchanged volume.
+    """
+    output, command = native_case("material_primitive_scale")
+    folder = snapshot_examples / "material_primitive_scale"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        authored = json.loads((folder / "expected-ir.yml").read_text())
+        assert model.to_dict() == authored
+        result = forge.execute(model)
+        (body,) = backend.measure()
+        assert body.closed
+        assert body.minimum == pytest.approx((-12, -3, -6))
+        assert body.maximum == pytest.approx((12, 3, 6))
+        assert body.volume_mm3 == pytest.approx(288 * math.pi)
+        assert result.created_bodies == (body.name,)
+        wire = [item.to_dict() for item in backend.last_commands]
+        (args,) = [row["params"] for row in wire if row["command"] == "solid.scale"]
+        assert args == {
+            "bodies": [body.name],
+            "origin": [0, 0, 0],
+            "factors": [2, 0.5, 1],
+        }
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
