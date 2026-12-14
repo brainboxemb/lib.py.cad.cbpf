@@ -31,7 +31,7 @@ from cbpf.backend.solidcraft.pattern_sources import (
     symbolic_cylinder_join_chain,
 )
 from cbpf.backend.solidcraft.presentation import presentation_owners
-from cbpf.backend.solidcraft.translators.booleans import plan_boolean
+from cbpf.backend.solidcraft.translators.booleans import plan_boolean, plan_joint_cut
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from cbpf.backend.solidcraft.translators.modifiers import plan_modifier
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
@@ -83,6 +83,7 @@ from cbpf.ir.shape import (
     Face,
     FeatureMirrorIR,
     HoleIR,
+    JointCutIR,
     PlasticIR,
     Reference,
     ScalarXYZ,
@@ -211,10 +212,28 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Independent lettering requires an unannotated terminal result."
                 )
-            for dependency in (step.target, step.tool):
+            if step.fixed_targets and (
+                index not in roots
+                or (
+                    owner is not None
+                    and (owner.material is not None or owner.appearance is not None)
+                )
+                or model.configuration is not None
+                or switches
+            ):
+                raise _copy_error(
+                    "Joint cut requires an unconfigured, unannotated root result."
+                )
+            for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
                 source = commands[dependency]
+                if source.result_role == "terminal_joint":
+                    raise _copy_error("Joint material results are terminal.")
+                if dependency in step.fixed_targets and source.result_role != "single":
+                    raise _copy_error(
+                        "Fixed participants require stable scalar results."
+                    )
                 if source.result_role == "terminal_text":
                     raise _copy_error(
                         "Independent lettering is not a single-body operand."
@@ -285,10 +304,26 @@ class ShapeTranslator:
         return commands, tuple(roots)
 
     def validate_pattern_tool_uses(self, model: ModelIR) -> None:
-        """Audit exclusive authored use of material tools and complete sets."""
+        """Audit exclusive authored use of tools, complete sets and joint results."""
         paths: dict[int, int] = {}
         candidates: dict[int, tuple[ShapeIR, ...]] = {}
         complete_sets: dict[int, tuple[ShapeIR, ...]] = {}
+        joint_results: dict[int, tuple[ShapeIR, ...]] = {}
+
+        def joint_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
+            members: list[ShapeIR] = []
+            seen: set[int] = set()
+
+            def collect(current: ShapeIR) -> None:
+                if id(current) in seen:
+                    return
+                seen.add(id(current))
+                members.append(current)
+                for dependency in material_dependencies(current):
+                    collect(dependency)
+
+            collect(node)
+            return tuple(members)
 
         def visit(node: ShapeIR) -> None:
             key = id(node)
@@ -315,6 +350,8 @@ class ShapeTranslator:
                     and not prior.has_feature_source
                 ):
                     complete_sets[key] = (geometry.source, prior.source)
+            if isinstance(geometry, JointCutIR):
+                joint_results[key] = joint_dependencies(node)
             for dependency in material_dependencies(node):
                 visit(dependency)
 
@@ -326,7 +363,7 @@ class ShapeTranslator:
                     roots(obj.objects)
 
         roots(model.objects)
-        if not candidates and not complete_sets:
+        if not candidates and not complete_sets and not joint_results:
             return
         incoming: dict[int, int] = {}
         seen: set[int] = set()
@@ -362,6 +399,15 @@ class ShapeTranslator:
             ):
                 raise _copy_error(
                     "A complete-set producer and its seed require exclusive authored use."
+                )
+
+        for members in joint_results.values():
+            if any(
+                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
+                for node in members
+            ):
+                raise _copy_error(
+                    "Joint cut dependencies require exclusive authored use."
                 )
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
@@ -637,6 +683,14 @@ class ShapeTranslator:
                 )
             )
             return len(commands) - 1
+        if isinstance(geometry, JointCutIR):
+            return plan_joint_cut(
+                shape,
+                geometry,
+                parent,
+                _PlanContext(self, commands, copies),
+                self._extrude.translate,
+            )
         position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             return plan_pattern(
@@ -1106,6 +1160,7 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
 def _available(index: int, commands: list[PlannedCommand]) -> bool:
     return not any(
         step.tool == index
+        or index in step.fixed_targets
         or (
             step.target == index
             and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))

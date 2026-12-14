@@ -136,6 +136,13 @@ symbols:
   cbpf.backend.solidcraft.SolidCraftBackend:
     concept: execution.solidcraft-backend
     group: Backends
+  cbpf.cut:
+    concept: booleans.joint_cut
+    group: Boolean operations
+    example: examples/joint_cut/model.py
+    ir_evidence: ../examples/joint_cut/ir.json
+    execution_evidence: ../examples/joint_cut/execution.json
+    verification_evidence: ../examples/joint_cut/verification.json
   cbpf.frontend.bodies.shape.Shape:
     concept: modeling.boolean-join
     group: Boolean operations

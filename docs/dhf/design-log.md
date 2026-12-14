@@ -1,3 +1,24 @@
+# Step0163 — Multi-body material operations (Accepted)
+
+[Change 0432](changes/0432-joint-cut.md), #947, #1031.
+S162 permanent primary and exact immutable archive verified.
+Expose `cut(targets=(a, b), tool=cutter)` for exact current stable
+same-owner operands. Reuse Shape and neutral JointCutIR, one material
+ledger, ordinary extrusion planning and exact effect/owner validation.
+The terminal result may contain zero or several bodies, independent
+of initial cardinality. Stable Box/Z-axis Cylinder with supported
+relative moves and positive finite default XY rectangle/circle
+extrusion only; root or unannotated linked/nested definition.
+No individual selector, dynamic upstream participation, subsequent
+scalar operation or other-adapter execution. Binary subtraction
+unchanged; pinned production SCPF
+0baee90cba948910821673293c2c58b8c58673f5 retains its scalar Boolean
+contract, and no production parity is claimed for the new joint
+operation. No consumer migration. Draft 49289319877 passed 3885
+cases including the public example. Ready 49296490847 and permanent
+49297727975 passed; exact snapshot 2a335c7b8c2c7e0d6be45de9cece4884898912e9
+verified. [S163 review](history/reviews/step0163-joint-cut.md).
+
 # Step0162 — Material result architecture (Accepted)
 
 [Change 0431](changes/0431-material-result-architecture.md), #947.

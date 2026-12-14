@@ -116,6 +116,22 @@ def active_owner_roots() -> tuple[object, ...]:
     return tuple(scope.roots.values())
 
 
+def require_joint_cut_roots(*operands: object) -> tuple[object, ...]:
+    """Require exact current operands and return the other active roots."""
+    require_application(*operands)
+    scope = _SCOPE.get()
+    if scope is None:
+        return ()
+    if any(scope.roots.get(id(obj)) is not obj for obj in operands):
+        raise ForgeError(
+            "INVALID_BOOLEAN",
+            "Joint cut requires current body roots in the active owner.",
+            "model_definition",
+        )
+    consumed = {id(obj) for obj in operands}
+    return tuple(obj for key, obj in scope.roots.items() if key not in consumed)
+
+
 def register_placement(target: object, action: object) -> None:
     """Append an action targeting a completed root of this model."""
     scope = _SCOPE.get()

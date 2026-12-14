@@ -17,13 +17,17 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | Step | Scope | Status |
 | --- | --- | --- |
 | S162 | P3a/P3b — Material Result Architecture | Accepted; permanent evidence and exact archive verified |
-| S163 | P3c — Multi-body Material Operations | Next active step; approved bounded joint-cut candidate #1031 |
-| S164 | P3d — Component and Occurrence Ownership | Planned first reviewed product scope; research only |
+| S163 | P3c — Multi-body Material Operations | Accepted; permanent evidence and exact archive verified |
+| S164 | P3d — Component and Occurrence Ownership | Next; review bounded occurrence pattern contract before implementation |
 | S165 onward | Remaining architecture work | Allocate in reviewed dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
-defines the S162 acceptance sequence. S162 is closed. Activate S163 on #1031 after reconciling DEV and
-recording the approved scope and current-tree acceptance criteria. Preserve the earlier cylinder-grid work
+and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
+record the closed milestone. [Change 0432](../dhf/changes/0432-joint-cut.md)
+and the [S163 review](../dhf/history/reviews/step0163-joint-cut.md)
+record the closed joint-cut milestone. S164 is next; retain the bounded
+root occurrence pattern proposal and review its public authoring and
+ownership contract before product implementation. Preserve the earlier cylinder-grid work
 (Change 0430 / #1024) on its branch without an assigned step number.
 It may receive a new number when the general architecture permits it.
 No historical snapshot or tag is rewritten.
@@ -35,6 +39,13 @@ research may continue. P3b member identity and dynamic participation
 remain separate backend gaps. P2 public sketch authoring remains open.
 P4–P6 retain their approved order. Use consumer models as independent
 witnesses rather than the order of the library program.
+
+Maintainer wishlist 2026-12-14 13:07 UTC: retain Split, Scale and
+CNC dogbone/T-bone reliefs (#1034). Proposed architecture placement is
+P3e result partition/selection, P3f scale/complete-set transformations,
+and P5 machining feature/reference coverage. See #948 and #1036 for
+measured first split/scale feasibility. These are not new active steps
+or approved public signatures; preserve S163/S164 ordering.
 
 ## Completed compatibility work — Desktop Hole placement (#963)
 

@@ -42,6 +42,7 @@ from cbpf.frontend import (
     Up,
 )
 from cbpf.frontend.axis_line import AxisLine
+from cbpf.frontend.bodies.shape import cut
 from cbpf.frontend.components.component import (
     ChildReference,
     Occurrence,
@@ -184,6 +185,7 @@ __all__ = [
     "cadmath",
     "assembly",
     "component",
+    "cut",
     "feature",
     "half",
     "midpoint",
