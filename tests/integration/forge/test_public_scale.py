@@ -98,7 +98,9 @@ def test_public_scale_composition_example(
         (output / name).write_text(json.dumps(value, indent=2))
 
 
-@pytest.mark.verifies("VER-SHAPE-PRIMITIVE-SCALE-EXAMPLE", id="TEST-PRIMITIVE-SCALE-EXAMPLE")
+@pytest.mark.verifies(
+    "VER-SHAPE-PRIMITIVE-SCALE-EXAMPLE", id="TEST-PRIMITIVE-SCALE-EXAMPLE"
+)
 def test_public_primitive_scale_example(native_case, forge_session, snapshot_examples):
     """Given: A public sphere of radius 6 mm.
     When: Scale XYZ by 2, 0.5 and 1.
