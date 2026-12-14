@@ -6,6 +6,7 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
@@ -271,6 +272,117 @@ def test_rotate_before_scale_preserves_affine_geometry(
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY", id="TEST-SCALE-COMPOSITION-LINKED")
+def test_scale_transform_chain_shared_definition(native_case, native_session, native_query):
+    """Given: A shared definition containing a scale/move/rotate chain.
+    When: Edit local factors, angle and one occurrence's placement.
+    Then: Preserve the affine local geometry and both independent rigid poses.
+    """
+    output, command = native_case("scale_chain_linked")
+    design = output / "model.sc"
+    x = ParameterIR("position_mm", LiteralIR(10), "mm")
+    factor = ParameterIR("factor_n", LiteralIR(1.5), "")
+    angle = ParameterIR("angle_deg", LiteralIR(30), "deg")
+    pose = ParameterIR("pose_mm", LiteralIR(100), "mm")
+    stock = ShapeIR(BoxIR(6, 4, 8), position=(0, 3, 0), name="Stock")
+    moved = ShapeIR(BodyMoveIR(stock, (x, 0, 0)), name="Stock")
+    scaled = ShapeIR(ScaleIR(moved, (factor, 0.5, 2), (2, -1, 0)), name="Stock")
+    translated = ShapeIR(BodyMoveIR(scaled, (4, -2, 0)), name="Stock")
+    root = ShapeIR(BodyRotateIR(translated, (0, 0, angle)), name="Stock")
+    part = ComponentIR("Part", (root,))
+    linked = OccurrenceIR(part, "Linked", inherit_pose=False)
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    model = ModelIR(
+        (
+            witness,
+            part,
+            PlacementIR(part, "at", (pose, 10, 0), (0, 0, 90)),
+            linked,
+            PlacementIR(linked, "at", (200, 20, 0), (0, 0, -90)),
+        )
+    )
+    values = {"position_mm": 10, "factor_n": 1.5, "angle_deg": 30, "pose_mm": 100}
+
+    def verify(backend):
+        x, factor, angle, pose = (
+            values[key] for key in ("position_mm", "factor_n", "angle_deg", "pose_mm")
+        )
+        center = (6 + factor * (x - 2), -1, 0)
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        local = []
+        for px, py, pz in itertools.product((x - 3, x + 3), (1, 5), (-4, 4)):
+            sx, sy, sz = 6 + factor * (px - 2), -3 + 0.5 * (py + 1), 2 * pz
+            dx, dy = sx - center[0], sy - center[1]
+            local.append((center[0] + c * dx - s * dy, center[1] + s * dx + c * dy, sz))
+        world = [
+            [(pose - py, 10 + px, pz) for px, py, pz in local],
+            [(200 + py, 20 - px, pz) for px, py, pz in local],
+        ]
+        expected = [((69, -1, 0), (71, 1, 2), 8)]
+        for corners in world:
+            expected.append((
+                tuple(min(p[i] for p in corners) for i in range(3)),
+                tuple(max(p[i] for p in corners) for i in range(3)),
+                192 * factor,
+            ))
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume)
+        nodes = {entry["id"]: entry for entry in native_query(backend, "component.list", {})["components"]}
+        assert set(nodes) == {0, component}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        definition = nodes[component]
+        assert set(definition["bodies"]) == local_bodies
+        occurrences = {row["id"]: row for row in definition["occurrences"]}
+        assert set(occurrences) == {source_id, linked_id}
+        assert occurrences[source_id]["transform"][3][:3] == pytest.approx((pose, 10, 0))
+        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
+        for feature, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": feature})
+            assert row["id"] == feature and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (definition,) = result.created_components
+        (copy,) = result.created_occurrences
+        component, source_id = definition.component, definition.occurrence
+        linked_id = copy.occurrence
+        assert copy.component == component
+        local_bodies = set(definition.bodies)
+        assert len(local_bodies) == 1
+        features = [
+            (feature, native_query(backend, "timeline.inspect", {"feature": feature})["name"])
+            for feature in result.created_features
+        ]
+        assert len(features) >= 2
+        verify(backend)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("factor_n", 2),
+            ("position_mm", 15),
+            ("angle_deg", -45),
+            ("pose_mm", 110),
+            ("factor_n", 1),
+            ("position_mm", 10),
+            ("angle_deg", 30),
+            ("pose_mm", 100),
+        ):
+            edit = native_query(backend, "parameters.change", {"name": key, "expression": value})
             assert edit["errors"] == [], edit
             values[key] = value
             verify(backend)
