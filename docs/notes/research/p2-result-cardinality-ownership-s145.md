@@ -1989,3 +1989,80 @@ station geometry. All retained older research oracles remain unchanged.
 No accepted test inventory, product code, active milestone, public
 API, or candidate #1028/#1027 was modified in this iteration.
 The owner merge of #1028 remains the next product integration gate.
+
+
+## 25. Component definition lifetime and linked occurrence pattern research (2026-12-14)
+
+The maintainer's 07:23 UTC continuation resumes the general architecture
+program. #1028 remains Ready and unmerged, #1027 remains independent,
+S161 remains accepted and S162 stays parked. The independent probes
+below do not authorize a dependent product change or a new step.
+
+### Empty material result does not remove a component definition
+
+Research #1026 at `05bb39f42e30207bf4d91ef6d1679d8e0bf1afbe`,
+[run 49235027422](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49235027422),
+passed both neutral-adapter cases on unchanged S161. A 5 x 5 x 10 mm
+component body has an editable bottom cut. The definition has its
+original occurrence and a linked occurrence translated 30 mm in X.
+An intersecting root sentinel is independent of the component.
+
+The first case starts with a partially cut body; the second starts
+with complete consumption before the linked occurrence is created.
+Both preserve exactly one component definition, the same two
+occurrence identities, both rigid poses and the root's independent
+body inventory. At depth ten the definition owns zero bodies and
+only the sentinel has measured geometry. At depths five and two
+the body appears in both placements, each with analytic volume
+25*(10-depth) mm³ and the exact local or translated bounds.
+All save/reopen and restoration checks passed.
+
+This establishes that physical material cardinality and assembly
+identity are different lifetimes, even for an initially empty
+definition. A definition or occurrence cannot be retired merely
+because its current material inventory is empty. This is measured
+existing scalar behavior, not support for a component-local complete
+set or fixed multi-participant material operation. The first
+formatting-only failure was corrected without changing assertions.
+
+### Existing assembly representation and scope for P3d
+
+The recorded first P3d obligation is linked occurrence pattern,
+followed separately by cross-owner copy and independent clone.
+Existing CBPF `ComponentIR` owns its authored local objects;
+`OccurrenceIR` refers to an exact preceding definition or
+occurrence. `PlacementIR` owns an ordered placement action.
+The current assembly planner folds poses and records linked copies;
+it does not represent a count-driven occurrence result.
+`AssemblyExecutor` realizes definitions first, copies next, then
+placements. It records definition-owned body handles separately
+from occurrence IDs, and verifies observed ownership. These are
+the existing owners to extend if an actual occurrence-pattern
+contract is approved. A pattern must not clone material definitions
+or treat occurrence IDs as body handles in BodyExecution.
+
+Production SCPF main at `0baee90cba948910821673293c2c58b8c58673f5`
+was reviewed read-only. The existing `ModelInstance.copy` in
+`cadlib/src/scpf/frontend/model_components.py` creates another
+occurrence of the same reusable definition, with independent
+placement and without copied attachment state. `assembly_ir.py`
+separates ComponentDefinitionIR and OccurrenceIR; AssemblyIR holds
+explicit definitions, occurrences and relationships. The SolidCraft
+assembly lowering emits occurrence.copy for those explicit instances.
+No count-driven occurrence pattern is established by those reviewed
+paths; do not claim production API parity from the engine's command
+family. No production source or release was changed.
+
+Pinned SolidCraft 0.61.0 at
+`4779e45a4dc7e81bded1b43a708281fc55cd3988` provides
+PatternRectangularParams.components and occurrences (exact placement
+paths). Its schema explicitly distinguishes a persistent pattern
+of first root-level placements from free placements created once
+for other paths. Its upstream tests cover editable component counts
+and survivor IDs, and a later occurrence placed once without a
+timeline feature. The new independent CBPF research oracle
+compares definition selection, first placement selection and later
+sibling selection on the pinned runtime. Require a single shared
+definition, exact source row, unaffected sibling and sentinel,
+editable count/pitch/height, surviving IDs and save/reopen. Retain
+any later-placement failure. This does not select a public syntax.
