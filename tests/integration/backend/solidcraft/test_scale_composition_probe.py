@@ -8,6 +8,7 @@ import pytest
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyMoveIR
 
 
 @pytest.mark.parametrize("uniform", [True, False])
@@ -26,12 +27,13 @@ def test_scale_then_move_rotate_replay(
     position = ParameterIR("position_mm", LiteralIR(10), "mm")
     stock = ShapeIR(
         BoxIR(6, 4, height),
-        position=(position, 3, 0),
+        position=(0, 3, 0),
         anchor="bottom",
         name="Stock",
     )
     witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
-    model = ModelIR((witness, stock))
+    moved = ShapeIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
+    model = ModelIR((witness, moved))
     values = {
         "height_mm": 6,
         "position_mm": 10,
