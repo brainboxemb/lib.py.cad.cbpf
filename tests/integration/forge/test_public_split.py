@@ -28,7 +28,9 @@ def test_split_documented_example(native_case, forge_session, snapshot_examples)
             assert body.maximum == pytest.approx((x + 10, 4, 6))
             assert body.volume_mm3 == pytest.approx(480)
         wire = [item.to_dict() for item in backend.last_commands]
-        (split,) = [row["params"] for row in wire if row["command"] == "solid.split_body"]
+        (split,) = [
+            row["params"] for row in wire if row["command"] == "solid.split_body"
+        ]
         assert split["plane"] == {"normal": [1, 0, 0], "origin": [0, 0, 0]}
         assert split["body"] in result.created_bodies
         assert not any(row["command"] == "solid.combine" for row in wire)
