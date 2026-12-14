@@ -4,7 +4,7 @@ import pytest
 
 from cbpf.backend.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
-from cbpf.backend.solidcraft.results import validate_transition
+from cbpf.backend.solidcraft.results import observe_fixed_owner, validate_transition
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
@@ -108,7 +108,11 @@ def test_fixed_participant_bound_cut_replay(
         )
         wire = bound.to_dict()
         assert wire["params"]["targets"] == ["B", "A"]
+        before = observe_fixed_owner(
+            native_query(backend, "component.list", {}), 0, execution.live, set()
+        )
         reply = native_query(backend, wire["command"], wire["params"])
+        after = native_query(backend, "component.list", {})
         effect = validate_transition(
             bound,
             reply,
@@ -118,6 +122,8 @@ def test_fixed_participant_bound_cut_replay(
             completed=set(),
             expected_name=None,
             native_owner=None,
+            fixed_owner_before=before,
+            fixed_owner_after=after,
         )
         assert effect.consumed == targets
         assert set(effect.identities) == verify(backend, initial_depth)
@@ -239,7 +245,11 @@ def test_fixed_participants_with_independent_editable_moves(
         )
         wire = bound.to_dict()
         assert wire["params"]["targets"] == ["A", "B"]
+        before = observe_fixed_owner(
+            native_query(backend, "component.list", {}), 0, execution.live, set()
+        )
         reply = native_query(backend, wire["command"], wire["params"])
+        after = native_query(backend, "component.list", {})
         assert reply["created_bodies"] == reply["removed_bodies"] == []
         effect = validate_transition(
             bound,
@@ -250,6 +260,8 @@ def test_fixed_participants_with_independent_editable_moves(
             completed=set(),
             expected_name=None,
             native_owner=None,
+            fixed_owner_before=before,
+            fixed_owner_after=after,
         )
         assert effect.identities == effect.consumed == ("A", "B")
         feature = effect.feature
