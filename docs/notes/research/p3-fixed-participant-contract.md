@@ -1093,3 +1093,32 @@ direct later-sibling failure. No free-copy fallback.
 
 This is design preparation only. Review after S163 archive, then
 allocate the agreed S164 implementation and exact public contract.
+
+
+### Initial P3e/P3f measured feasibility
+
+Independent draft #1036 on integrated S162 source:
+[49294443103](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49294443103)
+at `986705413aac6021d3105bbc43e657caf2de615b` passed three selected
+SolidCraft cases, seven architecture tests and static/API checks.
+Measured phase 5.71 s; primary run 47.2 s. Initial test-inventory and
+formatting failures were fixed only on the research branch; no
+geometric assertion was relaxed.
+
+- Plane split of 20 x 8 x h stock with an independent 2 mm cube:
+  x = 7, 13, 2, 18 and 7 mm, h = 6 and 9 mm. Exact bounds and
+  independent volumes 8*h*x and 8*h*(20-x), conserved total,
+  closed bodies, exact initial effects, unchanged witness and feature
+  identity passed through saved edits and reopen.
+- Fixed two-body scaling about (1, 2, 0), uniform positive scalar
+  and independent positive axis factors: analytic affine bounds and
+  determinant-scaled volumes, exact changed-body inventory, no
+  created/removed bodies, shared source height edits and unaffected
+  witness passed with save/reopen.
+
+These prove direct engine behavior for stable participants, not a
+public CBPF Split or Scale contract. They do not prove a split member
+selector, behavior when a plane misses or touches the solid, or
+scaling the dynamically changing result of an upstream producer.
+Next compare the missing-plane transition and restoration separately
+rather than hide any failure inside the valid in-range split case.
