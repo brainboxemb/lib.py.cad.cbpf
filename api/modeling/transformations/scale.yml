@@ -3,12 +3,12 @@ name: scale
 form: method
 summary: Scale material about a fixed owner-local point.
 description: |
-  Scale a box uniformly or independently along owner-local X, Y and Z axes.
+  Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes.
   Factors are strictly positive dimensionless numbers or expressions.
   The fixed origin is specified in millimeters in the owning coordinate system.
   Factor one retains an editable scale feature.
   The source body is retained, with its geometry transformed.
-  Supports a box with an ordered chain of Scale, Move and Rotate operations.
+  Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations.
   Rotation uses the transformed authored origin, not the original position or the owner origin.
   Associative pivot references, other geometry operations and dynamic result sets are not yet supported.
 usage:
@@ -29,3 +29,6 @@ examples:
   - name: Compose scale, move and rotation
     file: examples/material_scale_composition/model.py
     expected_file: examples/material_scale_composition/expected-ir.yml
+  - name: Scale a sphere into an ellipsoid
+    file: examples/material_primitive_scale/model.py
+    expected_file: examples/material_primitive_scale/expected-ir.yml
