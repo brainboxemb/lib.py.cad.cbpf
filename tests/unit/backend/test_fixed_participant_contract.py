@@ -137,7 +137,9 @@ def test_fixed_participant_transition_preserves_exact_order(
 ):
     response = _response()
     response.update(
-        bodies=sorted(({"A", "B", "Sentinel", "Completed"} - set(removed)) | set(created)),
+        bodies=sorted(
+            ({"A", "B", "Sentinel", "Completed"} - set(removed)) | set(created)
+        ),
         removed_bodies=removed,
         created_bodies=created,
         changed_bodies=changed,

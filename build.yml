@@ -1,4 +1,6 @@
 schema: 1
 branch: issue/947-fixed-participant-contract
 steps: [step0161]
-layers: [static, unit]
+layers: [static, unit, docs, integration, backend]
+library_tests:
+  - integration/backend/solidcraft/test_fixed_participant_contract_probe.py
