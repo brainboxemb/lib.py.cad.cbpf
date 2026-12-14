@@ -7,7 +7,10 @@ from cbpf.shared.diagnostics import ForgeError
 
 
 def test_result_lifetime_review_matrix():
-    """Evaluate every independent lifetime oracle before reporting any failure."""
+    """Given: Independent result lifetime and copy-control scenarios.
+    When: Evaluate all the oracles despite the fail-fast test runner.
+    Then: Report every failed contract without weakening individual assertions.
+    """
     failures = []
     for label, probe, args in (
         (
