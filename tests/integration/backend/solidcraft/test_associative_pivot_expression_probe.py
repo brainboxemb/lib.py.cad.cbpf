@@ -20,6 +20,7 @@ from cbpf.ir.scalar import (
     scale_scalar,
 )
 from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.parametrize("first_vertex", [False, True])
@@ -339,3 +340,86 @@ def test_repeated_associated_pivots(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+def test_long_generated_point_expression_limit(
+    native_case, native_session, native_query
+):
+    """Given: A Box corner propagated through repeated editable XYZ rotations.
+    When: Send its generated point expression beyond the command schema limit.
+    Then: Reject the overlong input without changing material or feature history.
+    """
+    output, command = native_case("long_generated_point")
+    length = ParameterIR("length_mm", LiteralIR(6), "mm")
+    width = ParameterIR("width_mm", LiteralIR(4), "mm")
+    height = ParameterIR("height_mm", LiteralIR(8), "mm")
+    angles = tuple(
+        ParameterIR(name, LiteralIR(value), "deg")
+        for name, value in (("ax_deg", 20), ("ay_deg", -35), ("az_deg", 30))
+    )
+    root = ShapeIR(
+        BoxIR(length, width, height),
+        anchor="front_bottom_left",
+        name="Stock",
+    )
+    delta = (length, width, height)
+    lengths = []
+    for _ in range(5):
+        root = ShapeIR(BodyRotateIR(root, angles), name="Stock")
+        for axis, angle in enumerate(angles):
+            i, j = (axis + 1) % 3, (axis + 2) % 3
+            a, b = delta[i], delta[j]
+            cosine = FunctionIR("cos", (angle,))
+            sine = FunctionIR("sin", (angle,))
+            row = list(delta)
+            row[i] = add_scalar(
+                scale_length_by(a, cosine), scale_scalar(scale_length_by(b, sine), -1)
+            )
+            row[j] = add_scalar(scale_length_by(a, sine), scale_length_by(b, cosine))
+            delta = tuple(row)
+        origin = [native_scalar(q) for q in delta]
+        lengths.append(max(len(str(q)) for q in origin))
+        if lengths[-1] > 4096:
+            break
+    assert lengths[0] < 4096 < lengths[-1], lengths
+    assert all(a < b for a, b in zip(lengths, lengths[1:]))
+    model = ModelIR((root,))
+    resolve_parameters(model.objects, extra_scalars=tuple((q, "mm") for q in delta))
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        before = backend.measure()
+        owner = native_query(backend, "component.list", {})
+        timeline = native_query(
+            backend,
+            "document.inspect",
+            {
+                "timeline": "summary",
+                "bodies": False,
+                "measure": False,
+                "sketch_counts": False,
+            },
+        )["timeline"]
+        with pytest.raises(ForgeError) as caught:
+            native_query(
+                backend,
+                "solid.move",
+                {
+                    "bodies": ["Stock"],
+                    "name": "TooLongPivot",
+                    "axis": [0, 0, 1],
+                    "angle": 10,
+                    "origin": origin,
+                },
+            )
+        assert caught.value.code == "BACKEND_COMMAND_FAILED", caught.value
+        assert backend.measure() == before
+        assert native_query(backend, "component.list", {}) == owner
+        assert native_query(
+            backend,
+            "document.inspect",
+            {
+                "timeline": "summary",
+                "bodies": False,
+                "measure": False,
+                "sketch_counts": False,
+            },
+        )["timeline"] == timeline
