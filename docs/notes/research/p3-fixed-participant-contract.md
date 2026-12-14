@@ -404,3 +404,23 @@ extrusion. Keep the independent direct-command controls and all measured
 geometry assertions; update the candidate wire expectation to omitted
 selection and add a nested annular-cutter oracle with exact saved volumes.
 No IR or public API change is needed.
+
+### Occurrence result composition evidence
+
+Independent research 6de25248 passed run 49265487570. A rectangular
+component pattern of two distinct definitions followed by a circular
+repeat of its feature maintains all current placements (two definitions,
+each with twice the current grid size), exact analytic geometry and
+the two original occurrence identities. Changes to both grid counts,
+both pitches and the shared height survive save/reopen, including
+an inner 1-by-1 grid. A root sentinel remains unchanged. This measures
+complete occurrence-result replay, not persistent identification of
+each individual generated occurrence.
+
+Pinned upstream [finish_pattern and first_root_placements](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features.rs#L4894-L4995)
+confirm why #1033 is separate: the explicit picked-path route promotes
+only eligible first root placements to a timeline feature; other
+paths produce fixed linked placements. The producer-feature route
+classifies occurrence composition separately from body composition.
+Do not implement occurrence repetition via the material BodyExecution
+ledger or substitute a definition name for an exact occurrence path.
