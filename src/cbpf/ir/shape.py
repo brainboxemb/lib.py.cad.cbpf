@@ -205,14 +205,18 @@ class ShapeIR:
             or self.position != (0, 0, 0)
         ):
             raise _split_result_reference()
-        if isinstance(self.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR)) and has_scale_history(self) and (
-            self.name != self.geometry.source.name
-            or self.feature_name is not None
-            or self.operation_name is not None
-            or self.material is not None
-            or self.appearance is not None
-            or self.feature_suppressed
-            or self.position != (0, 0, 0)
+        if (
+            isinstance(self.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR))
+            and has_scale_history(self)
+            and (
+                self.name != self.geometry.source.name
+                or self.feature_name is not None
+                or self.operation_name is not None
+                or self.material is not None
+                or self.appearance is not None
+                or self.feature_suppressed
+                or self.position != (0, 0, 0)
+            )
         ):
             raise _scale_result_reference()
         object.__setattr__(self, "name", body_label(self.name))
@@ -907,7 +911,9 @@ class ScaleIR(AuthoredOriginIR):
             self.factor if isinstance(self.factor, tuple) else (self.factor,) * 3
         )
 
-        def transform(point: ScalarValue, pivot: float, factor: ScalarValue) -> ScalarValue:
+        def transform(
+            point: ScalarValue, pivot: float, factor: ScalarValue
+        ) -> ScalarValue:
             return add_scalar(pivot, scale_length_by(add_scalar(point, -pivot), factor))
 
         return transform(x, ox, fx), transform(y, oy, fy), transform(z, oz, fz)
