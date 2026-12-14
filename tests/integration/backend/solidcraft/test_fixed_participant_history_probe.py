@@ -24,7 +24,9 @@ def test_fixed_participants_after_upstream_cardinality_change(
     This is a feasibility oracle, not accepted public behavior. Preserve a
     failure if explicit target names cannot follow a changing result.
     """
-    output, command = native_case(f"fixed_participant_history_{selection_field}_{split}")
+    output, command = native_case(
+        f"fixed_participant_history_{selection_field}_{split}"
+    )
     design = output / "model.sc"
     roots = tuple(
         ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
