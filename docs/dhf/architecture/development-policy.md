@@ -78,7 +78,9 @@ not necessary to ask again for routine implementation choices.
 - Work through an approved step end to end: implementation, tests, documentation,
   qualification, diagnosis and repair, review of evidence, and merge to dev.
   Merge only when the required current-head checks pass and acceptance criteria
-  are met. Preserve the existing review requirement for promotion to main.
+  are met. The approved bounded change authorizes its controlled DEV integration,
+  permanent acceptance and exact archive; no second approval is required.
+  Preserve the existing review requirement for promotion to main.
 - Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Leave inherited build.yml unchanged for ordinary draft feedback; author a branch-local request only for an intentional selection override. Use ci.yml for final active-only acceptance. Historical qualification/publication is explicit maintenance, never part of routine CI. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
 - Ordinary Markdown-only changes, including AGENTS.md, do not execute software qualification on any track. Executable contracts, test inputs, code and CI configuration remain build-relevant. A triggered workflow may report that there is nothing to build. Final acceptance must still qualify a code-changing PR at its current head.
 - Use substantial coherent work batches. Do not stop merely because a commit
@@ -125,6 +127,19 @@ All merges remain explicit, evidence-based repository actions. Use the
 [Forge-owned merge-policy workflow on main](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/main/.github/workflows/merge-policy.yml)
 via the owner-authorized `/merge` command on the PR. Never choose a merge method
 in a direct GitHub API call or use the merge button instead of the policy.
+Maintainer clarification 2026-12-14 (#1042): an agent executing an approved
+bounded change may submit the existing explicit `/merge` comment through the
+verified repository-owner account for an eligible same-repository issue PR
+into dev. The owner-only workflow and all acceptance/freshness checks remain
+unchanged. This is delegated execution of an already authorized action, not
+unattended auto-merge or a new identity. No additional maintainer message is
+required for routine DEV integration. Do not post the command for unapproved
+scope, a research-only PR, a conflicting integration window, or failed or
+stale acceptance. MAIN promotion, EXP integration, reviewed conflict recovery
+and changes to the trust boundary require separate explicit authorization.
+If the authenticated owner route is unavailable or the policy refuses, report
+that actual blocker and continue independent approved work where possible.
+
 The Forge-owned policy selects squash for temporary branches and merge commits
 only for direct promotion/synchronization of configured permanent tracks.
 The exact current-head/current-base `ci.yml / qualify-read-only` success is
