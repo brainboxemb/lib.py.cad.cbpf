@@ -32,9 +32,7 @@ def test_asymmetric_centre_scale_then_rotate(native_case, native_session, native
 
     geometry = ConeIR(parameter("size_mm"), 8, parameter("top_mm"))
     stock = ShapeIR(geometry, position=(10, 3, 0), name="Stock")
-    rotated = ShapeIR(
-        BodyRotateIR(stock, (0, parameter("angle_deg"), 0)), name="Stock"
-    )
+    rotated = ShapeIR(BodyRotateIR(stock, (0, parameter("angle_deg"), 0)), name="Stock")
     scaled = ShapeIR(
         ScaleIR(rotated, (parameter("first_n"), 0.5, 2), (2, -1, 1)), name="Stock"
     )
@@ -44,7 +42,14 @@ def test_asymmetric_centre_scale_then_rotate(native_case, native_session, native
     def verify(backend):
         d, top, angle, first, second, last = (
             values[key]
-            for key in ("size_mm", "top_mm", "angle_deg", "first_n", "second_n", "last_deg")
+            for key in (
+                "size_mm",
+                "top_mm",
+                "angle_deg",
+                "first_n",
+                "second_n",
+                "last_deg",
+            )
         )
         c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
         u, v = math.cos(math.radians(last)), math.sin(math.radians(last))
@@ -62,8 +67,7 @@ def test_asymmetric_centre_scale_then_rotate(native_case, native_session, native
         initial = (2 + 8 * first, 1, -1)
         factors = (second, 1.25, 0.75)
         origin = tuple(
-            p + (1 - f) * m
-            for p, f, m in zip(initial, factors, midpoint, strict=True)
+            p + (1 - f) * m for p, f, m in zip(initial, factors, midpoint, strict=True)
         )
         rows = (
             (u * second * first * c, -v * 0.625, u * second * first * s),
@@ -123,7 +127,9 @@ def test_asymmetric_centre_scale_then_rotate(native_case, native_session, native
                 f"max(-({axial}) + {base}, ({axial}) + {top})) / 2)"
             )
 
-        mx = midpoint("4 mm * first_n * sin(angle_deg)", "first_n * abs(cos(angle_deg))")
+        mx = midpoint(
+            "4 mm * first_n * sin(angle_deg)", "first_n * abs(cos(angle_deg))"
+        )
         mz = midpoint("8 mm * cos(angle_deg)", "2 * abs(sin(angle_deg))")
         origin = [
             f"(2 mm + 8 mm * first_n + (1 - second_n) * {mx})",
