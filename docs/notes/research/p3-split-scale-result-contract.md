@@ -117,6 +117,26 @@ No name suffix or geometry lookup is used to bind the cut. This
 supports a bounded adapter rule for two-piece plane splits, not a
 general stable member-selector guarantee.
 
+[49309087331](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49309087331)
+at `42f6817cca7e0f7138a09f2c2c68f528e32e9c63` passed ten focused
+cases (10.25 s measured phase), including the new U-shaped stock
+with a through slot from x=5 to x=20 and y=-2 to y=2. Moving
+the plane across its bridge changes the partition count 3→2→3→2→3.
+The analytic total is 180h mm³; all individual piece bounds and
+volumes, the unaffected witness, original identity on the positive
+side, stable negative-side identity and managed feature survive
+the edits and reopening.
+
+This establishes that a valid plane split can produce more than
+two bodies, and that result cardinality can change even while the
+split remains valid. A positive half-space selection of this stock
+is a set, not a scalar body. The original-name rule identifies one
+piece on that side, not every piece. No stable individual arm
+identity or downstream dynamic half-space participation is proven.
+A generic split cannot promise two scalar results; preserve this
+as a separate complete-set requirement rather than freezing initial
+members. The bounded two-piece binding evidence remains valid.
+
 ## 3. P3f: Scale
 
 [49294443103](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49294443103)
