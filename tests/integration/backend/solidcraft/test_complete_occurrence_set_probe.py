@@ -23,7 +23,11 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
     )
     b = ComponentIR(
         "Second",
-        (ShapeIR(BoxIR(4, 2, height), position=(100, 5, 0), anchor="bottom", name="B"),),
+        (
+            ShapeIR(
+                BoxIR(4, 2, height), position=(100, 5, 0), anchor="bottom", name="B"
+            ),
+        ),
     )
     sentinel = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
     model = ModelIR((sentinel, a, b))
