@@ -10,12 +10,36 @@ def test_result_lifetime_review_matrix():
     """Evaluate every independent lifetime oracle before reporting any failure."""
     failures = []
     for label, probe, args in (
-        ("retained handle / operand", test_stale_scalar_result_does_not_resolve, (False,)),
-        ("recreated handle / operand", test_stale_scalar_result_does_not_resolve, (True,)),
-        ("retained handle / final root", test_stale_result_cannot_be_a_final_root, (False,)),
-        ("recreated handle / final root", test_stale_result_cannot_be_a_final_root, (True,)),
-        ("duplicate empty root", test_duplicate_empty_root_is_not_two_authored_results, ()),
-        ("independent copy control", test_independent_copy_preserves_both_current_roots, ()),
+        (
+            "retained handle / operand",
+            test_stale_scalar_result_does_not_resolve,
+            (False,),
+        ),
+        (
+            "recreated handle / operand",
+            test_stale_scalar_result_does_not_resolve,
+            (True,),
+        ),
+        (
+            "retained handle / final root",
+            test_stale_result_cannot_be_a_final_root,
+            (False,),
+        ),
+        (
+            "recreated handle / final root",
+            test_stale_result_cannot_be_a_final_root,
+            (True,),
+        ),
+        (
+            "duplicate empty root",
+            test_duplicate_empty_root_is_not_two_authored_results,
+            (),
+        ),
+        (
+            "independent copy control",
+            test_independent_copy_preserves_both_current_roots,
+            (),
+        ),
     ):
         try:
             probe(*args)
