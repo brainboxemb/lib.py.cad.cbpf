@@ -9,7 +9,7 @@ These elements describe an ordered path. They do not create independent planar g
 
 Step: **step0161** · Qualification: **passed (adopted)**
 
-Source revision: `7b177e6d655ae8ccb9b2839d631ab430e3983e0e`
+Source revision: `ec81f71fc94a7998fdce9af3d3a139b9982b929e`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -95,11 +95,11 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_path_mixed/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.arc-by/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_path_mixed/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.arc-by/1.json)
 
 {{< /forge-details >}}
 
@@ -181,10 +181,10 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.arc-to/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.arc-to/1.json)
 
 {{< /forge-details >}}
 
@@ -265,11 +265,11 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_path_mixed/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.close/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_path_mixed/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.close/1.json)
 
 {{< /forge-details >}}
 
@@ -349,10 +349,10 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.down/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.down/1.json)
 
 {{< /forge-details >}}
 
@@ -434,11 +434,11 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_path_mixed/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.left/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_path_mixed/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.left/1.json)
 
 {{< /forge-details >}}
 
@@ -519,10 +519,10 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.line-by/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.line-by/1.json)
 
 {{< /forge-details >}}
 
@@ -603,10 +603,10 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_absolute/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.line-to/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_absolute/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.line-to/1.json)
 
 {{< /forge-details >}}
 
@@ -688,11 +688,11 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_path_mixed/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.right/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_path_mixed/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.right/1.json)
 
 {{< /forge-details >}}
 
@@ -775,11 +775,11 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_path_mixed/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.start/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_path_mixed/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.start/1.json)
 
 {{< /forge-details >}}
 
@@ -861,11 +861,11 @@ model = profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/path_mixed/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_path_mixed/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/primitives2d.up/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/path_mixed/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_path_mixed/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/primitives2d.up/1.json)
 
 {{< /forge-details >}}
 

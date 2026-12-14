@@ -25,9 +25,9 @@ model = plate + pin.on(plate.top, x=10, y=5)
 
 The joined solid is 18 mm high and has volume 27200 mm³ before drilling. The highest top face is at Z 18 mm. A centered 4 mm diameter through hole removes material through the full 18 mm height.
 
-[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/on_top/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/on_top/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/on_top/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/on_top/execution.json)
+[Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/on_top/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/on_top/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/on_top/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/on_top/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/on_top/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/on_top/preview.png)
 
 ## Expected behavior
 
@@ -53,7 +53,7 @@ The joined solid is 18 mm high and has volume 27200 mm³ before drilling. The hi
 
 Snapshot: **step0161**
 
-Qualified source: `7b177e6d655ae8ccb9b2839d631ab430e3983e0e`
+Qualified source: `ec81f71fc94a7998fdce9af3d3a139b9982b929e`
 
 Qualification: **passed (adopted)**
 
@@ -145,13 +145,13 @@ model = plate + pin.on(plate.top)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/on_top/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/on_top/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/on_top/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_on_top/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/transformations.on/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/transformations.on/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/transformations.on/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/on_top/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/on_top/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/on_top/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_on_top/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/transformations.on/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/transformations.on/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/transformations.on/3.json)
 
 #### attach {#transformations-attach}
 
@@ -237,13 +237,13 @@ model = box - cutter.attach(box.top, cutter.center)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/attach_side/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/attach_side/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/attach_side/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_attach_side/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/transformations.attach/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/transformations.attach/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/transformations.attach/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/attach_side/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/attach_side/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/attach_side/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_attach_side/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/transformations.attach/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/transformations.attach/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/transformations.attach/3.json)
 
 ### Booleans
 
@@ -384,15 +384,15 @@ model = Box(60, 40, 10) + Cylinder(d=10, h=20).move(z=10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/join/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/join/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/join/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_join/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.union/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.union/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.union/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.union/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.union/5.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/join/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/join/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/join/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_join/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.union/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.union/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.union/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.union/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.union/5.json)
 
 #### Cut {#booleans-cut}
 
@@ -509,15 +509,15 @@ model = Box(60, 40, 10) - Cylinder(d=10, h=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/cut/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/cut/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/cut/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_cut/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.cut/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.cut/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.cut/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.cut/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.cut/5.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/cut/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/cut/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/cut/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_cut/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.cut/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.cut/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.cut/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.cut/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.cut/5.json)
 
 #### Intersect {#booleans-intersect}
 
@@ -609,14 +609,14 @@ model = Cylinder(d=30, h=10) & Sphere(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/intersect/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/intersect/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/intersect/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/examples/stub_intersect/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.intersect/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.intersect/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.intersect/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/api-examples/booleans.intersect/4.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/intersect/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/intersect/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/intersect/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/examples/stub_intersect/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.intersect/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.intersect/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.intersect/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/api-examples/booleans.intersect/4.json)
 
 ### Geometry
 
@@ -770,7 +770,7 @@ Realizes: [`SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL`](#spec-shape-symbolic-pattern-tool
 
 Snapshot: **step0161** · Qualification: **passed (adopted)**
 
-Qualified source: `7b177e6d655ae8ccb9b2839d631ab430e3983e0e`
+Qualified source: `ec81f71fc94a7998fdce9af3d3a139b9982b929e`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -793,12 +793,12 @@ Verifies: [`SPEC-SHAPE-INDEPENDENT`](#spec-shape-independent)
 
 Owner: native.legacy
 
-Test: **[TEST-SHAPE-INDEPENDENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/native_legacy/test_independent_bodies.py#L22)**
+Test: **[TEST-SHAPE-INDEPENDENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/native_legacy/test_independent_bodies.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;independent_bodies-40&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml) |
-| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;overlapping_bodies-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;independent_bodies-40&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
+| tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies&#91;overlapping_bodies-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -817,11 +817,11 @@ Verifies: [`SPEC-SHAPE-JOIN`](#spec-shape-join)
 
 Owner: unit.legacy
 
-Test: **[TEST-SHAPE-JOIN-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/test_boolean.py#L12)**
+Test: **[TEST-SHAPE-JOIN-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/test_boolean.py#L12)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_boolean.py::test_composite_preserves_order | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/test_boolean.py::test_composite_preserves_order | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -840,11 +840,11 @@ Verifies: [`SPEC-SHAPE-CUT-INTERSECT`](#spec-shape-cut-intersect)
 
 Owner: unit.legacy
 
-Test: **[TEST-SHAPE-CUT-INTERSECT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/test_boolean.py#L45)**
+Test: **[TEST-SHAPE-CUT-INTERSECT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/test_boolean.py#L45)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_boolean.py::test_ordered_cut_and_intersection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/test_boolean.py::test_ordered_cut_and_intersection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -864,11 +864,11 @@ Verifies: [`SPEC-SHAPE-PLACE-ON`](#spec-shape-place-on)
 
 Owner: unit.frontend
 
-Test: **[TEST-SHAPE-PLACE-ON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/frontend/test_surface_placement.py#L10)**
+Test: **[TEST-SHAPE-PLACE-ON](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/frontend/test_surface_placement.py#L10)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_surface_placement.py::test_on_uses_local_bottom_and_surface_offsets | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/frontend/test_surface_placement.py::test_on_uses_local_bottom_and_surface_offsets | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -887,11 +887,11 @@ Verifies: [`SPEC-SHAPE-REFERENCE-OWNER`](#spec-shape-reference-owner)
 
 Owner: unit.frontend
 
-Test: **[TEST-SHAPE-REFERENCE-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/frontend/test_attachment_intent.py#L105)**
+Test: **[TEST-SHAPE-REFERENCE-OWNER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/frontend/test_attachment_intent.py#L105)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_attachment_intent.py::test_reference_ownership_and_explicit_scope | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/frontend/test_attachment_intent.py::test_reference_ownership_and_explicit_scope | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -910,11 +910,11 @@ Verifies: [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top), [`BKS-SC-SHAP
 
 Owner: unit.legacy
 
-Test: **[TEST-SHAPE-TOP-PROJECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/test_composite_reference.py#L51)**
+Test: **[TEST-SHAPE-TOP-PROJECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/test_composite_reference.py#L51)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_composite_reference.py::test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/test_composite_reference.py::test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -932,11 +932,11 @@ Verifies: [`SPEC-SHAPE-COMPOSITE-TOP`](#spec-shape-composite-top), [`BKS-SC-SHAP
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-TOP-AMBIGUITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_composite_reference_native.py#L109)**
+Test: **[TEST-SHAPE-TOP-AMBIGUITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_composite_reference_native.py#L109)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_composite_reference_native.py::test_composite_top_equal_height_is_ambiguous | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_composite_reference_native.py::test_composite_top_equal_height_is_ambiguous | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -957,11 +957,11 @@ Verifies: [`SPEC-SHAPE-JOIN`](#spec-shape-join), [`SPEC-SHAPE-PLACE-ON`](#spec-s
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-TOP-STEP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_composite_reference_native.py#L160)**
+Test: **[TEST-SHAPE-TOP-STEP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_composite_reference_native.py#L160)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_composite_reference_native.py::test_relative_stepped_box_with_through_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_composite_reference_native.py::test_relative_stepped_box_with_through_hole | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -980,11 +980,11 @@ Verifies: [`SPEC-SHAPE-TOP-OFFSET-EDIT`](#spec-shape-top-offset-edit), [`BKS-SC-
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-TOP-OFFSET-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_composite_reference_native.py#L129)**
+Test: **[TEST-SHAPE-TOP-OFFSET-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_composite_reference_native.py#L129)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_composite_reference_native.py::test_composite_top_symbolic_offset_after_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_composite_reference_native.py::test_composite_top_symbolic_offset_after_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1003,11 +1003,11 @@ Verifies: [`BKS-SC-SHAPE-SPLIT-CUT`](#bks-sc-shape-split-cut)
 
 Owner: native.legacy
 
-Test: **[TEST-SHAPE-SPLIT-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/native_legacy/test_independent_bodies.py#L139)**
+Test: **[TEST-SHAPE-SPLIT-CUT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/native_legacy/test_independent_bodies.py#L139)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_independent_bodies.py::test_split_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_independent_bodies.py::test_split_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1026,20 +1026,20 @@ Verifies: [`SPEC-SHAPE-PATTERN-TOOL`](#spec-shape-pattern-tool), [`BKS-SC-SHAPE-
 
 Owner: unit.backend
 
-Test: **[TEST-SHAPE-PATTERN-TOOL-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L50)**
+Test: **[TEST-SHAPE-PATTERN-TOOL-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L50)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_exact_plan&#91;1-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_exact_plan&#91;1-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_exact_plan&#91;3-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_exact_plan&#91;3-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_exact_plan&#91;1-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_exact_plan&#91;1-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_exact_plan&#91;3-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_exact_plan&#91;3-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
-Test: **[TEST-SHAPE-PATTERN-TOOL-TERMINAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L88)**
+Test: **[TEST-SHAPE-PATTERN-TOOL-TERMINAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L88)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_pattern_and_subsequent_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_pattern_and_subsequent_cut | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1057,47 +1057,47 @@ Verifies: [`BKS-SC-SHAPE-PATTERN-TOOL`](#bks-sc-shape-pattern-tool)
 
 Owner: unit.backend
 
-Test: **[TEST-SHAPE-PATTERN-TOOL-PREFLIGHT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_execution_owners.py#L488)**
+Test: **[TEST-SHAPE-PATTERN-TOOL-PREFLIGHT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_execution_owners.py#L488)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_execution_owners.py::test_assembly_preflight_ordinary_pattern_tool&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_execution_owners.py::test_assembly_preflight_ordinary_pattern_tool&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_execution_owners.py::test_assembly_preflight_ordinary_pattern_tool&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_execution_owners.py::test_assembly_preflight_ordinary_pattern_tool&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
-Test: **[TEST-SHAPE-PATTERN-TOOL-SHARED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L110)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;ancestor&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;seed-reuse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;seed-root&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;tool-reuse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;tool-root&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-
-Test: **[TEST-SHAPE-PATTERN-TOOL-OWNERS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L139)**
+Test: **[TEST-SHAPE-PATTERN-TOOL-SHARED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L110)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_pattern_tool_owner_preflight | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;ancestor&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;copy&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;face&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;seed-reuse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;seed-root&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;tool-reuse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_independent_tool_uses_are_refused&#91;tool-root&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
-Test: **[TEST-SHAPE-PATTERN-TOOL-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L184)**
+Test: **[TEST-SHAPE-PATTERN-TOOL-OWNERS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L139)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;intersect&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;moved-tool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;named-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;named-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;named-tool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;painted-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;reverse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;selected-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;symbolic-other-grid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_pattern_tool_owner_preflight | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+
+Test: **[TEST-SHAPE-PATTERN-TOOL-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_ordinary_pattern_tool_plan.py#L184)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;box&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;intersect&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;linear&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;moved-tool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;named-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;named-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;named-tool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;painted-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;reverse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;selected-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_ordinary_pattern_tool_plan.py::test_ordinary_pattern_tool_scope&#91;symbolic-other-grid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1115,18 +1115,18 @@ Verifies: [`SPEC-SHAPE-PATTERN-TOOL`](#spec-shape-pattern-tool), [`BKS-SC-SHAPE-
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SHAPE-PATTERN-TOOL-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py#L31)**
+Test: **[TEST-SHAPE-PATTERN-TOOL-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py#L31)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-grid-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-grid-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-outside-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-outside-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-overlap-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;join-grid-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;join-grid-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;join-overlap-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-grid-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-grid-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-outside-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-outside-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;cut-overlap-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;join-grid-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;join-grid-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool&#91;join-overlap-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1144,13 +1144,13 @@ Verifies: [`SPEC-SHAPE-PATTERN-TOOL`](#spec-shape-pattern-tool), [`BKS-SC-SHAPE-
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-PATTERN-TOOL-PUBLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_public_ordinary_pattern_tool.py#L15)**
+Test: **[TEST-SHAPE-PATTERN-TOOL-PUBLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_public_ordinary_pattern_tool.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_ordinary_pattern_tool.py::test_public_ordinary_pattern_tool&#91;+&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_public_ordinary_pattern_tool.py::test_public_ordinary_pattern_tool&#91;-&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_public_ordinary_pattern_tool.py::test_public_ordinary_pattern_tool&#91;&#124;&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_public_ordinary_pattern_tool.py::test_public_ordinary_pattern_tool&#91;+&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_ordinary_pattern_tool.py::test_public_ordinary_pattern_tool&#91;-&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_ordinary_pattern_tool.py::test_public_ordinary_pattern_tool&#91;&#124;&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1168,36 +1168,36 @@ Verifies: [`SPEC-SHAPE-ATTACHED-PATTERN-TOOL`](#spec-shape-attached-pattern-tool
 
 Owner: unit.backend
 
-Test: **[TEST-SHAPE-ATTACHED-PATTERN-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_attached_pattern_tool_plan.py#L51)**
+Test: **[TEST-SHAPE-ATTACHED-PATTERN-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_attached_pattern_tool_plan.py#L51)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_equivalent_plan&#91;1-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_equivalent_plan&#91;1-rectangle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_equivalent_plan&#91;2-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_equivalent_plan&#91;2-rectangle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_equivalent_plan&#91;1-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_equivalent_plan&#91;1-rectangle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_equivalent_plan&#91;2-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_equivalent_plan&#91;2-rectangle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
-Test: **[TEST-SHAPE-ATTACHED-PATTERN-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_attached_pattern_tool_plan.py#L108)**
+Test: **[TEST-SHAPE-ATTACHED-PATTERN-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_attached_pattern_tool_plan.py#L108)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;detached&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;different-axes&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;equal-circles&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;foreign&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;interval&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;named-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;negative&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;offset-circles&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;shared-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;shared-tool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;shifted-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;single-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;symbolic-profile&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;symmetric&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;taper&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;through-all&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;detached&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;different-axes&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;equal-circles&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;foreign&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;interval&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;named-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;negative&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;offset-circles&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;shared-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;shared-tool&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;shifted-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;single-circle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;symbolic-profile&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;symmetric&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;taper&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_attached_pattern_tool_plan.py::test_attached_pattern_scope&#91;through-all&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1215,14 +1215,14 @@ Verifies: [`SPEC-SHAPE-ATTACHED-PATTERN-TOOL`](#spec-shape-attached-pattern-tool
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SHAPE-ATTACHED-PATTERN-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py#L21)**
+Test: **[TEST-SHAPE-ATTACHED-PATTERN-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py::test_adapter_attached_pattern_tool&#91;1-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py::test_adapter_attached_pattern_tool&#91;1-rectangle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py::test_adapter_attached_pattern_tool&#91;2-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py::test_adapter_attached_pattern_tool&#91;2-rectangle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py::test_adapter_attached_pattern_tool&#91;1-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py::test_adapter_attached_pattern_tool&#91;1-rectangle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py::test_adapter_attached_pattern_tool&#91;2-annulus&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_attached_pattern_tool.py::test_adapter_attached_pattern_tool&#91;2-rectangle&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1240,11 +1240,11 @@ Verifies: [`SPEC-SHAPE-ATTACHED-PATTERN-TOOL`](#spec-shape-attached-pattern-tool
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-ATTACHED-PATTERN-PUBLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_public_attached_pattern_tool.py#L14)**
+Test: **[TEST-SHAPE-ATTACHED-PATTERN-PUBLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_public_attached_pattern_tool.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_attached_pattern_tool.py::test_ordinary_annular_grid_followup_ports | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_public_attached_pattern_tool.py::test_ordinary_annular_grid_followup_ports | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1263,48 +1263,48 @@ Verifies: [`SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT`](#spec-shape-symbolic-cylinder-
 
 Owner: unit.backend
 
-Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L61)**
+Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L61)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_plan&#91;False-Z&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_plan&#91;False-axis1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_plan&#91;True-Z&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_plan&#91;True-axis1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_plan&#91;False-Z&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_plan&#91;False-axis1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_plan&#91;True-Z&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_plan&#91;True-axis1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
-Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-SHARED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L96)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;False-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;False-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;False-outer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;True-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;True-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;True-outer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-
-Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-COPY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L116)**
+Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-SHARED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L96)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_copy_and_link | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;False-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;False-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;False-outer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;True-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;True-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_shared_member&#91;True-outer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
-Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L149)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;group&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;named&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;other-grid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;painted-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;reverse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-
-Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-NO-DEMAND](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L186)**
+Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-COPY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L116)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_unselected_symbolic_cylinder_retains_ordinary_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_copy_and_link | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+
+Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L149)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;group&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;named&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;other-grid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;painted-seed&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_symbolic_cylinder_repeat_limits&#91;reverse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+
+Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-NO-DEMAND](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_cylinder_repeat_plan.py#L186)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_symbolic_cylinder_repeat_plan.py::test_unselected_symbolic_cylinder_retains_ordinary_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1322,12 +1322,12 @@ Verifies: [`SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT`](#spec-shape-symbolic-cylinder-
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/backend/solidcraft/test_adapter_symbolic_cylinder_repeat.py#L19)**
+Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/backend/solidcraft/test_adapter_symbolic_cylinder_repeat.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_cylinder_repeat.py::test_symbolic_cylinder_repeat&#91;Z&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_cylinder_repeat.py::test_symbolic_cylinder_repeat&#91;axis1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_cylinder_repeat.py::test_symbolic_cylinder_repeat&#91;Z&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_cylinder_repeat.py::test_symbolic_cylinder_repeat&#91;axis1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1345,11 +1345,11 @@ Verifies: [`SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT`](#spec-shape-symbolic-cylinder-
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-PUBLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_public_symbolic_cylinder_repeat.py#L13)**
+Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-PUBLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_public_symbolic_cylinder_repeat.py#L13)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_successive_symbolic_cylinder_patterns | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_successive_symbolic_cylinder_patterns | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1367,11 +1367,11 @@ Verifies: [`SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT`](#spec-shape-symbolic-cylinder-
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_public_symbolic_cylinder_repeat.py#L266)**
+Test: **[TEST-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_public_symbolic_cylinder_repeat.py#L266)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_busprint_base_symbolic_spacers | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_busprint_base_symbolic_spacers | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1390,50 +1390,50 @@ Verifies: [`SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL`](#spec-shape-symbolic-pattern-tool
 
 Owner: unit.backend
 
-Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_pattern_tool_plan.py#L59)**
+Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_pattern_tool_plan.py#L59)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;False-Z-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;False-Z-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;False-axis1-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;False-axis1-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;True-Z-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;True-Z-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;True-axis1-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;True-axis1-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;False-Z-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;False-Z-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;False-axis1-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;False-axis1-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;True-Z-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;True-Z-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;True-axis1-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_ordinary_plan&#91;True-axis1-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
-Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-OWNERS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_pattern_tool_plan.py#L100)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;False-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;False-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;False-outer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;False-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;True-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;True-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;True-outer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;True-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-
-Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-REFERENCES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_pattern_tool_plan.py#L121)**
+Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-OWNERS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_pattern_tool_plan.py#L100)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_references_and_independent_control | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;False-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;False-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;False-outer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;False-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;True-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;True-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;True-outer&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_shared_member&#91;True-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
-Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/unit/backend/test_symbolic_pattern_tool_plan.py#L165)**
+Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-REFERENCES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_pattern_tool_plan.py#L121)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;intersect&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;named-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;other-grid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;painted-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;reverse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;selected-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
-| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;shifted-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_references_and_independent_control | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+
+Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-LIMITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/unit/backend/test_symbolic_pattern_tool_plan.py#L165)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;intersect&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;named-cylinder&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;other-grid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;painted-inner&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;reverse&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;selected-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
+| tests/unit/backend/test_symbolic_pattern_tool_plan.py::test_symbolic_pattern_scope&#91;shifted-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1451,23 +1451,23 @@ Verifies: [`SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL`](#spec-shape-symbolic-pattern-tool
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-GRID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py#L20)**
+Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-GRID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py#L20)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_grid&#91;Z-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_grid&#91;Z-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_grid&#91;axis1-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_grid&#91;axis1-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_grid&#91;Z-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_grid&#91;Z-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_grid&#91;axis1-cut&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_grid&#91;axis1-join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
 
-Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-OVERLAP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py#L195)**
+Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-OVERLAP](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py#L195)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_overlap_outside&#91;cut-outside-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_overlap_outside&#91;cut-outside-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_overlap_outside&#91;cut-overlap-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_overlap_outside&#91;join-overlap-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_overlap_outside&#91;cut-outside-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_overlap_outside&#91;cut-outside-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_overlap_outside&#91;cut-overlap-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_symbolic_pattern_tool.py::test_symbolic_cylinder_overlap_outside&#91;join-overlap-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1485,13 +1485,13 @@ Verifies: [`SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL`](#spec-shape-symbolic-pattern-tool
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-PUBLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_public_symbolic_pattern_tool.py#L15)**
+Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-PUBLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_public_symbolic_pattern_tool.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_symbolic_pattern_tool.py::test_public_symbolic_pattern_tool&#91;+&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_public_symbolic_pattern_tool.py::test_public_symbolic_pattern_tool&#91;-&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_public_symbolic_pattern_tool.py::test_public_symbolic_pattern_tool&#91;&#124;&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_public_symbolic_pattern_tool.py::test_public_symbolic_pattern_tool&#91;+&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_symbolic_pattern_tool.py::test_public_symbolic_pattern_tool&#91;-&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_symbolic_pattern_tool.py::test_public_symbolic_pattern_tool&#91;&#124;&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1509,11 +1509,11 @@ Verifies: [`SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL`](#spec-shape-symbolic-pattern-tool
 
 Owner: integration.forge
 
-Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-BUSPRINT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7b177e6d655ae8ccb9b2839d631ab430e3983e0e/tests/integration/forge/test_public_symbolic_cylinder_repeat.py#L283)**
+Test: **[TEST-SHAPE-SYMBOLIC-PATTERN-BUSPRINT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ec81f71fc94a7998fdce9af3d3a139b9982b929e/tests/integration/forge/test_public_symbolic_cylinder_repeat.py#L283)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_busprint_base_ordinary_symbolic_spacers | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/00ed1a9ce5d9b7ed88c31af77917feb8cc3481e6/current/step0161/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_busprint_base_ordinary_symbolic_spacers | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/60621495788cc1eb48a07ea6012724f8be437769/current/step0161/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 

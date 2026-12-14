@@ -407,3 +407,38 @@ verifications:
     method: Execute parameter-dependent named Path2D socket and key with applied row and mirror inside a component owner.
     criteria:
       - One closed receiver per owner has all original and generated measured sections and independent volume through saved count, pitch, ratio and dimension edits.
+  - id: VER-SOLPAT-COMPLETE-SET-LIFETIME
+    verifies: [SPEC-SOLPAT-COMPLETE-SET]
+    owner: unit.backend
+    method: Resolve owner-local complete results after transfer, removal, recreation, copy and invalid transitions.
+    criteria:
+      - Retain the ordered complete current set and independent feature history; reject missing, empty, absent, partially consumed and stale operands.
+      - Equal opaque handles in different owners remain independent; invalid transitions preserve existing results and feature bindings.
+  - id: VER-SOLPAT-COMPLETE-SET-PLAN
+    verifies: [SPEC-SOLPAT-COMPLETE-SET, BKS-SC-SOLPAT-COMPLETE-SET]
+    owner: unit.backend
+    method: Plan the supported ordinary nested pattern and independently invalid or out-of-scope source uses.
+    criteria:
+      - The exact earlier producer is the complete operand, including at count one; neutral serialization and ordinary source selection are unchanged.
+      - Scalar continuation, unsupported repeat modes, component-local scope, duplicate authored uses and unsupported annotations are rejected before execution.
+  - id: VER-SOLPAT-COMPLETE-SET-EFFECT
+    verifies: [BKS-SC-SOLPAT-COMPLETE-SET]
+    owner: unit.backend
+    method: Validate complete-set repeat responses against independent body inventories and exact producer binding.
+    criteria:
+      - Transfer all retained members in source order and add exactly the requested copies without modifying unrelated bodies.
+      - Reject missing or additional inventory, foreign or duplicate members, incorrect effects and invalid feature identity.
+  - id: VER-SOLPAT-COMPLETE-SET-EDIT
+    verifies: [SPEC-SOLPAT-COMPLETE-SET, BKS-SC-SOLPAT-COMPLETE-SET, SPEC-SOLPAT-EDIT]
+    owner: integration.backend.solidcraft
+    method: Repeat a complete rectangular body set around Z and edit saved source counts, pitches, dimensions, outer count and signed angular extent.
+    criteria:
+      - Exact closed body counts, centers, bounds and independent volumes agree for count one, growth, shrink, restoration and saved reopening.
+      - The exact observed producer is selected; asymmetric bore orientations, independent sets, sentinel and component ownership remain correct.
+  - id: VER-SOLPAT-COMPLETE-SET-PUBLIC
+    verifies: [SPEC-SOLPAT-COMPLETE-SET, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Author ordinary rectangular and circular composition through the existing public Shape methods.
+    criteria:
+      - The public model retains ordinary neutral pattern intent, no explicit applied-feature selection or backend identity.
+      - Exact physical centers, volumes and body counts agree through saved count and dimension edits.
