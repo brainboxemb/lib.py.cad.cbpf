@@ -792,3 +792,49 @@ must execute the complete resulting tree after the public decision.
 
 S161 remains accepted; S162 remains parked. No export, numbered step,
 normative contract, product architecture change or merge is requested.
+
+
+### Public candidate preparation and independent P3d count-one evidence
+
+After the explicit bounded API example and continuation request, prepare
+the proposed public binding on #1031 for review, not integration. The
+first source-only run [49286851006](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49286851006)
+at `61cf2331` passed 2084 unit (+13 unsupported cutter-family cases),
+483 source integration and seven architecture tests. All selected jobs
+passed. The new cases assert a backend translation refusal with unchanged
+neutral serialization for primitive, shifted/named/annotated, negative,
+symmetric, interval, tapered, explicitly selected or non-default sketch
+tools. No SolidCraft execution was requested for these unit cases.
+
+The draft public export and executable specification links are now
+prepared using the existing API, Shape Composition and test owners. The
+first public source gate correctly rejected the unlisted direct root
+facade import; `ab9c23df` added only the actual frontend owner to the
+exact dependency allowlist. The next run passed the 2084 unit tests and
+architecture, then failed the explicit API concept inventory because
+the new root export was not mapped. `a1cb0b9d` corrects the concept and
+retains the original internal module export inventory. The exact
+canonical example receives its own independent measured case, not an
+inferred backend support label. Keep the new public API candidate on
+the draft; do not change ci.yml or publish a milestone.
+
+Independent P3d research [49288641485](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49288641485)
+at `b38e28046550dafb5610f66640db5b28d0f4b10d` passed both complete
+occurrence-set controls. In addition to the earlier initial 2 x 2
+rectangular repeat, an initial 1 x 1 repeat of two distinct definitions
+produces zero additional placements but an actual managed producer
+feature. A circular repeat of that producer creates two linked
+placements; subsequent edits grow, shrink and restore the complete
+producer membership with exact geometry, definitions and seed IDs
+through reopening. This is stronger than shrinking an already-created
+feature to one station. It supports the existing architectural rule:
+observed cardinality one per seed does not turn an occurrence set into
+a scalar placement.
+
+Next independent probe: make the outer circular count and sweep editable
+as well. Include initial outer count one and positive/negative 180-degree
+partial turns, using analytic center rotation and rectangular bounds
+for every station. Require a managed feature even when it initially
+adds no placements. Preserve the existing two initial-inner cases and
+their exact inventory/geometry/saved-edit expectations. No free-copy
+fallback, no product P3d implementation.
