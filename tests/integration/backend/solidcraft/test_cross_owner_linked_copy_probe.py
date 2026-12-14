@@ -418,3 +418,160 @@ def test_cross_owner_material_copy_preserves_source_frame(
         )
         assert edit["errors"] == []
         verify(backend)
+
+
+def test_material_copy_of_two_placements_of_one_definition(
+    native_case, native_session, native_query
+):
+    """Given: Two world placements of one material definition.
+    When: Copy both placed bodies in one operation into the root.
+    Then: Preserve both exact source frames and shared material dependencies.
+    """
+    output, command = native_case("material_copy_two_placed_sources")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    part = ComponentIR(
+        "Part", (ShapeIR(BoxIR(6, 4, height), name="Block", anchor="bottom"),)
+    )
+    second = OccurrenceIR(part, "Second", inherit_pose=False)
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
+    model = ModelIR(
+        (
+            witness,
+            part,
+            PlacementIR(part, "at", (10, 0, 0), rotation=(0, 0, 90)),
+            second,
+            PlacementIR(second, "at", (50, 0, 0)),
+        )
+    )
+    component_id = first_id = second_id = feature = feature_name = None
+    copied_names = set()
+    h = 4
+    second_x = 50
+
+    def bounds(x, y, rotated):
+        dx, dy = (2, 3) if rotated else (3, 2)
+        return (x - dx, y - dy, 0), (x + dx, y + dy, h)
+
+    def verify(backend):
+        expected = [
+            (*bounds(10, 0, True), 24 * h),
+            (*bounds(second_x, 0, False), 24 * h),
+            (*bounds(10, 20, True), 24 * h),
+            (*bounds(50, 20, False), 24 * h),
+            ((99, -1, -1), (101, 1, 1), 8),
+        ]
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, component_id}
+        assert set(nodes[0]["bodies"]) == {"Witness", *copied_names}
+        assert nodes[component_id]["bodies"] == ["Block"]
+        assert nodes[component_id]["parent"] == 0
+        assert {item["id"] for item in nodes[0]["children"]} == {first_id, second_id}
+        placements = {
+            item["id"]: item for item in nodes[component_id]["occurrences"]
+        }
+        assert set(placements) == {first_id, second_id}
+        assert placements[first_id]["transform"][3][:3] == pytest.approx((10, 0, 0))
+        assert placements[second_id]["transform"][3][:3] == pytest.approx(
+            (second_x, 0, 0)
+        )
+        assert feature_name in nodes[0]["features"]
+        assert feature_name not in nodes[component_id]["features"]
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == feature_name
+        )
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (definition,) = result.created_components
+        (linked,) = result.created_occurrences
+        component_id = definition.component
+        first_id = definition.occurrence
+        second_id = linked.occurrence
+        assert linked.component == component_id
+        measured = backend.measure()
+        names = []
+        for occurrence, x, rotated in ((first_id, 10, True), (second_id, 50, False)):
+            properties = native_query(
+                backend,
+                "occurrence.properties",
+                {"occurrence": occurrence, "path": [occurrence]},
+            )
+            assert properties["path"] == [occurrence]
+            (source,) = properties["bodies"]
+            assert source["component"] == component_id
+            assert source["path"] == [occurrence]
+            lo, hi = bounds(x, 0, rotated)
+            assert source["bbox"]["min"] == pytest.approx(lo)
+            assert source["bbox"]["max"] == pytest.approx(hi)
+            (name,) = (
+                body.name
+                for body in measured
+                if body.minimum == pytest.approx(lo)
+                and body.maximum == pytest.approx(hi)
+            )
+            names.append(name)
+        assert len(set(names)) == 2
+        copied = native_query(
+            backend,
+            "solid.move",
+            {"bodies": names, "copy": True, "translate": [0, 20, 0]},
+        )
+        copied_names = set(copied["created_bodies"])
+        assert len(copied_names) == len(copied["created_bodies"]) == 2
+        assert copied_names.isdisjoint({"Witness", "Block", *names})
+        feature = copied["feature"]
+        assert type(feature) is int
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        h = 6
+        edit = native_query(
+            backend, "parameters.change", {"name": "height_mm", "expression": h}
+        )
+        assert edit["errors"] == []
+        verify(backend)
+        native_query(
+            backend,
+            "occurrence.move",
+            {
+                "occurrence": second_id,
+                "path": [second_id],
+                "translate": [10, 0, 0],
+                "space": "world",
+                "move_grounded": True,
+            },
+        )
+        second_x = 60
+        verify(backend)
+        backend.save(design)
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for h in (2, 4):
+            edit = native_query(
+                backend, "parameters.change", {"name": "height_mm", "expression": h}
+            )
+            assert edit["errors"] == []
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
