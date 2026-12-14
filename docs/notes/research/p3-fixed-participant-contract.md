@@ -1042,3 +1042,54 @@ independent measurement. Keep #1034 as the owning feature request.
 
 The wishlist is recorded in #947; it neither assigns new step numbers
 nor changes the approved S163/S164 implementation scope.
+
+
+### S164 design boundary after the measured occurrence-source cases
+
+The first occurrence product operation needs an earlier, exact
+root-level placement as its source, not a component-body operand.
+The existing ComponentIR definition implicitly owns a first placement;
+OccurrenceIR is an explicit linked copy; PlacementIR is an ordered rigid
+pose action. Keep those existing semantics unchanged. An occurrence
+pattern is a parametric assembly operation retaining its source and
+adding linked placements. Its generated member count is not a Python
+list size or a body result. At count one the managed feature still exists.
+
+Proposed first spelling for review, consistent with the existing body
+pattern naming but not an approved API:
+
+```python
+with Component("Part") as part:
+    Box(6, 4, height)
+part.at(x=offset, y=5)
+part.linear_pattern(count=count, spacing=pitch, direction=Axis.X)
+```
+
+The existing Component context and placement semantics remain in charge.
+Review the return/registration policy before adding the method: a
+pattern-producing intent must not masquerade as one Component or
+Occurrence when its observed cardinality is one. A terminal operation
+handle may later become an explicit producer-set operand, but do not
+introduce a collection framework or pretend that indexed generated
+placements are authored stable references.
+
+| Existing owner | Required design boundary |
+| --- | --- |
+| Frontend component authoring | Preserve exact earlier authored placement identity and owner order; register one pattern intent, not N copied definitions or independently placed occurrences. |
+| Neutral owner validation/serialization | Retain source index, symbolic count/pitch and direction; distinguish a placement producer from definition/rigid pose. No SolidCraft IDs, names or command strings. |
+| Shared assembly planning | Extend the existing AssemblyPlan as needed, retaining exact source and chronology. First scope must refuse later authored moves or joints that the existing deferred scheduling cannot preserve. |
+| SolidCraft AssemblyExecutor | After realizing the selected original placement, bind its exact observed root path to one managed feature. Validate exact generated additions, unchanged retained transforms and definition inventory, including count one. |
+| Assembly ownership/evidence | Extend the existing checks for explicit additions by a producer. Existing OccurrenceResult.source is a single explicit copy source; do not infer per-member ancestry from list order. A separate producer-level result field may be needed after contract review. |
+| Other adapters | Refuse unsupported assembly intent without changing neutral source. |
+
+The first geometric acceptance case is a rotated root placement with
+editable X, a fixed linked sibling and an independent sentinel, then
+count growth, shrink to one, pitch, source pose and shared height edits
+with reopen. The earlier exact effect and complete-set cases remain
+separate future composition evidence. First do not promise arbitrary
+later siblings, nested paths, joints, arbitrary two-axis/circular
+composition, or instance-specific material edits. #1033 preserves the
+direct later-sibling failure. No free-copy fallback.
+
+This is design preparation only. Review after S163 archive, then
+allocate the agreed S164 implementation and exact public contract.
