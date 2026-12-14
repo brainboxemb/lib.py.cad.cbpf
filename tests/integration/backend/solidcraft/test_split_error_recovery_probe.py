@@ -327,3 +327,127 @@ def test_split_piece_downstream_binding(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_split_concave_stock_changes_result_count(
+    native_case, native_session, native_query
+):
+    """Given: U-shaped stock with an independent witness.
+    When: Move the split plane across the bridge and back.
+    Then: Preserve the full material partition as its body count changes.
+    """
+    output, command = native_case("split_concave_count")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    stock = ShapeIR(
+        BoxIR(20, 12, height), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((stock, witness))
+    values = {"split_mm": 8, "height_mm": 6}
+    feature = None
+    negative_name = None
+
+    def verify(backend):
+        x, h = values["split_mm"], values["height_mm"]
+        measured = {body.name: body for body in backend.measure()}
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1
+        assert set(nodes[0]["bodies"]) == set(measured)
+        sentinel = measured.pop("Sentinel")
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        left, *right = sorted(measured.values(), key=lambda item: item.maximum[0])
+        assert left.name != "Stock"
+        if negative_name is not None:
+            assert left.name == negative_name
+        assert "Stock" in {body.name for body in right}
+        expected_left = (12 * x if x < 5 else 8 * x + 20) * h
+        assert left.closed
+        assert left.minimum == pytest.approx((0, -6, 0))
+        assert left.maximum == pytest.approx((x, 6, h))
+        assert left.volume_mm3 == pytest.approx(expected_left)
+        if x < 5:
+            (whole,) = right
+            assert whole.closed
+            assert whole.minimum == pytest.approx((x, -6, 0))
+            assert whole.maximum == pytest.approx((20, 6, h))
+            assert whole.volume_mm3 == pytest.approx((180 - 12 * x) * h)
+        else:
+            lower, upper = sorted(right, key=lambda item: item.minimum[1])
+            for body, ymin, ymax in ((lower, -6, -2), (upper, 2, 6)):
+                assert body.closed
+                assert body.minimum == pytest.approx((x, ymin, 0))
+                assert body.maximum == pytest.approx((20, ymax, h))
+                assert body.volume_mm3 == pytest.approx(4 * (20 - x) * h)
+        assert sum(body.volume_mm3 for body in measured.values()) == pytest.approx(
+            180 * h
+        )
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "Partition"
+        )
+        return left.name, set(measured)
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        native_query(
+            backend,
+            "solid.box",
+            {
+                "length": 16,
+                "width": 4,
+                "height": 12,
+                "corner": [5, -2, -1],
+                "operation": "cut",
+                "targets": ["Stock"],
+                "name": "Slot",
+            },
+        )
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "split_mm", "expression": 8, "unit": "mm"},
+        )
+        reply = native_query(
+            backend,
+            "solid.split_body",
+            {
+                "body": "Stock",
+                "plane": {
+                    "normal": [1, 0, 0],
+                    "origin": {"x": "split_mm", "y": 0, "z": 0},
+                },
+                "name": "Partition",
+            },
+        )
+        feature = reply["feature"]
+        assert type(feature) is int
+        negative_name, members = verify(backend)
+        assert len(members) == 3
+        assert set(reply["created_bodies"]) == members - {"Stock"}
+        assert not reply.get("removed_bodies")
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("split_mm", 3),
+            ("height_mm", 9),
+            ("split_mm", 12),
+            ("split_mm", 2),
+            ("height_mm", 6),
+            ("split_mm", 8),
+        ):
+            reply = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert reply["errors"] == [], reply
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
