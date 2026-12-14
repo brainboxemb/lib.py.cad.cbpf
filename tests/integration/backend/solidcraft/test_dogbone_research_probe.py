@@ -8,22 +8,23 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
 @pytest.mark.parametrize(
-    ("style", "selection"),
+    ("style", "selection", "side"),
     [
-        ("normal", "edges"),
-        ("normal", "faces"),
-        ("minimal", "faces"),
-        ("t_bone", "faces"),
+        ("normal", "edges", None),
+        ("normal", "faces", None),
+        ("minimal", "faces", None),
+        ("t_bone", "faces", "longer"),
+        ("t_bone", "faces", "shorter"),
     ],
 )
 def test_dogbone_blind_pocket_saved_edits(
-    style, selection, native_case, native_session, native_query
+    style, selection, side, native_case, native_session, native_query
 ):
     """Given: A blind rectangular pocket in a plate and an independent cube.
     When: Apply reliefs and edit bit diameter and pocket width.
     Then: The same feature retains exact closed geometry and ownership.
     """
-    output, command = native_case(f"dogbone_pocket_{style}_{selection}")
+    output, command = native_case(f"dogbone_pocket_{style}_{selection}_{side}")
     design = output / "model.sc"
     plate = ShapeIR(
         BoxIR(40, 30, 10), position=(20, 15, 0), anchor="bottom", name="Plate"
@@ -66,6 +67,48 @@ def test_dogbone_blind_pocket_saved_edits(
             native_query(backend, "timeline.inspect", {"feature": feature})["name"]
             == "Reliefs"
         )
+        if style == "t_bone":
+            radius = diameter / 2
+            # At each square corner, the longer wall runs along X and
+            # the shorter wall along Y. Probe the two distinct material
+            # stations outside the original pocket, away from tangency.
+            points = [(20, 15, 4), (2, 2, 10)]
+            for x, y, sx, sy in (
+                (10, 8, 1, 1),
+                (10 + width, 8, -1, 1),
+                (10 + width, 22, -1, -1),
+                (10, 22, 1, -1),
+            ):
+                points.extend(
+                    (
+                        (
+                            x + sx * radius,
+                            y - sy * radius / 3,
+                            4 if side == "longer" else 10,
+                        ),
+                        (
+                            x - sx * radius / 3,
+                            y + sy * radius,
+                            4 if side == "shorter" else 10,
+                        ),
+                    )
+                )
+            picks = native_query(
+                backend,
+                "view.pick",
+                {
+                    "bodies": ["Plate"],
+                    "clouds": False,
+                    "rays": [
+                        {"origin": [x, y, 20], "dir": [0, 0, -1]}
+                        for x, y, _ in points
+                    ],
+                },
+            )
+            assert picks["frame"] == "rays" and not picks.get("warnings")
+            assert len(picks["hits"]) == len(points)
+            for hit, point in zip(picks["hits"], points, strict=True):
+                assert hit["point"] == pytest.approx(point, abs=1e-5)
 
     with native_session(output, command, role="build") as backend:
         backend.execute(model)
@@ -102,7 +145,7 @@ def test_dogbone_blind_pocket_saved_edits(
         if style == "minimal":
             args["gap"] = 0.2
         elif style == "t_bone":
-            args["side"] = "longer"
+            args["side"] = side
         reply = native_query(backend, "solid.dogbone", args)
         feature = reply["feature"]
         assert type(feature) is int
