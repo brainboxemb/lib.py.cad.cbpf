@@ -269,3 +269,150 @@ def test_cross_owner_copy_into_shared_destination(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_cross_owner_material_copy_preserves_source_frame(
+    native_case, native_session, native_query
+):
+    """Given: A source and destination with different rotated owner frames.
+    When: Copy one body across owners and edit the source history and placement.
+    Then: Preserve the captured frame, source dependency and new body ownership.
+    """
+    output, command = native_case("cross_owner_material_copy")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    source = ComponentIR(
+        "Source", (ShapeIR(BoxIR(6, 4, height), name="Block", anchor="bottom"),)
+    )
+    destination = ComponentIR(
+        "Destination",
+        (
+            ShapeIR(
+                BoxIR(2, 2, 2),
+                position=(0, 40, 0),
+                anchor="bottom",
+                name="Witness",
+            ),
+        ),
+    )
+    model = ModelIR(
+        (
+            source,
+            PlacementIR(source, "at", (10, 0, 0), rotation=(0, 0, 90)),
+            destination,
+            PlacementIR(destination, "at", (100, 0, 0), rotation=(0, 0, -90)),
+        )
+    )
+    source_id = source_occurrence = destination_id = destination_occurrence = None
+    copied_body = copied_feature = copied_name = None
+    h = 4
+    source_x = 10
+
+    def verify(backend):
+        expected = [
+            ((source_x - 2, -3, 0), (source_x + 2, 3, h), 24 * h),
+            ((8, 17, 0), (12, 23, h), 24 * h),
+            ((139, -1, 0), (141, 1, 2), 8),
+        ]
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, source_id, destination_id}
+        assert not nodes[0]["bodies"]
+        assert nodes[source_id]["bodies"] == ["Block"]
+        assert set(nodes[destination_id]["bodies"]) == {"Witness", copied_body}
+        assert copied_name in nodes[destination_id]["features"]
+        assert copied_name not in nodes[source_id]["features"]
+        assert {item["id"] for item in nodes[0]["children"]} == {
+            source_occurrence,
+            destination_occurrence,
+        }
+        for component, occurrence, x in (
+            (source_id, source_occurrence, source_x),
+            (destination_id, destination_occurrence, 100),
+        ):
+            assert nodes[component]["parent"] == 0
+            (placement,) = nodes[component]["occurrences"]
+            assert placement["id"] == occurrence
+            assert placement["transform"][3][:3] == pytest.approx((x, 0, 0))
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": copied_feature})["name"]
+            == copied_name
+        )
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        definitions = {item.name: item for item in result.created_components}
+        source_id = definitions["Source"].component
+        source_occurrence = definitions["Source"].occurrence
+        destination_id = definitions["Destination"].component
+        destination_occurrence = definitions["Destination"].occurrence
+        active = native_query(
+            backend,
+            "component.activate",
+            {
+                "component": destination_id,
+                "occurrence": destination_occurrence,
+                "path": [destination_occurrence],
+            },
+        )
+        assert active["active"] == destination_id
+        copied = native_query(
+            backend,
+            "solid.move",
+            {"bodies": ["Block"], "copy": True, "translate": [0, 20, 0]},
+        )
+        (copied_body,) = copied["created_bodies"]
+        assert copied_body not in {"Block", "Witness"}
+        copied_feature = copied["feature"]
+        assert type(copied_feature) is int
+        copied_name = native_query(
+            backend, "timeline.inspect", {"feature": copied_feature}
+        )["name"]
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for h in (6, 2, 4):
+            edit = native_query(
+                backend, "parameters.change", {"name": "height_mm", "expression": h}
+            )
+            assert edit["errors"] == []
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+        native_query(
+            backend,
+            "occurrence.move",
+            {
+                "occurrence": source_occurrence,
+                "path": [source_occurrence],
+                "translate": [5, 0, 0],
+                "space": "world",
+                "move_grounded": True,
+            },
+        )
+        source_x = 15
+        verify(backend)
+        backend.save(design)
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        h = 6
+        edit = native_query(
+            backend, "parameters.change", {"name": "height_mm", "expression": h}
+        )
+        assert edit["errors"] == []
+        verify(backend)
