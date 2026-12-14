@@ -181,3 +181,131 @@ def test_scale_then_move_rotate_replay(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("uniform", [True, False])
+def test_rotate_before_scale_preserves_affine_geometry(
+    uniform, native_case, native_session, native_query
+):
+    """Given: A box rotated away from the owner axes.
+    When: Scale around an offset point and rotate again; edit and reopen.
+    Then: Preserve the full affine solid rather than a rigid frame approximation.
+    """
+    output, command = native_case(f"rotate_before_scale_{uniform}")
+    design = output / "model.sc"
+    stock = ShapeIR(BoxIR(6, 4, 8), position=(10, 3, 0), name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    values = {"first_deg": 30, "last_deg": -20, "factor_n": 1.5}
+    pivot = (2, -1, 1)
+    origin = (10, 3, 0)
+
+    def rotate(point, about, angle):
+        x, y, z = point
+        ox, oy, _ = about
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        return (
+            ox + c * (x - ox) - s * (y - oy),
+            oy + s * (x - ox) + c * (y - oy),
+            z,
+        )
+
+    def verify(backend):
+        first, last, factor = (
+            values[key] for key in ("first_deg", "last_deg", "factor_n")
+        )
+        factors = (factor,) * 3 if uniform else (factor, 0.5, 2)
+
+        def scale(point):
+            return tuple(
+                o + s * (p - o) for o, s, p in zip(pivot, factors, point, strict=True)
+            )
+
+        center = scale(origin)
+        corners = [
+            rotate(scale(rotate(point, origin, first)), center, last)
+            for point in itertools.product((7, 13), (1, 5), (-4, 4))
+        ]
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", "Sentinel"}
+        body = measured["Stock"]
+        assert body.closed
+        assert body.minimum == pytest.approx(
+            tuple(min(p[i] for p in corners) for i in range(3)), abs=1e-5
+        )
+        assert body.maximum == pytest.approx(
+            tuple(max(p[i] for p in corners) for i in range(3)), abs=1e-5
+        )
+        assert body.volume_mm3 == pytest.approx(192 * math.prod(factors))
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((69, -1, 0))
+        assert sentinel.maximum == pytest.approx((71, 1, 2))
+        for feature, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": feature})
+            assert row["id"] == feature and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((stock, witness)))
+        for key, value in values.items():
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": value, "unit": "deg" if key.endswith("_deg") else ""},
+            )
+        features = []
+
+        def transform(command_name, params, name):
+            response = native_query(
+                backend, command_name, {"bodies": ["Stock"], **params, "name": name}
+            )
+            assert response["created_bodies"] == []
+            assert response["removed_bodies"] == []
+            assert response["changed_bodies"] == ["Stock"]
+            assert set(response["bodies"]) == {"Stock", "Sentinel"}
+            features.append((response["feature"], name))
+
+        transform(
+            "solid.move",
+            {"axis": [0, 0, 1], "angle": "first_deg", "origin": list(origin)},
+            "RotateFirst",
+        )
+        args = {"factor": "factor_n"} if uniform else {"factors": ["factor_n", 0.5, 2]}
+        transform("solid.scale", {**args, "origin": list(pivot)}, "Resize")
+        sy, sz = ("factor_n", "factor_n") if uniform else ("0.5", "2")
+        transform(
+            "solid.move",
+            {
+                "axis": [0, 0, 1],
+                "angle": "last_deg",
+                "origin": [
+                    "(2 mm + factor_n * 8 mm)",
+                    f"(-1 mm + {sy} * 4 mm)",
+                    f"(1 mm - {sz} * 1 mm)",
+                ],
+            },
+            "RotateLast",
+        )
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("first_deg", 65),
+            ("factor_n", 2),
+            ("last_deg", 80),
+            ("first_deg", -35),
+            ("factor_n", 0.75),
+            ("last_deg", -20),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
