@@ -209,3 +209,120 @@ def test_associative_scale_composes_with_affine_history(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("exact", [False, True])
+def test_associative_vertex_owner_at_coincident_pick(
+    exact, native_case, native_session, native_query
+):
+    """Given: A stock corner coincident with an independent body's corner.
+    When: Bind by point alone or by the exact stock's incident edge names.
+    Then: Distinguish the ambiguous pick from the owner-qualified reference.
+    """
+    output, command = native_case(f"scale_vertex_owner_{exact}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    stock = ShapeIR(
+        BoxIR(6, 4, height),
+        position=(10, 3, 0),
+        anchor="bottom",
+        name="Stock",
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(14, 6, 7), name="A_Witness")
+    model = ModelIR((witness, stock))
+    point = (13, 5, 6)
+    values = {"height_mm": 6, "factor_n": 1.5}
+
+    def verify(backend):
+        h, f = (values[key] for key in ("height_mm", "factor_n"))
+        intended = (13, 5, h)
+        selected = intended if exact else point
+
+        def transform(p, origin):
+            return tuple(
+                o + f * (x - o) for o, x in zip(origin, p, strict=True)
+            )
+
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", "A_Witness"}
+        stock = measured["Stock"]
+        assert stock.closed
+        assert stock.minimum == pytest.approx(transform((7, 1, 0), selected))
+        assert stock.maximum == pytest.approx(transform((13, 5, h), selected))
+        assert stock.volume_mm3 == pytest.approx(24 * h * f**3)
+        if not exact and h != 6 and f != 1:
+            # The raw pick was captured on the unrelated first body.
+            # Its incorrect pivot moves the stock away from its intended corner.
+            assert stock.maximum != pytest.approx(transform((13, 5, h), intended))
+        sentinel = measured["A_Witness"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((13, 5, 6))
+        assert sentinel.maximum == pytest.approx((15, 7, 8))
+        row = native_query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == "Resize"
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "factor_n", "expression": 1.5, "unit": ""},
+        )
+
+        def incident(body):
+            edges = native_query(backend, "model.edges", {"body": body})["edges"]
+            names = [
+                edge["name"]
+                for edge in edges
+                if any(edge[key] == pytest.approx(point) for key in ("start", "end"))
+            ]
+            assert len(names) == len(set(names)) == 3
+            return names
+
+        stock_edges = incident("Stock")
+        witness_edges = incident("A_Witness")
+        assert not set(stock_edges) & set(witness_edges)
+        about = (
+            {"type": "vertex", "at": list(point), "edges": stock_edges}
+            if exact
+            else {"vertex": list(point)}
+        )
+        reply = native_query(
+            backend,
+            "solid.scale",
+            {
+                "bodies": ["Stock"],
+                "factor": "factor_n",
+                "about": about,
+                "name": "Resize",
+            },
+        )
+        feature = reply["feature"]
+        assert reply["changed_bodies"] == ["Stock"]
+        assert not reply.get("created_bodies") and not reply.get("removed_bodies")
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("height_mm", 9),
+            ("factor_n", 2),
+            ("height_mm", 4),
+            ("factor_n", 0.75),
+            ("height_mm", 6),
+            ("factor_n", 1.5),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
