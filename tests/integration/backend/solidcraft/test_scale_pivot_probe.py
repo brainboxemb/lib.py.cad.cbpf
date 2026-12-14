@@ -162,9 +162,7 @@ def test_component_definition_scale_preserves_linked_placements(
     # The third case preserves the original failing request (1, 2, 0)
     # on the rotated source and independently predicts its actual pivot.
     origin = (-8, 99, 0) if world_point else (1, 2, 0)
-    wire_origin = (
-        (98, 11, 0) if rotated_source and not world_point else (1, 2, 0)
-    )
+    wire_origin = (98, 11, 0) if rotated_source and not world_point else (1, 2, 0)
     component = source_id = linked_id = feature = body_name = None
 
     def verify(backend):
