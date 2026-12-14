@@ -93,6 +93,19 @@ verify the actual owner-frame orientation and the observed original
 versus added body identities. Do not select by array position or
 expose the engine name in neutral IR.
 
+[49308477517](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49308477517)
+at `c4a65b4c8f849757c2545e68e3051581569a3294` passed nine focused
+geometry cases, including all four combinations of plane normal
+sign (+X/-X) and selected half-space (+/-). A downstream through
+cut removed exactly 2h volume from the chosen side and none from
+the other side after successive plane and stock-height edits and
+reopening. Both feature identities and the separate witness were
+retained. In that run the selected name was independently identified
+from initial geometry in the test only. The next revision additionally
+checks the pinned original/created-name rule and binds the cut using
+that rule, with no geometry-based selection. General multi-piece side
+membership and component-local frames remain unverified.
+
 ## 3. P3f: Scale
 
 [49294443103](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49294443103)
