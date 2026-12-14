@@ -2297,3 +2297,29 @@ P3c and P3d implementation remain subsequent obligations; retain
 the existing evidence and do not claim support from this candidate.
 
 No change to the original architecture direction, S162 parked.
+
+
+### P3c preflight against the reconciled shared ledger
+
+The exact candidate BodyExecution implementation (blob
+`67250c92940796b8967d878f3988164d6e43c624`) was exercised
+locally with five isolated ledger controls. Two independent scalar
+results and an unrelated sentinel are recorded; a joint material
+result consumes the two selected roots in authored order. The
+unchanged, split-and-consumed, fully consumed and one-survivor
+outcomes all preserve the sentinel and historical feature bindings,
+retire both original scalar operands, and account for the final
+inventory. A proposed result colliding with the sentinel is
+rejected atomically; the same ledger can then commit a valid
+transition. All five controls passed. These checks are local
+design evidence, not committed acceptance tests or measured
+multi-participant CAD behavior.
+
+The ledger already supports this ownership transfer. Do not
+introduce a second material registry for P3c. The remaining work is
+an authored fixed-participant contract, ordered plan demand and
+adapter effect validation as described in section 24. A fixed
+selection of distinct authored results must remain separate from
+a demand for all dynamically generated members of a producer;
+neither is a stable individual member selector. No new public
+syntax is chosen here, and no P3c product change has been made.
