@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
@@ -106,6 +107,146 @@ def test_fixed_scale_follows_associative_pivot(
                 {"name": key, "expression": value},
             )
             assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+@pytest.mark.parametrize("rotated_source", [False, True])
+def test_component_definition_scale_preserves_linked_placements(
+    rotated_source, native_case, native_session, native_query
+):
+    """Given: A body definition with two independent occurrence transforms.
+    When: Apply positive anisotropic scale about an owner-local point.
+    Then: Both occurrences share the scaled geometry and retain their poses.
+    """
+    output, command = native_case(f"scale_component_local_{rotated_source}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    offset = ParameterIR("offset_mm", LiteralIR(100), "mm")
+    part = ComponentIR(
+        "Part",
+        (ShapeIR(BoxIR(6, 4, height), position=(10, 5, 0), anchor="bottom", name="A"),),
+    )
+    linked = OccurrenceIR(part, "Linked", inherit_pose=False)
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    first = (
+        (PlacementIR(part, "at", (offset, 10, 0), (0, 0, 90)),)
+        if rotated_source
+        else ()
+    )
+    model = ModelIR(
+        (
+            witness,
+            part,
+            *first,
+            linked,
+            PlacementIR(linked, "at", (200, 20, 0), (0, 0, -90)),
+        )
+    )
+    values = {
+        "height_mm": 6,
+        "offset_mm": 100,
+        "fx": 2,
+        "fy": 0.5,
+        "fz": 1.5,
+    }
+    origin = (1, 2, 0)
+    component = source_id = linked_id = feature = body_name = None
+
+    def verify(backend):
+        h, ox, fx, fy, fz = (
+            values[key] for key in ("height_mm", "offset_mm", "fx", "fy", "fz")
+        )
+        x0, x1 = (origin[0] + fx * (x - origin[0]) for x in (7, 13))
+        y0, y1 = (origin[1] + fy * (y - origin[1]) for y in (3, 7))
+        z1 = fz * h
+        volume = 24 * h * fx * fy * fz
+        expected = [((49, -1, 0), (51, 1, 2), 8)]
+        if rotated_source:
+            expected.append(((ox - y1, 10 + x0, 0), (ox - y0, 10 + x1, z1), volume))
+        else:
+            expected.append(((x0, y0, 0), (x1, y1, z1), volume))
+        expected.append(((200 + y0, 20 - x1, 0), (200 + y1, 20 - x0, z1), volume))
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, vol) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(vol)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, component}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        definition = nodes[component]
+        assert definition["parent"] == 0
+        assert definition["bodies"] == [body_name]
+        occurrences = {item["id"]: item for item in definition["occurrences"]}
+        assert set(occurrences) == {source_id, linked_id}
+        assert {item["id"] for item in nodes[0]["children"]} == set(occurrences)
+        expected_source = (ox, 10, 0) if rotated_source else (0, 0, 0)
+        assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
+            expected_source
+        )
+        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "LocalScale"
+        )
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (definition,) = result.created_components
+        (copy,) = result.created_occurrences
+        component, source_id = definition.component, definition.occurrence
+        linked_id = copy.occurrence
+        assert copy.component == component
+        (body_name,) = definition.bodies
+        native_query(backend, "component.activate", {"component": component})
+        for key in ("fx", "fy", "fz"):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": values[key], "unit": ""},
+            )
+        reply = native_query(
+            backend,
+            "solid.scale",
+            {
+                "bodies": [body_name],
+                "origin": list(origin),
+                "factors": ["fx", "fy", "fz"],
+                "name": "LocalScale",
+            },
+        )
+        feature = reply["feature"]
+        assert type(feature) is int
+        assert reply["changed_bodies"] == [body_name]
+        assert not reply.get("created_bodies") and not reply.get("removed_bodies")
+        native_query(backend, "component.activate", {"component": 0})
+        verify(backend)
+        backend.save(design)
+    edits = [("fx", 0.75), ("height_mm", 9), ("fy", 1.25)]
+    if rotated_source:
+        edits.append(("offset_mm", 110))
+    edits += [("fz", 0.5), ("fx", 2), ("height_mm", 6), ("fy", 0.5), ("fz", 1.5)]
+    if rotated_source:
+        edits.append(("offset_mm", 100))
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in edits:
+            reply = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert reply["errors"] == [], reply
             values[key] = value
             verify(backend)
             backend.save(design)
