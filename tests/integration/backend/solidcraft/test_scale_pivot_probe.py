@@ -603,3 +603,85 @@ def test_scale_fixed_names_do_not_follow_new_split_members(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend, x)
+
+
+@pytest.mark.parametrize("invalid", [0, -1, 1e-9, 1e6])
+def test_scale_reports_invalid_factor_and_recovers(
+    invalid, native_case, native_session, native_query
+):
+    """Given: A saved uniformly scaled box.
+    When: An edit violates the pinned engine's factor domain.
+    Then: Report the feature error and recover on a later valid edit.
+    """
+    output, command = native_case(f"scale_invalid_factor_{invalid}")
+    design = output / "model.sc"
+    stock = ShapeIR(
+        BoxIR(10, 4, 6), position=(8, 3, 0), anchor="bottom", name="Stock"
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    feature = None
+
+    def verify(backend, factor):
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", "Sentinel"}
+        body = measured["Stock"]
+        assert body.closed
+        assert body.minimum == pytest.approx((3 * factor, factor, 0))
+        assert body.maximum == pytest.approx((13 * factor, 5 * factor, 6 * factor))
+        assert body.volume_mm3 == pytest.approx(240 * factor**3)
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+        observed = native_query(backend, "timeline.inspect", {"feature": feature})
+        assert observed["id"] == feature and observed["name"] == "Resize"
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((stock, witness)))
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "factor_n", "expression": 1.5, "unit": ""},
+        )
+        reply = native_query(
+            backend,
+            "solid.scale",
+            {
+                "bodies": ["Stock"],
+                "origin": [0, 0, 0],
+                "factor": "factor_n",
+                "name": "Resize",
+            },
+        )
+        feature = reply["feature"]
+        assert type(feature) is int
+        assert reply["changed_bodies"] == ["Stock"]
+        verify(backend, 1.5)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 1.5)
+        failed = native_query(
+            backend,
+            "parameters.change",
+            {"name": "factor_n", "expression": invalid},
+        )
+        assert any(
+            error["feature"] == "Resize"
+            and "scale factors must be positive" in error["error"]
+            for error in failed["errors"]
+        ), failed
+        recovered = native_query(
+            backend,
+            "parameters.change",
+            {"name": "factor_n", "expression": 0.75},
+        )
+        assert recovered["errors"] == [], recovered
+        verify(backend, 0.75)
+        backend.save(design)
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 0.75)
