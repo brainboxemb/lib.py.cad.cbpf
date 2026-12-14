@@ -7,9 +7,7 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
 
-def test_independent_component_clone_replays(
-    native_case, native_session, native_query
-):
+def test_independent_component_clone_replays(native_case, native_session, native_query):
     """Given: A part with a local dimension dependency and a design parameter.
     When: Paste a new definition and independently edit its feature inputs.
     Then: Preserve independent history and the explicit shared design parameter.
@@ -80,9 +78,7 @@ def test_independent_component_clone_replays(
             assert current[length]["value"] == pytest.approx(value)
             assert current[width]["value"] == pytest.approx(2 * value)
             assert current[width]["uses"] == [length]
-        shared = [
-            row for row in current.values() if row["uses"] == ["height_mm"]
-        ]
+        shared = [row for row in current.values() if row["uses"] == ["height_mm"]]
         assert len(shared) == 2
         assert all(row["value"] == pytest.approx(h) for row in shared)
 
@@ -92,12 +88,8 @@ def test_independent_component_clone_replays(
         part_id = definition.component
         source_occurrence = definition.occurrence
         initial = rows(backend)
-        (source_length,) = (
-            name for name, row in initial.items() if row["value"] == 2
-        )
-        (source_width,) = (
-            name for name, row in initial.items() if row["value"] == 3
-        )
+        (source_length,) = (name for name, row in initial.items() if row["value"] == 2)
+        (source_width,) = (name for name, row in initial.items() if row["value"] == 3)
         users = native_query(backend, "parameters.users", {"name": source_length})
         (source_feature,) = {entry["feature"] for entry in users["drives"]}
         change(backend, source_width, f"{source_length} * 2")
@@ -119,9 +111,7 @@ def test_independent_component_clone_replays(
         (clone_feature,) = copied["features"]
         current = rows(backend)
         new_names = current.keys() - initial.keys()
-        (clone_length,) = (
-            name for name in new_names if current[name]["value"] == 2
-        )
+        (clone_length,) = (name for name in new_names if current[name]["value"] == 2)
         (clone_width,) = (
             name for name in new_names if current[name]["uses"] == [clone_length]
         )
