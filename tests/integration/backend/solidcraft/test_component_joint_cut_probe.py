@@ -10,7 +10,10 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 def test_component_joint_cut_replay(
     initial_depth, native_case, native_session, native_query
 ):
-    """Preserve definition and occurrence identity through empty material."""
+    """Given: A linked component containing two independent material bodies.
+    When: Apply one component-local cut and edit through complete consumption.
+    Then: Preserve definition, occurrence identity, placement and root material.
+    """
     output, command = native_case(f"component_joint_cut_{initial_depth}")
     design = output / "model.sc"
     a = ShapeIR(BoxIR(5, 5, 10), position=(2.5, 2.5, 5), name="A")
