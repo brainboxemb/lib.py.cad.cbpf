@@ -38,6 +38,10 @@ def _ledger():
     ],
 )
 def test_fixed_operand_rejection_preserves_live_results(indices):
+    """Given: Distinct current, stale, empty and multi-member material results.
+    When: Resolve an invalid fixed selection of result indices.
+    Then: Reject it atomically and retain valid ordered operands and history.
+    """
     execution = _ledger()
     with pytest.raises(ForgeError):
         execution.fixed_operands(indices)
@@ -56,6 +60,10 @@ def _command():
 
 
 def test_fixed_target_binding_is_distinct_from_scalar_binding():
+    """Given: A finite extrusion cut and two ordered distinct bodies.
+    When: Bind fixed targets and serialize the command.
+    Then: Emit one explicit target list and preserve the separate scalar path.
+    """
     command = _command()
     assert command.to_dict() == {
         "command": "solid.extrude",
@@ -78,6 +86,10 @@ def test_fixed_target_binding_is_distinct_from_scalar_binding():
 
 @pytest.mark.parametrize("targets", [(), ("A",), ("A", "A"), ("A", "")])
 def test_invalid_fixed_target_binding(targets):
+    """Given: An empty, singleton, duplicated or invalid body-name selection.
+    When: Attempt fixed-target binding.
+    Then: Reject the invalid selection before serialization.
+    """
     with pytest.raises(ValueError):
         ExtrudeCommand(2, "positive", operation="cut").bind_targets(targets)
 
@@ -94,6 +106,10 @@ def test_invalid_fixed_target_binding(targets):
     ],
 )
 def test_fixed_target_binding_refuses_other_operations(changes):
+    """Given: An extrusion outside the bounded finite fixed-target cut scope.
+    When: Attempt fixed-target binding.
+    Then: Reject the operation rather than changing its meaning.
+    """
     command = replace(ExtrudeCommand(2, "positive", operation="cut"), **changes)
     with pytest.raises(ValueError):
         command.bind_targets(("A", "B"))
@@ -135,6 +151,10 @@ def _validate(response, command=None, **options):
 def test_fixed_participant_transition_preserves_exact_order(
     removed, created, changed, expected
 ):
+    """Given: A joint cut response with retained, removed or newly created bodies.
+    When: Validate the exact effects and record the joint result.
+    Then: Consume both selected results, preserve ordering and unrelated history.
+    """
     response = _response()
     response.update(
         bodies=sorted(
@@ -182,6 +202,10 @@ def test_fixed_participant_transition_preserves_exact_order(
     ],
 )
 def test_fixed_participant_rejects_inconsistent_effects(changes):
+    """Given: A malformed or inconsistent complete document inventory or effect list.
+    When: Validate the joint cut response.
+    Then: Reject it without accepting any material transition.
+    """
     with pytest.raises(ForgeError):
         _validate(_response() | changes)
 
@@ -203,6 +227,10 @@ def test_fixed_participant_rejects_inconsistent_effects(changes):
     ],
 )
 def test_fixed_participant_rejects_invalid_scope(options):
+    """Given: A fixed-target command with conflicting execution scope or ownership.
+    When: Validate its effects.
+    Then: Reject unsupported scope instead of applying scalar semantics.
+    """
     with pytest.raises(ForgeError):
         _validate(_response(), **options)
 
@@ -222,5 +250,9 @@ def test_fixed_participant_rejects_invalid_scope(options):
     ],
 )
 def test_fixed_participant_rejects_invalid_bound_command(changes):
+    """Given: An invalid directly constructed fixed-target extrusion command.
+    When: Validate the returned effects.
+    Then: Reject malformed targets and unsupported operation types.
+    """
     with pytest.raises(ForgeError):
         _validate(_response(), command=replace(_command(), **changes))
