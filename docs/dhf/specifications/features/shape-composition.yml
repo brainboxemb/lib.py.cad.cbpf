@@ -18,6 +18,7 @@ api:
   - booleans.union
   - booleans.cut
   - booleans.joint_cut
+  - transformations.scale
   - transformations.split
   - booleans.intersect
   - geometry.reference
@@ -132,3 +133,12 @@ specifications:
       member. Preserve authored plane expressions, source ownership and
       independent material. Refuse independent reuse of consumed
       dependencies and unsupported scalar continuation.
+  - id: SPEC-SHAPE-SCALE
+    title: Scale material about a fixed owner-local point
+    statement: >-
+      Apply a strictly positive finite dimensionless uniform factor or
+      independent XYZ factors to one exact material source. Preserve
+      editable factors and the fixed pivot in owner coordinates. Replace
+      the source with the same scaled material receiver; retain a managed
+      feature even when the initial factor is one. Preserve independent
+      material and reject unverified continuation or reused dependencies.
