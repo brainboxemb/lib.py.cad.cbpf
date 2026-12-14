@@ -486,3 +486,22 @@ pattern feature. Their IDs and local poses remain fixed while shared
 definition height edits propagate. The independent oracles confirm
 the upstream source distinction and extend #1033 to nested paths.
 No product occurrence-pattern contract has been introduced.
+
+
+### Full regression after the profile correction (2026-12-14)
+
+The draft primary job in [49266923819](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49266923819) at `ae7960da` completed successfully: 2006 unit, 479 source integration, 539 tooling, seven architecture and 769 measured SolidCraft cases (174 + 235 + 185 + 175). The API checks also passed. This is 3800 cases across the five stated categories, with one additional measured case compared with the pre-correction full run. Publication and archive jobs were skipped. The candidate remains a research draft, not Ready acceptance; DEV remains `ec81f71f`, S161 accepted and S162 parked.
+
+### P3d next research: cross-owner linked placement versus independent copy
+
+Reviewed CBPF at `ec81f71f` and SolidCraft at `4779e45a4dc7e81bded1b43a708281fc55cd3988`.
+
+- CBPF `ir/component.py:validate_owner` requires an OccurrenceIR source to be an earlier root in the same owner. The existing assembly plan records the destination owner but `CopyOccurrenceCommand` emits only the source occurrence ID. The executor checks the returned definition ID and new occurrence ID, then records the expected parent. Do not remove the same-owner check alone: doing so would not realize the requested destination.
+- SolidCraft [copy_occurrence](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component.rs#L1198-L1247) accepts an explicit destination parent and an exact source path. Default copying retains the source's local transform; `in_place: true` instead computes the destination-local transform from the selected world pose and optional world translation. A shared destination definition means that a new local child is visible under every placement of that definition. This is not a pattern feature and does not create another material definition.
+- SolidCraft [PasteNewKeys](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/component.rs#L1925-L2007) and [clone implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/component_clone.rs#L297-L350) distinguish independent definition/history copies. The response exposes frozen bodies and notices for retained external links or omitted relationships. An initially identical shape is not sufficient evidence for independent editable history. The upstream generated-feature parameter independence test in component_clone_tests.rs is a useful source lead, not CBPF execution evidence.
+
+The next direct-engine probe on #1026 will compare a linked copy into a translated, rotated parent with local versus world-preserving placement. Use a 6 x 4 x h mm source part at world (10,0,0), a destination translated (100,0,0) and turned 90 degrees about Z, and translation (0,20,0). Expect local mode to yield world center (80,10) and swapped XY extents (4,6); world mode to yield (10,20) and unchanged extents (6,4). The source retains its pose. The destination contains an unrelated child, whose exact bounds and ownership must remain unchanged. The new occurrence must reference the original definition; changing h from 4 to 6 must update both placements to volume 144 mm³ with unchanged identities through saved reopening. Check the actual destination children, source definition membership and occurrence-local transform; never infer ownership from body names.
+
+Subsequent independent-copy probes should distinguish generated feature parameters from intentionally shared external user parameters, require new definition and feature identities, edit source and copied dimensions separately, and check saved reopening. Treat frozen geometry and omitted boundary relationships as unsupported for a fully editable independent-copy contract, not as success.
+
+This is research within P3d, not approval of a public source-reference or placement API. Keep owner-local placement and material execution separate, and reuse the assembly planner and executor. Do not extend the material ledger to store occurrence paths. No product implementation or new numbered step is requested.
