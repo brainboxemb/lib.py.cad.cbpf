@@ -1,0 +1,133 @@
+"""Measure linked cross-owner copies in local and world placement frames."""
+
+import pytest
+
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, PlacementIR, ShapeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+
+
+@pytest.mark.parametrize("in_place", [False, True])
+def test_cross_owner_linked_copy_replays(
+    in_place, native_case, native_session, native_query
+):
+    """Given: A part and an independently transformed destination assembly.
+    When: Copy the exact source occurrence into the destination.
+    Then: Preserve the chosen placement frame, definition and saved edit history.
+    """
+    output, command = native_case(f"cross_owner_linked_copy_{in_place}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    part = ComponentIR(
+        "Part", (ShapeIR(BoxIR(6, 4, height), name="Block", anchor="bottom"),)
+    )
+    sentinel = ComponentIR(
+        "Sentinel",
+        (ShapeIR(BoxIR(2, 2, 2), name="Witness", anchor="bottom"),),
+    )
+    destination = ComponentIR(
+        "Destination",
+        (sentinel, PlacementIR(sentinel, "at", (0, 40, 0))),
+        assembly=True,
+    )
+    model = ModelIR(
+        (
+            part,
+            PlacementIR(part, "at", (10, 0, 0)),
+            destination,
+            PlacementIR(destination, "at", (100, 0, 0), rotation=(0, 0, 90)),
+        )
+    )
+    part_id = parent_id = sentinel_id = None
+    source_id = parent_occurrence = sentinel_occurrence = copy_id = None
+    h = 4
+
+    def verify(backend):
+        expected = [
+            ((7, -2, 0), (13, 2, h), 24 * h),
+            ((59, -1, 0), (61, 1, 2), 8),
+        ]
+        if in_place:
+            expected.append(((7, 18, 0), (13, 22, h), 24 * h))
+            local_center = (20, 90, 0)
+        else:
+            expected.append(((78, 7, 0), (82, 13, h), 24 * h))
+            local_center = (10, 20, 0)
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, part_id, parent_id, sentinel_id}
+        assert not nodes[0]["bodies"] and not nodes[parent_id]["bodies"]
+        definition = nodes[part_id]
+        assert definition["parent"] == 0
+        assert definition["bodies"] == ["Block"]
+        assert nodes[sentinel_id]["parent"] == parent_id
+        assert nodes[sentinel_id]["bodies"] == ["Witness"]
+        assert {item["id"] for item in nodes[0]["children"]} == {
+            source_id,
+            parent_occurrence,
+        }
+        assert {item["id"] for item in nodes[parent_id]["children"]} == {
+            sentinel_occurrence,
+            copy_id,
+        }
+        placements = {item["id"]: item for item in definition["occurrences"]}
+        assert set(placements) == {source_id, copy_id}
+        source = placements[source_id]
+        copied = placements[copy_id]
+        assert source["parent"] == 0 and copied["parent"] == parent_id
+        assert source["transform"][3][:3] == pytest.approx((10, 0, 0))
+        assert copied["transform"][3][:3] == pytest.approx(local_center, abs=1e-6)
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        definitions = {item.name: item for item in result.created_components}
+        part_id = definitions["Part"].component
+        source_id = definitions["Part"].occurrence
+        parent_id = definitions["Destination"].component
+        parent_occurrence = definitions["Destination"].occurrence
+        sentinel_id = definitions["Sentinel"].component
+        sentinel_occurrence = definitions["Sentinel"].occurrence
+        params = {
+            "occurrence": source_id,
+            "path": [source_id],
+            "parent": parent_id,
+            "translate": [0, 20, 0],
+            "in_place": in_place,
+        }
+        if in_place:
+            params["parent_path"] = [parent_occurrence]
+        copied = native_query(backend, "occurrence.copy", params)
+        assert copied["component"] == part_id
+        copy_id = copied["occurrence"]
+        assert type(copy_id) is int and copy_id not in {
+            source_id,
+            parent_occurrence,
+            sentinel_occurrence,
+        }
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for h in (6, 2, 4):
+            edit = native_query(
+                backend, "parameters.change", {"name": "height_mm", "expression": h}
+            )
+            assert edit["errors"] == []
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
