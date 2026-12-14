@@ -38,8 +38,7 @@ def test_linked_component_empty_result_replays(
         expected = [((4.5, 1.5, 0), (6.5, 3.5, 4), 16)]
         if height < 10:
             expected.extend(
-                ((x, 0, height), (x + 5, 5, 10), 25 * (10 - height))
-                for x in (0, 30)
+                ((x, 0, height), (x + 5, 5, 10), 25 * (10 - height)) for x in (0, 30)
             )
         assert len(measured) == len(expected)
         for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
