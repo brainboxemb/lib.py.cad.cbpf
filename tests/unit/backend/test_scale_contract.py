@@ -70,7 +70,9 @@ def test_scale_adapter_rejects_unverified_source():
     "primitive",
     [BoxIR(6, 4, 8), CylinderIR(6, 8), SphereIR(6), ConeIR(6, 8, 2), TorusIR(6, 1.5)],
 )
-@pytest.mark.verifies("VER-SC-SHAPE-PRIMITIVE-SCALE-PLAN", id="TEST-PRIMITIVE-SCALE-PLAN")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-PRIMITIVE-SCALE-PLAN", id="TEST-PRIMITIVE-SCALE-PLAN"
+)
 def test_scale_preserves_analytic_source_operation(primitive):
     """Given: One stable authored analytic primitive.
     When: Plan an anisotropic scale about an offset point.
