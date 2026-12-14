@@ -12,7 +12,9 @@ from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
 
 
 @pytest.mark.parametrize("explicit_units", [False, True])
-@pytest.mark.verifies("VER-SHAPE-SCALE-COMPOSITION-INTENT", id="TEST-SCALE-COMPOSITION-INTENT")
+@pytest.mark.verifies(
+    "VER-SHAPE-SCALE-COMPOSITION-INTENT", id="TEST-SCALE-COMPOSITION-INTENT"
+)
 def test_ordered_scale_transforms_affine_origin(explicit_units):
     """Given: A displaced bottom-anchored box and two scale factors.
     When: Apply scale, relative move, repeated scale and rotation.
@@ -36,20 +38,33 @@ def test_ordered_scale_transforms_affine_origin(explicit_units):
         assert isinstance(moved.to_ir().geometry, BodyMoveIR)
         assert moved.to_ir().geometry.source is scaled.to_ir()
         origin = result.to_ir().origin_coordinates()
-        assert tuple(scalar_value(value) for value in origin) == pytest.approx((12.75, -0.25, 1.5))
+        assert tuple(scalar_value(value) for value in origin) == pytest.approx(
+            (12.75, -0.25, 1.5)
+        )
         model = ModelIR((result.to_ir(),))
         assert {p.name: p.unit for p in model.parameters} == {
-            "position": "mm", "factor": "", "repeat": "",
+            "position": "mm",
+            "factor": "",
+            "repeat": "",
         }
-        scalars = tuple((value, "mm") for value in origin if isinstance(value, ScalarIR))
+        scalars = tuple(
+            (value, "mm") for value in origin if isinstance(value, ScalarIR)
+        )
         resolved = resolve_parameters(model.objects, extra_scalars=scalars)
-        assert {p.name: p.unit for p in resolved} == {p.name: p.unit for p in model.parameters}
+        assert {p.name: p.unit for p in resolved} == {
+            p.name: p.unit for p in model.parameters
+        }
         refs = {id(ref) for value, _ in scalars for ref in parameter_references(value)}
         assert refs == {id(x.ir), id(f.ir), id(g.ir)}
 
 
-@pytest.mark.parametrize("operation", ["cut", "pattern", "copy", "datum", "material", "at", "split", "direct_ir"])
-@pytest.mark.verifies("VER-SHAPE-SCALE-COMPOSITION-REJECTION", id="TEST-SCALE-COMPOSITION-REJECTION")
+@pytest.mark.parametrize(
+    "operation",
+    ["cut", "pattern", "copy", "datum", "material", "at", "split", "direct_ir"],
+)
+@pytest.mark.verifies(
+    "VER-SHAPE-SCALE-COMPOSITION-REJECTION", id="TEST-SCALE-COMPOSITION-REJECTION"
+)
 def test_scale_transform_chain_does_not_enable_other_consumers(operation):
     """Given: A final move and rotation after a scale.
     When: Request another, unverified geometry consumer or datum.
