@@ -60,8 +60,7 @@ def test_scale_then_move_rotate_replay(
             )
             moved = (scaled[0] + dx, scaled[1] - 2, scaled[2] + 3)
             return tuple(
-                o + repeat * (p - o)
-                for o, p in zip(second_pivot, moved, strict=True)
+                o + repeat * (p - o) for o, p in zip(second_pivot, moved, strict=True)
             )
 
         authored_origin = pre_rotate((x, 3, 0))
@@ -70,7 +69,13 @@ def test_scale_then_move_rotate_replay(
         for point in itertools.product((x - 3, x + 3), (1, 5), (0, h)):
             px, py, pz = pre_rotate(point)
             ox, oy, _ = authored_origin
-            corners.append((ox + c * (px - ox) - s * (py - oy), oy + s * (px - ox) + c * (py - oy), pz))
+            corners.append(
+                (
+                    ox + c * (px - ox) - s * (py - oy),
+                    oy + s * (px - ox) + c * (py - oy),
+                    pz,
+                )
+            )
         expected_min = tuple(min(p[i] for p in corners) for i in range(3))
         expected_max = tuple(max(p[i] for p in corners) for i in range(3))
         measured = {body.name: body for body in backend.measure()}
@@ -95,24 +100,38 @@ def test_scale_then_move_rotate_replay(
         for name, value in values.items():
             if name in {"height_mm", "position_mm"}:
                 continue
-            unit = "mm" if name.endswith("_mm") else "deg" if name.endswith("_deg") else ""
-            native_query(backend, "parameters.add", {"name": name, "expression": value, "unit": unit})
+            unit = (
+                "mm" if name.endswith("_mm") else "deg" if name.endswith("_deg") else ""
+            )
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": name, "expression": value, "unit": unit},
+            )
 
         features = []
 
         def transform(command_name, params, name):
-            response = native_query(backend, command_name, {"bodies": ["Stock"], **params, "name": name})
+            response = native_query(
+                backend, command_name, {"bodies": ["Stock"], **params, "name": name}
+            )
             assert response["created_bodies"] == []
             assert response["removed_bodies"] == []
             assert response["changed_bodies"] == ["Stock"]
             assert set(response["bodies"]) == {"Stock", "Sentinel"}
             features.append((response["feature"], name))
 
-        scale_args = {"factor": "fx_n"} if uniform else {"factors": ["fx_n", "fy_n", "fz_n"]}
+        scale_args = (
+            {"factor": "fx_n"} if uniform else {"factors": ["fx_n", "fy_n", "fz_n"]}
+        )
         transform("solid.scale", {**scale_args, "origin": list(pivot)}, "Resize")
         transform("solid.move", {"translate": ["move_mm", -2, 3]}, "Translate")
         if repeat_scale:
-            transform("solid.scale", {"factor": "repeat_n", "origin": list(second_pivot)}, "ResizeAgain")
+            transform(
+                "solid.scale",
+                {"factor": "repeat_n", "origin": list(second_pivot)},
+                "ResizeAgain",
+            )
         # Independent analytic expression for the transformed authored origin.
         sy, sz = ("fx_n", "fx_n") if uniform else ("fy_n", "fz_n")
         origin = [
@@ -126,20 +145,34 @@ def test_scale_then_move_rotate_replay(
                 f"(2 mm + repeat_n * ({origin[1]} - 2 mm))",
                 f"(repeat_n * {origin[2]})",
             ]
-        transform("solid.move", {"axis": [0, 0, 1], "angle": "angle_deg", "origin": origin}, "Rotate")
+        transform(
+            "solid.move",
+            {"axis": [0, 0, 1], "angle": "angle_deg", "origin": origin},
+            "Rotate",
+        )
         verify(backend)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        edits = [("fx_n", 2), ("position_mm", 15), ("height_mm", 9), ("move_mm", 7), ("angle_deg", -45)]
+        edits = [
+            ("fx_n", 2),
+            ("position_mm", 15),
+            ("height_mm", 9),
+            ("move_mm", 7),
+            ("angle_deg", -45),
+        ]
         if not uniform:
             edits.extend((("fy_n", 1.25), ("fz_n", 0.5)))
         if repeat_scale:
             edits.extend((("repeat_n", 1.5), ("repeat_n", 1)))
         edits.extend((("fx_n", 1), ("angle_deg", 90), ("position_mm", 8)))
         for key, value in edits:
-            reply = native_query(backend, "parameters.change", {"name": key, "expression": value})
+            reply = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
             assert reply["errors"] == [], reply
             values[key] = value
             verify(backend)
