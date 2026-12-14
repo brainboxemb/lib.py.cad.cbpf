@@ -491,9 +491,7 @@ def test_split_linked_component_in_local_frame(
     local_bodies = set()
 
     def verify(backend):
-        x, h, offset_x = (
-            values[key] for key in ("split_mm", "height_mm", "offset_mm")
-        )
+        x, h, offset_x = (values[key] for key in ("split_mm", "height_mm", "offset_mm"))
         expected = [((49, -1, 0), (51, 1, 2), 8)]
         for lo, hi in ((0, x), (x, 20)):
             volume = 8 * (hi - lo) * h
@@ -527,9 +525,7 @@ def test_split_linked_component_in_local_frame(
         assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
             expected_source
         )
-        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx(
-            (200, 20, 0)
-        )
+        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
         assert (
             native_query(backend, "timeline.inspect", {"feature": feature})["name"]
             == "Partition"
