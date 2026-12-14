@@ -336,8 +336,14 @@ and edit invalidation. The solid executor owns ordered execution and
 the BodyExecution ledger. It requests topology or feature observations
 only where demanded by the plan. Result normalization and transition
 validation are adapter responsibilities; the generic ledger commits
-validated body and feature identities together. The topology executor
-stages new observations until the validated transition commits.
+validated body and feature identities together. Each live body handle
+belongs to the current result index within its execution owner. A later
+operation that retains or reuses the handle does not revive an earlier
+material result. Historical feature references remain separate. An empty
+material result is valid, but an operation with no material result is
+not a final material root. Final roots must be unique and account for
+all current bodies. The topology executor stages new observations until
+the validated transition commits.
 A failed CAD command is not a promise of rollback or safe retry.
 Do not retry an already mutated model silently.
 
