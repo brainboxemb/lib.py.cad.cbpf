@@ -190,9 +190,9 @@ def test_curved_scale_with_oblique_rotations(
             return -half, half
 
         volume = {
-            "cylinder": math.pi * (size / 2)**2 * 8,
+            "cylinder": math.pi * (size / 2) ** 2 * 8,
             "sphere": 4 * math.pi * size**3 / 3,
-            "frustum": math.pi * 8 * ((size / 2)**2 + size / 2 + 1) / 3,
+            "frustum": math.pi * 8 * ((size / 2) ** 2 + size / 2 + 1) / 3,
             "torus": 2 * math.pi**2 * size * 1.5**2,
         }[kind]
         bounds = [interval(row) for row in rows]
@@ -248,9 +248,7 @@ def test_curved_scale_with_oblique_rotations(
             {"axis": [0, 1, 0], "angle": "first_deg", "origin": ["position_mm", 3, 0]},
             "RotateFirst",
         )
-        args = (
-            {"factor": "factor_n"} if uniform else {"factors": ["factor_n", 0.5, 2]}
-        )
+        args = {"factor": "factor_n"} if uniform else {"factors": ["factor_n", 0.5, 2]}
         transform("solid.scale", {**args, "origin": list(pivot)}, "Resize")
         sy, sz = ("factor_n", "factor_n") if uniform else ("0.5", "2")
         transform(
