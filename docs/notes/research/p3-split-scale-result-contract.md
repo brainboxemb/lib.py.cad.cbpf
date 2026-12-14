@@ -78,6 +78,21 @@ pivot cases also passed. This is complete partition evidence;
 it does not establish a stable semantic selector for an individual
 piece of the partition.
 
+Pinned SolidCraft source narrows the possible member-binding mechanism:
+[`split_by_plane_traced` and `split_side_lumps`](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval.rs#L34134-L34204)
+produce the positive half-space first, then the negative half-space,
+and keep each side's first piece before any extra disconnected lumps.
+[Split evaluation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval.rs#L30274-L30314)
+keeps the original body name on the first piece and assigns the
+remaining names in this internal order (with collision handling).
+This is a pinned adapter-specific source lead, not a public order
+contract or proof that arbitrary sides have one stable member.
+A subsequent measured probe checks both oriented half-spaces with
+fixed downstream cut binding; before implementing any side API,
+verify the actual owner-frame orientation and the observed original
+versus added body identities. Do not select by array position or
+expose the engine name in neutral IR.
+
 ## 3. P3f: Scale
 
 [49294443103](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49294443103)
