@@ -875,3 +875,19 @@ and independently predicted additions per definition. Count one must
 still yield a managed feature, with an empty addition set. Retain all
 existing geometric and saved-edit assertions. This is a measurement on
 the research branch only, not a new product execution path.
+
+
+### Public candidate source gate and current exact-tree requests
+
+Source run [49288959812](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49288959812)
+at `6a6dee6a` passed 2084 unit, 483 source integration, seven
+architecture tests, API preflight/contract, source examples, and all
+selected module checks. The draft has one new API ID, one SPEC,
+one BKS, ten VER and 35 distinct TEST identities across existing
+test owners. The canonical example has its own measured assertion.
+The full draft request [49289319877](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49289319877)
+at `42489a1d` restores all primary layers. The exact occurrence
+response probe [49289966220](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49289966220)
+at `f8747a40` is separate and retains all three earlier cases.
+These requests are not acceptance evidence until their conclusions
+are observed. No merge, milestone assignment or publication is made.
