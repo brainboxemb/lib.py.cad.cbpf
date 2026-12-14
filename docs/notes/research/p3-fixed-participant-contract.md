@@ -1543,3 +1543,7 @@ bit-diameter edits and reopening. These are geometry-before-placement
 tests consistent with the existing assembly executor. Equal wall
 length and tangent-blend semantics remain unverified. No public CNC
 API or production implementation is approved.
+
+### S164 Ready candidate and remaining gate (2026-12-14)
+
+The owner approved the bounded root occurrence-pattern contract; product implementation is #1041 at `a1b4ea1f31e387f56f96746d48d9629069c5d18a`. Full Ready run [49324194181](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49324194181) succeeded (2118 unit, 487 integration, 539 tooling, 7 architecture, 796 SolidCraft measured cases). The candidate is not yet merged or archived. The next numbered product milestone requires the owner-authorized merge followed by permanent acceptance and exact archive. Independent Split/Scale/CNC engine research remains separate. Current proposals: `p3-split-implementation-proposal.md` and `p3-scale-implementation-proposal.md`.
