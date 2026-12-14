@@ -1752,6 +1752,9 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/executors/assembly.py": {
             "dataclasses",
+            "typing",
+            "cbpf.backend.solidcraft.commands.pattern",
+            "cbpf.ir.scalar",
             "cbpf.backend.solidcraft.joints",
             "__future__",
             "cbpf.backend",
