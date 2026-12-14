@@ -15,12 +15,25 @@ class PatternCommand(Command):
     feature_sources: tuple[int, ...] = ()
     body: str | None = None
     features: tuple[str, ...] = ()
+    complete_set: bool = False
+    members: tuple[str, ...] = ()
 
     def bind(self, target: str | None, tool: str | None) -> "PatternCommand":
         """Bind the observed source body."""
-        if target is None or tool is not None:
+        if self.complete_set or target is None or tool is not None:
             raise ValueError("Expected one source body.")
         return replace(self, body=target)
+
+    def bind_set(self, members: tuple[str, ...]) -> "PatternCommand":
+        """Bind all members for effect validation, not for wire selection."""
+        if (
+            not self.complete_set
+            or not members
+            or len(set(members)) != len(members)
+            or len(self.feature_sources) != 1
+        ):
+            raise ValueError("Expected one complete body set and its producer.")
+        return replace(self, members=members)
 
     def bind_features(self, names: tuple[str, ...]) -> "PatternCommand":
         """Bind the ordered, distinct native feature names."""
@@ -42,7 +55,16 @@ class PatternCommand(Command):
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the native pattern operation."""
-        if self.body is None or len(self.features) != len(self.feature_sources):
+        if self.complete_set:
+            if (
+                not self.members
+                or self.body is not None
+                or len(set(self.members)) != len(self.members)
+                or len(self.feature_sources) != 1
+                or len(self.features) != 1
+            ):
+                raise ValueError("Missing complete-set pattern source.")
+        elif self.body is None or len(self.features) != len(self.feature_sources):
             raise ValueError("Missing observed pattern source.")
         if self.kind == "path" and "path" not in self.params:
             raise ValueError("Missing observed path curves.")
