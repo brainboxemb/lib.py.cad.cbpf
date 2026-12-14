@@ -8,23 +8,28 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
 @pytest.mark.parametrize(
-    ("style", "selection", "side"),
+    ("style", "selection", "side", "initial_width"),
     [
-        ("normal", "edges", None),
-        ("normal", "faces", None),
-        ("minimal", "faces", None),
-        ("t_bone", "faces", "longer"),
-        ("t_bone", "faces", "shorter"),
+        ("normal", "edges", None, 20),
+        ("normal", "faces", None, 20),
+        ("minimal", "faces", None, 20),
+        ("t_bone", "faces", "longer", 20),
+        ("t_bone", "faces", "shorter", 20),
+        ("t_bone", "faces", "longer", 10),
+        ("t_bone", "faces", "shorter", 10),
     ],
 )
 def test_dogbone_blind_pocket_saved_edits(
-    style, selection, side, native_case, native_session, native_query
+    style, selection, side, initial_width, native_case, native_session, native_query
 ):
     """Given: A blind rectangular pocket in a plate and an independent cube.
     When: Apply reliefs and edit bit diameter and pocket width.
     Then: The same feature retains exact closed geometry and ownership.
     """
-    output, command = native_case(f"dogbone_pocket_{style}_{selection}_{side}")
+    output, command = native_case(
+        f"dogbone_pocket_{style}_{selection}_{side}_{initial_width}"
+    )
+    edited_width = 24 if initial_width > 14 else 12
     design = output / "model.sc"
     plate = ShapeIR(
         BoxIR(40, 30, 10), position=(20, 15, 0), anchor="bottom", name="Plate"
@@ -69,10 +74,10 @@ def test_dogbone_blind_pocket_saved_edits(
         )
         if style == "t_bone":
             radius = diameter / 2
-            # At each square corner, the longer wall runs along X and
-            # the shorter wall along Y. Probe the two distinct material
-            # stations outside the original pocket, away from tangency.
-            points = [(20, 15, 4), (2, 2, 10)]
+            # Probe both walls independently, away from tangency. The
+            # X wall is longer only when the current pocket width exceeds 14.
+            x_wall_selected = (width > 14) == (side == "longer")
+            points = [(10 + width / 2, 15, 4), (2, 2, 10)]
             for x, y, sx, sy in (
                 (10, 8, 1, 1),
                 (10 + width, 8, -1, 1),
@@ -84,12 +89,12 @@ def test_dogbone_blind_pocket_saved_edits(
                         (
                             x + sx * radius,
                             y - sy * radius / 3,
-                            4 if side == "longer" else 10,
+                            4 if x_wall_selected else 10,
                         ),
                         (
                             x - sx * radius / 3,
                             y + sy * radius,
-                            4 if side == "shorter" else 10,
+                            10 if x_wall_selected else 4,
                         ),
                     )
                 )
@@ -111,7 +116,7 @@ def test_dogbone_blind_pocket_saved_edits(
 
     with native_session(output, command, role="build") as backend:
         backend.execute(model)
-        for name, value in (("pocket_width", 20), ("bit_diameter", 3)):
+        for name, value in (("pocket_width", initial_width), ("bit_diameter", 3)):
             native_query(
                 backend,
                 "parameters.add",
@@ -130,7 +135,9 @@ def test_dogbone_blind_pocket_saved_edits(
             },
         )
         measured = {body.name: body for body in backend.measure()}
-        assert measured["Plate"].volume_mm3 == pytest.approx(40 * 30 * 10 - 20 * 14 * 6)
+        assert measured["Plate"].volume_mm3 == pytest.approx(
+            40 * 30 * 10 - initial_width * 14 * 6
+        )
         args = {
             "body": "Plate",
             "diameter": "bit_diameter",
@@ -140,7 +147,7 @@ def test_dogbone_blind_pocket_saved_edits(
         if selection == "edges":
             args["edges"] = [[10, 8, 7], [30, 8, 7], [30, 22, 7], [10, 22, 7]]
         else:
-            args["faces"] = [[20, 15, 4]]
+            args["faces"] = [[10 + initial_width / 2, 15, 4]]
         if style == "minimal":
             args["gap"] = 0.2
         elif style == "t_bone":
@@ -151,18 +158,18 @@ def test_dogbone_blind_pocket_saved_edits(
         assert reply["relieved"] == 4 and reply["skipped"] == [], reply
         assert reply["changed_bodies"] == ["Plate"]
         assert len(reply["relieved_edges"]) == 4
-        verify(backend, 20, 3)
+        verify(backend, initial_width, 3)
         backend.save(design)
     with native_session(
         output, command, "reopen-session.json", role="verify"
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
-        verify(backend, 20, 3)
+        verify(backend, initial_width, 3)
         for name, value, width, diameter in (
-            ("bit_diameter", 4.5, 20, 4.5),
-            ("pocket_width", 24, 24, 4.5),
-            ("pocket_width", 20, 20, 4.5),
-            ("bit_diameter", 3, 20, 3),
+            ("bit_diameter", 4.5, initial_width, 4.5),
+            ("pocket_width", edited_width, edited_width, 4.5),
+            ("pocket_width", initial_width, initial_width, 4.5),
+            ("bit_diameter", 3, initial_width, 3),
         ):
             reply = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
@@ -171,7 +178,7 @@ def test_dogbone_blind_pocket_saved_edits(
             verify(backend, width, diameter)
         backend.save(design)
         native_query(backend, "doc.open", {"path": str(design)})
-        verify(backend, 20, 3)
+        verify(backend, initial_width, 3)
         # Independently intersect the relieved plate with the entire floor slab.
         # This is destructive verification in the reopened session only.
         native_query(
