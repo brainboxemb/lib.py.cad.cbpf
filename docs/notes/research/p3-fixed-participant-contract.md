@@ -162,3 +162,35 @@ provenance. Direct independent geometry measurements remain required.
 Do not expose a public operation or change the numbered step order
 without review. Keep #1026 counterexamples and #1030 independent. No
 claim of general multi-body Boolean, transform or occurrence support.
+
+
+## Prototype evidence and neutral source audit
+
+Candidate a272f988 on #1031 passed focused run 49256906211:
+1968 unit (+64), 479 source integration, seven architecture and three
+measured direct-command cases. The three cases independently prove
+partial cutting, initial split and consumption, and an initially empty
+selected result with an unrelated surviving body. The command binds
+the ordered targets through the existing generic ledger, validates the
+actual response and commits the proposed material transition. Save,
+reopen and parameter edits agree with analytic geometry. This is not
+yet a public or direct neutral joint-operation test.
+
+The source review at integrated P3b ec81f71f identified additional
+obligations before adding the first authored joint operation:
+
+| Existing owner | Required change or verification |
+| --- | --- |
+| frontend/bodies/shape.py: _apply_operand | Do not route a joint operation through the ordered one-receiver Application chain. Use one explicit registration transaction, preserving all scalar paths. |
+| frontend/authoring.py: require_application, active_owner_roots, register | Check current selected roots by object identity before one atomic registration; do not rely on require_owned alone. |
+| ir/component.py: validate_owner | Existing recursion validates component and occurrence ownership/chronology, not arbitrary ShapeIR material dependency ownership. Add the joint-operation exclusive dependency rule at a neutral owner boundary, including direct IR and separate definitions. |
+| ir/operations/history.py: material_dependencies, receiver_history | Expose all joint material dependencies without manufacturing a scalar lineage. Applied-feature selectors must stop at this joint result boundary. |
+| ir/shape.py: origin_coordinates, translated, center_position | Unknown geometry can fall back to a position or constructor datum. A joint result must not inherit these scalar fallback semantics accidentally. Explicitly refuse unsupported single-body datum, face and transformation use; do not invent a preferred receiver. |
+| frontend/bodies/shape.py: face, origin, center, rename, with_material | Existing Shape methods can construct unresolved references or annotations without physical body count knowledge. Guard the semantic joint-result boundary, including initially one surviving body. Keep independent owner-frame semantics distinct from scalar body datums. |
+| backend/solidcraft/translators/plan.py and shape.py | Separate fixed ordered receiver indices from scalar target/tool and dynamic complete-set demand. Include all consumed dependencies in current availability checks. Terminal joint material results must not become scalar operands solely by observing a singleton. |
+| backend/solidcraft/executors/solid.py | Reuse the same sketch realization, typed command binding, pure effect validation and BodyExecution commit; the prototype is not a second production execution route. |
+
+The initial focused runs caught formatting, missing test-contract
+docstrings, abstract-set typing and public-before-private definition
+ordering. Corrected those implementation issues without changing
+acceptance criteria. No public API or neutral IR changes were made.
