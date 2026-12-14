@@ -1,8 +1,19 @@
 """Measure neutral joint-cut execution, cardinality and saved edits."""
 
+import math
+
 import pytest
 
-from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, Rectangle2DIR, ShapeIR, SketchIR
+from cbpf.ir import (
+    BoxIR,
+    Circle2DIR,
+    CylinderIR,
+    ExtrudeIR,
+    ModelIR,
+    Rectangle2DIR,
+    ShapeIR,
+    SketchIR,
+)
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyMoveIR, JointCutIR
@@ -207,6 +218,106 @@ def test_joint_cut_adapter_without_initial_contact(
             ("depth_mm", 6),
             ("shift_mm", 30),
             ("shift_mm", 1),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+@pytest.mark.parametrize("mixed_profiles", [False, True])
+def test_joint_cut_mixed_primitive_families(
+    mixed_profiles, native_case, native_session, native_query
+):
+    """Given: A Box, Cylinder and unrelated intersecting Cylinder.
+    When: Apply one explicit two-participant cut using separate circular or rectangular profiles.
+    Then: Preserve the selection and exact volumes through saved dimension edits.
+    """
+    output, command = native_case(f"joint_cut_mixed_primitives_{mixed_profiles}")
+    design = output / "model.sc"
+    side = ParameterIR("box_side_mm", LiteralIR(10), "mm")
+    diameter = ParameterIR("cylinder_diameter_mm", LiteralIR(10), "mm")
+    a = ShapeIR(BoxIR(side, side, 10), position=(0, 0, 5), name="A")
+    b = ShapeIR(CylinderIR(diameter, 10), position=(20, 0, 5), name="B")
+    sentinel = ShapeIR(CylinderIR(10, 10), position=(40, 0, 5), name="Sentinel")
+    first = Rectangle2DIR(4, 4) if mixed_profiles else Circle2DIR(4)
+    sketch = SketchIR(
+        "Cutters",
+        Plane.XY,
+        (first, Circle2DIR(4, (20, 0)), Circle2DIR(4, (40, 0))),
+    )
+    cut_depth = ParameterIR("depth_mm", LiteralIR(3), "mm")
+    tool = ShapeIR(ExtrudeIR(sketch, cut_depth))
+    model = ModelIR((sentinel, ShapeIR(JointCutIR((b, a), tool))))
+    values = {"box_side_mm": 10, "cylinder_diameter_mm": 10, "depth_mm": 3}
+    feature = None
+    feature_name = None
+
+    def verify(backend):
+        side_mm = values["box_side_mm"]
+        radius = values["cylinder_diameter_mm"] / 2
+        depth = values["depth_mm"]
+        measured = backend.measure()
+        bodies = {body.name: body for body in measured}
+        assert len(bodies) == len(measured) == 3
+        assert bodies.keys() == {"A", "B", "Sentinel"}
+        a, b, fixed = (bodies[name] for name in ("A", "B", "Sentinel"))
+        assert a.closed and b.closed and fixed.closed
+        area = 16 if mixed_profiles else math.pi * 4
+        assert a.volume_mm3 == pytest.approx(10 * side_mm**2 - area * depth)
+        assert b.volume_mm3 == pytest.approx(math.pi * (10 * radius**2 - 4 * depth))
+        assert fixed.volume_mm3 == pytest.approx(250 * math.pi)
+        half = side_mm / 2
+        assert a.minimum == pytest.approx((-half, -half, 0), abs=1e-5)
+        assert a.maximum == pytest.approx((half, half, 10), abs=1e-5)
+        assert b.minimum == pytest.approx((20 - radius, -radius, 0), abs=1e-5)
+        assert b.maximum == pytest.approx((20 + radius, radius, 10), abs=1e-5)
+        assert fixed.minimum == pytest.approx((35, -5, 0), abs=1e-5)
+        assert fixed.maximum == pytest.approx((45, 5, 10), abs=1e-5)
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == feature_name
+        )
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {"A", "B", "Sentinel"}
+        (wire,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.extrude"
+        ]
+        assert wire["targets"] == ["B", "A"]
+        assert wire["profiles"] == "all"
+        assert wire["distance"] == "depth_mm"
+        feature = result.created_features[-1]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
+        assert isinstance(feature_name, str) and feature_name
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("depth_mm", 10),
+            ("box_side_mm", 8),
+            ("cylinder_diameter_mm", 12),
+            ("depth_mm", 1),
+            ("cylinder_diameter_mm", 6),
+            ("box_side_mm", 12),
+            ("depth_mm", 10),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}

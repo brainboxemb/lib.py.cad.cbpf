@@ -39,7 +39,7 @@ from cbpf.ir.shape import (
 from cbpf.ir.sheet_metal import is_direct_sheet_cut, valid_sheet_history
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Direction, Plane
+from cbpf.shared.geometry import Axis, Direction, Plane
 
 
 def plan_boolean(
@@ -281,12 +281,13 @@ def plan_joint_cut(
         or intent.source.projections
         or intent.source.dimensions is not None
         or not all(
-            isinstance(entity, Rectangle2DIR) for entity in intent.source.entities
+            isinstance(entity, (Rectangle2DIR, Circle2DIR))
+            for entity in intent.source.entities
         )
         or not all(_stable_joint_target(target) for target in geometry.targets)
     ):
         raise planning_error(
-            "Joint cut requires stable independent Box results and a finite XY sketch."
+            "Joint cut requires stable independent Box or axial Cylinder results and a finite XY sketch."
         )
     targets = tuple(context.realize(target, parent) for target in geometry.targets)
     extrusion = translate(intent)
@@ -307,7 +308,9 @@ def _stable_joint_target(node: ShapeIR) -> bool:
         return False
     if isinstance(node.geometry, BodyMoveIR):
         return _stable_joint_target(node.geometry.source)
-    return isinstance(node.geometry, BoxIR)
+    return isinstance(node.geometry, BoxIR) or (
+        isinstance(node.geometry, CylinderIR) and node.geometry.axis is Axis.Z
+    )
 
 
 def _plan_pattern_tool(
