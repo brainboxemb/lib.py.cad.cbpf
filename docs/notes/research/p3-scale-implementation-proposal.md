@@ -86,6 +86,20 @@ lineage, plan, command binding, and BodyExecution owners are sufficient.
   authoring before placements is the correct natural boundary, not a
   frontend conversion to engine coordinates.
 
+The pinned SolidCraft implementation also applies backend-specific numeric
+and semantic constraints. In [the Scale replay implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval.rs#L31050-L31122),
+each evaluated factor must satisfy `1e-9 < factor < 1e6`, and the
+participant list is resolved by individual body names. The neutral
+positive-factor contract must not promise successful execution outside
+the adapter's supported range. Preflight known initial values in the
+adapter; saved invalid edits need separate diagnostic/recovery evidence.
+Nonidentity Scale also drops affected standard thread records: the
+[engine implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/doc/src/eval.rs#L21979-L22015)
+explicitly warns because scaled thread geometry no longer represents its
+standard diameter and pitch. Threaded sources and associated metadata
+are therefore outside the proposed first acceptance scope until their
+contract is reviewed.
+
 The evidence in [p3-split-scale-result-contract.md](p3-split-scale-result-contract.md)
 distinguishes fixed material participants and dynamic sets. The owner
 frame and linked-placement cases passed with world-to-definition pivot
