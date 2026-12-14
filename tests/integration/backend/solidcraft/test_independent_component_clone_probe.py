@@ -91,7 +91,7 @@ def test_independent_component_clone_replays(native_case, native_session, native
         (source_length,) = (name for name, row in initial.items() if row["value"] == 2)
         (source_width,) = (name for name, row in initial.items() if row["value"] == 3)
         users = native_query(backend, "parameters.users", {"name": source_length})
-        (source_feature,) = {entry["feature"] for entry in users["drives"]}
+        (source_feature,) = {entry["id"] for entry in users["drives"]}
         change(backend, source_width, f"{source_length} * 2")
         copied = native_query(
             backend,
