@@ -219,3 +219,26 @@ geometry before occurrence placements. Keep neutral geometry in its
 owner frame. Avoid introducing a world-coordinate dependency or a second
 placement framework. The bounded public Split proposal is in
 [p3-split-implementation-proposal.md](p3-split-implementation-proposal.md).
+
+
+[49326953379](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49326953379)
+at `1a28ae8c5b00f49ad2606357a5fcdfb4a76b1b19` passed all sixteen
+focused measured cases in 9.5 s, including the five scale cases
+and both linked-definition split cases. The rotated split request
+uses a world normal and an array origin [100, "split_mm + 10 mm", 0].
+The frame mapper preserves the length expression in the definition
+frame. Both occurrences keep their independent placements and share
+the exact split geometry as plane position, source height and source
+placement change. The earlier object-form failure remains recorded.
+
+The additional angled-plane case binds a split to an observed
+construction-plane feature with editable angle and offset. Independent
+half-space polygon clipping and extrusion predict each named side's
+exact bounds and volume. The original Stock identity remains on the
+oriented positive side; the sole created identity remains on the
+negative side. Angle values 30, 60, -45, 90 and 135 degrees, signed
+offset, stock-height edits and repeated saved reopening all pass.
+The plane and split feature identities and separate witness are
+unchanged. This is measured support for reusing existing construction
+plane intent and feature binding in a future product Split implementation;
+it does not approve any new API or arbitrary multi-piece member selection.
