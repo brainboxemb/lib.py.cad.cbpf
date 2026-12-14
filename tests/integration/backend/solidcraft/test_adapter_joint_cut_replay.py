@@ -5,7 +5,7 @@ import pytest
 from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, Rectangle2DIR, ShapeIR, SketchIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import JointCutIR
+from cbpf.ir.shape import BodyMoveIR, JointCutIR
 from cbpf.shared.geometry import Plane
 
 
@@ -124,3 +124,96 @@ def test_joint_cut_adapter_replay(
                 native_query(backend, "timeline.inspect", {"feature": feature})["name"]
                 == feature_name
             )
+
+
+def test_joint_cut_adapter_without_initial_contact(
+    native_case, native_session, native_query
+):
+    """Given: Two independently moved roots initially outside the cutter.
+    When: Execute a joint cut and edit the saved move and cut depth.
+    Then: The complete fixed result participates even without initial contact.
+    """
+    output, command = native_case("joint_cut_adapter_no_contact")
+    design = output / "model.sc"
+    shift = ParameterIR("shift_mm", LiteralIR(30), "mm")
+    targets = []
+    for name, x in (("A", 0), ("B", 10)):
+        seed = ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
+        targets.append(ShapeIR(BodyMoveIR(seed, (shift, 0, 0)), name=name))
+    sentinel = ShapeIR(BoxIR(2, 2, 4), position=(7.5, 2.5, 2), name="Sentinel")
+    depth = ParameterIR("depth_mm", LiteralIR(3), "mm")
+    sketch = SketchIR("Cutter", Plane.XY, (Rectangle2DIR(19, 7, (8.5, 2.5)),))
+    tool = ShapeIR(ExtrudeIR(sketch, depth))
+    model = ModelIR((sentinel, ShapeIR(JointCutIR(tuple(targets), tool))))
+    values = {"shift_mm": 30, "depth_mm": 3}
+    feature = None
+    feature_name = None
+
+    def verify(backend):
+        offset, depth = values["shift_mm"], values["depth_mm"]
+        measured = backend.measure()
+        bodies = {body.name: body for body in measured}
+        assert len(bodies) == len(measured) == 3
+        assert bodies.keys() == {"A", "B", "Sentinel"}
+        fixed = bodies.pop("Sentinel")
+        assert fixed.closed and fixed.volume_mm3 == pytest.approx(16)
+        assert fixed.minimum == pytest.approx((6.5, 1.5, 0))
+        assert fixed.maximum == pytest.approx((8.5, 3.5, 4))
+        for name, origin in (("A", 0), ("B", 10)):
+            body = bodies[name]
+            left = origin + offset
+            overlap = max(0, min(left + 5, 18) - left)
+            assert body.closed
+            assert body.volume_mm3 == pytest.approx(250 - 5 * overlap * depth)
+            assert body.minimum == pytest.approx(
+                (left, 0, depth if overlap == 5 else 0)
+            )
+            assert body.maximum == pytest.approx((left + 5, 5, 10))
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == feature_name
+        )
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {"A", "B", "Sentinel"}
+        (wire,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.extrude"
+        ]
+        assert wire["targets"] == ["A", "B"]
+        assert wire["distance"] == "depth_mm"
+        assert wire["profiles"] == "all"
+        assert len(result.created_features) == len(set(result.created_features))
+        feature = result.created_features[-1]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
+        assert isinstance(feature_name, str) and feature_name
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("shift_mm", 1),
+            ("shift_mm", 5),
+            ("depth_mm", 6),
+            ("shift_mm", 30),
+            ("shift_mm", 1),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)

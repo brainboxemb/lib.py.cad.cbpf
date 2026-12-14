@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+from cbpf.backend.mitcad.plan import Plan as MitcadPlan
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir import (
@@ -152,7 +153,8 @@ def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
 
 
 @pytest.mark.parametrize(
-    "kind", ["pattern", "prior-cut", "annotation", "owner", "continuation"]
+    "kind",
+    ["pattern", "singleton-pattern", "prior-cut", "annotation", "owner", "continuation"],
 )
 def test_joint_cut_scope_rejects_unproven_histories(kind):
     """Given: A joint material operation outside the measured stable-root scope.
@@ -160,8 +162,9 @@ def test_joint_cut_scope_rejects_unproven_histories(kind):
     Then: Reject unsupported participation or scalar continuation explicitly.
     """
     left, right, tool = _operands()
-    if kind == "pattern":
-        left = ShapeIR(BodyPatternIR(left, "rectangular", (2,), (10,), (1, 0, 0)))
+    if kind in {"pattern", "singleton-pattern"}:
+        count = 2 if kind == "pattern" else 1
+        left = ShapeIR(BodyPatternIR(left, "linear", (count,), (10,), (1, 0, 0)))
     elif kind == "prior-cut":
         left = ShapeIR(BooleanIR(left, ShapeIR(BoxIR(1, 1, 1)), "cut"))
     root = ShapeIR(JointCutIR((left, right), tool))
@@ -172,3 +175,17 @@ def test_joint_cut_scope_rejects_unproven_histories(kind):
     owner = ComponentIR("Local", (root,)) if kind == "owner" else None
     with pytest.raises(ForgeError, match="Joint cut|Joint material|joint material"):
         ShapeTranslator().plan_model(ModelIR((root,)), owner=owner)
+
+
+def test_other_adapter_refuses_neutral_joint_cut():
+    """Given: A valid neutral joint operation beyond the Mitcad adapter scope.
+    When: Request a Mitcad plan.
+    Then: Report an unsupported operation rather than select one receiver.
+    """
+    left, right, tool = _operands()
+    model = ModelIR((ShapeIR(JointCutIR((left, right), tool)),))
+    authored = model.to_dict()
+    with pytest.raises(ForgeError) as error:
+        MitcadPlan.from_model(model)
+    assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert model.to_dict() == authored

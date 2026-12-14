@@ -91,6 +91,8 @@ class PlannedCommand:
             or self.tool is not None
             or not isinstance(self.command, ExtrudeCommand)
             or self.command.operation != "cut"
+            or self.command.target is not None
+            or self.command.targets
             or self.extrusion is None
             or len(self.fixed_targets) < 2
             or any(type(index) is not int or index < 0 for index in self.fixed_targets)

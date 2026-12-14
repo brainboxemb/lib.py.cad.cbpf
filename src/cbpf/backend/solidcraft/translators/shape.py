@@ -216,6 +216,7 @@ class ShapeTranslator:
                 owner is not None
                 or index not in roots
                 or model.configuration is not None
+                or switches
             ):
                 raise _copy_error("Joint cut requires an unconfigured root result.")
             for dependency in (step.target, step.tool, *step.fixed_targets):
