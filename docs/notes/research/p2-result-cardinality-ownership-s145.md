@@ -1556,3 +1556,42 @@ S161 stays active, S162 parked, and #1027 remains independent. Review
 the complete regression and explicit milestone/merge authorization
 before incorporating the complete-set continuation into the revised
 ledger. No dependent material implementation is introduced.
+
+
+### Explicit copy-name template is not a general member reference
+
+The pinned SolidCraft 0.61.0 source at
+`4779e45a4dc7e81bded1b43a708281fc55cd3988` provides
+`PatternRectangularParams.body_name_template` and separate
+`PatternAddress` / `PatternMemberIdentity` for omission. The evaluator's
+body name template uses the flattened copy ordinal. This is different
+from the semantic placement steps used by saved pattern exclusions.
+The measured-body and target-selection commands do not establish an
+arbitrary downstream operand using those placement addresses.
+
+Research #1026 at `b380aff63e99c9cfa81c6a70fa29866e8f635300`,
+[run 49230382397](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49230382397),
+passed static checks and the one-axis explicit template control.
+The two-axis case independently verified the actual geometry and
+producer identity but failed persistent station names on second-axis
+growth from two to three at first count three and pitch fourteen:
+
+| Logical station | Previous name | Observed name |
+| --- | --- | --- |
+| (1,0) | Grid_2 | Grid_3 |
+| (1,1) | Grid_3 | Grid_4 |
+| (2,0) | Grid_4 | Grid_6 |
+| (2,1) | Grid_5 | Grid_7 |
+
+The one-axis case passed growth, shrink, restoration, pitch edits
+and saved reopening. This is limited evidence, not a general
+persistent member contract. The two-axis failure is retained, in
+addition to the earlier default-name, dynamic Move and dynamic
+material-selection failures. The first formatting-only failure
+was corrected without changing the research expectation.
+
+Consequence: do not introduce a general CBPF member selector based
+on template names or the current linear index. Saved omission
+addresses may support their own exact semantic operation; they do
+not demonstrate that downstream arbitrary body targets can bind
+to those addresses. No product implementation or new API.
