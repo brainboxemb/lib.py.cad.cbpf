@@ -18,6 +18,7 @@ from cbpf.backend.solidcraft.commands.mirror import (
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
+from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetFoldCommand,
@@ -89,6 +90,7 @@ from cbpf.ir.shape import (
     ScalarXYZ,
     ShapeIR,
     ShellIR,
+    SplitIR,
 )
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
@@ -101,9 +103,9 @@ from cbpf.ir.sheet_metal import (
     is_optional_sheet_cut,
     valid_sheet_history,
 )
-from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Edges, Faces
+from cbpf.shared.geometry import Direction, Edges, Faces, Plane
 from cbpf.shared.geometry.frame import Frame
 
 
@@ -224,12 +226,29 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Joint cut requires an unconfigured, unannotated root result."
                 )
+            if isinstance(step.command, SplitCommand) and (
+                index not in roots
+                or step.target is None
+                or step.tool is not None
+                or commands[step.target].result_role != "single"
+                or model.configuration is not None
+                or switches
+                or (
+                    owner is not None
+                    and (owner.material is not None or owner.appearance is not None)
+                )
+            ):
+                raise _copy_error(
+                    "Split requires an unannotated terminal result and stable scalar source."
+                )
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
                 source = commands[dependency]
                 if source.result_role == "terminal_joint":
                     raise _copy_error("Joint material results are terminal.")
+                if source.result_role == "terminal_split":
+                    raise _copy_error("Split material results are terminal.")
                 if dependency in step.fixed_targets and source.result_role != "single":
                     raise _copy_error(
                         "Fixed participants require stable scalar results."
@@ -309,6 +328,7 @@ class ShapeTranslator:
         candidates: dict[int, tuple[ShapeIR, ...]] = {}
         complete_sets: dict[int, tuple[ShapeIR, ...]] = {}
         joint_results: dict[int, tuple[ShapeIR, ...]] = {}
+        split_results: dict[int, tuple[ShapeIR, ...]] = {}
 
         def joint_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
             members: list[ShapeIR] = []
@@ -352,6 +372,8 @@ class ShapeTranslator:
                     complete_sets[key] = (geometry.source, prior.source)
             if isinstance(geometry, JointCutIR):
                 joint_results[key] = joint_dependencies(node)
+            if isinstance(geometry, SplitIR):
+                split_results[key] = joint_dependencies(node)
             for dependency in material_dependencies(node):
                 visit(dependency)
 
@@ -363,7 +385,7 @@ class ShapeTranslator:
                     roots(obj.objects)
 
         roots(model.objects)
-        if not candidates and not complete_sets and not joint_results:
+        if not candidates and not complete_sets and not joint_results and not split_results:
             return
         incoming: dict[int, int] = {}
         seen: set[int] = set()
@@ -409,6 +431,12 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Joint cut dependencies require exclusive authored use."
                 )
+        for members in split_results.values():
+            if any(
+                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
+                for node in members
+            ):
+                raise _copy_error("Split dependencies require exclusive authored use.")
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
         """Reject shared copy dependencies across separately executed groups."""
@@ -692,6 +720,14 @@ class ShapeTranslator:
                 self._extrude.translate,
             )
         position = _position(shape, parent)
+        if isinstance(geometry, SplitIR):
+            if position != (0, 0, 0) or not _stable_split_source(geometry.source):
+                raise _copy_error(
+                    "Split requires a stable unannotated source in its owner frame."
+                )
+            source = self._realize(geometry.source, position, commands, copies)
+            commands.append(PlannedCommand(SplitCommand(geometry.plane), source))
+            return len(commands) - 1
         if isinstance(geometry, BodyPatternIR):
             return plan_pattern(
                 shape, geometry, parent, _PlanContext(self, commands, copies)
@@ -1201,3 +1237,43 @@ def _primitive_position(
         return _position(shape, parent)
     px, py, pz = shape.primitive_center_coordinates()
     return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
+
+
+def _stable_split_source(shape: ShapeIR) -> bool:
+    """Bound initial material participation independently of observed body count."""
+    while True:
+        if (
+            shape.material is not None
+            or shape.appearance is not None
+            or shape.feature_name is not None
+            or shape.operation_name is not None
+            or shape.feature_suppressed
+        ):
+            return False
+        geometry = shape.geometry
+        if isinstance(geometry, BodyMoveIR):
+            shape = geometry.source
+            continue
+        if isinstance(geometry, BoxIR):
+            return True
+        if not isinstance(geometry, ExtrudeIR):
+            return False
+        sketch = geometry.source
+        return (
+            isinstance(sketch, SketchIR)
+            and sketch.plane is Plane.XY
+            and len(sketch.entities) == 1
+            and isinstance(sketch.entities[0], (Circle2DIR, ContourIR, Rectangle2DIR))
+            and not sketch.patterns
+            and not sketch.projections
+            and sketch.dimensions is None
+            and sketch.offset == 0
+            and sketch.origin is None
+            and sketch.rotation is None
+            and geometry.profiles is None
+            and not geometry.through_all
+            and geometry.distance is not None
+            and not isinstance(geometry.distance, tuple)
+            and geometry.direction in (None, Direction.POSITIVE)
+            and geometry.taper_deg == 0
+        )
