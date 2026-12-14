@@ -21,6 +21,10 @@ from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
         ("t_bone", "faces", "shorter", 20, 12),
         ("t_bone", "faces", "longer", 10, 18),
         ("t_bone", "faces", "shorter", 10, 18),
+        ("t_bone", "faces", "longer", 14, 18),
+        ("t_bone", "faces", "shorter", 14, 18),
+        ("t_bone", "faces", "longer", 20, 14),
+        ("t_bone", "faces", "shorter", 20, 14),
     ],
 )
 def test_dogbone_blind_pocket_saved_edits(
@@ -85,8 +89,8 @@ def test_dogbone_blind_pocket_saved_edits(
         if style == "t_bone":
             radius = diameter / 2
             # Probe both walls independently, away from tangency. The
-            # X wall is longer only when the current pocket width exceeds 14.
-            x_wall_selected = (width > 14) == (side == "longer")
+            # For equal walls, the longer choice follows the counter-clockwise
+            # void wedge about +Z; the shorter choice takes its complement.
             points = [(10 + width / 2, 15, 4), (2, 2, 10)]
             for x, y, sx, sy in (
                 (10, 8, 1, 1),
@@ -94,6 +98,8 @@ def test_dogbone_blind_pocket_saved_edits(
                 (10 + width, 22, -1, -1),
                 (10, 22, 1, -1),
             ):
+                x_wall_longer = sx * sy > 0 if width == 14 else width > 14
+                x_wall_selected = x_wall_longer == (side == "longer")
                 points.extend(
                     (
                         (
