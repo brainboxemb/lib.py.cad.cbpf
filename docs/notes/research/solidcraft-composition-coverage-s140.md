@@ -276,6 +276,7 @@ research drafts, not accepted public support.
 | Clone of transferred external-history body | Negative control 49276072733: reports frozen body, source edits do not change clone geometry | Cannot claim copied editable history from an initially equal shape. |
 | Cross-owner material copy | Direct-command 49271545149 and 49276072733: captured source frame, live material dependency, distinct new body/feature and destination owner | Exact placed-body reference, backend result mapping; no production implementation. |
 | Multiple placed bodies in different frames | Direct-command 49276072733: one command, two material results, two distinct feature IDs, per-body feature membership through edits | One authored operation is not necessarily one backend feature; no first-ID assumption. |
+| Coincident nested placed-body identity | Direct-command 49276589027: distinct full paths and reverse path/name resolution despite coincident geometry and shared local occurrence ID | Selection-state interface is research evidence; review a read-only adapter query before production use. |
 
 Detailed evidence, bounded public proposal and the reference-resolution
 research are in [P3c/P3d fixed participant and ownership review](p3-fixed-participant-contract.md).
