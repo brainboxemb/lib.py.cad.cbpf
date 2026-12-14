@@ -17,6 +17,9 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-ORDER"
+)
 def test_complete_operand_preserves_order_and_requires_every_member():
     """Given: A prior set, another body and an empty result.
     When: Resolve the complete set and then consume one of its members.
@@ -61,6 +64,9 @@ def _pattern(count):
 
 
 @pytest.mark.parametrize("count", [1, 2])
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-PLAN", id="TEST-SOLPAT-COMPLETE-SET-PLAN"
+)
 def test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy(count):
     """Given: A body pattern whose current cardinality may be one or four.
     When: Plan the next full-turn ordinary circular pattern.
@@ -95,6 +101,9 @@ def test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy(coun
 
 @pytest.mark.parametrize(
     "fault", ["wrong-angle", "wrong-count", "wrong-axis", "reverse"]
+)
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-PLAN", id="TEST-SOLPAT-COMPLETE-SET-SCOPE"
 )
 def test_other_set_repeat_modes_remain_outside_the_candidate(fault):
     """Given: A complete result and an unmeasured repeat mode.
@@ -144,6 +153,9 @@ def _validate(command, response):
     )
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-EFFECT", id="TEST-SOLPAT-COMPLETE-SET-EFFECT"
+)
 def test_complete_set_transition_transfers_all_members_and_not_the_sentinel():
     """Given: Two members and a valid response with two additional copies.
     When: Bind the feature and record the validated transition.
@@ -182,6 +194,9 @@ def test_complete_set_transition_transfers_all_members_and_not_the_sentinel():
         {"feature": True},
     ],
 )
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-EFFECT", id="TEST-SOLPAT-COMPLETE-SET-INVALID-EFFECT"
+)
 def test_complete_set_rejects_inexact_effects(patch):
     """Given: A response that violates one body or feature effect.
     When: Validate it against the exact earlier owner-local set.
@@ -193,6 +208,9 @@ def test_complete_set_rejects_inexact_effects(patch):
 
 
 @pytest.mark.parametrize("members", [(), ("A", "A"), ("A", "Foreign")])
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-EFFECT", id="TEST-SOLPAT-COMPLETE-SET-INVALID-BINDING"
+)
 def test_invalid_set_binding_or_membership_is_rejected(members):
     """Given: Empty, repeated or foreign handles.
     When: Bind and validate a complete-set repeat.
@@ -210,6 +228,9 @@ def test_invalid_set_binding_or_membership_is_rejected(members):
 
 @pytest.mark.parametrize(
     "use", ["producer-root", "seed-root", "second-consumer", "copy", "face", "owner"]
+)
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-PLAN", id="TEST-SOLPAT-COMPLETE-SET-EXCLUSIVE"
 )
 def test_complete_set_rejects_independent_authored_source(use):
     """Given: A producer or seed with an independent authored use.
@@ -236,6 +257,9 @@ def test_complete_set_rejects_independent_authored_source(use):
         ShapeTranslator().validate_pattern_tool_uses(ModelIR((root, other)))
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-PLAN", id="TEST-SOLPAT-COMPLETE-SET-INDEPENDENT"
+)
 def test_equal_independent_sets_have_distinct_authored_identity():
     """Given: Two equal-valued but independently authored body sets.
     When: Audit their complete-set consumers.
@@ -252,6 +276,9 @@ def test_equal_independent_sets_have_distinct_authored_identity():
 
 @pytest.mark.parametrize("target", ["producer", "repeat"])
 @pytest.mark.parametrize("annotation", ["name", "appearance"])
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-PLAN", id="TEST-SOLPAT-COMPLETE-SET-ANNOTATION"
+)
 def test_complete_set_rejects_named_or_annotated_results(target, annotation):
     """Given: A name or appearance on either complete-set result.
     When: Plan the ordinary nested repeat.
@@ -269,6 +296,9 @@ def test_complete_set_rejects_named_or_annotated_results(target, annotation):
 
 
 @pytest.mark.parametrize("transfer", ["retained", "recreated", "partial-recreated"])
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-STALE"
+)
 def test_complete_operand_rejects_stale_result_with_live_names(transfer):
     """Given: A complete result and later ownership of one or more handles.
     When: Resolve the old result after the same display names are live again.
@@ -302,6 +332,9 @@ def test_complete_operand_rejects_stale_result_with_live_names(transfer):
     assert execution.live == before
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-OWNER"
+)
 def test_complete_operand_is_independent_of_handle_type_and_owner():
     """Given: Two owner scopes with equal opaque integer body handles.
     When: Transfer the first owner's result and inspect the second owner.
@@ -323,6 +356,9 @@ def test_complete_operand_is_independent_of_handle_type_and_owner():
     assert left.live == right.live == {10, 20}
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-EMPTY"
+)
 def test_empty_and_no_result_are_not_complete_operands():
     """Given: A valid empty material result and an operation with no result.
     When: Resolve either as a complete operand.
@@ -342,6 +378,9 @@ def test_empty_and_no_result_are_not_complete_operands():
     assert execution.feature(1) == "NoResult"
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-ATOMIC"
+)
 def test_failed_transfer_preserves_complete_set():
     """Given: A complete result and an independently owned body.
     When: An invalid transition attempts to take the unrelated body.
@@ -359,6 +398,9 @@ def test_failed_transfer_preserves_complete_set():
         execution.feature(2)
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-COPY"
+)
 def test_nonconsuming_copy_preserves_complete_source():
     """Given: An existing set and a separate copy with distinct handles.
     When: Resolve both complete operands.
@@ -372,6 +414,9 @@ def test_nonconsuming_copy_preserves_complete_source():
     assert execution.final((0, 1)) == (10, 20, 30, 40)
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-HISTORY"
+)
 def test_bound_feature_history_is_not_a_material_operand():
     """Given: A producer whose feature was bound before recording material.
     When: Transfer the complete material result.

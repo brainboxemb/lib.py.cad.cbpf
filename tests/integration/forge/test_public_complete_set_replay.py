@@ -5,6 +5,9 @@ import pytest
 from cbpf.ir.shape import BodyPatternIR, ShapeIR
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-PUBLIC", id="TEST-SOLPAT-COMPLETE-SET-PUBLIC"
+)
 def test_public_complete_set_pattern(native_case, forge_session, native_query):
     """Given: A public body pattern with both counts initially one.
     When: Repeat the whole set around Z and edit saved counts.

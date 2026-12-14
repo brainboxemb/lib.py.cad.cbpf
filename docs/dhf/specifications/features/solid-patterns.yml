@@ -2,7 +2,7 @@ title: Solid body and feature patterns
 api: [features.shape-linear-pattern, features.shape-rectangular-pattern, features.shape-circular-pattern, features.shape-path-pattern, features.feature]
 specifications:
   - id: SPEC-SOLPAT-BODY
-    statement: Omitting the feature source copies the entire body as distinct terminal bodies, including the original in the count.
+    statement: Omitting the feature source copies the entire body as distinct bodies forming a material set, including the original in the count. The set is not a single-body operand even when it has only one current member.
   - id: SPEC-SOLPAT-PLACEMENT
     statement: Preserve the original and arrange linear, rectangular and circular copies with authored direction or plane, alignment and reversal. Circular copies use the authored axis through the owner origin.
   - id: SPEC-SOLPAT-PATH
@@ -36,3 +36,12 @@ specifications:
     statement: An unsuppressed named direct sketch-extrusion cut on the same receiver can be referenced by Edges.from_operation and Faces.TOP. Select its exact generated upper boundary and exclude unrelated and lower edges. Reject missing, duplicate, suppressed, stale and independent history.
   - id: SPEC-DRAFT-REPEAT-JOIN
     statement: Repeat the immediate consuming join of one supported direct drafted tool as a linear feature row on the exact receiver, retaining editable original-inclusive count and pitch. First scope is start alignment, unreversed and without omission.
+  - id: SPEC-SOLPAT-COMPLETE-SET
+    statement: >-
+      A supported ordinary repeat of an earlier body-pattern result consumes
+      that complete material set, including its original and generated bodies.
+      Retain every current source member and add its requested copies, with
+      original-inclusive quantities and editable source membership. Keep the
+      authored ordinary material source distinct from selected applied features.
+      Reject unsupported set operations, incomplete or stale results and
+      independent uses of consumed operands rather than substituting a body.

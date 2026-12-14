@@ -195,3 +195,19 @@ narrow adapter scope and all measured geometry assertions. Replay
 the previous 11 measured cases with source checks before wider
 acceptance. This is draft feedback, not a new numbered step.
 S161 remains the accepted milestone; S162 remains parked.
+
+## Focused integration and proposed contract review
+
+Reconciled draft `ee86a24721fbe61072766272b404e7dfeee8b574`, run 49249520862:
+1901 unit, 479 source integration, seven architecture and all 11
+selected measured SolidCraft cases passed. All four prior lifetime
+counterexamples now pass without changing their assertions.
+
+Prepare the bounded functional and backend specification, public
+description and explicit verification links for the existing behavior.
+Keep the broad complete-set semantics distinct from the first supported
+SolidCraft scope. No new operation, signature or neutral representation.
+The existing terminal scalar test remains valid. Run the full draft
+regression before any readiness or scope decision. Do not equate this
+single composition family with general set transforms, arbitrary
+patterns, member selectors or multi-body Booleans.

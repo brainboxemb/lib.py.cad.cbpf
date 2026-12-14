@@ -13,6 +13,9 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR
 
 
 @pytest.mark.parametrize("initial", [(2, 2), (1, 1)])
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-EDIT", id="TEST-SOLPAT-COMPLETE-SET-EDIT"
+)
 def test_adapter_complete_set_count_replay(
     initial, native_case, native_session, native_query
 ):
@@ -166,6 +169,9 @@ def test_adapter_complete_set_count_replay(
             verify(backend)
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-EDIT", id="TEST-SOLPAT-COMPLETE-SET-INDEPENDENT-EDIT"
+)
 def test_independent_complete_set_replays(native_case, native_session, native_query):
     """Given: Two independent body sets with equal seed dimensions.
     When: Repeat both producers and edit only one source count at a time.
@@ -269,6 +275,9 @@ def test_independent_complete_set_replays(native_case, native_session, native_qu
 
 
 @pytest.mark.parametrize("vertical", [False, True])
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-EDIT", id="TEST-SOLPAT-COMPLETE-SET-ORIENTATION"
+)
 def test_complete_set_replays_asymmetric_cut_seed(
     vertical, native_case, native_session, native_query
 ):
@@ -384,6 +393,9 @@ def test_complete_set_replays_asymmetric_cut_seed(
             )
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-EDIT", id="TEST-SOLPAT-COMPLETE-SET-GROUPS"
+)
 def test_root_complete_set_preserves_completed_groups(
     native_case, native_session, native_query
 ):
