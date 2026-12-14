@@ -18,7 +18,7 @@ usage:
       model = Box(20, 10, 4).scale((2, 0.5, 1))
 parameters:
   - {name: factor, type: "Scalar | tuple[Scalar, Scalar, Scalar]", description: Positive uniform factor or independent XYZ factors.}
-  - {name: origin, type: "XYZ", kind: keyword-only, default: [0, 0, 0], description: Fixed owner-local pivot in mm.}
+  - {name: origin, type: "XYZ", kind: keyword-only, default: [0, 0, 0], default_kind: tuple, description: Fixed owner-local pivot in mm.}
 returns: Shape
 return_description: The same material receiver with scaled geometry.
 examples:
