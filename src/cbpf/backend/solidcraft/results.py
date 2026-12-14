@@ -512,7 +512,7 @@ def _fixed_participant_cut(
         or len(members) < 2
         or len(selected) != len(members)
         or not selected <= live
-        or live.intersection(completed)
+        or live & completed
         or not changed <= selected
         or not removed <= selected
         or changed.intersection(removed)
