@@ -1310,3 +1310,58 @@ an exact authored dynamic producer selection.
   normative specification and verification linkage, full Ready
   acceptance, owner-authorized merge and permanent/archive evidence
   are still required.
+
+
+## 21. Result lifetime implementation review and completed-group evidence (2026-12-14)
+
+The accepted S161 ledger was exercised directly in research PR #1026,
+commit `8ae8a1d8396b8beafd66ca1b2adcf24dc1c8207f`, run
+[49228347631](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49228347631).
+Static checks passed; the first lifetime oracle failed because
+`operand(0)` returns the retained handle A even after operation 1
+consumed and returned A. The current final root and both feature
+references had passed before this assertion. The other cases were
+not reached in the fail-fast run. This confirms a ledger-level gap,
+not a demonstrated failure of the exclusive complete-set plan or
+a reported consumer model. Keep the failed test in the research PR.
+
+### Existing dependency review
+
+| Execution path | Required behavior for the proposed lifetime contract |
+| --- | --- |
+| Ordinary receiver-bound feature, rigid placement, rename | Transfer current body ownership to the resulting command index, even when the physical name is unchanged. |
+| CopyBodyCommand and MirrorCommand | Nonconsuming result: the source remains current until explicitly consumed; new handles belong to the new result. |
+| RemoveCommand after mirror | Retire the source result, not the independent mirror result. Preserve the existing narrowly allowed rebuild observation on that mirror. |
+| AttachmentPlan.support | Read a distinct current support without transferring it. The aligned child transfers its own result; the support stays available until its explicit material operation. |
+| CombineCommand and primitive applied material operations | Transfer all retained/created outputs; consumed inputs no longer identify current results. Preserve variable-cardinality and existing scalar restrictions. |
+| Feature pattern and feature mirror sources | Resolve historical feature bindings separately. An earlier feature may remain a valid selector after its body result transfers. |
+| Earlier-root sketch projection | Retain the exact source sketch/boundary evidence recorded by index. This is not a request for the old material body handle. |
+| Named edge and shell topology observations | Preserve the exact historical observation and receiver lineage; do not resolve the historical operation as a live body. |
+| Component groups and linked occurrences | Keep independent owner-local execution scopes. A completed group's inventory is document-wide validation evidence, not a local operand. |
+
+The existing `_available` planner guard is useful but cannot prove
+ownership for every adapter transition. The proposed replacement of
+the live set with a handle-to-current-result-index mapping should be
+reviewed with these call sites; the public frontend and IR need no
+new body identifier for this internal step. An empty material result
+still requires explicit classification distinct from a removal's
+no-material result. Do not silently use the new mapping as a
+persistent saved-member selector.
+
+### Root group inventory witness
+
+Candidate #1027, commit `39a35a3c8c809f672de61a93effda90b5216415d`,
+[run 49228257603](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49228257603):
+1880 unit, 479 source integration, seven architecture and 11/11
+focused SolidCraft cases passed (755 deselected). A root-owned set
+was executed between independent root and component groups,
+including already completed groups in the response inventory.
+Every unrelated body retained its independent volume and bounds,
+component.list membership was exact for the root and both components,
+and count 1 to 3 to 1 to 2 survived save/reopen with the exact
+producer feature. This is within the root-only candidate; it does
+not authorize component-local set consumption.
+
+The candidate remains draft; S161 stays active, S162 parked.
+No general lifetime implementation, new step or production Forge
+change has been made.
