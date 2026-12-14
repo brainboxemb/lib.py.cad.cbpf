@@ -444,7 +444,8 @@ def test_material_copy_of_two_placements_of_one_definition(
             PlacementIR(second, "at", (50, 0, 0)),
         )
     )
-    component_id = first_id = second_id = feature = feature_name = None
+    component_id = first_id = second_id = None
+    features = {}
     copied_names = set()
     h = 4
     second_x = 50
@@ -483,12 +484,22 @@ def test_material_copy_of_two_placements_of_one_definition(
         assert placements[second_id]["transform"][3][:3] == pytest.approx(
             (second_x, 0, 0)
         )
-        assert feature_name in nodes[0]["features"]
-        assert feature_name not in nodes[component_id]["features"]
-        assert (
-            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
-            == feature_name
-        )
+        assert set(features.values()) <= set(nodes[0]["features"])
+        assert set(features.values()).isdisjoint(nodes[component_id]["features"])
+        for identity, name in features.items():
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+                == name
+            )
+        observed = set()
+        for name in copied_names:
+            history = native_query(backend, "model.body_features", {"body": name})
+            (entry,) = history["bodies"]
+            assert entry["body"] == name
+            (identity,) = {item["id"] for item in entry["features"]} & features.keys()
+            assert identity not in observed
+            observed.add(identity)
+        assert observed == features.keys()
 
     with native_session(output, command, role="build") as backend:
         result = backend.execute(model)
@@ -529,11 +540,17 @@ def test_material_copy_of_two_placements_of_one_definition(
         copied_names = set(copied["created_bodies"])
         assert len(copied_names) == len(copied["created_bodies"]) == 2
         assert copied_names.isdisjoint({"Witness", "Block", *names})
-        feature = copied["feature"]
-        assert type(feature) is int
-        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
-            "name"
-        ]
+        identities = copied["features"]
+        assert len(identities) == len(set(identities)) == 2
+        assert all(type(identity) is int for identity in identities)
+        assert copied["feature"] == identities[0]
+        features = {
+            identity: native_query(backend, "timeline.inspect", {"feature": identity})[
+                "name"
+            ]
+            for identity in identities
+        }
+        assert len(set(features.values())) == 2
         verify(backend)
         backend.save(design)
 
