@@ -1487,3 +1487,21 @@ or numbered-step change is authorized by this probe.
 - Root occurrence pattern: PR #1040, run 49303386759, 22 measured cases passed (signed principal/nonprincipal directions, initial counts 1/2, and whole named root subassembly preserving shared child identities/local placements). Public contract proposal: `s164-occurrence-pattern-contract.md`; no product API implemented.
 - Associative scale pivot: PR #1036, run 49304619706, both bounding-box centre and vertex reference cases passed, including dimension/factor edits and reopen. This verifies fixed participants, not dynamic pattern-set membership. The earlier dynamic-membership counterexample remains open and is not bypassed.
 - CNC: PR #1038, run 49301887660, six measured cases passed; through-slot and open-ended groove included. Separate reopened-floor intersection retained 4800 mm³. T-bone side-specific surface-station test is additional, not covered by this run.
+
+
+### CNC side-selection evidence (2026-12-14)
+
+[49307451101](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49307451101)
+on #1038 at `264bdfaf24c8cab2c9d746d5a0e8150ad537f3a1`
+passed nine measured cases (7.92 s in the backend test phase) and
+2084 unit tests. Both longer and shorter T-bone wall selections are
+verified on 20 x 14 and 10 x 14 mm blind pockets. The independent
+surface-station rays distinguish the removed material next to each
+of the two walls at all four corners, after bit-diameter and
+pocket-width edits and reopening. The complementary geometry
+confirms the selection is not a fixed X/Y axis choice within this
+scope. All earlier relief styles, open/through openings, material
+volumes and floor checks remain in the focused run. Equal wall
+lengths, edits that reverse the length ordering, rotated component
+ownership and R1 tangent blends remain separate unverified cases.
+No public CBPF machining API has been approved or implemented.
