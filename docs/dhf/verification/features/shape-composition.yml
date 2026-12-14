@@ -310,3 +310,51 @@ verifications:
     criteria:
       - Preserve exact neutral intent, parameter units, selected roots and shared definition ownership.
       - Reject consumed source reuse and keep the next compilation independent.
+  - id: VER-SHAPE-SCALE-INTENT
+    verifies: [SPEC-SHAPE-SCALE, transformations.scale]
+    owner: unit.frontend
+    method: Author anisotropic scale on exact stock with a symbolic factor and witness.
+    criteria:
+      - Preserve the same-receiver lineage, source name, fixed pivot and unitless factor.
+  - id: VER-SHAPE-SCALE-REJECTION
+    verifies: [SPEC-SHAPE-SCALE]
+    owner: unit.frontend
+    method: Supply invalid factors and pivots, wrong units, stale or foreign sources and deferred continuation.
+    criteria:
+      - Reject invalid intent and unit roles; preserve the owner collection for rejected authoring operations.
+  - id: VER-SC-SHAPE-SCALE-PLAN
+    verifies: [BKS-SC-SHAPE-SCALE]
+    owner: unit.backend
+    method: Plan exact uniform and XYZ scaling, unsupported source histories and numeric limits.
+    criteria:
+      - Emit one managed scale on a stable scalar source with preserved factor expressions; reject unsupported planning.
+  - id: VER-SHAPE-SCALE-UNSUPPORTED-BACKEND
+    verifies: [SPEC-SHAPE-SCALE]
+    owner: unit.backend
+    method: Request a MitCAD plan of the valid neutral scale.
+    criteria:
+      - Refuse unsupported execution without changing neutral intent.
+  - id: VER-SC-SHAPE-SCALE-EFFECT
+    verifies: [BKS-SC-SHAPE-SCALE]
+    owner: unit.backend
+    method: Validate exact receiver and feature effects, malformed responses and wrong definition membership.
+    criteria:
+      - Retain the same receiver and feature; permit unchanged response only for identity and reject unexpected effects.
+  - id: VER-SC-SHAPE-SCALE-REPLAY
+    verifies: [BKS-SC-SHAPE-SCALE]
+    owner: integration.backend.solidcraft
+    method: Scale asymmetric stock, edit factors, position, dimensions and linked occurrence pose; reopen and recover invalid edits.
+    criteria:
+      - Exact affine bounds and determinant-scaled volume, unchanged witness and occurrence ownership, same managed feature.
+  - id: VER-SHAPE-SCALE-EXAMPLE
+    verifies: [SPEC-SHAPE-SCALE, BKS-SC-SHAPE-SCALE, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented anisotropic 20 by 10 by 4 mm box example.
+    criteria:
+      - One closed 40 by 5 by 4 mm body of 800 mm³, one managed scale and exact neutral intent.
+  - id: VER-SHAPE-SCALE-SOURCE
+    verifies: [SPEC-SHAPE-SCALE, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory source, select the scaled result and reject stale reuse.
+    criteria:
+      - Exact neutral serialization and independent length and unitless parameter roles; fresh root collection after rejection.
