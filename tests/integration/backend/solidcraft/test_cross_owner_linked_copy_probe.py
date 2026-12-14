@@ -477,9 +477,7 @@ def test_material_copy_of_two_placements_of_one_definition(
         assert nodes[component_id]["bodies"] == ["Block"]
         assert nodes[component_id]["parent"] == 0
         assert {item["id"] for item in nodes[0]["children"]} == {first_id, second_id}
-        placements = {
-            item["id"]: item for item in nodes[component_id]["occurrences"]
-        }
+        placements = {item["id"]: item for item in nodes[component_id]["occurrences"]}
         assert set(placements) == {first_id, second_id}
         assert placements[first_id]["transform"][3][:3] == pytest.approx((10, 0, 0))
         assert placements[second_id]["transform"][3][:3] == pytest.approx(
