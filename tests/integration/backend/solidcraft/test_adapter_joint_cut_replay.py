@@ -11,6 +11,8 @@ from cbpf.ir import (
     CylinderIR,
     ExtrudeIR,
     ModelIR,
+    OccurrenceIR,
+    PlacementIR,
     Rectangle2DIR,
     ShapeIR,
     SketchIR,
@@ -453,3 +455,141 @@ def test_joint_cut_three_participants_and_completed_owners(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend, value)
+
+
+@pytest.mark.parametrize("initial_depth", [5, 10])
+@pytest.mark.parametrize("split", [False, True])
+def test_component_local_joint_cut_replays(
+    initial_depth, split, native_case, native_session, native_query
+):
+    """Given: Two bodies in a linked definition and an intersecting root sentinel.
+    When: Apply a joint cut and edit through splitting or complete consumption.
+    Then: Preserve the shared definition, occurrence poses and exact material.
+    """
+    output, command = native_case(f"component_joint_adapter_{initial_depth}_{split}")
+    design = output / "model.sc"
+    a = ShapeIR(BoxIR(5, 5, 10), position=(2.5, 2.5, 5), name="A")
+    b = ShapeIR(BoxIR(5, 5, 10), position=(12.5, 2.5, 5), name="B")
+    sentinel = ShapeIR(BoxIR(5, 5, 10), position=(32.5, 2.5, 5), name="Sentinel")
+    first = (
+        Rectangle2DIR(1, 7, (2.5, 2.5)) if split else Rectangle2DIR(7, 7, (2.5, 2.5))
+    )
+    sketch = SketchIR(
+        "Cutters",
+        Plane.XY,
+        (first, Rectangle2DIR(7, 7, (12.5, 2.5)), Rectangle2DIR(7, 7, (32.5, 2.5))),
+    )
+    depth = ParameterIR("cut_depth_mm", LiteralIR(initial_depth), "mm")
+    tool = ShapeIR(ExtrudeIR(sketch, depth))
+    part = ComponentIR("Part", (ShapeIR(JointCutIR((b, a), tool)),))
+    link = OccurrenceIR(part, "Linked")
+    model = ModelIR((sentinel, part, link, PlacementIR(link, "at", (60, 0, 0))))
+    component_id = None
+    occurrence_ids = set()
+    feature = None
+    feature_name = None
+
+    def verify(backend, height):
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        expected = [((30, 0, 0), (35, 5, 10), 250)]
+        for offset in (0, 60):
+            if height < 10:
+                area = 5 if split else 25
+                expected.extend(
+                    [
+                        (
+                            (offset, 0, 0 if split else height),
+                            (offset + 5, 5, 10),
+                            250 - area * height,
+                        ),
+                        (
+                            (offset + 10, 0, height),
+                            (offset + 15, 5, 10),
+                            25 * (10 - height),
+                        ),
+                    ]
+                )
+            elif split:
+                expected.extend(
+                    [
+                        ((offset, 0, 0), (offset + 2, 5, 10), 100),
+                        ((offset + 3, 0, 0), (offset + 5, 5, 10), 100),
+                    ]
+                )
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo)
+            assert body.maximum == pytest.approx(hi)
+            assert body.volume_mm3 == pytest.approx(volume)
+        tree = native_query(backend, "component.list", {})
+        nodes = {entry["id"]: entry for entry in tree["components"]}
+        assert set(nodes) == {0, component_id}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        definition = nodes[component_id]
+        assert definition["parent"] == 0
+        local = definition["bodies"]
+        assert len(local) == len(set(local))
+        if height < 10:
+            assert set(local) == {"A", "B"}
+        elif split:
+            assert len(local) == 2 and "B" not in local
+        else:
+            assert not local
+        occurrences = {
+            entry["id"]: entry["transform"] for entry in definition["occurrences"]
+        }
+        assert set(occurrences) == occurrence_ids
+        poses = sorted(tuple(matrix[3][:3]) for matrix in occurrences.values())
+        assert poses == [(0, 0, 0), (60, 0, 0)]
+        assert {entry["id"] for entry in nodes[0]["children"]} == occurrence_ids
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == feature_name
+        )
+        return set(local)
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        (definition,) = result.created_components
+        (linked,) = result.created_occurrences
+        component_id = definition.component
+        occurrence_ids = {definition.occurrence, linked.occurrence}
+        assert len(occurrence_ids) == 2 and linked.component == component_id
+        (wire,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.extrude"
+        ]
+        assert wire["targets"] == ["B", "A"]
+        assert wire["profiles"] == "all"
+        assert wire["distance"] == "cut_depth_mm"
+        assert len(result.created_features) == len(set(result.created_features))
+        feature = result.created_features[-1]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
+        assert isinstance(feature_name, str) and feature_name
+        local = verify(backend, initial_depth)
+        assert set(definition.bodies) == local
+        assert set(result.created_bodies) == local | {"Sentinel"}
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, initial_depth)
+        for height in (10, 5, 2, 10, 5):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "cut_depth_mm", "expression": height},
+            )
+            assert edit["errors"] == [], edit
+            verify(backend, height)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, height)
