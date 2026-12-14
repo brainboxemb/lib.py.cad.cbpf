@@ -24,6 +24,7 @@ from cbpf.ir.operations.history import (
     receiver_history,
 )
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.profile_selection import PointProfileSelectionIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import (
     BodyMoveIR,
@@ -34,7 +35,7 @@ from cbpf.ir.shape import (
     Reference,
 )
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Faces, Plane
+from cbpf.shared.geometry import Anchor, Direction, Faces, Plane
 
 
 def _operands():
@@ -197,6 +198,63 @@ def test_joint_cut_scope_rejects_unproven_histories(kind):
     )
     with pytest.raises(ForgeError, match="Joint cut|Joint material|joint material"):
         ShapeTranslator().plan_model(ModelIR((root,)), owner=owner)
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "primitive",
+        "shifted",
+        "named",
+        "appearance",
+        "negative",
+        "symmetric",
+        "interval",
+        "taper",
+        "selected-profile",
+        "other-plane",
+        "offset",
+        "rotated-sketch",
+        "shifted-sketch",
+    ],
+)
+def test_joint_cut_rejects_unproven_tool_families(kind):
+    """Given: A valid neutral joint cut with an unsupported cutter variant.
+    When: Translate the model without executing any CAD commands.
+    Then: Reject it explicitly and preserve the authored neutral model.
+    """
+    left, right, tool = _operands()
+    intent = tool.geometry
+    assert isinstance(intent, ExtrudeIR)
+    sketch = intent.source
+    assert isinstance(sketch, SketchIR)
+    if kind == "primitive":
+        tool = ShapeIR(BoxIR(40, 7, 2))
+    elif kind == "shifted":
+        tool = replace(tool, position=(0, 0, 1))
+    elif kind == "named":
+        tool = replace(tool, name="Cutter")
+    elif kind == "appearance":
+        tool = replace(tool, appearance="#FF0000")
+    else:
+        changes = {
+            "negative": {"distance": -2},
+            "symmetric": {"direction": Direction.BOTH},
+            "interval": {"distance": (-1, 2)},
+            "taper": {"taper_deg": 5},
+            "selected-profile": {"profiles": PointProfileSelectionIR(((18, 2.5),))},
+            "other-plane": {"source": replace(sketch, plane=Plane.XZ)},
+            "offset": {"source": replace(sketch, offset=1)},
+            "rotated-sketch": {"source": replace(sketch, rotation=(0, 0, 15))},
+            "shifted-sketch": {"source": replace(sketch, origin=(1, 0, 0))},
+        }
+        tool = replace(tool, geometry=replace(intent, **changes[kind]))
+    model = ModelIR((ShapeIR(JointCutIR((left, right), tool)),))
+    authored = model.to_dict()
+    with pytest.raises(ForgeError, match="Joint cut requires") as caught:
+        ShapeTranslator().plan_model(model)
+    assert caught.value.phase == "backend_translation"
+    assert model.to_dict() == authored
 
 
 def test_other_adapter_refuses_neutral_joint_cut():
