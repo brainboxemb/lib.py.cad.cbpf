@@ -3,6 +3,39 @@
 Design candidate, 2026-12-14. Part of #947 / #948. Do not treat this
 document or research PR #1031 as an accepted public contract.
 
+## Current decision boundary (14 December, after Forge replay)
+
+The historical proposals and experiments below record the evolution of
+the candidate. The latest verified scope supersedes earlier narrower
+experimental limits, but does not expand the accepted DEV API.
+
+| Contract element | Proposed public behavior and current measured scope |
+| --- | --- |
+| Entry point | `cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape`; candidate exists privately as `_joint_cut`. |
+| Authoring | Two or more distinct current roots, one separate tool, same owner, exclusive material ancestry; atomic replacement, no primary receiver. |
+| Result | One terminal material result that may contain zero, one or several bodies. No scalar reference, annotation, configuration, transform or downstream material operation is promised. |
+| Target realization | Independent Box and Z-axis Cylinder histories, including supported relative moves. No cardinality-changing upstream producer, material member selector or cross-owner joint. |
+| Tool realization | Unnamed, untransformed, positive finite single-sided XY sketch extrusion starting at zero; ordinary default profile selection over Rectangle2D/Circle2D entities. Nested loops retain the ordinary extrusion material meaning. No explicit profile selection, offset, taper, through-all, sketch patterns, projections or dimensions in this first measured adapter family. |
+| Owner | Root or unannotated component-local definition, including nested definitions and linked instances. Validate the entire owner partition before and after the operation, including empty definitions. |
+| Saved edits | Dimensions, depth, supported moves, no initial contact, splitting, consumption, full restoration and repeated reopening, with an unaffected intersecting witness. |
+| Other backends | Neutral authoring contains no engine data or names. A backend without a verified mapping must reject execution explicitly. |
+| Existing behavior | Binary subtraction, receiver-specific feature references and ordinary scalar operations are unchanged; no silent automatic conversion of existing cuts. |
+
+The initial public review needs only the operation spelling, bounded
+terminal-result contract and the next numbered step decision. It does
+not need to settle persistent logical members, dynamic participants,
+general result transforms or cross-owner operations first. Those
+remain separate research families. After approval, add the public
+binding and its API/specification/verification records; run normal
+Ready acceptance on the exact resulting tree, then follow the existing
+owner-authorized merge and permanent/archive procedure.
+
+Latest observed focused evidence is 49280464146 at `381030b5` (21
+measured cases, 2071 unit, 483 source integration, seven architecture).
+The full draft regression at `e217a0da` is requested in 49280730245.
+Neither result authorizes public export or a milestone change.
+
+
 ## Preconditions and measured evidence
 
 P3a and the first P3b complete-set operation are integrated on DEV.
