@@ -625,7 +625,9 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
     def visit(node: ShapeIR, *, root: bool = False) -> None:
         if isinstance(node.geometry, SplitIR) and not root:
             raise ForgeError(
-                "INVALID_SPLIT", "Split material result is terminal.", "model_definition"
+                "INVALID_SPLIT",
+                "Split material result is terminal.",
+                "model_definition",
             )
         key = id(node)
         count = paths.get(key, 0)
