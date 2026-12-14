@@ -935,6 +935,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/bodies/__init__.py": set(),
         "frontend/bodies/shape.py": {
+            "cbpf.ir.component",
             "cbpf.frontend.construction_plane",
             "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameters.edits",
