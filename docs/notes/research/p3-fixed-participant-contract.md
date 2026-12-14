@@ -939,3 +939,65 @@ exact first root path) must retain a real producer and follow source
 pose, pitch, count and height edits across saved reopening. The
 new probe is not part of product acceptance. Its conclusion must
 be checked before making a capability claim.
+
+
+### S163 design preparation (not an active product step)
+
+The approved public behavior is the equal-status material operation,
+not a new result class or arbitrary body-group Boolean API. Prepare
+Change 0432 after the S162 exact archive, using the existing #1031
+source and the measured candidate evidence above. Record the approved
+date, current S162 baseline, exact P3c scope and compatibility.
+
+Acceptance work order:
+1. Reconcile #1031 against accepted S162 without losing the step records,
+   old API/verification contracts, prior geometry assertions or changes
+   outside this scope. No historical snapshot mutation. Set step0163
+   only after S162 permanent evidence and snapshot are verified.
+2. Keep the public `cut` binding and example, separate existing
+   subtraction and joint-cut contracts, neutral dependencies, exact
+   current-root consumption, and adapter-specific fixed-participant
+   eligibility. Explicitly document that target material/appearance and
+   feature metadata, tool metadata, offset/origin/rotation, sketch
+   dimensions, patterns, projections and nondefault profile selection
+   are outside the measured first support envelope. The known valid
+   example removes a 2 mm layer from each 5 x 5 x 10 mm block;
+   each remaining body is independently measured as 200 mm³.
+3. Review exact traceability, including explicit refusal by MitCAD
+   (existing `test_other_adapter_refuses_neutral_joint_cut`), external
+   references to consumed operands, and linked occurrences not
+   duplicating authored material dependencies. These controls are
+   already passing; their separate criteria and TEST identities can
+   be attached during S163 rather than broadening its implementation.
+4. Preserve and compare existing source, API, backend and saved-edit
+   evidence. Review the pinned SCPF comparison documented in the
+   architecture study; this CBPF neutral joint operation is not claimed
+   as production parity. No production changes or consumer migration.
+5. Update CHANGELOG, design log, current plan and formal change record;
+   run source checks first if reconciliation changes executable inputs,
+   then full exact-head/current-base Ready acceptance and existing owner
+   integration/permanent/archive. Do not start a dependent S164
+   implementation while that acceptance sequence is open.
+
+### P3d editable source pose evidence
+
+[49291775647](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49291775647)
+at `b892a4962b67222d800972a79b886d9b5ff9758f` passed five selected
+measured cases (46.5 s total; measured phase 6.59 s). The three previous
+complete occurrence-set cases remain green. Both the component-name and
+exact first-root-occurrence path routes retain managed pattern features
+when the original occurrence has a 90-degree rotation and editable X
+translation. Source X changes from 20 to 35 to -10 to 20 mm, count
+grows/shrinks through one, pitch and definition height change; analytic
+bounds, volumes, transform columns, exact definition inventory, original
+and independent sibling IDs, and saved reopen agree after each edit.
+The independent sibling stays fixed. No free-placement fallback.
+The exact later-sibling limitation remains #1033.
+
+For S164 design, distinguish the first supported authored root placement
+from general occurrence paths. The actual first product lowering should
+bind an observed occurrence ID/path at the adapter, not its display name;
+retain the existing neutral definition and placement ownership. The
+first scope may use a single root source and managed rectangular pattern
+before extending to multiple producer inputs or composed occurrence sets.
+No public method or result representation is approved by this experiment.
