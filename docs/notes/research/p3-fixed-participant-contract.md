@@ -294,3 +294,29 @@ function. The adapter reports unsupported realization families.
 
 The public signature and its exact restrictions have not yet been
 approved or implemented. The draft is design evidence only.
+
+
+### Mixed families and owner-group evidence
+
+Run 49261213380 at a9e77d5c passed 1991 unit, 479 source integration,
+seven architecture and twelve measured cases. The new neutral-to-adapter
+cases exercise Box and Z-axis Cylinder participants with circular and
+mixed rectangle/circle sketch profiles. The family eligibility expansion
+is confined to the SolidCraft adapter. The neutral operation, fixed
+demand and ledger remain unchanged.
+
+Run 49261670168 at 54ad87f2 passed the same source counts and thirteen
+measured cases (eight neutral-to-adapter and five direct-command
+controls). The additional case selects three participants in authored
+order, with one unchanged, one completely consumed and one cut.
+Unselected intersecting bodies in completed root/component groups
+remain exact; saved edits restore material and preserve feature identity
+and component membership. This tests separation of owner groups, not
+component-local joint execution.
+
+Full draft regression requested at a3bdbb3d (run 49262032983).
+This does not constitute public contract approval or acceptance.
+A separate component-local direct-command witness on #1026 checks
+two bodies in a linked definition, complete consumption/restoration,
+occurrence identity and transforms, and an intersecting root sentinel.
+No component-local product eligibility has been enabled.
