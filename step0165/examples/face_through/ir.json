@@ -1,0 +1,73 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 60.0,
+            "width": 40.0,
+            "height": 10.0
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Sketch",
+              "plane": {
+                "type": "face",
+                "owner": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 60.0,
+                    "width": 40.0,
+                    "height": 10.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "selector": "top"
+              },
+              "entities": [
+                {
+                  "type": "circle2d",
+                  "diameter": 8.0,
+                  "position": [
+                    10,
+                    5
+                  ]
+                }
+              ]
+            },
+            "distance": null,
+            "direction": null,
+            "through_all": true
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
