@@ -8,8 +8,8 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 @pytest.mark.parametrize(
     ("split", "selection_field"),
     [
-        (False, "participants"),
         (True, "participants"),
+        (False, "participants"),
         (True, "targets"),
         (False, "targets"),
     ],
