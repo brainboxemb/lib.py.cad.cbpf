@@ -414,7 +414,7 @@ class SolidExecutor:
             ):
                 operation_features.append(transition.feature)
             execution.record(
-                identities,
+                None if step.result_role == "none" else identities,
                 consumed=transition.consumed,
                 feature=None if named_binding is None else named_binding[1],
             )
