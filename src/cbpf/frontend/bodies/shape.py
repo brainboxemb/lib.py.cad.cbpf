@@ -56,6 +56,7 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     JointCutIR,
     Reference,
+    ScaleIR,
     ShapeIR,
     ShellIR,
     SplitIR,
@@ -325,6 +326,60 @@ class Shape:
             )
         )
         register(result, self)
+        return result
+
+    def scale(
+        self,
+        factor: Scalar | tuple[Scalar, Scalar, Scalar],
+        *,
+        origin: XYZ = (0, 0, 0),
+    ) -> Shape:
+        """Scale material uniformly or along owner-local XYZ axes.
+
+        Args:
+            factor: Positive dimensionless scalar or three XYZ factors.
+            origin: Fixed owner-local pivot in mm.
+
+        Returns:
+            The same material receiver after the terminal scale operation.
+        """
+        self._require_scalar_result()
+        remaining = require_material_roots(
+            self, operation="Scale", code="INVALID_SCALE"
+        )
+        if self._configuration is not None:
+            raise invalid_configuration("Configure after geometry is complete.")
+        if self._parameter_edits:
+            raise ForgeError(
+                "INVALID_PARAMETER_EDIT",
+                "Set parameters after geometry is complete.",
+                "model_definition",
+            )
+        if isinstance(factor, tuple):
+            if len(factor) != 3:
+                raise ForgeError("INVALID_SCALE", "Expected three XYZ factors.", "model_definition")
+            x, y, z = factor
+            value = (dimension_value(x), dimension_value(y), dimension_value(z))
+        else:
+            value = dimension_value(factor)
+        intent = ShapeIR(ScaleIR(self._intent, value, origin), name=self.name)
+        validate_owner(
+            (
+                *tuple(root.to_ir() for root in remaining if isinstance(root, Shape)),
+                intent,
+            )
+        )
+        (prepared,), scope = prepare_capture((intent,))
+        if scope is not None:
+            raise ForgeError(
+                "INVALID_FEATURE", "Scale cannot be named.", "model_definition"
+            )
+        result = Shape.__new__(Shape)
+        result._configuration = None
+        result._parameter_edits = ()
+        result._intent = prepared
+        with atomic_registration():
+            register(result, self, intent=prepared)
         return result
 
     def split(self, plane: Plane | ConstructionPlane) -> Shape:
@@ -1222,7 +1277,11 @@ class Shape:
         return self._intent
 
     def _require_scalar_result(self) -> None:
-        """Reject scalar use of a terminal material collection."""
+        """Reject continuation of a terminal material result."""
+        if isinstance(self._intent.geometry, ScaleIR):
+            raise ForgeError(
+                "INVALID_SCALE", "Initial Scale result is terminal.", "model_definition"
+            )
         if isinstance(self._intent.geometry, SplitIR):
             raise ForgeError(
                 "INVALID_SPLIT",
