@@ -24,7 +24,14 @@ from cbpf.ir.operations.history import (
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, Face, JointCutIR, Reference
+from cbpf.ir.shape import (
+    BodyMoveIR,
+    BodyPatternIR,
+    BooleanIR,
+    Face,
+    JointCutIR,
+    Reference,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces, Plane
 
