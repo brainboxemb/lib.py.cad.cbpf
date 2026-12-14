@@ -239,9 +239,7 @@ def test_associative_vertex_owner_at_coincident_pick(
         selected = intended if exact else point
 
         def transform(p, origin):
-            return tuple(
-                o + f * (x - o) for o, x in zip(origin, p, strict=True)
-            )
+            return tuple(o + f * (x - o) for o, x in zip(origin, p, strict=True))
 
         measured = {body.name: body for body in backend.measure()}
         assert set(measured) == {"Stock", "A_Witness"}
