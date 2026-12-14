@@ -119,17 +119,15 @@ def test_fixed_participant_bound_cut_replay(
             assert len(effect.identities) == 2
         feature = effect.feature
         assert type(feature) is int and feature >= 0
-        execution.record(
-            effect.identities, consumed=effect.consumed, feature=feature
-        )
+        execution.record(effect.identities, consumed=effect.consumed, feature=feature)
         assert execution.final((2, 3)) == ("Sentinel", *effect.identities)
         assert execution.feature(3) == feature
         for old in (0, 1):
             with pytest.raises(ForgeError, match="live operand"):
                 execution.operand(old)
-        feature_name = native_query(
-            backend, "timeline.inspect", {"feature": feature}
-        )["name"]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
         assert isinstance(feature_name, str) and feature_name
         backend.save(design)
 
