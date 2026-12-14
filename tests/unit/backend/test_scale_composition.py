@@ -68,7 +68,7 @@ def test_derived_length_product_preserves_unit_roles():
     assert "operand_roles" not in BinaryIR("*", LiteralIR(2), LiteralIR(3)).to_dict()
 
 
-@pytest.mark.verifies("VER-SHAPE-SCALE-COMPOSITION-REJECTION", id="TEST-SCALE-COMPOSITION-MITCAD")
+@pytest.mark.verifies("VER-SHAPE-SCALE-COMPOSITION-UNSUPPORTED-BACKEND", id="TEST-SCALE-COMPOSITION-MITCAD")
 def test_scale_chain_refused_by_mitcad():
     """Given: A valid scaled box with a subsequent rigid movement.
     When: Request the other backend.
