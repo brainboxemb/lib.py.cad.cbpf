@@ -178,3 +178,44 @@ These are proposed requirements for the remaining architecture research,
 not approval to begin S165 or S166. Reconcile the public contracts with
 the accepted S164 source and pinned production Forge comparison at the
 actual numbered step.
+
+
+### Owner-frame mapping evidence (2026-12-14)
+
+[49314460079](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49314460079)
+failed the rotated-component scale probe: the literal wire origin
+(1,2,0) was incorrectly assumed to be component-local. The first
+source occurrence is Rz(+90°) followed by translation (100,10,0).
+The observed minimum (47,32,0) matches a world pivot at (1,2,0)
+mapped into the definition as (-8,99,0), with factors (2,0.5,1.5)
+along the definition axes.
+
+The pinned
+[frame mapper](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/frames.rs#L1683-L1690)
+and [scale frame test](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/frames_tests.rs#L709-L729)
+establish the command's world-point mapping. Factors are not rotated.
+[49325929010](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49325929010)
+at `de3b2747fdbd5b8cb30131e3d79d9b6f5c4c3a14` passed all five
+scale cases, including an identity source, rotated source with world
+point (98,11,0) representing local (1,2,0), and the original rotated
+source request (1,2,0) with its independently derived local pivot.
+Both linked occurrences retain their transforms, shared definition,
+closed geometry, exact bounds/volumes and feature identity through
+factor, height and source-placement changes and reopening. The original
+failed run remains linked; the geometry oracle was not relaxed.
+
+In the same run the first nine split cases passed. The rotated linked
+split case failed at initial creation. Its explicit plane had a world
+normal but an expression-valued object-form origin. The pinned
+[map_expr implementation](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/frames.rs#L499-L514)
+maps a three-element array, not expression-valued XYZ object syntax.
+A new probe submits the equivalent expression array; its results are
+pending. A separate construction-plane probe tests editable angle and
+offset without freezing the plane. Do not claim rotated split or
+symbolic angle support from the scale results.
+
+For product planning, the existing assembly executor realizes definition
+geometry before occurrence placements. Keep neutral geometry in its
+owner frame. Avoid introducing a world-coordinate dependency or a second
+placement framework. The bounded public Split proposal is in
+[p3-split-implementation-proposal.md](p3-split-implementation-proposal.md).
