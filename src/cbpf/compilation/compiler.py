@@ -161,10 +161,10 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
                 "Select a current pattern root.",
                 "model_load",
             )
-        intent = model.to_ir()
+        pattern_intent = model.to_ir()
         if any(
             isinstance(obj, JointIR)
-            and (obj.parent is intent.source or obj.child is intent.source)
+            and (obj.parent is pattern_intent.source or obj.child is pattern_intent.source)
             for obj in roots.values()
         ):
             raise ForgeError(
@@ -172,17 +172,17 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
                 "An attached occurrence cannot be a terminal pattern source.",
                 "model_load",
             )
-        actions = tuple(
+        pattern_actions = tuple(
             obj
             for obj in roots.values()
-            if isinstance(obj, PlacementIR) and obj.target is intent.source
+            if isinstance(obj, PlacementIR) and obj.target is pattern_intent.source
         )
         sources = tuple(
             obj
             for obj in roots.values()
-            if isinstance(obj, Component) and obj.to_ir() is intent.source
+            if isinstance(obj, Component) and obj.to_ir() is pattern_intent.source
         )
-        result = ModelIR((intent.source, *actions, intent), drawings=_drawings(sources))
+        result = ModelIR((pattern_intent.source, *pattern_actions, pattern_intent), drawings=_drawings(sources))
         _validate_edit_scope(result, loaded)
         if logger is not None:
             loaded.report_parameters(result, logger)

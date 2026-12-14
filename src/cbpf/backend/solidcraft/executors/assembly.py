@@ -250,17 +250,17 @@ class AssemblyExecutor:
                     else part
                     for part in components
                 ]
-            for intent in plan.patterns:
+            for planned_pattern in plan.patterns:
                 source_component, source_occurrence = native_instances[
-                    id(intent.action.source)
+                    id(planned_pattern.action.source)
                 ]
                 before = self._assembly_snapshot()
                 verify_assembly_ownership(before, components, occurrences)
                 command = OccurrencePatternCommand(
                     source_occurrence,
-                    native_scalar(intent.action.count, ""),
-                    native_scalar(intent.action.spacing),
-                    intent.action.direction,
+                    native_scalar(planned_pattern.action.count, ""),
+                    native_scalar(planned_pattern.action.spacing),
+                    planned_pattern.action.direction,
                 )
                 response = self._context.execute(command)
                 after = self._assembly_snapshot()
@@ -270,7 +270,7 @@ class AssemblyExecutor:
                     response,
                     component=source_component,
                     source=source_occurrence,
-                    count=int(scalar_value(intent.action.count)),
+                    count=int(scalar_value(planned_pattern.action.count)),
                 )
                 patterns.append(pattern)
                 verify_assembly_ownership(

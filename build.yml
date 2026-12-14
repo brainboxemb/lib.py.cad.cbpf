@@ -1,4 +1,7 @@
 schema: 1
 branch: issue/947-s164-occurrence-pattern
 steps: [step0164]
-layers: [static, unit]
+layers: [static, unit, docs, integration, backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_occurrence_pattern.py
+  - integration/forge/test_public_occurrence_pattern.py
