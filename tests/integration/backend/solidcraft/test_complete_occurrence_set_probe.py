@@ -51,6 +51,36 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
     seeds = set()
     features = {}
 
+    def inventory(backend):
+        entries = native_query(backend, "component.list", {})["components"]
+        nodes = {entry["id"]: entry for entry in entries}
+        assert len(entries) == len(nodes)
+        assert set(nodes) == {0, *definitions}
+        assert nodes[0]["bodies"] == ["Sentinel"]
+        observed = {}
+        for identity, name in definitions.items():
+            node = nodes[identity]
+            assert node["parent"] == 0 and node["bodies"] == [name]
+            for item in node["occurrences"]:
+                occurrence = item["id"]
+                assert type(occurrence) is int and occurrence not in observed
+                observed[occurrence] = (identity, item)
+        children = [item["id"] for item in nodes[0]["children"]]
+        assert len(children) == len(observed)
+        assert set(children) == set(observed)
+        return observed
+
+    def verify_additions(before, after, reply, per_definition):
+        added = reply["occurrences"]
+        assert all(type(identity) is int for identity in added)
+        assert len(added) == len(set(added))
+        assert set(added) == after.keys() - before.keys()
+        assert all(after[identity] == item for identity, item in before.items())
+        for definition in definitions:
+            assert sum(after[identity][0] == definition for identity in added) == (
+                per_definition
+            )
+
     def verify(backend):
         nx, ny = values["nx_count"], values["ny_count"]
         dx, dy, h = (values[key] for key in ("pitch_x_mm", "pitch_y_mm", "height_mm"))
@@ -131,6 +161,8 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
                     "unit": unit,
                 },
             )
+        before_rect = inventory(backend)
+        assert set(before_rect) == seeds
         rect = native_query(
             backend,
             "solid.pattern.rectangular",
@@ -147,6 +179,8 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
         )
         assert len(rect["occurrences"]) == 2 * (initial_count**2 - 1)
         assert type(rect.get("feature")) is int, rect
+        after_rect = inventory(backend)
+        verify_additions(before_rect, after_rect, rect, initial_count**2 - 1)
         circ = native_query(
             backend,
             "solid.pattern.circular",
@@ -163,6 +197,12 @@ def test_complete_occurrence_set_follows_producer_across_saved_edits(
         )
         assert type(circ.get("feature")) is int, circ
         assert rect["feature"] != circ["feature"]
+        verify_additions(
+            after_rect,
+            inventory(backend),
+            circ,
+            initial_count**2 * (initial_outer_count - 1),
+        )
         features = {"RectComp": rect["feature"], "CircComp": circ["feature"]}
         verify(backend)
         backend.save(design)
