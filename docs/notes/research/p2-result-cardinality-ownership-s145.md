@@ -2227,3 +2227,73 @@ accepted baseline; S162 remains parked.
 
 No product source, public contract, acceptance criteria or
 accepted snapshot has been changed by this review.
+
+
+## 27. Accepted result lifetime and complete-set candidate (2026-12-14)
+
+The maintainer clarified that routine work within the approved
+architecture program does not need repeated content approval.
+The existing owner-authorized repository merge route remains
+unchanged. Following the continuation instruction, #1028 was
+merged to DEV by the Forge policy at
+`7b177e6d655ae8ccb9b2839d631ab430e3983e0e`.
+The accepted tree exactly matches the Ready candidate tree
+`908e4bb87455ba69b2a633e6770787ba0aff1d1c`.
+Permanent primary [49248759089](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49248759089)
+and Extended [49249105696](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49249105696)
+passed; current evidence published at dba0a787. No new milestone
+or immutable archive replacement. S161 remains the accepted step.
+
+### P3b implementation and evidence
+
+The four stale complete-operand regressions in #1027 reproduced
+the old handle-membership defect in 49246914636. Reconciled
+candidate ee86a247 extends only the existing owner-index ledger,
+with all four assertions retained and further empty/no-result,
+atomic transfer, copy and independent feature history controls.
+Focused 49249520862 passed 1901 unit, 479 source integration,
+seven architecture and 11 measured cases.
+
+Full draft 49250200128 at 8def18e8 passed 1901 unit, 479 source
+integration, 539 tooling, seven architecture, 748 measured
+SolidCraft cases and API evidence. The first proposed contract and
+explicit verification links describe the bounded supported
+ordinary set repeat, not a new public type or signature.
+
+The literal count-two and full-circle restrictions were research
+bounds, not desired general architecture. Separate direct-engine
+probes passed outer count and angle independently (49250878240),
+together on a two-axis set (49251257198), and with signed partial
+and full turns (49251556649). Independent bounds, centers, volumes,
+unrelated bodies and feature identity agree after saved edits of
+both inner counts and pitches, dimensions, outer count and angle.
+The research branch was synchronized to accepted DEV after the
+stale-base check failed; the subsequent formatting-only issue was
+corrected. No previous failed geometry oracle was removed.
+
+The only additional product change in 8782557a was removal of
+two literal-quantity predicates in the SolidCraft translator.
+The former count and angle scope-refusal cases now explicitly
+assert supported complete-set planning; new measured cases prove
+the expanded scope. The unsupported-axis, reversal, alignment,
+annotation, owner and scalar refusal paths remain. The expanded
+focused run 49252053832 passed 1904 unit, 479 source integration,
+seven architecture and all 13 selected measured cases, including
+both neutral and public symbolic outer quantities. The supported
+first composition is still root-level rectangular set followed by
+circular repeat about positive Z, start alignment, no reversal or
+omission, no annotations, exclusive producer/seed ownership.
+No general Boolean, mirror, transform or individual member
+support is claimed.
+
+The current #1027 Ready candidate is d80f6a33; full acceptance
+required. Public and neutral source remain ordinary material
+pattern intent; the adapter binds the observed producer feature
+only to realize its dynamic membership. Source changes are
+confined to backend/core and backend/solidcraft, with no frontend
+or IR changes or new dependency. Issue #1030 tracks the
+independent saved-model logical member selection limitation.
+P3c and P3d implementation remain subsequent obligations; retain
+the existing evidence and do not claim support from this candidate.
+
+No change to the original architecture direction, S162 parked.
