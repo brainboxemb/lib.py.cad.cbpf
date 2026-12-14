@@ -511,6 +511,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "__init__.py": {
+            "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameters.compensation",
             "cbpf.frontend.components.properties",
@@ -734,6 +735,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "cbpf.ir.operations.history",
             "math",
             "cbpf.shared.geometry.anchor_frame",
             "cbpf.shared.geometry.anchor",
@@ -934,6 +936,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/bodies/__init__.py": set(),
         "frontend/bodies/shape.py": {
+            "cbpf.ir.component",
             "cbpf.frontend.construction_plane",
             "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameters.edits",
@@ -1850,6 +1853,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/plan.py": {
+            "cbpf.backend.solidcraft.commands.extrude",
             "cbpf.backend.solidcraft.commands.cone",
             "cbpf.backend.solidcraft.commands.mirror",
             "cbpf.backend.solidcraft.commands.pattern",

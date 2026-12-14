@@ -87,6 +87,7 @@ __all__ = [
     "BodyRenameIR",
     "BodyRotateIR",
     "BooleanIR",
+    "JointCutIR",
     "CounterboreIR",
     "CountersinkIR",
     "Depth",
@@ -125,6 +126,7 @@ class ShapeIR:
         | SheetPathFlangeIR
         | SheetPerforateIR
         | BooleanIR
+        | JointCutIR
         | BodyMoveIR
         | BodyMirrorIR
         | FeatureMirrorIR
@@ -166,6 +168,7 @@ class ShapeIR:
                 SheetPathFlangeIR,
                 SheetPerforateIR,
                 BooleanIR,
+                JointCutIR,
                 BodyMoveIR,
                 BodyMirrorIR,
                 FeatureMirrorIR,
@@ -233,6 +236,7 @@ class ShapeIR:
                 self.geometry,
                 (
                     BooleanIR,
+                    JointCutIR,
                     BodyMoveIR,
                     BodyMirrorIR,
                     FeatureMirrorIR,
@@ -408,6 +412,8 @@ class ShapeIR:
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
+        if isinstance(self.geometry, JointCutIR):
+            raise _joint_result_reference()
         offset = scalar_coordinates(x, y, z)
         if any(isinstance(value, ScalarIR) for value in offset):
             return ShapeIR(BodyMoveIR(self, offset), name=self.name)
@@ -415,6 +421,7 @@ class ShapeIR:
             self.geometry,
             (
                 BooleanIR,
+                JointCutIR,
                 BodyMoveIR,
                 BodyMirrorIR,
                 FeatureMirrorIR,
@@ -515,6 +522,8 @@ class ShapeIR:
     def origin_coordinates(self) -> ScalarXYZ:
         """Preserve the authored origin through ordered symbolic body moves."""
         geometry = self.geometry
+        if isinstance(geometry, JointCutIR):
+            raise _joint_result_reference()
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return add(geometry.origin_position(), self.position)
         if isinstance(geometry, AuthoredOriginIR):
@@ -523,6 +532,8 @@ class ShapeIR:
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
+        if isinstance(self.geometry, JointCutIR):
+            raise _joint_result_reference()
         if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
             return self.local_frame().point
         if (
@@ -530,6 +541,7 @@ class ShapeIR:
                 self.geometry,
                 (
                     BooleanIR,
+                    JointCutIR,
                     BodyMoveIR,
                     BodyMirrorIR,
                     FeatureMirrorIR,
@@ -590,6 +602,7 @@ class ShapeIR:
             geometry,
             (
                 BooleanIR,
+                JointCutIR,
                 BodyMoveIR,
                 BodyMirrorIR,
                 FeatureMirrorIR,
@@ -723,6 +736,38 @@ class BooleanIR(AuthoredOriginIR):
             "operation": self.operation,
             "left": self.left.to_dict(),
             "right": self.right.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
+class JointCutIR:
+    """One material cut over ordered equal-status authored target results."""
+
+    targets: tuple[ShapeIR, ...]
+    tool: ShapeIR
+
+    def __post_init__(self) -> None:
+        """Validate identity without imposing an engine's supported scope."""
+        if (
+            not isinstance(self.targets, tuple)
+            or len(self.targets) < 2
+            or not all(isinstance(target, ShapeIR) for target in self.targets)
+            or len({id(target) for target in self.targets}) != len(self.targets)
+            or not isinstance(self.tool, ShapeIR)
+            or any(target is self.tool for target in self.targets)
+        ):
+            raise ForgeError(
+                "INVALID_BOOLEAN",
+                "Joint cut requires distinct authored targets and a separate tool.",
+                "model_definition",
+            )
+
+    def to_dict(self) -> dict[str, object]:
+        """Preserve ordered material dependencies without a privileged receiver."""
+        return {
+            "type": "joint_cut",
+            "targets": [target.to_dict() for target in self.targets],
+            "tool": self.tool.to_dict(),
         }
 
 
@@ -1250,6 +1295,8 @@ class Face:
                 "Expected a Shape and a cardinal Faces or shell-relative value.",
                 "model_definition",
             )
+        if isinstance(self.owner.geometry, JointCutIR):
+            raise _joint_result_reference()
 
 
 @dataclass(frozen=True)
@@ -1276,6 +1323,8 @@ class Reference:
                 "Expected a named object datum.",
                 "model_definition",
             )
+        if isinstance(self.owner.geometry, JointCutIR):
+            raise _joint_result_reference()
 
     @property
     def is_extrusion_datum(self) -> bool:
@@ -1975,3 +2024,11 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
             "model_definition",
         )
     return point, basis
+
+
+def _joint_result_reference() -> ForgeError:
+    return ForgeError(
+        "UNSUPPORTED_REFERENCE",
+        "A joint material result has no single body datum.",
+        "model_definition",
+    )

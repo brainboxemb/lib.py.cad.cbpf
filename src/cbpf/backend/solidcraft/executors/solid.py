@@ -44,6 +44,7 @@ from cbpf.backend.solidcraft.presentation import apply_presentation
 from cbpf.backend.solidcraft.results import (
     feature_identity,
     has_direct_pattern_feature_result,
+    observe_fixed_owner,
     validate_transition,
     verify_body_owner,
 )
@@ -108,7 +109,18 @@ class SolidExecutor:
             expected_new_bodies = 1
             command = step.command
             target: str | None
-            if step.target_demand == "complete_set":
+            if step.target_demand == "fixed":
+                if (
+                    not isinstance(command, ExtrudeCommand)
+                    or step.target is not None
+                    or step.tool is not None
+                ):
+                    raise invalid_response("Invalid fixed participant command.")
+                target, tool = None, None
+                command = command.bind_targets(
+                    execution.fixed_operands(step.fixed_targets)
+                )
+            elif step.target_demand == "complete_set":
                 if (
                     not isinstance(command, PatternCommand)
                     or step.target is None
@@ -315,6 +327,19 @@ class SolidExecutor:
             perforation_before = None
             if isinstance(command, SheetPerforateCommand):
                 perforation_before = self._sheets.observe_flat_pattern(target)
+            fixed_owner_before = None
+            fixed_owner_after = None
+            if step.fixed_targets:
+                fixed_owner_before = observe_fixed_owner(
+                    native_payload(
+                        session.call(
+                            "execute", {"command": "component.list", "params": {}}
+                        )
+                    ),
+                    0 if native_owner is None else native_owner,
+                    live,
+                    self._context.completed_body_names,
+                )
             suppressed_transition = None
             if step.initially_suppressed:
                 response, suppressed_transition = self._sheets.execute_suppressed(
@@ -392,6 +417,10 @@ class SolidExecutor:
             ):
                 # Removal may rebuild only the immediately preceding mirror.
                 dependent = execution.operand(index - 1)
+            if fixed_owner_before is not None:
+                fixed_owner_after = native_payload(
+                    session.call("execute", {"command": "component.list", "params": {}})
+                )
             transition = suppressed_transition or validate_transition(
                 command,
                 response,
@@ -406,6 +435,8 @@ class SolidExecutor:
                 join_required=join_required,
                 sheet_history=step.sheet_receiver,
                 expected_new_bodies=expected_new_bodies,
+                fixed_owner_before=fixed_owner_before,
+                fixed_owner_after=fixed_owner_after,
             )
             identities = transition.identities
             if isinstance(command, RemoveCommand) and target is not None:
@@ -426,7 +457,10 @@ class SolidExecutor:
                     self._verify_native_body_owner(native_owner, body)
             self.topology.verify_join(index, target)
             if transition.feature is not None and (
-                not isinstance(command, (PatternCommand, FeatureMirrorCommand))
+                (
+                    not isinstance(command, (PatternCommand, FeatureMirrorCommand))
+                    and not step.fixed_targets
+                )
                 or transition.feature not in operation_features
             ):
                 operation_features.append(transition.feature)

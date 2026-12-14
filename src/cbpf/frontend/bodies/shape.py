@@ -12,6 +12,7 @@ from cbpf.frontend.authoring import (
     require_application,
     require_body_copy_source,
     require_final_configuration,
+    require_joint_cut_roots,
     require_owned,
     track_owned,
 )
@@ -30,6 +31,7 @@ from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.edits import parameter_edit
 from cbpf.frontend.provenance import contours
 from cbpf.frontend.transformations.rotation import rotation_arguments
+from cbpf.ir.component import validate_owner
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
     Relation,
@@ -52,6 +54,7 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
+    JointCutIR,
     Reference,
     ShapeIR,
     ShellIR,
@@ -81,6 +84,64 @@ if TYPE_CHECKING:
 __all__ = ["Shape"]
 
 
+def cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape:
+    """Remove material from several distinct shapes with one cutting tool.
+
+    Args:
+        targets: Two or more distinct current shapes in the same owner.
+        tool: Separate finite cutting extrusion.
+
+    Returns:
+        The terminal remaining material, which may contain zero or more bodies.
+
+    Raises:
+        ForgeError: Invalid ownership, operand identity or final metadata.
+    """
+    if (
+        not isinstance(targets, tuple)
+        or len(targets) < 2
+        or not all(isinstance(target, Shape) for target in targets)
+        or not isinstance(tool, Shape)
+        or len({id(target) for target in targets}) != len(targets)
+        or any(target is tool for target in targets)
+    ):
+        raise ForgeError(
+            "INVALID_BOOLEAN",
+            "Joint cut requires distinct authored targets and a separate tool.",
+            "model_definition",
+        )
+    operands = (*targets, tool)
+    for operand in operands:
+        operand._require_non_joint_result()
+    remaining = require_joint_cut_roots(*operands)
+    if any(operand._configuration is not None for operand in operands):
+        raise invalid_configuration("Configure after geometry is complete.")
+    if any(operand._parameter_edits for operand in operands):
+        raise ForgeError(
+            "INVALID_PARAMETER_EDIT",
+            "Set parameters after geometry is complete.",
+            "model_definition",
+        )
+    intent = ShapeIR(
+        JointCutIR(tuple(target.to_ir() for target in targets), tool.to_ir())
+    )
+    validate_owner(
+        (*tuple(root.to_ir() for root in remaining if isinstance(root, Shape)), intent)
+    )
+    (prepared,), scope = prepare_capture((intent,))
+    if scope is not None:
+        raise ForgeError(
+            "INVALID_FEATURE", "Joint cut cannot be named.", "model_definition"
+        )
+    result = Shape.__new__(Shape)
+    result._configuration = None
+    result._parameter_edits = ()
+    result._intent = prepared
+    with atomic_registration():
+        register(result, *operands, intent=prepared)
+    return result
+
+
 class Shape:
     """A geometry object with shared placement and composition operations."""
 
@@ -100,6 +161,7 @@ class Shape:
         Returns:
             The same completed shape.
         """
+        self._require_non_joint_result()
         self._parameter_edits += (parameter_edit(self, changes),)
         return self
 
@@ -120,6 +182,7 @@ class Shape:
         Returns:
             The same final shape with its automatic native switch.
         """
+        self._require_non_joint_result()
         if self._configuration is not None:
             raise invalid_configuration("Final model already has a configuration.")
         if not isinstance(source, Operand):
@@ -155,6 +218,7 @@ class Shape:
         Returns:
             The same final shape, with document configuration metadata.
         """
+        self._require_non_joint_result()
         require_final_configuration(self)
         if self._configuration is not None:
             raise invalid_configuration("Final model already has a configuration.")
@@ -164,11 +228,13 @@ class Shape:
     @property
     def vertices(self) -> NamedReferences[VertexReference]:
         """Return authored extrusion vertices, not current native topology."""
+        self._require_non_joint_result()
         return vertices(contours(self._intent))
 
     @property
     def segments(self) -> NamedReferences[SegmentReference]:
         """Return authored extrusion segments, not current native topology."""
+        self._require_non_joint_result()
         return segments(contours(self._intent))
 
     def __add__(
@@ -205,6 +271,7 @@ class Shape:
         Returns:
             A translated shape without modifying the original.
         """
+        self._require_non_joint_result()
         require_owned(self)
         result = Shape(
             self._intent.translated(
@@ -244,6 +311,7 @@ class Shape:
         Raises:
             ForgeError: Invalid or mixed rotation forms, or invalid angles.
         """
+        self._require_non_joint_result()
         require_owned(self)
         angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
         result = Shape(
@@ -277,6 +345,7 @@ class Shape:
         Returns:
             Reflected body, or the same receiver with reflected features.
         """
+        self._require_non_joint_result()
         require_owned(self)
         support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
         if source is None and feature is None:
@@ -317,6 +386,7 @@ class Shape:
         Returns:
             A renamed shape replacing the source among authored roots.
         """
+        self._require_non_joint_result()
         require_owned(self)
         label = body_label(name)
         if label is None:
@@ -340,6 +410,7 @@ class Shape:
         Returns:
             A new shape with unchanged geometry.
         """
+        self._require_non_joint_result()
         require_owned(self)
         result = Shape(
             replace(self._intent, material=MaterialIR(name, density_g_cm3, color))
@@ -356,6 +427,7 @@ class Shape:
         Returns:
             A new shape with unchanged geometry and density.
         """
+        self._require_non_joint_result()
         require_owned(self)
         result = Shape(replace(self._intent, appearance=rgb_color(color)))
         register(result, self)
@@ -370,6 +442,7 @@ class Shape:
         Returns:
             A new shape retaining an explicit source dependency.
         """
+        self._require_non_joint_result()
         require_body_copy_source(self)
         return Shape(ShapeIR(BodyCopyIR(self._intent), name=name))
 
@@ -395,6 +468,7 @@ class Shape:
         Raises:
             ForgeError: Invalid coordinates or an explicit composite anchor.
         """
+        self._require_non_joint_result()
         require_owned(self)
         result = Shape(
             self._intent.positioned(
@@ -423,6 +497,7 @@ class Shape:
                 "Child reference must belong to this shape.",
                 "model_definition",
             )
+        self._require_non_joint_result()
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
@@ -441,6 +516,7 @@ class Shape:
         Returns:
             A new oriented child, without an implicit Boolean.
         """
+        self._require_non_joint_result()
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
@@ -474,6 +550,7 @@ class Shape:
                 "Child reference must belong to this shape.",
                 "model_definition",
             )
+        self._require_non_joint_result()
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
@@ -490,6 +567,7 @@ class Shape:
         Returns:
             An immutable unresolved face reference, not a construction datum.
         """
+        self._require_non_joint_result()
         require_owned(self)
         return Face(self._intent, selector)
 
@@ -693,6 +771,7 @@ class Shape:
                 "Expected a completed Sketch path.",
                 "model_definition",
             )
+        self._require_non_joint_result()
         require_owned(self, path)
         name, step, operation_ref, operation_refs = self._pattern_source(
             source, feature
@@ -781,6 +860,7 @@ class Shape:
         Returns:
             The same body history with the Draft operation.
         """
+        self._require_non_joint_result()
         require_owned(self)
         requested: tuple[Faces | SegmentReference, ...]
         if isinstance(faces, (Faces, SegmentReference)):
@@ -855,6 +935,7 @@ class Shape:
         Returns:
             The same body history with the native shell operation.
         """
+        self._require_non_joint_result()
         require_owned(self)
         openings: tuple[Faces, ...]
         if isinstance(open, Faces):
@@ -897,6 +978,7 @@ class Shape:
         """
         from cbpf.frontend.sketch import OpenSketchChain
 
+        self._require_non_joint_result()
         require_application(self)
         if isinstance(line, OpenSketchChain):
             owner = line._owner
@@ -955,6 +1037,7 @@ class Shape:
         Returns:
             The same sheet body with its authored flange history.
         """
+        self._require_non_joint_result()
         require_application(self)
         selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
         if isinstance(selection, Edges):
@@ -991,6 +1074,7 @@ class Shape:
         Returns:
             The same sheet body with its authored hem history.
         """
+        self._require_non_joint_result()
         require_application(self)
         selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
         if isinstance(selection, Edges):
@@ -1025,6 +1109,7 @@ class Shape:
         """
         from cbpf.frontend.sketch import OpenSketchChain
 
+        self._require_non_joint_result()
         require_application(self)
         if not isinstance(path, OpenSketchChain):
             raise ForgeError(
@@ -1071,6 +1156,7 @@ class Shape:
             The same sheet body with authored manufacturing intent, not
             physical holes in its 3D boundary representation.
         """
+        self._require_non_joint_result()
         require_application(self)
         intent = SheetPerforateIR(
             self._intent,
@@ -1087,6 +1173,15 @@ class Shape:
         """Return the immutable intent; no second tree is built."""
         return self._intent
 
+    def _require_non_joint_result(self) -> None:
+        """Reject scalar use of the experimental terminal material result."""
+        if isinstance(self._intent.geometry, JointCutIR):
+            raise ForgeError(
+                "INVALID_BOOLEAN",
+                "Joint material result is terminal.",
+                "model_definition",
+            )
+
     def _edge_modifier(
         self,
         kind: Literal["fillet", "chamfer"],
@@ -1097,6 +1192,7 @@ class Shape:
         tangent_chain: bool = False,
         name: str | None = None,
     ) -> Shape:
+        self._require_non_joint_result()
         require_owned(self)
         if isinstance(edges, list):
             selection = Edges("points", points=tuple(edges))
@@ -1172,6 +1268,7 @@ class Shape:
         return self.to_ir()
 
     def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+        self._require_non_joint_result()
         require_application(self)
         operation: Literal["join", "cut", "intersect"]
         if relation is Relation.JOIN:
@@ -1189,6 +1286,7 @@ class Shape:
     def _apply_operand(self, other: object, relation: Relation) -> Shape:
         if not isinstance(other, Operand) or not other._accepts_relation(relation):
             return NotImplemented
+        self._require_non_joint_result()
         require_application(self)
         application = other._apply_to(self.to_ir(), relation)
         if (
@@ -1254,6 +1352,7 @@ class Shape:
         feature: Feature | None,
     ) -> tuple[str | None, int | None, int | None, tuple[int, ...] | None]:
         """Bind exact authored sources, preserving singular legacy selectors."""
+        self._require_non_joint_result()
         if source is None:
             name = None if feature is None else feature._reference(self._intent)
             return name, None, None, None
@@ -1298,6 +1397,7 @@ class Shape:
         return resolve_applied(self._intent, key, eligible=is_pattern_source)
 
     def _pattern(self, intent: BodyPatternIR) -> Shape:
+        self._require_non_joint_result()
         require_owned(self)
         result = Shape(ShapeIR(intent))
         register(result, self)

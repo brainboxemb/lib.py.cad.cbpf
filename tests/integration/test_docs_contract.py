@@ -71,6 +71,7 @@ def test_public_api_source_contract() -> None:
     assert "shape.face(selector)" in reference
     assert "shape.set(**changes)" in reference
     assert "shape.feature_suppress_when(source, parameter, *, below)" in reference
+    assert "cut(*, targets, tool)" in reference
     assert "shape.copy(*, name=None)" in reference
     assert "shape.rename(name)" in reference
     assert "shape.with_material(name, *, density_g_cm3, color=None)" in reference

@@ -58,3 +58,8 @@ def test_public_api_and_qualified_evidence() -> None:
             "components.with-exploded-view",
         }:
             assert item["support"]["SolidCraft"] == "observed"
+
+    for item in data["operations"]:
+        if item["id"] == "booleans.joint_cut":
+            assert item["support"]["SolidCraft"] == "observed"
+            assert item["support"]["Stub"] == "not verified"
