@@ -16,7 +16,9 @@ from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
 from cbpf.shared.diagnostics import ForgeError
 
 
-@pytest.mark.verifies("VER-SC-SHAPE-SCALE-COMPOSITION-PLAN", id="TEST-SCALE-COMPOSITION-PLAN")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-SCALE-COMPOSITION-PLAN", id="TEST-SCALE-COMPOSITION-PLAN"
+)
 def test_scale_chain_uses_derived_rotation_pivot():
     """Given: Two inferred-unit parameters used as position and scale factor.
     When: Plan scale, move and a rotation around the transformed origin.
@@ -46,7 +48,9 @@ def test_scale_chain_uses_derived_rotation_pivot():
     )
 
 
-@pytest.mark.verifies("VER-SC-SHAPE-SCALE-COMPOSITION-PLAN", id="TEST-SCALE-DERIVED-ROLES")
+@pytest.mark.verifies(
+    "VER-SC-SHAPE-SCALE-COMPOSITION-PLAN", id="TEST-SCALE-DERIVED-ROLES"
+)
 def test_derived_length_product_preserves_unit_roles():
     """Given: Two inferred parameters in a derived scale product.
     When: Resolve length and render a backend scalar.
@@ -60,15 +64,22 @@ def test_derived_length_product_preserves_unit_roles():
     assert product.to_dict()["operand_roles"] == ["mm", ""]
     assert product.evaluate() == 15
     assert native_scalar(product) == "(position * factor)"
-    assert [(p.name, p.unit) for p in resolve_parameters((), extra_scalars=((product, "mm"),))] == [
-        ("position", "mm"), ("factor", ""),
+    assert [
+        (p.name, p.unit)
+        for p in resolve_parameters((), extra_scalars=((product, "mm"),))
+    ] == [
+        ("position", "mm"),
+        ("factor", ""),
     ]
     with pytest.raises(ForgeError):
         native_scalar(product, "")
     assert "operand_roles" not in BinaryIR("*", LiteralIR(2), LiteralIR(3)).to_dict()
 
 
-@pytest.mark.verifies("VER-SHAPE-SCALE-COMPOSITION-UNSUPPORTED-BACKEND", id="TEST-SCALE-COMPOSITION-MITCAD")
+@pytest.mark.verifies(
+    "VER-SHAPE-SCALE-COMPOSITION-UNSUPPORTED-BACKEND",
+    id="TEST-SCALE-COMPOSITION-MITCAD",
+)
 def test_scale_chain_refused_by_mitcad():
     """Given: A valid scaled box with a subsequent rigid movement.
     When: Request the other backend.
