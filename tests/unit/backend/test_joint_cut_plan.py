@@ -154,7 +154,14 @@ def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
 
 @pytest.mark.parametrize(
     "kind",
-    ["pattern", "singleton-pattern", "prior-cut", "annotation", "owner", "continuation"],
+    [
+        "pattern",
+        "singleton-pattern",
+        "prior-cut",
+        "annotation",
+        "owner",
+        "continuation",
+    ],
 )
 def test_joint_cut_scope_rejects_unproven_histories(kind):
     """Given: A joint material operation outside the measured stable-root scope.
