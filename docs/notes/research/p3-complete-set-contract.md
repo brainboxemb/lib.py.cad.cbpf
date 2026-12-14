@@ -211,3 +211,30 @@ The existing terminal scalar test remains valid. Run the full draft
 regression before any readiness or scope decision. Do not equate this
 single composition family with general set transforms, arbitrary
 patterns, member selectors or multi-body Booleans.
+
+
+## Remove the experimental outer-quantity restriction
+
+Full draft 49250200128 at `8def18e823e08c8d0f88a45c10d06f6bf06cb7ff` passed all configured
+layers: 1901 unit, 479 source integration, 539 tooling, seven
+architecture, 748 measured SolidCraft cases and API evidence.
+
+Independent direct-engine research 49250878240 passed editable
+outer count and angle separately. Run 49251257198 passed both
+together on a two-axis set. Run 49251556649 at 763a4625 passed
+the same three cases including negative partial and full angle,
+count growth/shrink, both inner counts and pitches, source size,
+exact stations, rotated bounds, volumes, feature identity, and
+saved reopening. The research branch was synchronized to the
+accepted DEV lifetime change without removing older failed
+oracles. The stale-base and formatting failures were corrected
+without weakening geometry assertions.
+
+Remove only the experimental literal count-two and full-turn
+predicates. Retain all other adapter scope guards. The former
+wrong-count and wrong-angle planning cases now assert supported
+complete-set lowering, backed by measured direct IR and public
+replay with symbolic outer quantities. Keep the unsupported axis,
+reversal and scalar guards and all earlier geometry tests.
+No neutral IR, new signature, new framework or consumer code.
+First rerun the source checks and 13 measured focused cases.

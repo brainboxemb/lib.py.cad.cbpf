@@ -504,3 +504,168 @@ def test_root_complete_set_preserves_completed_groups(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend, nx)
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-EDIT", id="TEST-SOLPAT-COMPLETE-SET-OUTER-EDIT"
+)
+def test_complete_set_replays_symbolic_outer_quantities(
+    native_case, native_session, native_query
+):
+    """Given: A two-axis set and symbolic outer count and signed angle.
+    When: Edit all quantities and reopen after each change.
+    Then: Every current member follows its independently calculated station.
+    """
+    output, command = native_case("complete_set_symbolic_outer")
+    design = output / "model.sc"
+    values = {
+        "nx_count": 2,
+        "ny_count": 2,
+        "pitch_x_mm": 14,
+        "pitch_y_mm": 16,
+        "side_mm": 6,
+        "outer_count": 3,
+        "sweep_deg": 360,
+    }
+    parameters = {
+        key: ParameterIR(
+            key,
+            LiteralIR(value),
+            "" if key.endswith("_count") else "deg" if key.endswith("_deg") else "mm",
+        )
+        for key, value in values.items()
+    }
+    side = parameters["side_mm"]
+    seed = ShapeIR(BoxIR(side, side, side), position=(120, 5, 3), name="Seed")
+    sentinel = ShapeIR(BoxIR(4, 4, 4), position=(0, 250, 2), name="Sentinel")
+    grid = ShapeIR(
+        BodyPatternIR(
+            seed,
+            "rectangular",
+            (parameters["nx_count"], parameters["ny_count"]),
+            (parameters["pitch_x_mm"], parameters["pitch_y_mm"]),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+        )
+    )
+    root = ShapeIR(
+        BodyPatternIR(
+            grid,
+            "circular",
+            (parameters["outer_count"],),
+            (),
+            (0, 0, 1),
+            angle=parameters["sweep_deg"],
+        )
+    )
+    model = ModelIR((sentinel, root))
+    feature_ids = {}
+
+    def verify(backend):
+        nx, ny = values["nx_count"], values["ny_count"]
+        dx, dy, size = (values[key] for key in ("pitch_x_mm", "pitch_y_mm", "side_mm"))
+        count, angle = values["outer_count"], values["sweep_deg"]
+        delta = math.radians(angle / (count if abs(angle) == 360 else count - 1))
+        expected = {}
+        for step in range(count):
+            theta = step * delta
+            cos, sin = math.cos(theta), math.sin(theta)
+            half = size / 2 * (abs(cos) + abs(sin))
+            for i in range(nx):
+                for j in range(ny):
+                    x, y = 120 + i * dx, 5 + j * dy
+                    center = (x * cos - y * sin, x * sin + y * cos, 3)
+                    station = tuple(round(v, 5) for v in center)
+                    assert station not in expected
+                    expected[station] = (center, (half, half, size / 2))
+        measured = backend.measure()
+        bodies = {body.name: body for body in measured}
+        assert len(bodies) == len(measured) == nx * ny * count + 1
+        fixed = bodies.pop("Sentinel")
+        assert fixed.closed and fixed.volume_mm3 == pytest.approx(64)
+        assert fixed.minimum == pytest.approx((-2, 248, 0))
+        assert fixed.maximum == pytest.approx((2, 252, 4))
+        assert bodies["Seed"].minimum == pytest.approx(
+            (120 - size / 2, 5 - size / 2, 3 - size / 2)
+        )
+        for body in bodies.values():
+            assert body.closed and body.volume_mm3 == pytest.approx(size**3)
+            center = tuple(
+                (lo + hi) / 2 for lo, hi in zip(body.minimum, body.maximum, strict=True)
+            )
+            station = tuple(round(v, 5) for v in center)
+            assert station in expected, (station, values)
+            target, half = expected.pop(station)
+            assert center == pytest.approx(target, abs=1e-5)
+            assert body.minimum == pytest.approx(
+                tuple(c - h for c, h in zip(target, half, strict=True)), abs=1e-5
+            )
+            assert body.maximum == pytest.approx(
+                tuple(c + h for c, h in zip(target, half, strict=True)), abs=1e-5
+            )
+        assert not expected
+        for name, identity in feature_ids.items():
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+                == name
+            )
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {body.name for body in backend.measure()}
+        first_id, second_id = result.created_features[-2:]
+        assert first_id != second_id
+        for identity in (first_id, second_id):
+            name = native_query(backend, "timeline.inspect", {"feature": identity})[
+                "name"
+            ]
+            feature_ids[name] = identity
+        assert len(feature_ids) == 2
+        (repeat,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.pattern.circular"
+        ]
+        assert repeat["features"] == [next(iter(feature_ids))]
+        assert "bodies" not in repeat
+        assert repeat["count"] == "outer_count" and repeat["angle"] == "sweep_deg"
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("outer_count", 4),
+            ("sweep_deg", 180),
+            ("nx_count", 3),
+            ("ny_count", 3),
+            ("sweep_deg", 90),
+            ("outer_count", 2),
+            ("nx_count", 1),
+            ("ny_count", 1),
+            ("pitch_x_mm", 18),
+            ("pitch_y_mm", 20),
+            ("side_mm", 7),
+            ("nx_count", 2),
+            ("ny_count", 2),
+            ("outer_count", 3),
+            ("sweep_deg", 360),
+            ("sweep_deg", -180),
+            ("sweep_deg", -360),
+            ("sweep_deg", 360),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)

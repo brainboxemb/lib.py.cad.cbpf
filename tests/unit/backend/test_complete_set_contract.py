@@ -11,6 +11,8 @@ from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyPatternIR, Face
 from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -100,26 +102,70 @@ def test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy(coun
 
 
 @pytest.mark.parametrize(
-    "fault", ["wrong-angle", "wrong-count", "wrong-axis", "reverse"]
+    ("mode", "supported"),
+    [
+        ("partial-angle", True),
+        ("negative-angle", True),
+        ("higher-count", True),
+        ("wrong-axis", False),
+        ("reverse", False),
+        ("center", False),
+    ],
 )
 @pytest.mark.verifies(
     "VER-SOLPAT-COMPLETE-SET-PLAN", id="TEST-SOLPAT-COMPLETE-SET-SCOPE"
 )
-def test_other_set_repeat_modes_remain_outside_the_candidate(fault):
-    """Given: A complete result and an unmeasured repeat mode.
+def test_complete_set_repeat_quantity_and_scope(mode, supported):
+    """Given: A complete result and a measured or unsupported repeat mode.
     When: Plan that next pattern.
-    Then: Reject it without falling back to one body.
+    Then: Preserve the complete operand or reject without scalar fallback.
     """
     pattern = BodyPatternIR(_pattern(2), "circular", (2,), (), (0, 0, 1))
     changes = {
-        "wrong-angle": {"angle": 180},
-        "wrong-count": {"counts": (3,)},
+        "partial-angle": {"angle": 180},
+        "negative-angle": {"angle": -180},
+        "higher-count": {"counts": (3,)},
         "wrong-axis": {"direction": (1, 0, 0)},
         "reverse": {"reversed": (True,)},
+        "center": {"alignment": ("center",)},
     }
-    root = ShapeIR(replace(pattern, **changes[fault]))
-    with pytest.raises(ForgeError, match="terminal"):
-        ShapeTranslator().translate_shape(root)
+    root = ShapeIR(replace(pattern, **changes[mode]))
+    if supported:
+        plan, roots = ShapeTranslator().plan_model(ModelIR((root,)))
+        assert roots == (2,) and plan[2].target_demand == "complete_set"
+        assert plan[2].target == 1
+        command = plan[2].command
+        assert isinstance(command, PatternCommand)
+        assert command.feature_sources == (1,)
+        assert command.params["count"] == root.geometry.counts[0]
+        assert command.params["angle"] == root.geometry.angle
+    else:
+        with pytest.raises(ForgeError, match="terminal"):
+            ShapeTranslator().translate_shape(root)
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-PLAN", id="TEST-SOLPAT-COMPLETE-SET-SYMBOLIC"
+)
+def test_complete_set_plan_preserves_symbolic_outer_quantities():
+    """Given: An ordinary set and symbolic outer count and signed extent.
+    When: Plan the next repeat.
+    Then: Keep the exact expressions and complete producer dependency.
+    """
+    count = ParameterIR("outer_count", LiteralIR(3), "")
+    angle = ParameterIR("sweep_deg", LiteralIR(-180), "deg")
+    root = ShapeIR(
+        BodyPatternIR(_pattern(2), "circular", (count,), (), (0, 0, 1), angle=angle)
+    )
+    authored = root.to_dict()
+    plan, roots = ShapeTranslator().plan_model(ModelIR((root,)))
+    assert root.to_dict() == authored
+    assert roots == (2,) and plan[2].target_demand == "complete_set"
+    command = plan[2].command
+    assert isinstance(command, PatternCommand)
+    assert command.count == 3 and command.feature_sources == (1,)
+    assert command.params["count"] == "outer_count"
+    assert command.params["angle"] == "sweep_deg"
 
 
 def _command():

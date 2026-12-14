@@ -103,8 +103,6 @@ def plan_pattern(
             or geometry.source.name is not None
             or geometry.source.feature_name is not None
             or geometry.kind != "circular"
-            or geometry.counts != (2,)
-            or geometry.angle != 360
             or geometry.direction != (0, 0, 1)
             or geometry.alignment != ("start",)
             or geometry.reversed != (False,)

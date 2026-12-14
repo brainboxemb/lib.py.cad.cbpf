@@ -431,7 +431,7 @@ verifications:
   - id: VER-SOLPAT-COMPLETE-SET-EDIT
     verifies: [SPEC-SOLPAT-COMPLETE-SET, BKS-SC-SOLPAT-COMPLETE-SET, SPEC-SOLPAT-EDIT]
     owner: integration.backend.solidcraft
-    method: Repeat a complete rectangular body set around Z and edit saved source counts, pitch and dimensions.
+    method: Repeat a complete rectangular body set around Z and edit saved source counts, pitches, dimensions, outer count and signed angular extent.
     criteria:
       - Exact closed body counts, centers, bounds and independent volumes agree for count one, growth, shrink, restoration and saved reopening.
       - The exact observed producer is selected; asymmetric bore orientations, independent sets, sentinel and component ownership remain correct.
