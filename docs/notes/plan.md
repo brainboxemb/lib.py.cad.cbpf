@@ -17,15 +17,17 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | Step | Scope | Status |
 | --- | --- | --- |
 | S162 | P3a/P3b — Material Result Architecture | Accepted; permanent evidence and exact archive verified |
-| S163 | P3c — Multi-body Material Operations | Active; bounded joint-cut candidate #1031, full Ready pending |
-| S164 | P3d — Component and Occurrence Ownership | Planned first reviewed product scope; research only |
+| S163 | P3c — Multi-body Material Operations | Accepted; permanent evidence and exact archive verified |
+| S164 | P3d — Component and Occurrence Ownership | Next; review bounded occurrence pattern contract before implementation |
 | S165 onward | Remaining architecture work | Allocate in reviewed dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
 record the closed milestone. [Change 0432](../dhf/changes/0432-joint-cut.md)
-is the active S163 contract and acceptance sequence. Do not start a
-dependent S164 implementation before S163 archive. Preserve the earlier cylinder-grid work
+and the [S163 review](../dhf/history/reviews/step0163-joint-cut.md)
+record the closed joint-cut milestone. S164 is next; retain the bounded
+root occurrence pattern proposal and review its public authoring and
+ownership contract before product implementation. Preserve the earlier cylinder-grid work
 (Change 0430 / #1024) on its branch without an assigned step number.
 It may receive a new number when the general architecture permits it.
 No historical snapshot or tag is rewritten.
