@@ -45,3 +45,24 @@ CBPF execution invariant, not a claim of production feature parity.
 
 No consumer migration, command serialization, backend protocol,
 public signature or archive change.
+
+
+## Draft regression and review checkpoint
+
+Source run 49229930716 passed 1859 unit tests (nine additional), 479
+integration tests, seven architecture tests and all selected static/API
+checks. The initial formatting-only failure was corrected without
+changing test assertions.
+
+Complete primary draft run 49230146886 on 65d7774e passed 1859 unit,
+479 integration, 539 tooling, seven architecture and 741 measured
+SolidCraft cases, with the pinned S161 runtime. Total check duration:
+292.3 s, measured backend layer 218.9 s. The shared Mitcad source
+checks pass; retired measured Mitcad cases were not executed.
+
+The bounded internal candidate is suitable for formal review. Restore
+the inherited build request, update the authoritative software
+architecture description and submit for the existing Ready gate.
+Keep ci.yml at S161. No new milestone, archive mutation, public contract
+or merge is requested by this checkpoint. Only an explicit owner
+merge can integrate the candidate. #1027 remains independent.
