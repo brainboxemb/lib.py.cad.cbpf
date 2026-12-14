@@ -1,4 +1,24 @@
-# Step0162 — Material result architecture (Candidate)
+# Step0163 — Multi-body material operations (Candidate)
+
+[Change 0432](changes/0432-joint-cut.md), #947, #1031.
+S162 permanent primary and exact immutable archive verified.
+Expose `cut(targets=(a, b), tool=cutter)` for exact current stable
+same-owner operands. Reuse Shape and neutral JointCutIR, one material
+ledger, ordinary extrusion planning and exact effect/owner validation.
+The terminal result may contain zero or several bodies, independent
+of initial cardinality. Stable Box/Z-axis Cylinder with supported
+relative moves and positive finite default XY rectangle/circle
+extrusion only; root or unannotated linked/nested definition.
+No individual selector, dynamic upstream participation, subsequent
+scalar operation or other-adapter execution. Binary subtraction
+unchanged; pinned production SCPF
+0baee90cba948910821673293c2c58b8c58673f5 retains its scalar Boolean
+contract, and no production parity is claimed for the new joint
+operation. No consumer migration. Draft 49289319877 passed 3885
+cases including the public example; exact S163 Ready, permanent
+and archive pending.
+
+# Step0162 — Material result architecture (Accepted)
 
 [Change 0431](changes/0431-material-result-architecture.md), #947.
 Consolidate P3a and P3b already integrated through #1028 and #1027.
@@ -14,8 +34,9 @@ Pinned SCPF 0baee90cba948910821673293c2c58b8c58673f5 is unchanged;
 production parity of this nested ordinary pattern is not established.
 No consumer migration. Member identity, arbitrary set operations,
 joint cuts and occurrence-set operations remain outside this step.
-Prior P3a/P3b integration evidence is retained; new numbered-step
-Ready, owner merge, permanent primary and archive are pending.
+Full Ready 49292045898 and permanent primary 49293564272 passed.
+Exact immutable snapshot 024337266d0959adf2b191302dfd76fc8247b95e
+verified. [S162 review](history/reviews/step0162-material-result-architecture.md).
 
 # Step0161 — Ordinary symbolically moved cylinder pattern tool (Accepted)
 

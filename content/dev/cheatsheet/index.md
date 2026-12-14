@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0162**
+Step: **step0163**
 
-Source revision: `43966f1ffb4712064ae368359dcaafc52b9f5fa7`
+Source revision: `3e434af854b29e33844d47468c124160f933efc9`
 
 Qualification: **passed**
 
@@ -272,7 +272,13 @@ Qualification: **passed**
 | [Shape.vertices](../api/body/#body-vertices) | Property | `shape.vertices` | Read the names and references of original profile vertices. |
 | [Shape.with_appearance](../api/body/#body-with-appearance) | Method | `shape.with_appearance(color)` | Set the display color of a completed body. |
 
-## Booleans
+## Booleans — Standalone calls
+
+| Operation | Kind | Syntax | Description |
+| --- | --- | --- | --- |
+| [cut](../api/booleans/#booleans-joint_cut) | Function | `cut(*, targets, tool)` | Remove material from several separate solids in one operation. |
+
+## Booleans — Methods and operators
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |

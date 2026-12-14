@@ -77,9 +77,9 @@ Dimensions, math, reference geometry and path elements.
 
 ## Complete operation index {#modeling-api}
 
-Step: **step0162** · Qualification: **passed**
+Step: **step0163** · Qualification: **passed**
 
-Source revision: `43966f1ffb4712064ae368359dcaafc52b9f5fa7`
+Source revision: `3e434af854b29e33844d47468c124160f933efc9`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -303,7 +303,11 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "body-vertices" "" >}} [Shape.vertices](body/#body-vertices) — Property
 - {{< forge-anchor "body-with-appearance" "" >}} [Shape.with_appearance](body/#body-with-appearance) — Method
 
-### Booleans
+### Booleans — Standalone calls
+
+- {{< forge-anchor "booleans-joint_cut" "" >}} [cut](booleans/#booleans-joint_cut) — Function
+
+### Booleans — Methods and operators
 
 - {{< forge-anchor "booleans-add" "" >}} [Addition](booleans/#booleans-add) — Operator
 - {{< forge-anchor "booleans-cut" "" >}} [Cut](booleans/#booleans-cut) — Operator
