@@ -55,10 +55,17 @@ def test_scalar_cut_empty_material_replays(
         result = backend.execute(model)
         assert model.to_dict() == authored
         assert set(result.created_bodies) == ({"Sentinel"} if with_sentinel else set())
-        feature = result.created_features[-1]
-        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
-            "name"
-        ]
+        last = backend.last_commands[-1].to_dict()
+        assert last["command"] == "solid.box"
+        assert last["params"]["operation"] == "cut"
+        assert last["params"]["targets"] == ["A"]
+        timeline = native_query(
+            backend,
+            "document.inspect",
+            {"timeline": "summary", "bodies": False, "measure": False},
+        )["timeline"]
+        feature = timeline[-1]["id"]
+        feature_name = timeline[-1]["name"]
         assert isinstance(feature_name, str) and feature_name
         verify(backend, 10)
         backend.save(design)
