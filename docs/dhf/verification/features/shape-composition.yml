@@ -358,3 +358,45 @@ verifications:
     method: Compile equivalent file and memory source, select the scaled result and reject stale reuse.
     criteria:
       - Exact neutral serialization and independent length and unitless parameter roles; fresh root collection after rejection.
+  - id: VER-SHAPE-SCALE-COMPOSITION-INTENT
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION, transformations.scale]
+    owner: unit.frontend
+    method: Author a symbolic scale, move, repeated scale and rotate chain.
+    criteria:
+      - Retain the exact source identities, inferred or explicit units and affine authored origin.
+  - id: VER-SHAPE-SCALE-COMPOSITION-REJECTION
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION]
+    owner: unit.frontend
+    method: Request unverified downstream consumers or datums after a rigid continuation.
+    criteria:
+      - Refuse without changing the owner collection or losing the original guard.
+  - id: VER-SC-SHAPE-SCALE-COMPOSITION-PLAN
+    verifies: [BKS-SC-SHAPE-SCALE-COMPOSITION]
+    owner: unit.backend
+    method: Plan exact affine origin expressions with independently inferred units.
+    criteria:
+      - Preserve the ordered receiver and exact pivot, including explicit derived operand roles.
+  - id: VER-SHAPE-SCALE-COMPOSITION-UNSUPPORTED-BACKEND
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION]
+    owner: unit.backend
+    method: Request the scaled and moved shape on MitCAD.
+    criteria:
+      - Refuse unsupported lowering without changing the authored geometry.
+  - id: VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY
+    verifies: [BKS-SC-SHAPE-SCALE-COMPOSITION]
+    owner: integration.backend.solidcraft
+    method: Execute and edit scale/move/rotate, repeated scale and rotation before scale.
+    criteria:
+      - Independent affine corner bounds and determinant volume, unchanged witness and saved feature identities.
+  - id: VER-SHAPE-SCALE-COMPOSITION-EXAMPLE
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION, BKS-SC-SHAPE-SCALE-COMPOSITION, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented scaled, translated and rotated box example.
+    criteria:
+      - One closed body with bounds (21,-5,-4) to (23,7,4) mm and volume 192 mm³.
+  - id: VER-SHAPE-SCALE-COMPOSITION-SOURCE
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory source with inferred parameters.
+    criteria:
+      - Identical neutral serialization, correct units and exact transformed authored origin.
