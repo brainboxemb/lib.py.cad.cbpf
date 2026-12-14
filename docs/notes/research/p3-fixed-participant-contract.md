@@ -1122,3 +1122,33 @@ selector, behavior when a plane misses or touches the solid, or
 scaling the dynamically changing result of an upstream producer.
 Next compare the missing-plane transition and restoration separately
 rather than hide any failure inside the valid in-range split case.
+
+
+### Split missing-plane boundary
+
+Research #1036 [49295448364](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49295448364)
+at `1a88283fccabe349cc737cefdb51cc3c7521ef5d`: the original three
+positive cases still passed. The new missing-plane expectation failed
+at x = -2 mm; the engine explicitly reports that the entire Stock lies
+on one side of Partition and there is nothing to split off. The
+x = 22 case was not reached because the focused run stopped on this
+failure. The failing oracle is retained. The successful plane-split
+scope requires an intersection; do not claim a valid singleton
+split result or automatic restore outside that range. Separate
+recovery and initially missed plane behavior require further research.
+This is not a failure of S162 or S163 product acceptance.
+
+### Numbered milestone checkpoint
+
+S162 #1035 merged at `43966f1ffb4712064ae368359dcaafc52b9f5fa7`
+after Ready 49292045898; permanent primary 49293564272 passed and
+published `4c485befe2f27f3e44e6f9f97fa6c0e1b3169991`. Exact
+snapshot/step0162 `024337266d0959adf2b191302dfd76fc8247b95e`
+has the same tree `d506fe15c5cf2bb734c6825b8ff54f106d4d7bc5`.
+Markdown-only review #1037 merged at `25bd21ff`. S163 #1031
+is now activated at `9a47f93a` with Change 0432, inherited build
+request, full active step0163 layers and reconciled DEV ancestry.
+The three previously unlinked passing unit controls receive explicit
+criteria and TEST identities; no production logic or existing
+assertion changed in the activation commit. Exact S163 Ready evidence
+is still required. S164 remains design/research only.
