@@ -17,6 +17,7 @@ from cbpf.ir import (
     ShapeIR,
     SketchIR,
 )
+from cbpf.ir.component import OccurrenceDatum
 from cbpf.ir.operations.history import (
     lineage_of,
     material_dependencies,
@@ -33,7 +34,7 @@ from cbpf.ir.shape import (
     Reference,
 )
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Faces, Plane
+from cbpf.shared.geometry import Anchor, Faces, Plane
 
 
 def _operands():
@@ -226,6 +227,8 @@ def test_linked_occurrences_do_not_duplicate_neutral_material_definition():
     assert definition.objects == (root,)
     assert model.objects[1].source is definition
     assert model.objects[2].source is occurrence
+    with pytest.raises(ForgeError, match="single body datum"):
+        OccurrenceDatum((occurrence,), root, Anchor.TOP)
 
 
 def test_joint_cut_rejects_shared_material_ancestor():
