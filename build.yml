@@ -1,4 +1,6 @@
 schema: 1
 branch: issue/947-body-set-replay-research
 steps: [step0161]
-layers: [static, unit]
+layers: [static, backend]
+library_tests:
+  - integration/backend/solidcraft/test_pattern_member_name_template_probe.py
