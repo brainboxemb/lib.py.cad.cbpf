@@ -220,3 +220,79 @@ def test_fixed_scale_follows_symbolic_factors_and_source_height(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("outside", [-2, 22])
+def test_split_plane_can_leave_and_reenter_material(
+    outside, native_case, native_session, native_query
+):
+    """Given: A saved split of closed stock and an unrelated witness.
+    When: Move the plane outside the stock, then back into its interior.
+    Then: Test the one-to-two result transition without losing material.
+    """
+    output, command = native_case(f"research_split_absence_{outside}")
+    design = output / "model.sc"
+    stock = ShapeIR(
+        BoxIR(20, 8, 6), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    sentinel = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((stock, sentinel))
+    feature = None
+
+    def verify(backend, x):
+        measured = {body.name: body for body in backend.measure()}
+        assert _root_inventory(backend, native_query) == set(measured)
+        _check_body(measured.pop("Sentinel"), (49, -1, 0), (51, 1, 2), 8)
+        remaining = sorted(measured.values(), key=lambda item: item.minimum)
+        assert sum(body.volume_mm3 for body in remaining) == pytest.approx(960)
+        if 0 < x < 20:
+            left, right = remaining
+            _check_body(left, (0, -4, 0), (x, 4, 6), x * 48)
+            _check_body(right, (x, -4, 0), (20, 4, 6), (20 - x) * 48)
+        else:
+            (whole,) = remaining
+            _check_body(whole, (0, -4, 0), (20, 4, 6), 960)
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "Partition"
+        )
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "split_mm", "expression": 7, "unit": "mm"},
+        )
+        reply = native_query(
+            backend,
+            "solid.split_body",
+            {
+                "body": "Stock",
+                "plane": {
+                    "normal": [1, 0, 0],
+                    "origin": {"x": "split_mm", "y": 0, "z": 0},
+                },
+                "name": "Partition",
+            },
+        )
+        feature = reply.get("feature")
+        assert type(feature) is int, reply
+        verify(backend, 7)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 7)
+        for x in (outside, 12, 7):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "split_mm", "expression": x},
+            )
+            assert edit["errors"] == [], (x, edit)
+            verify(backend, x)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, x)
