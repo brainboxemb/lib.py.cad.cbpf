@@ -1248,8 +1248,8 @@ to implement a new public contract.
 ```python
 from cbpf import Axis, Box, Component, Parameter
 
-count = Parameter("count", 3)
-pitch = Parameter("pitch", 15)
+count = Parameter("count", 3, unit="")
+pitch = Parameter("pitch", 15, unit="mm")
 
 with Component("Part") as part:
     Box(6, 4, 4)
@@ -1259,8 +1259,8 @@ part.linear_pattern(count=count, spacing=pitch, direction=Axis.X)
 model = part
 ```
 
-Check the exact Parameter constructor syntax against the current
-API before converting this proposal into an executable example.
+Parameter(name, value, *, unit=...) is verified against the current
+public parameter record. The new pattern method itself is only proposed.
 
 Proposed signature:
 `Component.linear_pattern(*, count: Scalar, spacing: Scalar,
@@ -1358,3 +1358,92 @@ cases. No claim of public CBPF support or approval yet. Review the
 public method and return semantics before starting the numbered
 implementation. Keep #1033 later-sibling counterexample and future
 complete-set composition separate. No workaround or new framework.
+
+
+### S164 evidence and design refinement
+
+Research #1040 on accepted S163:
+[49301384463](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49301384463)
+passed all twelve signed principal-axis cases (52.0 s total, 10.29 s
+measured phase). [49302546780](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49302546780)
+at `99fa1fc1a3e72f29f57b222aa7fbc3107ce55422` passed twenty cases
+(47.0 s total, 10.90 s measured phase), extending those controls to
+both signs of two nonprincipal unit vectors (3/5, 4/5, 0) and
+(1/3, -2/3, 2/3). Each initial count one/two retains a managed
+feature. Exact initial additions, unchanged retained occurrence
+records, independent definition and witness, rotated geometry,
+parent-frame translations and parameter edits with reopen agree.
+A positive-axis-only restriction is unnecessary for these measured
+cases. Use existing Axis | Vector semantics if approved.
+
+Pinned SolidCraft [features.rs:4789–4997](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features.rs#L4789-L4997)
+explains the later-placement counterexample. finish_pattern accepts an
+exact picked placement as a managed Pattern only for a new pattern
+in the root or identity active frame, when first_root_placements
+resolves every path to the component's first root-level occurrence
+and no definition occurs twice. It stores component IDs for managed
+reconciliation. Otherwise it adds free placements once and returns
+a warning, not a feature. Substituting a component display name for
+a later occurrence changes the selected physical source. This is
+a real engine capability boundary, not a CBPF translation mistake.
+Use the exact observed root path at the adapter and require a feature;
+never take the free-placement route as successful parametric intent.
+Keep #1033 open.
+
+The earlier proposed None-returning method is the minimal
+action-only alternative. On review of explicit model selection and
+future complete-set composition, the recommended contract for review
+is a small terminal producer handle instead:
+
+```python
+with Component("Part") as part:
+    Box(6, 4, 4)
+part.at(x=20, y=5, rotation=(0, 0, 90))
+row = part.linear_pattern(count=count, spacing=pitch, direction=Axis.X)
+model = row
+```
+
+This does not require a public collection framework. One
+OccurrencePattern authoring handle identifies the authored
+producer, not an individual generated occurrence or Python list.
+It retains the original placement as a dependency; it has no
+indexing, iteration, individual selection, copy, move, joints or
+subsequent geometry initially. Implicit root collection includes
+the source and action. Explicit model=row selects the source,
+its prior placement and its pattern; explicit model=part selects
+the original only, in accordance with explicit model selection.
+Using an assembly sum to select a result handle is deferred;
+implicit root collection retains unrelated witnesses. This avoids
+silently treating a pattern result as the source Component and
+keeps future complete-set operations possible without changing the
+meaning of existing Component methods.
+
+Refinement of the neutral contract: OccurrencePatternIR can carry
+an exact ComponentIR or OccurrenceIR source and owner-local source
+index. It represents the authored operation, regardless of which
+adapter can execute it. The SolidCraft translation preflight owns
+the first-root eligibility, not the neutral data structure.
+The first public supported scope may be a root Component's own
+placement; do not make a neutral class that permanently encodes
+SolidCraft's present limitation. Keep backend IDs and paths in the
+adapter. Preserve the existing authored-instance lookup and one
+producer-level observed result. No public type or signature has
+yet been approved or implemented.
+
+### CNC relief extension
+
+#1038 [49301887660](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49301887660)
+at `dfb992106a2ff76e7e3e526c3093393d73da23ad` passed six measured
+cases (8.74 s geometry, 61.4 s total), 2084 unit and seven architecture
+tests. In addition to the earlier four blind-pocket style/selection
+cases, the through slot and open-ended blind groove passed with
+symbolic cut length and diameter, exact changed-body inventory,
+expected four/two relieved corners, volume and closed bounds,
+unchanged separate witness and saved reopening. Through-slot top
+selection correctly reported the four convex outside corners as
+skipped. A separate destructive intersection of the reopened blind
+pocket or groove with its entire 40 x 30 x 4 floor slab independently
+retained all 4800 mm³. This is evidence against unintended removal
+below the floor for those cases. It does not establish a public API,
+mirrored owner behavior, R1 tangent blends or T-bone side orientation
+parity with the consumer geometry.
