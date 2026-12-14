@@ -144,3 +144,12 @@ check the same signed hole offsets, bounds, volume and saved edits.
 Retain the original XY/start witness unchanged in meaning. This tests
 the existing candidate source domain without changing its planner or
 introducing another consumer-specific feature.
+
+## Completed execution-group witness
+
+The exact inventory check includes completed groups, but the prior measured
+cases all execute in a single root group. Verify a root-owned complete-set
+repeat after an independent root and component and before another component
+and root. Check every fixed body, exact component membership, root inventory,
+producer identity and saved count growth/shrink. This exercises the existing
+root-only contract in a mixed model, not component-local set consumption.

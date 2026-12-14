@@ -5,6 +5,7 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.component import ComponentIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
@@ -381,3 +382,113 @@ def test_complete_set_replays_asymmetric_cut_seed(
                 native_query(backend, "timeline.inspect", {"feature": feature})["name"]
                 == name
             )
+
+
+def test_root_complete_set_preserves_completed_groups(
+    native_case, native_session, native_query
+):
+    """Given: A root set between separate root and component execution groups.
+    When: Repeat the set and edit the saved count across those group boundaries.
+    Then: The complete inventory and component membership remain exact.
+    """
+    output, command = native_case("complete_set_completed_groups")
+    design = output / "model.sc"
+    count = ParameterIR("nx_count", LiteralIR(1), "")
+    seed = ShapeIR(BoxIR(6, 6, 6), position=(20, 5, 3), name="Seed")
+    grid = ShapeIR(
+        BodyPatternIR(
+            seed,
+            "rectangular",
+            (count, 2),
+            (10, 10),
+            (1, 0, 0),
+            direction2=(0, 1, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+        )
+    )
+    root = ShapeIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
+    before = ShapeIR(BoxIR(4, 4, 4), position=(0, 80, 2), name="RootBefore")
+    after = ShapeIR(BoxIR(4, 4, 4), position=(0, -80, 2), name="RootAfter")
+    first = ComponentIR(
+        "First",
+        (ShapeIR(BoxIR(4, 4, 4), position=(0, 100, 2), name="LocalBefore"),),
+    )
+    second = ComponentIR(
+        "Second",
+        (ShapeIR(BoxIR(4, 4, 4), position=(0, -100, 2), name="LocalAfter"),),
+    )
+    model = ModelIR((before, first, root, second, after))
+    component_members = {}
+    producer = None
+
+    def verify(backend, nx):
+        measured = {body.name: body for body in backend.measure()}
+        for name, y in (
+            ("RootBefore", 80),
+            ("RootAfter", -80),
+            ("LocalBefore", 100),
+            ("LocalAfter", -100),
+        ):
+            body = measured.pop(name)
+            assert body.closed and body.volume_mm3 == pytest.approx(64)
+            assert body.minimum == pytest.approx((-2, y - 2, 0))
+            assert body.maximum == pytest.approx((2, y + 2, 4))
+        originals = {(20 + 10 * i, 5 + 10 * j, 3) for i in range(nx) for j in range(2)}
+        expected = originals | {(-x, -y, z) for x, y, z in originals}
+        actual = set()
+        for body in measured.values():
+            assert body.closed and body.volume_mm3 == pytest.approx(216)
+            center = tuple(
+                round((lo + hi) / 2, 6)
+                for lo, hi in zip(body.minimum, body.maximum, strict=True)
+            )
+            assert center not in actual
+            actual.add(center)
+            assert body.minimum == pytest.approx(tuple(v - 3 for v in center))
+            assert body.maximum == pytest.approx(tuple(v + 3 for v in center))
+        assert actual == expected
+        tree = native_query(backend, "component.list", {})
+        by_id = {entry["id"]: entry for entry in tree["components"]}
+        for identity, names in component_members.items():
+            assert set(by_id[identity]["bodies"]) == names
+        assert set(by_id[0]["bodies"]) == {*measured, "RootBefore", "RootAfter"}
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": producer})["name"]
+            == producer
+        )
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {body.name for body in backend.measure()}
+        component_members = {
+            item.component: set(item.bodies) for item in result.created_components
+        }
+        assert len(component_members) == 2
+        (repeat,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.pattern.circular"
+        ]
+        (producer,) = repeat["features"]
+        assert "bodies" not in repeat
+        verify(backend, 1)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 1)
+        for nx in (3, 1, 2):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "nx_count", "expression": nx},
+            )
+            assert edit["errors"] == [], edit
+            verify(backend, nx)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, nx)
