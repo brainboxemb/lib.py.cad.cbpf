@@ -105,6 +105,7 @@ def test_public_api_source_contract() -> None:
     assert "BooleanIR" not in reference
     assert "component(cls=None, *, name=None)" in reference
     assert "component.copy(*, name=None)" in reference
+    assert "component.linear_pattern(*, count, spacing, direction=Axis.X)" in reference
     assert "occurrence.copy(*, name=None)" in reference
 
     geometry = {item["name"]: item for item in data["geometry_types"]}

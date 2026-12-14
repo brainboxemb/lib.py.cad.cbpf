@@ -6,6 +6,28 @@ from cbpf.backend.solidcraft.commands.command import Command
 
 
 @dataclass(frozen=True)
+class OccurrencePatternCommand(Command):
+    """Repeat an exact observed root occurrence, not a material operand."""
+
+    source: int
+    count: float | str
+    spacing: float | str
+    direction: tuple[float, float, float]
+
+    def to_dict(self) -> dict[str, object]:
+        """Bind the exact root path to one managed SolidCraft pattern."""
+        return {
+            "command": "solid.pattern.rectangular",
+            "params": {
+                "occurrences": [[self.source]],
+                "count1": self.count,
+                "spacing1": self.spacing,
+                "dir1": list(self.direction),
+            },
+        }
+
+
+@dataclass(frozen=True)
 class PatternCommand(Command):
     """Pattern quantities plus a source resolved only during execution."""
 

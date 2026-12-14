@@ -46,6 +46,7 @@ from cbpf.frontend.bodies.shape import cut
 from cbpf.frontend.components.component import (
     ChildReference,
     Occurrence,
+    OccurrencePattern,
     assembly,
     component,
 )
@@ -154,6 +155,7 @@ __all__ = [
     "Material",
     "Parameter",
     "Occurrence",
+    "OccurrencePattern",
     "OccurrenceDatum",
     "Plane",
     "Polygon2D",

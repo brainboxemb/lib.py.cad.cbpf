@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
-from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.operations.history import material_dependencies
 from cbpf.ir.presentation import MaterialIR, rgb_color
-from cbpf.ir.scalar import ScalarIR
+from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.shape import JointCutIR, ShapeIR
 from cbpf.ir.sketch import ProfileIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -23,7 +23,15 @@ class ComponentIR:
     """A local solid definition with one implicit identity occurrence."""
 
     name: str
-    objects: tuple[ShapeIR | ComponentIR | OccurrenceIR | PlacementIR | JointIR, ...]
+    objects: tuple[
+        ShapeIR
+        | ComponentIR
+        | OccurrenceIR
+        | OccurrencePatternIR
+        | PlacementIR
+        | JointIR,
+        ...,
+    ]
     occurrence_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
@@ -42,7 +50,17 @@ class ComponentIR:
             self, "occurrence_name", occurrence_label(self.occurrence_name)
         )
         if not self.objects or not all(
-            isinstance(obj, (ShapeIR, ComponentIR, OccurrenceIR, PlacementIR, JointIR))
+            isinstance(
+                obj,
+                (
+                    ShapeIR,
+                    ComponentIR,
+                    OccurrenceIR,
+                    OccurrencePatternIR,
+                    PlacementIR,
+                    JointIR,
+                ),
+            )
             for obj in self.objects
         ):
             raise ForgeError(
@@ -54,7 +72,16 @@ class ComponentIR:
         if type(self.assembly) is not bool or (
             self.assembly
             and not all(
-                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR))
+                isinstance(
+                    obj,
+                    (
+                        ComponentIR,
+                        OccurrenceIR,
+                        OccurrencePatternIR,
+                        PlacementIR,
+                        JointIR,
+                    ),
+                )
                 for obj in self.objects
             )
         ):
@@ -133,6 +160,42 @@ class OccurrenceIR:
         if not self.inherit_pose:
             result["inherit_pose"] = False
         return result
+
+
+@dataclass(frozen=True, eq=False)
+class OccurrencePatternIR:
+    """Repeat an exact earlier occurrence along an owner-frame direction."""
+
+    source: ComponentIR | OccurrenceIR
+    count: ScalarValue = field(metadata={"unit_role": ""})
+    spacing: ScalarValue
+    direction: tuple[float, float, float]
+
+    def __post_init__(self) -> None:
+        """Validate original-inclusive quantities without freezing expressions."""
+        if not isinstance(self.source, (ComponentIR, OccurrenceIR)):
+            raise _invalid_occurrence_pattern("Expected an occurrence source.")
+        count = positive_scalar_dimension(self.count, "count")
+        number = float(scalar_value(count))
+        if not number.is_integer() or number > 500:
+            raise _invalid_occurrence_pattern("Count must be an integer from 1 to 500.")
+        spacing = positive_scalar_dimension(self.spacing, "spacing")
+        if not isinstance(self.direction, tuple) or len(self.direction) != 3:
+            raise _invalid_occurrence_pattern("Expected a finite XYZ direction.")
+        direction = Vector(*self.direction).unit_vector()
+        object.__setattr__(self, "count", count)
+        object.__setattr__(self, "spacing", spacing)
+        object.__setattr__(self, "direction", direction)
+
+    def to_dict(self, source_index: int) -> dict[str, object]:
+        """Serialize the exact authored reference and symbolic quantities."""
+        return {
+            "type": "occurrence_pattern",
+            "source": source_index,
+            "count": dimension_dict(self.count),
+            "spacing": dimension_dict(self.spacing),
+            "direction": list(self.direction),
+        }
 
 
 @dataclass(frozen=True, eq=False)
@@ -357,7 +420,14 @@ class JointIR:
 
 
 OwnerObject = (
-    ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | PlacementIR | JointIR
+    ShapeIR
+    | SketchIR
+    | ProfileIR
+    | ComponentIR
+    | OccurrenceIR
+    | OccurrencePatternIR
+    | PlacementIR
+    | JointIR
 )
 
 
@@ -409,7 +479,23 @@ def validate_owner(
     joint_names: set[str] = set()
     joint_members: set[int] = set()
     placed: set[int] = set()
+    patterned: set[int] = set()
     for index, obj in enumerate(objects):
+        if isinstance(obj, OccurrencePatternIR):
+            source = id(obj.source)
+            if source not in seen or source in patterned:
+                raise _invalid_occurrence_pattern(
+                    "Pattern requires an earlier distinct source in the same owner."
+                )
+            patterned.add(source)
+        if isinstance(obj, PlacementIR) and id(obj.target) in patterned:
+            raise _invalid_occurrence_pattern(
+                "Place the source before its terminal pattern."
+            )
+        if isinstance(obj, OccurrenceIR) and id(obj.source) in patterned:
+            raise _invalid_occurrence_pattern(
+                "Copy the source before its terminal pattern."
+            )
         if isinstance(obj, JointIR):
             endpoints = {id(obj.parent), id(obj.child)}
             if (
@@ -490,7 +576,7 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
     indices = {id(obj): index for index, obj in enumerate(objects)}
     return [
         obj.to_dict(indices[id(obj.source)])
-        if isinstance(obj, OccurrenceIR)
+        if isinstance(obj, (OccurrenceIR, OccurrencePatternIR))
         else obj.to_dict(indices[id(obj.target)], indices)
         if isinstance(obj, PlacementIR)
         else obj.to_dict(indices)
@@ -510,6 +596,10 @@ def _contains_joint(objects: tuple[OwnerObject, ...]) -> bool:
 
 def _identity_index(objects: tuple[OwnerObject, ...], target: object) -> int:
     return next(index for index, item in enumerate(objects) if item is target)
+
+
+def _invalid_occurrence_pattern(message: str) -> ForgeError:
+    return ForgeError("INVALID_OCCURRENCE_PATTERN", message, "model_definition")
 
 
 def _invalid_datum(message: str) -> ForgeError:

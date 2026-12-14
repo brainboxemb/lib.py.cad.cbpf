@@ -22,6 +22,7 @@ from cbpf.frontend.authoring import (
     require_final_configuration,
     require_final_drawing,
     require_final_exploded,
+    require_root_occurrence_pattern,
 )
 from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.components.parameters import (
@@ -45,6 +46,7 @@ from cbpf.ir.component import (
     JointIR,
     OccurrenceDatum,
     OccurrenceIR,
+    OccurrencePatternIR,
     PlacementIR,
     RelativePlacementIR,
     definition_of,
@@ -438,6 +440,55 @@ class Component:
         _place(self, "at", (x, y, z), rotation)
         return self
 
+    def linear_pattern(
+        self,
+        *,
+        count: Scalar,
+        spacing: Scalar,
+        direction: Axis | Vector = Axis.X,
+    ) -> OccurrencePattern:
+        """Repeat this root occurrence, retaining its shared definition.
+
+        Args:
+            count: Original-inclusive positive integer or expression.
+            spacing: Positive distance between consecutive occurrences.
+            direction: Direction in the parent coordinate frame.
+
+        Returns:
+            Terminal occurrence pattern identifying the complete producer.
+        """
+        require_root_occurrence_pattern(self)
+        if active_sketch() is not None or not isinstance(direction, (Axis, Vector)):
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "Pattern a component outside a Sketch along an Axis or Vector.",
+                "model_definition",
+            )
+        require_copy_source(self)
+        assert self._intent is not None
+        intent = OccurrencePatternIR(
+            self._intent,
+            dimension_value(count),
+            dimension_value(spacing),
+            direction.unit_vector(),
+        )
+        roots = active_owner_roots()
+        prefix = ordered_occurrence_roots(roots)
+        previous = tuple(
+            obj.to_ir() for obj in roots if isinstance(obj, OccurrencePattern)
+        )
+        if previous:
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "Only one terminal occurrence pattern is supported.",
+                "model_definition",
+            )
+        validate_owner((*prefix, intent))
+        result = OccurrencePattern(intent)
+        self._sealed = True
+        register(result)
+        return result
+
     def to_ir(self) -> ComponentIR:
         """Return the completed immutable component definition."""
         if self._intent is None:
@@ -479,6 +530,17 @@ class Component:
                 "Assign defaults after build and before exposing the definition.",
                 "model_definition",
             )
+        return self._intent
+
+
+@dataclass(frozen=True, eq=False)
+class OccurrencePattern:
+    """Terminal producer of linked occurrences, not an individual component."""
+
+    _intent: OccurrencePatternIR
+
+    def to_ir(self) -> OccurrencePatternIR:
+        """Return the immutable occurrence-pattern intent."""
         return self._intent
 
 
@@ -1152,6 +1214,7 @@ def _relative_place(
             "Child datum must belong to the receiving occurrence.",
             "model_definition",
         )
+    _require_before_pattern(receiver.to_ir(), "Place")
     action = resolve_relative(relative, ordered_occurrence_roots(active_owner_roots()))
     register_placement(receiver, action)
 
@@ -1200,6 +1263,7 @@ def _copy_occurrence(
             "model_definition",
         )
     require_copy_source(source)
+    _require_before_pattern(intent, "Copy")
     result = Occurrence(intent, name)
     register(result)
     return result
@@ -1228,5 +1292,19 @@ def _place(
             )
         vector = Vector(*rotation)
         orientation = (vector.x, vector.y, vector.z)
-    action = PlacementIR(target.to_ir(), operation, (x, y, z), orientation)
+    intent = target.to_ir()
+    _require_before_pattern(intent, "Place")
+    action = PlacementIR(intent, operation, (x, y, z), orientation)
     register_placement(target, action)
+
+
+def _require_before_pattern(source: ComponentIR | OccurrenceIR, operation: str) -> None:
+    if any(
+        isinstance(root, OccurrencePattern) and root.to_ir().source is source
+        for root in active_owner_roots(required=False)
+    ):
+        raise ForgeError(
+            "INVALID_OCCURRENCE_PATTERN",
+            f"{operation} the source before its terminal pattern.",
+            "model_definition",
+        )

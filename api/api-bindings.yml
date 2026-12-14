@@ -1,7 +1,7 @@
 explicit_enum_values: true
 shape: cbpf.frontend.bodies.shape.Shape
-method_owners: [cbpf.Plane, cbpf.ConstructionPlane, cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.primitives2d.shape.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Assembly, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
-result_types: [cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+method_owners: [cbpf.OccurrencePattern, cbpf.Plane, cbpf.ConstructionPlane, cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.primitives2d.shape.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Assembly, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+result_types: [cbpf.OccurrencePattern, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
 functions: [cbpf.cut, cbpf.grow, cbpf.shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
@@ -415,6 +415,13 @@ operations:
     return_type: cbpf.Occurrence
     evidence: cbpf.Occurrence
     evidence_case: linked_copy
+  components.linear-pattern-component:
+    symbols: [cbpf.Component.linear_pattern]
+    owner: cbpf.Component
+    return_type: cbpf.OccurrencePattern
+    evidence: cbpf.ir.OccurrencePatternIR
+    evidence_case: occurrence_pattern
+    stub: not verified
   components.copy-occurrence:
     symbols: [cbpf.Occurrence.copy]
     owner: cbpf.Occurrence

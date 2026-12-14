@@ -104,10 +104,12 @@ def require_copy_source(source: object) -> None:
         )
 
 
-def active_owner_roots() -> tuple[object, ...]:
+def active_owner_roots(*, required: bool = True) -> tuple[object, ...]:
     """Return an immutable snapshot of the current ordered authoring scope."""
     scope = _SCOPE.get()
     if scope is None:
+        if not required:
+            return ()
         raise ForgeError(
             "INVALID_PLACEMENT_TARGET",
             "Relative placement requires an active design owner.",
@@ -130,6 +132,18 @@ def require_joint_cut_roots(*operands: object) -> tuple[object, ...]:
         )
     consumed = {id(obj) for obj in operands}
     return tuple(obj for key, obj in scope.roots.items() if key not in consumed)
+
+
+def require_root_occurrence_pattern(source: object) -> None:
+    """Require a completed source in the current design root."""
+    scope = _SCOPE.get()
+    if scope is None or scope.component or scope.roots.get(id(source)) is not source:
+        raise ForgeError(
+            "INVALID_OCCURRENCE_PATTERN",
+            "Pattern a completed component in the design root.",
+            "model_definition",
+        )
+    require_application(source)
 
 
 def register_placement(target: object, action: object) -> None:

@@ -11,12 +11,13 @@ from cbpf.frontend.components.component import (
     Assembly,
     Component,
     Occurrence,
+    OccurrencePattern,
     ordered_occurrence_roots,
 )
 from cbpf.frontend.parameters import Parameter
 from cbpf.frontend.primitives2d.shape import Shape2D
 from cbpf.frontend.sketch import Sketch
-from cbpf.ir.component import JointIR, PlacementIR
+from cbpf.ir.component import JointIR, PlacementIR, validate_owner
 from cbpf.ir.drawing import DrawingIR
 from cbpf.ir.exploded_view import invalid_exploded
 from cbpf.ir.model import ModelIR
@@ -94,6 +95,18 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         raise invalid_exploded("Select the final view-bearing assembly as model.")
     views = selected._exploded_views if isinstance(selected, Assembly) else ()
     active = selected._active_exploded_view if isinstance(selected, Assembly) else None
+    patterns = tuple(
+        obj.to_ir() for obj in roots.values() if isinstance(obj, OccurrencePattern)
+    )
+    if patterns:
+        ordered = tuple(
+            obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
+            for obj in roots.values()
+            if isinstance(
+                obj, (Component, Occurrence, OccurrencePattern, PlacementIR, JointIR)
+            )
+        )
+        validate_owner(ordered)
     if "model" not in namespace and roots:
         result = ModelIR(
             tuple(
@@ -107,6 +120,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
                         Sketch,
                         Component,
                         Occurrence,
+                        OccurrencePattern,
                         PlacementIR,
                         JointIR,
                     ),
@@ -135,6 +149,45 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             drawings=_drawings(model._members),
             exploded_views=views,
             active_exploded_view=active,
+        )
+        _validate_edit_scope(result, loaded)
+        if logger is not None:
+            loaded.report_parameters(result, logger)
+        return result
+    if isinstance(model, OccurrencePattern):
+        if roots.get(id(model)) is not model:
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "Select a current pattern root.",
+                "model_load",
+            )
+        pattern_intent = model.to_ir()
+        if any(
+            isinstance(obj, JointIR)
+            and (
+                obj.parent is pattern_intent.source
+                or obj.child is pattern_intent.source
+            )
+            for obj in roots.values()
+        ):
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "An attached occurrence cannot be a terminal pattern source.",
+                "model_load",
+            )
+        pattern_actions = tuple(
+            obj
+            for obj in roots.values()
+            if isinstance(obj, PlacementIR) and obj.target is pattern_intent.source
+        )
+        sources = tuple(
+            obj
+            for obj in roots.values()
+            if isinstance(obj, Component) and obj.to_ir() is pattern_intent.source
+        )
+        result = ModelIR(
+            (pattern_intent.source, *pattern_actions, pattern_intent),
+            drawings=_drawings(sources),
         )
         _validate_edit_scope(result, loaded)
         if logger is not None:
