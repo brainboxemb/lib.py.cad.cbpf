@@ -296,3 +296,95 @@ def test_independent_assembly_clone_preserves_internal_sharing(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_clone_reports_frozen_transferred_body(native_case, native_session, native_query):
+    """Given: A body transferred into a component from an external feature.
+    When: Clone the component and edit the original feature.
+    Then: Report the frozen body and retain its independent geometric snapshot.
+    """
+    output, command = native_case("clone_frozen_transferred_body")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    model = ModelIR((ShapeIR(BoxIR(2, 3, height), name="Outside", anchor="bottom"),))
+    part_id = clone_id = part_occurrence = clone_occurrence = None
+    h = 4
+
+    def verify(backend):
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        assert len(measured) == 2
+        for body, x, depth in zip(measured, (0, 30), (h, 4), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx((x - 1, -1.5, 0), abs=1e-5)
+            assert body.maximum == pytest.approx((x + 1, 1.5, depth), abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(6 * depth, abs=1e-5)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, part_id, clone_id}
+        assert not nodes[0]["bodies"]
+        assert nodes[part_id]["bodies"] == ["Outside"]
+        assert len(nodes[clone_id]["bodies"]) == 1
+        assert nodes[clone_id]["bodies"] != nodes[part_id]["bodies"]
+        for component, occurrence, x in (
+            (part_id, part_occurrence, 0),
+            (clone_id, clone_occurrence, 30),
+        ):
+            assert nodes[component]["parent"] == 0
+            (placement,) = nodes[component]["occurrences"]
+            assert placement["id"] == occurrence
+            assert placement["transform"][3][:3] == pytest.approx((x, 0, 0))
+        assert {item["id"] for item in nodes[0]["children"]} == {
+            part_occurrence,
+            clone_occurrence,
+        }
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        part = native_query(
+            backend,
+            "component.create",
+            {"name": "Transferred", "parent": 0, "activate": False},
+        )
+        part_id = part["component"]
+        part_occurrence = part["occurrence"]
+        transferred = native_query(
+            backend,
+            "component.move_bodies",
+            {"component": part_id, "bodies": ["Outside"]},
+        )
+        assert transferred["component"] == part_id
+        assert transferred["bodies"] == ["Outside"]
+        copied = native_query(
+            backend,
+            "component.paste_new",
+            {
+                "component": part_id,
+                "occurrence": part_occurrence,
+                "path": [part_occurrence],
+                "translate": [30, 0, 0],
+            },
+        )
+        clone_id = copied["component"]
+        clone_occurrence = copied["occurrence"]
+        assert clone_id != part_id and clone_occurrence != part_occurrence
+        assert copied["components"] == copied["bodies"] == 1
+        assert copied["frozen_bodies"] == ["Outside"]
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for h in (6, 2, 4):
+            edit = native_query(
+                backend, "parameters.change", {"name": "height_mm", "expression": h}
+            )
+            assert edit["errors"] == []
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
