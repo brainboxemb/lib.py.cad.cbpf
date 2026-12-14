@@ -630,10 +630,7 @@ def test_nested_joint_cut_uses_actual_owner_local_body_identities(
 
     def verify(backend, height):
         measured = sorted(backend.measure(), key=lambda body: body.minimum)
-        expected = [
-            ((x, 100, 0), (x + 5, 105, 10), 250)
-            for x in (0, 10)
-        ]
+        expected = [((x, 100, 0), (x + 5, 105, 10), 250) for x in (0, 10)]
         if height < 10:
             expected.extend(
                 ((x, 0, height), (x + 5, 5, 10), 25 * (10 - height))

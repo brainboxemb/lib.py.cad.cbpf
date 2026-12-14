@@ -328,7 +328,8 @@ def test_component_fixed_transition_checks_exact_ownership(empty):
 
 
 @pytest.mark.parametrize(
-    "defect", ["created", "completed", "retained", "duplicate", "lost-empty", "extra-empty"]
+    "defect",
+    ["created", "completed", "retained", "duplicate", "lost-empty", "extra-empty"],
 )
 def test_component_fixed_transition_refuses_reparenting(defect):
     """Given: Correct cut effects but inconsistent post-cut body ownership.

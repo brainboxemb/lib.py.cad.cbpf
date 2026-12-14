@@ -549,9 +549,9 @@ def _verify_fixed_owner_transition(
     local = (live - set(transition.consumed)) | set(transition.identities)
     observed = observe_fixed_owner(after, owner, local, completed)
     expected = dict(before)
-    expected[owner] = (
-        before[owner] - frozenset(transition.consumed)
-    ) | frozenset(transition.identities)
+    expected[owner] = (before[owner] - frozenset(transition.consumed)) | frozenset(
+        transition.identities
+    )
     if observed != expected:
         raise _invalid("Fixed participant ownership changed outside its result.")
 
