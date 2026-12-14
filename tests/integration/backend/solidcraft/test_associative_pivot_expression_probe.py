@@ -341,6 +341,7 @@ def test_repeated_associated_pivots(
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
 
+
 def test_long_generated_point_expression_limit(
     native_case, native_session, native_query
 ):
@@ -413,7 +414,7 @@ def test_long_generated_point_expression_limit(
         assert caught.value.code == "BACKEND_COMMAND_FAILED", caught.value
         assert backend.measure() == before
         assert native_query(backend, "component.list", {}) == owner
-        assert native_query(
+        after_timeline = native_query(
             backend,
             "document.inspect",
             {
@@ -422,4 +423,5 @@ def test_long_generated_point_expression_limit(
                 "measure": False,
                 "sketch_counts": False,
             },
-        )["timeline"] == timeline
+        )["timeline"]
+        assert after_timeline == timeline
