@@ -1,6 +1,6 @@
 """Backend-independent model intent."""
 
-from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
+from cbpf.ir.component import ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
@@ -61,6 +61,7 @@ __all__ = [
     "LoftIR",
     "ModelIR",
     "OccurrenceIR",
+    "OccurrencePatternIR",
     "PlacementIR",
     "Rectangle2DIR",
     "RevolveIR",

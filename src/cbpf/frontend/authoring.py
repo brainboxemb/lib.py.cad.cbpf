@@ -132,6 +132,18 @@ def require_joint_cut_roots(*operands: object) -> tuple[object, ...]:
     return tuple(obj for key, obj in scope.roots.items() if key not in consumed)
 
 
+def require_root_occurrence_pattern(source: object) -> None:
+    """Require a completed source in the current design root."""
+    scope = _SCOPE.get()
+    if scope is None or scope.component or scope.roots.get(id(source)) is not source:
+        raise ForgeError(
+            "INVALID_OCCURRENCE_PATTERN",
+            "Pattern a completed component in the design root.",
+            "model_definition",
+        )
+    require_application(source)
+
+
 def register_placement(target: object, action: object) -> None:
     """Append an action targeting a completed root of this model."""
     scope = _SCOPE.get()

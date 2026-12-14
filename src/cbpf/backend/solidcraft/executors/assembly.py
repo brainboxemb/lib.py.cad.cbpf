@@ -23,7 +23,7 @@ from cbpf.backend.solidcraft.executors.solid import SolidExecutor
 from cbpf.backend.solidcraft.joints import realize_joint
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
-from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR, PlacementIR
+from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR, OccurrencePatternIR, PlacementIR
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
@@ -77,13 +77,13 @@ class AssemblyExecutor:
         # Validate all solid plans before making any native edit.
         groups: list[
             tuple[
-                ComponentIR | OccurrenceIR | PlacementIR | JointIR | None,
+                ComponentIR | OccurrenceIR | OccurrencePatternIR | PlacementIR | JointIR | None,
                 ModelIR | None,
             ]
         ] = []
         root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
         for obj in model.objects:
-            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR)):
+            if isinstance(obj, (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR)):
                 if root_objects:
                     groups.append((None, ModelIR.for_local_plan(tuple(root_objects))))
                     root_objects = []
@@ -102,7 +102,7 @@ class AssemblyExecutor:
         if parent == 0:
             self.validate_plans(model, switches=switches)
         for component, group in groups:
-            if isinstance(component, (OccurrenceIR, PlacementIR, JointIR)):
+            if isinstance(component, (OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR)):
                 continue
             assert group is not None
             if component is not None:
@@ -256,6 +256,12 @@ class AssemblyExecutor:
                         "Joint endpoints require fixed pre-joint placement.",
                         "backend_translation",
                     )
+        if any(isinstance(obj, OccurrencePatternIR) for obj in model.objects):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Occurrence pattern execution is not yet implemented.",
+                "backend_translation",
+            )
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
         groups: list[ModelIR] = []
         placed: set[int] = set()
@@ -282,7 +288,7 @@ class AssemblyExecutor:
                 if editable:
                     symbolic.add(key)
                 placed.add(key)
-            if isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR)):
+            if isinstance(obj, (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR)):
                 if roots:
                     groups.append(ModelIR.for_local_plan(tuple(roots)))
                     roots = []

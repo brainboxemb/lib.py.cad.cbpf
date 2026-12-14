@@ -6,6 +6,7 @@ from cbpf.ir.component import (
     ComponentIR,
     JointIR,
     OccurrenceIR,
+    OccurrencePatternIR,
     OwnerObject,
     PlacementIR,
 )
@@ -46,6 +47,7 @@ class AssemblyPlan:
     copies: tuple[PlannedCopy, ...]
     placements: tuple[PlannedPlacement, ...]
     joints: tuple[PlannedJoint, ...] = ()
+    patterns: tuple[OccurrencePatternIR, ...] = ()
 
 
 def plan_assembly(objects: tuple[OwnerObject, ...]) -> AssemblyPlan:
@@ -56,7 +58,8 @@ def plan_assembly(objects: tuple[OwnerObject, ...]) -> AssemblyPlan:
     poses = {id(item.target): item.pose for item in placements}
     joints: list[PlannedJoint] = []
     _collect_joints(objects, (), Pose(), poses, joints)
-    return AssemblyPlan(tuple(copies), tuple(placements), tuple(joints))
+    patterns = tuple(obj for obj in objects if isinstance(obj, OccurrencePatternIR))
+    return AssemblyPlan(tuple(copies), tuple(placements), tuple(joints), patterns)
 
 
 def _collect_plan(
