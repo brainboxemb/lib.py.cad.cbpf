@@ -320,3 +320,32 @@ A separate component-local direct-command witness on #1026 checks
 two bodies in a linked definition, complete consumption/restoration,
 occurrence identity and transforms, and an intersecting root sentinel.
 No component-local product eligibility has been enabled.
+
+### Component-local candidate design
+
+The full draft regression at a3bdbb3d passed run 49262032983:
+1991 unit, 479 source integration, 539 tooling, seven architecture and
+763 measured SolidCraft cases. The separate direct-command research
+at 73c1fd0b passed both linked-definition cases in run 49262328799:
+partial and initially empty material, exact definition and occurrence
+identities, independent placement and root sentinel through saved edits.
+
+Extend the same research prototype to component-local material ownership.
+Do not add an IR type, public API, per-occurrence material operation or
+second result ledger. Permit only the already measured stable participants
+inside one unannotated component definition. Before the cut, observe the
+complete component body inventory and verify the current local results
+belong to the active definition. After validating the ordinary command
+effects, compare the observed ownership partition with the expected
+retained and created bodies, including the empty result case; other
+definitions and previously completed bodies must retain their membership.
+Commit the existing ledger transition only after both observations agree.
+No additional observations are required for ordinary scalar operations.
+
+Verify malformed ownership replies, wrong owner, lost or duplicated
+members, and changed unrelated ownership in source tests. Replay the
+neutral component-local operation through the adapter with linked
+occurrences, initial full consumption, restoration, and splitting; verify
+geometry, owner membership and feature identity. Keep public contract
+review, dynamic membership, and arbitrary occurrence patterns separate.
+This is experimental design evidence, not approval of a public behavior.
