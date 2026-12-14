@@ -176,7 +176,11 @@ def test_exact_affine_corner_replay(corner, native_case, native_session, native_
                 "AssociatedScale",
                 "solid.scale",
                 {
-                    "about": {"type": "vertex", "at": list(point), "edges": stock_edges},
+                    "about": {
+                        "type": "vertex",
+                        "at": list(point),
+                        "edges": stock_edges,
+                    },
                     "factors": ["second_n", 1.25, 0.75],
                 },
             ),
