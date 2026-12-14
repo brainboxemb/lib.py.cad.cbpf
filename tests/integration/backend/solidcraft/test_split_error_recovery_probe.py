@@ -194,3 +194,129 @@ def test_oblique_split_changes_partition_geometry(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("normal_sign", [-1, 1])
+@pytest.mark.parametrize("side_sign", [-1, 1])
+def test_split_piece_downstream_binding(
+    normal_sign, side_sign, native_case, native_session, native_query
+):
+    """Given: A split with an oriented plane and a cut on one observed piece.
+    When: Edit the plane position and source height, then reopen.
+    Then: The cut remains on the intended half-space with exact material effects.
+    """
+    output, command = native_case(f"split_binding_{normal_sign}_{side_sign}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    stock = ShapeIR(
+        BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((stock, witness))
+    values = {"split_mm": 7, "height_mm": 6}
+    select_left = normal_sign * side_sign < 0
+    cut_x = 1 if select_left else 17
+    partition = cut = None
+    selected_name = None
+
+    def pieces(backend):
+        measured = {body.name: body for body in backend.measure()}
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1
+        assert set(nodes[0]["bodies"]) == set(measured)
+        sentinel = measured.pop("Sentinel")
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        left, right = sorted(measured.values(), key=lambda item: item.maximum[0])
+        return left, right
+
+    def verify(backend):
+        x, h = values["split_mm"], values["height_mm"]
+        left, right = pieces(backend)
+        selected = left if select_left else right
+        assert selected.name == selected_name
+        for body, lo, hi, area in (
+            (left, (0, -4, 0), (x, 4, h), 8 * x),
+            (right, (x, -4, 0), (20, 4, h), 8 * (20 - x)),
+        ):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            removed_area = 2 if body.name == selected_name else 0
+            assert body.volume_mm3 == pytest.approx((area - removed_area) * h)
+        assert left.volume_mm3 + right.volume_mm3 == pytest.approx(158 * h)
+        for feature, name in ((partition, "Partition"), (cut, "PieceCut")):
+            assert (
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+                == name
+            )
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "split_mm", "expression": 7, "unit": "mm"},
+        )
+        reply = native_query(
+            backend,
+            "solid.split_body",
+            {
+                "body": "Stock",
+                "plane": {
+                    "normal": [normal_sign, 0, 0],
+                    "origin": {"x": "split_mm", "y": 0, "z": 0},
+                },
+                "name": "Partition",
+            },
+        )
+        partition = reply["feature"]
+        assert type(partition) is int
+        left, right = pieces(backend)
+        assert left.volume_mm3 == pytest.approx(7 * 48)
+        assert right.volume_mm3 == pytest.approx(13 * 48)
+        # Identify the intended piece from independent geometry only in this
+        # probe. This is not a proposed production name-binding algorithm.
+        selected_name = (left if select_left else right).name
+        reply = native_query(
+            backend,
+            "solid.box",
+            {
+                "length": 1,
+                "width": 2,
+                "height": 12,
+                "corner": [cut_x, -1, -1],
+                "operation": "cut",
+                "targets": [selected_name],
+                "name": "PieceCut",
+            },
+        )
+        cut = reply["feature"]
+        assert type(cut) is int and partition != cut
+        assert reply["changed_bodies"] == [selected_name]
+        assert not reply.get("created_bodies") and not reply.get("removed_bodies")
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("split_mm", 12),
+            ("height_mm", 9),
+            ("split_mm", 5),
+            ("split_mm", 15),
+            ("height_mm", 6),
+            ("split_mm", 7),
+        ):
+            reply = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert reply["errors"] == [], reply
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
