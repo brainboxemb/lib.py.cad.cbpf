@@ -1,4 +1,4 @@
-# Step0164 — Root occurrence pattern (Candidate)
+# Step0164 — Root occurrence pattern (Accepted)
 
 [Change 0433](changes/0433-root-occurrence-pattern.md), #947, #1041.
 Maintainer approved the public extension on 2026-12-14 15:08 UTC.
@@ -14,7 +14,11 @@ Nested source, individual selection, downstream composition,
 configuration, joints and other backend support remain deferred.
 Focused candidate 49323461766 passed 2118 unit, 487 integration,
 seven architecture and 24 measured SolidCraft cases. Full Ready
-acceptance, owner merge and permanent archive remain open.
+49324194181 and permanent 49332358945 passed. Accepted DEV 33250bc60,
+published evidence ef4559d9 and exact snapshot ba29a81b verified.
+[S164 review](history/reviews/step0164-root-occurrence-pattern.md).
+Next P3e Split design: [Change 0434](changes/0434-material-partition.md),
+#1044. Its implementation is not yet accepted.
 
 # Step0163 — Multi-body material operations (Accepted)
 
