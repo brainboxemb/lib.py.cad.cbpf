@@ -276,9 +276,16 @@ def test_split_piece_downstream_binding(
         left, right = pieces(backend)
         assert left.volume_mm3 == pytest.approx(7 * 48)
         assert right.volume_mm3 == pytest.approx(13 * 48)
-        # Identify the intended piece from independent geometry only in this
-        # probe. This is not a proposed production name-binding algorithm.
-        selected_name = (left if select_left else right).name
+        # The pinned split evaluator retains the original name on the
+        # positive half-space. Validate this with independent geometry and
+        # exact creation effects, not response-list order or a name suffix.
+        (created,) = reply["created_bodies"]
+        assert created not in {"Stock", "Sentinel"}
+        assert not reply.get("removed_bodies")
+        positive, negative = (right, left) if normal_sign > 0 else (left, right)
+        assert positive.name == "Stock"
+        assert negative.name == created
+        selected_name = "Stock" if side_sign > 0 else created
         reply = native_query(
             backend,
             "solid.box",
