@@ -232,9 +232,7 @@ def test_split_plane_can_leave_and_reenter_material(
     """
     output, command = native_case(f"research_split_absence_{outside}")
     design = output / "model.sc"
-    stock = ShapeIR(
-        BoxIR(20, 8, 6), position=(10, 0, 0), anchor="bottom", name="Stock"
-    )
+    stock = ShapeIR(BoxIR(20, 8, 6), position=(10, 0, 0), anchor="bottom", name="Stock")
     sentinel = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     model = ModelIR((stock, sentinel))
     feature = None
