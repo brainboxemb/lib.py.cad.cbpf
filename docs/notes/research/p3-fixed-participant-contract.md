@@ -194,3 +194,12 @@ The initial focused runs caught formatting, missing test-contract
 docstrings, abstract-set typing and public-before-private definition
 ordering. Corrected those implementation issues without changing
 acceptance criteria. No public API or neutral IR changes were made.
+
+The expanded candidate d38c6560 passed the primary focused job of
+run 49257707888: 1968 unit, 479 source integration, seven architecture
+and all five measured direct-command cases. The additional two cases
+verify complete document consumption and restoration, and independently
+parameter-moved stable scalar roots that initially have no cutter
+contact. Both preserve exact authored participation after saved edits.
+The prototype remains draft: no neutral joint operation, public
+signature or production executor integration has been implemented.
