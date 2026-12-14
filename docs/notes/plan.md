@@ -340,7 +340,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
 | P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
-| P3 | Result Cardinality and Ownership | S154 planned roles accepted; S158–S161 bounded ordinary tools accepted. Resume general member/result semantics and ownership under #947/#948. S162 parked. |
+| P3 | Result Cardinality and Ownership | S154 planned roles; S158–S161 bounded ordinary tools; S162 closes integrated P3a/P3b. S163 is the approved fixed-participant joint cut; S164 plans reviewed occurrence ownership. Member and dynamic participation gaps remain under #1030/#1032/#1033. |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |
