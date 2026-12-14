@@ -39,7 +39,9 @@ def test_cut_with_no_initial_selected_contact_replays(
             overlap = max(0, min(left + 5, 18) - left)
             assert body.closed
             assert body.volume_mm3 == pytest.approx(250 - 5 * overlap * depth)
-            assert body.minimum == pytest.approx((left, 0, depth if overlap == 5 else 0))
+            assert body.minimum == pytest.approx(
+                (left, 0, depth if overlap == 5 else 0)
+            )
             assert body.maximum == pytest.approx((left + 5, 5, 10))
         assert (
             native_query(backend, "timeline.inspect", {"feature": feature})["name"]
