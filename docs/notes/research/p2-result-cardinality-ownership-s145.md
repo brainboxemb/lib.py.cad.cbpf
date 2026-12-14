@@ -1595,3 +1595,66 @@ on template names or the current linear index. Saved omission
 addresses may support their own exact semantic operation; they do
 not demonstrate that downstream arbitrary body targets can bind
 to those addresses. No product implementation or new API.
+
+
+### Operation-specific saved omission address: positive control
+
+Research #1026 at `efe861f6bff88d787855c91fe86c17f6748e18ce`,
+[run 49230823008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49230823008)
+passed both direct SolidCraft cases. Starting from a 2x2 grid, the
+authoring ordinal 3 (logical station 1,0) was omitted independently
+using `skip: [3]` and `skip_members: [[3,0,0]]`. Both saved operations
+preserved the same logical omission through pitch edits, growth of both
+counts, removal of the station, regrowth and reopening. The exact
+expected station set, closed bodies, bounds and volumes were checked
+independently of body names.
+
+This narrows the architecture boundary: SolidCraft can preserve a
+semantic placement address for its own pattern omission; the same
+engine does not preserve general two-axis template names as member
+references. Do not equate omission with selecting a generated body
+for a downstream Move or cut. The earlier failed dynamic material
+and Move probes remain decisive for that separate contract.
+
+### Internal candidate complete draft feedback and review
+
+#1028 at `65d7774e7215d92fbe3194e511d7502c0dcc5038`,
+[run 49230146886](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49230146886)
+passed 1859 unit, 479 integration, 539 tooling, seven architecture
+and 741 measured SolidCraft cases across four workers. The check
+duration was 292.3 s (backend layer 218.9 s). The code is unchanged in
+Ready head `3be9084ee86cb3727391fa857369379306d73f5d`; the latter
+restores the inherited build request and adds the authoritative
+architecture description and review note. The candidate is now Ready
+for the normal exact-head/current-base gate. No owner merge or new
+step has been requested; S161 and its archived snapshot remain intact.
+
+### Planned reconciliation of the independent complete-set candidate
+
+Only after the internal result-lifetime change has been integrated
+and its permanent checks have passed, reconcile #1027 with the
+accepted base. The code review of the two branches identifies two
+overlapping sites:
+
+1. Keep the current-result mapping and material/no-result distinction
+   from #1028. Add #1027's existing complete-set operand demand to
+   the same ledger. Its `operands(index)` must require a nonempty
+   material tuple and exact current ownership for every member,
+   not merely membership in the live keys. Keep the ordered tuple.
+2. In SolidExecutor, retain both the exact complete-set producer
+   binding and the existing planned no-result classification at
+   the ledger commit. Do not change SolidCraft command serialization,
+   topology history, or any of the previously verified scope guards.
+
+Retain the complete-set candidate's existing source and geometry
+tests. Add independent regression assertions that an older complete
+tuple cannot resolve when all physical handles are retained in a
+later result, that a previously removed handle being observed again
+does not revive the older tuple, and that None and an empty material
+tuple both refuse nonempty operand demand. The old feature binding
+must remain available. Full current-base acceptance is required
+after reconciliation; green runs on the two separate candidates
+are not evidence for their combined tree.
+
+No branch reconciliation or dependent implementation is performed
+by this plan. No new public contract or step number is allocated.
