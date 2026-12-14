@@ -10,7 +10,7 @@ from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.operations.history import material_dependencies
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR, scalar_value
-from cbpf.ir.shape import JointCutIR, ShapeIR
+from cbpf.ir.shape import JointCutIR, ShapeIR, SplitIR
 from cbpf.ir.sketch import ProfileIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
@@ -226,6 +226,8 @@ class OccurrenceDatum:
             raise _invalid_datum("Datum must refer to an exact final owned body.")
         if isinstance(self.shape.geometry, JointCutIR):
             raise _invalid_datum("Joint material result has no single body datum.")
+        if isinstance(self.shape.geometry, SplitIR):
+            raise _invalid_datum("Split material result has no single body datum.")
 
     def _to_dict(self, indices: dict[int, int]) -> dict[str, object]:
         path = [indices[id(self.path[0])]]
@@ -472,7 +474,7 @@ def validate_owner(
 ) -> None:
     """Check local chronology, labels and unique recursive identities."""
     if used is None:
-        _validate_joint_material_ownership(objects)
+        _validate_exclusive_material_ownership(objects)
     identities = set() if used is None else used
     seen: set[int] = set()
     labels: set[str] = set()
@@ -606,34 +608,41 @@ def _invalid_datum(message: str) -> ForgeError:
     return ForgeError("INVALID_OCCURRENCE_DATUM", message, "model_definition")
 
 
-def _validate_joint_material_ownership(objects: tuple[OwnerObject, ...]) -> None:
-    """Reject independent reuse of any consumed joint-cut dependency."""
+def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> None:
+    """Reject independent reuse of consumed exclusive material dependencies."""
     paths: dict[int, int] = {}
     exclusive: set[int] = set()
+    partitions: set[int] = set()
 
-    def mark(node: ShapeIR) -> None:
+    def mark(node: ShapeIR, members: set[int]) -> None:
         key = id(node)
-        if key in exclusive:
+        if key in members:
             return
-        exclusive.add(key)
+        members.add(key)
         for dependency in material_dependencies(node):
-            mark(dependency)
+            mark(dependency, members)
 
-    def visit(node: ShapeIR) -> None:
+    def visit(node: ShapeIR, *, root: bool = False) -> None:
+        if isinstance(node.geometry, SplitIR) and not root:
+            raise ForgeError(
+                "INVALID_SPLIT", "Split material result is terminal.", "model_definition"
+            )
         key = id(node)
         count = paths.get(key, 0)
         if count >= 2:
             return
         paths[key] = count + 1
         if isinstance(node.geometry, JointCutIR):
-            mark(node)
+            mark(node, exclusive)
+        if isinstance(node.geometry, SplitIR):
+            mark(node, partitions)
         for dependency in material_dependencies(node):
             visit(dependency)
 
     def walk(roots: tuple[OwnerObject, ...]) -> None:
         for root in roots:
             if isinstance(root, ShapeIR):
-                visit(root)
+                visit(root, root=True)
             elif isinstance(root, ComponentIR):
                 walk(root.objects)
 
@@ -642,5 +651,11 @@ def _validate_joint_material_ownership(objects: tuple[OwnerObject, ...]) -> None
         raise ForgeError(
             "INVALID_BOOLEAN",
             "Joint cut requires exclusive material dependencies in one owner.",
+            "model_definition",
+        )
+    if any(paths[key] != 1 for key in partitions):
+        raise ForgeError(
+            "INVALID_SPLIT",
+            "Split requires exclusive material dependencies in one owner.",
             "model_definition",
         )
