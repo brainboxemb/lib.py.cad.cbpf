@@ -242,3 +242,7 @@ The plane and split feature identities and separate witness are
 unchanged. This is measured support for reusing existing construction
 plane intent and feature binding in a future product Split implementation;
 it does not approve any new API or arbitrary multi-piece member selection.
+
+### Fixed split members and subsequent scale
+
+[49327867183](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49327867183) at `04dfc4b1faa6e42e9125e9b49564cb4ed6747473` passed all 19 measured cases. The three additional cases bind Scale to both halves, only the positive half, or only the negative half of a convex stock split. After plane-position and stock-height changes, anisotropic factor changes, and saved reopening, the selected material identities retain the independently predicted affine bounds and determinant-scaled volumes. The other half, separate witness and both feature identities remain correct. This proves fixed stable member composition, not dynamic collection scaling: the earlier concave split can change cardinality, and the engine's fixed-name Scale participant list does not constitute a complete-set binding.
