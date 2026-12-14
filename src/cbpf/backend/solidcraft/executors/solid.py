@@ -256,9 +256,7 @@ class SolidExecutor:
                 sketches.append(sketch_id)
                 command = command.bind_sketch(
                     sketch_id,
-                    ()
-                    if step.fixed_targets
-                    else selected or tuple(curves[i] for i in step.extrusion.selected),
+                    selected or tuple(curves[i] for i in step.extrusion.selected),
                 )
             if step.revolution is not None:
                 if not isinstance(command, RevolveCommand):

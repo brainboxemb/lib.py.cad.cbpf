@@ -291,7 +291,7 @@ def plan_joint_cut(
         )
     targets = tuple(context.realize(target, parent) for target in geometry.targets)
     extrusion = translate(intent)
-    command = replace(extrusion.command, operation="cut", all_profiles=True)
+    command = replace(extrusion.command, operation="cut")
     return context.emit(
         PlannedCommand(command, extrusion=extrusion, fixed_targets=targets)
     )

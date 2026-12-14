@@ -148,7 +148,6 @@ def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
             "operation": "cut",
             "distance": "depth_mm",
             "targets": ["B", "A"],
-            "profiles": "all",
         },
     }
 

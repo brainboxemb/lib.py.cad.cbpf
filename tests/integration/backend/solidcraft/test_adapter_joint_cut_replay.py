@@ -108,7 +108,7 @@ def test_joint_cut_adapter_replay(
         ]
         assert wire["targets"] == ["B", "A"]
         assert wire["distance"] == "cut_depth_mm"
-        assert wire["profiles"] == "all"
+        assert "profiles" not in wire
         assert wire["operation"] == "cut"
         assert len(result.created_features) == len(set(result.created_features))
         feature = result.created_features[-1]
@@ -200,7 +200,7 @@ def test_joint_cut_adapter_without_initial_contact(
         ]
         assert wire["targets"] == ["A", "B"]
         assert wire["distance"] == "depth_mm"
-        assert wire["profiles"] == "all"
+        assert "profiles" not in wire
         assert len(result.created_features) == len(set(result.created_features))
         feature = result.created_features[-1]
         feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
@@ -298,7 +298,7 @@ def test_joint_cut_mixed_primitive_families(
             if item.to_dict()["command"] == "solid.extrude"
         ]
         assert wire["targets"] == ["B", "A"]
-        assert wire["profiles"] == "all"
+        assert "profiles" not in wire
         assert wire["distance"] == "depth_mm"
         feature = result.created_features[-1]
         feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
@@ -429,7 +429,7 @@ def test_joint_cut_three_participants_and_completed_owners(
             if item.to_dict()["command"] == "solid.extrude"
         ]
         assert wire["targets"] == ["C", "B", "A"]
-        assert wire["profiles"] == "all"
+        assert "profiles" not in wire
         assert len(result.created_features) == len(set(result.created_features))
         feature = result.created_features[-1]
         feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
@@ -564,7 +564,7 @@ def test_component_local_joint_cut_replays(
             if item.to_dict()["command"] == "solid.extrude"
         ]
         assert wire["targets"] == ["B", "A"]
-        assert wire["profiles"] == "all"
+        assert "profiles" not in wire
         assert wire["distance"] == "cut_depth_mm"
         assert len(result.created_features) == len(set(result.created_features))
         feature = result.created_features[-1]
@@ -701,6 +701,88 @@ def test_nested_joint_cut_uses_actual_owner_local_body_identities(
                 backend,
                 "parameters.change",
                 {"name": "cut_depth_mm", "expression": height},
+            )
+            assert edit["errors"] == [], edit
+            verify(backend, height)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, height)
+
+
+def test_joint_cut_retains_nested_sketch_material_selection(
+    native_case, native_session, native_query
+):
+    """Given: Two selected boxes and an unselected box under annular profiles.
+    When: Apply the default extrusion material as a joint cutter and edit depth.
+    Then: Preserve the inner islands instead of cutting every enclosed region.
+    """
+    output, command = native_case("joint_cut_annular_material")
+    design = output / "model.sc"
+    a, b, sentinel = (
+        ShapeIR(BoxIR(10, 10, 10), position=(x, 0, 5), name=name)
+        for x, name in ((0, "A"), (20, "B"), (40, "Sentinel"))
+    )
+    sketch = SketchIR(
+        "Annuli",
+        Plane.XY,
+        tuple(
+            Circle2DIR(diameter, (x, 0))
+            for x in (0, 20, 40)
+            for diameter in (6, 2)
+        ),
+    )
+    depth = ParameterIR("depth_mm", LiteralIR(2), "mm")
+    tool = ShapeIR(ExtrudeIR(sketch, depth))
+    model = ModelIR((sentinel, ShapeIR(JointCutIR((b, a), tool))))
+    feature = feature_name = None
+
+    def verify(backend, height):
+        measured = backend.measure()
+        bodies = {body.name: body for body in measured}
+        assert len(measured) == len(bodies) == 3
+        assert bodies.keys() == {"A", "B", "Sentinel"}
+        for x, name in ((0, "A"), (20, "B"), (40, "Sentinel")):
+            body = bodies[name]
+            expected = 1000 if name == "Sentinel" else 1000 - 8 * math.pi * height
+            assert body.closed
+            assert body.volume_mm3 == pytest.approx(expected, abs=1e-5)
+            assert body.minimum == pytest.approx((x - 5, -5, 0), abs=1e-5)
+            assert body.maximum == pytest.approx((x + 5, 5, 10), abs=1e-5)
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == feature_name
+        )
+
+    with native_session(output, command, role="build") as backend:
+        authored = model.to_dict()
+        result = backend.execute(model)
+        assert model.to_dict() == authored
+        assert set(result.created_bodies) == {"A", "B", "Sentinel"}
+        (wire,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.extrude"
+        ]
+        assert wire["targets"] == ["B", "A"]
+        assert "profiles" not in wire
+        assert wire["distance"] == "depth_mm"
+        feature = result.created_features[-1]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
+        verify(backend, 2)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 2)
+        for height in (5, 8, 2):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "depth_mm", "expression": height},
             )
             assert edit["errors"] == [], edit
             verify(backend, height)
