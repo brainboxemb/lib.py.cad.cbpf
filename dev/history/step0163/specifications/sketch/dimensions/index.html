@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/history/site.webmanifest" rel="manifest" />
+<title>Sketch driving dimensions – CBPF history</title>
+  <meta name="description" content="Define planar geometry on a sketch plane or body reference.
+Snapshot step0163 · passed
+API reference · Expected behavior · Verification evidence
+Face-attached through cut from cbpf import Box, Circle2D, Faces, Sketch plate = Box(60, 40, 10) with Sketch(plane=plate.face(Faces.TOP)) as sketch: Circle2D(d=8).move(x=10, y=5) model = plate - sketch.extrude(through_all=True) Native model · Geometry verification · Saved-edit trace" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0163/specifications/sketch/dimensions/" itemprop="url" />
+
+<meta property="og:title" content="Sketch driving dimensions">
+<meta
+  property="og:description"
+  content="
+    
+      Define planar geometry on a sketch plane or body reference.
+Snapshot step0163 · passed
+API reference · Expected behavior · Verification evidence
+Face-attached through cut
+    
+
+from cbpf import Box, Circle2D, Faces, Sketch
+
+plate = Box(60, 40, 10)
+with Sketch(plane=plate.face(Faces.TOP)) as sketch:
+    Circle2D(d=8).move(x=10, y=5)
+
+model = plate - sketch.extrude(through_all=True)
+  
+    
+
+  
+
+
+Native model · Geometry verification · Saved-edit trace
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0163/specifications/sketch/dimensions/"><meta property="article:section" content="step0163">
+
+
+
+
+	<meta itemprop="name" content="Sketch driving dimensions">
+	<meta itemprop="description" content="Define planar geometry on a sketch plane or body reference.
+Snapshot step0163 · passed
+API reference · Expected behavior · Verification evidence
+Face-attached through cut from cbpf import Box, Circle2D, Faces, Sketch plate = Box(60, 40, 10) with Sketch(plane=plate.face(Faces.TOP)) as sketch: Circle2D(d=8).move(x=10, y=5) model = plate - sketch.extrude(through_all=True) Native model · Geometry verification · Saved-edit trace">
+	<meta itemprop="wordCount" content="2751">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Sketch driving dimensions">
+	<meta name="twitter:description" content="Define planar geometry on a sketch plane or body reference.
+Snapshot step0163 · passed
+API reference · Expected behavior · Verification evidence
+Face-attached through cut from cbpf import Box, Circle2D, Faces, Sketch plate = Box(60, 40, 10) with Sketch(plane=plate.face(Faces.TOP)) as sketch: Circle2D(d=8).move(x=10, y=5) model = plate - sketch.extrude(through_all=True) Native model · Geometry verification · Saved-edit trace">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#face-attached-through-cut">Face-attached through cut
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Sketch driving dimensions</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.cbpf/dev/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/dev/history/step0163/">step0163 overview</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0163/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0163/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0163/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0163/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0163/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0163/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0163/specifications/">Specifications</a>
+    </nav>
+          <p>Define planar geometry on a sketch plane or body reference.</p>
+<p>Snapshot <strong>step0163</strong> · passed</p>
+<p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="face-attached-through-cut">Face-attached through cut<span class="hx:absolute hx:-mt-20" id="face-attached-through-cut"></span>
+    <a href="#face-attached-through-cut" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/examples/face_through/model.sc" target="_blank" rel="noopener">Native model</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/examples/face_through/verification.json" target="_blank" rel="noopener">Geometry verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/examples/face_through/reopen-session.json" target="_blank" rel="noopener">Saved-edit trace</a></p>
+<p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/examples/face_through/preview.png" alt="Native model preview"  loading="lazy" /></p>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-skdim-intent" class="forge-contract-anchor">Intent</span></td>
+					<td>Retain explicit owner-local size and signed angle dimensions with authored scalar expressions and static length/angle unit roles. Preserve old sketch serialization when no dimensions are present.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skdim-invalid" class="forge-contract-anchor">Invalid</span></td>
+					<td>Reject incompatible curve types, duplicate circular size dimensions, nonpositive/nonfinite sizes and invalid signed arc sweeps.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skdim-seeds" class="forge-contract-anchor">Seeds</span></td>
+					<td>Require explicit numeric seed sources and point anchors, refusing silent conversion of existing symbolic geometry or malformed sources.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skdim-bind" class="forge-contract-anchor">Bind</span></td>
+					<td>Bind driving dimension and anchor commands to exact observed curve identities; reject missing, duplicated, driven or unsolved evidence.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skdim-edit" class="forge-contract-anchor">Edit</span></td>
+					<td>Related sketches retain measured driving sizes and angles after parameter edits and reopen, with independent geometry and solved degrees of freedom verified before use.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skrel-intent" class="forge-contract-anchor">Intent</span></td>
+					<td>Retain explicit geometric relationships between compatible owner-local point or curve references without changing dimension-only serialization.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skrel-invalid" class="forge-contract-anchor">Invalid</span></td>
+					<td>Refuse incompatible operand roles, duplicate relationships and ambiguous references before execution.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skrel-bind" class="forge-contract-anchor">Bind</span></td>
+					<td>Bind geometric constraints to observed references and require new, nonredundant solved constraint evidence. Unqualified point merge replies are refused.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skrel-edit" class="forge-contract-anchor">Edit</span></td>
+					<td>Related sketches preserve independent measured geometry, exact curve identity and zero remaining freedom after parameter edits and reopen.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skcoord-intent" class="forge-contract-anchor">Intent</span></td>
+					<td>Retain explicit positive local X or Y point coordinate dimensions with authored scalar expressions and length units.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skcoord-invalid" class="forge-contract-anchor">Invalid</span></td>
+					<td>Refuse unsupported point references, duplicate coordinate axes and values outside the initial finite positive domain.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skcoord-bind" class="forge-contract-anchor">Bind</span></td>
+					<td>Bind exact observed vertex references and verify actual solved local coordinates and point identity, not only reported distance magnitude.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skcoord-edit" class="forge-contract-anchor">Edit</span></td>
+					<td>Related line and connected arc sketches retain independent driving coordinates and sizes after supported positive edits and reopen.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skarc-invalid" class="forge-contract-anchor">Invalid</span></td>
+					<td>Refuse unsupported tangent pairs and incompatible point-on-curve operands.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skarc-bind" class="forge-contract-anchor">Bind</span></td>
+					<td>Retain explicit connected tangent or point-on-curve intent and exact observed constraint evidence.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skarc-edit" class="forge-contract-anchor">Edit</span></td>
+					<td>Connected arc geometry retains its shared joint, tangent direction and independent driving sizes after supported edits and reopen.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skpath-intent" class="forge-contract-anchor">Intent</span></td>
+					<td>Related open paths share exact three-point arc segments and validity checks with closed contours, preserving original shared vertex and terminal identity. Legacy fixed-endpoint tangent intent is unchanged.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skpath-bind" class="forge-contract-anchor">Bind</span></td>
+					<td>Reuse the related seed command route and observed endpoint ordering for an open mixed path, without an implicit closing edge.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skpath-edit" class="forge-contract-anchor">Edit</span></td>
+					<td>Open related line/arc geometry preserves measured tangent joints, driving dimensions and exact curve identity after saved edits and reopen.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skpath-sheet" class="forge-contract-anchor">Sheet</span></td>
+					<td>A related open contour can supply exact tangent line/arc geometry to the existing sheet contour flange, including a major roll.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skproj-intent" class="forge-contract-anchor">Intent</span></td>
+					<td>Retain explicit linked construction projection of an original curve of an earlier independent extrusion and a separate target-local reference. Reject unsupported sources and operand roles.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skproj-bind" class="forge-contract-anchor">Bind</span></td>
+					<td>Resolve exact earlier root and observed curve identities, verify live link and fixed construction membership, and refuse material membership.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skproj-edit" class="forge-contract-anchor">Edit</span></td>
+					<td>Linked original line and circle projections preserve their exact source relationship, target constraint and independent body volumes after parameter edits and reopen.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0163</strong></p>
+<p>Qualified source: <code>3e434af854b29e33844d47468c124160f933efc9</code></p>
+<p>Qualification: <strong>passed</strong></p>
+<h3 data-hextra-search-id="sketch">Sketch<span class="hx:absolute hx:-mt-20" id="sketch"></span>
+    <a href="#sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="sketch-sketch">Sketch<span class="hx:absolute hx:-mt-20" id="sketch-sketch"></span>
+    <a href="#sketch-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Use Sketch with a Python with statement to collect planar curves in a local coordinate system. The sketch may contain profiles, lines or supported pattern operations. It does not create a solid or modify another body until a modeling operation is applied.</p>
+<p><strong>Sketch lifetime.</strong> Create and change the entities inside the with block. Leaving the block successfully completes the sketch. A completed sketch cannot be modified or opened again. Do not nest sketch contexts.</p>
+<p><strong>Plane.</strong> Use Plane.XY, Plane.XZ or Plane.YZ, a ConstructionPlane, a named body reference or a Face. All curve coordinates are local to the selected plane. A standard-plane offset moves the sketch along its positive normal; for XZ this is the negative Y direction. A body reference supplies its coordinate system, whereas a Face attaches the sketch to an actual planar face in SolidCraft.</p>
+<p><strong>Extruded body references.</strong> For finite standard-plane extrusions, the original extent determines the cap references: top and bottom for XY, front and back for XZ, and right and left for YZ. A reference taken from an earlier extrusion retains its original extent and orientation after a later finite join or cut on the same body. It does not automatically select a new exterior face.</p>
+<p>Single unpatterned rectangle, rounded rectangle and circle extrusions also support exact side references. Fixed rotations carry the reference coordinate system with the body. For supported joined extrusions with matching support normals, the current outer reference follows the outer extent of both operands. Arbitrary contour-side references, parameter-dependent angular reference frames and general extreme points after cuts are not supported.</p>
+<p><strong>Custom planes.</strong> A reusable ConstructionPlane retains its translations and rotations, including parameter dependencies. Do not combine it with offset, origin or rotation. Alternatively, specify an explicit origin in owning XYZ coordinates and a fixed rotation tuple in degrees, applied X then Y then Z about that origin. These keywords require a standard plane and zero offset.</p>
+<p>Explicit coordinate systems support sketching, finite extrusion and revolution around a coplanar axis with fixed rotation. Loft and path patterns remain outside this supported scope.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Sketch&#39;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Draw a rectangular plate with two circular holes.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>name</td>
+					<td>str</td>
+					<td>—</td>
+					<td>Sketch</td>
+					<td>User-facing name.</td>
+			</tr>
+			<tr>
+					<td>plane</td>
+					<td><a href="../../../api/geometry/#geometry-plane">Plane</a> | <a href="../../../api/geometry/#geometry-constructionplane">ConstructionPlane</a> | <a href="../../../api/geometry/#geometry-reference">Reference</a> | Face</td>
+					<td>—</td>
+					<td>Plane.XY</td>
+					<td>Standard plane, construction plane, body reference or planar face.</td>
+			</tr>
+			<tr>
+					<td>offset</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>0</td>
+					<td>Signed standard-plane normal displacement.</td>
+			</tr>
+			<tr>
+					<td>origin</td>
+					<td>tuple[Scalar, Scalar, Scalar] | None</td>
+					<td>mm</td>
+					<td>None</td>
+					<td>Explicit XYZ coordinates in the owning coordinate system.</td>
+			</tr>
+			<tr>
+					<td>rotation</td>
+					<td>tuple[float, float, float] | None</td>
+					<td>deg</td>
+					<td>None</td>
+					<td>Fixed XYZ angles about the owning axes.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Sketch. A completed planar sketch.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Face-attached through cut</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Plate sketch</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Explicit oblique sketch frame</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Tilted&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">rotation</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Prism&#34;</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>simulated</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/examples/sketch_plate/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/examples/sketch_plate/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/examples/sketch_plate/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/examples/stub_sketch_plate/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/api-examples/sketch.sketch/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/api-examples/sketch.sketch/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/api-examples/sketch.sketch/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+</ul>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>23 verification obligations</strong> · 23 functional specifications · 0 backend specifications</p>
+<p>Snapshot: <strong>step0163</strong> · Qualification: <strong>passed</strong></p>
+<p>Qualified source: <code>3e434af854b29e33844d47468c124160f933efc9</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.61.0.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Intent</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">7 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skdim-intent">
+    <p>Compare neutral wire data and parameter discovery for line, circular and angular dimensions.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Existing serialization, signed values, source identity and unit roles are preserved.</li>
+</ul>
+<p>Verification ID: <code>VER-SKDIM-INTENT</code></p>
+<p>Verifies: <a href="#spec-skdim-intent"><code>SPEC-SKDIM-INTENT</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L44" target="_blank" rel="noopener">TEST-SKDIM-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_typed_dimensions_keep_expression_and_units</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L116" target="_blank" rel="noopener">TEST-SKDIM-SIGNED</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep[-270]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep[-90]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep[270]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_signed_sweep[90]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L195" target="_blank" rel="noopener">TEST-SKDIM-UNIT-CONFLICT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_shared_length_angle_parameter_refused</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L220" target="_blank" rel="noopener">TEST-SKDIM-OPEN</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_open_line_dimensions</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">16 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skdim-invalid">
+    <p>Construct invalid size, sweep, duplicate and incompatible dimensions.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Invalid authored dimensions are refused before solver execution.</li>
+</ul>
+<p>Verification ID: <code>VER-SKDIM-INVALID</code></p>
+<p>Verifies: <a href="#spec-skdim-invalid"><code>SPEC-SKDIM-INVALID</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L94" target="_blank" rel="noopener">TEST-SKDIM-SIZE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_size[diameter-True]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_size[length-0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_size[length-nan]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_size[radius&ndash;1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_size[radius-inf]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L105" target="_blank" rel="noopener">TEST-SKDIM-SWEEP</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep[-360]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep[0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep[360]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep[361]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep[True]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_invalid_sweep[inf]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L135" target="_blank" rel="noopener">TEST-SKDIM-OPERANDS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch[dimension0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch[dimension1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch[dimension2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_curve_kind_mismatch[dimension3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L152" target="_blank" rel="noopener">TEST-SKDIM-DUPLICATE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_radius_diameter_conflict</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Seeds</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">5 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skdim-seeds">
+    <p>Attempt to use symbolic geometry or malformed source indices as numeric seeds.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>No implicit seed conversion or source selection is accepted.</li>
+</ul>
+<p>Verification ID: <code>VER-SKDIM-SEEDS</code></p>
+<p>Verifies: <a href="#spec-skdim-seeds"><code>SPEC-SKDIM-SEEDS</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L175" target="_blank" rel="noopener">TEST-SKDIM-SEEDS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_symbolic_seed_is_not_discarded</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L247" target="_blank" rel="noopener">TEST-SKDIM-EXPLICIT-SEEDS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection[seeds0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection[seeds1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection[seeds2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_explicit_seed_selection[seeds3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Bind</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">22 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skdim-bind">
+    <p>Bind controlled opaque curve identities and validate typed driving responses.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact observed identities, value, kind and units are required; invalid replies are refused.</li>
+</ul>
+<p>Verification ID: <code>VER-SKDIM-BIND</code></p>
+<p>Verifies: <a href="#spec-skdim-bind"><code>SPEC-SKDIM-BIND</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L75" target="_blank" rel="noopener">TEST-SKDIM-BIND</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_observed_curve_binding</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L118" target="_blank" rel="noopener">TEST-SKDIM-BIND-INVALID</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves[boundaries0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves[boundaries1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves[boundaries2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves[boundaries3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_missing_or_reused_curves[boundaries4]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L146" target="_blank" rel="noopener">TEST-SKDIM-BIND-RESPONSE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change10]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change11]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change12]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change4]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change5]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change6]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change7]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change8]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_bad_driving_reply[change9]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L168" target="_blank" rel="noopener">TEST-SKDIM-DRAW-MODE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_seed_inference_is_disabled_only_when_explicitly_requested</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L202" target="_blank" rel="noopener">TEST-SKDIM-SEED-TOPOLOGY</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_arc_seed_joins_only_observed_authored_endpoints</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L243" target="_blank" rel="noopener">TEST-SKDIM-ARC-ORDER</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_observed_reversed_arc_roles</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Edit</span>
+    <span class="forge-record-owner">integration.backend</span>
+    <span class="forge-status forge-status-ok">8 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skdim-edit">
+    <p>Measure related sketches and a closed extrusion after parameter edits and reopen.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Independent measured geometry, driving parameters, exact identities and solved degrees of freedom agree.</li>
+</ul>
+<p>Verification ID: <code>VER-SKDIM-EDIT</code></p>
+<p>Verifies: <a href="#spec-skdim-edit"><code>SPEC-SKDIM-EDIT</code></a></p>
+<p>Owner: integration.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L40" target="_blank" rel="noopener">TEST-SKDIM-CIRCLE-EDIT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit[center0-diameter]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit[center0-radius]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit[center1-diameter]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit[center1-radius]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L83" target="_blank" rel="noopener">TEST-SKDIM-LINE-EDIT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_line_length_and_heading_edits[start0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_line_length_and_heading_edits[start1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L143" target="_blank" rel="noopener">TEST-SKDIM-ARC-EDIT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_arc_chord_edits[-1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_arc_chord_edits[1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Intent</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skrel-intent">
+    <p>Compare neutral wire data for explicit geometric relationships.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Ordered authored references and the origin are preserved.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREL-INTENT</code></p>
+<p>Verifies: <a href="#spec-skrel-intent"><code>SPEC-SKREL-INTENT</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L266" target="_blank" rel="noopener">TEST-SKREL-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_geometric_constraints_keep_owner_local_intent</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">6 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skrel-invalid">
+    <p>Construct incompatible operands and duplicate relationships.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Invalid geometric relationships are refused before solver execution.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREL-INVALID</code></p>
+<p>Verifies: <a href="#spec-skrel-invalid"><code>SPEC-SKREL-INVALID</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L318" target="_blank" rel="noopener">TEST-SKREL-OPERANDS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch[coincident-operands2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch[equal-operands3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch[horizontal-operands0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch[parallel-operands1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_geometric_operand_mismatch[vertical-operands4]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L335" target="_blank" rel="noopener">TEST-SKREL-DUPLICATE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_reversed_geometric_pair_refused</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Bind</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">10 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skrel-bind">
+    <p>Bind controlled opaque identities and validate constraint responses.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact observed identities and new solved constraint evidence are required.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREL-BIND</code></p>
+<p>Verifies: <a href="#spec-skrel-bind"><code>SPEC-SKREL-BIND</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L291" target="_blank" rel="noopener">TEST-SKREL-BIND</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_binding_uses_observed_references</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L343" target="_blank" rel="noopener">TEST-SKREL-REPLY</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change4]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change5]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change6]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change7]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_geometric_reply_must_prove_new_constraint[change8]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Edit</span>
+    <span class="forge-record-owner">integration.backend</span>
+    <span class="forge-status forge-status-ok">11 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skrel-edit">
+    <p>Measure geometric relationships before and after parameter changes and reopen.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Independent coordinates, sizes, curve identities and solved degrees of freedom agree.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREL-EDIT</code></p>
+<p>Verifies: <a href="#spec-skrel-edit"><code>SPEC-SKREL-EDIT</code></a></p>
+<p>Owner: integration.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L270" target="_blank" rel="noopener">TEST-SKREL-LINES</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_line_relations</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L336" target="_blank" rel="noopener">TEST-SKREL-ROUND</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_circles</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L382" target="_blank" rel="noopener">TEST-SKREL-POINT-ALIGNMENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_point_alignment[horizontal]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_point_alignment[vertical]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L445" target="_blank" rel="noopener">TEST-SKREL-EQUAL-LINES</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_lines</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L498" target="_blank" rel="noopener">TEST-SKREL-ARC-CENTER</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_arc_center_alignment</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L562" target="_blank" rel="noopener">TEST-SKREL-RECTANGLE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_rectangle_extrusion</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L635" target="_blank" rel="noopener">TEST-SKREL-COINCIDENT-CENTERS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_coincident_centers</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L684" target="_blank" rel="noopener">TEST-SKREL-GEOMETRIC-ONLY</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_only_chain</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L732" target="_blank" rel="noopener">TEST-SKREL-CONFLICT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_conflicting_radii_refused</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L759" target="_blank" rel="noopener">TEST-SKREL-POINT-MERGE-REFUSED</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_unqualified_point_merge_refused</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Intent</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skcoord-intent">
+    <p>Compare coordinate wire data and parameter unit discovery.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact original vertex, axis and expression are retained.</li>
+</ul>
+<p>Verification ID: <code>VER-SKCOORD-INTENT</code></p>
+<p>Verifies: <a href="#spec-skcoord-intent"><code>SPEC-SKCOORD-INTENT</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L359" target="_blank" rel="noopener">TEST-SKCOORD-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_independent_point_coordinates</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L479" target="_blank" rel="noopener">TEST-SKCOORD-UNIT-CONFLICT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_coordinate_parameter_cannot_also_drive_angle</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">12 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skcoord-invalid">
+    <p>Construct invalid coordinate values, operands and duplicate axes.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Unsupported coordinate intent is refused before execution.</li>
+</ul>
+<p>Verification ID: <code>VER-SKCOORD-INVALID</code></p>
+<p>Verifies: <a href="#spec-skcoord-invalid"><code>SPEC-SKCOORD-INVALID</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L403" target="_blank" rel="noopener">TEST-SKCOORD-VALUE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values[-1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values[0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values[True]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values[inf]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_unqualified_coordinate_values[nan]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L414" target="_blank" rel="noopener">TEST-SKCOORD-TARGET</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_vertex[axis_x]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_vertex[axis_y]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_vertex[curve]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_vertex[origin]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L424" target="_blank" rel="noopener">TEST-SKCOORD-DUPLICATE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_duplicate_coordinate_axis</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L509" target="_blank" rel="noopener">TEST-SKCOORD-FOREIGN-VERTEX</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_existing_vertex[3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_coordinate_requires_existing_vertex[7]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Bind</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">7 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skcoord-bind">
+    <p>Bind opaque curve members and validate local point observations.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Missing, ambiguous, malformed or wrong-side point evidence is refused.</li>
+</ul>
+<p>Verification ID: <code>VER-SKCOORD-BIND</code></p>
+<p>Verifies: <a href="#spec-skcoord-bind"><code>SPEC-SKCOORD-BIND</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L373" target="_blank" rel="noopener">TEST-SKCOORD-BIND</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_coordinate_command_binding</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L413" target="_blank" rel="noopener">TEST-SKCOORD-SIDE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation[other-p9-at2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation[p9-p9-at0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation[p9-p9-at1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation[p9-p9-at3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_wrong_or_missing_coordinate_observation[p9-p9-at4]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L434" target="_blank" rel="noopener">TEST-SKCOORD-REVERSED-ARC</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_coordinate_binding_uses_authored_arc_endpoint_order</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Edit</span>
+    <span class="forge-record-owner">integration.backend</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skcoord-edit">
+    <p>Measure line coordinates and the closed revolved crown after edits and reopen.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Independent coordinates, dimensions, curve identities and solid volume agree.</li>
+<li>Independent related extrusion and revolution roots retain their separate geometry and parameters through saved edits.</li>
+</ul>
+<p>Verification ID: <code>VER-SKCOORD-EDIT</code></p>
+<p>Verifies: <a href="#spec-skcoord-edit"><code>SPEC-SKCOORD-EDIT</code></a></p>
+<p>Owner: integration.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L792" target="_blank" rel="noopener">TEST-SKCOORD-LINE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_driving_point_coordinates</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L945" target="_blank" rel="noopener">TEST-SKCOORD-CROWN</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_crown_revolve</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L997" target="_blank" rel="noopener">TEST-SKCOORD-CROWN-IMPOSSIBLE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_impossible_crown_is_refused</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L2022" target="_blank" rel="noopener">TEST-SKCOORD-INDEPENDENT-ROOTS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_extrusion_and_revolve_keep_independent_roots</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">5 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skarc-invalid">
+    <p>Construct unsupported arc relationship operands.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Invalid operand roles and disconnected tangent pairs are refused.</li>
+</ul>
+<p>Verification ID: <code>VER-SKARC-INVALID</code></p>
+<p>Verifies: <a href="#spec-skarc-invalid"><code>SPEC-SKARC-INVALID</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L462" target="_blank" rel="noopener">TEST-SKARC-OPERANDS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_arc_relationship_invalid_operands[point_on_curve-operands1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_arc_relationship_invalid_operands[point_on_curve-operands2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_arc_relationship_invalid_operands[tangent-operands0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L534" target="_blank" rel="noopener">TEST-SKARC-NONADJACENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_tangent_requires_adjacent_arc_and_curve[pair0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_tangent_requires_adjacent_arc_and_curve[pair1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Bind</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skarc-bind">
+    <p>Bind arc relationships and compare inspected constraint kind and operand identities.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Point coincidence cannot substitute for point-on-curve.</li>
+<li>The stored point and curve indices resolve to the exact bound identities.</li>
+</ul>
+<p>Verification ID: <code>VER-SKARC-BIND</code></p>
+<p>Verifies: <a href="#spec-skarc-bind"><code>SPEC-SKARC-BIND</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L458" target="_blank" rel="noopener">TEST-SKARC-POINT-CURVE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_point_on_curve_preserves_typed_intent</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L504" target="_blank" rel="noopener">TEST-SKARC-TANGENT-OPERANDS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_tangent_requires_observed_curve_pair</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Edit</span>
+    <span class="forge-record-owner">integration.backend</span>
+    <span class="forge-status forge-status-ok">5 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skarc-edit">
+    <p>Measure connected tangent arcs and point-on-curve geometry after edits.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Shared points, tangent direction, independent dimensions and identities agree.</li>
+</ul>
+<p>Verification ID: <code>VER-SKARC-EDIT</code></p>
+<p>Verifies: <a href="#spec-skarc-edit"><code>SPEC-SKARC-EDIT</code></a></p>
+<p>Owner: integration.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1009" target="_blank" rel="noopener">TEST-SKARC-LINE-TANGENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_connected_line_arc_tangents</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1098" target="_blank" rel="noopener">TEST-SKARC-ARC-TANGENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_connected_opposite_curvature_arcs</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1194" target="_blank" rel="noopener">TEST-SKARC-POINT-ON-CIRCLE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_circle_preserves_separate_centers</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1252" target="_blank" rel="noopener">TEST-SKARC-POINT-ON-LINE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_moving_line</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1331" target="_blank" rel="noopener">TEST-SKARC-POINT-ON-ARC</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_moving_arc</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Intent</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">5 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skpath-intent">
+    <p>Compare open and closed segment validity, references and seed intent.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Original members and terminal vertex remain exact; invalid and unqualified seeds are refused.</li>
+</ul>
+<p>Verification ID: <code>VER-SKPATH-INTENT</code></p>
+<p>Verifies: <a href="#spec-skpath-intent"><code>SPEC-SKPATH-INTENT</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L566" target="_blank" rel="noopener">TEST-SKPATH-RELATED-OPEN</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_related_open_arc_intent</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L596" target="_blank" rel="noopener">TEST-SKPATH-INVALID-ARC</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_open_and_closed_three_point_validity[through0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_open_and_closed_three_point_validity[through1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_open_and_closed_three_point_validity[through2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L612" target="_blank" rel="noopener">TEST-SKPATH-SEED-REJECT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_open_arc_seed_boundaries</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Bind</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skpath-bind">
+    <p>Compare controlled opaque curve binding for mixed open paths.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Only the authored adjacent endpoint is bound, including reversed observed arcs.</li>
+</ul>
+<p>Verification ID: <code>VER-SKPATH-BIND</code></p>
+<p>Verifies: <a href="#spec-skpath-bind"><code>SPEC-SKPATH-BIND</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L536" target="_blank" rel="noopener">TEST-SKPATH-OPEN-BIND</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_open_arc_observed_continuation</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Edit</span>
+    <span class="forge-record-owner">integration.backend</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skpath-edit">
+    <p>Independently measure open line and arc geometry before and after parameter edits and reopen.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact tangent, center, endpoints, dimensions and curve identities agree; no solid is created.</li>
+</ul>
+<p>Verification ID: <code>VER-SKPATH-EDIT</code></p>
+<p>Verifies: <a href="#spec-skpath-edit"><code>SPEC-SKPATH-EDIT</code></a></p>
+<p>Owner: integration.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1406" target="_blank" rel="noopener">TEST-SKPATH-OPEN-EDIT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_open_tangent_arc_edits[-1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_open_tangent_arc_edits[1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Sheet</span>
+    <span class="forge-record-owner">integration.backend</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skpath-sheet">
+    <p>Compare exact contour joints, sheet commands and developed geometry through saved edits.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The roll angles, inner radii, developed dimensions and material volume agree with independent formulas.</li>
+<li>Exact observed curves are used by the sheet feature without an extrusion substitute.</li>
+</ul>
+<p>Verification ID: <code>VER-SKPATH-SHEET</code></p>
+<p>Verifies: <a href="#spec-skpath-sheet"><code>SPEC-SKPATH-SHEET</code></a></p>
+<p>Owner: integration.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1494" target="_blank" rel="noopener">TEST-SKPATH-MAJOR-ROLL</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_major_roll_contour</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Intent</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">3 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skproj-intent">
+    <p>Compare neutral wire data and reject invalid projection roles and sources.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Original source identity, target-local address and parameter discovery agree.</li>
+</ul>
+<p>Verification ID: <code>VER-SKPROJ-INTENT</code></p>
+<p>Verifies: <a href="#spec-skproj-intent"><code>SPEC-SKPROJ-INTENT</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L637" target="_blank" rel="noopener">TEST-SKPROJ-INTENT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_linked_projection_intent_and_parameter_discovery</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L683" target="_blank" rel="noopener">TEST-SKPROJ-INVALID</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_projection_scope_and_reference_roles</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/ir/test_sketch_dimensions.py#L714" target="_blank" rel="noopener">TEST-SKPROJ-SCOPE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_dimensions.py::test_projection_rejects_transformed_source_and_dimension_roles</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Bind</span>
+    <span class="forge-record-owner">Backend unit</span>
+    <span class="forge-status forge-status-ok">2 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skproj-bind">
+    <p>Translate exact earlier roots and inspect controlled linked curve evidence.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Missing, ambiguous, lost, frozen or material projections are refused.</li>
+</ul>
+<p>Verification ID: <code>VER-SKPROJ-BIND</code></p>
+<p>Verifies: <a href="#spec-skproj-bind"><code>SPEC-SKPROJ-BIND</code></a></p>
+<p>Owner: unit.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L598" target="_blank" rel="noopener">TEST-SKPROJ-PLAN</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_projection_requires_exact_earlier_root</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/unit/backend/test_sketch_dimension_binding.py#L620" target="_blank" rel="noopener">TEST-SKPROJ-OBSERVE</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/backend/test_sketch_dimension_binding.py::test_projection_command_and_inspection_are_exact</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Edit</span>
+    <span class="forge-record-owner">integration.backend</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skproj-edit">
+    <p>Measure independent source and target solids and inspect links through edits and reopen.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Exact original curve and linked construction identities remain associated.</li>
+<li>Target center, independent radius and both volumes agree with geometric formulas.</li>
+<li>Two distinct original linked members retain exact constraint operands, construction membership and solved center through independent edits.</li>
+</ul>
+<p>Verification ID: <code>VER-SKPROJ-EDIT</code></p>
+<p>Verifies: <a href="#spec-skproj-edit"><code>SPEC-SKPROJ-EDIT</code></a></p>
+<p>Owner: integration.backend</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1614" target="_blank" rel="noopener">TEST-SKPROJ-EDIT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_associative_projection_edits[circle]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_associative_projection_edits[line]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1768" target="_blank" rel="noopener">TEST-SKPROJ-CONSTRUCTION</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_construction_projection_without_relation</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3e434af854b29e33844d47468c124160f933efc9/tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py#L1834" target="_blank" rel="noopener">TEST-SKPROJ-MULTIPLE-LINKS</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_two_projected_members_drive_one_center</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6b8a1c6d4d914069cee0de8e68e28addd3898aa7/step0163/native-workers/worker-2/tests/backend.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-skdim-intent"><code>SPEC-SKDIM-INTENT</code></a></td>
+					<td>Intent</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skdim-invalid"><code>SPEC-SKDIM-INVALID</code></a></td>
+					<td>Invalid</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skdim-seeds"><code>SPEC-SKDIM-SEEDS</code></a></td>
+					<td>Seeds</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skdim-bind"><code>SPEC-SKDIM-BIND</code></a></td>
+					<td>Bind</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skdim-edit"><code>SPEC-SKDIM-EDIT</code></a></td>
+					<td>Edit</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skrel-intent"><code>SPEC-SKREL-INTENT</code></a></td>
+					<td>Intent</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skrel-invalid"><code>SPEC-SKREL-INVALID</code></a></td>
+					<td>Invalid</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skrel-bind"><code>SPEC-SKREL-BIND</code></a></td>
+					<td>Bind</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skrel-edit"><code>SPEC-SKREL-EDIT</code></a></td>
+					<td>Edit</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skcoord-intent"><code>SPEC-SKCOORD-INTENT</code></a></td>
+					<td>Intent</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skcoord-invalid"><code>SPEC-SKCOORD-INVALID</code></a></td>
+					<td>Invalid</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skcoord-bind"><code>SPEC-SKCOORD-BIND</code></a></td>
+					<td>Bind</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skcoord-edit"><code>SPEC-SKCOORD-EDIT</code></a></td>
+					<td>Edit</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skarc-invalid"><code>SPEC-SKARC-INVALID</code></a></td>
+					<td>Invalid</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skarc-bind"><code>SPEC-SKARC-BIND</code></a></td>
+					<td>Bind</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skarc-edit"><code>SPEC-SKARC-EDIT</code></a></td>
+					<td>Edit</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skpath-intent"><code>SPEC-SKPATH-INTENT</code></a></td>
+					<td>Intent</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skpath-bind"><code>SPEC-SKPATH-BIND</code></a></td>
+					<td>Bind</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skpath-edit"><code>SPEC-SKPATH-EDIT</code></a></td>
+					<td>Edit</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skpath-sheet"><code>SPEC-SKPATH-SHEET</code></a></td>
+					<td>Sheet</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skproj-intent"><code>SPEC-SKPROJ-INTENT</code></a></td>
+					<td>Intent</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skproj-bind"><code>SPEC-SKPROJ-BIND</code></a></td>
+					<td>Bind</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skproj-edit"><code>SPEC-SKPROJ-EDIT</code></a></td>
+					<td>Edit</td>
+					<td>—</td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.cbpf/dev/history/js/main.min.242b7f7c54e85fa407fd319256a2776da69234c4cf27cde3876528992a10e2a9.js" integrity="sha256-JCt/fFToX6QH/TGSVqJ3baaSNMTPJ83jh2UomSoQ4qk="></script>
+
+  </body>
+</html>
