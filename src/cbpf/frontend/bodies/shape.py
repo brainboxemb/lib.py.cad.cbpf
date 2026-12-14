@@ -354,7 +354,10 @@ class Shape:
         support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
         intent = ShapeIR(SplitIR(self._intent, support))
         validate_owner(
-            (*tuple(root.to_ir() for root in remaining if isinstance(root, Shape)), intent)
+            (
+                *tuple(root.to_ir() for root in remaining if isinstance(root, Shape)),
+                intent,
+            )
         )
         (prepared,), scope = prepare_capture((intent,))
         if scope is not None:
@@ -1222,7 +1225,9 @@ class Shape:
         """Reject scalar use of a terminal material collection."""
         if isinstance(self._intent.geometry, SplitIR):
             raise ForgeError(
-                "INVALID_SPLIT", "Split material result is terminal.", "model_definition"
+                "INVALID_SPLIT",
+                "Split material result is terminal.",
+                "model_definition",
             )
         if isinstance(self._intent.geometry, JointCutIR):
             raise ForgeError(
