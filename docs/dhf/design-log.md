@@ -1,4 +1,4 @@
-# Step0162 — Material result architecture (Candidate)
+# Step0162 — Material result architecture (Accepted)
 
 [Change 0431](changes/0431-material-result-architecture.md), #947.
 Consolidate P3a and P3b already integrated through #1028 and #1027.
@@ -14,8 +14,9 @@ Pinned SCPF 0baee90cba948910821673293c2c58b8c58673f5 is unchanged;
 production parity of this nested ordinary pattern is not established.
 No consumer migration. Member identity, arbitrary set operations,
 joint cuts and occurrence-set operations remain outside this step.
-Prior P3a/P3b integration evidence is retained; new numbered-step
-Ready, owner merge, permanent primary and archive are pending.
+Full Ready 49292045898 and permanent primary 49293564272 passed.
+Exact immutable snapshot 024337266d0959adf2b191302dfd76fc8247b95e
+verified. [S162 review](history/reviews/step0162-material-result-architecture.md).
 
 # Step0161 — Ordinary symbolically moved cylinder pattern tool (Accepted)
 
