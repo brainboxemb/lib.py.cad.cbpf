@@ -250,3 +250,47 @@ patterns, including count one, and retains the intended refusal.
 The later dependency/reference tests and independent mixed-primitive
 research must be checked at their own revisions before any scope or
 readiness claim. No automatic merge or milestone publication.
+
+Follow-up b3e1059d passed focused run 49260806161 with 1991 unit,
+479 source integration, seven architecture and all ten selected
+measured cases. The additional tests verify shared material ancestry
+rejection, independent linked occurrences of a definition containing
+joint material intent, and preflight refusal of an external reference
+to a consumed operand. Neutral ownership checks do not count linked
+occurrences as independent material definitions. The SolidCraft
+adapter audits exact incoming shape references alongside the material
+paths; this is an adapter preflight, not a second result ledger.
+
+Independent research #1026 at efb0084e passed run 49260720827:
+one finite cut of a Box and Z-aligned Cylinder with separated circular
+profiles, exact unrelated intersecting Cylinder, saved edits to both
+source dimensions and depth. This gives a basis for removing the
+Box-only/rectangle-only evidence limits from the same adapter lowering,
+without any new neutral type or API. Test the expanded mixed-profile
+candidate before claiming the broader scope.
+
+### Public authoring review (still proposed)
+
+Retain the proposed `cut(targets=(a, b), tool=cutter)` spelling for
+review rather than making it a method of one selected body. The
+existing public subtraction operator is strictly binary and the
+existing Application receiver-chain validation is deliberately not
+used for joint operations. The reviewed implementation should verify
+the actual current root identities, not merely that the objects were
+once owned by the active scope. Reject a reused or already consumed
+root, configured or parameter-edited input, cross-owner input, repeated
+target, and a tool also present in targets before any registration.
+
+Reuse Shape as the result carrier. Construct the neutral intent before
+mutating the authoring scope, then use one atomic registration
+transaction to replace all the selected roots and the tool. A joint
+result has no single body datum or applied receiver spine. The
+frontend must not expose a silently resolved first-body reference;
+unsupported subsequent operations must fail explicitly even if only
+one body currently survives. Keep scalar subtraction, feature
+selection, copy semantics and configuration behavior unchanged.
+Do not place SolidCraft-specific eligibility checks in this public
+function. The adapter reports unsupported realization families.
+
+The public signature and its exact restrictions have not yet been
+approved or implemented. The draft is design evidence only.
