@@ -1711,3 +1711,31 @@ comparison. Preserve source/geometry verification from #1026,
 especially an unchanged intersecting sentinel, partial cut, split,
 complete consumption and saved restoration. No new product change
 or milestone is introduced here.
+
+
+### Pinned production material contract comparison
+
+Production SCPF main at `0baee90cba948910821673293c2c58b8c58673f5`
+was reviewed read-only. Its
+[Shape operators](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/frontend/shape.py)
+and [BooleanShape](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/frontend/operations.py)
+express exactly one target and one tool. The
+[BooleanIR](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/ir/body.py)
+requires typed BodyIR operands; the
+[body normalizer](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/ir/normalizers/body.py)
+retains the single target during attached operation normalization.
+Its [ExtrudeIR](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/ir/operations.py)
+requires one typed target and matching sketch support for attached
+join/cut. The
+[SolidCraft operations lowering](https://github.com/brainboxemb/lib.py.cad.scpf/blob/0baee90cba948910821673293c2c58b8c58673f5/cadlib/src/scpf/backends/solidcraft/operations.py)
+serializes `targets: [name]` for applied extrusion.
+
+Preserve the accepted single-receiver public behavior. Explicit
+independent multi-receiver material authoring would be a CBPF
+extension, not restoration of the reviewed production contract.
+An upstream command accepting multiple target names does not imply
+production frontend support. No change to production source, no
+execution claim about SCPF, and no proposed breaking change to
+existing CBPF scalar methods. This comparison supports the need
+for a reviewed explicit authored participant representation rather
+than an undocumented list overload.
