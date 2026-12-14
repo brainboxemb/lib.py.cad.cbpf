@@ -39,18 +39,6 @@ class ExtrudeCommand(Command):
             raise ValueError("Invalid fixed extrusion targets.")
         return replace(self, targets=targets)
 
-    def _valid_targets(self, targets: tuple[str, ...]) -> bool:
-        return (
-            self.operation == "cut"
-            and self.target is None
-            and self.body_name is None
-            and not self.through_all
-            and self.distance is not None
-            and len(targets) >= 2
-            and all(isinstance(name, str) and name for name in targets)
-            and len(set(targets)) == len(targets)
-        )
-
     def bind_sketch(
         self, identity: int, profiles: tuple[tuple[str, ...], ...]
     ) -> "ExtrudeCommand":
@@ -98,3 +86,15 @@ class ExtrudeCommand(Command):
                 {"curves": list(boundary)} for boundary in self.profiles
             ]
         return {"command": "solid.extrude", "params": params}
+
+    def _valid_targets(self, targets: tuple[str, ...]) -> bool:
+        return (
+            self.operation == "cut"
+            and self.target is None
+            and self.body_name is None
+            and not self.through_all
+            and self.distance is not None
+            and len(targets) >= 2
+            and all(isinstance(name, str) and name for name in targets)
+            and len(set(targets)) == len(targets)
+        )
