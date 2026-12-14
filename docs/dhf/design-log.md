@@ -1,11 +1,16 @@
-# Step0168 — Scale of stable analytic primitives (Candidate)
+# Step0168 — Scale of stable analytic primitives (Accepted)
 
 [Change 0437](changes/0437-primitive-scale.md), #1062.
 Extend the existing exact scalar receiver guard to Box, Cylinder,
 Sphere, Cone and ring Torus with ordered Scale/Move/Rotate histories.
 No public signature, neutral IR or runtime change. Research #1059
-run 49369001357 passed sixteen curved affine cases. Product replay,
-oriented bounds anchors and full qualification pending.
+run 49369001357 passed sixteen curved affine cases, now replayed through
+the neutral adapter. Oriented bounds anchors and public source/example
+coverage also passed. Full Ready 49374178099 and permanent 49375899140:
+2187 unit, 494 integration, 539 tooling, 7 architecture, 844 SolidCraft.
+Accepted DEV 36b60c8d, evidence 4ade6496, exact snapshot d6a720b2.
+[S168 review](history/reviews/step0168-primitive-scale.md).
+Associative point-only pivots remain a separate contract (#1048).
 
 # Step0167 — Ordered scalar Scale and rigid transformation composition (Accepted)
 
