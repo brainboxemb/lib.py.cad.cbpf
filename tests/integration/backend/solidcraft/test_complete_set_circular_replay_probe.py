@@ -166,6 +166,9 @@ def test_complete_set_circular_quantity_replay(
                 ("ny_count", 2),
                 ("outer_count", 3),
                 ("sweep_deg", 360),
+                ("sweep_deg", -180),
+                ("sweep_deg", -360),
+                ("sweep_deg", 360),
             ]
         else:
             if outer_quantity == "count":
