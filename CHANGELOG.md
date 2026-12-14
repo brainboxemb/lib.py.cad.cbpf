@@ -49,6 +49,47 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0162] - 2026-12-14
+
+### Public API and behavior
+
+- **Added:** An ordinary `Shape.circular_pattern(count=..., angle=...)`
+  can repeat the entire original and generated body set of a preceding
+  `Shape.rectangular_pattern(count=..., spacing=...)`. Omit the
+  applied-feature selector.
+
+  ```python
+  from cbpf import Box, Parameter
+
+  nx = Parameter("nx_count", 1)
+  copies = Parameter("outer_count", 3)
+  sweep = Parameter("sweep_deg", 180)
+  seed = Box(6, 6, 6, name="Seed").move(x=60, y=5, z=3)
+  grid = seed.rectangular_pattern(count=(nx, 2), spacing=(14, 16))
+  model = grid.circular_pattern(count=copies, angle=sweep)
+  ```
+
+  The complete set follows saved source counts, pitch and dimensions and
+  the outer count and signed angle. The measured SolidCraft scope is an
+  exclusive unannotated root-owned producer, positive Z, start alignment,
+  without omission or reversal. The existing signatures and existing
+  scalar or applied-feature behavior are unchanged. No migration needed.
+
+### Internal implementation
+
+- **Fixed:** A consumed or partially consumed material result cannot
+  regain ownership merely because a later result uses the same body
+  handle. Material ownership and historical feature identity are
+  tracked separately. Empty material remains distinct from an operation
+  that produces no material result.
+
+### Known limitations
+
+- **Known limitation:** The complete set is not a scalar body even
+  when it contains only one member. Persistent individual-member
+  references, arbitrary set transforms, component-local set repetition
+  and joint cuts are not part of this step.
+
 ## [Step 0161] - 2026-12-13
 
 ### Public API and behavior

@@ -1,3 +1,22 @@
+# Step0162 — Material result architecture (Candidate)
+
+[Change 0431](changes/0431-material-result-architecture.md), #947.
+Consolidate P3a and P3b already integrated through #1028 and #1027.
+The current result index owns each live material handle; historical
+feature identity remains independent. Distinguish empty material from
+no material result. Complete-set repetition binds the exact producer
+feature during SolidCraft realization, not frozen body names or a
+scalar receiver. No new frontend, IR or public signature. Ordinary
+root-owned rectangular-to-circular body pattern composition is
+supported with editable quantities, positive Z, start alignment,
+no omission or reversal and exclusive unannotated producer use.
+Pinned SCPF 0baee90cba948910821673293c2c58b8c58673f5 is unchanged;
+production parity of this nested ordinary pattern is not established.
+No consumer migration. Member identity, arbitrary set operations,
+joint cuts and occurrence-set operations remain outside this step.
+Prior P3a/P3b integration evidence is retained; new numbered-step
+Ready, owner merge, permanent primary and archive are pending.
+
 # Step0161 — Ordinary symbolically moved cylinder pattern tool (Accepted)
 
 [Change 0429](changes/0429-symbolic-pattern-tool.md), #483.

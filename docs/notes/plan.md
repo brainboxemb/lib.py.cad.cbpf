@@ -5,31 +5,37 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active priority — architecture program (maintainer direction 2026-12-13)
+## Active priority — numbered architecture milestones (maintainer direction 2026-12-14)
 
-At 19:34 UTC the maintainer directed a return to the approved general
-architecture program (#947 / #948). S161 is the last accepted source;
-S162 / Change 0430 / draft #1024 is parked, not cancelled or accepted.
-Keep its branch and evidence. Do not mark it Ready, merge it or start
-another primitive-specific extension until the architecture review
-determines its place. Keep ci.yml at step0161 and preserve all archives.
+The maintainer approved the numbered milestone sequence at 12:53 UTC.
+The general architecture program (#947 / #948) remains the modeling
+priority. S161 is the last archived milestone. P3a and P3b have already
+integrated into DEV via #1028 and #1027; close them together as S162
+without rewriting their history or the S161 archive.
 
-Use the updated [composition evidence matrix](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-solidcraft-capability-matrix/docs/notes/research/solidcraft-composition-coverage-s140.md#11-architecture-reconciliation-at-accepted-s161-2026-12-13)
+| Step | Scope | Status |
+| --- | --- | --- |
+| S162 | P3a/P3b — Material Result Architecture | Current checkpoint; full acceptance and exact archive pending |
+| S163 | P3c — Multi-body Material Operations | Approved bounded joint-cut candidate #1031; activate after S162 archive |
+| S164 | P3d — Component and Occurrence Ownership | Planned first reviewed product scope; research only |
+| S165 onward | Remaining architecture work | Allocate in reviewed dependency order |
+
+[Change 0431](../dhf/changes/0431-material-result-architecture.md)
+defines the S162 acceptance sequence. Advance ci.yml only through this
+approved checkpoint. P3c keeps its candidate branch and evidence; do
+not merge or activate it as S163 until S162 permanent acceptance and
+archive are verified. Preserve the earlier cylinder-grid work
+(Change 0430 / #1024) on its branch without an assigned step number.
+It may receive a new number when the general architecture permits it.
+No historical snapshot or tag is rewritten.
+
+Use the [composition evidence matrix](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-solidcraft-capability-matrix/docs/notes/research/solidcraft-composition-coverage-s140.md#11-architecture-reconciliation-at-accepted-s161-2026-12-13)
 and [P3 architecture review](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-solidcraft-capability-matrix/docs/notes/research/p2-result-cardinality-ownership-s145.md#15-s161-architecture-reconciliation-and-next-decision).
-S154 introduced planned result roles; S158–S161 verify bounded material
-tool lowering to one receiver, not general body-set consumption.
-Preserve those accepted contracts and use consumer models as independent
-witnesses, not as the order of the library program.
-
-Next work: review exact result and operand semantics and member identity,
-then one general complete-set operation with measured fixed and editable
-membership. The upstream nested body-pattern witness is a candidate,
-not an approved public contract. Evaluate set transforms, explicit
-multi-target material effects, split/consumed results and occurrence
-ownership in the recorded P3 order. P2 public sketch authoring remains
-open. P4–P6 remain in their approved order. Scope changes and numbered
-implementation require review; research alone does not authorize them.
-No new product step is active.
+Use one numbered product milestone at a time; independent feasibility
+research may continue. P3b member identity and dynamic participation
+remain separate backend gaps. P2 public sketch authoring remains open.
+P4–P6 retain their approved order. Use consumer models as independent
+witnesses rather than the order of the library program.
 
 ## Completed compatibility work — Desktop Hole placement (#963)
 
@@ -334,7 +340,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
 | P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
-| P3 | Result Cardinality and Ownership | S154 planned roles accepted; S158–S161 bounded ordinary tools accepted. Resume general member/result semantics and ownership under #947/#948. S162 parked. |
+| P3 | Result Cardinality and Ownership | S154 planned roles; S158–S161 bounded ordinary tools; S162 closes integrated P3a/P3b. S163 is the approved fixed-participant joint cut; S164 plans reviewed occurrence ownership. Member and dynamic participation gaps remain under #1030/#1032/#1033. |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |
