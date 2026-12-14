@@ -756,6 +756,11 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
         },
+        "backend/solidcraft/commands/scale.py": {
+            "dataclasses",
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.shared.geometry.frame",
+        },
         "backend/solidcraft/commands/split.py": {
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
@@ -1590,6 +1595,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/results.py": {
+            "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.commands.cone",
@@ -1685,6 +1691,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.sketch_projection",
@@ -1978,6 +1985,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/shape.py": {
+            "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",
             "cbpf.ir.configuration",
             "cbpf.backend.solidcraft.commands.cylinder",
