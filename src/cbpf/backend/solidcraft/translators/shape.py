@@ -385,7 +385,12 @@ class ShapeTranslator:
                     roots(obj.objects)
 
         roots(model.objects)
-        if not candidates and not complete_sets and not joint_results and not split_results:
+        if (
+            not candidates
+            and not complete_sets
+            and not joint_results
+            and not split_results
+        ):
             return
         incoming: dict[int, int] = {}
         seen: set[int] = set()
