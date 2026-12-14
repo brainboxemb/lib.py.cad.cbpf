@@ -95,7 +95,8 @@ def test_pattern_template_names_follow_logical_stations(
         assert type(feature) is int and feature >= 0
         assert set(pattern["bodies"]) == {body.name for body in backend.measure()}
         assert (
-            len(pattern["created_bodies"]) == values["nx_count"] * values["ny_count"] - 1
+            len(pattern["created_bodies"])
+            == values["nx_count"] * values["ny_count"] - 1
         )
         verify(backend)
         backend.save(design)
