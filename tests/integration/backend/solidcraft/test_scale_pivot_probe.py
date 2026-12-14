@@ -261,3 +261,126 @@ def test_component_definition_scale_preserves_linked_placements(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+@pytest.mark.parametrize("selection", ["all", "positive", "negative"])
+def test_fixed_split_members_can_be_scaled(
+    selection, native_case, native_session, native_query
+):
+    """Given: A convex stock split into two independently identified halves.
+    When: Scale the selected fixed participants and edit the upstream split.
+    Then: Preserve the selected material identities and exact transformed bounds.
+    """
+    output, command = native_case(f"scale_split_members_{selection}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    stock = ShapeIR(
+        BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 1), name="Sentinel")
+    model = ModelIR((stock, witness))
+    values = {"height_mm": 6, "split_mm": 7, "fx": 1.5, "fy": 0.5, "fz": 2}
+    split = scale = negative = None
+    participants = ()
+
+    def verify(backend):
+        h, x, fx, fy, fz = (
+            values[key] for key in ("height_mm", "split_mm", "fx", "fy", "fz")
+        )
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", negative, "Sentinel"}
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+        sentinel = measured.pop("Sentinel")
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((99, -1, 0))
+        assert sentinel.maximum == pytest.approx((101, 1, 2))
+        for name, lo, hi in (("Stock", x, 20), (negative, 0, x)):
+            sx, sy, sz = (fx, fy, fz) if name in participants else (1, 1, 1)
+            body = measured[name]
+            assert body.closed
+            assert body.minimum == pytest.approx((lo * sx, -4 * sy, 0), abs=1e-5)
+            assert body.maximum == pytest.approx((hi * sx, 4 * sy, h * sz), abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(8 * (hi - lo) * h * sx * sy * sz)
+        for identity, name in ((split, "Partition"), (scale, "Resize")):
+            observed = native_query(backend, "timeline.inspect", {"feature": identity})
+            assert observed["id"] == identity and observed["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        for key in ("split_mm", "fx", "fy", "fz"):
+            native_query(
+                backend,
+                "parameters.add",
+                {
+                    "name": key,
+                    "expression": values[key],
+                    "unit": "mm" if key == "split_mm" else "",
+                },
+            )
+        reply = native_query(
+            backend,
+            "solid.split_body",
+            {
+                "body": "Stock",
+                "plane": {
+                    "normal": [1, 0, 0],
+                    "origin": ["split_mm", 0, 0],
+                },
+                "name": "Partition",
+            },
+        )
+        split = reply["feature"]
+        (negative,) = reply["created_bodies"]
+        assert negative not in {"Stock", "Sentinel"}
+        assert not reply.get("removed_bodies")
+        before = {body.name: body for body in backend.measure()}
+        assert before["Stock"].minimum == pytest.approx((7, -4, 0))
+        assert before[negative].maximum == pytest.approx((7, 4, 6))
+        participants = {
+            "all": ("Stock", negative),
+            "positive": ("Stock",),
+            "negative": (negative,),
+        }[selection]
+        reply = native_query(
+            backend,
+            "solid.scale",
+            {
+                "bodies": list(participants),
+                "origin": [0, 0, 0],
+                "factors": ["fx", "fy", "fz"],
+                "name": "Resize",
+            },
+        )
+        scale = reply["feature"]
+        assert type(split) is int and type(scale) is int and split != scale
+        assert set(reply["changed_bodies"]) == set(participants)
+        assert not reply.get("created_bodies") and not reply.get("removed_bodies")
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("split_mm", 13),
+            ("height_mm", 9),
+            ("fx", 0.75),
+            ("fy", 1.25),
+            ("split_mm", 2),
+            ("fz", 0.5),
+            ("split_mm", 7),
+            ("height_mm", 6),
+            ("fx", 1.5),
+            ("fy", 0.5),
+            ("fz", 2),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
