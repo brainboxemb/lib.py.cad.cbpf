@@ -15,7 +15,9 @@ model = Sphere(radius).scale((factor, 0.5, 1))
 """
 
 
-@pytest.mark.verifies("VER-SHAPE-PRIMITIVE-SCALE-SOURCE", id="TEST-PRIMITIVE-SCALE-SOURCE")
+@pytest.mark.verifies(
+    "VER-SHAPE-PRIMITIVE-SCALE-SOURCE", id="TEST-PRIMITIVE-SCALE-SOURCE"
+)
 def test_primitive_scale_file_memory(tmp_path):
     """Given: A symbolic sphere radius and independent scale factor.
     When: Compile equivalent file and memory sources.
