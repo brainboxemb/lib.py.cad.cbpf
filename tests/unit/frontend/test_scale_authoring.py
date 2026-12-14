@@ -98,7 +98,7 @@ def test_scale_rejects_foreign_or_stale_source():
         assert tuple(roots.values()) == (current,)
 
 
-@pytest.mark.parametrize("action", ["move", "fillet", "center", "reuse"])
+@pytest.mark.parametrize("action", ["at", "fillet", "center", "reuse"])
 @pytest.mark.verifies("VER-SHAPE-SCALE-REJECTION", id="TEST-SCALE-TERMINAL")
 def test_initial_scale_refuses_unverified_continuation(action):
     """Given: A completed scale operation.
@@ -109,8 +109,8 @@ def test_initial_scale_refuses_unverified_continuation(action):
         stock = Box(20, 10, 4)
         result = stock.scale(2)
         with pytest.raises(ForgeError):
-            if action == "move":
-                result.move(x=1)
+            if action == "at":
+                result.at(x=1)
             elif action == "fillet":
                 result.fillet(1)
             elif action == "center":
