@@ -1176,3 +1176,7 @@ remains in its separate probe; recovery is not evidence that the invalid
 intermediate state is a successful split. The initially missed plane and
 touching-plane cases remain unmeasured. The stale-base rejection and the
 classifier-only synchronization run are not counted as geometric evidence.
+
+### S163 Ready checkpoint
+
+Exact-head/current-base Ready [49296490847](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49296490847) passed on `05ce79b892129c40281a16acf645037145de0729` against DEV `25bd21ff2f050168e3eb384bbd6af17e344802b8`. All 2084 unit, 483 source integration, 539 tooling, seven architecture and 772 measured SolidCraft cases passed (266.6 s); API and historical contracts passed. Owner integration requested through #1031. Permanent and archive evidence must follow before S164 product changes.
