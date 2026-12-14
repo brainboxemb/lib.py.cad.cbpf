@@ -30,10 +30,7 @@ binding and its API/specification/verification records; run normal
 Ready acceptance on the exact resulting tree, then follow the existing
 owner-authorized merge and permanent/archive procedure.
 
-Latest observed focused evidence is 49280464146 at `381030b5` (21
-measured cases, 2071 unit, 483 source integration, seven architecture).
-The full draft regression at `e217a0da` is requested in 49280730245.
-Neither result authorizes public export or a milestone change.
+The latest full draft regression [49280730245](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49280730245) at `e217a0da366a24aafa201eb7dde34b0e9ac5666c` passed 2071 unit, 483 source integration, 539 tooling, seven architecture and 771 measured SolidCraft cases (166 + 252 + 166 + 187). The 3871 cases and all API checks are successful draft evidence, not Ready acceptance. Publication and archive were skipped. Neither this result nor the earlier focused evidence authorizes public export or a milestone change.
 
 
 ## Preconditions and measured evidence
@@ -712,3 +709,86 @@ The end-to-end authoring probe is now implemented in the existing Forge integrat
 Focused run [49280464146](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49280464146) at `381030b5` passed 2071 unit, 483 source integration, seven architecture and all 21 selected measured cases, including both new Forge authoring cases. All independent verification/build/pages jobs passed. The root and linked-component cases consume and restore the entire selected material through both depth and target-height changes, preserve an intersecting unselected witness, and retain the original feature and occurrence identities across repeated saved reopen. The compiler's neutral model remains unchanged; exactly one solid.extrude command binds B/A in authored order and no solid.combine fallback is present. This closes the private candidate's end-to-end witness, not public API approval.
 
 Full draft regression requested at `e217a0da`, [49280730245](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49280730245), with all primary layers and the expanded draft inventory. Its result remains separate from the observed focused success. S161 remains the accepted numbered step; S162 is parked.
+
+
+### Public-contract preparation and coverage review after full draft feedback
+
+The exact #1031 head `e217a0da366a24aafa201eb7dde34b0e9ac5666c`
+has completed [49280730245](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49280730245).
+The primary runner reports 337.5 seconds, of which the SolidCraft phase
+accounts for 250.4 seconds. All selected jobs passed, including build,
+verification and pages; publication and archival jobs were skipped. The
+five stated test categories total 3871 cases. This is measured feedback
+on the private candidate, not an accepted numbered step.
+
+Keep the decision limited to a single public function and its terminal
+result contract. For example, a designer can shorten two separate
+bottom-anchored 5 × 5 × 10 mm blocks with one finite extrusion:
+
+```python
+# Proposed public API; not available from the current DEV package.
+from cbpf import Anchor, Box, Parameter, Rectangle2D, Sketch, cut
+
+height = Parameter("height_mm", 10)
+depth = Parameter("depth_mm", 2)
+a = Box(5, 5, height, anchor=Anchor.BOTTOM).move(x=-10)
+b = Box(5, 5, height, anchor=Anchor.BOTTOM).move(x=10)
+
+with Sketch("Cutters") as sketch:
+    Rectangle2D(30, 7)
+
+model = cut(targets=(a, b), tool=sketch.extrude(depth))
+```
+
+For positive valid depth d and height h, the two selected blocks each
+retain 25(h-d) mm³ if d < h; neither retains material when d >= h.
+Increasing h or reducing d can restore the bodies in the saved SolidCraft
+model. The result is not a single body when one happens to survive. No
+claim is made for zero or negative edited cutting depth. When other
+independent shapes are also required, use the existing implicit collection
+route instead of assigning just the joint result to the explicit model root.
+These example semantics are already exercised using the private entry point.
+
+#### Proposed traceability ownership (review only)
+
+Extend the existing shape-composition family rather than create a separate
+specification system or reinterpret `booleans.cut`. The identifiers below
+are proposals and are not yet declared in the executable contract files.
+
+| Proposed requirement or verification | Current evidence / intended owner |
+| --- | --- |
+| SPEC-SHAPE-JOINT-CUT: exact ordered selection, distinct tool and exclusive same-owner material consumption | API `booleans.joint_cut` (function binding); `tests/unit/frontend/test_joint_cut_authoring.py::test_joint_cut_replaces_exact_roots_once`; `test_equal_geometry_keeps_distinct_authored_targets` |
+| VER-SHAPE-JOINT-CUT-REJECTION: reject invalid roots atomically, preserve metadata and terminal result behavior | Separate criteria using the existing invalid-selection, stale-root, cross-owner, metadata, shared-ancestry, capture and rollback tests; `test_joint_result_is_not_a_scalar_operand` |
+| VER-SHAPE-JOINT-CUT-IR: neutral ordered dependencies, no privileged receiver or scalar datum | `tests/unit/backend/test_joint_cut_plan.py::test_joint_cut_has_no_privileged_receiver`; direct invalid-dependency and independent-reuse tests |
+| BKS-SC-SHAPE-JOINT-CUT: one finite extrusion cut with explicit fixed participants and exact owner partition | `test_joint_cut_plan_preserves_exact_order_and_terminal_result`; component-local planning and `tests/unit/backend/test_fixed_participant_contract.py` |
+| VER-SC-SHAPE-JOINT-CUT-SCOPE: refuse unsupported target histories, tool families and downstream scalar use during translation | `test_joint_cut_scope_rejects_unproven_histories`; the planned separate tool refusal matrix below; `test_other_adapter_refuses_neutral_joint_cut` covers the separate MitCAD refusal |
+| VER-SC-SHAPE-JOINT-CUT-REPLAY: measured fixed participation, splitting, consumption, restored material and exact owner identity | `tests/integration/backend/solidcraft/test_adapter_joint_cut_replay.py` and direct fixed-participant controls; retain separate method/criteria for distinct scenarios |
+| VER-SHAPE-JOINT-CUT-AUTHORING: compilation and saved geometry through the public operation | Existing source compiler cases in `tests/integration/source/test_authoring.py` and `tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_authoring_replay`; switch to the approved public binding only after approval |
+
+Canonical destinations after review:
+`api/modeling/booleans/joint_cut.yml`,
+`docs/dhf/specifications/features/shape-composition.yml`,
+`docs/dhf/specifications/backends/solidcraft/shape-composition.yml` and
+`docs/dhf/verification/features/shape-composition.yml`. Use existing
+marker and binding conventions. Do not assign a single narrow VER to
+every case in a mixed matrix. The private tests do not acquire a public
+TEST identity merely by being listed here.
+
+#### Next internal feedback: explicit tool-family refusal controls
+
+The source review found that the existing neutral planning matrix checks
+unsupported target histories and scalar continuation, but does not directly
+pin the separate tool restrictions in `plan_joint_cut`. Add a cheap
+unit-level matrix of otherwise valid neutral operations with a primitive
+tool, shifted or named tool, negative/symmetric/interval extrusion,
+taper, explicit profile selection, non-XY sketch and sketch offset.
+Require a translation refusal before geometry execution and unchanged
+neutral serialization. This only tests the existing private support
+boundary; it does not change it or add any public API. The actual
+measured replay cases and all existing assertions remain unchanged.
+Use the draft static/unit request for this feedback; the full run at
+e217a0da remains evidence for that revision only. A later Ready run
+must execute the complete resulting tree after the public decision.
+
+S161 remains accepted; S162 remains parked. No export, numbered step,
+normative contract, product architecture change or merge is requested.
