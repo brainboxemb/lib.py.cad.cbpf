@@ -8,14 +8,14 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 
 
-@pytest.mark.parametrize("axis", [0, 1, 2])
+@pytest.mark.parametrize("axis", [0, 1, 2, 3, 4])
 @pytest.mark.parametrize("sign", [1, -1])
 @pytest.mark.parametrize("initial_count", [1, 2])
 def test_root_occurrence_row_in_parent_axes(
     axis, sign, initial_count, native_case, native_session, native_query
 ):
     """Given: A rotated first root placement, linked sibling and other definition.
-    When: Repeat in a signed parent axis and edit the saved dimensions and pose.
+    When: Repeat in a signed parent direction and edit saved dimensions and pose.
     Then: Retain the exact source, unrelated placements and measured geometry.
     """
     output, command = native_case(f"root_occurrence_{axis}_{sign}_{initial_count}")
@@ -47,7 +47,14 @@ def test_root_occurrence_row_in_parent_axes(
         "count_n": initial_count,
         "pitch_mm": 15,
     }
-    direction = tuple(sign if i == axis else 0 for i in range(3))
+    directions = (
+        (1, 0, 0),
+        (0, 1, 0),
+        (0, 0, 1),
+        (3 / 5, 4 / 5, 0),
+        (1 / 3, -2 / 3, 2 / 3),
+    )
+    direction = tuple(sign * value for value in directions[axis])
     component = seed = sibling_id = other_component = other_id = feature = None
 
     def inventory(backend):
