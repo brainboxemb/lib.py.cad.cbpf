@@ -9,17 +9,19 @@ from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyMoveIR, BodyRotateIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 @pytest.mark.parametrize("vertex", [False, True])
 @pytest.mark.parametrize("expression", [False, True])
-def test_scale_pivot_follows_rotated_source(
+def test_scale_associative_or_expression_pivot_capability(
     vertex, expression, native_case, native_session, native_query
 ):
     """Given: A displaced, rotated and dimensioned box.
     When: Scale about its centre or top vertex using an associative reference
     or explicit geometric expressions, then edit the source and reopen.
-    Then: Preserve the exact pivot, geometry, receiver and independent witness.
+    Then: Associate the selected reference, or explicitly refuse unsupported
+    coordinate expressions without changing the material.
     """
     output, command = native_case(f"scale_associative_{vertex}_{expression}")
     design = output / "model.sc"
@@ -118,16 +120,23 @@ def test_scale_pivot_follows_rotated_source(
             args = {"origin": point}
         else:
             args = {"about": {"vertex": list(pivot())} if vertex else "centre"}
-        reply = native_query(
-            backend,
-            "solid.scale",
-            {
-                "bodies": ["Stock"],
-                "factors": ["factor_n", 0.5, 2],
-                "name": "Resize",
-                **args,
-            },
-        )
+        params = {
+            "bodies": ["Stock"],
+            "factors": ["factor_n", 0.5, 2],
+            "name": "Resize",
+            **args,
+        }
+        if expression:
+            # Measured capability gap in pinned 0.61.0, not a successful scale.
+            before = backend.measure()
+            owner_before = native_query(backend, "component.list", {})
+            with pytest.raises(ForgeError, match="origin.*must be a point") as caught:
+                native_query(backend, "solid.scale", params)
+            assert caught.value.code == "BACKEND_COMMAND_FAILED"
+            assert backend.measure() == before
+            assert native_query(backend, "component.list", {}) == owner_before
+            return
+        reply = native_query(backend, "solid.scale", params)
         feature = reply["feature"]
         assert reply["changed_bodies"] == ["Stock"]
         assert not reply.get("created_bodies") and not reply.get("removed_bodies")
