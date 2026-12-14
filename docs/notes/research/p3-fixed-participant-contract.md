@@ -891,3 +891,51 @@ response probe [49289966220](https://github.com/brainboxemb/lib.py.cad.cbpf/acti
 at `f8747a40` is separate and retains all three earlier cases.
 These requests are not acceptance evidence until their conclusions
 are observed. No merge, milestone assignment or publication is made.
+
+
+### Numbered architecture milestones — maintainer approval 2026-12-14 12:53 UTC
+
+S161 stays immutable. S162 closes the already-integrated P3a/P3b
+source together, not a reconstruction of two historical checkpoints.
+Change 0431 and Ready PR #1035 record the approved sequence; the
+previous Change 0430 / #1024 candidate remains parked without a reserved
+number. S163 is the approved bounded P3c product candidate #1031,
+activated only after S162 permanent acceptance and exact archive.
+S164 is planned for a reviewed P3d product scope, not implementation
+authorization for every occurrence family. The older step dispositions
+above are historical, superseded by this checkpoint.
+
+Public P3c full draft run
+[49289319877](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49289319877)
+at `42489a1dd1ac14925f92ae0cb23020efcdf2f52d` passed 2084 unit,
+483 source integration, 539 tooling, seven architecture and 772
+measured SolidCraft cases (3885 across these five categories), including
+the exact documented example and measured API evidence. Total 326.1 s.
+All affected module checks passed. This is measured feedback on the
+existing S161-marked candidate; not S163 Ready acceptance.
+The future S163 change record must retain the exact approved scope,
+comparison to pinned SCPF, current SPEC/BKS/VER/TEST bindings, the
+documented example, exact-tree acceptance, current DEV compatibility
+and existing archive procedure. Do not copy research or stale step
+markers into accepted source. No further dependent product edits until
+S162 has been archived.
+
+P3d exact occurrence effect research
+[49289966220](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49289966220)
+at `f8747a403489c3abfbc65bc1455e876bead34d02` passed all three
+complete-set cases (42.2 s). At each initial pattern operation the
+independently observed new IDs exactly match the response, the retained
+placements and component-owned bodies remain unchanged, and the per-
+definition additions equal the independent expected cardinality.
+The initial inner and outer count-one cases still have a real feature
+with no additional placements for that stage. This strengthens the
+adapter-effect oracle without inferring an individual logical source
+from list order.
+
+A separate P3d direct-engine probe at `b892a496` now tests a rotated
+first occurrence with parameter-driven X translation and a fixed
+independent sibling. Both supported source routes (definition and
+exact first root path) must retain a real producer and follow source
+pose, pitch, count and height edits across saved reopening. The
+new probe is not part of product acceptance. Its conclusion must
+be checked before making a capability claim.
