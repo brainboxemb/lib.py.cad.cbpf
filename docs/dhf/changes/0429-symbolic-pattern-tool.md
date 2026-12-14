@@ -80,3 +80,13 @@ The original catalog geometry, six bores and appearance are retained
 at PCB lengths 64 and 68 mm through saved reopening. The catalog source
 itself is unchanged. The candidate is ready for the complete acceptance
 run; no acceptance claim before that and permanent publication.
+
+## Accepted result
+
+Full Ready 49151328672 passed in 246.3 s; owner-merged #1020 to DEV
+106652d11883b132d99e9063027d40291dba501d. Permanent primary
+49151924837 passed in 335.2 s, publishing evidence
+dc517cdc7edb6e5b86020bd50ba5235c0d1f7fd3. Archive tag
+snapshot/step0161 at 4c3f37f4075fdd241a2285955d31d63e252ea568
+has the exact accepted tree f71ad0d907d4721b4507b45a3df5dd8ad37e86d6.
+See the [S161 review](../history/reviews/step0161-symbolic-pattern-tool.md).

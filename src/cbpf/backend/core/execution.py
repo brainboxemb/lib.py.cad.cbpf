@@ -14,8 +14,8 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
 
     def __init__(self) -> None:
         """Start an empty owner-local execution scope."""
-        self._results: list[tuple[BodyHandle, ...]] = []
-        self._live: set[BodyHandle] = set()
+        self._results: list[tuple[BodyHandle, ...] | None] = []
+        self._live: dict[BodyHandle, int] = {}
         self._features: dict[int, FeatureHandle] = {}
 
     @property
@@ -30,7 +30,11 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
         if not 0 <= index < len(self._results):
             raise _invalid("Missing earlier operation result.")
         identities = self._results[index]
-        if len(identities) != 1 or identities[0] not in self._live:
+        if (
+            identities is None
+            or len(identities) != 1
+            or self._live.get(identities[0]) != index
+        ):
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
                 "Operation requires exactly one live operand body.",
@@ -38,29 +42,46 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
             )
         return identities[0]
 
+    def operands(self, index: int) -> tuple[BodyHandle, ...]:
+        """Resolve the complete ordered, nonempty live result of an operation."""
+        if not 0 <= index < len(self._results):
+            raise _invalid("Missing earlier operation result.")
+        identities = self._results[index]
+        if not identities or any(
+            self._live.get(handle) != index for handle in identities
+        ):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Operation requires the complete live operand set.",
+                "backend_execution",
+            )
+        return identities
+
     def record(
         self,
-        identities: tuple[BodyHandle, ...],
+        identities: tuple[BodyHandle, ...] | None,
         *,
         consumed: tuple[BodyHandle, ...] = (),
         feature: FeatureHandle | None = None,
     ) -> None:
-        """Commit validated body and optional feature identities together."""
-        removed, observed = set(consumed), set(identities)
+        """Commit a material result or no-result operation and optional feature."""
+        members = identities if identities is not None else ()
+        removed, observed = set(consumed), set(members)
         if (
             len(removed) != len(consumed)
-            or not removed <= self._live
-            or len(observed) != len(identities)
+            or not removed <= self._live.keys()
+            or len(observed) != len(members)
             or None in observed
-            or observed.intersection(self._live - removed)
+            or observed.intersection(self._live.keys() - removed)
         ):
             raise _invalid("Inconsistent observed body identities.")
         index = len(self._results)
         if feature is not None and index in self._features:
             raise _invalid("Invalid named feature identity.")
         # All body and feature validation precedes any ledger mutation.
-        self._live.difference_update(removed)
-        self._live.update(observed)
+        for handle in removed:
+            del self._live[handle]
+        self._live.update((handle, index) for handle in observed)
         self._results.append(identities)
         if feature is not None:
             self._features[index] = feature
@@ -81,10 +102,19 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
         """Require the planned roots to account for every surviving body."""
         if any(not 0 <= root < len(self._results) for root in roots):
             raise _invalid("Missing model root result.")
-        result = tuple(handle for root in roots for handle in self._results[root])
-        if len(result) != len(set(result)) or self._live != set(result):
+        if len(roots) != len(set(roots)):
+            raise _invalid("Duplicate model root result.")
+        result: list[BodyHandle] = []
+        for root in roots:
+            identities = self._results[root]
+            if identities is None or any(
+                self._live.get(handle) != root for handle in identities
+            ):
+                raise _invalid("Model root is not a current material result.")
+            result.extend(identities)
+        if self._live.keys() != set(result):
             raise _invalid("Unexpected surviving model results.")
-        return result
+        return tuple(result)
 
 
 def _invalid(message: str) -> ForgeError:

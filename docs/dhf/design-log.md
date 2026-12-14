@@ -1,4 +1,23 @@
-# Step0161 — Ordinary symbolically moved cylinder pattern tool (Draft)
+# Step0162 — Material result architecture (Candidate)
+
+[Change 0431](changes/0431-material-result-architecture.md), #947.
+Consolidate P3a and P3b already integrated through #1028 and #1027.
+The current result index owns each live material handle; historical
+feature identity remains independent. Distinguish empty material from
+no material result. Complete-set repetition binds the exact producer
+feature during SolidCraft realization, not frozen body names or a
+scalar receiver. No new frontend, IR or public signature. Ordinary
+root-owned rectangular-to-circular body pattern composition is
+supported with editable quantities, positive Z, start alignment,
+no omission or reversal and exclusive unannotated producer use.
+Pinned SCPF 0baee90cba948910821673293c2c58b8c58673f5 is unchanged;
+production parity of this nested ordinary pattern is not established.
+No consumer migration. Member identity, arbitrary set operations,
+joint cuts and occurrence-set operations remain outside this step.
+Prior P3a/P3b integration evidence is retained; new numbered-step
+Ready, owner merge, permanent primary and archive are pending.
+
+# Step0161 — Ordinary symbolically moved cylinder pattern tool (Accepted)
 
 [Change 0429](changes/0429-symbolic-pattern-tool.md), #483.
 S160 permanent, Extended and exact archive verified. Reuse its structural
@@ -7,7 +26,9 @@ ownership and feature binding. Keep exact authored Boolean and pattern,
 default XY start grid, join or cut, no reversal or omission. Pinned SCPF
 bd9f4a4749c72be115eec78637ebf75667770cb1 does not establish this ordinary
 patterned operand contract. No signature, neutral IR, runtime or production
-changes. Source, measured geometry, full Ready, permanent and archive pending.
+changes. Full Ready 49151328672 and permanent 49151924837 passed;
+immutable snapshot 4c3f37f4075fdd241a2285955d31d63e252ea568 matches the
+accepted tree. [S161 review](history/reviews/step0161-symbolic-pattern-tool.md).
 
 # Step0160 — Symbolically moved cylinder join repeat (Accepted)
 
