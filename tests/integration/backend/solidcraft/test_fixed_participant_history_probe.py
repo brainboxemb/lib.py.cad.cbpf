@@ -5,9 +5,17 @@ import pytest
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 
 
-@pytest.mark.parametrize("split", [False, True])
+@pytest.mark.parametrize(
+    ("split", "selection_field"),
+    [
+        (True, "targets"),
+        (False, "targets"),
+        (False, "participants"),
+        (True, "participants"),
+    ],
+)
 def test_fixed_participants_after_upstream_cardinality_change(
-    split, native_case, native_session, native_query
+    split, selection_field, native_case, native_session, native_query
 ):
     """Given: Two selected roots and an earlier editable cut on the first.
     When: Apply a second cut and let the earlier result disappear or split.
@@ -16,7 +24,7 @@ def test_fixed_participants_after_upstream_cardinality_change(
     This is a feasibility oracle, not accepted public behavior. Preserve a
     failure if explicit target names cannot follow a changing result.
     """
-    output, command = native_case(f"fixed_participant_history_{split}")
+    output, command = native_case(f"fixed_participant_history_{selection_field}_{split}")
     design = output / "model.sc"
     roots = tuple(
         ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
@@ -100,7 +108,7 @@ def test_fixed_participants_after_upstream_cardinality_change(
                 "profiles": "all",
                 "distance": 10,
                 "operation": "cut",
-                "targets": ["A", "B"],
+                selection_field: ["A", "B"],
             },
         )
         assert set(second["bodies"]) == {"A", "B", "Sentinel"}
