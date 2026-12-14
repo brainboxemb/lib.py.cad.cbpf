@@ -4,16 +4,27 @@ from __future__ import annotations
 
 import math
 from dataclasses import replace
+from typing import Any
 
-from cbpf.backend import ComponentResult, Design, OccurrenceResult, PlacementResult
+from cbpf.backend import (
+    ComponentResult,
+    Design,
+    OccurrencePatternResult,
+    OccurrenceResult,
+    PlacementResult,
+)
 from cbpf.backend.core.assembly import AssemblyPlan, plan_assembly
-from cbpf.backend.solidcraft.assembly_ownership import verify_assembly_ownership
+from cbpf.backend.solidcraft.assembly_ownership import (
+    validate_occurrence_pattern_transition,
+    verify_assembly_ownership,
+)
 from cbpf.backend.solidcraft.commands.component import (
     ActivateComponentCommand,
     CopyOccurrenceCommand,
     CreateComponentCommand,
     PlaceOccurrenceCommand,
 )
+from cbpf.backend.solidcraft.commands.pattern import OccurrencePatternCommand
 from cbpf.backend.solidcraft.executors.context import (
     ExecutionContext,
     invalid_response,
@@ -23,11 +34,18 @@ from cbpf.backend.solidcraft.executors.solid import SolidExecutor
 from cbpf.backend.solidcraft.joints import realize_joint
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
-from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR, OccurrencePatternIR, PlacementIR
+from cbpf.ir.component import (
+    ComponentIR,
+    JointIR,
+    OccurrenceIR,
+    OccurrencePatternIR,
+    PlacementIR,
+)
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.pose import Matrix4, Pose
+from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import ShapeIR
 from cbpf.ir.sketch import ProfileIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -74,6 +92,7 @@ class AssemblyExecutor:
         components: list[ComponentResult] = []
         occurrences: list[OccurrenceResult] = []
         placements: list[PlacementResult] = []
+        patterns: list[OccurrencePatternResult] = []
         # Validate all solid plans before making any native edit.
         groups: list[
             tuple[
@@ -221,6 +240,29 @@ class AssemblyExecutor:
                     else part
                     for part in components
                 ]
+            for intent in plan.patterns:
+                source_component, source_occurrence = native_instances[id(intent.action.source)]
+                before = self._assembly_snapshot()
+                verify_assembly_ownership(before, components, occurrences)
+                command = OccurrencePatternCommand(
+                    source_occurrence,
+                    native_scalar(intent.action.count, ""),
+                    native_scalar(intent.action.spacing),
+                    intent.action.direction,
+                )
+                response = self._context.execute(command)
+                after = self._assembly_snapshot()
+                pattern = validate_occurrence_pattern_transition(
+                    before,
+                    after,
+                    response,
+                    component=source_component,
+                    source=source_occurrence,
+                    count=int(scalar_value(intent.action.count)),
+                )
+                patterns.append(pattern)
+                verify_assembly_ownership(after, components, occurrences, tuple(patterns))
+                features.append(pattern.feature)
         if root:
             self.instances = native_instances
         return Design(
@@ -233,6 +275,7 @@ class AssemblyExecutor:
             tuple(components),
             tuple(occurrences),
             tuple(placements),
+            tuple(patterns),
         )
 
     def validate_plans(
@@ -247,7 +290,9 @@ class AssemblyExecutor:
             self._shape_translator.validate_pattern_tool_uses(model)
             if model.configuration is not None:
                 switches = model.configuration.switches
-            for joint in plan_assembly(model.objects).joints:
+            plan = plan_assembly(model.objects)
+            self._validate_occurrence_patterns(model, plan)
+            for joint in plan.joints:
                 if resolve_parameters(
                     (joint.parent_pose.position, joint.child_pose.position)
                 ):
@@ -256,12 +301,6 @@ class AssemblyExecutor:
                         "Joint endpoints require fixed pre-joint placement.",
                         "backend_translation",
                     )
-        if any(isinstance(obj, OccurrencePatternIR) for obj in model.objects):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Occurrence pattern execution is not yet implemented.",
-                "backend_translation",
-            )
         roots: list[ShapeIR | SketchIR | ProfileIR] = []
         groups: list[ModelIR] = []
         placed: set[int] = set()
@@ -303,6 +342,33 @@ class AssemblyExecutor:
         self._shape_translator.validate_copy_groups(groups)
         for group in groups:
             self._shape_translator.plan_model(group, owner=owner, switches=switches)
+
+    def _validate_occurrence_patterns(self, model: ModelIR, plan: AssemblyPlan) -> None:
+        """Preflight the bounded exact first-root producer before any edits."""
+        if not plan.patterns:
+            return
+        if (
+            len(plan.patterns) != 1
+            or plan.patterns[0].owner is not None
+            or not isinstance(plan.patterns[0].action.source, ComponentIR)
+            or plan.joints
+            or any(
+                item.action is not None and item.action.relative is not None
+                for item in plan.placements
+            )
+            or model.configuration is not None
+            or model.parameter_edits
+            or model.exploded_views
+            or model.drawings
+        ):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                "Occurrence pattern requires one terminal first-root source without joints, relative placement, or presentation actions.",
+                "backend_translation",
+            )
+        pattern = plan.patterns[0].action
+        native_scalar(pattern.count, "")
+        native_scalar(pattern.spacing)
 
     def _realize_assembly_copies(
         self,
@@ -387,9 +453,12 @@ class AssemblyExecutor:
         components: list[ComponentResult],
         copies: list[OccurrenceResult],
     ) -> None:
-        snapshot = native_payload(
+        verify_assembly_ownership(self._assembly_snapshot(), components, copies)
+
+    def _assembly_snapshot(self) -> dict[str, Any]:
+        """Observe the component tree independently of mutation replies."""
+        return native_payload(
             self._context.session.call(
                 "execute", {"command": "component.list", "params": {}}
             )
         )
-        verify_assembly_ownership(snapshot, components, copies)

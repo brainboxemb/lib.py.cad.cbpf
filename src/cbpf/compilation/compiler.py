@@ -95,12 +95,16 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         raise invalid_exploded("Select the final view-bearing assembly as model.")
     views = selected._exploded_views if isinstance(selected, Assembly) else ()
     active = selected._active_exploded_view if isinstance(selected, Assembly) else None
-    patterns = tuple(obj.to_ir() for obj in roots.values() if isinstance(obj, OccurrencePattern))
+    patterns = tuple(
+        obj.to_ir() for obj in roots.values() if isinstance(obj, OccurrencePattern)
+    )
     if patterns:
         ordered = tuple(
             obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
             for obj in roots.values()
-            if isinstance(obj, (Component, Occurrence, OccurrencePattern, PlacementIR, JointIR))
+            if isinstance(
+                obj, (Component, Occurrence, OccurrencePattern, PlacementIR, JointIR)
+            )
         )
         validate_owner(ordered)
     if "model" not in namespace and roots:
@@ -153,14 +157,34 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     if isinstance(model, OccurrencePattern):
         if roots.get(id(model)) is not model:
             raise ForgeError(
-                "INVALID_OCCURRENCE_PATTERN", "Select a current pattern root.", "model_load"
+                "INVALID_OCCURRENCE_PATTERN",
+                "Select a current pattern root.",
+                "model_load",
             )
         intent = model.to_ir()
+        if any(
+            isinstance(obj, JointIR)
+            and (obj.parent is intent.source or obj.child is intent.source)
+            for obj in roots.values()
+        ):
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "An attached occurrence cannot be a terminal pattern source.",
+                "model_load",
+            )
         actions = tuple(
-            obj for obj in roots.values()
+            obj
+            for obj in roots.values()
             if isinstance(obj, PlacementIR) and obj.target is intent.source
         )
-        result = ModelIR((intent.source, *actions, intent))
+        sources = tuple(
+            obj
+            for obj in roots.values()
+            if isinstance(obj, Component) and obj.to_ir() is intent.source
+        )
+        result = ModelIR(
+            (intent.source, *actions, intent), drawings=_drawings(sources)
+        )
         _validate_edit_scope(result, loaded)
         if logger is not None:
             loaded.report_parameters(result, logger)

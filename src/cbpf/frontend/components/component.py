@@ -465,8 +465,11 @@ class Component:
                 "model_definition",
             )
         require_copy_source(self)
+        assert self._intent is not None
         intent = OccurrencePatternIR(
-            self.to_ir(), dimension_value(count), dimension_value(spacing),
+            self._intent,
+            dimension_value(count),
+            dimension_value(spacing),
             direction.unit_vector(),
         )
         roots = active_owner_roots()
@@ -482,6 +485,7 @@ class Component:
             )
         validate_owner((*prefix, intent))
         result = OccurrencePattern(intent)
+        self._sealed = True
         register(result)
         return result
 

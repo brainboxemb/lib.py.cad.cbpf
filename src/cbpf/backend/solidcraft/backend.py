@@ -37,7 +37,13 @@ from cbpf.backend.solidcraft.results import result_bodies
 from cbpf.backend.solidcraft.session import SolidCraftSession
 from cbpf.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from cbpf.backend.solidcraft.translators.datum import plan_extrusion_datum
-from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR, OccurrencePatternIR, PlacementIR
+from cbpf.ir.component import (
+    ComponentIR,
+    JointIR,
+    OccurrenceIR,
+    OccurrencePatternIR,
+    PlacementIR,
+)
 from cbpf.ir.model import ModelIR
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.shape import Face, Reference

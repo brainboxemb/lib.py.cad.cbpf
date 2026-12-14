@@ -9,6 +9,7 @@ from cbpf.backend.core.contracts import (
     DrawingResult,
     ExecutionResult,
     ExportSource,
+    OccurrencePatternResult,
     OccurrenceResult,
     PlacementResult,
 )
@@ -22,6 +23,7 @@ __all__ = [
     "DrawingResult",
     "ExecutionResult",
     "ExportSource",
+    "OccurrencePatternResult",
     "OccurrenceResult",
     "PlacementResult",
 ]

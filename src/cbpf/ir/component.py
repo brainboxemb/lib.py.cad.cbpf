@@ -23,7 +23,10 @@ class ComponentIR:
     """A local solid definition with one implicit identity occurrence."""
 
     name: str
-    objects: tuple[ShapeIR | ComponentIR | OccurrenceIR | OccurrencePatternIR | PlacementIR | JointIR, ...]
+    objects: tuple[
+        ShapeIR | ComponentIR | OccurrenceIR | OccurrencePatternIR | PlacementIR | JointIR,
+        ...,
+    ]
     occurrence_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
@@ -42,7 +45,10 @@ class ComponentIR:
             self, "occurrence_name", occurrence_label(self.occurrence_name)
         )
         if not self.objects or not all(
-            isinstance(obj, (ShapeIR, ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR))
+            isinstance(
+                obj,
+                (ShapeIR, ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR),
+            )
             for obj in self.objects
         ):
             raise ForgeError(
@@ -54,7 +60,10 @@ class ComponentIR:
         if type(self.assembly) is not bool or (
             self.assembly
             and not all(
-                isinstance(obj, (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR))
+                isinstance(
+                    obj,
+                    (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR),
+                )
                 for obj in self.objects
             )
         ):
@@ -151,7 +160,9 @@ class OccurrencePatternIR:
         count = positive_scalar_dimension(self.count, "count")
         number = float(scalar_value(count))
         if not number.is_integer() or number > 500:
-            raise _invalid_occurrence_pattern("Count must be an integer from 1 to 500.")
+            raise _invalid_occurrence_pattern(
+                "Count must be an integer from 1 to 500."
+            )
         spacing = positive_scalar_dimension(self.spacing, "spacing")
         if not isinstance(self.direction, tuple) or len(self.direction) != 3:
             raise _invalid_occurrence_pattern("Expected a finite XYZ direction.")
@@ -393,7 +404,14 @@ class JointIR:
 
 
 OwnerObject = (
-    ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceIR | OccurrencePatternIR | PlacementIR | JointIR
+    ShapeIR
+    | SketchIR
+    | ProfileIR
+    | ComponentIR
+    | OccurrenceIR
+    | OccurrencePatternIR
+    | PlacementIR
+    | JointIR
 )
 
 
@@ -450,12 +468,18 @@ def validate_owner(
         if isinstance(obj, OccurrencePatternIR):
             source = id(obj.source)
             if source not in seen or source in patterned:
-                raise _invalid_occurrence_pattern("Pattern requires an earlier distinct source in the same owner.")
+                raise _invalid_occurrence_pattern(
+                    "Pattern requires an earlier distinct source in the same owner."
+                )
             patterned.add(source)
         if isinstance(obj, PlacementIR) and id(obj.target) in patterned:
-            raise _invalid_occurrence_pattern("Place the source before its terminal pattern.")
+            raise _invalid_occurrence_pattern(
+                "Place the source before its terminal pattern."
+            )
         if isinstance(obj, OccurrenceIR) and id(obj.source) in patterned:
-            raise _invalid_occurrence_pattern("Copy the source before its terminal pattern.")
+            raise _invalid_occurrence_pattern(
+                "Copy the source before its terminal pattern."
+            )
         if isinstance(obj, JointIR):
             endpoints = {id(obj.parent), id(obj.child)}
             if (
