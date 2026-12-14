@@ -1212,3 +1212,24 @@ its DEV tree equals the Ready candidate tree
 [49297727975](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49297727975) was
 requested by the owner merge route. No S164 product changes before
 permanent acceptance and exact archive.
+
+### CNC relief measured first feasibility
+
+Independent draft #1038 on the integrated S163 tree, not product
+implementation: [49298387085](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49298387085)
+at `c204eadd2bb8c80c5ea7caee14d9742b4d00069b` passed four measured
+SolidCraft cases (4.77 s backend, 49.0 s primary), 2084 unit, seven
+architecture and API/static checks. The first format-only failure
+49298161732 was corrected without changing any geometry oracle.
+For a 40 x 30 x 10 plate with a 20 x 14 blind pocket depth 6, all four
+styles/selections passed: normal on four selected edges, normal on the
+floor, minimal on the floor with gap 0.2, and T-bone on the floor with
+longer-wall selection. The independent analytic volume, closed bounds,
+unchanged separate witness, exactly four relieved corners and initial
+changed-body inventory agree. Symbolic diameter edits 3→4.5→3 and
+pocket width edits 20→24→20 retain the same saved feature and restore
+the expected measured geometry through reopening. No public CBPF API,
+through-slot/open-groove case, independently measured floor section,
+shorter-wall orientation, mirrored owner case or NRK R1 blend parity
+is claimed. #1034 remains the owning feature request; maintain the
+numbered architecture order.
