@@ -1447,3 +1447,37 @@ retained all 4800 mm³. This is evidence against unintended removal
 below the floor for those cases. It does not establish a public API,
 mirrored owner behavior, R1 tangent blends or T-bone side orientation
 parity with the consumer geometry.
+
+
+### Dynamic scale boundary
+
+The pinned SolidCraft scale handler in
+[features.rs:8775 onward](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features.rs#L8775-L8818)
+requires a nonempty explicit body-name list; it stores that list
+in the Scale feature. The feature has no producer-set selector.
+The origin or associative centre/reference describes the pivot,
+not dynamic participant membership.
+
+Research #1036 [49303159764](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49303159764)
+at `0a8a60aa5d4e79983ec711d74aa4d107b0e9e423` confirms the boundary.
+Two initially selected 6 x 4 x 2 mm patterned bodies scale correctly
+by two about the fixed origin, to closed 384 mm³ bodies. On saved
+count 2→4, only the original two scale; the two new bodies retain
+48 mm³ and their unscaled positions, without an edit error.
+Count 4→1 reports unknown body Seed (2) in Resize. Count 1→3
+again scales only the two originally named bodies. Count 3→2
+restores the original expected geometry. Unrelated material is
+unchanged and valid intermediate states reopen with the same
+geometry. The intended complete-set assertion deliberately fails
+and is preserved; do not lower arbitrary complete-set Scale to a
+frozen list of initial names. Stable fixed-participant uniform
+and anisotropic Scale evidence remains valid.
+
+The preceding focused runs 49302451022 and 49302708976 were
+respectively a format-only failure and an erroneous independent
+volume expectation (192 instead of 6*4*2*2^3 = 384 mm³). Both were
+corrected before interpreting the actual engine failure; neither
+is evidence of a backend defect. No geometric tolerance relaxed.
+This is the same general dynamic-participation problem as #1032
+but a distinct transform operation. No public Scale implementation
+or numbered-step change is authorized by this probe.
