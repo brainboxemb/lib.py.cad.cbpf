@@ -2323,3 +2323,16 @@ selection of distinct authored results must remain separate from
 a demand for all dynamically generated members of a producer;
 neither is a stable individual member selector. No new public
 syntax is chosen here, and no P3c product change has been made.
+
+
+## 28. P3b integrated; fixed participant boundary (2026-12-14)
+
+P3b #1027 merged via owner-authorized Forge policy at ec81f71f.
+Ready 49252473195 and permanent 49253899688 plus Extended
+49254240575 passed. The integrated tree equals the tested candidate.
+The next P3c research candidate and required review are recorded in
+[Fixed participant material operation](p3-fixed-participant-contract.md).
+The upstream-history counterexamples in #1026 distinguish stable fixed
+participants from complete result membership. The research-only #1031
+prototype is not a new public contract or an accepted implementation.
+S161 remains accepted; S162 parked.

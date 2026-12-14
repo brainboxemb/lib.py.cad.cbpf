@@ -1,0 +1,161 @@
+# P3c — Fixed participant material operation
+
+Design candidate, 2026-12-14. Part of #947 / #948. Do not treat this
+document or research PR #1031 as an accepted public contract.
+
+## Preconditions and measured evidence
+
+P3a and the first P3b complete-set operation are integrated on DEV.
+P3b Ready run 49252473195 passed 1904 unit, 479 source integration,
+539 tooling, seven architecture and 750 measured SolidCraft cases.
+Forge policy integrated #1027 at ec81f71fc94a7998fdce9af3d3a139b9982b929e.
+The integrated tree matches the tested candidate; permanent primary
+49253899688 and Extended 49254240575 passed. S161 remains the accepted
+numbered step and S162 stays parked.
+
+The prior direct SolidCraft witnesses establish one finite explicit
+multi-target extrusion cut on independently authored bodies. The joint
+result can retain unchanged selected bodies, split or consume selected
+material, or become empty. The unselected intersecting sentinel must
+remain unchanged. Explicit selection is independent of initial contact.
+
+The new upstream-history probe in #1026 establishes a necessary boundary.
+Initially A and B are selected scalar bodies. A prior parameter-driven
+cut on A can remove or split it. A second cut explicitly selects A and B,
+with an independent intersecting sentinel.
+
+| Saved edit | Direct-engine evidence | Consequence |
+| --- | --- | --- |
+| Earlier cut consumes A | 49254430167: targets reports unknown body A | Fixed body-name selection cannot follow an absent authored result |
+| Earlier cut splits A | 49255257831: a split member retains 100 mm³ instead of the expected 80 mm³ | Fixed names do not select all current members of the earlier result |
+| Earlier cut consumes A using participants | 49255824498: same unknown body A error | Changing the selection field is not a solution |
+
+All failing geometry assertions remain on the research branch. Do not
+reinterpret a replay error as success or reconstruct the feature after
+each parameter edit. The distinction between fixed authored roots,
+complete current membership and one persistent logical member is essential.
+
+## Operand demands
+
+| Demand | Authored meaning | Execution requirement |
+| --- | --- | --- |
+| Scalar | One current material body | Resolve exactly one current handle |
+| Complete set | All current members of one producer | Preserve complete ordered membership and producer replay |
+| Fixed scalar participants | Ordered distinct authored scalar results | Resolve each current singleton in its own owner; prove stable membership for the supported saved history |
+| Logical member | One semantic member of a producer | Requires persistent selection across membership edits; #1030 |
+| No material operand | Independent creation or history-only operation | No implicit material target |
+
+A result observed to contain one body is not necessarily a scalar result.
+A valid empty material result is distinct from an operation without a
+material result. Neither becomes an eligible nonempty operand by using
+an earlier body name. Component and occurrence identities have their
+own lifetime.
+
+The shared BodyExecution ledger owns current material result indices and
+opaque observed handles; it does not own CAD capability or replay
+eligibility. No second ownership registry is needed. The adapter owns
+the mapping to supported operations and the validation of their effects.
+
+## Proposed first authored operation
+
+Recommend a single explicit joint cut, rather than a privileged primary
+receiver with additional targets, a Python loop of scalar cuts, or a new
+general-purpose public group hierarchy. One possible spelling for review:
+
+```python
+# Proposed syntax, not implemented.
+from cbpf import Box, Sketch, Rectangle2D, cut
+
+left = Box(5, 5, 10).move(x=-10)
+right = Box(5, 5, 10).move(x=10)
+
+with Sketch("Cutters") as sketch:
+    Rectangle2D(30, 2)
+
+tool = sketch.extrude(3)
+model = cut(targets=(left, right), tool=tool)
+```
+
+The syntax is a review proposal only. The first neutral operation needs
+an ordered tuple of exact authored receiver results and one tool. It
+creates one joint material result, not a tuple of unrelated application
+steps. Reuse Shape and ShapeIR as the existing carriers of result intent,
+including ordinary body sets, unless review identifies a reason not to.
+Do not invent a scalar lineage receiver. Keep receiver_history and its
+existing scalar feature selectors separate from material dependency
+traversal; a joint result is a boundary for those selectors.
+
+Frontend preflight must check distinct exact identities, same owner,
+current roots, tool ownership, and existing configuration restrictions
+before changing the authoring scope. Consume all selected roots and the
+tool in one existing atomic_registration/register operation. The same
+exclusive dependency rule must be checked for direct neutral IR;
+Python authoring scope cannot be the only validation boundary.
+
+The first SolidCraft realization should be deliberately limited to
+independent stable scalar roots and a finite principal-plane sketch
+extrusion tool with explicit selected profiles. Supported initial source
+families and edits require measured evidence. A dynamic pattern, a
+cardinality-changing prior material history, a member selector, a
+face-attached or through-all tool, component-local participation, and a
+named or suppressed joint result are outside this first contract.
+These are adapter support limits, not engine-specific IR fields.
+
+## Implementation boundary
+
+Research #1031 introduces only a candidate fixed scalar resolution
+method in the existing generic ledger, an explicit fixed target binding
+on the existing ExtrudeCommand, and one pure exact-effect validation
+path in existing results.py. It is not connected to the public frontend,
+neutral IR planner or production executor. Do not merge this unused
+prototype as production support.
+
+For the actual caller, review typed plan demand separately from result
+role and observed cardinality. A minimal fixed-target index tuple on the
+existing plan can be considered alongside its scalar target/tool and
+complete-set demand; require exclusive modes and validate dependencies
+before command execution. Do not introduce a parallel execution path or
+duplicate the ledger. Lower the supported tool directly to one extrusion
+cut; do not realize temporary tool bodies or silently choose the first
+target. Bind observed target names only inside the SolidCraft adapter.
+
+For selected ordered handles P, live owner-local inventory L, completed
+inventory G, created C, changed M and removed D, require:
+
+- P contains distinct current handles, P is a subset of L, and L and G
+  are disjoint.
+- M and D are disjoint subsets of P. A selected unchanged body still
+  participates.
+- C is disjoint from the initial L and G, including removed names.
+- Returned document inventory equals ((L union G) minus D) union C.
+- The result is retained P in authored order followed by C in observed
+  response order. Consume all P in one ledger transition.
+- Validate feature identity and all response lists before committing.
+  Preserve unrelated roots and independent feature history.
+
+This is an observed effect contract, not proof of actual geometric
+provenance. Direct independent geometry measurements remain required.
+
+## Acceptance plan after contract review
+
+1. Preserve existing scalar authoring, source and history tests. Prove
+   duplicate, stale, cross-owner, shared and invalid selected root
+   rejection without partial registration. Prove direct neutral
+   validation and unchanged backend-independent serialization.
+2. Prove one explicit ordered fixed-participant plan, correct dependency
+   traversal and refusal of dynamic/terminal or unsupported operands.
+   No implicit scalar substitution or unselected targets.
+3. Prove actual command binding, exact inventory, feature identity,
+   unchanged selected members, split and consume, empty result,
+   generated-name collisions, missing inventory and foreign effects.
+4. Execute the supported operation through both direct IR and public
+   authoring; measure analytic bounds and volumes, unrelated bodies,
+   selected membership, saved edits and reopening. Include initial
+   no-contact, split, full consumption and restoration controls.
+5. Link functional specification, backend realization, verification and
+   executable test identities. Run ordinary full Ready acceptance and
+   permanent verification before any next dependent product step.
+
+Do not expose a public operation or change the numbered step order
+without review. Keep #1026 counterexamples and #1030 independent. No
+claim of general multi-body Boolean, transform or occurrence support.
