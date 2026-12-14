@@ -590,3 +590,172 @@ def test_material_copy_of_two_placements_of_one_definition(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_exact_nested_body_path_with_coincident_placements(
+    native_case, native_session, native_query
+):
+    """Given: Two coincident placements of one assembly containing one child.
+    When: Resolve their exact child paths before and after a parent move.
+    Then: Distinguish world body names without geometry or name heuristics.
+    """
+    output, command = native_case("exact_nested_body_path")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(4), "mm")
+    child = ComponentIR(
+        "Child", (ShapeIR(BoxIR(6, 4, height), name="Block", anchor="bottom"),)
+    )
+    assembly = ComponentIR("Assembly", (child,), assembly=True)
+    second = OccurrenceIR(assembly, "Second", inherit_pose=False)
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
+    model = ModelIR((witness, assembly, second))
+    parent_id = child_id = first_id = second_id = child_occurrence = None
+    copied_name = copied_feature = None
+    h = 4
+    second_x = 0
+
+    def resolve(backend):
+        paths = [[first_id, child_occurrence], [second_id, child_occurrence]]
+        native_query(
+            backend, "select.set", {"items": [{"type": "body", "name": "Witness"}]}
+        )
+        prior = native_query(backend, "selection.get", {"detail": False})
+        try:
+            native_query(
+                backend,
+                "select.set",
+                {"items": [{"type": "occurrence", "path": path} for path in paths]},
+            )
+            selected = native_query(backend, "selection.get", {"detail": True})
+            assert selected["count"] == len(selected["items"]) == 2
+            by_path = {}
+            for item in selected["items"]:
+                assert item["type"] == "occurrence"
+                assert item["component"]["id"] == child_id
+                (name,) = item["bodies"]
+                by_path[tuple(item["path"])] = name
+            assert set(by_path) == {tuple(path) for path in paths}
+            assert len(set(by_path.values())) == 2
+            native_query(
+                backend,
+                "select.set",
+                {
+                    "items": [
+                        {"type": "body", "name": name} for name in by_path.values()
+                    ]
+                },
+            )
+            selected = native_query(backend, "selection.get", {"detail": True})
+            assert selected["count"] == len(selected["items"]) == 2
+            for item in selected["items"]:
+                path = tuple(item["occurrence_path"])
+                assert item["component"]["id"] == child_id
+                assert item.get("source_body", item["name"]) == "Block"
+                assert item["name"] == by_path[path]
+            return by_path
+        finally:
+            native_query(
+                backend,
+                "select.set",
+                {"items": [{"type": "body", "name": "Witness"}]},
+            )
+            assert native_query(backend, "selection.get", {"detail": False}) == prior
+
+    def verify(backend):
+        expected = [
+            ((-3, -2, 0), (3, 2, h), 24 * h),
+            ((second_x - 3, -2, 0), (second_x + 3, 2, h), 24 * h),
+            ((99, -1, -1), (101, 1, 1), 8),
+        ]
+        if copied_name is not None:
+            expected.append(((27, 18, 0), (33, 22, h), 24 * h))
+        measured = sorted(backend.measure(), key=lambda body: body.minimum)
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(measured, sorted(expected), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume, abs=1e-5)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, parent_id, child_id}
+        assert not nodes[parent_id]["bodies"]
+        assert nodes[child_id]["bodies"] == ["Block"]
+        assert nodes[child_id]["parent"] == parent_id
+        assert {item["id"] for item in nodes[0]["children"]} == {first_id, second_id}
+        assert {item["id"] for item in nodes[parent_id]["children"]} == {
+            child_occurrence
+        }
+        (placement,) = nodes[child_id]["occurrences"]
+        assert placement["id"] == child_occurrence
+        assert placement["parent"] == parent_id
+        if copied_name is None:
+            assert nodes[0]["bodies"] == ["Witness"]
+        else:
+            assert set(nodes[0]["bodies"]) == {"Witness", copied_name}
+            history = native_query(
+                backend, "model.body_features", {"body": copied_name}
+            )
+            (entry,) = history["bodies"]
+            assert copied_feature in {item["id"] for item in entry["features"]}
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        definitions = {item.name: item for item in result.created_components}
+        parent_id = definitions["Assembly"].component
+        first_id = definitions["Assembly"].occurrence
+        child_id = definitions["Child"].component
+        child_occurrence = definitions["Child"].occurrence
+        (linked,) = result.created_occurrences
+        assert linked.component == parent_id
+        second_id = linked.occurrence
+        verify(backend)
+        resolve(backend)
+        native_query(
+            backend,
+            "occurrence.move",
+            {
+                "occurrence": second_id,
+                "path": [second_id],
+                "translate": [30, 0, 0],
+                "space": "world",
+                "move_grounded": True,
+            },
+        )
+        second_x = 30
+        verify(backend)
+        names = resolve(backend)
+        copied = native_query(
+            backend,
+            "solid.move",
+            {
+                "bodies": [names[(second_id, child_occurrence)]],
+                "copy": True,
+                "translate": [0, 20, 0],
+            },
+        )
+        (copied_name,) = copied["created_bodies"]
+        assert copied_name not in {"Witness", "Block", *names.values()}
+        copied_feature = copied["feature"]
+        assert type(copied_feature) is int
+        verify(backend)
+        backend.save(design)
+
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        resolve(backend)
+        for h in (6, 2, 4):
+            edit = native_query(
+                backend, "parameters.change", {"name": "height_mm", "expression": h}
+            )
+            assert edit["errors"] == []
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+            resolve(backend)
