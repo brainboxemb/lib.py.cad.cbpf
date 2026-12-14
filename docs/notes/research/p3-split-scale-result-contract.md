@@ -1,0 +1,109 @@
+# P3e/P3f — Split and Scale result contracts
+
+Status: design preparation on the general architecture research track.
+No public signatures, product implementation or new milestone are
+approved by this note. S164 remains the next product milestone.
+
+## 1. Distinguish the three identities
+
+A split consumes one material result and produces a material partition.
+A scale transforms a material result without creating an occurrence
+or partitioning it. Neither operation creates an assembly definition.
+
+At DEV `61c5a54d1ad07c54336eb721c132c7754bc856d4`, the existing
+[BodyExecution](../../../src/cbpf/backend/core/execution.py) already
+records a producer's ordered observed body handles, validates consumption
+and resolves either exactly one live operand or the complete live set.
+Use this owner-local ledger. It must not be changed into a public list
+of CAD body names. Its current scalar-operand operation is not a
+member-selection operation; its complete-set operation checks observed
+liveness, not identity through every future parameter replay.
+
+[SolidCraft response validation](../../../src/cbpf/backend/solidcraft/results.py)
+owns the actual material transition and feature identity. The existing
+fixed participant cut path also checks the before/after owner inventory.
+Extend the same design for these new operation families as supported;
+do not add a competing execution registry.
+
+## 2. P3e: partition and selection
+
+Initial engine evidence (#1036): [49294443103](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49294443103)
+passed a two-piece closed-stock split with a symbolic plane position and
+source-height edits, exact bounds, volume conservation, effects and
+saved replay. The full stock spans 20 x 8 x h; a split at x produces
+volumes 8hx and 8h(20-x). The untouched witness is checked independently.
+
+A plane that misses the stock is not a successful one-piece split in
+SolidCraft 0.61.0. [49295448364](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49295448364)
+failed the deliberate expected-success oracle with an explicit feature
+error. [49297114126](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49297114126)
+then passed two independent error-and-recovery cases: outside positions
+-2 and 22 report the partition error, and restoration to x=12 recovers
+the same managed feature, exact two-piece geometry, ownership and
+reopening without rebuilding. Keep both oracles and distinguish an
+invalid saved edit from an empty successful result.
+
+Proposed review boundary:
+
+- Neutral partition intent identifies the source material and a plane
+  in its owner frame. Exact plane coordinate/normal roles and admissible
+  public construction-plane forms must be agreed before implementation.
+- Complete partition is a material producer, not two unrelated authored
+  roots. The original source is consumed at the operation boundary.
+  Observed result order and engine body names are not public semantics.
+- Do not promise exactly two bodies for arbitrary concave or disconnected
+  input. Initial measured scope is convex stock and one interior plane;
+  wider cardinalities need independent evidence.
+- A downstream semantic side selector, if needed, must identify the
+  half-space relative to the authored oriented plane and remain correct
+  when the source dimensions or plane move. Neither tuple index nor
+  first-created body proves this. A half-space may contain multiple
+  disconnected pieces; a scalar operand must not silently choose one.
+- Distinguish a terminal whole partition from an independently supported
+  downstream member-selection contract. Before offering a side selector,
+  test both normal signs, a translated/rotated owner, multiple edits,
+  downstream material effects and saved replay. Verify exact owner
+  membership and separate witness throughout. If stable upstream binding
+  is unavailable, preserve the counterexample and defer that selector.
+
+## 3. P3f: Scale
+
+[49294443103](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49294443103)
+passed uniform and nonuniform positive symbolic factors on two fixed
+independent bodies about an off-origin fixed point.
+[49304619706](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49304619706)
+passed uniform factors around an associative bounding-box centre and
+an original vertex while source dimensions change. The independent
+oracle uses p'=o+S(p-o) and volume multiplied by the determinant of S.
+
+A proposed neutral contract must separate dimensionless factors,
+pivot reference and material participant selection. Preserve symbolic
+parameters and the distinction between an associative pivot and a
+literal point. Initial measured scope is positive finite factors;
+negative, zero, component placement scale and mixed local/global axis
+semantics are not established. Do not treat reflection as ordinary
+positive scaling or modify a shared component definition merely because
+an occurrence was selected.
+
+The existing [dynamic membership counterexample](p3-fixed-participant-contract.md#dynamic-scale-boundary)
+demonstrates that the engine stores a fixed name list. A fixed
+participant transform is not a dynamic complete-set transform.
+Preflight the supported source histories rather than flatten a dynamic
+producer into its initial members. Retain the neutral intent distinction
+even if a specific adapter cannot implement one form. No rebuild or
+Python loop is an acceptable substitute for saved associative replay.
+
+## 4. Review gates
+
+| Boundary | Required evidence before product acceptance |
+| --- | --- |
+| Neutral/public | Owner and dependency validation; precise scalar/plane/pivot roles; explicit handling of material cardinality; no backend IDs. |
+| Planner | Exact producer and supported stable participants; unsupported combinations rejected before CAD changes. |
+| Adapter | Managed feature; exact created/changed/removed delta and ownership; malformed/foreign effects refused before committing the ledger. |
+| Geometry | Independent bounds and volumes, both relevant plane sides or scale axes, unrelated witness unchanged, source and operation parameter edits, reopen. |
+| Regression | Complete-set patterns, scalar operations, joint cut and component/occurrence ownership unchanged. |
+
+These are proposed requirements for the remaining architecture research,
+not approval to begin S165 or S166. Reconcile the public contracts with
+the accepted S164 source and pinned production Forge comparison at the
+actual numbered step.
