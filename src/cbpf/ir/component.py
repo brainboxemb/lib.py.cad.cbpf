@@ -7,9 +7,10 @@ from dataclasses import dataclass
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.operations.history import material_dependencies
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import JointCutIR, ShapeIR
 from cbpf.ir.sketch import ProfileIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
@@ -398,6 +399,8 @@ def validate_owner(
     objects: tuple[OwnerObject, ...], used: set[int] | None = None
 ) -> None:
     """Check local chronology, labels and unique recursive identities."""
+    if used is None:
+        _validate_joint_material_ownership(objects)
     identities = set() if used is None else used
     seen: set[int] = set()
     labels: set[str] = set()
@@ -509,3 +512,43 @@ def _identity_index(objects: tuple[OwnerObject, ...], target: object) -> int:
 
 def _invalid_datum(message: str) -> ForgeError:
     return ForgeError("INVALID_OCCURRENCE_DATUM", message, "model_definition")
+
+
+def _validate_joint_material_ownership(objects: tuple[OwnerObject, ...]) -> None:
+    """Reject independent reuse of any consumed joint-cut dependency."""
+    paths: dict[int, int] = {}
+    exclusive: set[int] = set()
+
+    def mark(node: ShapeIR) -> None:
+        key = id(node)
+        if key in exclusive:
+            return
+        exclusive.add(key)
+        for dependency in material_dependencies(node):
+            mark(dependency)
+
+    def visit(node: ShapeIR) -> None:
+        key = id(node)
+        count = paths.get(key, 0)
+        if count >= 2:
+            return
+        paths[key] = count + 1
+        if isinstance(node.geometry, JointCutIR):
+            mark(node)
+        for dependency in material_dependencies(node):
+            visit(dependency)
+
+    def walk(roots: tuple[OwnerObject, ...]) -> None:
+        for root in roots:
+            if isinstance(root, ShapeIR):
+                visit(root)
+            elif isinstance(root, ComponentIR):
+                walk(root.objects)
+
+    walk(objects)
+    if any(paths[key] != 1 for key in exclusive):
+        raise ForgeError(
+            "INVALID_BOOLEAN",
+            "Joint cut requires exclusive material dependencies in one owner.",
+            "model_definition",
+        )

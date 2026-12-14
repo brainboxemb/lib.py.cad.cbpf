@@ -108,7 +108,17 @@ class SolidExecutor:
             expected_new_bodies = 1
             command = step.command
             target: str | None
-            if step.target_demand == "complete_set":
+            if step.target_demand == "fixed":
+                if (
+                    not isinstance(command, ExtrudeCommand)
+                    or step.target is not None
+                    or step.tool is not None
+                    or native_owner is not None
+                ):
+                    raise invalid_response("Invalid fixed participant command.")
+                target, tool = None, None
+                command = command.bind_targets(execution.fixed_operands(step.fixed_targets))
+            elif step.target_demand == "complete_set":
                 if (
                     not isinstance(command, PatternCommand)
                     or step.target is None
@@ -244,7 +254,9 @@ class SolidExecutor:
                 sketches.append(sketch_id)
                 command = command.bind_sketch(
                     sketch_id,
-                    selected or tuple(curves[i] for i in step.extrusion.selected),
+                    () if step.fixed_targets else selected or tuple(
+                        curves[i] for i in step.extrusion.selected
+                    ),
                 )
             if step.revolution is not None:
                 if not isinstance(command, RevolveCommand):
@@ -427,6 +439,7 @@ class SolidExecutor:
             self.topology.verify_join(index, target)
             if transition.feature is not None and (
                 not isinstance(command, (PatternCommand, FeatureMirrorCommand))
+                and not step.fixed_targets
                 or transition.feature not in operation_features
             ):
                 operation_features.append(transition.feature)

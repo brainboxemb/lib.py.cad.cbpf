@@ -81,7 +81,11 @@ def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:
 
 
 def material_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
-    """Return immediate receiver and tool dependencies, even at a boundary."""
+    """Return material dependencies, including results without a receiver spine."""
+    from cbpf.ir.shape import JointCutIR
+
+    if isinstance(node.geometry, JointCutIR):
+        return (*node.geometry.targets, node.geometry.tool)
     lineage = lineage_of(node)
     if lineage is None:
         return ()

@@ -31,7 +31,7 @@ from cbpf.backend.solidcraft.pattern_sources import (
     symbolic_cylinder_join_chain,
 )
 from cbpf.backend.solidcraft.presentation import presentation_owners
-from cbpf.backend.solidcraft.translators.booleans import plan_boolean
+from cbpf.backend.solidcraft.translators.booleans import plan_boolean, plan_joint_cut
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from cbpf.backend.solidcraft.translators.modifiers import plan_modifier
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
@@ -83,6 +83,7 @@ from cbpf.ir.shape import (
     Face,
     FeatureMirrorIR,
     HoleIR,
+    JointCutIR,
     PlasticIR,
     Reference,
     ScalarXYZ,
@@ -211,10 +212,20 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Independent lettering requires an unannotated terminal result."
                 )
-            for dependency in (step.target, step.tool):
+            if step.fixed_targets and (
+                owner is not None
+                or index not in roots
+                or model.configuration is not None
+            ):
+                raise _copy_error("Joint cut requires an unconfigured root result.")
+            for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
                 source = commands[dependency]
+                if source.result_role == "terminal_joint":
+                    raise _copy_error("Joint material results are terminal.")
+                if dependency in step.fixed_targets and source.result_role != "single":
+                    raise _copy_error("Fixed participants require stable scalar results.")
                 if source.result_role == "terminal_text":
                     raise _copy_error(
                         "Independent lettering is not a single-body operand."
@@ -637,6 +648,11 @@ class ShapeTranslator:
                 )
             )
             return len(commands) - 1
+        if isinstance(geometry, JointCutIR):
+            return plan_joint_cut(
+                shape, geometry, parent, _PlanContext(self, commands, copies),
+                self._extrude.translate,
+            )
         position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             return plan_pattern(
@@ -1106,6 +1122,7 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
 def _available(index: int, commands: list[PlannedCommand]) -> bool:
     return not any(
         step.tool == index
+        or index in step.fixed_targets
         or (
             step.target == index
             and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
