@@ -39,10 +39,7 @@ def test_scale_follows_complete_pattern_result(
         )
 
     def expected(count):
-        return [
-            ((14 + 30 * i, -4, 0), (26 + 30 * i, 4, 4), 192)
-            for i in range(count)
-        ]
+        return [((14 + 30 * i, -4, 0), (26 + 30 * i, 4, 4), 192) for i in range(count)]
 
     with native_session(output, command, role="build") as backend:
         backend.execute(model)
