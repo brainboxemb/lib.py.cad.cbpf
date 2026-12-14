@@ -552,7 +552,7 @@ def test_split_linked_component_in_local_frame(
         plane = (
             {
                 "normal": [0, 1, 0],
-                "origin": {"x": 100, "y": "split_mm + 10 mm", "z": 0},
+                "origin": [100, "split_mm + 10 mm", 0],
             }
             if rotated_source
             else {
@@ -590,6 +590,144 @@ def test_split_linked_component_in_local_frame(
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
         for key, value in edits:
+            reply = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert reply["errors"] == [], reply
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+def test_split_follows_shared_angled_plane(native_case, native_session, native_query):
+    """Given: A rectangular stock and a construction plane with editable angle.
+    When: Split with the observed plane identity and edit angle, offset and height.
+    Then: Preserve oriented sides, analytic geometry and feature identities.
+    """
+    output, command = native_case("split_shared_angled_plane")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((stock, witness))
+    values = {"height_mm": 6, "angle_deg": 30, "offset_mm": 2}
+    rotated = plane = split = negative = None
+
+    def expected(side):
+        # Independent planar half-space clipping of the stock rectangle.
+        # Extrusion through h gives the exact volume and world bounds.
+        angle = math.radians(values["angle_deg"])
+        nx, ny = math.cos(angle), math.sin(angle)
+        d = values["offset_mm"]
+        h = values["height_mm"]
+        corners = [(-10, -4), (10, -4), (10, 4), (-10, 4)]
+        polygon = []
+        for a, b in zip(corners, corners[1:] + corners[:1], strict=True):
+            da = side * (nx * a[0] + ny * a[1] - d)
+            db = side * (nx * b[0] + ny * b[1] - d)
+            if da >= 0:
+                polygon.append(a)
+            if (da < 0 < db) or (db < 0 < da):
+                fraction = da / (da - db)
+                polygon.append(
+                    tuple(x + fraction * (y - x) for x, y in zip(a, b, strict=True))
+                )
+        assert len(polygon) >= 3
+        area = abs(
+            sum(
+                a[0] * b[1] - a[1] * b[0]
+                for a, b in zip(polygon, polygon[1:] + polygon[:1], strict=True)
+            )
+        ) / 2
+        xs, ys = zip(*polygon, strict=True)
+        return (min(xs), min(ys), 0), (max(xs), max(ys), h), area * h
+
+    def verify(backend):
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", negative, "Sentinel"}
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1
+        assert set(nodes[0]["bodies"]) == set(measured)
+        witness_body = measured.pop("Sentinel")
+        assert witness_body.closed and witness_body.volume_mm3 == pytest.approx(8)
+        assert witness_body.minimum == pytest.approx((49, -1, 0))
+        assert witness_body.maximum == pytest.approx((51, 1, 2))
+        for name, side in (("Stock", 1), (negative, -1)):
+            body = measured[name]
+            lo, hi, volume = expected(side)
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume)
+        assert sum(body.volume_mm3 for body in measured.values()) == pytest.approx(
+            160 * values["height_mm"]
+        )
+        for identity, name in (
+            (rotated, "AnglePlane"),
+            (plane, "OffsetPlane"),
+            (split, "Partition"),
+        ):
+            observed = native_query(backend, "timeline.inspect", {"feature": identity})
+            assert observed["id"] == identity and observed["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        for key, unit in (("angle_deg", "deg"), ("offset_mm", "mm")):
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": values[key], "unit": unit},
+            )
+        rotated = native_query(
+            backend,
+            "construct.plane.at_angle",
+            {
+                "name": "AnglePlane",
+                "base": {
+                    "origin": [0, 0, 0],
+                    "x_dir": [0, 1, 0],
+                    "y_dir": [0, 0, 1],
+                },
+                "axis": {"origin": [0, 0, 0], "dir": [0, 0, 1]},
+                "angle": "angle_deg",
+            },
+        )["feature"]
+        plane = native_query(
+            backend,
+            "construct.plane.offset",
+            {"base": rotated, "offset": "offset_mm", "name": "OffsetPlane"},
+        )["feature"]
+        reply = native_query(
+            backend,
+            "solid.split_body",
+            {"body": "Stock", "plane": plane, "name": "Partition"},
+        )
+        split = reply["feature"]
+        assert all(type(identity) is int for identity in (rotated, plane, split))
+        assert len({rotated, plane, split}) == 3
+        (negative,) = reply["created_bodies"]
+        assert negative not in {"Stock", "Sentinel"}
+        assert not reply.get("removed_bodies")
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("angle_deg", 60),
+            ("offset_mm", -1),
+            ("height_mm", 9),
+            ("angle_deg", -45),
+            ("angle_deg", 90),
+            ("angle_deg", 135),
+            ("offset_mm", 2),
+            ("height_mm", 6),
+            ("angle_deg", 30),
+        ):
             reply = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
