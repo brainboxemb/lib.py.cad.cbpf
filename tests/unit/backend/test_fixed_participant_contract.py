@@ -327,7 +327,9 @@ def test_component_fixed_transition_checks_exact_ownership(empty):
     ) == ValidatedTransition(expected, ("B", "A"), 42, None)
 
 
-@pytest.mark.parametrize("defect", ["created", "completed", "retained", "duplicate"])
+@pytest.mark.parametrize(
+    "defect", ["created", "completed", "retained", "duplicate", "lost-empty", "extra-empty"]
+)
 def test_component_fixed_transition_refuses_reparenting(defect):
     """Given: Correct cut effects but inconsistent post-cut body ownership.
     When: Validate the proposed material transition.
@@ -350,6 +352,10 @@ def test_component_fixed_transition_refuses_reparenting(defect):
         other["bodies"].append("Completed")
     elif defect == "duplicate":
         other["bodies"].append("A")
+    elif defect == "lost-empty":
+        after["components"].pop()
+    elif defect == "extra-empty":
+        after["components"].append({"id": 3, "bodies": []})
     else:
         body = "A2" if defect == "created" else "A"
         local["bodies"].remove(body)

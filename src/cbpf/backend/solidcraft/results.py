@@ -72,7 +72,7 @@ def validate_transition(
     join_required: bool = False,
     sheet_history: bool = False,
     expected_new_bodies: int = 1,
-    fixed_owner_before: dict[str, int] | None = None,
+    fixed_owner_before: dict[int, frozenset[str]] | None = None,
     fixed_owner_after: dict[str, Any] | None = None,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
@@ -494,13 +494,13 @@ def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
 
 def observe_fixed_owner(
     snapshot: dict[str, Any], owner: int, live: Set[str], completed: Set[str]
-) -> dict[str, int]:
+) -> dict[int, frozenset[str]]:
     """Require the exact document inventory and the current local material owner."""
     entries = snapshot.get("components")
     if not isinstance(entries, list):
         raise _invalid("Missing fixed participant ownership inventory.")
-    owners: dict[str, int] = {}
-    definitions: set[int] = set()
+    definitions: dict[int, frozenset[str]] = {}
+    seen: set[str] = set()
     for entry in entries:
         if (
             not isinstance(entry, dict)
@@ -510,22 +510,23 @@ def observe_fixed_owner(
             or not isinstance(entry.get("bodies"), list)
         ):
             raise _invalid("Invalid fixed participant ownership inventory.")
-        identity = entry["id"]
-        definitions.add(identity)
+        members: set[str] = set()
         for body in entry["bodies"]:
-            if not isinstance(body, str) or not body or body in owners:
+            if not isinstance(body, str) or not body or body in seen:
                 raise _invalid("Invalid fixed participant body membership.")
-            owners[body] = identity
+            seen.add(body)
+            members.add(body)
+        definitions[entry["id"]] = frozenset(members)
     if (
         type(owner) is not int
         or owner <= 0
-        or not {0, owner} <= definitions
+        or not {0, owner} <= definitions.keys()
         or live & completed
-        or owners.keys() != live | completed
-        or any(owners[body] != owner for body in live)
+        or seen != live | completed
+        or not live <= definitions[owner]
     ):
         raise _invalid("Fixed participant owner or inventory mismatch.")
-    return owners
+    return definitions
 
 
 def _verify_fixed_owner_transition(
@@ -533,18 +534,24 @@ def _verify_fixed_owner_transition(
     live: Set[str],
     completed: Set[str],
     transition: ValidatedTransition,
-    before: dict[str, int],
+    before: dict[int, frozenset[str]],
     after: dict[str, Any],
 ) -> None:
     """Check all retained and generated ownership before the ledger commits."""
-    if before.keys() != live | completed or any(before[body] != owner for body in live):
+    prior = set().union(*before.values())
+    if (
+        not {0, owner} <= before.keys()
+        or prior != live | completed
+        or sum(map(len, before.values())) != len(prior)
+        or not live <= before[owner]
+    ):
         raise _invalid("Invalid prior fixed participant ownership.")
     local = (live - set(transition.consumed)) | set(transition.identities)
     observed = observe_fixed_owner(after, owner, local, completed)
-    expected = {
-        body: before[body] for body in before if body not in transition.consumed
-    }
-    expected.update((body, owner) for body in transition.identities)
+    expected = dict(before)
+    expected[owner] = (
+        before[owner] - frozenset(transition.consumed)
+    ) | frozenset(transition.identities)
     if observed != expected:
         raise _invalid("Fixed participant ownership changed outside its result.")
 
