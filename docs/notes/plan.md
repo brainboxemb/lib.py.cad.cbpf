@@ -45,8 +45,9 @@ Maintainer wishlist 2026-12-14 13:07 UTC: retain Split, Scale and
 CNC dogbone/T-bone reliefs (#1034). Proposed architecture placement is
 P3e result partition/selection, P3f scale/complete-set transformations,
 and P5 machining feature/reference coverage. See #948 and #1036 for
-measured first split/scale feasibility. These are not new active steps
-or approved public signatures; preserve S163/S164 ordering.
+measured first split/scale feasibility. The maintainer approved the Split/Scale target on 2026-12-14 16:23 UTC;
+S165 starts with the terminal partition, then side selection and Scale
+in dependency order. CNC relief remains a separate research item.
 
 ## Completed compatibility work — Desktop Hole placement (#963)
 
