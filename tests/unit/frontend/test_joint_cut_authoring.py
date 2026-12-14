@@ -287,15 +287,11 @@ def test_joint_result_is_not_a_scalar_operand(operation):
             "material": lambda: result.with_material("Steel", density_g_cm3=7.8),
             "appearance": lambda: result.with_appearance("#FF0000"),
             "linear": lambda: result.linear_pattern(count=1, spacing=20),
-            "rectangular": lambda: result.rectangular_pattern(
-                count=(2, 2), spacing=20
-            ),
+            "rectangular": lambda: result.rectangular_pattern(count=(2, 2), spacing=20),
             "circular": lambda: result.circular_pattern(count=2),
             "fillet": lambda: result.fillet(1),
             "chamfer": lambda: result.chamfer(1),
-            "draft": lambda: result.draft(
-                5, faces=Faces.TOP, neutral_plane=Plane.XY
-            ),
+            "draft": lambda: result.draft(5, faces=Faces.TOP, neutral_plane=Plane.XY),
             "shell": lambda: result.shell(1),
             "set": lambda: result.set(size_mm=6),
             "configure": lambda: result.configure(
@@ -313,7 +309,7 @@ def test_joint_result_is_not_a_scalar_operand(operation):
             "front": lambda: result.front,
             "back": lambda: result.back,
         }
-        with pytest.raises(ForgeError, match="Joint material result"):
+        with pytest.raises(ForgeError, match="[Jj]oint material result"):
             actions[operation]()
         assert tuple(roots.values()) == before
         assert result.to_ir() is intent
