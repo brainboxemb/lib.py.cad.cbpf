@@ -12,7 +12,9 @@ operands. Pinned production SCPF
 this is an extension with no changes to existing model code.
 Nested source, individual selection, downstream composition,
 configuration, joints and other backend support remain deferred.
-Acceptance pending; research evidence is not product acceptance.
+Focused candidate 49323461766 passed 2118 unit, 487 integration,
+seven architecture and 24 measured SolidCraft cases. Full Ready
+acceptance, owner merge and permanent archive remain open.
 
 # Step0163 — Multi-body material operations (Accepted)
 

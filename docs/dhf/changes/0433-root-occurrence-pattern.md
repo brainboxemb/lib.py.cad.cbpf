@@ -10,7 +10,7 @@ confusing an occurrence result with material. Preserve an exact
 authored root placement and its shared definition. Count includes the
 source; count one still represents a managed pattern.
 
-## 2. Proposed public API
+## 2. Approved public API
 
 ```python
 from cbpf import Axis, Box, Component, Parameter
@@ -189,3 +189,18 @@ arbitrary nested paths, or material body patterns. No member-selection,
 move/copy, indexing, or downstream pattern composition is added to the
 proposed terminal public handle. Keep producer-level evidence separate
 from future member-selector semantics. The public contract is approved; the implementation still requires full acceptance.
+
+## 8. Candidate evidence before Ready
+
+[49323461766](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49323461766)
+at `3f6cb91a2a657a16102245deaa2c05d397bcbbaf` passed 2118 unit,
+487 integration and seven architecture tests, API/source and test
+contracts, plus 24 selected SolidCraft cases (14.6 s backend phase).
+All affected build, documentation, verification and Pages module jobs
+passed. The actual public example and all 23 adapted geometry cases
+passed, including count-one creation, every tested direction, saved
+edits, subassembly ownership and surviving station identities. This
+is focused candidate evidence, not the full Ready acceptance.
+Restore the inherited build request before Ready so ci.yml owns the
+complete active-step selection. Full regression, owner merge,
+permanent evidence and archive remain required.
