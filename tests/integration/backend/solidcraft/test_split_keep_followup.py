@@ -216,9 +216,7 @@ def test_fixed_removal_is_not_dynamic_half_space_retention(
         )
         partition = reply["feature"]
         (created,) = reply["created_bodies"]
-        kept, discarded = (
-            ("Stock", created) if keep_sign > 0 else (created, "Stock")
-        )
+        kept, discarded = ("Stock", created) if keep_sign > 0 else (created, "Stock")
         reply = native_query(
             backend,
             "solid.remove",
@@ -226,9 +224,9 @@ def test_fixed_removal_is_not_dynamic_half_space_retention(
         )
         removal = reply["feature"]
         assert reply["removed_bodies"] == [discarded]
-        removal_name = native_query(
-            backend, "timeline.inspect", {"feature": removal}
-        )["name"]
+        removal_name = native_query(backend, "timeline.inspect", {"feature": removal})[
+            "name"
+        ]
         verify(backend)
         backend.save(design)
     with native_session(
