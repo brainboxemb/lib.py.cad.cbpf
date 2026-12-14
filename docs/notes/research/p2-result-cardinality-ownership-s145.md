@@ -1777,3 +1777,75 @@ and timeline feature directly. Geometry, inventory and saved-edit
 assertions are unchanged. This establishes existing scalar replay,
 not a new public multi-participant contract, and does not change
 #1028 or its acceptance inventory.
+
+
+## 24. Fixed participation and authored dependency review (2026-12-14)
+
+The maintainer's 07:11 UTC continuation resumes P3. At this checkpoint
+#1028 remains open and Ready on the same base with successful formal
+acceptance, but there is no owner merge request. Keep #1027 independent
+until #1028 has been integrated and its permanent checks verified.
+S161 remains accepted; S162 remains parked.
+
+### Initial contact does not define the fixed participant set
+
+Research-only #1026 at `41a9f462fb7d2e4bdc25b5b74baa2499c11a154e`,
+[run 49233398264](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49233398264),
+passed two direct SolidCraft cases and static checks.
+
+The finite planar cutter covers receiver A throughout. Receiver B is
+positioned by an upstream parameter-driven Move, initially either fully
+inside the cutter or fully outside. Both are explicitly selected with
+`targets: ["A", "B"]`. An unselected sentinel intersects the cutter
+throughout. Edit B through full, partial and absent contact and edit
+the cut depth, saving and reopening after each edit.
+
+The analytic checks measure each receiver's own volume and bounds:
+A retains 25*(10-depth) mm³; B retains 250-5*overlap*depth mm³;
+the sentinel retains 16 mm³ and its exact bounds. Both starting
+conditions pass all edits, and the cut feature identity is stable.
+The initial response may only report a subset of the selected handles
+as changed; the test does not require an unchanged selected handle to
+appear in changed_bodies.
+
+This supports a fixed authored selection independent of its initial
+geometric overlap. It does not establish dynamic membership from a
+pattern or arbitrary member selection. A subsequent result should own
+all retained selected handles, not only the handles reported changed.
+Unselected live and completed inventory must remain independent.
+
+### Existing authoring and neutral dependencies
+
+Read the exact S161 source on DEV
+`09f857ded50aa48889cadbf342b8aca71e787ec5`.
+
+| Existing implementation | Consequence for a reviewed multi-participant design |
+| --- | --- |
+| frontend/authoring.py: AuthoringScope, require_application, register | The owner-local root collection already supports consuming several explicit roots in one registration, with rollback through atomic_registration. require_application checks owner and configuration, not current root membership. A multi-receiver operation needs explicit distinct-current-root preflight, not merely a list passed to register. |
+| frontend/operations.py: Operand, Application | The existing applied-feature path prepares an ordered scalar receiver chain. Do not represent a joint material result as sequential Application.steps or fabricate one primary receiver. |
+| frontend/bodies/shape.py: Shape._apply_operand | Verifies the exact previous receiver for every step and captures one scalar lineage. Preserve the existing path and source keys for scalar operations. |
+| ir/operations/history.py: Lineage, receiver_history, material_dependencies | Lineage has one receiver and tools; receiver_history and historical offsets are a linear spine. Traversal of material dependencies is a separate concern. A joint result must expose all consumed material inputs without inventing a privileged receiver or allowing implicit historical face/feature selection across the joint boundary. |
+| ir/component.py: validate_owner | Validates component and occurrence chronology, not a complete shape dependency ownership graph. Neutral input needs the same exclusive material-root use rule independently of the frontend. |
+| backend/solidcraft/translators/shape.py: _CopyPlan.collect, validate_pattern_tool_uses, _contains_sheet, _available | Existing graph traversal uses material_dependencies; the availability guard currently consumes scalar target/tool indices. A future fixed participant demand must participate in this same traversal and availability contract. |
+| backend/solidcraft/translators/plan.py: PlannedCommand | Separate fixed receiver indices from scalar target/tool and the complete-set demand in #1027. Preserve typed command binding and the existing result role distinction. |
+
+Review preference: keep historical single-receiver lineage separate
+from general consumed material dependencies. The first joint result
+should be an explicit terminal boundary for existing scalar history
+selectors; it must not be made eligible for existing operations merely
+because the current body count happens to be one. No public syntax or
+new IR type is selected here. Compare alternatives only against an
+actual authored multi-receiver caller after P3a/P3b acceptance.
+
+Proposed source acceptance for the eventual first caller: reject duplicate
+receiver identity, previously consumed receiver, cross-owner receiver,
+independent reuse of a consumed receiver/tool, and a configured receiver
+without changing collected roots. Verify one successful registration
+consumes the selected roots and tool exactly once, leaves unrelated
+roots in order, and emits one material operation. Neutral IR validation
+must enforce the same dependencies even without a frontend authoring
+scope. Preserve the existing scalar, copy, attachment and historical
+feature paths and do not weaken their tests.
+
+This is design preparation only. Neither #1028 nor #1027 was changed;
+the research branch retains all earlier failing probes.
