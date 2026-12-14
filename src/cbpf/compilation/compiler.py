@@ -182,9 +182,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             for obj in roots.values()
             if isinstance(obj, Component) and obj.to_ir() is intent.source
         )
-        result = ModelIR(
-            (intent.source, *actions, intent), drawings=_drawings(sources)
-        )
+        result = ModelIR((intent.source, *actions, intent), drawings=_drawings(sources))
         _validate_edit_scope(result, loaded)
         if logger is not None:
             loaded.report_parameters(result, logger)

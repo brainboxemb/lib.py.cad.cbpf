@@ -24,7 +24,12 @@ class ComponentIR:
 
     name: str
     objects: tuple[
-        ShapeIR | ComponentIR | OccurrenceIR | OccurrencePatternIR | PlacementIR | JointIR,
+        ShapeIR
+        | ComponentIR
+        | OccurrenceIR
+        | OccurrencePatternIR
+        | PlacementIR
+        | JointIR,
         ...,
     ]
     occurrence_name: str | None = None
@@ -47,7 +52,14 @@ class ComponentIR:
         if not self.objects or not all(
             isinstance(
                 obj,
-                (ShapeIR, ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR),
+                (
+                    ShapeIR,
+                    ComponentIR,
+                    OccurrenceIR,
+                    OccurrencePatternIR,
+                    PlacementIR,
+                    JointIR,
+                ),
             )
             for obj in self.objects
         ):
@@ -62,7 +74,13 @@ class ComponentIR:
             and not all(
                 isinstance(
                     obj,
-                    (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR),
+                    (
+                        ComponentIR,
+                        OccurrenceIR,
+                        OccurrencePatternIR,
+                        PlacementIR,
+                        JointIR,
+                    ),
                 )
                 for obj in self.objects
             )
@@ -160,9 +178,7 @@ class OccurrencePatternIR:
         count = positive_scalar_dimension(self.count, "count")
         number = float(scalar_value(count))
         if not number.is_integer() or number > 500:
-            raise _invalid_occurrence_pattern(
-                "Count must be an integer from 1 to 500."
-            )
+            raise _invalid_occurrence_pattern("Count must be an integer from 1 to 500.")
         spacing = positive_scalar_dimension(self.spacing, "spacing")
         if not isinstance(self.direction, tuple) or len(self.direction) != 3:
             raise _invalid_occurrence_pattern("Expected a finite XYZ direction.")

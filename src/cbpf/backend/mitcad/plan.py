@@ -23,7 +23,9 @@ class Plan:
     def from_model(cls, model: ModelIR) -> "Plan":
         """Reject every unqualified combination before document mutation."""
         if any(isinstance(obj, OccurrencePatternIR) for obj in model.objects):
-            raise unsupported("Occurrence patterns require a supported assembly backend.")
+            raise unsupported(
+                "Occurrence patterns require a supported assembly backend."
+            )
         if len(model.objects) != 1 or not isinstance(model.objects[0], ShapeIR):
             raise unsupported("Mitcad first slice requires one solid root.")
         for parameter in model.parameters:

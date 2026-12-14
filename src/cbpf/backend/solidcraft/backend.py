@@ -197,7 +197,16 @@ class SolidCraftBackend(Backend):
                 )
             names: dict[int, tuple[int, str]] = {}
             if any(
-                isinstance(obj, (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR))
+                isinstance(
+                    obj,
+                    (
+                        ComponentIR,
+                        OccurrenceIR,
+                        OccurrencePatternIR,
+                        PlacementIR,
+                        JointIR,
+                    ),
+                )
                 for obj in model.objects
             ):
                 result = assembly.execute(
@@ -556,7 +565,10 @@ class SolidCraftBackend(Backend):
         self, model: ModelIR, assembly: AssemblyExecutor
     ) -> None:
         if any(
-            isinstance(obj, (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR))
+            isinstance(
+                obj,
+                (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR),
+            )
             for obj in model.objects
         ):
             assembly.validate_plans(model)

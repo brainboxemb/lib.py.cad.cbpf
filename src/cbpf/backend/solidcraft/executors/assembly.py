@@ -96,13 +96,21 @@ class AssemblyExecutor:
         # Validate all solid plans before making any native edit.
         groups: list[
             tuple[
-                ComponentIR | OccurrenceIR | OccurrencePatternIR | PlacementIR | JointIR | None,
+                ComponentIR
+                | OccurrenceIR
+                | OccurrencePatternIR
+                | PlacementIR
+                | JointIR
+                | None,
                 ModelIR | None,
             ]
         ] = []
         root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
         for obj in model.objects:
-            if isinstance(obj, (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR)):
+            if isinstance(
+                obj,
+                (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR),
+            ):
                 if root_objects:
                     groups.append((None, ModelIR.for_local_plan(tuple(root_objects))))
                     root_objects = []
@@ -121,7 +129,9 @@ class AssemblyExecutor:
         if parent == 0:
             self.validate_plans(model, switches=switches)
         for component, group in groups:
-            if isinstance(component, (OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR)):
+            if isinstance(
+                component, (OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR)
+            ):
                 continue
             assert group is not None
             if component is not None:
@@ -241,7 +251,9 @@ class AssemblyExecutor:
                     for part in components
                 ]
             for intent in plan.patterns:
-                source_component, source_occurrence = native_instances[id(intent.action.source)]
+                source_component, source_occurrence = native_instances[
+                    id(intent.action.source)
+                ]
                 before = self._assembly_snapshot()
                 verify_assembly_ownership(before, components, occurrences)
                 command = OccurrencePatternCommand(
@@ -261,7 +273,9 @@ class AssemblyExecutor:
                     count=int(scalar_value(intent.action.count)),
                 )
                 patterns.append(pattern)
-                verify_assembly_ownership(after, components, occurrences, tuple(patterns))
+                verify_assembly_ownership(
+                    after, components, occurrences, tuple(patterns)
+                )
                 features.append(pattern.feature)
         if root:
             self.instances = native_instances
@@ -327,7 +341,10 @@ class AssemblyExecutor:
                 if editable:
                     symbolic.add(key)
                 placed.add(key)
-            if isinstance(obj, (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR)):
+            if isinstance(
+                obj,
+                (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR),
+            ):
                 if roots:
                     groups.append(ModelIR.for_local_plan(tuple(roots)))
                     roots = []
