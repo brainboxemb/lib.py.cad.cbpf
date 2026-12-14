@@ -1,5 +1,7 @@
 """Exercise the public joint-cut authoring candidate through Forge."""
 
+import json
+from dataclasses import asdict
 from textwrap import indent
 
 import pytest
@@ -153,3 +155,45 @@ joint = cut(targets=(b, a), tool=tool)
             forge.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.verifies("VER-SHAPE-JOINT-CUT-EXAMPLE", id="TEST-JOINT-CUT-EXAMPLE")
+def test_joint_cut_documented_example(native_case, forge_session, snapshot_examples):
+    """Given: The public example of two bottom-anchored 5 by 5 by 10 mm blocks.
+    When: Apply the documented 2 mm cut in SolidCraft.
+    Then: Measure two 200 mm³ bodies and retain the actual example evidence.
+    """
+    output, command = native_case("joint_cut")
+    folder = snapshot_examples / "joint_cut"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        authored = json.loads((folder / "expected-ir.yml").read_text())
+        assert model.to_dict() == authored
+        result = forge.execute(model)
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == 2
+        assert set(result.created_bodies) == {body.name for body in measured}
+        for body, x in zip(measured, (-10, 10), strict=True):
+            assert body.closed
+            assert body.minimum == pytest.approx((x - 2.5, -2.5, 2))
+            assert body.maximum == pytest.approx((x + 2.5, 2.5, 10))
+            assert body.volume_mm3 == pytest.approx(200)
+        wire = [item.to_dict() for item in backend.last_commands]
+        (cut,) = [row["params"] for row in wire if row["command"] == "solid.extrude"]
+        assert cut["operation"] == "cut"
+        assert set(cut["targets"]) == {body.name for body in measured}
+        assert not any(row["command"] == "solid.combine" for row in wire)
+        assert model.to_dict() == authored
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    evidence = {
+        "ir.json": authored,
+        "execution.json": {**asdict(result), "status": "passed"},
+        "verification.json": {
+            "result": "passed",
+            "execution_id": result.execution_id,
+            "bodies": [asdict(body) for body in measured],
+        },
+    }
+    for name, value in evidence.items():
+        (output / name).write_text(json.dumps(value, indent=2))

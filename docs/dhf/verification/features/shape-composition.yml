@@ -236,3 +236,10 @@ verifications:
     criteria:
       - For d less than h, each block has volume 25(h-d) mm³ and Z bounds from d to h; for d at least h the selected material is empty. The witness stays at 8 mm³.
       - Preserve the exact cut binding, selected owner, occurrence poses, feature identity, restored material and neutral serialization across saved edits.
+  - id: VER-SHAPE-JOINT-CUT-EXAMPLE
+    verifies: [SPEC-SHAPE-JOINT-CUT, BKS-SC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: integration.forge
+    method: Execute the exact public joint-cut example in SolidCraft and retain the measured evidence.
+    criteria:
+      - Two closed 200 mm³ bodies remain, centered at X -10 and 10 mm, with XY sizes of 5 mm and Z bounds from 2 to 10 mm.
+      - One explicit finite extrusion cut binds exactly the two bodies; no Combine or independent cutting body is produced.
