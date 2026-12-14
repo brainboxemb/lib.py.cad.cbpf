@@ -1,0 +1,5018 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4780,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4780,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"4d9c1bb7769f5cdf81a9e9e3e5ca5b27-585\",\n  \"revision\": 607529244916379\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4781,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4781,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4782,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4782,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"4d9c1bb7769f5cdf81a9e9e3e5ca5b27-586\",\n  \"revision\": 607529244916381\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4783,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4783,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4784,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4784,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4785,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4785,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4786,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4786,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4787,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4787,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4788,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4788,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4789,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4789,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4790,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "tool_count",
+            "expression": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4790,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.0,\n  \"errors\": [],\n  \"expression\": \"4\",\n  \"name\": \"tool_count\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 4.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4791,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4791,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 12,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11924.601776313848\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11924.601776313848\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4792,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  5,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  5,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  25,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  25,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  10.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  10.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  20.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  20.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4792,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          5,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        5.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          5,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        5.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 10,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          25,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        25.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          25,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        25.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          10.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        10.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          10.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        10.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          20.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        20.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          20.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        20.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4793,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4793,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 38075,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4794,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4794,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4795,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4795,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 12,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11924.601776313848\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11924.601776313848\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4796,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  5,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  5,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  25,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  25,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  10.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  10.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  20.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  20.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4796,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          5,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        5.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          5,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        5.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 10,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          25,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        25.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          25,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        25.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          10.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        10.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          10.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        10.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          20.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        20.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          20.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        20.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4797,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "pitch_mm",
+            "expression": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4797,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"errors\": [],\n  \"expression\": \"8\",\n  \"name\": \"pitch_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4798,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4798,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 12,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11924.601776313848\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11924.601776313848\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4799,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4799,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 10,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4800,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4800,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 38510,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4801,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4801,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4802,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4802,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 12,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11924.601776313848\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11924.601776313848\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4803,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4803,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 10,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4804,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4804,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"errors\": [],\n  \"expression\": \"6\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4805,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4805,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 12,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11924.601776313848\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11924.601776313848\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4806,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4806,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 10,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4807,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4807,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 38522,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4808,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4808,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4809,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4809,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 12,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11924.601776313848\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11924.601776313848\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4810,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4810,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 10,\n      \"normal\": [\n        3.073387531734799e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4811,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "diameter_mm",
+            "expression": 4.6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4811,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.6,\n  \"errors\": [],\n  \"expression\": \"4.6\",\n  \"name\": \"diameter_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 4.6\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4812,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4812,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 12,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11900.285849175061\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11900.285849175061\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4813,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4813,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 10,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4814,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4814,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 39109,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4815,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4815,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4816,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4816,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 12,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11900.285849175061\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11900.285849175061\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4817,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  19,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4817,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 10,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          19,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        19.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4818,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "tool_count",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4818,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"tool_count\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4819,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4819,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11966.76194972502\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11966.76194972502\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4820,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4820,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4821,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4821,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 35619,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4822,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4822,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4823,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4823,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11966.76194972502\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11966.76194972502\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4824,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4824,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4825,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "tool_count",
+            "expression": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4825,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.0,\n  \"errors\": [],\n  \"expression\": \"1\",\n  \"name\": \"tool_count\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 1.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4826,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4826,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4827,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4827,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4828,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4828,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 32559,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4829,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4829,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4830,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4830,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4831,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4831,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4832,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "tool_count",
+            "expression": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4832,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.0,\n  \"errors\": [],\n  \"expression\": \"3\",\n  \"name\": \"tool_count\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 3.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4833,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4833,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11933.52389945004\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11933.52389945004\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4834,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4834,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4835,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4835,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 37413,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4836,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4836,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4837,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4837,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11933.52389945004\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11933.52389945004\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4838,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  3,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  11,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  7.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4838,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          3,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        3.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          11,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        11.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          7.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        7.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4839,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "pitch_mm",
+            "expression": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4839,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10\",\n  \"name\": \"pitch_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4840,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4840,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11933.52389945004\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11933.52389945004\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4841,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  5,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  5,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  10.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  10.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4841,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          5,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        5.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          5,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        5.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          10.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        10.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          10.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        10.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4842,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4842,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 37270,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4843,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4843,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4844,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4844,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 11933.52389945004\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 11933.52389945004\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4845,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  5,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  5,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  15,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  10.0,
+                  15,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  10.0,
+                  18,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4845,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 6,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          5,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        5.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          5,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        5.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 27.0,\n      \"face\": 8,\n      \"normal\": [\n        2.672510897160695e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        15.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          15,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        15.0,\n        18.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          10.0,\n          15,\n          30\n        ]\n      },\n      \"point\": [\n        10.0,\n        15.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          10.0,\n          18,\n          30\n        ]\n      },\n      \"point\": [\n        10.0,\n        18.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4846,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "tool_count",
+            "expression": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4846,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.0,\n  \"errors\": [],\n  \"expression\": \"1\",\n  \"name\": \"tool_count\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 1.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4847,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4847,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4848,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4848,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4849,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4849,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 32556,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4850,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4850,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4851,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4851,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4852,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4852,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4853,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "row_count",
+            "expression": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4853,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.0,\n  \"errors\": [],\n  \"expression\": \"1\",\n  \"name\": \"row_count\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 1.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4854,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4854,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4855,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4855,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4856,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4856,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 32556,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4857,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4857,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4858,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4858,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4859,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4859,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4860,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "pitch_mm",
+            "expression": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4860,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10\",\n  \"name\": \"pitch_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4861,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4861,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4862,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4862,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4863,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4863,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 32556,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4864,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4864,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4865,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4865,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4866,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4866,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4867,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "row_pitch_mm",
+            "expression": 12
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4867,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 12.0,\n  \"errors\": [],\n  \"expression\": \"12\",\n  \"name\": \"row_pitch_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 12.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4868,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4868,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4869,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4869,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4870,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4870,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 32556,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4871,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4871,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4872,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4872,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4873,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4873,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4874,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4874,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 5.0,\n  \"errors\": [],\n  \"expression\": \"5\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 5.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4875,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4875,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4876,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4876,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4877,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4877,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 32561,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4878,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4878,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4879,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4879,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4880,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4880,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4881,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "diameter_mm",
+            "expression": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4881,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.0,\n  \"errors\": [],\n  \"expression\": \"4\",\n  \"name\": \"diameter_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 4.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4882,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4882,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4883,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4883,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4884,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4884,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 32559,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4885,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4885,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0164/native-workers/worker-3/examples/ordinary_pattern_tool_cut_outside_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4886,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4886,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          60.0,\n          40.0,\n          5.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 12000.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 12000.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4887,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2,
+                  5,
+                  30
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4887,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 25.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          2,\n          5,\n          30\n        ]\n      },\n      \"point\": [\n        2.0,\n        5.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
