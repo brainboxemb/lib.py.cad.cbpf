@@ -1,0 +1,83 @@
+"""Verify exact planning of derived affine origin expressions."""
+
+import pytest
+
+from cbpf.backend.mitcad.plan import Plan
+from cbpf.backend.solidcraft.commands.move import MoveCommand
+from cbpf.backend.solidcraft.commands.rotate import RotateCommand
+from cbpf.backend.solidcraft.commands.scale import ScaleCommand
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.scalar import BinaryIR, LiteralIR, scale_length_by
+from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.shared.diagnostics import ForgeError
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SCALE-COMPOSITION-PLAN", id="TEST-SCALE-COMPOSITION-PLAN")
+def test_scale_chain_uses_derived_rotation_pivot():
+    """Given: Two inferred-unit parameters used as position and scale factor.
+    When: Plan scale, move and a rotation around the transformed origin.
+    Then: Preserve exact operands and explicit length-by-factor expression.
+    """
+    x = ParameterIR("position", LiteralIR(10))
+    f = ParameterIR("factor", LiteralIR(1.5))
+    stock = ShapeIR(BoxIR(6, 4, 6), position=(0, 3, 0), anchor="bottom")
+    shifted = ShapeIR(BodyMoveIR(stock, (x, 0, 0)))
+    scaled = ShapeIR(ScaleIR(shifted, (f, 0.5, 2), (2, -1, 1)))
+    moved = ShapeIR(BodyMoveIR(scaled, (4, -2, 3)))
+    result = ShapeIR(BodyRotateIR(moved, (0, 0, 30)))
+    model = ModelIR((result,))
+    commands, roots = ShapeTranslator().plan_model(model)
+    assert roots == (4,)
+    assert [step.target for step in commands] == [None, 0, 1, 2, 3]
+    assert isinstance(commands[1].command, MoveCommand)
+    assert isinstance(commands[2].command, ScaleCommand)
+    assert isinstance(commands[3].command, MoveCommand)
+    rotation = commands[4].command
+    assert isinstance(rotation, RotateCommand)
+    assert rotation.matrix is None
+    assert rotation.origin == (
+        "((2 mm + ((position + -2 mm) * factor)) + 4 mm)",
+        -1,
+        2,
+    )
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SCALE-COMPOSITION-PLAN", id="TEST-SCALE-DERIVED-ROLES")
+def test_derived_length_product_preserves_unit_roles():
+    """Given: Two inferred parameters in a derived scale product.
+    When: Resolve length and render a backend scalar.
+    Then: Resolve their exact independent roles and refuse another output role.
+    """
+    x = ParameterIR("position", LiteralIR(10))
+    f = ParameterIR("factor", LiteralIR(1.5))
+    product = scale_length_by(x, f)
+    assert isinstance(product, BinaryIR)
+    assert product.operand_roles == ("mm", "")
+    assert product.to_dict()["operand_roles"] == ["mm", ""]
+    assert product.evaluate() == 15
+    assert native_scalar(product) == "(position * factor)"
+    assert [(p.name, p.unit) for p in resolve_parameters((), extra_scalars=((product, "mm"),))] == [
+        ("position", "mm"), ("factor", ""),
+    ]
+    with pytest.raises(ForgeError):
+        native_scalar(product, "")
+    assert "operand_roles" not in BinaryIR("*", LiteralIR(2), LiteralIR(3)).to_dict()
+
+
+@pytest.mark.verifies("VER-SHAPE-SCALE-COMPOSITION-REJECTION", id="TEST-SCALE-COMPOSITION-MITCAD")
+def test_scale_chain_refused_by_mitcad():
+    """Given: A valid scaled box with a subsequent rigid movement.
+    When: Request the other backend.
+    Then: Refuse the unsupported scale without changing the model.
+    """
+    scaled = ShapeIR(ScaleIR(ShapeIR(BoxIR(6, 4, 6)), 2))
+    moved = ShapeIR(BodyMoveIR(scaled, (1, 0, 0)))
+    model = ModelIR((moved,))
+    authored = model.to_dict()
+    with pytest.raises(ForgeError, match="Material scale"):
+        Plan.from_model(model)
+    assert model.to_dict() == authored
