@@ -25,8 +25,8 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     FeatureMirrorIR,
     HoleIR,
-    ShapeIR,
     ScaleIR,
+    ShapeIR,
     ShellIR,
     SplitIR,
 )
