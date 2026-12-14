@@ -1,3 +1,19 @@
+# Step0164 — Root occurrence pattern (Candidate)
+
+[Change 0433](changes/0433-root-occurrence-pattern.md), #947, #1041.
+Maintainer approved the public extension on 2026-12-14 15:08 UTC.
+One terminal component or named root assembly row, original-inclusive
+count and positive spacing, signed parent-frame direction, shared
+definition. Neutral occurrence-pattern producer and exact authored
+source; managed SolidCraft root occurrence feature and independent
+ownership observations. No generated authored roots or material
+operands. Pinned production SCPF
+0baee90cba948910821673293c2c58b8c58673f5 uses explicit linked copies;
+this is an extension with no changes to existing model code.
+Nested source, individual selection, downstream composition,
+configuration, joints and other backend support remain deferred.
+Acceptance pending; research evidence is not product acceptance.
+
 # Step0163 — Multi-body material operations (Accepted)
 
 [Change 0432](changes/0432-joint-cut.md), #947, #1031.

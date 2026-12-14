@@ -415,6 +415,13 @@ operations:
     return_type: cbpf.Occurrence
     evidence: cbpf.Occurrence
     evidence_case: linked_copy
+  components.linear-pattern-component:
+    symbols: [cbpf.Component.linear_pattern]
+    owner: cbpf.Component
+    return_type: cbpf.OccurrencePattern
+    evidence: cbpf.ir.OccurrencePatternIR
+    evidence_case: occurrence_pattern
+    stub: not verified
   components.copy-occurrence:
     symbols: [cbpf.Occurrence.copy]
     owner: cbpf.Occurrence
