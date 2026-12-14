@@ -329,14 +329,14 @@ class SolidExecutor:
                 perforation_before = self._sheets.observe_flat_pattern(target)
             fixed_owner_before = None
             fixed_owner_after = None
-            if step.fixed_targets and native_owner is not None:
+            if step.fixed_targets:
                 fixed_owner_before = observe_fixed_owner(
                     native_payload(
                         session.call(
                             "execute", {"command": "component.list", "params": {}}
                         )
                     ),
-                    native_owner,
+                    0 if native_owner is None else native_owner,
                     live,
                     self._context.completed_body_names,
                 )
