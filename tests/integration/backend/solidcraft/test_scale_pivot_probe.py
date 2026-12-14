@@ -488,3 +488,118 @@ def test_scale_identity_retains_editable_feature(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+def test_scale_fixed_names_do_not_follow_new_split_members(
+    native_case, native_session, native_query
+):
+    """Given: A concave stock split initially into two bodies.
+    When: Scale those two names and move the split beyond the bridge.
+    Then: The new third member is not included in the existing Scale feature.
+    """
+    output, command = native_case("scale_split_dynamic_boundary")
+    design = output / "model.sc"
+    stock = ShapeIR(
+        BoxIR(20, 12, 6), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((stock, witness))
+    negative = split = scale = None
+
+    def verify(backend, x):
+        measured = {body.name: body for body in backend.measure()}
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+        sentinel = measured.pop("Sentinel")
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        assert len(measured) == (2 if x < 5 else 3)
+        assert set(measured) >= {"Stock", negative}
+        for name, body in measured.items():
+            sx = 0.5 if name in {"Stock", negative} else 1
+            if name == negative:
+                lo, hi = (0, -6, 0), (x, 6, 6)
+                area = 12 * x if x < 5 else 8 * x + 20
+            elif x < 5:
+                lo, hi = (x, -6, 0), (20, 6, 6)
+                area = 180 - 12 * x
+            else:
+                ymin, ymax = (-6, -2) if body.minimum[1] < 0 else (2, 6)
+                lo, hi = (x, ymin, 0), (20, ymax, 6)
+                area = 4 * (20 - x)
+            assert body.closed
+            assert body.minimum == pytest.approx((lo[0] * sx, *lo[1:]))
+            assert body.maximum == pytest.approx((hi[0] * sx, *hi[1:]))
+            assert body.volume_mm3 == pytest.approx(area * 6 * sx)
+        # With three members, one arm escapes the fixed participant list.
+        expected = 540 + (12 * (20 - x) if x > 5 else 0)
+        assert sum(body.volume_mm3 for body in measured.values()) == pytest.approx(
+            expected
+        )
+        for identity, name in ((split, "Partition"), (scale, "Resize")):
+            observed = native_query(backend, "timeline.inspect", {"feature": identity})
+            assert observed["id"] == identity and observed["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        native_query(
+            backend,
+            "solid.box",
+            {
+                "length": 16,
+                "width": 4,
+                "height": 12,
+                "corner": [5, -2, -1],
+                "operation": "cut",
+                "targets": ["Stock"],
+                "name": "Slot",
+            },
+        )
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "split_mm", "expression": 3, "unit": "mm"},
+        )
+        reply = native_query(
+            backend,
+            "solid.split_body",
+            {
+                "body": "Stock",
+                "plane": {"normal": [1, 0, 0], "origin": ["split_mm", 0, 0]},
+                "name": "Partition",
+            },
+        )
+        split = reply["feature"]
+        (negative,) = reply["created_bodies"]
+        reply = native_query(
+            backend,
+            "solid.scale",
+            {
+                "bodies": ["Stock", negative],
+                "origin": [0, 0, 0],
+                "factors": [0.5, 1, 1],
+                "name": "Resize",
+            },
+        )
+        scale = reply["feature"]
+        assert type(split) is int and type(scale) is int and split != scale
+        assert set(reply["changed_bodies"]) == {"Stock", negative}
+        verify(backend, 3)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 3)
+        for x in (8, 12, 2, 8, 3):
+            reply = native_query(
+                backend,
+                "parameters.change",
+                {"name": "split_mm", "expression": x},
+            )
+            assert reply["errors"] == [], reply
+            verify(backend, x)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, x)
