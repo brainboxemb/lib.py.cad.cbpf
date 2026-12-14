@@ -49,6 +49,40 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0164] - 2026-12-14
+
+### Public API and behavior
+
+- **Added:** `Component.linear_pattern(count=..., spacing=..., direction=Axis.X)`
+  produces an editable row of linked occurrences of the same component
+  definition. The count includes the original. Each placement retains
+  the source orientation; direction is in the parent coordinate frame.
+
+  ```python
+  from cbpf import Axis, Box, Component, Parameter
+
+  count = Parameter("count_n", 3, unit="")
+  pitch = Parameter("pitch_mm", 15, unit="mm")
+  with Component("Part") as part:
+      Box(6, 4, 4)
+  model = part.linear_pattern(count=count, spacing=pitch, direction=Axis.X)
+  ```
+
+  Three linked placements at 15 mm intervals share one definition.
+  The count and pitch remain editable, including count one. A named
+  root assembly can be repeated as one unit. Selecting the original
+  component instead of the pattern selects only its original placement.
+  Existing explicit copy and placement signatures are unchanged.
+
+### Known limitations
+
+- **Known limitation:** One terminal pattern of a completed root
+  component or named root assembly is supported in SolidCraft.
+  Linked or nested occurrence sources, later source placement or
+  copying, individual member selection, joints, relative placement,
+  configuration, pattern composition, drawings and exploded views
+  of the pattern are not supported. MitCAD execution is not supported.
+
 ## [Step 0163] - 2026-12-14
 
 ### Public API and behavior

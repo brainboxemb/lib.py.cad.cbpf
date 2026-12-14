@@ -23,6 +23,7 @@ EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
         "extrude_cut",
         "parameter_plate",
         "component_context",
+        "occurrence_pattern",
         "parameter_plate_function",
         "component_parameter_model",
         "component_constructor_model",
@@ -33,7 +34,7 @@ EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
     ],
 )
 def test_file_and_memory_sources_match(name: str):
-    """Given: Fifteen example models and their checked-in expected IR.
+    """Given: Example models and their checked-in expected IR.
     When: Load each model from disk and from its bytes.
     Then: Both results equal the independent expected IR.
     """

@@ -19,7 +19,7 @@ from cbpf.backend.solidcraft.stub_connector import StubConnector
 from cbpf.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from cbpf.backend.solidcraft.translators.plan import PlannedCommand
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
-from cbpf.ir.component import ComponentIR, OccurrenceIR
+from cbpf.ir.component import ComponentIR, OccurrenceIR, OccurrencePatternIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.primitives3d import CylinderIR
@@ -521,6 +521,45 @@ def test_assembly_preflight_ordinary_pattern_tool(shared):
         else:
             executor.validate_plans(model)
         assert not context.commands
+    finally:
+        context.session.close()
+
+
+@pytest.mark.parametrize("kind", ["linked", "nested", "multiple"])
+def test_occurrence_pattern_preflight_rejects_unmanaged_sources(kind):
+    """Given: A linked, nested or multiple neutral pattern intent.
+    When: Execute the assembly plan.
+    Then: Reject the unsupported producer before any CAD command.
+    """
+    part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
+    other = ComponentIR("Other", (ShapeIR(BoxIR(3, 5, 2)),))
+    linked = OccurrenceIR(part)
+    row = OccurrencePatternIR(part, 3, 15, (1, 0, 0))
+    if kind == "linked":
+        objects = (part, linked, OccurrencePatternIR(linked, 3, 15, (1, 0, 0)))
+    elif kind == "nested":
+        objects = (ComponentIR("Group", (part, row), assembly=True),)
+    else:
+        objects = (
+            part,
+            other,
+            row,
+            OccurrencePatternIR(other, 2, 20, (0, 1, 0)),
+        )
+    model = ModelIR(objects)
+    context = _context(_fixture()[:2])
+    translator = ShapeTranslator()
+    solid = SolidExecutor(
+        context, translator, SketchExecutor(context, SketchTranslator())
+    )
+    executor = AssemblyExecutor(context, translator, solid, simulated=True)
+    try:
+        with pytest.raises(ForgeError) as caught:
+            executor.execute(model, "unsupported-pattern")
+        assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+        assert caught.value.phase == "backend_translation"
+        assert not context.commands
+        assert not executor.instances
     finally:
         context.session.close()
 

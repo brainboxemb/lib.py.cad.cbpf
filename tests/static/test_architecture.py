@@ -237,6 +237,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/mitcad/plan.py": {
             "dataclasses",
+            "cbpf.ir.component",
             "cbpf.ir.model",
             "cbpf.ir.parameter",
             "cbpf.ir.primitives3d",
@@ -1751,6 +1752,9 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/executors/assembly.py": {
             "dataclasses",
+            "typing",
+            "cbpf.backend.solidcraft.commands.pattern",
+            "cbpf.ir.scalar",
             "cbpf.backend.solidcraft.joints",
             "__future__",
             "cbpf.backend",
