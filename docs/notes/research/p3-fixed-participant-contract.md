@@ -389,3 +389,18 @@ two distinct definitions and a feature-based repeat through saved
 count, pitch and source height edits. This is not a material body set:
 the repeated results are linked placements of unchanged definitions.
 No public contract change or merge is requested.
+
+### Profile material semantics audit
+
+Pinned SolidCraft [default_extrude_profiles](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/features.rs#L2075-L2135)
+distinguishes omitted profile selection (drawn material, including even-odd
+holes and enclosed gaps) from explicit all-region selection. The joint-cut
+prototype previously forced all regions because the direct-command
+witnesses used separated profiles. That is not equivalent to the neutral
+tool's ordinary extrusion semantics for nested or intersecting loops.
+Correct the experimental adapter to reuse the existing extrusion
+selection unchanged, with the same sketch-binding path as scalar
+extrusion. Keep the independent direct-command controls and all measured
+geometry assertions; update the candidate wire expectation to omitted
+selection and add a nested annular-cutter oracle with exact saved volumes.
+No IR or public API change is needed.
