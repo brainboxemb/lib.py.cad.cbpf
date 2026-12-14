@@ -33,9 +33,13 @@ def test_scale_fixed_pivot_replay(
     if not uniform:
         values.update(fy_n=1 if identity else 0.5, fz_n=1 if identity else 2)
     pivot = (2, -1, 1)
-    stock = ShapeIR(BoxIR(6, 4, height), position=(0, 3, 0), anchor="bottom", name="Stock")
+    stock = ShapeIR(
+        BoxIR(6, 4, height), position=(0, 3, 0), anchor="bottom", name="Stock"
+    )
     moved = ShapeIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
-    scale = ShapeIR(ScaleIR(moved, fx if uniform else (fx, fy, fz), pivot), name="Stock")
+    scale = ShapeIR(
+        ScaleIR(moved, fx if uniform else (fx, fy, fz), pivot), name="Stock"
+    )
     witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     model = ModelIR((witness, scale))
 
@@ -71,9 +75,11 @@ def test_scale_fixed_pivot_replay(
         assert set(result.created_bodies) == {"Stock", "Sentinel"}
         wire = [item.to_dict() for item in backend.last_commands]
         (args,) = [row["params"] for row in wire if row["command"] == "solid.scale"]
-        expected = {"factor": "factor_n"} if uniform else {
-            "factors": ["factor_n", "fy_n", "fz_n"]
-        }
+        expected = (
+            {"factor": "factor_n"}
+            if uniform
+            else {"factors": ["factor_n", "fy_n", "fz_n"]}
+        )
         assert args == {"bodies": ["Stock"], "origin": list(pivot), **expected}
         feature = result.created_features[-1]
         feature_name = native_query(backend, "timeline.inspect", {"feature": feature})[
@@ -139,7 +145,9 @@ def test_scale_shared_definition_before_placement(
     fy = ParameterIR("fy_n", LiteralIR(0.5), "")
     fz = ParameterIR("fz_n", LiteralIR(1.5), "")
     offset = ParameterIR("offset_mm", LiteralIR(100), "mm")
-    stock = ShapeIR(BoxIR(6, 4, height), position=(10, 3, 0), anchor="bottom", name="Stock")
+    stock = ShapeIR(
+        BoxIR(6, 4, height), position=(10, 3, 0), anchor="bottom", name="Stock"
+    )
     pivot = (1, 2, 0)
     root = ShapeIR(ScaleIR(stock, (fx, fy, fz), pivot), name="Stock")
     part = ComponentIR("Part", (root,))
@@ -159,17 +167,27 @@ def test_scale_shared_definition_before_placement(
     def verify(backend):
         h, ox = values["height_mm"], values["offset_mm"]
         factors = tuple(values[key] for key in ("fx_n", "fy_n", "fz_n"))
-        lo = tuple(o + s * (p - o) for o, s, p in zip(pivot, factors, (7, 1, 0), strict=True))
-        hi = tuple(o + s * (p - o) for o, s, p in zip(pivot, factors, (13, 5, h), strict=True))
+        lo = tuple(
+            o + s * (p - o) for o, s, p in zip(pivot, factors, (7, 1, 0), strict=True)
+        )
+        hi = tuple(
+            o + s * (p - o) for o, s, p in zip(pivot, factors, (13, 5, h), strict=True)
+        )
         volume = 24 * h * math.prod(factors)
         expected = [
             ((49, -1, 0), (51, 1, 2), 8),
             ((ox - hi[1], 10 + lo[0], lo[2]), (ox - lo[1], 10 + hi[0], hi[2]), volume),
-            ((200 + lo[1], 20 - hi[0], lo[2]), (200 + hi[1], 20 - lo[0], hi[2]), volume),
+            (
+                (200 + lo[1], 20 - hi[0], lo[2]),
+                (200 + hi[1], 20 - lo[0], hi[2]),
+                volume,
+            ),
         ]
         measured = sorted(backend.measure(), key=lambda item: item.minimum)
         assert len(measured) == len(expected)
-        for body, (minimum, maximum, amount) in zip(measured, sorted(expected), strict=True):
+        for body, (minimum, maximum, amount) in zip(
+            measured, sorted(expected), strict=True
+        ):
             assert body.closed
             assert body.minimum == pytest.approx(minimum, abs=1e-5)
             assert body.maximum == pytest.approx(maximum, abs=1e-5)
