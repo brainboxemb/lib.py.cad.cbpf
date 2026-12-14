@@ -24,7 +24,7 @@ usage:
 parameters:
   - {name: count, type: Scalar, kind: keyword-only, description: Original-inclusive integer count or dimensionless expression.}
   - {name: spacing, type: Scalar, kind: keyword-only, unit: mm, description: Positive distance between consecutive occurrences.}
-  - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, description: Nonzero direction in the parent frame.}
+  - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Nonzero direction in the parent frame.}
 returns: OccurrencePattern
 return_description: The terminal editable pattern including its original occurrence.
 examples:
