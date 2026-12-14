@@ -56,8 +56,7 @@ def test_complete_set_circular_quantity_replay(
         for body in bodies.values():
             assert body.closed and body.volume_mm3 == pytest.approx(size**3)
             center = tuple(
-                (lo + hi) / 2
-                for lo, hi in zip(body.minimum, body.maximum, strict=True)
+                (lo + hi) / 2 for lo, hi in zip(body.minimum, body.maximum, strict=True)
             )
             station = tuple(round(v, 5) for v in center)
             assert station in expected, (station, values)
