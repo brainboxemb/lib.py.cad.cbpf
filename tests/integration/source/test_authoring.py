@@ -60,8 +60,7 @@ def test_joint_cut_candidate_compiler_preserves_roots(tmp_path, mode):
     Then: Preserve the selected owner, target ordering and shared parameters.
     """
     prefix = """\
-from cbpf import Box, Component, Parameter, Rectangle2D, Sketch
-from cbpf.frontend.bodies.shape import _joint_cut
+from cbpf import Box, Component, Parameter, Rectangle2D, Sketch, cut
 
 witness = Box(2, 2, 2, name="Witness").move(y=20)
 """
@@ -73,7 +72,7 @@ right = Box(6, 5, height, name="Right").move(x=10)
 with Sketch("Cutters") as sketch:
     Rectangle2D(30, 2)
 tool = sketch.extrude(depth)
-joint = _joint_cut(targets=(right, left), tool=tool)
+joint = cut(targets=(right, left), tool=tool)
 """
     if mode == "linked":
         source = (
@@ -117,14 +116,13 @@ def test_rejected_joint_cut_does_not_leak_compiler_scope():
     Then: Report the authored error and preserve fresh root collection.
     """
     source = """\
-from cbpf import Box
-from cbpf.frontend.bodies.shape import _joint_cut
+from cbpf import Box, cut
 
 a = Box(5, 5, 10)
 b = Box(6, 5, 10)
 tool = Box(1, 2, 3)
 a.move(x=20)
-joint = _joint_cut(targets=(a, b), tool=tool)
+joint = cut(targets=(a, b), tool=tool)
 """
     forge = Forge()
     with pytest.raises(ForgeError) as caught:

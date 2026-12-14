@@ -1,4 +1,4 @@
-"""Exercise the private joint-cut authoring candidate through Forge."""
+"""Exercise the public joint-cut authoring candidate through Forge."""
 
 from textwrap import indent
 
@@ -17,8 +17,7 @@ def test_joint_cut_authoring_replay(linked, native_case, forge_session, native_q
     output, command = native_case(f"joint_cut_authoring_{linked}")
     design = output / "model.sc"
     prefix = """\
-from cbpf import Anchor, Box, Component, Parameter, Rectangle2D, Sketch
-from cbpf.frontend.bodies.shape import _joint_cut
+from cbpf import Anchor, Box, Component, Parameter, Rectangle2D, Sketch, cut
 
 witness = Box(2, 2, 2, anchor=Anchor.BOTTOM, name="Sentinel")
 """
@@ -30,7 +29,7 @@ b = Box(5, 5, height, anchor=Anchor.BOTTOM, name="B").move(x=10)
 with Sketch("Cutters") as sketch:
     Rectangle2D(30, 7)
 tool = sketch.extrude(depth)
-joint = _joint_cut(targets=(b, a), tool=tool)
+joint = cut(targets=(b, a), tool=tool)
 """
     source = prefix + body
     if linked:

@@ -1,10 +1,19 @@
-"""Exercise the joint-cut authoring candidate before public API review."""
+"""Exercise the joint-cut authoring candidate through the public candidate."""
 
 import pytest
 
-from cbpf import Box, Faces, ForgeError, Parameter, Plane, Rectangle2D, Sketch, feature
+from cbpf import (
+    Box,
+    Faces,
+    ForgeError,
+    Parameter,
+    Plane,
+    Rectangle2D,
+    Sketch,
+    cut,
+    feature,
+)
 from cbpf.frontend.authoring import collect_component, collect_roots, register
-from cbpf.frontend.bodies.shape import _joint_cut
 from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import JointCutIR
 
@@ -22,7 +31,7 @@ def test_joint_cut_replaces_exact_roots_once():
         with Sketch("Cutters") as sketch:
             Rectangle2D(30, 2)
         tool = sketch.extrude(depth)
-        result = _joint_cut(targets=(right, left), tool=tool)
+        result = cut(targets=(right, left), tool=tool)
         assert tuple(roots.values()) == (witness, result)
         intent = result.to_ir().geometry
         assert isinstance(intent, JointCutIR)
@@ -45,7 +54,7 @@ def test_equal_geometry_keeps_distinct_authored_targets(collected):
         b = Box(5, 5, 10)
         tool = Box(1, 2, 3)
         assert a.to_ir() == b.to_ir() and a.to_ir() is not b.to_ir()
-        result = _joint_cut(targets=(a, b), tool=tool)
+        result = cut(targets=(a, b), tool=tool)
         intent = result.to_ir().geometry
         assert isinstance(intent, JointCutIR)
         assert intent.targets[0] is a.to_ir()
@@ -82,7 +91,7 @@ def test_invalid_joint_selection_keeps_scope(defect):
             "bad-tool": (a, b),
         }[defect]
         with pytest.raises(ForgeError) as caught:
-            _joint_cut(targets=targets, tool=None if defect == "bad-tool" else tool)
+            cut(targets=targets, tool=None if defect == "bad-tool" else tool)
         assert caught.value.code == "INVALID_BOOLEAN"
         assert tuple(roots.values()) == before
 
@@ -104,7 +113,7 @@ def test_joint_cut_requires_current_roots(defect):
             a = external
         before = tuple(roots.values())
         with pytest.raises(ForgeError, match="current body roots"):
-            _joint_cut(targets=(a, b), tool=tool)
+            cut(targets=(a, b), tool=tool)
         assert tuple(roots.values()) == before
 
 
@@ -119,7 +128,7 @@ def test_cross_owner_joint_cut_keeps_both_scopes():
             body, tool = Box(6, 5, 10), Box(1, 2, 3)
             before = tuple(local.values())
             with pytest.raises(ForgeError) as caught:
-                _joint_cut(targets=(foreign, body), tool=tool)
+                cut(targets=(foreign, body), tool=tool)
             assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
             assert tuple(local.values()) == before
         assert tuple(parent.values()) == (foreign,)
@@ -142,7 +151,7 @@ def test_joint_cut_keeps_operand_metadata_on_rejection(kind, collected):
             body.set(size_mm=6)
         config, edits = body._configuration, body._parameter_edits
         with pytest.raises(ForgeError) as caught:
-            _joint_cut(targets=(body, other), tool=tool)
+            cut(targets=(body, other), tool=tool)
         assert caught.value.code == (
             "INVALID_CONFIGURATION"
             if kind == "configured"
@@ -172,7 +181,7 @@ def test_joint_cut_rejects_shared_material_ancestry(selected):
         before = tuple(roots.values())
         targets = (a, copy) if selected else (a, b)
         with pytest.raises(ForgeError, match="exclusive material dependencies"):
-            _joint_cut(targets=targets, tool=tool)
+            cut(targets=targets, tool=tool)
         assert tuple(roots.values()) == before
 
 
@@ -187,7 +196,7 @@ def test_joint_cut_cannot_capture_named_feature():
         handle = feature("Joint")
         with pytest.raises(ForgeError) as caught:
             with handle:
-                _joint_cut(targets=(a, b), tool=tool)
+                cut(targets=(a, b), tool=tool)
         assert caught.value.code == "INVALID_FEATURE"
         assert handle._intent is None
         assert tuple(roots.values()) == before
@@ -212,9 +221,9 @@ def test_joint_cut_rolls_back_failed_registration(monkeypatch):
         with monkeypatch.context() as patch:
             patch.setattr("cbpf.frontend.bodies.shape.register", fail)
             with pytest.raises(RuntimeError, match="registration failed"):
-                _joint_cut(targets=(a, b), tool=tool)
+                cut(targets=(a, b), tool=tool)
         assert tuple(roots.values()) == before
-        result = _joint_cut(targets=(a, b), tool=tool)
+        result = cut(targets=(a, b), tool=tool)
         assert tuple(roots.values()) == (result,)
 
 
@@ -265,7 +274,7 @@ def test_joint_result_is_not_a_scalar_operand(operation):
     """
     with collect_roots() as roots:
         a, b, tool = Box(5, 5, 10), Box(6, 5, 10), Box(1, 2, 3)
-        result = _joint_cut(targets=(a, b), tool=tool)
+        result = cut(targets=(a, b), tool=tool)
         other, extra = Box(1, 2, 3), Box(2, 3, 4)
         size = Parameter("size_mm", 5)
         before = tuple(roots.values())
@@ -276,8 +285,8 @@ def test_joint_result_is_not_a_scalar_operand(operation):
             "intersect": lambda: result & other,
             "union": lambda: result | other,
             "tool": lambda: other - result,
-            "joint-target": lambda: _joint_cut(targets=(result, other), tool=extra),
-            "joint-tool": lambda: _joint_cut(targets=(other, extra), tool=result),
+            "joint-target": lambda: cut(targets=(result, other), tool=extra),
+            "joint-tool": lambda: cut(targets=(other, extra), tool=result),
             "move": lambda: result.move(x=1),
             "at": lambda: result.at(x=1),
             "rotate": lambda: result.rotate(z=90),
