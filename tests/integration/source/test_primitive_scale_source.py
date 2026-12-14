@@ -6,7 +6,6 @@ from cbpf.forge import Forge
 from cbpf.ir import SphereIR
 from cbpf.ir.shape import ScaleIR, ShapeIR
 
-
 SOURCE = """\
 from cbpf import Sphere, Parameter
 
