@@ -893,7 +893,9 @@ class ScaleIR:
         except ForgeError as error:
             if error.code == "INVALID_SCALE":
                 raise
-            raise _invalid_scale("Factors must be finite and positive; pivot must be literal XYZ.") from error
+            raise _invalid_scale(
+                "Factors must be finite and positive; pivot must be literal XYZ."
+            ) from error
         object.__setattr__(self, "factor", factor)
         object.__setattr__(self, "origin", origin)
 
@@ -2199,4 +2201,6 @@ def _invalid_scale(message: str) -> ForgeError:
 
 
 def _scale_result_reference() -> ForgeError:
-    return _invalid_scale("Initial Scale result is terminal; datum and continuation are deferred.")
+    return _invalid_scale(
+        "Initial Scale result is terminal; datum and continuation are deferred."
+    )
