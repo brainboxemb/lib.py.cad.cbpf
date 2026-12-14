@@ -1411,3 +1411,69 @@ milestone. Do not silently add it to the green candidate, since its
 scalar semantics and removal classification must be reviewed together
 with the existing dependency paths above. Preserve the active S161
 marker and the parked S162 branch.
+
+
+### Proposed acceptance ordering and review text
+
+Recommendation for review: accept the internal result-lifetime correction
+before promoting a new complete-set public behavior. The counterexample
+exists in S161 independently of the complete-set candidate. Keep the
+candidate and its measured evidence available; do not broaden it to
+arbitrary material operations or component-local sets. This is an
+ordering proposal, not authorization to allocate or reuse a step number.
+
+Proposed internal checkpoint:
+
+- Current-result identity: an observed handle belongs to exactly one
+  current result in its execution owner. Transferring a retained handle,
+  or observing a reused handle after removal, does not revalidate the
+  earlier result.
+- Material versus nonmaterial result: an explicitly valid empty material
+  result may be a final root. A removal with no material result cannot
+  serve as a final root. A duplicate root index is always invalid.
+- Independent feature history: earlier feature bindings remain accessible
+  through exact feature indices after their body results transfer.
+- Compatibility: preserve copy/mirror, explicit removal, attachments,
+  topology selectors, earlier-root sketch projections, and existing
+  scalar and variable material response checks. No frontend or IR change.
+
+Verification should exercise actual `BodyExecution` and the existing
+executor/plan, not a second model of the implementation. Preserve the
+research tests as the independent oracle; include transfer of a complete
+tuple, same-handle scalar transfer, reuse, partial loss, empty/no-result
+classification, duplicate roots and the nonconsuming control. Run all
+existing source tests and measured primary cases on the exact candidate
+revision; do not accept solely on a successful isolated ledger test.
+
+After that internal boundary, proposed first set-repeat specification
+text for review (not yet a normative SPEC):
+
+> A root-owned, ordinary rectangular body pattern may directly receive
+> one ordinary circular repeat with two original-inclusive positions
+> across 360 degrees about the root Z axis, using start alignment.
+> Preserve the complete original result and the rotated copy of every
+> current member as separate bodies. Retain the authored source counts,
+> pitch and source dimensions in editable saved history. Independent
+> roots and completed component definitions remain unchanged. The
+> rectangular producer and its seed require exclusive authored use.
+> No named or annotated set, explicit applied-feature selection, set
+> member selection, set transform, component-local set consumption or
+> further material operation is established by this scope.
+
+Proposed backend requirement: bind the exact earlier rectangular producer
+feature; never enumerate body names as the persistent operand. Validate
+the initial number of retained and created members and exact document
+inventory, reject unrelated effects, and transfer the complete owner-local
+result only after validation. The fact that the producer initially has one
+body does not make it an eligible scalar operand.
+
+Proposed measured acceptance includes count-one and count-growth/shrink,
+both previously measured producer layouts (XY/start and XZ with reversed
+X/start and Z/end), asymmetric signed bore offsets, independent equal-size
+producers, completed group membership, and saved reopen. The tested
+layouts are witnesses of the existing rectangular source domain, not
+an assertion of exhaustive plane and alignment combinations. Keep
+the previous scalar Move refusal and all negative scope assertions.
+
+No normative files, public signatures, active marker or immutable
+snapshots are changed by this proposal.
