@@ -1739,3 +1739,41 @@ execution claim about SCPF, and no proposed breaking change to
 existing CBPF scalar methods. This comparison supports the need
 for a reviewed explicit authored participant representation rather
 than an undocumented list overload.
+
+
+### Final Ready evidence for the internal candidate
+
+PR #1028 at exact Ready head
+`3be9084ee86cb3727391fa857369379306d73f5d`, base
+`09f857ded50aa48889cadbf342b8aca71e787ec5`,
+[run 49231009197](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49231009197)
+passed all configured primary layers: 1859 unit, 479 integration,
+539 tooling, seven architecture and 741 measured SolidCraft cases.
+Total check duration 366.2 s, measured backend layer 279.7 s.
+The push-triggered earlier run at the same head was superseded by
+the Ready event and cancelled. No required check or test assertion
+was weakened. The candidate is eligible for owner review and merge
+subject to current-head/base freshness; no integration or permanent
+acceptance is claimed. S161 remains the accepted baseline.
+
+### Existing scalar empty material path: independent measured control
+
+Research #1026 at `76f1ee7af4247fc80f7b0d20a2ce3aaff98c898a`,
+[run 49231743764](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49231743764),
+passed two direct neutral adapter cases on unchanged S161. A 5 x 5 x
+10 mm receiver is completely consumed by a depth-driven Box cut.
+The first model has zero bodies; the second has only its intersecting
+independent sentinel. Both return the exact initial created-body
+inventory, save/reopen, restore the receiver at depths five and two
+with analytic bounds and volumes, then return to complete consumption
+at depth ten. The emitted command selects only A, and the actual
+cut feature identity remains stable. The sentinel stays unchanged.
+
+Initial research run 49231602192 reached the correct empty execution
+result but stopped at an incorrect test assumption that an unnamed
+primitive cut always appears in ExecutionResult.created_features.
+The corrected oracle observes the actual last SolidCraft command
+and timeline feature directly. Geometry, inventory and saved-edit
+assertions are unchanged. This establishes existing scalar replay,
+not a new public multi-participant contract, and does not change
+#1028 or its acceptance inventory.
