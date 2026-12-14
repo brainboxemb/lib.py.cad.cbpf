@@ -474,3 +474,15 @@ occurrence pattern support from this material operation. #1030,
 #1032 and #1033 retain distinct capability blockers; the complete
 occurrence-set research is separate. No numbered step, public API
 or production merge has been approved by this prototype.
+
+Nested occurrence research 8cf99766 passed both controls in run
+49266789647. A parent translated by 100 mm and turned 90 degrees
+contains one part with independently measured local and world frames.
+The definition-name pattern follows the world X direction through
+count and pitch edits, with copies remaining in the same nested owner.
+Selecting the exact nested occurrence path gives the same initial
+geometry and owner but creates only fixed linked placements, no
+pattern feature. Their IDs and local poses remain fixed while shared
+definition height edits propagate. The independent oracles confirm
+the upstream source distinction and extend #1033 to nested paths.
+No product occurrence-pattern contract has been introduced.
