@@ -1658,3 +1658,56 @@ are not evidence for their combined tree.
 
 No branch reconciliation or dependent implementation is performed
 by this plan. No new public contract or step number is allocated.
+
+
+## 23. P3c design preparation: fixed participants are not a complete-set selector
+
+This is preparation for a subsequent review only. #1028 must complete
+integration and permanent checks, then #1027 must reconcile and obtain
+its own reviewed acceptance. No dependent code or public syntax is
+authorized by this section.
+
+The existing neutral `BooleanIR` has exactly one left ShapeIR receiver,
+one right tool, receiver origin and a single receiver Lineage. The
+existing `ExtrudeIR` describes planar construction, not material
+participants. A public list of independent receiver shapes therefore
+cannot be added merely by loosening a type check on BooleanIR: owner
+validation, root collection, material dependencies, lineage and
+serialization would need to represent every consumed receiver explicitly.
+
+For the first actual fixed-participant caller, review a finite
+one-sided cut from an independent root-plane sketch, on exactly two
+distinct explicitly authored same-owner single-body results. Both
+selected results are consumed as authored results, even if a physical
+body survives unchanged. Other roots remain independent. Initially
+exclude face-attached or through-all tools, joins, dynamic body-set
+membership, individual pattern members, copied or shared operands,
+component-local selection, and further operations on a result whose
+cardinality may vary. The result may be empty, one body or multiple
+bodies. This is an evidence-bounded first caller, not a general
+material-operation API decision.
+
+| Layer | Required design boundary |
+| --- | --- |
+| Frontend and neutral IR | Preserve exact ordered receiver identities and tool, owner-local exclusivity and parameter dependencies. Review concrete public syntax and neutral lineage before implementation. Do not overload a scalar Shape reference to silently mean one arbitrary member. |
+| PlannedCommand | A fixed list of explicitly selected result indices is a different demand from one scalar index or a whole set from one producer. Extend the existing plan only when an actual caller requires it, not with a parallel scheduler. |
+| ExtrudeCommand | Reuse the already measured `targets` wire field. Preserve existing scalar binding and exact one-element serialization; a fixed multi-target binding must require a distinct ordered nonempty sequence. |
+| Result validation | For selected handles P and unrelated live/completed inventory, validate exact created, removed and changed effects and the resulting inventory. Order retained selected handles by authored selection, then new outputs by observed response order. The existing ValidatedTransition already carries result identities and consumed handles. |
+| BodyExecution | Transfer all selected current handles to the single new result; retire removed ones. Empty material tuple remains distinct from no result. Independent current roots and historical feature bindings are preserved. |
+
+The fixed scope must not be encoded by a frozen name list from a
+count-driven pattern. The measured dynamic material counterexample
+and two-axis template-name counterexample remain explicit refusals.
+No implicit all-intersecting fallback: it would change an unrelated
+overlapping root. Do not translate one authored operation into two
+independent cuts simply to avoid representing its joint material
+result, since split/removal, feature history and saved edits have
+different semantics.
+
+Before selecting a public contract, compare the pinned production
+Forge material authoring surface and neutral ownership representation.
+The prior production pattern comparison is not a material-API
+comparison. Preserve source/geometry verification from #1026,
+especially an unchanged intersecting sentinel, partial cut, split,
+complete consumption and saved restoration. No new product change
+or milestone is introduced here.
