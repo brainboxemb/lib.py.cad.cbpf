@@ -76,8 +76,7 @@ def test_repeated_associated_pivots(
     # authored origin, and obtain bounds centres from actual extrema.
     def numeric_stages():
         length, width, height, x = (
-            values[key]
-            for key in ("length_mm", "width_mm", "height_mm", "position_mm")
+            values[key] for key in ("length_mm", "width_mm", "height_mm", "position_mm")
         )
         points = [
             (x + a, 3 + b, -2 + c)
@@ -199,9 +198,7 @@ def test_repeated_associated_pivots(
     ) + ((p["last_deg"], "deg"),)
     resolved = resolve_parameters(model.objects, extra_scalars=extras)
     assert {q.name: q.unit for q in resolved} == {key: unit(key) for key in values}
-    dependencies = {
-        id(ref) for expr, _ in extras for ref in parameter_references(expr)
-    }
+    dependencies = {id(ref) for expr, _ in extras for ref in parameter_references(expr)}
     assert dependencies == {id(q) for q in p.values()}
 
     def verify(backend):
