@@ -129,14 +129,28 @@ def _response():
     }
 
 
+def _root_snapshot():
+    return {
+        "components": [
+            {"id": 0, "bodies": ["A", "B", "Sentinel"]},
+            {"id": 1, "bodies": ["Completed"]},
+            {"id": 2, "bodies": []},
+        ]
+    }
+
+
 def _validate(response, command=None, **options):
+    live = {"A", "B", "Sentinel"}
+    completed = {"Completed"}
     kwargs = {
         "target": None,
         "tool": None,
-        "live": {"A", "B", "Sentinel"},
-        "completed": {"Completed"},
+        "live": live,
+        "completed": completed,
         "expected_name": None,
         "native_owner": None,
+        "fixed_owner_before": observe_fixed_owner(_root_snapshot(), 0, live, completed),
+        "fixed_owner_after": _root_snapshot(),
     }
     return validate_transition(command or _command(), response, **(kwargs | options))
 
@@ -168,7 +182,9 @@ def test_fixed_participant_transition_preserves_exact_order(
         created_bodies=created,
         changed_bodies=changed,
     )
-    transition = _validate(response)
+    after = _root_snapshot()
+    after["components"][0]["bodies"] = ["Sentinel", *expected]
+    transition = _validate(response, fixed_owner_after=after)
     assert transition == ValidatedTransition(expected, ("B", "A"), 42, None)
     execution: BodyExecution[str, int] = BodyExecution()
     execution.record(("A",), feature=1)
@@ -364,4 +380,55 @@ def test_component_fixed_transition_refuses_reparenting(defect):
     with pytest.raises(ForgeError):
         _validate(
             response, native_owner=1, fixed_owner_before=before, fixed_owner_after=after
+        )
+
+
+@pytest.mark.parametrize(
+    "defect",
+    [
+        "created",
+        "completed",
+        "retained",
+        "duplicate",
+        "lost-empty",
+        "extra-empty",
+        "missing-before",
+        "missing-after",
+    ],
+)
+def test_root_fixed_transition_refuses_reparenting(defect):
+    """Given: Correct cut effects but an invalid root or foreign ownership partition.
+    When: Validate the proposed material transition.
+    Then: Reject it before committing the material result.
+    """
+    before = observe_fixed_owner(
+        _root_snapshot(), 0, {"A", "B", "Sentinel"}, {"Completed"}
+    )
+    response = _response() | {
+        "bodies": ["Completed", "Sentinel", "A", "A2"],
+        "removed_bodies": ["B"],
+        "changed_bodies": ["A"],
+        "created_bodies": ["A2"],
+    }
+    after = _root_snapshot()
+    root, foreign, empty = after["components"]
+    root["bodies"] = ["Sentinel", "A", "A2"]
+    if defect == "completed":
+        foreign["bodies"].remove("Completed")
+        root["bodies"].append("Completed")
+    elif defect == "duplicate":
+        empty["bodies"].append("A")
+    elif defect == "lost-empty":
+        after["components"].pop()
+    elif defect == "extra-empty":
+        after["components"].append({"id": 3, "bodies": []})
+    elif defect in {"created", "retained"}:
+        body = "A2" if defect == "created" else "A"
+        root["bodies"].remove(body)
+        foreign["bodies"].append(body)
+    with pytest.raises(ForgeError):
+        _validate(
+            response,
+            fixed_owner_before=None if defect == "missing-before" else before,
+            fixed_owner_after=None if defect == "missing-after" else after,
         )
