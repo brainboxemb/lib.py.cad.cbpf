@@ -142,3 +142,12 @@ specifications:
       the source with the same scaled material receiver; retain a managed
       feature even when the initial factor is one. Preserve independent
       material and reject unverified continuation or reused dependencies.
+  - id: SPEC-SHAPE-SCALE-COMPOSITION
+    title: Preserve ordered scale and rigid transformations
+    statement: >-
+      Compose fixed-point scale with relative move and owner-axis rotation
+      on one stable material receiver. Transform the authored origin by
+      each affine scale and translate it by each move; rotation about the
+      current authored origin retains that origin. Keep derived length and
+      unitless factor roles, operation order and editable dependencies.
+      Refuse other consumers, annotations and external datums of the chain.

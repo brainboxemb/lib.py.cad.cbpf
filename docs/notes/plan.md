@@ -20,8 +20,9 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S163 | P3c — Multi-body Material Operations | Accepted; permanent evidence and exact archive verified |
 | S164 | P3d — Component and Occurrence Ownership | Accepted; permanent evidence and exact archive verified |
 | S165 | P3e — Editable complete material partition | Accepted; permanent evidence and exact archive verified |
-| S166 | P3f — Fixed-point positive scalar Scale | Candidate #1048, Change 0435 |
-| Subsequent steps | Oriented side retention/selection and broader Scale composition | Research and approved target; allocate in dependency order |
+| S166 | P3f — Fixed-point positive scalar Scale | Accepted; permanent evidence and exact archive verified |
+| S167 | P3f — Ordered scalar Scale and rigid transform composition | Candidate #1053, Change 0436 |
+| Subsequent steps | Oriented side retention/selection, associative Scale pivots and other composition | Research and approved target; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
@@ -35,8 +36,13 @@ and the [S165 review](../dhf/history/reviews/step0165-material-partition.md)
 record accepted terminal Split, permanent 49342210523, evidence 5e781f82
 and exact snapshot f0983202. Side retention research must prove its
 bounded replay; general dynamic side selection remains open (#1032).
-The independent fixed scalar Scale design may proceed in a separate
-ordered step without requiring general dynamic-side support. Preserve the earlier cylinder-grid work
+[Change 0435](../dhf/changes/0435-material-scale.md) and the
+[S166 review](../dhf/history/reviews/step0166-material-scale.md)
+record accepted fixed-point Scale, permanent 49350892898, evidence
+9fae918a and exact snapshot 492a0b16. Ordered scale and rigid-transform
+composition research #1051 passed four saved replay cases; the next
+bounded implementation must preserve affine authored origins and
+unit roles without requiring general dynamic-side support. Preserve the earlier cylinder-grid work
 (Change 0430 / #1024) on its branch without an assigned step number.
 It may receive a new number when the general architecture permits it.
 No historical snapshot or tag is rewritten.

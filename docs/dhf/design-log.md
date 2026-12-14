@@ -1,4 +1,15 @@
-# Step0166 — Editable positive material scaling (Candidate)
+# Step0167 — Ordered scalar Scale and rigid transformation composition (Candidate)
+
+[Change 0436](changes/0436-scale-transform-composition.md), #1053.
+S166 permanent and archive verified. Existing public signatures;
+stable box-rooted Scale/Move/Rotate history, affine authored origin
+and explicit derived length-by-factor operand roles. Preserve exact
+material identity and operation order; no rigid frame approximation,
+other geometry consumers, external datums, dynamic sets or runtime
+upgrade. Research #1051 run 49352460754 passed six affine replay cases.
+Product acceptance pending.
+
+# Step0166 — Editable positive material scaling (Accepted)
 
 [Change 0435](changes/0435-material-scale.md), #1048.
 Maintainer-approved Scale target, first bounded fixed-point scalar
@@ -10,7 +21,10 @@ and owner inventory; no new registry. Pinned production SCPF
 0baee90cba948910821673293c2c58b8c58673f5 has no equivalent public API;
 no production, consumer or runtime changes. General side selection,
 associative pivots, downstream geometry and dynamic sets remain open.
-Candidate acceptance and permanent archive are pending.
+Full Ready 49347941817 and permanent 49350892898 passed: 2169 unit,
+492 integration, 539 tooling, 7 architecture, 807 SolidCraft.
+Accepted DEV 8210b09b, evidence 9fae918a, exact snapshot 492a0b16.
+[S166 review](history/reviews/step0166-material-scale.md).
 
 # Step0165 — Editable complete material partition (Accepted)
 

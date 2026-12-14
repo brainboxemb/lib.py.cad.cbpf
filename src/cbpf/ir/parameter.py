@@ -121,6 +121,7 @@ def same_scalar_expression(a: float | ScalarIR, b: float | ScalarIR) -> bool:
     if isinstance(a, BinaryIR) and isinstance(b, BinaryIR):
         return (
             a.operator == b.operator
+            and a.operand_roles == b.operand_roles
             and same_scalar_expression(a.left, b.left)
             and same_scalar_expression(a.right, b.right)
         )
