@@ -89,6 +89,7 @@ __all__ = [
     "BooleanIR",
     "JointCutIR",
     "SplitIR",
+    "ScaleIR",
     "CounterboreIR",
     "CountersinkIR",
     "Depth",
@@ -129,6 +130,7 @@ class ShapeIR:
         | BooleanIR
         | JointCutIR
         | SplitIR
+        | ScaleIR
         | BodyMoveIR
         | BodyMirrorIR
         | FeatureMirrorIR
@@ -172,6 +174,7 @@ class ShapeIR:
                 BooleanIR,
                 JointCutIR,
                 SplitIR,
+                ScaleIR,
                 BodyMoveIR,
                 BodyMirrorIR,
                 FeatureMirrorIR,
@@ -201,6 +204,16 @@ class ShapeIR:
             or self.position != (0, 0, 0)
         ):
             raise _split_result_reference()
+        if isinstance(self.geometry, ScaleIR) and (
+            self.name != self.geometry.source.name
+            or self.feature_name is not None
+            or self.operation_name is not None
+            or self.material is not None
+            or self.appearance is not None
+            or self.feature_suppressed
+            or self.position != (0, 0, 0)
+        ):
+            raise _scale_result_reference()
         object.__setattr__(self, "name", body_label(self.name))
         if self.material is not None and not isinstance(self.material, MaterialIR):
             raise ForgeError(
@@ -251,6 +264,7 @@ class ShapeIR:
                     BooleanIR,
                     JointCutIR,
                     SplitIR,
+                    ScaleIR,
                     BodyMoveIR,
                     BodyMirrorIR,
                     FeatureMirrorIR,
@@ -426,6 +440,8 @@ class ShapeIR:
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
+        if isinstance(self.geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(self.geometry, SplitIR):
             raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
@@ -477,6 +493,8 @@ class ShapeIR:
 
     def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
+        if isinstance(self.geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(self.geometry, SplitIR):
             raise _split_result_reference()
         angles = scalar_rotation_angles(x, y, z)
@@ -492,6 +510,8 @@ class ShapeIR:
         anchor: Anchor | str | None = None,
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
+        if isinstance(self.geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(self.geometry, SplitIR):
             raise _split_result_reference()
         authored = scalar_coordinates(x, y, z)
@@ -542,6 +562,8 @@ class ShapeIR:
     def origin_coordinates(self) -> ScalarXYZ:
         """Preserve the authored origin through ordered symbolic body moves."""
         geometry = self.geometry
+        if isinstance(geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(geometry, SplitIR):
             raise _split_result_reference()
         if isinstance(geometry, JointCutIR):
@@ -554,6 +576,8 @@ class ShapeIR:
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
+        if isinstance(self.geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(self.geometry, SplitIR):
             raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
@@ -620,6 +644,8 @@ class ShapeIR:
     def orientation_frame(self) -> Frame:
         """Resolve orientation without evaluating symbolic lengths or position."""
         geometry = self.geometry
+        if isinstance(geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(geometry, SplitIR):
             raise _split_result_reference()
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
@@ -831,6 +857,61 @@ class SplitIR:
                 if isinstance(self.plane, Plane)
                 else self.plane.to_dict()
             ),
+        }
+
+
+@dataclass(frozen=True)
+class ScaleIR:
+    """Scale one material receiver about a fixed owner-local point."""
+
+    source: ShapeIR
+    factor: ScalarValue | ScalarXYZ = field(metadata={"unit_role": ""})
+    origin: XYZ = (0, 0, 0)
+
+    def __post_init__(self) -> None:
+        """Validate positive factors and a finite fixed pivot."""
+        if not isinstance(self.source, ShapeIR):
+            raise _invalid_scale("Expected one material source.")
+        if isinstance(self.source.geometry, (JointCutIR, SplitIR, ScaleIR)):
+            raise _invalid_scale("Expected a continuable material source.")
+        try:
+            if isinstance(self.factor, tuple):
+                if len(self.factor) != 3:
+                    raise _invalid_scale("Expected three XYZ factors.")
+                x, y, z = self.factor
+                factor: ScalarValue | ScalarXYZ = (
+                    positive_scalar_dimension(x, "scale x"),
+                    positive_scalar_dimension(y, "scale y"),
+                    positive_scalar_dimension(z, "scale z"),
+                )
+            else:
+                factor = positive_scalar_dimension(self.factor, "scale factor")
+            if not isinstance(self.origin, tuple) or len(self.origin) != 3:
+                raise _invalid_scale("Expected one literal XYZ pivot.")
+            ox, oy, oz = self.origin
+            origin = (coordinate(ox, "x"), coordinate(oy, "y"), coordinate(oz, "z"))
+        except ForgeError as error:
+            if error.code == "INVALID_SCALE":
+                raise
+            raise _invalid_scale("Factors must be finite and positive; pivot must be literal XYZ.") from error
+        object.__setattr__(self, "factor", factor)
+        object.__setattr__(self, "origin", origin)
+
+    def lineage(self) -> Lineage:
+        """Retain the same material receiver, not a new partition."""
+        return Lineage(self.source, relation=Relation.TRANSFORM)
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the authored factor form, expressions and fixed pivot."""
+        return {
+            "type": "scale",
+            "source": self.source.to_dict(),
+            "factor": (
+                [dimension_dict(value) for value in self.factor]
+                if isinstance(self.factor, tuple)
+                else dimension_dict(self.factor)
+            ),
+            "origin": list(self.origin),
         }
 
 
@@ -1358,6 +1439,8 @@ class Face:
                 "Expected a Shape and a cardinal Faces or shell-relative value.",
                 "model_definition",
             )
+        if isinstance(self.owner.geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(self.owner.geometry, SplitIR):
             raise _split_result_reference()
         if isinstance(self.owner.geometry, JointCutIR):
@@ -1388,6 +1471,8 @@ class Reference:
                 "Expected a named object datum.",
                 "model_definition",
             )
+        if isinstance(self.owner.geometry, ScaleIR):
+            raise _scale_result_reference()
         if isinstance(self.owner.geometry, SplitIR):
             raise _split_result_reference()
         if isinstance(self.owner.geometry, JointCutIR):
@@ -2107,3 +2192,11 @@ def _split_result_reference() -> ForgeError:
         "Split material result is terminal and has no single body datum.",
         "model_definition",
     )
+
+
+def _invalid_scale(message: str) -> ForgeError:
+    return ForgeError("INVALID_SCALE", message, "model_definition")
+
+
+def _scale_result_reference() -> ForgeError:
+    return _invalid_scale("Initial Scale result is terminal; datum and continuation are deferred.")
