@@ -1,8 +1,12 @@
 """Research recovery after an edited split plane misses its body."""
 
+import math
+
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
 
 
 @pytest.mark.parametrize("outside", [-2, 22])
@@ -92,3 +96,101 @@ def test_split_reports_miss_and_recovers_saved_feature(
         backend.save(design)
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend, 12)
+
+
+def test_oblique_split_changes_partition_geometry(
+    native_case, native_session, native_query
+):
+    """Given: A closed asymmetric box and a separate witness.
+    When: Split with x+y=t and edit t and the stock height.
+    Then: Preserve the analytic triangle/trapezoid partition and ownership.
+    """
+    output, command = native_case("split_oblique_partition")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    stock = ShapeIR(
+        BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((stock, witness))
+    values = {"split_mm": 2, "height_mm": 6}
+    feature = None
+
+    def verify(backend):
+        t, h = values["split_mm"], values["height_mm"]
+        measured = {body.name: body for body in backend.measure()}
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1
+        assert set(nodes[0]["bodies"]) == set(measured)
+        sentinel = measured.pop("Sentinel")
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        left, right = sorted(measured.values(), key=lambda item: item.maximum[0])
+        # Integrate max(0, t-y) over the stock's Y range.
+        # For t < 4 the left piece is triangular; otherwise trapezoidal.
+        area = (t + 4) ** 2 / 2 if t < 4 else 8 * t
+        for body, lo, hi, volume in (
+            (left, (0, -4, 0), (t + 4, min(t, 4), h), area * h),
+            (right, (max(0, t - 4), -4, 0), (20, 4, h), (160 - area) * h),
+        ):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume)
+        assert left.volume_mm3 + right.volume_mm3 == pytest.approx(160 * h)
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            == "Partition"
+        )
+        return set(measured) | {"Sentinel"}
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "split_mm", "expression": 2, "unit": "mm"},
+        )
+        direction = 1 / math.sqrt(2)
+        reply = native_query(
+            backend,
+            "solid.split_body",
+            {
+                "body": "Stock",
+                "plane": {
+                    "normal": [direction, direction, 0],
+                    "origin": {"x": "split_mm", "y": 0, "z": 0},
+                },
+                "name": "Partition",
+            },
+        )
+        feature = reply["feature"]
+        assert type(feature) is int
+        before = {"Stock", "Sentinel"}
+        after = verify(backend)
+        assert set(reply.get("created_bodies", [])) == after - before
+        assert set(reply.get("removed_bodies", [])) == before - after
+        assert "Sentinel" not in reply.get("changed_bodies", [])
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("split_mm", 7),
+            ("height_mm", 9),
+            ("split_mm", 3),
+            ("height_mm", 6),
+            ("split_mm", 2),
+        ):
+            reply = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert reply["errors"] == [], reply
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
