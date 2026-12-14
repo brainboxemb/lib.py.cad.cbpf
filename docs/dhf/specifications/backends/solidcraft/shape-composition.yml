@@ -83,3 +83,14 @@ specifications:
       splitting, removal and restoration, also in linked definitions.
       Reject unverified input and downstream result families before CAD
       execution.
+  - id: BKS-SC-SHAPE-PLANE-PARTITION
+    title: Execute a managed complete material partition
+    realizes: [SPEC-SHAPE-PLANE-PARTITION]
+    statement: >-
+      Apply a single managed plane split to an exclusive stable source
+      in its definition frame. Bind a reusable construction plane when
+      transformed. Validate the retained source and all newly produced
+      solids against the complete observed inventory and owner membership.
+      Do not infer the result from a fixed number of pieces. Retain the
+      operation identity and geometry through valid saved parameter edits.
+      Reject unsupported source histories and downstream scalar operations.
