@@ -26,9 +26,7 @@ def test_named_cut_target_follows_logical_pattern_station(
     def stations(backend):
         nx, ny, pitch = (values[key] for key in ("nx_count", "ny_count", "pitch_mm"))
         expected = {
-            (20 + i * pitch, 5 + j * 12): (i, j)
-            for i in range(nx)
-            for j in range(ny)
+            (20 + i * pitch, 5 + j * 12): (i, j) for i in range(nx) for j in range(ny)
         }
         actual = {}
         for body in backend.measure():
@@ -53,10 +51,9 @@ def test_named_cut_target_follows_logical_pattern_station(
             lower = 2 if station == (1, 0) else 0
             assert body.maximum == pytest.approx((x + 3, y + 3, 6))
             assert body.minimum[:2] == pytest.approx((x - 3, y - 3))
-            if (
-                body.minimum[2] != pytest.approx(lower)
-                or body.volume_mm3 != pytest.approx(36 * (6 - lower))
-            ):
+            if body.minimum[2] != pytest.approx(
+                lower
+            ) or body.volume_mm3 != pytest.approx(36 * (6 - lower)):
                 incorrect[str(station)] = (
                     body.name,
                     body.minimum[2],
