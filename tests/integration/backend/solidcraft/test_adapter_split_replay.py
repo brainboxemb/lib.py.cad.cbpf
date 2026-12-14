@@ -115,10 +115,10 @@ def test_partition_saved_plane_and_height(native_case, native_session, native_qu
             )
 
 
-@pytest.mark.verifies(
-    "VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-CONCAVE"
-)
-def test_partition_concave_changes_cardinality(native_case, native_session, native_query):
+@pytest.mark.verifies("VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-CONCAVE")
+def test_partition_concave_changes_cardinality(
+    native_case, native_session, native_query
+):
     """Given: A single U-shaped extruded stock with an independent witness.
     When: Move the partition across the bridge, edit height and reopen.
     Then: Preserve every piece as the count changes from three to two and back.
@@ -127,16 +127,7 @@ def test_partition_concave_changes_cardinality(native_case, native_session, nati
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(8), "mm")
-    points = (
-        (0, -6),
-        (20, -6),
-        (20, -2),
-        (5, -2),
-        (5, 2),
-        (20, 2),
-        (20, 6),
-        (0, 6),
-    )
+    points = ((0, -6), (20, -6), (20, -2), (5, -2), (5, 2), (20, 2), (20, 6), (0, 6))
     contour = ContourIR(
         tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(f"s{i}") for i in range(len(points))),
@@ -220,9 +211,7 @@ def test_partition_concave_changes_cardinality(native_case, native_session, nati
             )
 
 
-@pytest.mark.verifies(
-    "VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-LINKED"
-)
+@pytest.mark.verifies("VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-LINKED")
 def test_partition_linked_definition_before_placement(
     native_case, native_session, native_query
 ):
@@ -323,9 +312,7 @@ def test_partition_linked_definition_before_placement(
             )
 
 
-@pytest.mark.verifies(
-    "VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-OBLIQUE"
-)
+@pytest.mark.verifies("VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-OBLIQUE")
 def test_partition_editable_angle(native_case, native_session, native_query):
     """Given: A rectangular stock and an editable angled plane.
     When: Change angle, origin and height in the saved document.
