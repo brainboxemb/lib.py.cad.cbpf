@@ -1507,3 +1507,52 @@ is now refused, consistent with the previously reviewed unnamed-set
 boundary; all four name/appearance combinations pass. A complete primary
 draft feedback request was committed separately at `681cf29f`.
 This does not change the active milestone or initiate Ready acceptance.
+
+
+## 22. Internal current-result candidate (2026-12-14)
+
+The maintainer's continuation at 06:45 UTC follows the concrete
+internal lifetime proposal in section 21. Prepare a bounded
+internal candidate separately from the unaccepted public set-repeat
+extension. No numbered milestone or merge is inferred.
+
+The complete-set candidate #1027 at `681cf29f56d69b884df968dad075bc5a81926b23`
+passed complete primary draft regression in
+[run 49228932586](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49228932586):
+1884 unit, 479 source integration, seven architecture, 539 tooling
+and 748 measured SolidCraft cases across four workers. This is
+complete draft feedback, not an accepted new milestone. Retain the
+branch unchanged until the internal lifetime review is resolved.
+
+The independent implementation candidate is
+[#1028](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1028),
+based on DEV `09f857ded50aa48889cadbf342b8aca71e787ec5`.
+The shared BodyExecution live set is replaced by a mapping from
+observed handle to current result index. Existing result tuples and
+feature history are retained. The existing SolidExecutor planned
+result role now distinguishes removal (no material result) from
+an explicitly empty material result. No changes to the planner,
+frontend, neutral IR, command schema or Mitcad command chain.
+
+The five failed research expectations are retained on #1026 and
+reused as individual regression tests on #1028. Additional tests
+cover full tuple transfer, partial loss, independent copy,
+empty/no-result distinction and atomic rejection. Source run
+[49229930716](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49229930716)
+on `c688a213bacd93e37d48a2866f60c312dd8e2004` passed 1859 unit
+tests (nine additional), 479 source integration tests, seven
+architecture tests, lint, formatting, types and API documentation.
+The initial formatting-only failure was corrected without changing
+assertions. Complete primary draft regression was requested in
+`65d7774e7215d92fbe3194e511d7502c0dcc5038`.
+
+The core ledger is shared with Mitcad. Its existing consecutive
+single-receiver chain consumes the prior index and retains historical
+feature bindings. The active source checks passed; the retired
+Mitcad measured integration tests were not run. Do not claim new
+measured Mitcad compatibility from SolidCraft results.
+
+S161 stays active, S162 parked, and #1027 remains independent. Review
+the complete regression and explicit milestone/merge authorization
+before incorporating the complete-set continuation into the revised
+ledger. No dependent material implementation is introduced.
