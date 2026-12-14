@@ -1233,3 +1233,128 @@ through-slot/open-groove case, independently measured floor section,
 shorter-wall orientation, mirrored owner case or NRK R1 blend parity
 is claimed. #1034 remains the owning feature request; maintain the
 numbered architecture order.
+
+
+## S164 — proposed bounded product contract for maintainer review
+
+S163 is accepted, permanent primary 49297727975 passed, exact
+snapshot/step0163 is 2a335c7b8c2c7e0d6be45de9cece4884898912e9,
+and completion review #1039 is integrated at 61c5a54d. This section
+is a concrete design proposal, not activation of ci.yml or approval
+to implement a new public contract.
+
+### Authoring
+
+```python
+from cbpf import Axis, Box, Component, Parameter
+
+count = Parameter("count", 3)
+pitch = Parameter("pitch", 15)
+
+with Component("Part") as part:
+    Box(6, 4, 4)
+
+part.at(x=20, y=5, rotation=(0, 0, 90))
+part.linear_pattern(count=count, spacing=pitch, direction=Axis.X)
+model = part
+```
+
+Check the exact Parameter constructor syntax against the current
+API before converting this proposal into an executable example.
+
+Proposed signature:
+`Component.linear_pattern(*, count: Scalar, spacing: Scalar,
+direction: Axis = Axis.X) -> None`. The pattern is an ordered
+owner-local action referring to the original physical occurrence,
+not a new component, a new copy, or a Shape. Count includes the
+source; count one retains an editable feature. Direction is in
+the parent coordinate system, independent of the source's local
+rotation. Only positive principal directions X/Y/Z are proposed
+for the initial implementation, pending measured directional
+controls. Count is a positive integer or integer-valued expression;
+spacing is a positive length or length expression. Do not silently
+round nonintegral values. Reuse existing scalar count validation
+and unit roles where applicable, not an occurrence-specific evaluator.
+
+The initial source is a root Component definition's own first
+placement (a leaf component). Later explicit linked Occurrence
+sources, nested source paths, multiple patterns on the same source,
+later source moves/copies, joints, relative placement dependencies,
+configuration, exploded views and generated-member selection
+are not in this scope. The unrelated explicitly placed sibling
+in the existing measured witness is retained and unchanged.
+Use a single terminal pattern action initially; do not require a
+new public result collection class. Its Python return is None,
+so `model = part.linear_pattern(...)` is invalid, while `model = part`
+selects the original and its associated action. This proposed return
+is distinct from Shape.linear_pattern, which replaces one material
+root and returns a Shape. It must be documented prominently.
+
+### Existing source and architecture impact
+
+- AuthoringScope: register one non-consuming action only after
+  validating exact active source and prefix. Rejected actions leave
+  the scope unchanged. Do not register generated members. Final model
+  validation catches incompatible later actions as well.
+- Neutral IR: immutable OccurrencePatternIR with exact ComponentIR
+  source reference, count field with unit_role "", spacing field
+  with unit_role "mm", principal axis, and owner-local serialization
+  using source index. Never store SolidCraft occurrence IDs, generated
+  names or a transport command. Root-only eligibility is an initial
+  supported product boundary; arbitrary occurrence semantics must
+  not be represented as material dependencies.
+- Compilation: compiler.py implicit roots currently has a fixed
+  accepted-type tuple; explicit model=Component collects only
+  PlacementIR actions; ordered_occurrence_roots handles explicit
+  assembly selection. Extend these existing paths so a selected
+  source carries its pattern action, while an unselected source and
+  pattern are omitted together. No silent loss of a selected action.
+  Keep model=Occurrence invalid as today. Root-only scope avoids
+  silently enabling nested component collection.
+- Planning: extend AssemblyPlan with the authored pattern action
+  and exact source reference. The existing sequence creates definitions,
+  then copies, then placement actions, then joints. A single terminal
+  root pattern runs after the authored placements. Preflight incompatible
+  later source actions and joints before any execution.
+- SolidCraft: use the exact observed first root occurrence path
+  with solid.pattern.rectangular and one direction. Require a managed
+  feature even for count one; validate the reported added occurrence
+  IDs, exact root and definition membership and retained transforms
+  using before/after component.list. For an initial count n, verify
+  exactly n-1 additions in the same definition and parent. Reject
+  unexpected effects or free placement warnings. Never choose a
+  component by display name to replace an occurrence selection.
+- Result reporting: add one producer-level occurrence-pattern result
+  to existing Design evidence (feature, source placement, definition,
+  generated occurrence IDs); do not change OccurrenceResult.source
+  semantics for explicit copies. Generated IDs are execution evidence,
+  not persistent public member selectors. Existing verify_assembly_ownership
+  should consume those observed additions; do not introduce a second
+  instance registry. Existing root membership subset check needs an
+  exact delta for the operation, not a global redesign.
+- Other adapters: reject unsupported assembly action at planning,
+  preserving the neutral model and current diagnostics.
+- Pinned production SCPF 0baee90cba948910821673293c2c58b8c58673f5:
+  frontend/model_components.py ModelInstance.copy produces an explicit
+  linked placement; frontend/model_assembly.py Assembly and assembly_ir.py
+  retain ordered authored occurrences and semantic IDs. No parametric
+  occurrence-pattern method was found in those component/assembly
+  contracts. Preserve explicit copy and placement behavior; proposed
+  action is an extension, not parity, and production source is untouched.
+
+### Acceptance matrix before Ready
+
+| Layer | Required independent evidence |
+| --- | --- |
+| Frontend | Correct non-consuming registration; invalid count, pitch, direction, missing/stale/cross-owner source, named assembly source, repeated pattern and incompatible later actions refused; no root loss. |
+| Source/IR | Memory/file equality, implicit roots, explicit model=part and selected assembly roots; parameter units, exact owner index, no backend identifiers; unselected source and its action excluded as a pair; invalid explicit return rejected. |
+| Plan | Exact earlier source, ordered post-placement action, unsupported later source/copy/joint and nested-path checks before commands; MitCAD refusal. |
+| Adapter | Exact wire binding and no display-name substitution, count-one feature, exact additions and no removals, duplicate/foreign IDs and malformed responses rejected; unchanged unrelated retained transforms and definition inventory. |
+| Geometry | Rotated 6 x 4 x h leaf with editable origin, count growth/shrink through one, pitch and source height edits, saved reopen, exact parent-frame stations, volume and closed bounds; independent sibling/witness; initial count one and two. |
+| Regression | Existing explicit copies, relative placement, joints, drawings, exploded views, body patterns and material ownership remain unchanged. |
+
+First evidence is 49296874380 (#1026), seven passed direct-engine
+cases. No claim of public CBPF support or approval yet. Review the
+public method and return semantics before starting the numbered
+implementation. Keep #1033 later-sibling counterexample and future
+complete-set composition separate. No workaround or new framework.
