@@ -261,6 +261,8 @@ def test_retain_convex_side_in_shared_definition(
         feature_ids = (
             result.created_features[-3:] if moved else result.created_features[-2:]
         )
+        assert len(feature_ids) == (3 if moved else 2)
+        assert len(set(feature_ids)) == len(feature_ids)
         partition = feature_ids[0]
         features = [
             (
@@ -428,6 +430,7 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
             ("angle_deg", 180),
             ("stock_x_mm", 3),
             ("move_y_mm", -20),
+            ("move_y_mm", 0),
             ("section_mm", 4),
             ("angle_deg", 0),
             ("stock_x_mm", -2),

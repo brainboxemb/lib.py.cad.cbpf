@@ -277,6 +277,9 @@ class ShapeTranslator:
                     or step.pattern_source
                 ):
                     raise _copy_error("Retained Split supports only relative Move.")
+                commands[index] = replace(
+                    step, command=replace(step.command, retained_split=True)
+                )
                 retained_history.add(index)
             if isinstance(step.command, SplitCommand) and (
                 (step.command.keep is Keep.BOTH and index not in roots)

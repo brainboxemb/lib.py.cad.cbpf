@@ -1705,6 +1705,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.commands.move",
             "cbpf.shared.geometry",
             "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",
