@@ -448,3 +448,9 @@ verifications:
     method: Execute the documented Box corner and center scale example.
     criteria:
       - One closed body with bounds (5,5,2) to (25,10,4) mm and volume 200 mm³.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-SOURCE
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory sources with two associated pivots.
+    criteria:
+      - Preserve exact neutral selectors, inferred parameter roles and transformed authored origin.
