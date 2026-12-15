@@ -269,10 +269,11 @@ def test_signed_row_saved_replay(
             previous = current
 
 
+@pytest.mark.parametrize("initial_sign", [-1, 1])
 @pytest.mark.parametrize("kind", ["applied", "sketch"])
 @pytest.mark.parametrize("layout", ["right", "center_reversed", "grid"])
 def test_signed_omission_replay(
-    kind, layout, native_case, native_session, native_query
+    kind, layout, initial_sign, native_case, native_session, native_query
 ):
     """Distinguish physical initial selection from persistent logical omission.
 
@@ -280,7 +281,9 @@ def test_signed_omission_replay(
     When: Reverse the pitch, reopen, shrink the grid, and restore its size.
     Then: The same logical slot remains omitted, not the initial physical index.
     """
-    output, command = native_case(f"signed_omission_{kind}_{layout}")
+    output, command = native_case(
+        f"signed_omission_{kind}_{layout}_{initial_sign}"
+    )
     path = output / "model.sc"
     query = native_query
     grid = layout == "grid"
@@ -302,6 +305,12 @@ def test_signed_omission_replay(
             ("pitch_mm", -15, [0, 15, -15, 30]),
         ]
 
+    if initial_sign > 0:
+        stages = [
+            (key, -value if key == "pitch_mm" else value, [-x for x in xs])
+            for key, value, xs in stages
+        ]
+
     def positions(xs):
         return {
             (i, j): (x, y)
@@ -316,7 +325,7 @@ def test_signed_omission_replay(
             if c["type"] == "circle"
         ]
 
-    def verify(backend, xs):
+    def verify(backend, xs, stage):
         expected = positions(xs)
         omitted = expected.pop(omitted_slot, None)
         if kind == "applied":
@@ -332,7 +341,7 @@ def test_signed_omission_replay(
                 if face.get("cylinder")
                 and face["cylinder"]["radius"] == pytest.approx(2)
             }
-            assert centers == set(expected.values())
+            assert centers == set(expected.values()), stage
         else:
             observed = circles(backend)
             active = {
@@ -345,8 +354,11 @@ def test_signed_omission_replay(
                 for c in observed
                 if c.get("construction")
             }
-            assert active == set(expected.values())
-            assert suppressed == ({omitted} if omitted is not None else set())
+            assert active == set(expected.values()), (
+                stage,
+                observed,
+            )
+            assert suppressed == ({omitted} if omitted is not None else set()), stage
             assert len(observed) == len(expected) + (omitted is not None)
             assert all(c["radius"] == pytest.approx(2) for c in observed)
             assert any(c["id"] == seed for c in observed if not c.get("construction"))
@@ -373,7 +385,10 @@ def test_signed_omission_replay(
             ).created_sketches
             (curve,) = circles(backend)
             seed = curve["id"]
-        for key, value, unit in (("count_n", 4, ""), ("pitch_mm", -15, "mm")):
+        for key, value, unit in (
+            ("count_n", 4, ""),
+            ("pitch_mm", 15 * initial_sign, "mm"),
+        ):
             query(
                 backend,
                 "parameters.add",
@@ -422,19 +437,19 @@ def test_signed_omission_replay(
             ]
             query(backend, "sketch.construction", {"curves": [target], "value": True})
             query(backend, "sketch.finish", {})
-        verify(backend, stages[0][2])
+        verify(backend, stages[0][2], "initial")
         backend.save(path)
     with native_session(
         output, command, "reopen-session.json", role="verify"
     ) as backend:
         query(backend, "doc.open", {"path": str(path)})
-        verify(backend, stages[0][2])
+        verify(backend, stages[0][2], "initial reopen")
         for key, value, xs in stages[1:]:
             edited = query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
             assert edited["errors"] == [], (key, edited)
-            verify(backend, xs)
+            verify(backend, xs, f"{key}={value}")
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
-            verify(backend, xs)
+            verify(backend, xs, f"{key}={value} reopened")

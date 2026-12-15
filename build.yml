@@ -2,5 +2,6 @@ schema: 1
 branch: issue/947-signed-row-functional-probe
 steps: [step0178]
 layers: [static, backend]
+run_strategy: continue-on-error
 library_tests:
   - integration/backend/solidcraft/test_signed_row_functional_probe.py
