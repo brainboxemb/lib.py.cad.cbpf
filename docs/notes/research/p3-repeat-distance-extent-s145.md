@@ -84,3 +84,80 @@ formula; leave engine-specific command names out of the neutral IR.
 Decide the new extent semantics and exact public syntax before
 implementation. Start with one bounded family rather than all
 pattern, extrusion and reference options at once.
+
+
+## 4. P4 preparation at accepted S168 (2026-12-15)
+
+The revised program calls this package P4. S168 is accepted and archived
+at d6a720b2; DEV 3ae4d9e458fe31ddd10059136998335bc7469843 includes its
+retrospective. This review does not change the active step, override
+P3 result/ownership decisions, or approve any new public syntax.
+The current Scale pivot proposal remains under #1048/#1071.
+
+Re-read the current implementation rather than assuming the S145
+inventory describes all result roles:
+
+| Owner at S168 | Relevant current contract | P4 impact |
+| --- | --- | --- |
+| BodyPatternIR, ShapeTranslator and translators/patterns.py | Original-inclusive counts, scalar spacing, exact feature spans; bounded rectangular whole-set source followed by circular repeat | Distance mode must be independent of result role and feature selection. Keep the existing complete-set producer binding. |
+| PatternCommand | Initial evaluated count for effect validation, observed member tuple for complete-set validation, producer feature name for its command | Derive the initial count for extent-driven spacing; never use its initial members as a replay participant list. |
+| RectangularPatternIR and translators/sketch_pattern.py | 500-instance grid limit, signed scalar pitch, GridBinding with evaluated two-axis shape and physical station spacing | Different distance modes need explicit station semantics before selection/suppression. Do not silently interpret a nonuniform list as a uniform grid. |
+| SketchPatternCommand | Observed curve bindings and initial copy count | Keep exact source/curve association separate from the distance formula; count growth/shrink is a replay obligation, not just initial validation. |
+| ExtrudeIR and ExtrudeTranslator | Signed distance, total symmetric distance, literal two-sided interval, qualified attached through-all | Preserve the legacy serialized forms. Independent symbolic sides and associated/unbounded ends require an explicit extent contract, not arbitrary widening of the tuple. |
+| ExtrudeCommand and fixed-target planning | Explicit sketch and target binding; second distance is literal; joint-cut fixed targets require finite first distance and exclude through-all | No implicit expansion to all bodies touched. A mixed finite/unbounded extrusion requires its own owner/effect acceptance. |
+
+The pinned command descriptions were checked in
+brainboxemb/tool.cad.reference at
+2c1ea7427c6a9ed84403e22c4ba19b6f5832db22 under
+reference/solidcraft/versions/0.61.0/describe:
+solid.pattern.rectangular.json, sketch.pattern.rectangular.json and
+solid.extrude.json. Both rectangular command families support the same
+four distance modes (count_spacing, count_extent, spacing_extent,
+count_list). The wire field names differ between sketch and solid
+families. The solid command also offers geometry-driven reference1/2,
+which is a separate association/ownership decision.
+
+### Proposed bounded sequencing after the P3 boundary
+
+1. **Count and extent, one rectangular direction.** This preserves the
+   authored original-inclusive count and changes only the pitch formula.
+   Prefer managed count_extent to freezing the initially calculated pitch.
+   Count one must be explicitly tested: the conceptual formula
+   extent/(count-1) is undefined there, even though no copies are needed.
+   Preserve existing signed spacing conventions for existing calls;
+   new extents are positive lengths. Prove count and extent edits,
+   center/end/reverse alignment, count 1 to 4 to 1, stable early
+   member identity where the underlying operation exposes it,
+   exact initial effects and saved reopening. First verify simple
+   independent body results, then the sketch and applied-feature
+   subsets independently. Do not expand source-family eligibility.
+2. **Count and gap list.** Distinguish logical order, physical order and
+   source-member identity, especially for centered asymmetric gaps.
+   An empty list or a nonpositive gap must refuse. Do not reuse the
+   uniform GridBinding station calculation. Independently test repeating
+   gaps, edit/reopen and both alignment/reversal combinations before
+   profile selection or suppression is supported.
+3. **Spacing and extent.** This is the first distance mode in which
+   cardinality is derived from lengths rather than an authored count.
+   Prove the exact-divisor boundary, optional end copy, original-only
+   state, growth and shrink, maximum count policy, and whether the
+   special end copy retains identity when it becomes a normal station.
+   Do not assume the initial count or initial body/curve names remain
+   valid. Keep unsupported selection and suppression explicit until
+   logical membership has measured replay evidence.
+4. **Extrusion extents.** Start with independent finite symbolic sides
+   and then one finite/one through-all side on an explicitly selected
+   target. Existing Direction.BOTH means total distance; do not
+   silently reinterpret it as per-side distance. Start offsets and
+   To Object/To Next are separate because they change datum semantics
+   and may introduce a new source dependency or topology-driven extent.
+   A To Next operation is not an implicit all-bodies material participant
+   selection. Preserve exact owner and unaffected witnesses throughout.
+
+These are proposed investigation boundaries, not allocated steps.
+The existing 20 test-first scenarios remain the baseline. Add count-one
+and end-copy transition witnesses to them; no additional framework or
+public distance type is approved here. Compare existing production SCPF
+behavior before proposing the final public contract. Do not begin P4
+product implementation until the active P3 decision and accepted
+milestone sequence permit it.
