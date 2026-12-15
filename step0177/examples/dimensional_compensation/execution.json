@@ -1,0 +1,40 @@
+{
+  "execution_id": "28d924bc-e173-4511-80d5-4475ff9bcd1f",
+  "backend": "solidcraft",
+  "created_bodies": [
+    "Box"
+  ],
+  "simulated": false,
+  "created_sketches": [],
+  "created_features": [],
+  "created_components": [],
+  "created_occurrences": [],
+  "placements": [],
+  "occurrence_patterns": [],
+  "status": "passed",
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "nominal_mm",
+        "expression": 10.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(nominal_mm + (2 * min(max((nominal_mm * 0.005), 0.15 mm), 0.2 mm)))",
+        "width": "(nominal_mm - 0.2 mm)",
+        "height": 4.0,
+        "operation": "new",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body_name": "Box"
+      }
+    }
+  ]
+}
