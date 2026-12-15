@@ -17,7 +17,9 @@ from cbpf.shared.geometry import Faces, Plane
 
 @pytest.mark.parametrize("kind", ["body", "sketch"])
 @pytest.mark.parametrize("centered", [False, True])
-@pytest.mark.verifies("VER-PAT-LINEAR-EXTENT-REPLAY", id="TEST-PAT-LINEAR-EXTENT-REPLAY")
+@pytest.mark.verifies(
+    "VER-PAT-LINEAR-EXTENT-REPLAY", id="TEST-PAT-LINEAR-EXTENT-REPLAY"
+)
 def test_adapter_count_extent_original_only_replay(
     kind, centered, native_case, native_session, native_query
 ):
@@ -319,9 +321,24 @@ def test_adapter_extent_selected_profiles(
         assert centers == (
             {(0, 0)} if count == 1 else {(0, 0), (round(2 * extent / 3, 6), 0)}
         )
+        inspected = native_query(backend, "sketch.inspect", {"sketch": sketch_id})
+        selected_centers = {
+            tuple(round(v, 6) for v in curve["center_at"])
+            for curve in inspected["curves"]
+            if curve["id"] in selected_ids
+        }
+        assert selected_centers == centers
 
     with native_session(output, command, role="build") as backend:
         backend.execute(model)
+        (params,) = [
+            c.to_dict()["params"]
+            for c in backend.last_commands
+            if c.to_dict()["command"] == "solid.extrude"
+        ]
+        sketch_id = params["sketch"]
+        selected_ids = {profile["curves"][0] for profile in params["profiles"]}
+        assert len(selected_ids) == len(indices)
         verify(backend, 90)
         backend.save(path)
     with native_session(
