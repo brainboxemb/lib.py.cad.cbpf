@@ -107,7 +107,7 @@ from cbpf.ir.sheet_metal import (
 )
 from cbpf.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Direction, Edges, Faces, Plane
+from cbpf.shared.geometry import Direction, Edges, Faces, Keep, Plane
 from cbpf.shared.geometry.frame import Frame
 from cbpf.shared.geometry.scale_pivot import ScalePivot
 
@@ -831,8 +831,14 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Split requires a stable unannotated source in its owner frame."
                 )
+            if geometry.keep is not Keep.BOTH and not _box_split_source(
+                geometry.source
+            ):
+                raise _copy_error("Split retention requires Box and relative Move.")
             source = self._realize(geometry.source, parent, commands, copies)
-            commands.append(PlannedCommand(SplitCommand(geometry.plane), source))
+            commands.append(
+                PlannedCommand(SplitCommand(geometry.plane, keep=geometry.keep), source)
+            )
             return len(commands) - 1
         position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
@@ -1344,6 +1350,13 @@ def _primitive_position(
         return _position(shape, parent)
     px, py, pz = shape.primitive_center_coordinates()
     return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
+
+
+def _box_split_source(shape: ShapeIR) -> bool:
+    """Recognize the bounded convex family independently of initial result count."""
+    while isinstance(shape.geometry, BodyMoveIR):
+        shape = shape.geometry.source
+    return isinstance(shape.geometry, BoxIR)
 
 
 def _stable_split_source(shape: ShapeIR) -> bool:

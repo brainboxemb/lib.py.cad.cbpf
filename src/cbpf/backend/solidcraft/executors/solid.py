@@ -47,6 +47,8 @@ from cbpf.backend.solidcraft.results import (
     feature_identity,
     has_direct_pattern_feature_result,
     observe_fixed_owner,
+    split_retention_members,
+    validate_split_retention,
     validate_transition,
     verify_body_owner,
 )
@@ -59,6 +61,7 @@ from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import Face
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Keep
 
 
 class SolidExecutor:
@@ -442,6 +445,27 @@ class SolidExecutor:
                 fixed_owner_before=fixed_owner_before,
                 fixed_owner_after=fixed_owner_after,
             )
+            retention_feature = None
+            if isinstance(command, SplitCommand) and command.keep is not Keep.BOTH:
+                assert fixed_owner_after is not None
+                _, discarded = split_retention_members(command, transition)
+                removed = self._context.execute(RemoveCommand(discarded))
+                after = native_payload(
+                    session.call("execute", {"command": "component.list", "params": {}})
+                )
+                transition, retention_feature = validate_split_retention(
+                    command,
+                    transition,
+                    removed,
+                    owner=0 if native_owner is None else native_owner,
+                    live=live,
+                    completed=self._context.completed_body_names,
+                    before=fixed_owner_after,
+                    after=after,
+                )
+                if retention_feature in features:
+                    raise invalid_response("Repeated retention feature identity.")
+                self._context.removed_body_names.add(discarded)
             identities = transition.identities
             if isinstance(command, RemoveCommand) and target is not None:
                 self._context.removed_body_names.add(target)
@@ -468,6 +492,8 @@ class SolidExecutor:
                 or transition.feature not in operation_features
             ):
                 operation_features.append(transition.feature)
+            if retention_feature is not None:
+                operation_features.append(retention_feature)
             execution.record(
                 None if step.result_role == "none" else identities,
                 consumed=transition.consumed,
