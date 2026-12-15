@@ -108,6 +108,8 @@ def rectangular_row_fields(
     sketch: bool = False,
 ) -> dict[str, object]:
     """Serialize shared first-axis quantities without choosing the source binding."""
+    if (spacing is None) == (extent is None):
+        raise ValueError("Expected exactly one row distance.")
     result: dict[str, object] = {"count" if sketch else "count1": count}
     if extent is None:
         result["spacing" if sketch else "spacing1"] = spacing
