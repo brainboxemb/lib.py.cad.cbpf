@@ -4,7 +4,7 @@ import pytest
 
 from cbpf.forge import Forge
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
-from cbpf.ir.shape import ShapeIR, SplitIR
+from cbpf.ir.shape import BodyMoveIR, ShapeIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep
 
@@ -110,3 +110,36 @@ def test_retention_file_and_memory(tmp_path, keep):
     if keep is not Keep.BOTH:
         expected["objects"][0]["geometry"]["keep"] = keep.value
     assert model.to_dict() == expected
+
+
+@pytest.mark.parametrize("keep", [Keep.POSITIVE, Keep.NEGATIVE])
+@pytest.mark.verifies("VER-SHAPE-SPLIT-MOVE-SOURCE", id="TEST-KEEP-MOVE-SOURCE")
+def test_retained_move_file_and_memory(tmp_path, keep):
+    """Given: A public split followed by two ordered relative moves.
+    When: Compile equivalent memory and file sources.
+    Then: Retain the split and move lineage with independent parameter units.
+    """
+    source = SOURCE.replace("Box, Parameter", "Box, Keep, Parameter").replace(
+        "move(x=section))", f"move(x=section), keep=Keep.{keep.name})"
+    )
+    source += (
+        '\ndistance = Parameter("move_mm", 15, unit="mm")\n'
+        "model = parts.move(y=distance).move(x=3)\n"
+    )
+    path = tmp_path / "retained_move.py"
+    path.write_text(source, encoding="utf-8")
+    forge = Forge()
+    model = forge.load_model(source)
+    assert forge.load_file_model(path).to_dict() == model.to_dict()
+    (root,) = model.objects
+    assert isinstance(root, ShapeIR) and isinstance(root.geometry, BodyMoveIR)
+    first = root.geometry.source
+    assert isinstance(first.geometry, BodyMoveIR)
+    partition = first.geometry.source
+    assert isinstance(partition.geometry, SplitIR)
+    assert partition.geometry.keep is keep
+    assert {p.name: p.unit for p in model.parameters} == {
+        "section_mm": "mm",
+        "height_mm": "mm",
+        "move_mm": "mm",
+    }

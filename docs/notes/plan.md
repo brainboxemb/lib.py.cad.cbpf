@@ -24,7 +24,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S167 | P3f — Ordered scalar Scale and rigid transform composition | Accepted; permanent evidence and exact archive verified |
 | S168 | P3f — Scale of stable analytic primitives | Accepted; permanent evidence and exact archive verified |
 | S169 | P3f — Receiver-relative associative Scale pivots | Accepted; permanent evidence and exact archive verified |
-| S170 | P3e — Terminal oriented Split retention | Candidate; qualification pending (#1044) |
+| S170 | P3e — Terminal oriented Split retention | Accepted; permanent evidence and exact archive verified |
+| S171 | P3e — Relative Move after oriented retention | Proposed bounded candidate (#1044) |
 | Subsequent steps | Side references and other composition | Research; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
@@ -53,6 +54,10 @@ evidence 4ade6496 and exact snapshot d6a720b2. [Change 0438](../dhf/changes/0438
 [S169 review](../dhf/history/reviews/step0169-associative-scale-pivots.md)
 record the accepted associative center and original Box corner selectors,
 permanent 49492648311, evidence b4cefa25 and exact snapshot 8ff6ecc4a.
+[Change 0439](../dhf/changes/0439-oriented-split-retention.md) and the
+[S170 review](../dhf/history/reviews/step0170-oriented-split-retention.md)
+record accepted terminal Keep modes, permanent 49503180832, evidence
+51d43def and exact snapshot 70d06091.
 Frustum-associated centers and dynamic side selection remain separate.
 Independent #1074 run 49493538809 passed eight oriented convex retention
 and stable side-operation cases. First terminal Keep proposal is restricted

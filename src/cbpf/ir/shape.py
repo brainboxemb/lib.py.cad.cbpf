@@ -197,7 +197,7 @@ class ShapeIR:
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
-        if isinstance(self.geometry, SplitIR) and (
+        if split_history(self) is not None and (
             self.name is not None
             or self.feature_name is not None
             or self.operation_name is not None
@@ -447,8 +447,14 @@ class ShapeIR:
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
-        if isinstance(self.geometry, SplitIR):
-            raise _split_result_reference()
+        partition = split_history(self)
+        if partition is not None:
+            if partition.keep is Keep.BOTH:
+                raise _split_result_reference()
+            offset = scalar_coordinates(x, y, z)
+            if offset == (0, 0, 0):
+                return self
+            return ShapeIR(BodyMoveIR(self, offset))
         if isinstance(self.geometry, JointCutIR):
             raise _joint_result_reference()
         offset = scalar_coordinates(x, y, z)
@@ -499,7 +505,7 @@ class ShapeIR:
 
     def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
-        if isinstance(self.geometry, SplitIR):
+        if split_history(self) is not None:
             raise _split_result_reference()
         angles = scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
@@ -516,7 +522,7 @@ class ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
         if has_scale_history(self):
             raise _scale_result_reference()
-        if isinstance(self.geometry, SplitIR):
+        if split_history(self) is not None:
             raise _split_result_reference()
         authored = scalar_coordinates(x, y, z)
         primitive = self
@@ -566,7 +572,7 @@ class ShapeIR:
     def origin_coordinates(self) -> ScalarXYZ:
         """Preserve the authored origin through ordered symbolic body moves."""
         geometry = self.geometry
-        if isinstance(geometry, SplitIR):
+        if split_history(self) is not None:
             raise _split_result_reference()
         if isinstance(geometry, JointCutIR):
             raise _joint_result_reference()
@@ -580,7 +586,7 @@ class ShapeIR:
         """Resolve the centered geometry position without backend knowledge."""
         if isinstance(self.geometry, ScaleIR):
             raise _scale_result_reference()
-        if isinstance(self.geometry, SplitIR):
+        if isinstance(self.geometry, SplitIR) or split_history(self) is not None:
             raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
             raise _joint_result_reference()
@@ -648,7 +654,7 @@ class ShapeIR:
         geometry = self.geometry
         if isinstance(geometry, ScaleIR):
             raise _scale_result_reference()
-        if isinstance(geometry, SplitIR):
+        if isinstance(geometry, SplitIR) or split_history(self) is not None:
             raise _split_result_reference()
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.orientation_frame()
@@ -845,7 +851,10 @@ class SplitIR:
             raise ForgeError(
                 "INVALID_SPLIT", "Expected a Keep value.", "model_definition"
             )
-        if isinstance(self.source.geometry, (JointCutIR, SplitIR)):
+        if (
+            isinstance(self.source.geometry, JointCutIR)
+            or split_history(self.source) is not None
+        ):
             raise _split_result_reference()
 
     def lineage(self) -> Lineage:
@@ -880,7 +889,10 @@ class ScaleIR(AuthoredOriginIR):
         """Validate positive factors and the selected pivot."""
         if not isinstance(self.source, ShapeIR):
             raise _invalid_scale("Expected one material source.")
-        if isinstance(self.source.geometry, (JointCutIR, SplitIR)):
+        if (
+            isinstance(self.source.geometry, JointCutIR)
+            or split_history(self.source) is not None
+        ):
             raise _invalid_scale("Expected a continuable material source.")
         try:
             if isinstance(self.factor, tuple):
@@ -985,12 +997,17 @@ class BodyMoveIR(SourceOperationIR):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected XYZ offset.", "model_definition"
             )
+        if isinstance(self.source, ShapeIR):
+            partition = split_history(self.source)
+            if partition is not None and partition.keep is Keep.BOTH:
+                raise _split_result_reference()
         if not isinstance(self.source, ShapeIR) or (
             not any(isinstance(value, ScalarIR) for value in self.offset)
             and not isinstance(
                 self.source.geometry,
                 (
                     BooleanIR,
+                    SplitIR,
                     ScaleIR,
                     BodyMoveIR,
                     BodyMirrorIR,
@@ -1495,7 +1512,7 @@ class Face:
             )
         if has_scale_history(self.owner):
             raise _scale_result_reference()
-        if isinstance(self.owner.geometry, SplitIR):
+        if split_history(self.owner) is not None:
             raise _split_result_reference()
         if isinstance(self.owner.geometry, JointCutIR):
             raise _joint_result_reference()
@@ -1527,7 +1544,7 @@ class Reference:
             )
         if has_scale_history(self.owner):
             raise _scale_result_reference()
-        if isinstance(self.owner.geometry, SplitIR):
+        if split_history(self.owner) is not None:
             raise _split_result_reference()
         if isinstance(self.owner.geometry, JointCutIR):
             raise _joint_result_reference()
@@ -2091,6 +2108,14 @@ def body_label(name: str | None) -> str | None:
             "model_definition",
         )
     return name.strip()
+
+
+def split_history(shape: ShapeIR) -> SplitIR | None:
+    """Identify a partition reached through ordered relative moves."""
+    while isinstance(shape.geometry, BodyMoveIR):
+        shape = shape.geometry.source
+    geometry = shape.geometry
+    return geometry if isinstance(geometry, SplitIR) else None
 
 
 def has_scale_history(shape: ShapeIR) -> bool:

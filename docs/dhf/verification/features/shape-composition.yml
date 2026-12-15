@@ -490,3 +490,33 @@ verifications:
     method: Execute the documented positive-side partition of a box.
     criteria:
       - One closed body with bounds (0,-4,0) to (10,4,6) mm and volume 480 mm³.
+  - id: VER-SHAPE-SPLIT-MOVE-INTENT
+    verifies: [SPEC-SHAPE-SPLIT-MOVE, transformations.split, transformations.move]
+    owner: unit.frontend
+    method: Author retained Move chains and reject stale, foreign or restricted use.
+    criteria:
+      - Preserve exact ordered source ownership and reject unsupported operations atomically.
+  - id: VER-SC-SHAPE-SPLIT-MOVE-PLAN
+    verifies: [BKS-SC-SHAPE-SPLIT-MOVE]
+    owner: unit.backend
+    method: Plan relative Move on both retained modes and reject other consumers.
+    criteria:
+      - Bind exact prior result indices and preserve the neutral model.
+  - id: VER-SHAPE-SPLIT-MOVE-SOURCE
+    verifies: [SPEC-SHAPE-SPLIT-MOVE, transformations.split, transformations.move]
+    owner: integration.source
+    method: Compile equivalent retained Move source from file and memory.
+    criteria:
+      - Preserve both partition and Move dependencies and parameter units.
+  - id: VER-SC-SHAPE-SPLIT-MOVE-REPLAY
+    verifies: [BKS-SC-SHAPE-SPLIT-MOVE]
+    owner: integration.backend.solidcraft
+    method: Measure both retained sides after successive symbolic and literal moves.
+    criteria:
+      - Preserve independent volumes, translated bounds and feature identities through saved edits.
+  - id: VER-SHAPE-SPLIT-MOVE-EXAMPLE
+    verifies: [SPEC-SHAPE-SPLIT-MOVE, BKS-SC-SHAPE-SPLIT-MOVE, transformations.split, transformations.move]
+    owner: integration.forge
+    method: Execute the documented relative Move after retaining one side.
+    criteria:
+      - One closed 480 mm³ body with bounds (0,11,0) to (10,19,6) mm.
