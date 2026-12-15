@@ -89,15 +89,19 @@ def test_independent_finite_sides(
 
 
 @pytest.mark.parametrize("unbounded_side", ["positive", "negative"])
-def test_mixed_cut_sides(unbounded_side, native_case, native_session, native_query):
+@pytest.mark.parametrize("initial_finite", [5, 0])
+def test_mixed_cut_sides(
+    unbounded_side, initial_finite, native_case, native_session, native_query
+):
     """Given: A finite opposite side and a selected through-all target.
     When: Edit stock height and finite side independently, then reopen.
     Then: Only the selected body changes, even with other intersected bodies.
     """
-    output, command = native_case(f"mixed_sides_{unbounded_side}")
+    case = f"mixed_sides_{unbounded_side}"
+    output, command = native_case(f"{case}_zero" if initial_finite == 0 else case)
     path = output / "model.sc"
     query = native_query
-    height, finite = 40, 5
+    height, finite = 40, initial_finite
 
     def verify(backend):
         bodies = {body.name: body for body in backend.measure()}
@@ -154,7 +158,7 @@ def test_mixed_cut_sides(unbounded_side, native_case, native_session, native_que
             ("stock_mm", 50),
             ("finite_mm", 8),
             ("stock_mm", 40),
-            ("finite_mm", 5),
+            ("finite_mm", initial_finite),
         ):
             edited = query(
                 backend, "parameters.change", {"name": key, "expression": value}

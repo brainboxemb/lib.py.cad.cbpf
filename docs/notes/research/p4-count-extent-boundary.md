@@ -293,3 +293,56 @@ these are distinct mechanisms. Do not silently add an option, widen
 construction suppression, or invent an authored zero-count switch for
 spacing/extent. The six extrusion witnesses establish feasibility, not
 a new public extrusion API. No research product code is merged.
+
+
+## Mixed two-direction patterns and numeric boundaries
+
+Run 49567395847 at edefd158 passed all 38 research cases, including
+four mixed count-list / spacing-extent grids in both axis orders.
+Run 49568234659 at a869f08c passed all 40 cases: the expanded mixed
+grid fixture measures body membership, sketch curve IDs by surviving
+logical pair and an exact applied-cut omission address across independent
+parameter edits, collapsed list axis, restoration and saved reopening.
+The skip remains the same logical pair after second-axis cardinality
+changes; a numeric skip sent at creation is not a permanent flattened
+index. Sketch curves that survive a resize keep their IDs. The source
+and applied pattern feature remain identifiable, all closed-body volumes
+and unrelated witnesses are verified. No public rectangular distance
+contract is approved. Run 49568026867 failed only the formatter;
+the correction retained the assertions.
+
+The next direct checks extend the existing spacing/extent replay with
+fractional pitch 10.1 mm, near-exact divisors on both sides of 30.3 mm,
+and a partial-to-exact end-copy transition. Both start and center rows
+must retain the expected cardinality without duplicate ends. Also extend
+the mixed through-all cut witnesses with an initially zero finite
+opposite side, preserving its expression and editing it to a positive
+length and back. These additions are pending execution.
+
+The S177 implementation should keep authored scalar values separate from
+initial evaluated stations. The existing scalar-unit visitor already
+traverses dataclass tuple fields, so a neutral tuple of gap expressions
+needs length roles, not a second parameter registry. Consumers to review
+include PatternProfileSelectionIR.selected_indices, is_empty_applied_repeat,
+the existing PatternCommand count and SketchPatternCommand copies
+contracts, and GridBinding.resolve used by both profile selection and
+construction suppression. A nonuniform grid must match measured positions
+relative to the seed, rather than divide by a fictitious pitch. Preserve
+signed legacy sketch spacing, original-inclusive aggregate body roles,
+and the existing automatic suppression restriction. Check derived
+cardinality before allocating stations; the optional endpoint is part
+of the 500-instance limit. Reject invalid combinations without mutation.
+No additional operation hierarchy or runtime material accounting path.
+
+For the later extrusion package, both public extrude entry points
+currently pass literal bounds directly; ExtrudeIR.authored_interval is
+the shared signed extent contract and the cardinal datum path already
+consumes it. A finite symbolic bound extension must serialize each
+authored expression and retain a symbolic zero-side expression, not
+choose a one-sided command from its initial numeric value. The adapter's
+ExtrudeCommand.distance2 is currently typed as a literal float.
+Mixed unbounded sides must preserve the exact receiver restriction
+in BooleanIR, the face-attached lowering, and exclusions for datum,
+joint-cut, sheet-metal and taper operations. Do not treat an initially
+zero bound as a fixed zero or expose an unbounded stand-alone body.
+The public mixed-side spelling remains unapproved.

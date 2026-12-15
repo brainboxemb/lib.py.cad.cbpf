@@ -375,17 +375,44 @@ def _list_offsets(count, gap, centered):
 
 @pytest.mark.parametrize("kind", ["body", "sketch"])
 @pytest.mark.parametrize("centered", [False, True])
-@pytest.mark.parametrize("copy_at_end", [False, True])
+@pytest.mark.parametrize(
+    "copy_at_end, fractional", [(False, False), (True, False), (True, True)]
+)
 def test_spacing_extent_replay(
-    kind, centered, copy_at_end, native_case, native_session, native_query
+    kind, centered, copy_at_end, fractional, native_case, native_session, native_query
 ):
     """Given: A fixed pitch and editable extent without an authored count.
     When: Cross exact divisors and partial end intervals, then reopen.
     Then: Derive the physical stations without duplicate end copies.
     """
-    output, command = native_case(f"spacing_extent_{kind}_{centered}_{copy_at_end}")
+    case = f"spacing_extent_{kind}_{centered}_{copy_at_end}"
+    output, command = native_case(f"{case}_fractional" if fractional else case)
     path = output / "model.sc"
     query = native_query
+    if fractional:
+        scale = 2 if centered else 1
+        pitch = 10.1
+        # The near-divisors on either side of 30.3 differ only by float noise.
+        stages = (
+            (34.0 * scale, [10.1, 20.2, 30.3, 34.0]),
+            (40.4 * scale, [10.1, 20.2, 30.3, 40.4]),
+            ((30.3 + 1e-10) * scale, [10.1, 20.2, 30.3]),
+            ((30.3 - 1e-10) * scale, [10.1, 20.2, 30.3]),
+            (34.0 * scale, [10.1, 20.2, 30.3, 34.0]),
+        )
+    else:
+        pitch = 15
+        # Preserve the independently enumerated integer-pitch replay cases.
+
+        def stations(extent):
+            limit = extent / 2 if centered else extent
+            result = [15 * n for n in range(1, int(limit // 15) + 1)]
+            if copy_at_end and not math.isclose(result[-1], limit):
+                result.append(limit)
+            return result
+
+        stages = tuple((extent, stations(extent)) for extent in (80, 90, 45, 30, 80))
+    initial_extent, initial_stations = stages[0]
 
     def verify(backend, positive):
         expected = (
@@ -421,18 +448,11 @@ def test_spacing_extent_replay(
             for offset in expected
         }
 
-    def stations(extent):
-        limit = extent / 2 if centered else extent
-        result = [15 * n for n in range(1, int(limit // 15) + 1)]
-        if copy_at_end and not math.isclose(result[-1], limit):
-            result.append(limit)
-        return result
-
     with native_session(output, command, role="build") as backend:
         query(
             backend,
             "parameters.add",
-            {"name": "extent_mm", "expression": 80, "unit": "mm"},
+            {"name": "extent_mm", "expression": initial_extent, "unit": "mm"},
         )
         options = {
             "distance1": "spacing_extent",
@@ -448,7 +468,7 @@ def test_spacing_extent_replay(
                 {
                     "bodies": ["Seed"],
                     "dir1": [1, 0, 0],
-                    "spacing1": 15,
+                    "spacing1": pitch,
                     **options,
                 },
             )
@@ -466,41 +486,41 @@ def test_spacing_extent_replay(
                     "sketch": sketch,
                     "entities": [seed],
                     "dir": [1, 0],
-                    "spacing": 15,
+                    "spacing": pitch,
                     **options,
                 },
             )
             query(backend, "sketch.finish", {})
-        previous = verify(backend, stations(80))
+        previous = verify(backend, initial_stations)
         backend.save(path)
     with native_session(
         output, command, "reopen-session.json", role="verify"
     ) as backend:
         query(backend, "doc.open", {"path": str(path)})
-        assert verify(backend, stations(80)) == previous
-        for extent in (90, 45, 30, 80):
+        assert verify(backend, initial_stations) == previous
+        for stage, (extent, positive) in enumerate(stages[1:], start=1):
             result = query(
                 backend,
                 "parameters.change",
                 {"name": "extent_mm", "expression": extent},
             )
             assert result["errors"] == [], result
-            current = verify(backend, stations(extent))
+            current = verify(backend, positive)
             if kind == "sketch":
                 # Test surviving physical stations and the partial-to-full end slot.
                 assert all(
                     previous[offset] == current[offset]
                     for offset in previous.keys() & current.keys()
                 )
-                if extent == 90 and copy_at_end:
-                    previous_end = 40 if centered else 80
-                    current_end = 45 if centered else 90
+                if stage == 1 and copy_at_end:
+                    previous_end = initial_stations[-1]
+                    current_end = positive[-1]
                     assert previous[previous_end] == current[current_end]
                     if centered:
                         assert previous[-previous_end] == current[-current_end]
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
-            assert verify(backend, stations(extent)) == current
+            assert verify(backend, positive)
             previous = current
 
 
