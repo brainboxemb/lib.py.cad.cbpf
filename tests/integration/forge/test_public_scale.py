@@ -145,7 +145,9 @@ def test_public_primitive_scale_example(native_case, forge_session, snapshot_exa
 @pytest.mark.verifies(
     "VER-SHAPE-ASSOCIATIVE-SCALE-EXAMPLE", id="TEST-ASSOCIATIVE-SCALE-EXAMPLE"
 )
-def test_public_associative_scale_example(native_case, forge_session, snapshot_examples):
+def test_public_associative_scale_example(
+    native_case, forge_session, snapshot_examples
+):
     """Measure a corner scale followed by a center scale from public source."""
     output, command = native_case("material_associative_scale")
     folder = snapshot_examples / "material_associative_scale"
