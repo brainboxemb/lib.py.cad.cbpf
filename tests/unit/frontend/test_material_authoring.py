@@ -7,6 +7,7 @@ import pytest
 import cbpf.frontend.bodies.shape as authoring
 from cbpf import Box, ForgeError, Keep, Parameter, Plane, cut, feature
 from cbpf.frontend.authoring import collect_component, collect_roots, register
+from cbpf.ir.operations.history import MaterialUse, RestrictedMaterial
 from cbpf.ir.shape import SplitSideIR
 
 
@@ -170,3 +171,25 @@ def test_existing_continuation_contract_across_owners(
                 "INVALID_SCALE" if history == "scale" else "INVALID_SPLIT"
             )
             assert tuple(roots.values()) == before
+
+
+def test_frontend_consults_shared_continuation_policy(monkeypatch):
+    """Refuse a direct continuation when the shared policy refuses it."""
+    with collect_roots() as roots:
+        result = Box(20, 8, 6).scale(2)
+        before = tuple(roots.values())
+        original = RestrictedMaterial.accepts
+        calls = []
+
+        def accepts(restriction, use):
+            calls.append((restriction, use))
+            if restriction is RestrictedMaterial.SCALED and use is MaterialUse.MOVE:
+                return False
+            return original(restriction, use)
+
+        monkeypatch.setattr(RestrictedMaterial, "accepts", accepts)
+        with pytest.raises(ForgeError) as caught:
+            result.move(x=3)
+        assert caught.value.code == "INVALID_SCALE"
+        assert (RestrictedMaterial.SCALED, MaterialUse.MOVE) in calls
+        assert tuple(roots.values()) == before

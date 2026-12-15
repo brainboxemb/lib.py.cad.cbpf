@@ -9,11 +9,25 @@ from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
-from cbpf.ir.operations.history import MaterialUse, lineage_of
+from cbpf.ir.operations.history import (
+    MaterialUse,
+    RestrictedMaterial,
+    lineage_of,
+    restricted_origin,
+)
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.scalar import BinaryIR, LiteralIR, scale_length_by
-from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, BooleanIR, ScaleIR, SplitIR
+from cbpf.ir.shape import (
+    BodyMoveIR,
+    BodyRotateIR,
+    BooleanIR,
+    ScaleIR,
+    SplitIR,
+    SplitSideIR,
+    has_scale_history,
+    split_history,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
@@ -155,3 +169,56 @@ def test_existing_neutral_continuation_and_plan_agree(
     assert commands[-1].target == 1
     assert commands[-1].command.material_use is expected_use
     assert model.to_dict() == before
+
+
+def test_restricted_origin_preserves_exact_receiver_and_role():
+    """Find the authored restricted result without crossing an unrelated operation."""
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    scale = ShapeIR(ScaleIR(stock, 2))
+    moved_scale = ShapeIR(BodyMoveIR(scale, (1, 0, 0)))
+    rotated_scale = ShapeIR(BodyRotateIR(moved_scale, (0, 0, 10)))
+    state, origin = restricted_origin(rotated_scale)
+    assert state is RestrictedMaterial.SCALED and origin is scale
+    assert has_scale_history(rotated_scale)
+    assert split_history(rotated_scale) is None
+
+    producer = ShapeIR(SplitIR(stock, Plane.YZ))
+    role = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
+    moved_role = ShapeIR(BodyMoveIR(role, (1, 0, 0)))
+    state, origin = restricted_origin(moved_role)
+    assert state is RestrictedMaterial.RETAINED_SPLIT and origin is role
+    assert split_history(moved_role) is role.geometry
+    assert not has_scale_history(moved_role)
+    assert restricted_origin(producer) == (
+        RestrictedMaterial.COMPLETE_SPLIT,
+        producer,
+    )
+
+    cut = ShapeIR(BooleanIR(scale, ShapeIR(BoxIR(2, 2, 2)), "cut"))
+    assert restricted_origin(cut) is None
+    with pytest.raises(ForgeError):
+        ModelIR((cut,))
+
+
+def test_owner_and_planner_consult_shared_continuation_policy(monkeypatch):
+    """Observe the shared rule at both existing independent validation boundaries."""
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    scale = ShapeIR(ScaleIR(stock, 2))
+    moved = ShapeIR(BodyMoveIR(scale, (1, 0, 0)))
+    model = ModelIR((moved,))
+    original = RestrictedMaterial.accepts
+
+    def accepts(restriction, use):
+        if restriction is RestrictedMaterial.SCALED and use is MaterialUse.MOVE:
+            return False
+        return original(restriction, use)
+
+    monkeypatch.setattr(RestrictedMaterial, "accepts", accepts)
+    with pytest.raises(ForgeError, match="contiguous transform chain"):
+        ModelIR((moved,))
+
+    # Isolate the planner check from the owner audit, already tested above.
+    translator = ShapeTranslator()
+    monkeypatch.setattr(translator, "validate_pattern_tool_uses", lambda model: None)
+    with pytest.raises(ForgeError, match="ordered Scale, Move and Rotate"):
+        translator.plan_model(model)

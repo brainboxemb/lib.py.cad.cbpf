@@ -55,7 +55,10 @@ ordered scale chain, complete partition, selected retained roles,
 joint cut and complete-set repeat are the witnesses. No added geometry
 variants. The neutral authoring and planner demand checks must consult
 the same continuation rule; no per-caller allow flags or parallel
-whitelists. Invalid history and atomic owner checks remain. Commands
+whitelists. The existing scale/split history queries delegate to a single
+restricted-origin traversal using the same operation-use and continuation
+policy, retaining exact partition-role identity. The owner graph keeps
+its distinct dependency and diagnostic checks. Invalid history and atomic owner checks remain. Commands
 retain their original order, parameters and observed effect checks.
 
 1. Record this design first; implement the bounded shared policy and

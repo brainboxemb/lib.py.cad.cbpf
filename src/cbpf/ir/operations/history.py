@@ -112,7 +112,9 @@ def restricted_origin(node: ShapeIR) -> tuple[RestrictedMaterial, ShapeIR] | Non
             if lineage is None or lineage.continuity is Continuity.BOUNDARY:
                 return None
             allowed = frozenset(
-                restriction for restriction in allowed if restriction.accepts(lineage.use)
+                restriction
+                for restriction in allowed
+                if restriction.accepts(lineage.use)
             )
             node = lineage.receiver
             continue
