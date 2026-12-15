@@ -583,7 +583,9 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
 
 
 @pytest.mark.parametrize("side", [-1, 1])
-def test_cut_exact_oriented_convex_side(side, native_case, native_session, native_query):
+def test_cut_exact_oriented_convex_side(
+    side, native_case, native_session, native_query
+):
     """Given: A complete Box partition and an independent cutting tool.
     When: Cut one exact oriented side and edit stock, plane and cutter.
     Then: Preserve the sibling, consumed tool, exact material and feature history.
@@ -604,8 +606,7 @@ def test_cut_exact_oriented_convex_side(side, native_case, native_session, nativ
 
     def verify(backend):
         h, x, angle, tx = (
-            values[key]
-            for key in ("height_mm", "section_mm", "angle_deg", "tool_x_mm")
+            values[key] for key in ("height_mm", "section_mm", "angle_deg", "tool_x_mm")
         )
         positive, negative = ((x, 10), (-10, x)) if angle == 0 else ((-10, x), (x, 10))
         measured = {body.name: body for body in backend.measure()}
