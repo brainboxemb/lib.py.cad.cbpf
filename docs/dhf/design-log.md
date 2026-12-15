@@ -1,11 +1,14 @@
-# Step0174 — Shared material authoring and ownership (Candidate)
+# Step0174 — Shared material authoring and ownership (Accepted)
 
 [Change 0443](changes/0443-shared-material-authoring-ownership.md), #947.
 Internal P3 consolidation of existing application commit, exclusive
 preflight, material ownership traversal and role inspection serialization.
 No public geometry capability, syntax, wire schema or runtime change.
 Pinned production SCPF 0baee90c has no Split/Scale API; preserved existing
-public compatibility boundaries. Candidate qualification pending.
+public compatibility boundaries. Ready 49541229299 and permanent
+49542554711 passed. DEV 5209f5fb, evidence 5154c3f6, exact snapshot
+da2a7c9a. Extended 49544247636 passed.
+[S174 review](history/reviews/step0174-shared-material-authoring-ownership.md).
 
 # Step0173 — Material result planning consolidation (Accepted)
 
