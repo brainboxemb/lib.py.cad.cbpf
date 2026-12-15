@@ -25,7 +25,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S168 | P3f — Scale of stable analytic primitives | Accepted; permanent evidence and exact archive verified |
 | S169 | P3f — Receiver-relative associative Scale pivots | Accepted; permanent evidence and exact archive verified |
 | S170 | P3e — Terminal oriented Split retention | Accepted; permanent evidence and exact archive verified |
-| S171 | P3e — Relative Move after oriented retention | Proposed bounded candidate (#1044) |
+| S171 | P3e — Relative Move after oriented retention | Accepted; permanent evidence and exact archive verified |
 | Subsequent steps | Side references and other composition | Research; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
@@ -58,7 +58,12 @@ permanent 49492648311, evidence b4cefa25 and exact snapshot 8ff6ecc4a.
 [S170 review](../dhf/history/reviews/step0170-oriented-split-retention.md)
 record accepted terminal Keep modes, permanent 49503180832, evidence
 51d43def and exact snapshot 70d06091.
-Frustum-associated centers and dynamic side selection remain separate.
+[Change 0440](../dhf/changes/0440-retained-side-move.md) and the
+[S171 review](../dhf/history/reviews/step0171-retained-side-move.md)
+record accepted relative Move after oriented retention, permanent
+49511250802, evidence d9af0124 and exact snapshot 54dd5727.
+Continue independent side references in P3e before allocating dependent
+milestones. Frustum-associated centers and dynamic side selection remain separate.
 Independent #1074 run 49493538809 passed eight oriented convex retention
 and stable side-operation cases. First terminal Keep proposal is restricted
 to Box plus relative Move; general concave membership remains blocked. Preserve the earlier cylinder-grid work
@@ -81,6 +86,15 @@ and P5 machining feature/reference coverage. See #948 and #1036 for
 measured first split/scale feasibility. The maintainer approved the Split/Scale target on 2026-12-14 16:23 UTC;
 S165 starts with the terminal partition, then side selection and Scale
 in dependency order. CNC relief remains a separate research item.
+
+Maintainer wishlist 2026-12-15 10:37 UTC: add parametric FDM stacked
+bridges for downward-facing counterbores and later nut traps (#1082)
+to P5 feature/reference coverage alongside CNC relief (#1034). Proposed
+square, hexagon, octagon and sacrificial membrane modes, layer height,
+print orientation and optional seat preservation; review the concrete
+contract and backend feasibility before implementation. Use the MIT
+plugin as a reference, not a required dependency. Existing P3 and P4
+priorities remain unchanged. No step number or immediate implementation.
 
 ## Completed compatibility work — Desktop Hole placement (#963)
 
