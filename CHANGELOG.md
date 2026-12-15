@@ -49,6 +49,36 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0169] - 2026-12-15
+
+### Public API and behavior
+
+- **Added:** `ScalePivot.center()` and `ScalePivot.vertex(anchor)`
+  select a receiver-relative material point for `Shape.scale(..., origin=...)`.
+  Center selection follows the current bounds of Box, Sphere, Cylinder
+  and ring Torus. Vertex selection follows an original Box material
+  corner through ordered moves, rotations and scales. The fixed XYZ
+  origin form and default remain unchanged.
+
+  ```python
+  from cbpf import Anchor, Box, ScalePivot
+
+  stock = Box(20, 10, 4, anchor=Anchor.FRONT_BOTTOM_LEFT)
+  model = stock.scale(0.5, origin=ScalePivot.vertex(Anchor.BACK_TOP_RIGHT))
+  model = model.scale((2, 1, 1), origin=ScalePivot.center())
+  ```
+
+  The selected points remain associated with the receiver when earlier
+  parameters change. Definition-local construction precedes occurrence
+  placement. No model-source migration is required.
+
+### Known limitations
+
+- Associated Cone centers, non-Box vertices, external-body selectors,
+  dynamic result sets and downstream geometry remain unsupported.
+  Derived rotation-origin expressions exceeding the SolidCraft limit
+  of 4096 characters are refused before geometry execution.
+
 ## [Step 0168] - 2026-12-14
 
 ### Public API and behavior

@@ -79,6 +79,7 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.frame import XYZ
 from cbpf.shared.geometry.plane import ConstructionPlane
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 if TYPE_CHECKING:
     from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
@@ -335,13 +336,13 @@ class Shape:
         self,
         factor: Scalar | tuple[Scalar, Scalar, Scalar],
         *,
-        origin: XYZ = (0, 0, 0),
+        origin: XYZ | ScalePivot = (0, 0, 0),
     ) -> Shape:
         """Scale material uniformly or along owner-local XYZ axes.
 
         Args:
             factor: Positive dimensionless scalar or three XYZ factors.
-            origin: Fixed owner-local pivot in mm.
+            origin: Fixed XYZ point in mm or a receiver-relative ScalePivot.
 
         Returns:
             The same material receiver, retaining ordered rigid-transform composition.

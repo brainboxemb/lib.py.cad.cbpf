@@ -140,3 +140,54 @@ def test_public_primitive_scale_example(native_case, forge_session, snapshot_exa
     }
     for name, value in evidence.items():
         (output / name).write_text(json.dumps(value, indent=2))
+
+
+@pytest.mark.verifies(
+    "VER-SHAPE-ASSOCIATIVE-SCALE-EXAMPLE", id="TEST-ASSOCIATIVE-SCALE-EXAMPLE"
+)
+def test_public_associative_scale_example(
+    native_case, forge_session, snapshot_examples
+):
+    """Given: A public model with corner and center scale pivots.
+
+    When: Execute the model and measure its material.
+    Then: Preserve the selected pivots, geometry and receiver identity.
+    """
+    output, command = native_case("material_associative_scale")
+    folder = snapshot_examples / "material_associative_scale"
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        authored = json.loads((folder / "expected-ir.yml").read_text())
+        assert model.to_dict() == authored
+        result = forge.execute(model)
+        (body,) = backend.measure()
+        assert body.closed
+        assert body.minimum == pytest.approx((5, 5, 2))
+        assert body.maximum == pytest.approx((25, 10, 4))
+        assert body.volume_mm3 == pytest.approx(200)
+        assert result.created_bodies == (body.name,)
+        wire = [item.to_dict() for item in backend.last_commands]
+        scales = [row["params"] for row in wire if row["command"] == "solid.scale"]
+        assert len(scales) == 2
+        assert scales[0]["about"]["type"] == "vertex"
+        assert scales[0]["about"]["at"] == [20, 10, 4]
+        assert len(set(scales[0]["about"]["edges"])) == 3
+        assert scales[1] == {
+            "bodies": [body.name],
+            "about": "centre",
+            "factors": [2, 1, 1],
+        }
+        assert model.to_dict() == authored
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    evidence = {
+        "ir.json": authored,
+        "execution.json": {**asdict(result), "status": "passed"},
+        "verification.json": {
+            "result": "passed",
+            "execution_id": result.execution_id,
+            "bodies": [asdict(body)],
+        },
+    }
+    for name, value in evidence.items():
+        (output / name).write_text(json.dumps(value, indent=2))

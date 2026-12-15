@@ -14,6 +14,7 @@ from cbpf.ir.coordinates import (
     coordinate,
     negate_xyz,
     project_xyz,
+    rotate_relative_point,
     rotate_vector,
     rotate_xyz,
     scalar_coordinates,
@@ -76,6 +77,7 @@ from cbpf.shared.geometry.faces import CARDINAL_FACES
 from cbpf.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
 from cbpf.shared.geometry.plane import standard_frame
 from cbpf.shared.geometry.rotation import rotation_matrix
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 __all__ = [
     "AlignmentIR",
@@ -862,14 +864,14 @@ class SplitIR:
 
 @dataclass(frozen=True)
 class ScaleIR(AuthoredOriginIR):
-    """Scale one material receiver about a fixed owner-local point."""
+    """Scale one material receiver about a fixed or associated point."""
 
     source: ShapeIR
     factor: ScalarValue | ScalarXYZ = field(metadata={"unit_role": ""})
-    origin: XYZ = (0, 0, 0)
+    origin: XYZ | ScalePivot = (0, 0, 0)
 
     def __post_init__(self) -> None:
-        """Validate positive factors and a finite fixed pivot."""
+        """Validate positive factors and the selected pivot."""
         if not isinstance(self.source, ShapeIR):
             raise _invalid_scale("Expected one material source.")
         if isinstance(self.source.geometry, (JointCutIR, SplitIR)):
@@ -886,15 +888,19 @@ class ScaleIR(AuthoredOriginIR):
                 )
             else:
                 factor = positive_scalar_dimension(self.factor, "scale factor")
-            if not isinstance(self.origin, tuple) or len(self.origin) != 3:
-                raise _invalid_scale("Expected one literal XYZ pivot.")
-            ox, oy, oz = self.origin
-            origin = (coordinate(ox, "x"), coordinate(oy, "y"), coordinate(oz, "z"))
+            if isinstance(self.origin, ScalePivot):
+                origin: XYZ | ScalePivot = self.origin
+                _scale_pivot_relative(self.source, self.origin)
+            else:
+                if not isinstance(self.origin, tuple) or len(self.origin) != 3:
+                    raise _invalid_scale("Expected a literal XYZ or ScalePivot.")
+                ox, oy, oz = self.origin
+                origin = (coordinate(ox, "x"), coordinate(oy, "y"), coordinate(oz, "z"))
         except ForgeError as error:
             if error.code == "INVALID_SCALE":
                 raise
             raise _invalid_scale(
-                "Factors must be finite and positive; pivot must be literal XYZ."
+                "Factors must be finite and positive; pivot must be valid."
             ) from error
         object.__setattr__(self, "factor", factor)
         object.__setattr__(self, "origin", origin)
@@ -904,12 +910,17 @@ class ScaleIR(AuthoredOriginIR):
         return Lineage(self.source, relation=Relation.TRANSFORM)
 
     def origin_coordinates(self) -> ScalarXYZ:
-        """Transform the authored origin by the fixed-point affine scale."""
+        """Transform the authored origin while retaining its dependencies."""
         x, y, z = self.source.origin_coordinates()
+        fx, fy, fz = self.factors()
+        if isinstance(self.origin, ScalePivot):
+            dx, dy, dz = _scale_pivot_relative(self.source, self.origin)
+            return (
+                add_scalar(x, scale_length_by(dx, add_scalar(1, scale_scalar(fx, -1)))),
+                add_scalar(y, scale_length_by(dy, add_scalar(1, scale_scalar(fy, -1)))),
+                add_scalar(z, scale_length_by(dz, add_scalar(1, scale_scalar(fz, -1)))),
+            )
         ox, oy, oz = self.origin
-        fx, fy, fz = (
-            self.factor if isinstance(self.factor, tuple) else (self.factor,) * 3
-        )
 
         def transform(
             point: ScalarValue, pivot: float, factor: ScalarValue
@@ -918,8 +929,23 @@ class ScaleIR(AuthoredOriginIR):
 
         return transform(x, ox, fx), transform(y, oy, fy), transform(z, oz, fz)
 
+    def factors(self) -> ScalarXYZ:
+        """Return the three factors without changing the authored form."""
+        if isinstance(self.factor, tuple):
+            return self.factor
+        return (self.factor, self.factor, self.factor)
+
+    def pivot_coordinates(self) -> ScalarXYZ:
+        """Resolve the selected point before this scale, retaining expressions."""
+        if isinstance(self.origin, ScalePivot):
+            return add_xyz(
+                self.source.origin_coordinates(),
+                _scale_pivot_relative(self.source, self.origin),
+            )
+        return self.origin
+
     def to_dict(self) -> dict[str, object]:
-        """Retain the authored factor form, expressions and fixed pivot."""
+        """Retain the authored factor form, expressions and point selector."""
         return {
             "type": "scale",
             "source": self.source.to_dict(),
@@ -928,7 +954,11 @@ class ScaleIR(AuthoredOriginIR):
                 if isinstance(self.factor, tuple)
                 else dimension_dict(self.factor)
             ),
-            "origin": list(self.origin),
+            "origin": (
+                self.origin.to_dict()
+                if isinstance(self.origin, ScalePivot)
+                else list(self.origin)
+            ),
         }
 
 
@@ -2217,6 +2247,33 @@ def _split_result_reference() -> ForgeError:
         "Split material result is terminal and has no single body datum.",
         "model_definition",
     )
+
+
+def _scale_pivot_relative(shape: ShapeIR, pivot: ScalePivot) -> ScalarXYZ:
+    """Propagate a point relative to the authored origin, not a rigid frame."""
+    geometry = shape.geometry
+    if isinstance(geometry, BodyMoveIR):
+        return _scale_pivot_relative(geometry.source, pivot)
+    if isinstance(geometry, BodyRotateIR):
+        return rotate_relative_point(
+            _scale_pivot_relative(geometry.source, pivot), geometry.angles
+        )
+    if isinstance(geometry, ScaleIR):
+        x, y, z = _scale_pivot_relative(geometry.source, pivot)
+        fx, fy, fz = geometry.factors()
+        return (
+            scale_length_by(x, fx),
+            scale_length_by(y, fy),
+            scale_length_by(z, fz),
+        )
+    if not isinstance(geometry, (BoxIR, CylinderIR, SphereIR, TorusIR)):
+        raise _invalid_scale("Associated pivots require a stable symmetric primitive.")
+    delta = negate_xyz(geometry.anchor_offset(_anchor(shape.anchor)))
+    if pivot.kind == "center":
+        return delta
+    if not isinstance(geometry, BoxIR) or pivot.anchor is None:
+        raise _invalid_scale("Material vertex pivots require an original Box.")
+    return add_xyz(delta, geometry.anchor_offset(pivot.anchor))
 
 
 def _invalid_scale(message: str) -> ForgeError:
