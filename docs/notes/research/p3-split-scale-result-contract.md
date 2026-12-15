@@ -258,3 +258,25 @@ it does not approve any new API or arbitrary multi-piece member selection.
 ### Invalid Scale edits and recovery
 
 [49329896095](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49329896095) at `8cc9aff3b619d368d240ffa5965e570253416526` passed all 26 measured cases (22.5 s backend phase). A saved uniform Scale at 1.5 rejects each edited factor 0, -1, 1e-9 and 1e6 with an error on the named Resize feature. The pinned numeric range is open at both endpoints. Restoring 0.75 recovers the same managed feature and body identity without rebuilding; exact affine bounds, volume, owner and unrelated witness survive reopening. The previous 22 cases remain green. This verifies recovery after invalid saved edits, not a public promise to accept nonpositive or extreme factors. Run 49329442087 was an earlier format-only failure; its exact Ruff diff was applied without changing any geometry assertion.
+
+### Consuming a scaled scalar operand
+
+Research #1075, focused run 49492870636 at
+a334ea3beafb3e91e3f32cac165f53bf7bed5c5f, passed two cases. Each
+uses an existing independently realized Box and a single exact
+consuming native cut; fixed-point Scale with initially identity x
+factor is on either the receiver or the tool. Edits move the
+intersection from an open-sided cut to a contained pocket or vice
+versa. Independent overlap-volume and outer-bound oracles, closed
+material, consumed cutter identity, unchanged witness, owner inventory,
+managed feature identities, height/position/factor edits and saved
+reopening all pass. Research was synced to integrated S169 because
+DEV advanced during branch creation; the cases exercise only S168
+fixed-pivot capabilities.
+
+This supports a later bounded scalar Boolean continuation, not a
+general removal of the terminal Scale guard. It does not prove a
+scaled Boolean result stays scalar for all parameter changes, nor
+prove transformed reference semantics, arbitrary cuts, patterns or
+dynamic sets. Keep the existing operand demand and result
+cardinality distinct. No product behavior changed.
