@@ -1,4 +1,7 @@
 schema: 1
 branch: issue/1044-s172-independent-split-roles
 steps: [step0172]
-layers: [static, unit, integration]
+layers: [static, unit, integration, backend]
+library_tests:
+  - test_adapter_split_roles_replay.py
+  - test_public_split.py
