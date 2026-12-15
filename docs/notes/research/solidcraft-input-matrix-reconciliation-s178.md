@@ -881,7 +881,7 @@ The current [BodyPatternIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 | Center reversed, count 4, pitch -15 | 1 | 0 (x=-15) | 3 (logical slot 2) |
 | Start grid 4 x 2, pitches -15/-12 | (3,1) | (1,0) (x=-30,y=-12) | 6 (logical slot (2,1)) |
 
-For a count-spacing axis the initial physical ordering is determined by alignment and effective reversal = authored reversal XOR initial negative pitch. That calculation belongs to the initial selection mapping only. Retain the actual signed expression and authored reversal on the native wire; normalizing the sign at authoring would break later sign edits. The existing extent restriction and path travel semantics are not changed by this finding. The proposed correction must preserve the initial physical-index contract, reject the seed consistently, and retain the same logical omission through sign change and inactive count reduction/restoration. A direct omission experiment has been added on research #1107; its results are not assumed here.
+For a count-spacing axis the initial physical ordering is determined by alignment and effective reversal = authored reversal XOR initial negative pitch. That calculation belongs to the initial selection mapping only. Retain the actual signed expression and authored reversal on the native wire; normalizing the sign at authoring would break later sign edits. The existing extent restriction and path travel semantics are not changed by this finding. The proposed correction must preserve the initial physical-index contract, reject the seed consistently, and retain the same logical omission through sign change. Inactive count reduction/restoration must preserve the existing applied-pattern contract; equivalent persistent sketch omission is a separate proposed functional extension, subject to the measured capability and scope decision below.
 
 ### Required S179 acceptance beyond common scalar validation
 
@@ -891,8 +891,23 @@ For a count-spacing axis the initial physical ordering is determined by alignmen
 | Wire | Retain signed literal and parameter expressions, authored directions and explicit reversal; no branch-specific sign folding. |
 | Geometry | Exact asymmetric station set in each domain, save/reopen and independent sign/count edits. |
 | Physical omission | Initial physical-to-logical mapping with signed axes, including even centered count and seed rejection; no accidental omission of the original. |
-| Replay | Preserve logical omission on sign change, inactive count shrink and restoration; distinguish stable existing identities from recreated members. |
+| Replay | Preserve logical omission on sign change for surviving members, and after inactive count shrink/restoration for the existing applied-pattern contract. Distinguish stable existing identities from recreated members; do not imply that retired sketch curve omission is already supported. |
 | Scope | Existing public modes only, unless a separate functional extension is reviewed. No assumption that body/sheet omission or occurrence grids are qualified public APIs. |
+
+### 31.1 Executed omission lifecycle and the actual capability boundary
+
+Research [#1107](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1107), exact head `9f9bc2349d22ed87b0a0666bdd02bf46a820bd64`, [run 49641861419](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49641861419/job/152890639370), 0.61.0. All 24 targeted cases executed: **18 passed, 6 failed**, 912 deselected, 12.90 s. The original 12 signed-spacing cases passed again. The additional 12 cases cross two source domains, three layouts and both initial pitch signs.
+
+| Omission result | Right | Center reversed | Grid |
+| --- | --- | --- | --- |
+| Applied feature, initially negative or positive | 2/2 pass | 2/2 pass | 2/2 pass |
+| Sketch circle, initially negative or positive | 0/2 pass | 0/2 pass | 0/2 pass |
+
+All six sketch failures occur specifically at `count_n=4` after the intervening reduction to two. Initial omission, save/reopen, pitch sign flip and reduced-count geometry succeeded. The restored circle exists but is normal rather than construction. The earlier run 49640994763 stopped after its first sketch failure and did not disambiguate sign flip versus count restoration; the explicit stage labels and opposite-sign controls now resolve that uncertainty. Earlier formatting failures were corrected without weakening geometry assertions. Continue-on-error is confined to this research request; the accepted qualification configuration remains unchanged.
+
+Upstream [SketchPattern and PatternInstance](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/sketch/src/pattern.rs#L227-L247) records currently active instances, not retired construction flags. [update_pattern](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/sketch/src/pattern.rs#L340-L429) removes curves/constraints/points of retired slots, preserves surviving slot instances, and creates absent slots from the seed. [copy_through](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/sketch/src/pattern.rs#L797-L810) copies the seed's construction flag. The 0.65.0 source retains [the same retirement logic](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/sketch/src/pattern.rs#L345-L352) and [seed flag copying](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/sketch/src/pattern.rs#L803-L815); that is source evidence, not execution on 0.65.0.
+
+**Contract decision:** signed count-spacing and omission persistence are independent. Do not retain the Shape/Component positive-only guard to compensate for a sketch retirement issue. The current [sketch rectangular API](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/api/modeling/sketch/rectangular-pattern.yml) specifies initial grid indices and construction conversion, but does not promise that retired instances retain omission on later recreation. Therefore these six failures prove a current SolidCraft capability gap against the proposed stronger lifecycle, not six established CBPF API regressions. Consider an upstream persistent omission facility or explicitly approved CBPF-managed replay only if that lifecycle is required. Neither is authorized here. Do not introduce side metadata or a second solver to force apparent consistency. Preserve the failed tests on the research PR, not in an accepted qualification baseline.
 
 ## 32. R1/R2 follow-through — distinguish scalar demand from producer history
 
