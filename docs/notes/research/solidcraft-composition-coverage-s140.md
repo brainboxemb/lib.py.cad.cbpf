@@ -285,3 +285,57 @@ candidate IR-to-adapter support and blocked behavior. No public API or
 new numbered step is selected by this checkpoint. The next product
 decision remains the bounded P3c contract; do not advance to P4 or
 promote the parked S162 merely because the research cases pass.
+
+
+## 13. P3 accepted capability reconciliation at S169 (2026-12-15)
+
+The historical S161/S162 candidate checkpoint above is retained.
+The accepted numbered reviews now define the following scope. Current
+DEV b789a563 contains the S169 retrospective; the immutable accepted
+S169 source is 8556c275. S170 is a separate Ready candidate, not an
+accepted capability. Do not equate closure of an increment with general
+coverage of its capability family.
+
+| Package | Accepted step / permanent qualification | Supported behavior | Explicit remaining boundary |
+| --- | --- | --- | --- |
+| P3a/P3b | S162 / [49293564272](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49293564272) | Current result ownership and bounded whole rectangular-set circular repeat | Individual generated member, arbitrary complete-set operation, component-local set repeat |
+| P3c | S163 / [49297727975](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49297727975) | Joint cut of independently stable scalar targets, including removal and restoration, linked/nested owners | Dynamic upstream producer membership, terminal result continuation |
+| P3d | S164 / [49332358945](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49332358945) | Managed root occurrence row, first supported source, shared definition, signed direction, count one | Later/nested source path, generated occurrence member, occurrence-set composition, joints and cross-owner copy |
+| P3e | S165 / [49342210523](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49342210523) | Complete editable material partition, Box and bounded single-profile extrusion, changing cardinality | Oriented side retention not yet accepted, side reference and independent side ownership |
+| P3f | S166 / [49350892898](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49350892898), S167 / [49367910431](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49367910431) | Scalar positive factor-one scale and ordered Scale/Move/Rotate, exact affine authored origin | Unqualified downstream geometry, reference and set consumers |
+| P3f | S168 / [49375899140](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49375899140), S169 / [49492648311](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49492648311) | Five analytic primitives, symmetric current bounds-center pivot and exact original Box corner pivot | Frustum-associated center, arbitrary source histories, complete-set scale, downstream geometry |
+
+The current candidate #1077 (S170) preserves the terminal partition
+role and introduces the bounded Keep modes. Focused
+[49501648047](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49501648047)
+at db21f31a passed 2217 unit, 498 source integration, seven architecture
+and 12 selected SolidCraft cases, plus the independent affected module
+checks. Six measured retention replay cases and the public example
+passed. Full Ready [49502005142](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49502005142)
+is not yet accepted at this checkpoint.
+
+### Architecture gap disposition
+
+- #1030: logical body-pattern member persistence remains blocked on a
+  demonstrated engine selector. Preserve the wrong-station geometry
+  witness; do not infer identity from generated names.
+- #1032: dynamic material participation and general concave side
+  retention remain blocked on a complete producer-result binding.
+  S163 fixed participant replay does not solve dynamic producer
+  membership; S170 convex retention does not solve a side whose
+  membership changes.
+- #1033: root first-occurrence repeat is accepted; later linked or
+  nested path must produce a managed feature, not a free placement.
+- #1044: separate retained-side scalar continuation from positive/
+  negative references to the same partition producer. The latter
+  requires disjoint result ownership and cannot alias a whole-result
+  ledger index. See the [side-reference review](p2-result-cardinality-ownership-s145.md#29-post-s169-preparation-oriented-members-versus-retained-results-2026-12-15).
+- #1048: direct scaled cut feasibility is measured; do not lift all
+  Scale guards or claim arbitrary Boolean and other feature support.
+- #1034: CNC relief belongs to P5 feature/reference coverage. Do not
+  turn it into a P3 consumer exception or claim it is accepted.
+
+P4 distance/extent and P5 feature/reference coverage remain ordered
+after the active P3 work. Revisit blocked engine families when a
+verified selector or concrete capability arrives. No new step,
+public spelling or product change is authorized by this reconciliation.
