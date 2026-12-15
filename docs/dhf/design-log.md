@@ -1,3 +1,12 @@
+# Step0177 — Complete linear distance modes (Candidate)
+
+[Change 0446](changes/0446-complete-linear-distance-modes.md), #947.
+Approved 2026-12-15 15:15 UTC conditional on existing SolidCraft UI
+mapping, verified against 0.61.0 pinned documentation. Reuse existing
+pattern owners, initial quantity and position validation, feature
+source binding and execution. No new CAD operation or runtime change.
+Qualification and archive pending.
+
 # Step0176 — Linear pattern count and extent (Accepted)
 
 [Change 0445](changes/0445-linear-pattern-extent.md), #947.

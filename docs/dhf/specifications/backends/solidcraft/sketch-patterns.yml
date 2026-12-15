@@ -24,3 +24,9 @@ specifications:
       authored count and extent expressions. Bind the actual source curves.
       For initial profile selection use physical station positions; a
       zero-gap axis has only its original station and requires no division.
+  - id: BKS-SC-SKPAT-LINEAR-DISTANCES
+    realizes: [SPEC-SKPAT-LINEAR-DISTANCES]
+    statement: >-
+      Emit the same authored distance choice and preserve actual source
+      curve binding. Match initial nonuniform observed circle positions to
+      the expected stations without inventing a pitch or a count expression.

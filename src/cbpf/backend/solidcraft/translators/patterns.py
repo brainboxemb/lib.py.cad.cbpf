@@ -15,6 +15,7 @@ from cbpf.backend.solidcraft.pattern_sources import (
     is_immediate_feature_pattern,
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.backend.solidcraft.translators.pattern_distance import distance_parameters
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
@@ -22,7 +23,6 @@ from cbpf.backend.solidcraft.translators.plan import (
     resolve_feature_spans,
 )
 from cbpf.ir.operations.history import is_applied_repeat
-from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 
@@ -148,16 +148,18 @@ def emit_pattern(
         )
         kind = "circular"
     else:
+        params["dir1"] = list(geometry.direction)
         params.update(
-            count1=native_scalar(geometry.counts[0], ""),
-            dir1=list(geometry.direction),
-        )
-        if geometry.extent is None:
-            params["spacing1"] = native_scalar(geometry.spacing[0])
-        else:
-            params.update(
-                distance1="count_extent", extent1=native_scalar(geometry.extent)
+            distance_parameters(
+                geometry.counts[0] if geometry.counts else None,
+                geometry.spacing[0] if geometry.spacing else None,
+                geometry.extent,
+                geometry.spacing_list,
+                geometry.copy_at_end,
+                count_key="count1",
+                spacing_key="spacing1",
             )
+        )
         kind = "rectangular"
         if geometry.kind == "rectangular":
             assert geometry.direction2 is not None
@@ -169,17 +171,13 @@ def emit_pattern(
                 reversed2=geometry.reversed[1],
             )
     if geometry.suppress:
-        grid_shape = (
-            int(scalar_value(geometry.counts[0])),
-            int(scalar_value(geometry.counts[1]))
-            if geometry.kind == "rectangular"
-            else 1,
-        )
+        counts = geometry.initial_counts
+        grid_shape = (counts[0], counts[1] if len(counts) == 2 else 1)
         alignment, reversed_axes = geometry.suppression_axes()
         params["skip"] = native_grid_skips(
             grid_shape, alignment, reversed_axes, geometry.suppression_grid()
         )
-    count = math.prod(int(scalar_value(v)) for v in geometry.counts)
+    count = math.prod(geometry.initial_counts)
     return context.emit(
         PlannedCommand(
             PatternCommand(

@@ -34,7 +34,7 @@ class RectangularPatternIR:
     """Associative grid, including its original source."""
 
     source: PatternSourceIR
-    count: float | ScalarIR = field(metadata={"unit_role": ""})
+    count: float | ScalarIR | None = field(metadata={"unit_role": ""})
     spacing: float | ScalarIR | None
     count2: float | ScalarIR = field(metadata={"unit_role": ""})
     spacing2: float | ScalarIR | None
@@ -47,6 +47,8 @@ class RectangularPatternIR:
     suppress: tuple[tuple[int, int], ...] = ()
     auto_suppress: bool = False
     extent: float | ScalarIR | None = None
+    spacing_list: tuple[float | ScalarIR, ...] | None = None
+    copy_at_end: bool = False
 
     def __post_init__(self) -> None:
         """Validate count, pitch, and sketch-local direction contracts."""
@@ -60,19 +62,23 @@ class RectangularPatternIR:
             or self.suppress
         ):
             raise _invalid("Automatic suppression requires one original linear row.")
-        if _count(self.count) * _count(self.count2) > 500:
-            raise _invalid("A grid may contain at most 500 instances.")
-        if self.extent is not None and (
+        _alignment(self.alignment, self.reversed)
+        _alignment(self.alignment2, self.reversed2)
+        if (
+            self.extent is not None
+            or self.spacing_list is not None
+            or self.copy_at_end
+        ) and (
             self.count2 != 1
             or self.spacing2 is not None
             or self.direction2 is not None
             or self.suppress
             or self.auto_suppress
         ):
-            raise _invalid("Extent requires a linear row without suppression.")
-        linear_pitch(
-            self.count, self.spacing, self.extent, code="INVALID_SKETCH_PATTERN"
-        )
+            raise _invalid("Distance modes require a linear row without suppression.")
+        shape = self.initial_shape
+        if math.prod(shape) > 500:
+            raise _invalid("A grid may contain at most 500 instances.")
         if self.spacing2 is not None:
             _nonzero(self.spacing2)
         _direction(self.direction)
@@ -82,25 +88,41 @@ class RectangularPatternIR:
             bx, by = self.direction2
             if math.isclose(ax * by - ay * bx, 0, abs_tol=1e-12):
                 raise _invalid("Pattern directions must not be parallel.")
-        _alignment(self.alignment, self.reversed)
-        _alignment(self.alignment2, self.reversed2)
-        validate_grid_indices(self.suppress, (_count(self.count), _count(self.count2)))
+        validate_grid_indices(self.suppress, shape)
         if self.suppress and self.source.pattern:
             raise _invalid("Suppression needs one original circle source.")
         if (
             self.suppress
             and self.alignment == self.alignment2 == "center"
-            and _count(self.count) % 2 == _count(self.count2) % 2 == 1
-            and (_count(self.count) // 2, _count(self.count2) // 2) in self.suppress
+            and shape[0] % 2 == shape[1] % 2 == 1
+            and (shape[0] // 2, shape[1] // 2) in self.suppress
         ):
             raise _invalid("The original seed cannot be suppressed.")
 
+    @property
+    def initial_row(self) -> tuple[tuple[float, ...], float | None]:
+        """Evaluate the first direction for initial result and selection checks."""
+        return linear_row(
+            self.count,
+            self.spacing,
+            self.extent,
+            self.spacing_list,
+            self.copy_at_end,
+            self.alignment,
+            self.reversed,
+            code="INVALID_SKETCH_PATTERN",
+        )
+
+    @property
+    def initial_shape(self) -> tuple[int, int]:
+        """Return the initial original-inclusive grid shape."""
+        return len(self.initial_row[0]), _count(self.count2)
+
     def to_dict(self) -> dict[str, object]:
-        """Retain native-independent grid intent."""
+        """Retain authored grid intent."""
         result: dict[str, object] = {
             "type": "rectangular_pattern",
             "source": self.source.to_dict(),
-            "count": dimension_dict(self.count),
             "spacing": None if self.spacing is None else dimension_dict(self.spacing),
             "count2": dimension_dict(self.count2),
             "spacing2": (
@@ -113,6 +135,12 @@ class RectangularPatternIR:
             "reversed": self.reversed,
             "reversed2": self.reversed2,
         }
+        if self.count is not None:
+            result["count"] = dimension_dict(self.count)
+        if self.spacing_list is not None:
+            result["spacing_list"] = [dimension_dict(v) for v in self.spacing_list]
+        if self.copy_at_end:
+            result["copy_at_end"] = True
         if self.suppress:
             result["suppress"] = [list(index) for index in self.suppress]
         if self.auto_suppress:
@@ -182,6 +210,109 @@ class SketchMirrorIR:
 
 
 SketchOperationIR = RectangularPatternIR | CircularPatternIR | SketchMirrorIR
+
+
+def axis_multipliers(count: int, alignment: str, reversed: bool) -> tuple[int, ...]:
+    """Return original-first signed station indices for an aligned row."""
+    if alignment == "center":
+        indices = tuple((i + 1) // 2 if i % 2 else -(i // 2) for i in range(count))
+    else:
+        sign = 1 if alignment == "start" else -1
+        indices = tuple(sign * i for i in range(count))
+    return tuple(-i for i in indices) if reversed else indices
+
+
+def linear_row(
+    count: float | ScalarIR | None,
+    spacing: float | ScalarIR | None,
+    extent: float | ScalarIR | None,
+    spacing_list: tuple[float | ScalarIR, ...] | None,
+    copy_at_end: bool,
+    alignment: str,
+    reversed: bool,
+    *,
+    code: str,
+) -> tuple[tuple[float, ...], float | None]:
+    """Evaluate initial logical stations, with a pitch only for uniform modes.
+
+    These values validate initial membership; the backend receives authored
+    expressions and owns subsequent model recomputation.
+    """
+
+    def invalid(message: str) -> ForgeError:
+        return ForgeError(code, message, "model_definition")
+
+    def positive(value: float | ScalarIR) -> float:
+        if isinstance(value, bool) or not isinstance(value, (int, float, ScalarIR)):
+            raise invalid("Expected a positive scalar distance.")
+        try:
+            result = float(scalar_value(value))
+        except OverflowError as error:
+            raise invalid("Expected a finite positive distance.") from error
+        if not math.isfinite(result) or result <= 0:
+            raise invalid("Expected a finite positive distance.")
+        return result
+
+    if type(copy_at_end) is not bool:
+        raise invalid("Copy at end must be boolean.")
+    if alignment not in ("start", "center", "end") or type(reversed) is not bool:
+        raise invalid("Invalid alignment or reversal.")
+    if count is None:
+        if spacing is None or extent is None or spacing_list is not None:
+            raise invalid("Omit count only with spacing and extent.")
+        pitch, length = positive(spacing), positive(extent)
+        sides = 2 if alignment == "center" else 1
+        reach = length / sides
+        tolerance = 1e-9 * max(length, 1)
+        if pitch > reach + tolerance:
+            raise invalid("Spacing exceeds the available extent.")
+        fit = (reach + tolerance) / pitch
+        if not math.isfinite(fit) or fit * sides >= 501:
+            raise invalid("Pattern count must be an integer from 1 to 500.")
+        intervals = math.floor(fit)
+        extra = copy_at_end and reach - intervals * pitch > tolerance
+        instances = 1 + sides * (intervals + int(extra))
+        if not 1 <= instances <= 500:
+            raise invalid("Pattern count must be an integer from 1 to 500.")
+        multipliers = axis_multipliers(instances, alignment, reversed)
+        outer = intervals + 1
+        return (
+            tuple(
+                math.copysign(reach, i) if extra and abs(i) == outer else i * pitch
+                for i in multipliers
+            ),
+            None,
+        )
+    if isinstance(count, bool) or not isinstance(count, (int, float, ScalarIR)):
+        raise invalid("Expected a scalar count.")
+    try:
+        quantity = float(scalar_value(count))
+    except OverflowError as error:
+        raise invalid("Pattern count must be an integer from 1 to 500.") from error
+    if (
+        not math.isfinite(quantity)
+        or not quantity.is_integer()
+        or not 1 <= quantity <= 500
+    ):
+        raise invalid("Pattern count must be an integer from 1 to 500.")
+    instances = int(quantity)
+    if copy_at_end:
+        raise invalid("Copy at end requires spacing and extent without count.")
+    multipliers = axis_multipliers(instances, alignment, reversed)
+    if spacing_list is None:
+        pitch = linear_pitch(count, spacing, extent, code=code)
+        return tuple(i * pitch for i in multipliers), pitch
+    if spacing is not None or extent is not None:
+        raise invalid("A spacing list replaces spacing and extent.")
+    if not isinstance(spacing_list, tuple) or not 1 <= len(spacing_list) <= 500:
+        raise invalid("Expected a nonempty spacing list of at most 500 distances.")
+    gaps = tuple(positive(value) for value in spacing_list)
+    reach_by_index = [0.0]
+    for i in range(max(abs(i) for i in multipliers)):
+        reach_by_index.append(reach_by_index[-1] + gaps[i % len(gaps)])
+    if not math.isfinite(reach_by_index[-1]):
+        raise invalid("Pattern distance is not finite.")
+    return tuple(math.copysign(reach_by_index[abs(i)], i) for i in multipliers), None
 
 
 def linear_pitch(

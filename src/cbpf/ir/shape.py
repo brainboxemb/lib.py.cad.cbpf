@@ -72,7 +72,7 @@ from cbpf.ir.sheet_metal import (
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
 from cbpf.ir.sketch_pattern import (
     grid_origin_index,
-    linear_pitch,
+    linear_row,
     validate_grid_indices,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -1316,6 +1316,25 @@ class BodyPatternIR(SourceOperationIR):
     operation_refs: tuple[int, ...] | None = None
     suppress: tuple[int | tuple[int, int], ...] = ()
     extent: ScalarValue | None = None
+    spacing_list: tuple[ScalarValue, ...] | None = None
+    copy_at_end: bool = False
+
+    @property
+    def initial_counts(self) -> tuple[int, ...]:
+        """Evaluate initial result quantity without changing authored expressions."""
+        if self.kind == "linear":
+            stations, _ = linear_row(
+                self.counts[0] if self.counts else None,
+                self.spacing[0] if self.spacing else None,
+                self.extent,
+                self.spacing_list,
+                self.copy_at_end,
+                self.alignment[0],
+                self.reversed[0],
+                code="INVALID_SHAPE_PATTERN",
+            )
+            return (len(stations),)
+        return tuple(int(scalar_value(value)) for value in self.counts)
 
     @property
     def has_feature_source(self) -> bool:
@@ -1340,13 +1359,21 @@ class BodyPatternIR(SourceOperationIR):
         axes = 2 if self.kind == "rectangular" else 1
         if (
             self.kind not in ("linear", "rectangular", "circular", "path")
-            or len(self.counts) != axes
-            or len(self.spacing)
-            != (0 if self.kind == "circular" or self.extent is not None else axes)
             or (
-                self.extent is not None
-                and (self.kind != "linear" or bool(self.suppress))
+                self.kind == "linear"
+                and (len(self.counts) > 1 or len(self.spacing) > 1)
             )
+            or (
+                self.kind != "linear"
+                and (
+                    len(self.counts) != axes
+                    or len(self.spacing) != (0 if self.kind == "circular" else axes)
+                    or self.extent is not None
+                    or self.spacing_list is not None
+                    or self.copy_at_end
+                )
+            )
+            or type(self.copy_at_end) is not bool
             or len(self.alignment) != axes
             or len(self.reversed) != axes
             or any(a not in ("start", "center", "end") for a in self.alignment)
@@ -1363,7 +1390,11 @@ class BodyPatternIR(SourceOperationIR):
                 "Expected numeric quantities.",
                 "model_definition",
             )
-        counts = [float(scalar_value(v)) for v in self.counts]
+        counts = (
+            [float(v) for v in self.initial_counts]
+            if self.kind == "linear"
+            else [float(scalar_value(v)) for v in self.counts]
+        )
         minimum = 1 if self.kind in ("linear", "rectangular") else 2
         if (
             any(not math.isfinite(v) or not v.is_integer() or v < 1 for v in counts)
@@ -1378,13 +1409,6 @@ class BodyPatternIR(SourceOperationIR):
                 "INVALID_SHAPE_PATTERN",
                 "Invalid count, pitch or angle.",
                 "model_definition",
-            )
-        if self.kind == "linear":
-            linear_pitch(
-                self.counts[0],
-                self.spacing[0] if self.spacing else None,
-                self.extent,
-                code="INVALID_SHAPE_PATTERN",
             )
         if self.kind == "path":
             path = self.path
@@ -1502,6 +1526,10 @@ class BodyPatternIR(SourceOperationIR):
             result["path"] = self.path.to_dict()
         if self.extent is not None:
             result["extent"] = dimension_dict(self.extent)
+        if self.spacing_list is not None:
+            result["spacing_list"] = [dimension_dict(v) for v in self.spacing_list]
+        if self.copy_at_end:
+            result["copy_at_end"] = True
         return result
 
     def suppression_grid(self) -> tuple[tuple[int, int], ...]:

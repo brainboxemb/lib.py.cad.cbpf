@@ -6,7 +6,6 @@ from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import receiver_history
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import HoleIR
-from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import (
     BodyMoveIR,
     BodyPatternIR,
@@ -25,7 +24,7 @@ def is_empty_applied_repeat(node: ShapeIR) -> bool:
     """Determine initially empty generated membership from authored quantities."""
     geometry = node.geometry
     if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
-        count = math.prod(int(scalar_value(value)) for value in geometry.counts)
+        count = math.prod(geometry.initial_counts)
         return count == 1 + len(geometry.suppress) or all(
             is_empty_applied_repeat(source) for source in geometry.feature_sources()
         )
