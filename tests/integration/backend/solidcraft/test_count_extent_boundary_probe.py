@@ -447,11 +447,17 @@ def test_spacing_extent_replay(
             assert result["errors"] == [], result
             current = verify(backend, stations(extent))
             if kind == "sketch":
-                # Observe, rather than assume, regular and special endpoint identity.
-                print(
-                    f"IDENTITY {centered=} {copy_at_end=} {extent=} "
-                    f"{previous=} {current=}"
+                # Test surviving physical stations and the partial-to-full end slot.
+                assert all(
+                    previous[offset] == current[offset]
+                    for offset in previous.keys() & current.keys()
                 )
+                if extent == 90 and copy_at_end:
+                    previous_end = 40 if centered else 80
+                    current_end = 45 if centered else 90
+                    assert previous[previous_end] == current[current_end]
+                    if centered:
+                        assert previous[-previous_end] == current[-current_end]
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             assert verify(backend, stations(extent)) == current
