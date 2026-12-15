@@ -49,6 +49,17 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0179] - 2026-12-15
+
+### Internal architecture
+
+- **Changed:** Shape, Sketch and root Component patterns share the
+  existing original-inclusive count and spacing validation and first-axis
+  SolidCraft quantity fields. Existing signed sketch spacing, positive
+  material and occurrence spacing, count/extent support, symbolic
+  expressions, source ownership and result identity remain unchanged.
+  No model-source migration or new pattern mode.
+
 ## [Step 0178] - 2026-12-15
 
 ### Internal architecture
