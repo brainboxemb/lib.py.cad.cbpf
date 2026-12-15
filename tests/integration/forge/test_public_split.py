@@ -73,9 +73,7 @@ def test_retention_documented_example(native_case, forge_session, snapshot_examp
         (split,) = [
             row["params"] for row in wire if row["command"] == "solid.split_body"
         ]
-        (remove,) = [
-            row["params"] for row in wire if row["command"] == "solid.remove"
-        ]
+        (remove,) = [row["params"] for row in wire if row["command"] == "solid.remove"]
         assert split["plane"] == {"normal": [1, 0, 0], "origin": [0, 0, 0]}
         assert split["body"] == body.name
         (discarded,) = remove["bodies"]

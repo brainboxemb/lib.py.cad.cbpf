@@ -10,7 +10,17 @@ from cbpf.backend.solidcraft.results import (
     validate_split_retention,
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ModelIR, ShapeIR, SphereIR
+from cbpf.ir import (
+    BoxIR,
+    ContourIR,
+    ContourVertexIR,
+    ExtrudeIR,
+    LineSegmentIR,
+    ModelIR,
+    ShapeIR,
+    SketchIR,
+    SphereIR,
+)
 from cbpf.ir.shape import SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
@@ -111,4 +121,26 @@ def test_retention_rejects_unqualified_primitive(keep):
     """
     model = ModelIR((ShapeIR(SplitIR(ShapeIR(SphereIR(6)), Plane.YZ, keep)),))
     with pytest.raises(ForgeError, match="stable unannotated source"):
+        ShapeTranslator().plan_model(model)
+
+
+@pytest.mark.parametrize("keep", [Keep.POSITIVE, Keep.NEGATIVE])
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-RETENTION-PLAN", id="TEST-KEEP-CONCAVE")
+def test_retention_rejects_dynamic_side_membership(keep):
+    """Given: A U-shaped stock with potentially disconnected side material.
+    When: Plan complete partition or one-sided retention.
+    Then: Preserve the former and reject the latter before CAD execution.
+    """
+    points = ((0, -6), (20, -6), (20, -2), (5, -2), (5, 2), (20, 2), (20, 6), (0, 6))
+    contour = ContourIR(
+        tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+        tuple(LineSegmentIR(f"s{i}") for i in range(len(points))),
+    )
+    stock = ShapeIR(ExtrudeIR(SketchIR("StockProfile", Plane.XY, (contour,)), 6))
+    complete = ModelIR((ShapeIR(SplitIR(stock, Plane.YZ)),))
+    commands, roots = ShapeTranslator().plan_model(complete)
+    assert roots == (len(commands) - 1,)
+    assert commands[-1].result_role == "terminal_split"
+    model = ModelIR((ShapeIR(SplitIR(stock, Plane.YZ, keep)),))
+    with pytest.raises(ForgeError, match="Split retention requires Box"):
         ShapeTranslator().plan_model(model)

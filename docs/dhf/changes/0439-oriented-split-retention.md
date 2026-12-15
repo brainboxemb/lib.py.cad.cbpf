@@ -67,3 +67,22 @@ unsupported (#1032). Do not infer eligibility from initial two pieces.
 4. Full current-head Ready, owner-controlled DEV merge, permanent
    qualification and immutable archive; no dependent step before these.
    No MAIN promotion, runtime or production SCPF changes.
+
+
+## Candidate verification review
+
+Draft 49495305076 found a format violation and an undeclared symbolic
+default in the API description. Both were corrected using the existing
+formatter convention and symbolic-default metadata. Draft 49498506422
+passed the independent verification, documentation, Pages and build
+module jobs; primary qualification stopped at the exact dependency
+inventory, which did not yet declare the new shared enum and its three
+direct import changes. Update only those declarations; keep the layer
+boundary assertions unchanged.
+
+The candidate now includes a measured public example with an independent
+480 mm³ expectation, equivalent memory and file source checks for all
+three modes, explicit unsupported-backend checks, a complete-versus-one-
+side concave planning control, and exact effect rejection checks.
+These are test declarations until current-head execution succeeds.
+Do not start a dependent step or publish accepted evidence yet.
