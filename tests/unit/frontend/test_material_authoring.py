@@ -1,5 +1,7 @@
 """Check shared frontend commit without expanding modeling capabilities."""
 
+from functools import partial
+
 import pytest
 
 import cbpf.frontend.bodies.shape as authoring
@@ -19,10 +21,10 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
         if operation == "role-move":
             partition = stock.split(Plane.YZ)
             side = partition.positive
-            action = lambda: side.move(x=3)
+            action = partial(side.move, x=3)
         elif operation == "joint-cut":
             tool = Box(1, 2, 3)
-            action = lambda: cut(targets=(stock, witness), tool=tool)
+            action = partial(cut, targets=(stock, witness), tool=tool)
         else:
             actions = {
                 "move": lambda: stock.move(x=3),
