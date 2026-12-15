@@ -12,8 +12,21 @@ from cbpf.backend.solidcraft.assembly_ownership import (
     verify_assembly_ownership,
 )
 from cbpf.backend.solidcraft.commands.pattern import OccurrencePatternCommand
-from cbpf.ir import BoxIR, ComponentIR, ModelIR, OccurrencePatternIR, ShapeIR
+from cbpf.backend.solidcraft.translators.parameters import native_scalar
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
+from cbpf.ir import (
+    BodyPatternIR,
+    BoxIR,
+    ComponentIR,
+    ModelIR,
+    OccurrencePatternIR,
+    ShapeIR,
+)
 from cbpf.ir.component import PlacementIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -43,6 +56,70 @@ def test_pattern_plan_and_exact_wire_binding():
     }
     with pytest.raises(ForgeError, match="Occurrence patterns"):
         Plan.from_model(model)
+
+
+@pytest.mark.parametrize("count", [1, 4])
+@pytest.mark.parametrize("extent_mode", [False, True])
+def test_shared_row_wire_retains_existing_command_fields(count, extent_mode):
+    """Given: A named count and pitch or extent in the existing domains.
+    When: Lower the independent body, sketch and applicable occurrence rows.
+    Then: Preserve the exact quantity fields, source binding and initial pitch.
+    """
+    quantity = ParameterIR("count_count", LiteralIR(count), "")
+    distance = ParameterIR("distance_mm", LiteralIR(90), "mm")
+    spacing = None if extent_mode else distance
+    extent = distance if extent_mode else None
+    seed = ShapeIR(BoxIR(6, 4, 4))
+    body = BodyPatternIR(
+        seed,
+        "linear",
+        (quantity,),
+        () if spacing is None else (spacing,),
+        (1, 0, 0),
+        extent=extent,
+    )
+    sketch = RectangularPatternIR(
+        PatternSourceIR(0),
+        quantity,
+        spacing,
+        1,
+        None,
+        (1, 0),
+        None,
+        "start",
+        "start",
+        False,
+        False,
+        extent=extent,
+    )
+    shape_fields = ShapeTranslator().translate_shape(ShapeIR(body))[-1].command.params
+    command = translate_pattern(sketch)
+    for fields, count_key, pitch_key in (
+        (shape_fields, "count1", "spacing1"),
+        (command.params, "count", "spacing"),
+    ):
+        assert fields[count_key] == "count_count"
+        if extent_mode:
+            assert fields["distance1"] == "count_extent"
+            assert fields["extent1"] == "distance_mm"
+            assert pitch_key not in fields
+        else:
+            assert fields[pitch_key] == "distance_mm"
+            assert "distance1" not in fields and "extent1" not in fields
+    pitch = (0 if count == 1 else 90 / (count - 1)) if extent_mode else 90
+    assert command.grid.pitch == (pitch, pitch)
+    if not extent_mode:
+        part = ComponentIR("Part", (seed,))
+        row = OccurrencePatternIR(part, quantity, distance, (1, 0, 0))
+        wire = OccurrencePatternCommand(
+            7, native_scalar(row.count, ""), native_scalar(row.spacing), row.direction
+        )
+        assert wire.to_dict()["params"] == {
+            "occurrences": [[7]],
+            "count1": "count_count",
+            "spacing1": "distance_mm",
+            "dir1": [1, 0, 0],
+        }
 
 
 def _snapshots():
