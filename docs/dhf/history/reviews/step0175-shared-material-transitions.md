@@ -27,15 +27,20 @@ still +1858/-274 (net +1584); the earlier feature work was not undone.
 | Focused | 49546413637, passed |
 | Full Ready | 49546748825, passed |
 | Merged DEV | 62a9a4e484995fa3c4dac75edecb94e1c01f9723 |
-| Permanent | 49549216079, pending verification |
+| Permanent | 49549216079, qualification and archive jobs passed |
+| Evidence | 7d0e5e0361c52228e87a5c2f6a4a1e0f16d6834a |
+| Archive | snapshot/step0175, e4f2ee6260e3bf47479697e8f41ee9b71afdf746 |
+| Extended | 49550679276, independent qualification active |
 | Exact candidate and DEV tree | 465c3dce825f2f27effd8ef5fbc6d13a3b15114b |
 
-Ready: 2271 unit, 504 source integration, 539 tooling, seven architecture,
+Ready and permanent: 2271 unit, 504 source integration, 539 tooling, seven architecture,
 886 measured SolidCraft cases, total 4207. Initial focused 49546292708
 failed formatting; corrected without modifying assertions. Ready backend
 elapsed 354.5 s, tooling 44.4 s, compared with S174 permanent 349.4 s
 and 46.0 s respectively. No controlled performance attribution is
-established. Exact active work duration was not recorded.
+established. Permanent S175 backend 278.1 s and tooling 36.3 s were
+lower than Ready. The snapshot tree equals the qualified and merged tree.
+Exact active work duration was not recorded.
 
 ## Review against original P3 objectives
 
@@ -93,8 +98,8 @@ checks alone do not prove all possible combinations.
   are unchanged. Neither P3 acceptance nor a successful test total
   authorizes new public behavior.
 
-Recommendation: on exact permanent acceptance and archive, close the
-bounded P3 implementation program with these limitations recorded;
+Conclusion: exact permanent qualification and archive are verified.
+Close the bounded P3 implementation program with these limitations recorded;
 do not initiate a second architecture program or more feature-specific
 Scale/Split steps. The first P4 proposal should reuse existing neutral
 quantity semantics and operation binding, with the public extent
