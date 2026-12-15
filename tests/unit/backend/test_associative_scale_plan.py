@@ -19,7 +19,10 @@ from cbpf.shared.geometry.scale_pivot import ScalePivot
     "VER-SC-SHAPE-ASSOCIATIVE-SCALE-PLAN", id="TEST-ASSOCIATIVE-SCALE-PLAN"
 )
 def test_associative_scale_plan(vertex):
-    """Keep the original receiver and require the complete vertex wire binding."""
+    """Given: An authored scale selector and a named Box.
+    When: Plan and bind the scale command.
+    Then: Preserve the receiver and require the complete vertex wire binding.
+    """
     source = ShapeIR(BoxIR(6, 4, 8), name="Stock")
     pivot = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT) if vertex else ScalePivot.center()
     result = ShapeIR(ScaleIR(source, 1, pivot), name="Stock")
@@ -57,7 +60,10 @@ def _edges():
     "VER-SC-SHAPE-ASSOCIATIVE-SCALE-PLAN", id="TEST-ASSOCIATIVE-SCALE-EXACT-EDGES"
 )
 def test_scale_vertex_binding():
-    """Use only the exact receiver's three incident edges."""
+    """Given: Observed edges of the named receiver.
+    When: Bind the selected vertex.
+    Then: Use only its three incident edges.
+    """
     names = scale_vertex_edges(_edges(), "Stock", (0, 0, 0))
     assert names == ("X", "Y", "Z")
     command = ScaleCommand(2, (0, 0, 0), False, "Stock", "vertex", names)
@@ -75,7 +81,10 @@ def test_scale_vertex_binding():
     "VER-SC-SHAPE-ASSOCIATIVE-SCALE-PLAN", id="TEST-ASSOCIATIVE-SCALE-EDGE-REFUSAL"
 )
 def test_scale_vertex_invalid_observation(failure):
-    """Reject malformed or ambiguous topology without an XYZ fallback."""
+    """Given: Missing, invalid or ambiguous observed edges.
+    When: Resolve the selected vertex.
+    Then: Reject the observation without a coordinate fallback.
+    """
     response = _edges()
     if failure == "owner":
         response["body"] = "Witness"
@@ -95,7 +104,10 @@ def test_scale_vertex_invalid_observation(failure):
     "VER-SC-SHAPE-ASSOCIATIVE-SCALE-PLAN", id="TEST-ASSOCIATIVE-SCALE-LENGTH-LIMIT"
 )
 def test_associated_origin_expression_preflight():
-    """Refuse an overlength generated rotation origin during planning."""
+    """Given: An affine history with an overlength derived origin expression.
+    When: Plan the next rotation.
+    Then: Refuse the expression before geometry execution.
+    """
     size = ParameterIR("length_mm", LiteralIR(6), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(20), "deg")
     shape = ShapeIR(BoxIR(size, 4, 8), anchor=Anchor.FRONT_BOTTOM_LEFT)
