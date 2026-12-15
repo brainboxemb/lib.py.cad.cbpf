@@ -1,0 +1,23 @@
+id: geometry.scalepivot
+symbol: cbpf.ScalePivot
+group: Geometric values
+value_type: dataclass
+description: |
+  Select the point that remains fixed during a scale operation on the current body.
+  Use ScalePivot.center() for the midpoint of the current bounding box. This is not a mass centroid.
+  Use ScalePivot.vertex(anchor) for an original Box material corner. Choose a full three-axis Anchor, such as Anchor.BACK_TOP_RIGHT. After rotation, this point follows the original corner rather than a corner of the current bounding box.
+  Center selection supports Box, Sphere, Cylinder and ring Torus with ordered move, rotate and scale operations. Vertex selection supports Box only.
+  A ScalePivot belongs to the receiving scale operation and cannot select another body.
+usage:
+  - description: Scale around the current center.
+    code: |
+      from cbpf import Box, ScalePivot
+
+      model = Box(60, 40, 10).scale(1.5, origin=ScalePivot.center())
+  - description: Keep an original material corner fixed.
+    code: |
+      from cbpf import Anchor, Box, ScalePivot
+
+      model = Box(60, 40, 10).rotate(z=30).scale(
+          1.5, origin=ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)
+      )

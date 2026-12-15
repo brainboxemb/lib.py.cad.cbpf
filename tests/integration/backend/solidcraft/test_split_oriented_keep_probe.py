@@ -9,32 +9,41 @@ from cbpf.ir.component import ComponentIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import SplitIR
+from cbpf.ir.shape import BodyMoveIR, SplitIR
 from cbpf.shared.geometry import Plane
 
 
 @pytest.mark.parametrize("side", [-1, 1])
-def test_retain_oriented_convex_side(side, native_case, native_session, native_query):
+@pytest.mark.parametrize("moved", [False, True])
+def test_retain_oriented_convex_side(
+    side, moved, native_case, native_session, native_query
+):
     """Given: A convex box partitioned by a parameterized angled plane.
     When: Remove the opposite side and edit the plane past a normal reversal.
     Then: Retain the intended oriented side and recover an invalid plane edit.
     """
-    output, command = native_case(f"split_oriented_keep_{side}")
+    output, command = native_case(f"split_oriented_keep_{side}_{moved}")
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(2), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(30), "deg")
     stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    if moved:
+        shift = ParameterIR("stock_x_mm", LiteralIR(1), "mm")
+        stock = ShapeIR(BodyMoveIR(stock, (shift, 0, 0)), name="Stock")
     witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
     model = ModelIR((witness, ShapeIR(SplitIR(stock, plane))))
     values = {"height_mm": 6, "section_mm": 2, "angle_deg": 30}
+    if moved:
+        values["stock_x_mm"] = 1
 
     def expected(side):
         theta = math.radians(values["angle_deg"])
         nx, ny = math.cos(theta), math.sin(theta)
         x, h = values["section_mm"], values["height_mm"]
-        corners = [(-10, -4), (10, -4), (10, 4), (-10, 4)]
+        dx = values.get("stock_x_mm", 0)
+        corners = [(a + dx, b) for a, b in ((-10, -4), (10, -4), (10, 4), (-10, 4))]
         polygon = []
         for a, b in zip(corners, corners[1:] + corners[:1], strict=True):
             da = side * (nx * (a[0] - x) + ny * a[1])
@@ -95,6 +104,7 @@ def test_retain_oriented_convex_side(side, native_case, native_session, native_q
         assert type(removal) is int and removal != partition
         assert response["removed_bodies"] == [discarded]
         assert not response["created_bodies"]
+        assert not response["changed_bodies"]
         removal_name = native_query(backend, "timeline.inspect", {"feature": removal})[
             "name"
         ]
@@ -114,7 +124,7 @@ def test_retain_oriented_convex_side(side, native_case, native_session, native_q
             error["feature"] == partition_name and "does not cut" in error["error"]
             for error in failed["errors"]
         ), failed
-        for key, value in (
+        edits = [
             ("section_mm", 2),
             ("angle_deg", 60),
             ("section_mm", -1),
@@ -128,7 +138,10 @@ def test_retain_oriented_convex_side(side, native_case, native_session, native_q
             ("section_mm", 2),
             ("height_mm", 6),
             ("angle_deg", 30),
-        ):
+        ]
+        if moved:
+            edits.extend((("stock_x_mm", -3), ("stock_x_mm", 4), ("stock_x_mm", 1)))
+        for key, value in edits:
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
@@ -226,6 +239,7 @@ def test_retain_convex_side_in_shared_definition(
         assert type(removal) is int and removal != partition
         assert response["removed_bodies"] == [discarded]
         assert not response["created_bodies"]
+        assert not response["changed_bodies"]
         removal_name = native_query(backend, "timeline.inspect", {"feature": removal})[
             "name"
         ]

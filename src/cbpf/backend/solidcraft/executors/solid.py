@@ -297,6 +297,8 @@ class SolidExecutor:
                     paths[key] = (path_id, boundaries[0])
                     sketches.append(path_id)
                 command = command.bind_path(*paths[key])
+            if isinstance(command, ScaleCommand) and command.about == "vertex":
+                command = self.topology.bind_scale_vertex(command, target)
             bound_faces = None
             if (
                 isinstance(command, EdgeModifierCommand)
