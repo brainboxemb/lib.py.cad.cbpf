@@ -76,8 +76,8 @@ from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 from cbpf.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
 from cbpf.shared.geometry.plane import standard_frame
-from cbpf.shared.geometry.scale_pivot import ScalePivot
 from cbpf.shared.geometry.rotation import rotation_matrix
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 __all__ = [
     "AlignmentIR",
