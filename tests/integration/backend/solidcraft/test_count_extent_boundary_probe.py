@@ -122,7 +122,9 @@ def test_count_extent_original_only_replay(
             query(backend, "sketch.finish", {})
         previous = verify(backend)
         backend.save(path)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         assert verify(backend) == previous
         for name, value in (
