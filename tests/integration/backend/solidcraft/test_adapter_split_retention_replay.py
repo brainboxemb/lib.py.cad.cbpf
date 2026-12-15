@@ -151,4 +151,3 @@ def test_retain_oriented_convex_side(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
-

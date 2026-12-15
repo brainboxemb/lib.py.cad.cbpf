@@ -75,7 +75,16 @@ from cbpf.ir.component import OccurrenceDatum
 from cbpf.ir.drawing import DrawingDimension, DrawingNote, DrawingRevision, DrawingView
 from cbpf.ir.shape import Face, Reference
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Keep, Plane, Vector
+from cbpf.shared.geometry import (
+    Anchor,
+    Axis,
+    Direction,
+    Edges,
+    Faces,
+    Keep,
+    Plane,
+    Vector,
+)
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
 from cbpf.shared.geometry.plane import ConstructionPlane
 from cbpf.shared.geometry.scale_pivot import ScalePivot

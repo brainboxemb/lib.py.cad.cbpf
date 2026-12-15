@@ -10,6 +10,10 @@ from cbpf.ir.shape import SplitIR
 @pytest.mark.verifies("VER-SHAPE-SPLIT-RETENTION-INTENT", id="TEST-KEEP-INTENT")
 @pytest.mark.parametrize("keep", list(Keep))
 def test_retention_intent(keep):
+    """Given: A box and an independent witness.
+    When: Author terminal retention with a valid or invalid selector.
+    Then: Preserve the exact source, default serialization and atomic rejection.
+    """
     with collect_roots() as roots:
         stock = Box(20, 8, 6)
         witness = Box(2, 2, 2)
