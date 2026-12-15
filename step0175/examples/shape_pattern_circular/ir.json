@@ -1,0 +1,83 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "body_pattern",
+        "source": {
+          "geometry": {
+            "type": "box",
+            "length": 10.0,
+            "width": 6.0,
+            "height": 4.0
+          },
+          "position": [
+            30.0,
+            0.0,
+            0.0
+          ]
+        },
+        "kind": "circular",
+        "counts": [
+          {
+            "type": "parameter",
+            "name": "count_count",
+            "unit": "",
+            "expression": {
+              "type": "literal",
+              "value": 4.0
+            }
+          }
+        ],
+        "spacing": [],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direction2": null,
+        "angle": {
+          "type": "parameter",
+          "name": "angle_deg",
+          "unit": "deg",
+          "expression": {
+            "type": "literal",
+            "value": 360.0
+          }
+        },
+        "alignment": [
+          "start"
+        ],
+        "reversed": [
+          false
+        ],
+        "feature": null
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "count_count",
+      "unit": "",
+      "expression": {
+        "type": "literal",
+        "value": 4.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "angle_deg",
+      "unit": "deg",
+      "expression": {
+        "type": "literal",
+        "value": 360.0
+      }
+    }
+  ]
+}
