@@ -15,7 +15,8 @@ from cbpf import (
 )
 from cbpf.forge import Forge
 from cbpf.frontend.authoring import collect_roots
-from cbpf.ir import JointIR, ModelIR, PlacementIR
+from cbpf.ir import ModelIR, PlacementIR
+from cbpf.ir.component import JointIR
 from cbpf.ir.pose import Pose
 
 
