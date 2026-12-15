@@ -18,8 +18,8 @@ from cbpf import Axis, Box, Component with Component(&#34;Part&#34;) as part: Bo
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Part&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 6, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 4 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;count&#34;: 3, &#34;direction&#34;: [ 1, 0, 0 ], &#34;source&#34;: 0, &#34;spacing&#34;: 15, &#34;type&#34;: &#34;occurrence_pattern&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0172 · passed
-Source revision: fea0ca6da019596d40d6594997fd601890d607f9
+Qualification context step0173 · passed
+Source revision: 6cb020a74443d4961ee2788d7bcc7916fcc62c1b
 Related record Overview API Reference linear_pattern Repeat a complete component or named root assembly along a direction.
 component.linear_pattern(*, count, spacing, direction=Axis.X)
 Create an editable linear row of linked occurrences of the same component definition. The count includes the original occurrence. Every generated placement keeps the original orientation and shares the same geometry, so edits to the component definition affect the entire row. The direction is measured in the parent coordinate system, independent of the source&#39;s rotation. Count is a dimensionless integer from 1 to 500 at creation; spacing is a positive length in millimeters. Both accept parameter expressions. A count of one retains the editable pattern. Select the complete pattern with model = row, or omit model to keep other independent roots. Selecting model = part selects only the original component. The return value is not a list and does not provide individual member selection or further placement operations. **Supported scope.** Use a completed root component or named root assembly and one terminal pattern in SolidCraft. Later source placement or copying, nested occurrence sources, joints, relative placement, configuration, drawings and exploded views of the pattern are not supported. MitCAD execution is not supported. Parameters count · Scalar Original-inclusive integer count or dimensionless expression. spacing · Scalar (mm) Positive distance between consecutive occurrences. direction · Axis | Vector Nonzero direction in the parent frame. Full API Reference
@@ -5334,8 +5334,8 @@ model = row
     No native files are linked in this projection.
   
   Qualification context
-  step0172 · passed
-  Source revision: fea0ca6da019596d40d6594997fd601890d607f9
+  step0173 · passed
+  Source revision: 6cb020a74443d4961ee2788d7bcc7916fcc62c1b
   
   
 
@@ -5411,8 +5411,8 @@ from cbpf import Axis, Box, Component with Component(&#34;Part&#34;) as part: Bo
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Part&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 6, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 4 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;count&#34;: 3, &#34;direction&#34;: [ 1, 0, 0 ], &#34;source&#34;: 0, &#34;spacing&#34;: 15, &#34;type&#34;: &#34;occurrence_pattern&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0172 · passed
-Source revision: fea0ca6da019596d40d6594997fd601890d607f9
+Qualification context step0173 · passed
+Source revision: 6cb020a74443d4961ee2788d7bcc7916fcc62c1b
 Related record Overview API Reference linear_pattern Repeat a complete component or named root assembly along a direction.
 component.linear_pattern(*, count, spacing, direction=Axis.X)
 Create an editable linear row of linked occurrences of the same component definition. The count includes the original occurrence. Every generated placement keeps the original orientation and shares the same geometry, so edits to the component definition affect the entire row. The direction is measured in the parent coordinate system, independent of the source&#39;s rotation. Count is a dimensionless integer from 1 to 500 at creation; spacing is a positive length in millimeters. Both accept parameter expressions. A count of one retains the editable pattern. Select the complete pattern with model = row, or omit model to keep other independent roots. Selecting model = part selects only the original component. The return value is not a list and does not provide individual member selection or further placement operations. **Supported scope.** Use a completed root component or named root assembly and one terminal pattern in SolidCraft. Later source placement or copying, nested occurrence sources, joints, relative placement, configuration, drawings and exploded views of the pattern are not supported. MitCAD execution is not supported. Parameters count · Scalar Original-inclusive integer count or dimensionless expression. spacing · Scalar (mm) Positive distance between consecutive occurrences. direction · Axis | Vector Nonzero direction in the parent frame. Full API Reference
@@ -5430,8 +5430,8 @@ from cbpf import Axis, Box, Component with Component(&#34;Part&#34;) as part: Bo
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;name&#34;: &#34;Part&#34;, &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 6, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 4 }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;component&#34; }, { &#34;count&#34;: 3, &#34;direction&#34;: [ 1, 0, 0 ], &#34;source&#34;: 0, &#34;spacing&#34;: 15, &#34;type&#34;: &#34;occurrence_pattern&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0172 · passed
-Source revision: fea0ca6da019596d40d6594997fd601890d607f9
+Qualification context step0173 · passed
+Source revision: 6cb020a74443d4961ee2788d7bcc7916fcc62c1b
 Related record Overview API Reference linear_pattern Repeat a complete component or named root assembly along a direction.
 component.linear_pattern(*, count, spacing, direction=Axis.X)
 Create an editable linear row of linked occurrences of the same component definition. The count includes the original occurrence. Every generated placement keeps the original orientation and shares the same geometry, so edits to the component definition affect the entire row. The direction is measured in the parent coordinate system, independent of the source&#39;s rotation. Count is a dimensionless integer from 1 to 500 at creation; spacing is a positive length in millimeters. Both accept parameter expressions. A count of one retains the editable pattern. Select the complete pattern with model = row, or omit model to keep other independent roots. Selecting model = part selects only the original component. The return value is not a list and does not provide individual member selection or further placement operations. **Supported scope.** Use a completed root component or named root assembly and one terminal pattern in SolidCraft. Later source placement or copying, nested occurrence sources, joints, relative placement, configuration, drawings and exploded views of the pattern are not supported. MitCAD execution is not supported. Parameters count · Scalar Original-inclusive integer count or dimensionless expression. spacing · Scalar (mm) Positive distance between consecutive occurrences. direction · Axis | Vector Nonzero direction in the parent frame. Full API Reference
@@ -11246,7 +11246,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fea0ca6da019596d40d6594997fd601890d607f9/examples/occurrence_pattern/model.py"><code>examples/occurrence_pattern/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6cb020a74443d4961ee2788d7bcc7916fcc62c1b/examples/occurrence_pattern/model.py"><code>examples/occurrence_pattern/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Component</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Component</span><span class="p">(</span><span class="s2">&#34;Part&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">part</span><span class="p">:</span>
@@ -11309,8 +11309,8 @@ No explicit example-to-verification evidence link in this projection.">
     <p>No native files are linked in this projection.</p>
   
   <h2>Qualification context</h2>
-  <p>step0172 · passed</p>
-  <p>Source revision: <code>fea0ca6da019596d40d6594997fd601890d607f9</code></p>
+  <p>step0173 · passed</p>
+  <p>Source revision: <code>6cb020a74443d4961ee2788d7bcc7916fcc62c1b</code></p>
   
   
 </section>
@@ -11483,7 +11483,7 @@ Select the complete pattern with model = row, or omit model to keep other indepe
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.2f9c65997f78306a9a8b82c088cf7749eca5ab113c1d60fb15f40da2236e9271.js" integrity="sha256-L5xlmX94MGqai4LAiM93SeylqxE8HWD7FfQNoiNuknE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.86d6ae64850f1a9617c4ceb12f69971798bd398a80607caef2b4850eb43f3cf5.js" integrity="sha256-htauZIUPGpYXxM6xL2mXF5i9OYqAYHyu8rSFDrQ/PPU="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

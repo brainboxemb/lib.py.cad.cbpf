@@ -17,8 +17,8 @@ from cbpf import Box model = Box(20, 10, 4).scale((2, 0.5, 1)) Model parameters 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 0.5, 1 ], &#34;origin&#34;: [ 0, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 800 Min: [-20,-2.5,-2]
-Max: [20,2.5,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 2.5, 2 ], &#34;minimum&#34;: [ -20, -2.5, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;bdfa9c3d-78b3-464b-b248-c2c5ee464570&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
-Source revision: fea0ca6da019596d40d6594997fd601890d607f9
+Max: [20,2.5,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 2.5, 2 ], &#34;minimum&#34;: [ -20, -2.5, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;9f95f7d7-c2db-45cf-83a3-7c51132ed655&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0173 · passed
+Source revision: 6cb020a74443d4961ee2788d7bcc7916fcc62c1b
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -5383,7 +5383,7 @@ model = Box(20, 10, 4).scale((2, 0.5, 1))
       &#34;volume_mm3&#34;: 800
     }
   ],
-  &#34;execution_id&#34;: &#34;bdfa9c3d-78b3-464b-b248-c2c5ee464570&#34;,
+  &#34;execution_id&#34;: &#34;9f95f7d7-c2db-45cf-83a3-7c51132ed655&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5393,8 +5393,8 @@ model = Box(20, 10, 4).scale((2, 0.5, 1))
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0172 · passed
-  Source revision: fea0ca6da019596d40d6594997fd601890d607f9
+  step0173 · passed
+  Source revision: 6cb020a74443d4961ee2788d7bcc7916fcc62c1b
   
   
 
@@ -6924,8 +6924,8 @@ from cbpf import Box model = Box(20, 10, 4).scale((2, 0.5, 1)) Model parameters 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 0.5, 1 ], &#34;origin&#34;: [ 0, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 800 Min: [-20,-2.5,-2]
-Max: [20,2.5,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 2.5, 2 ], &#34;minimum&#34;: [ -20, -2.5, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;bdfa9c3d-78b3-464b-b248-c2c5ee464570&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
-Source revision: fea0ca6da019596d40d6594997fd601890d607f9
+Max: [20,2.5,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 2.5, 2 ], &#34;minimum&#34;: [ -20, -2.5, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;9f95f7d7-c2db-45cf-83a3-7c51132ed655&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0173 · passed
+Source revision: 6cb020a74443d4961ee2788d7bcc7916fcc62c1b
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -6951,8 +6951,8 @@ from cbpf import Box model = Box(20, 10, 4).scale((2, 0.5, 1)) Model parameters 
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 0.5, 1 ], &#34;origin&#34;: [ 0, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 800 Min: [-20,-2.5,-2]
-Max: [20,2.5,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 2.5, 2 ], &#34;minimum&#34;: [ -20, -2.5, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;bdfa9c3d-78b3-464b-b248-c2c5ee464570&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
-Source revision: fea0ca6da019596d40d6594997fd601890d607f9
+Max: [20,2.5,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 20, 2.5, 2 ], &#34;minimum&#34;: [ -20, -2.5, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 800 } ], &#34;execution_id&#34;: &#34;9f95f7d7-c2db-45cf-83a3-7c51132ed655&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0173 · passed
+Source revision: 6cb020a74443d4961ee2788d7bcc7916fcc62c1b
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -12314,7 +12314,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/preview.png" alt="Native preview of Scale a rectangular solid independently along XYZ" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/examples/material_scale/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/examples/material_scale/preview.png" alt="Native preview of Scale a rectangular solid independently along XYZ" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12779,7 +12779,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fea0ca6da019596d40d6594997fd601890d607f9/examples/material_scale/model.py"><code>examples/material_scale/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6cb020a74443d4961ee2788d7bcc7916fcc62c1b/examples/material_scale/model.py"><code>examples/material_scale/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
@@ -12880,18 +12880,18 @@ Full specification">
       "volume_mm3": 800
     }
   ],
-  "execution_id": "bdfa9c3d-78b3-464b-b248-c2c5ee464570",
+  "execution_id": "9f95f7d7-c2db-45cf-83a3-7c51132ed655",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/examples/material_scale/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/examples/material_scale/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/examples/material_scale/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/examples/material_scale/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/examples/material_scale/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0172 · passed</p>
-  <p>Source revision: <code>fea0ca6da019596d40d6594997fd601890d607f9</code></p>
+  <p>step0173 · passed</p>
+  <p>Source revision: <code>6cb020a74443d4961ee2788d7bcc7916fcc62c1b</code></p>
   
   
 </section>
@@ -13669,10 +13669,10 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SCALE-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fea0ca6da019596d40d6594997fd601890d607f9/tests/integration/forge/test_public_scale.py#L11">Test source</a></p>
-                <code>tests/integration/forge/test_public_scale.py::test_scale_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-SCALE-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6cb020a74443d4961ee2788d7bcc7916fcc62c1b/tests/integration/forge/test_public_scale.py#L11">Test source</a></p>
+                <code>tests/integration/forge/test_public_scale.py::test_scale_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/25f0b3c77a583a5efde3b62b8fc9bb06f5fcf189/step0173/examples/material_scale/session.json">Wire trace</a>
 
 
               
@@ -14519,7 +14519,7 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.2f9c65997f78306a9a8b82c088cf7749eca5ab113c1d60fb15f40da2236e9271.js" integrity="sha256-L5xlmX94MGqai4LAiM93SeylqxE8HWD7FfQNoiNuknE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.86d6ae64850f1a9617c4ceb12f69971798bd398a80607caef2b4850eb43f3cf5.js" integrity="sha256-htauZIUPGpYXxM6xL2mXF5i9OYqAYHyu8rSFDrQ/PPU="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
