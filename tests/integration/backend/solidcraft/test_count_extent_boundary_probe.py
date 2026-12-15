@@ -717,8 +717,7 @@ def test_mixed_rectangular_distances_replay(
         centers = {
             tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
             for face in faces
-            if face.get("cylinder")
-            and face["cylinder"]["radius"] == pytest.approx(1)
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(1)
         }
         assert centers == set(expected)
         row = query(backend, "timeline.inspect", {"feature": feature})
