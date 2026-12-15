@@ -608,3 +608,27 @@ Target test bodies inspected at the 0.65.0 pin; these are source assertions, not
 | `solid.pattern.path`: straight spacing with 3D path orientation | [patterns_tests.rs:2535–2572](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L2535-L2572) | Planar XZ path gives analytic placement/rotation, nonplanar path with path orientation is refused in this witness; negative straight distance refused with Flip guidance. This is a bounded witnessed variant, not evidence that all signed pattern spacing must be refused in every domain. |
 
 These findings feed existing R/P rows; no parallel architecture workstream, new numbered step, runtime upgrade or approved public API change is implied. The target selection query is especially relevant to the reference/ownership/cardinality review because the command returns explicit matches instead of assuming unique geometric identity. The next comparison must examine existing CBPF selectors and the exact 0.61/0.65 schema/handler deltas before proposing a public contract.
+
+
+## Registration declaration reconciliation at target pin
+
+Compared the 150 old `::COMMANDS` registration lines in [cmd/mod.rs](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/mod.rs) with the 154 target lines; four new registered slices, none removed. The original source ledger contains 151 slices (including the separately recorded CAM slice) and 1134 declarations. Recursive tree SHA comparison identified 90 changed historical slice files, 61 unchanged. For all 90 changed files, extracted target first arguments of `CommandSpec::new` and `planned!`, resolving local string constants, then compared unique IDs against the original pinned ledger. The one imported constant, `drawing_scene::CMD`, resolves to `drawing.scene` in [drawing_scene.rs](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/drawing_scene.rs); it is not a removal. The remaining 89 changed files resolved directly. No old ID removal was detected. This is a source declaration count, not a runtime registry measurement.
+
+| Changed existing slice | Added declarations |
+| --- | --- |
+| [plugin](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/plugin.rs) | `plugin.last_failure` |
+| [frame_end_plate](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/frame_end_plate.rs) | `frame.end_plate.split` |
+| [weld](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/weld.rs) | `weld.edit` |
+| [config](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/config.rs) | `config.rebuild_all` |
+| [libraries](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/libraries.rs) | `library.create`, `library.entry.add`, `library.entry.copy`, `library.entry.edit`, `library.entry.list`, `library.entry.remove`, `library.places.add`, `library.places.list`, `library.places.refresh`, `library.places.remove`, `library.places.set` |
+| [view_navigation](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/view_navigation.rs) | `view.level` |
+| [drawing_ui](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/drawing_ui.rs) | `drawing.centre_line` |
+
+| New registered slice | Declarations |
+| --- | --- |
+| [drag_scope](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/drag_scope.rs) | `assembly.drag_scope` |
+| [model_select](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/model_select.rs) | `model.select` |
+| [face_dxf](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/face_dxf.rs) | `file.export_face_dxf` |
+| [drawing_centre_circle](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/drawing_centre_circle.rs) | `drawing.center_circle.add`, `drawing.center_circle.edit`, `drawing.center_circle.inspect`, `drawing.center_circle.remove`, `drawing.center_marks.from_holes` |
+
+17 additions to existing slices plus 8 in new slices, yielding an inferred 1159 declarations under the original extraction scope (1134 + 25), with 155 slices. Distinguish the changed command implementation from a changed command name: for example `solid.pattern.path` retains its ID but gains the spacing variant discussed above. Functional assessment of the 25 additions, alias and dynamic registration checks, changed schemas/test functions, and exact 0.65 runtime registration/qualification remain open. No original 0.61 audit row or accepted scope is deleted or replaced.
