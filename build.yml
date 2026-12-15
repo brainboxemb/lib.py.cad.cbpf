@@ -1,8 +1,6 @@
 schema: 1
-branch: issue/1044-s170-oriented-retention
+branch: issue/1048-s168-scaled-boolean-replay
 steps: [step0170]
-layers: [static, unit, docs, integration, backend]
+layers: [static, backend]
 library_tests:
-  - integration/backend/solidcraft/test_adapter_split_retention_replay.py
-  - integration/backend/solidcraft/test_adapter_split_replay.py
-  - integration/forge/test_public_split.py
+  - integration/backend/solidcraft/test_scaled_boolean_boundary_control.py
