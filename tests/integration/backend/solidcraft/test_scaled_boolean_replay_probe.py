@@ -9,7 +9,9 @@ from cbpf.ir.shape import BodyMoveIR, ScaleIR
 
 
 @pytest.mark.parametrize("scale_tool", [False, True])
-def test_scaled_cut_operand_replay(scale_tool, native_case, native_session, native_query):
+def test_scaled_cut_operand_replay(
+    scale_tool, native_case, native_session, native_query
+):
     """Given: A scaled target or tool, an ordinary cutting box and a witness.
     When: Bind a consuming native cut and vary the intersection and scale.
     Then: Preserve material geometry, exact ownership and saved feature identities.
@@ -20,9 +22,7 @@ def test_scaled_cut_operand_replay(scale_tool, native_case, native_session, nati
     position = ParameterIR("position_mm", LiteralIR(8), "mm")
     factor = ParameterIR("factor_n", LiteralIR(1), "")
     stock = ShapeIR(BoxIR(20, 12, height), anchor="bottom", name="Stock")
-    tool = ShapeIR(
-        BoxIR(6, 4, 6), position=(0, 0, 5), anchor="bottom", name="Cutter"
-    )
+    tool = ShapeIR(BoxIR(6, 4, 6), position=(0, 0, 5), anchor="bottom", name="Cutter")
     tool = ShapeIR(BodyMoveIR(tool, (position, 0, 0)), name="Cutter")
     if scale_tool:
         tool = ShapeIR(ScaleIR(tool, (factor, 1, 1), (1, 0, 0)), name="Cutter")
