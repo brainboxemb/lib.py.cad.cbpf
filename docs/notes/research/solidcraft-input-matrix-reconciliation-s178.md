@@ -852,3 +852,18 @@ The first candidate-ID pass is complete; prioritize the concrete consistency def
 | Shrink/grow | Same surviving logical slots; retired/recreated members are not required to retain old IDs |
 
 If the observed command or saved edit fails, distinguish an actual engine restriction from a fixture, parameter-expression or selection mistake. Retain the failed evidence rather than rewriting the expectation to make it pass. Zero spacing, omission behavior, circular/path count-one and all other distance types are distinct outstanding obligations, not implied by the signed-spacing result. This targeted experiment establishes a specific backend capability and informs S179; it does not qualify CBPF's frontend/IR/planner or authorize the new public behavior.
+
+### 30.1 Executed signed-spacing decision evidence
+
+[Research PR #1107](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1107), exact executed head `16dae3c5e9967508bec538dc2b6044ddf2798a46`, [focused run 49639230424](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49639230424/job/152881249637). The first run 49638937834 stopped on formatter differences before CAD execution; the formatter's exact diff was applied without changing assertions. The second run passed lint, format, types, architecture, API/composition/test contracts, runtime health, backend and composition evidence. Runtime probe reported `solidcraft-cli 0.61.0`, Docker v0.3.14 digest `sha256:b2944dbb19f8e9d3348c6b664dcead983648f993e193dcb15472ed51633f8947`.
+
+| Direct command source | Right row | Center reversed | Two-axis signed grid |
+| --- | --- | --- | --- |
+| Body | passed | passed | passed |
+| Applied bore | passed | passed | passed |
+| Sketch circle | passed | passed | passed |
+| Linked root occurrence | passed | passed | passed |
+
+**12/12 CAD cases passed in 10.51 s** (912 other cases deselected). See the [actual probe assertions](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/16dae3c5e9967508bec538dc2b6044ddf2798a46/tests/integration/backend/solidcraft/test_signed_row_functional_probe.py). Each case verifies exact stations at authoring, reopen, sign flip, shrink, grow and sign restoration, with independent second-axis sign edit in the grid. Body bounding boxes and volume, bore axes and plate volume, sketch circle positions and radii, linked occurrence definition, poses and rotated body bounds were asserted. Surviving sketch/occurrence logical slot identities were checked, and unchanged geometry and seed retained; body generated-name stability across edits was not asserted, only save/reopen at each state. No omission, zero spacing, non-rectangular pattern or nested occurrence behavior was tested here.
+
+**Decision consequence:** Negative ordinary count-spacing is demonstrated supported on the accepted engine in all four source domains. The existing CBPF Shape/Component positive-only guard is not a SolidCraft limitation. S179's explicit regression preserving that asymmetry must not be accepted as the functional contract. Propose a signed nonzero count-spacing contract for already-exposed equivalent rectangular row modes; preserve distinct source/result ownership and any established diagnostics for genuinely invalid inputs. Do not silently include new occurrence grid/center APIs, additional distance modes, zero spacing, or path travel in the same correction. The probe bypasses the frontend/IR/adapter planning restrictions and is not public CBPF qualification. The existing S179 draft must be revised only within the reviewed functional scope, with public, neutral, adapter wire and saved replay evidence at its exact head. No merge or new numbered step is requested.
