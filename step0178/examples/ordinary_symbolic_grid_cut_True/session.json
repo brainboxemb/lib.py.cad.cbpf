@@ -1,0 +1,924 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1082,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1082,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"a44af72238d5d29d501d93bde2915880-45\",\n  \"revision\": 352725138201662\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1083,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1083,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1084,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1084,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"a44af72238d5d29d501d93bde2915880-46\",\n  \"revision\": 352725138201664\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1085,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1085,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1086,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1086,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1087,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1087,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1088,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1088,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1089,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "length_mm",
+            "expression": 64.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1089,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 64.0,\n  \"name\": \"length_mm\",\n  \"unit\": \"mm\",\n  \"value\": 64.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1090,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "width_mm",
+            "expression": 30.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1090,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 30.0,\n  \"name\": \"width_mm\",\n  \"unit\": \"mm\",\n  \"value\": 30.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1091,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "diameter_mm",
+            "expression": 6.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1091,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"name\": \"diameter_mm\",\n  \"unit\": \"mm\",\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1092,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "height_mm",
+            "expression": 4.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1092,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.0,\n  \"name\": \"height_mm\",\n  \"unit\": \"mm\",\n  \"value\": 4.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1093,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "inset_mm",
+            "expression": 8.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1093,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"name\": \"inset_mm\",\n  \"unit\": \"mm\",\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1094,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "pitch_y_mm",
+            "expression": 12.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1094,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 12.0,\n  \"name\": \"pitch_y_mm\",\n  \"unit\": \"mm\",\n  \"value\": 12.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1095,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "depth_mm",
+            "expression": 2.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1095,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"name\": \"depth_mm\",\n  \"unit\": \"mm\",\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1096,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "nx_count",
+            "expression": 1.0,
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1096,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.0,\n  \"name\": \"nx_count\",\n  \"unit\": \"\",\n  \"value\": 1.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1097,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "ny_count",
+            "expression": 1.0,
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1097,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.0,\n  \"name\": \"ny_count\",\n  \"unit\": \"\",\n  \"value\": 1.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1098,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "pitch_x_mm",
+            "expression": 48.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1098,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 48.0,\n  \"name\": \"pitch_x_mm\",\n  \"unit\": \"mm\",\n  \"value\": 48.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1099,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": "length_mm",
+            "width": "width_mm",
+            "height": 5.0,
+            "operation": "new",
+            "center": [
+              0.0,
+              0.0,
+              2.5
+            ],
+            "body_name": "Plate"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1099,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Plate\"\n  ],\n  \"feature\": 1,\n  \"ms\": 2.135696,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1100,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": "diameter_mm",
+            "height": "height_mm",
+            "base": [
+              "((length_mm * -0.5) + inset_mm)",
+              "(pitch_y_mm * -0.5)",
+              "(((5 mm + (-depth_mm)) + (-(-(height_mm * 0.5)))) + (height_mm * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "cut",
+            "targets": [
+              "Plate"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1100,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 2,\n  \"ms\": 9.919809,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1101,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "alignment": "right",
+            "reversed": false,
+            "count1": "nx_count",
+            "dir1": [
+              1,
+              0,
+              0
+            ],
+            "spacing1": "pitch_x_mm",
+            "count2": "ny_count",
+            "spacing2": "pitch_y_mm",
+            "dir2": [
+              0,
+              1,
+              0
+            ],
+            "alignment2": "right",
+            "reversed2": false,
+            "features": [
+              "Cylinder1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1101,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 0.031805,\n  \"name\": \"RectangularPattern1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1102,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1102,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"base\": [\n      \"((length_mm * -0.5) + inset_mm)\",\n      \"(pitch_y_mm * -0.5)\",\n      \"(((5 mm + (-depth_mm)) + (-(-(height_mm * 0.5)))) + (height_mm * -0.5))\"\n    ],\n    \"height\": \"height_mm\",\n    \"operation\": \"cut\",\n    \"participants\": [\n      \"Plate\"\n    ],\n    \"radius\": \"(diameter_mm) / 2\"\n  },\n  \"error\": null,\n  \"id\": 2,\n  \"inputs\": [\n    {\n      \"expression\": \"(diameter_mm) / 2\",\n      \"label\": \"Radius\",\n      \"param\": \"d4\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"height_mm\",\n      \"label\": \"Height\",\n      \"param\": \"d5\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Cylinder1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"cylinder\",\n  \"type_name\": \"CylinderFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1103,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1103,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          32.0,\n          15.0,\n          5.000000000000001\n        ],\n        \"min\": [\n          -32.0,\n          -15.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 9543.451332235385\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 9543.451332235385\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1104,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  -24.0,
+                  -6.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -20.0,
+                  -6.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -24.0,
+                  6.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -20.0,
+                  6.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  24.0,
+                  -6.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  28.0,
+                  -6.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  24.0,
+                  6.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  28.0,
+                  6.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1104,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"depth\": 17.0,\n      \"face\": 6,\n      \"normal\": [\n        1.3659500141043545e-16,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -24.0,\n          -6.0,\n          20\n        ]\n      },\n      \"point\": [\n        -24.0,\n        -6.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 15.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -20.0,\n          -6.0,\n          20\n        ]\n      },\n      \"point\": [\n        -20.0,\n        -6.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 15.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -24.0,\n          6.0,\n          20\n        ]\n      },\n      \"point\": [\n        -24.0,\n        6.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 15.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -20.0,\n          6.0,\n          20\n        ]\n      },\n      \"point\": [\n        -20.0,\n        6.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 15.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          24.0,\n          -6.0,\n          20\n        ]\n      },\n      \"point\": [\n        24.0,\n        -6.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 15.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          28.0,\n          -6.0,\n          20\n        ]\n      },\n      \"point\": [\n        28.0,\n        -6.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 15.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          24.0,\n          6.0,\n          20\n        ]\n      },\n      \"point\": [\n        24.0,\n        6.0,\n        5.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"depth\": 15.0,\n      \"face\": 0,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          28.0,\n          6.0,\n          20\n        ]\n      },\n      \"point\": [\n        28.0,\n        6.0,\n        5.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1105,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Plate"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1105,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Plate\",\n  \"faces\": [\n    {\n      \"area\": 1891.725666117692,\n      \"centroid\": [\n        0.3493857091844598,\n        0.08734642729611455,\n        5.000000000000001\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"point\": [\n        20.689189429881132,\n        -1.4345889350247285,\n        5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 320.0,\n      \"centroid\": [\n        0.0,\n        15.0,\n        2.5\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        29.597507691408065,\n        15.0,\n        2.4024923085919334\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 150.0,\n      \"centroid\": [\n        -32.0,\n        0.0,\n        2.5\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -32.0,\n        12.70690632574555,\n        2.2930936742544508\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 320.0,\n      \"centroid\": [\n        0.0,\n        -15.0,\n        2.5\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -29.597507691408065,\n        -15.0,\n        2.4024923085919334\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 150.0,\n      \"centroid\": [\n        32.0,\n        0.0,\n        2.5\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        32.0,\n        -12.70690632574555,\n        2.2930936742544508\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 1920.0,\n      \"centroid\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -20.341194094144583,\n        3.3411940941445835,\n        0.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 28.27433388230816,\n      \"centroid\": [\n        -23.999999999999996,\n        -6.000000000000001,\n        2.9999999999999996\n      ],\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        -24.11084252188875,\n        -5.018399994114893,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 37.69911184307749,\n      \"centroid\": [\n        -24.0,\n        -5.999999999999998,\n        4.0\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          2.4213762644068283e-16,\n          1.703542824612743e-16,\n          1.0\n        ],\n        \"origin\": [\n          -23.999999999999996,\n          -5.999999999999996,\n          3.0\n        ],\n        \"radius\": 2.9999999999999956\n      },\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:side\",\n      \"plane_normal\": null,\n      \"point\": [\n        -24.253933696019974,\n        -8.989233627207078,\n        3.2623532130304023\n      ],\n      \"surface_type\": \"cylinder\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1106,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0178/native-workers/worker-2/examples/ordinary_symbolic_grid_cut_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1106,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 36951,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0178/native-workers/worker-2/examples/ordinary_symbolic_grid_cut_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
