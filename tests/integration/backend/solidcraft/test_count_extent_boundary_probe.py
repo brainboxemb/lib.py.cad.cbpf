@@ -42,7 +42,7 @@ def test_count_extent_original_only_replay(
             assert sorted(positions.values()) == pytest.approx(expected)
             row = query(backend, "timeline.inspect", {"feature": feature})
             assert row["id"] == feature and row["name"] == feature_name
-            return
+            return {}
         state = query(backend, "sketch.inspect", {"sketch": sketch})
         circles = [curve for curve in state["curves"] if curve["type"] == "circle"]
         assert len(circles) == count
@@ -56,6 +56,8 @@ def test_count_extent_original_only_replay(
         assert sorted(positions.values()) == pytest.approx(expected, abs=1e-6)
         assert not state["failing"]
         assert backend.measure() == ()
+        pitch = extent / (count - 1) if count > 1 else 1
+        return {round(x / pitch): identity for identity, x in positions.items()}
 
     with native_session(output, command, role="build") as backend:
         if kind == "body":
@@ -118,11 +120,11 @@ def test_count_extent_original_only_replay(
             )
             assert result["pattern"]
             query(backend, "sketch.finish", {})
-        verify(backend)
+        previous = verify(backend)
         backend.save(path)
     with native_session(output, command, "reopen-session.json", role="verify") as backend:
         query(backend, "doc.open", {"path": str(path)})
-        verify(backend)
+        assert verify(backend) == previous
         for name, value in (
             ("copies_count", 4),
             ("extent_mm", 90),
@@ -138,10 +140,16 @@ def test_count_extent_original_only_replay(
                 count = value
             else:
                 extent = value
-            verify(backend)
+            current = verify(backend)
+            # Sketch instance identity is distinct from generated body names.
+            assert all(
+                current[slot] == previous[slot]
+                for slot in current.keys() & previous.keys()
+            )
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
-            verify(backend)
+            assert verify(backend) == current
+            previous = current
 
 
 def _stations(count, extent, centered):
