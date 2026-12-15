@@ -25,3 +25,10 @@ specifications:
       Do not require another public statement or count parameter. Reject mixed
       sketches, chains, explicit selected profiles and unsupported dependencies.
       Fixed positive counts need no switch. Invalid nonzero counts remain errors.
+  - id: SPEC-SKPAT-LINEAR-EXTENT
+    statement: >-
+      A linear sketch row accepts a positive total extent instead of spacing,
+      with the same original-inclusive count and distance semantics as a body
+      row. Count one retains the editable original. Preserve observed curve
+      identity for surviving logical instances. Automatic suppression with
+      extent is outside the initial scope.

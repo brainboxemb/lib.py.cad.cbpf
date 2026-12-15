@@ -2,8 +2,8 @@
 
 This document describes the implemented CBPF product, its ownership boundaries,
 execution flows and known limitations. For repository structure, build and
-publication ownership see [Repository architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/architecture/orientation.md). The
-[functional specifications](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/specifications) define required behavior.
+publication ownership see [Repository architecture](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/docs/dhf/architecture/orientation.md). The
+[functional specifications](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/docs/dhf/specifications) define required behavior.
 
 ## 1. System context
 
@@ -67,15 +67,15 @@ implementation: it exports the frontend module itself.
 
 | Owner | Actual source | Responsibility |
 | --- | --- | --- |
-| Public modeling | [frontend/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend) | Public objects, operation authoring, exact ownership and root registration |
-| Common body facade | [frontend/bodies/shape.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/bodies/shape.py) | Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class |
-| Scalar authoring | [frontend/parameters/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/parameters) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
-| Neutral model | [ir/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/ir) | Immutable geometry and operation descriptions, parameters, references and component relations |
-| Shared values | [shared/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/shared) | Geometry vocabulary, frames and diagnostics |
-| Model loading | [compilation/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation) | Execute trusted Python in scoped authoring, bind parameters and collect model roots |
-| Application | [forge.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/forge.py) | Configure backend, own session lifecycle, load/execute and expose independent result operations |
-| Backend contract | [backend/core/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/core) | Backend interface and results, neutral execution bookkeeping and assembly planning |
-| SolidCraft adapter | [backend/solidcraft/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft) | Plan typed CAD commands, realize model intent, resolve observed topology and validate results |
+| Public modeling | [frontend/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/frontend) | Public objects, operation authoring, exact ownership and root registration |
+| Common body facade | [frontend/bodies/shape.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/frontend/bodies/shape.py) | Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class |
+| Scalar authoring | [frontend/parameters/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/frontend/parameters) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
+| Neutral model | [ir/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/ir) | Immutable geometry and operation descriptions, parameters, references and component relations |
+| Shared values | [shared/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/shared) | Geometry vocabulary, frames and diagnostics |
+| Model loading | [compilation/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/compilation) | Execute trusted Python in scoped authoring, bind parameters and collect model roots |
+| Application | [forge.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/forge.py) | Configure backend, own session lifecycle, load/execute and expose independent result operations |
+| Backend contract | [backend/core/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/backend/core) | Backend interface and results, neutral execution bookkeeping and assembly planning |
+| SolidCraft adapter | [backend/solidcraft/](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/backend/solidcraft) | Plan typed CAD commands, realize model intent, resolve observed topology and validate results |
 
 Frontend depends on IR and shared values, never on a backend client.
 IR depends on shared values, not the frontend, execution engine or
@@ -83,7 +83,7 @@ transport. Forge coordinates through the backend contract and does not
 dispatch on concrete geometry types. The adapter may read neutral IR and
 use backend core, but must not import frontend internals. Shared values
 do not know the adapter. The import and executor direction rules are
-enforced by [static architecture tests](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/static/test_architecture.py).
+enforced by [static architecture tests](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/tests/static/test_architecture.py).
 Development and documentation tooling are not required to model or
 execute a CAD design.
 
@@ -105,7 +105,7 @@ frontend/parameters/
 `from cbpf import cadmath` exposes the actual frontend module; the
 root package contains no separate cadmath.py. Component constructor and
 instance parameter binding stays in
-[components/parameters.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/components/parameters.py).
+[components/parameters.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/frontend/components/parameters.py).
 These responsibilities are not the same as neutral expression evaluation
 or SolidCraft parameter commands.
 
@@ -126,7 +126,7 @@ The public interface must reference the same class and function objects,
 not parallel implementations or forwarding functions. The static
 architecture inventory enforces actual file paths and allowed imports;
 the export identity test in
-[tests/unit/frontend/test_cadmath.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/unit/frontend/test_cadmath.py)
+[tests/unit/frontend/test_cadmath.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/tests/unit/frontend/test_cadmath.py)
 checks the facade against the owning implementation.
 
 ### 2.2 Compilation flow
@@ -140,7 +140,7 @@ not the location of the binding module. Compilation depends only on the
 frontend, neutral IR and shared values; it never imports Forge or a backend.
 
 The file and memory loading routes share the same compiler.
-[Forge.load_file_model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/forge.py) reads source bytes,
+[Forge.load_file_model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/forge.py) reads source bytes,
 then delegates to load_model. Model compilation executes trusted Python;
 it is not a security sandbox and does not start a CAD session.
 
@@ -165,11 +165,11 @@ flowchart TD
 ```
 
 Source owners:
-[model_loader](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation/loader.py),
-[model_compiler](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation/compiler.py),
-[model_preprocessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation/preprocessor.py),
-[root_parameter_binding](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation/root_parameter_binding.py)
-and [ModelIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/ir/model.py).
+[model_loader](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/compilation/loader.py),
+[model_compiler](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/compilation/compiler.py),
+[model_preprocessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/compilation/preprocessor.py),
+[root_parameter_binding](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/compilation/root_parameter_binding.py)
+and [ModelIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/ir/model.py).
 The parameter and ownership tracking contexts are scoped to model authoring.
 The return value retains declared dependencies, not runtime body handles.
 
@@ -193,10 +193,15 @@ flowchart LR
     Body --> IR["Neutral ShapeIR"]
 ```
 
-This slice establishes ownership without splitting the method bodies.
-Further extraction must preserve atomic application registration and
-exact source identity; moving a class alone does not resolve its
-internal responsibility debt.
+The shared application commit in the Shape owner registers the result
+and any intermediate authored identities atomically. Boolean applications,
+Move, Scale, Split and joint cut use this commit; exclusive operations
+add their existing current-root and metadata preflight. Selecting a
+Split role activates both sibling roots in an enclosing atomic scope.
+A failed authoring commit restores root/owner registration and feature
+capture. This is a Python authoring guarantee, not a CAD transaction.
+Further extraction must preserve these boundaries and exact source
+identity; moving a class alone does not resolve responsibility debt.
 
 ## 3. Model intent, identity and history
 
@@ -222,18 +227,29 @@ features. These identities must remain distinct:
 | --- | --- | --- |
 | Authored operand | Frontend and IR | The exact object used in the model, not an equal geometry value |
 | Applied operation | IR | The result snapshot that records an application to its exact receiver |
-| Material receiver | IR / execution | The continuing body relationship, independent from a particular transient handle |
+| Material receiver | IR / execution | The continuing material relationship, independent from a particular transient handle |
+| Material output role | IR / execution | A selected output of an exact producer, distinct from its complete material set |
 | Plan index and feature span | Adapter planner | The ordered command indices that realize a demanded applied operation |
 | Observed body and feature | Adapter execution | Identities returned by the CAD runtime and validated in the owning scope |
 | Geometric reference | IR / adapter topology | Authored reference intent resolved to actual current geometry when necessary |
 
-[Lineage and receiver history](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/ir/operations/history.py)
+[Lineage and receiver history](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/ir/operations/history.py)
 are the existing neutral relationship model. Material dependencies include
 receiver and tools. Receiver history traverses only the receiver and
 stops at explicit continuity boundaries such as an independent copy or
 whole-body repetition. It does not search the private history of a tool
 or another component. The history is not proof that a face or edge still
 exists.
+
+The neutral [material ownership analysis](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/ir/component.py)
+validates exact authored material paths and disjoint role accounting in
+their local owners. The adapter reuses its transient path counts, node
+identities and shared producer identities. It independently checks
+additional incoming references (including non-material datum references)
+and backend-specific operation eligibility. The analysis is not a
+persistent registry, a CAD handle map or a proof of saved geometry.
+Owner inspection binds role producer declarations by first authored use,
+without serializing the same Move source subtree at every level.
 
 Exact operation matching is independent of the requesting use.
 Pattern selection uses either a legacy index/name or a receiver-history
@@ -242,12 +258,12 @@ other MODIFIER relations are not admitted. The same policy
 governs source selection and offset encoding/decoding. Naming for
 configuration, cut suppression and geometric references retain their own
 rules. SolidCraft still rejects modifier repetition until separately
-qualified. See the [solid patterns specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/specifications/features/solid-patterns.yml).
+qualified. See the [solid patterns specification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/docs/dhf/specifications/features/solid-patterns.yml).
 
 ### 3.1 Applied-source selection
 
 The frontend selection path in
-[Shape._pattern_source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/bodies/shape.py)
+[Shape._pattern_source](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/frontend/bodies/shape.py)
 and the neutral history owner are separate from backend realization.
 
 ```mermaid
@@ -303,7 +319,7 @@ Current operation-derived edge selection is bounded: the named modifier
 selector follows named edge modifications, while the named Boolean join
 selector follows a pure ordered join history with independently realized
 operands. These are not a general cut/operation reference contract.
-The [S134 investigation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/changes/0348-cut-contour-edge-lineage.md)
+The [S134 investigation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/docs/dhf/changes/0348-cut-contour-edge-lineage.md)
 demonstrates immediate cut face ancestry and connected opening groups
 at the SolidCraft boundary, not a public CBPF selector.
 
@@ -311,7 +327,13 @@ at the SolidCraft boundary, not a public CBPF selector.
 
 One ShapeTranslator owns the dependency and copy schedule for a plan.
 Operation-family translators produce typed PlannedCommand records and
-explicit target/tool dependencies. Planning does not query SolidCraft.
+explicit target/tool dependencies. The material receiver is a ResultKey,
+not a separate command index and role field. Ordinary and selected-role
+relative Move share the same transform lowering. The role resolver
+realizes the exact owner-local partition producer once. Integer
+command-index metadata remains distinct from material binding. Current
+tool and fixed-participant dependencies are integer results; role-valued
+tools are not qualified. Planning does not query SolidCraft.
 The plan context retains demanded applied feature spans; it is not a
 second history database. The current span can contain several commands
 for one authored composed cutter. A pattern binds observed feature names
@@ -335,21 +357,29 @@ The execution context owns attempted typed commands, owner-local names
 and edit invalidation. The solid executor owns ordered execution and
 the BodyExecution ledger. It requests topology or feature observations
 only where demanded by the plan. Result normalization and transition
-validation are adapter responsibilities; the generic ledger commits
-validated body and feature identities together. Each live body handle
-belongs to the current result index within its execution owner. A later
-operation that retains or reuses the handle does not revive an earlier
-material result. Historical feature references remain separate. An empty
-material result is valid, but an operation with no material result is
-not a final material root. Final roots must be unique and account for
-all current bodies. The topology executor stages new observations until
+validation are adapter responsibilities. The bound command determines the
+shared before/after owner observation demand. Scale and retained Split
+Move share the same exact receiver and inventory effect validation;
+identity Scale alone may report unchanged geometry. Split retains its
+partition effect and fixed-participant cut retains its distinct material
+effects. The generic ledger commits validated body and feature identities
+together. Each live body handle
+belongs to a current ResultKey within its execution owner: an ordinary
+producer index or a ResultRef containing the producer index and output
+role. Consuming one role does not consume its sibling. A later operation
+that retains or reuses a handle does not revive an earlier result, and a
+partly consumed complete result cannot resolve as a current complete set.
+Historical feature references remain separate. An empty material result
+is valid, but an operation with no material result is not a final material
+root. Final roots must be disjoint and account for all current bodies. The topology executor stages new observations until
 the validated transition commits.
 A failed CAD command is not a promise of rollback or safe retry.
 Do not retry an already mutated model silently.
 
-The current ledger records one body transition and optional feature
-identity per plan step. A logical operation that needs several CAD
-commands must retain the exact ordered feature span. Grouped edge
+The current ledger records one validated material transition (which may
+contain disjoint output roles) and optional feature identity per plan
+step. A logical operation that needs several CAD commands must retain
+the exact ordered feature span. Grouped edge
 modification is not an implemented general execution contract.
 
 The session and connector translate typed commands to the runtime
@@ -394,11 +424,11 @@ flowchart TD
 This diagram condenses operation-specific branches; it is not a claim
 that every typed command has the same response shape or that all CAD
 mutations can roll back. The actual owners are
-[SolidCraftBackend.execute](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/backend.py),
-[SolidExecutor.execute](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/executors/solid.py),
-[ExecutionContext](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/executors/context.py),
-[TopologyExecutor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/executors/topology.py)
-and [BodyExecution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/core/execution.py).
+[SolidCraftBackend.execute](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/backend/solidcraft/backend.py),
+[SolidExecutor.execute](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/backend/solidcraft/executors/solid.py),
+[ExecutionContext](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/backend/solidcraft/executors/context.py),
+[TopologyExecutor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/backend/solidcraft/executors/topology.py)
+and [BodyExecution](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/backend/core/execution.py).
 Parameter-edit failure invalidates the execution context; a failed CAD
 mutation is not safe to retry on the same body.
 
@@ -454,11 +484,11 @@ sequenceDiagram
 ```
 
 The edit conversion is owned by
-[frontend/parameters/edits.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/parameters/edits.py);
+[frontend/parameters/edits.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/frontend/parameters/edits.py);
 neutral validation by
-[ir/parameter_edits.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/ir/parameter_edits.py);
+[ir/parameter_edits.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/ir/parameter_edits.py);
 execution by
-[ParameterExecutor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/executors/parameters.py).
+[ParameterExecutor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/src/cbpf/backend/solidcraft/executors/parameters.py).
 The native expression translator retains symbolic dependencies in typed
 command fields; numeric snapshots obtained through num() are explicitly
 different from editable geometry expressions.
@@ -469,8 +499,8 @@ A functional specification defines the observable required behavior.
 The API defines how a user expresses it. Backend specifications describe
 the realization and limitations for a particular CAD system. Verification
 defines independent expected outcomes; observed exact-revision results
-provide evidence. See [traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/architecture/traceability.md) and [verification
-authoring](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/verification/authoring.md).
+provide evidence. See [traceability](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/docs/dhf/architecture/traceability.md) and [verification
+authoring](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534/docs/dhf/verification/authoring.md).
 
 Import boundaries and passing individual operations are necessary,
 not sufficient, evidence of model composition. Each approved change must

@@ -193,10 +193,15 @@ flowchart LR
     Body --> IR["Neutral ShapeIR"]
 ```
 
-This slice establishes ownership without splitting the method bodies.
-Further extraction must preserve atomic application registration and
-exact source identity; moving a class alone does not resolve its
-internal responsibility debt.
+The shared application commit in the Shape owner registers the result
+and any intermediate authored identities atomically. Boolean applications,
+Move, Scale, Split and joint cut use this commit; exclusive operations
+add their existing current-root and metadata preflight. Selecting a
+Split role activates both sibling roots in an enclosing atomic scope.
+A failed authoring commit restores root/owner registration and feature
+capture. This is a Python authoring guarantee, not a CAD transaction.
+Further extraction must preserve these boundaries and exact source
+identity; moving a class alone does not resolve responsibility debt.
 
 ## 3. Model intent, identity and history
 
@@ -222,7 +227,8 @@ features. These identities must remain distinct:
 | --- | --- | --- |
 | Authored operand | Frontend and IR | The exact object used in the model, not an equal geometry value |
 | Applied operation | IR | The result snapshot that records an application to its exact receiver |
-| Material receiver | IR / execution | The continuing body relationship, independent from a particular transient handle |
+| Material receiver | IR / execution | The continuing material relationship, independent from a particular transient handle |
+| Material output role | IR / execution | A selected output of an exact producer, distinct from its complete material set |
 | Plan index and feature span | Adapter planner | The ordered command indices that realize a demanded applied operation |
 | Observed body and feature | Adapter execution | Identities returned by the CAD runtime and validated in the owning scope |
 | Geometric reference | IR / adapter topology | Authored reference intent resolved to actual current geometry when necessary |
@@ -234,6 +240,16 @@ stops at explicit continuity boundaries such as an independent copy or
 whole-body repetition. It does not search the private history of a tool
 or another component. The history is not proof that a face or edge still
 exists.
+
+The neutral [material ownership analysis](../../../src/cbpf/ir/component.py)
+validates exact authored material paths and disjoint role accounting in
+their local owners. The adapter reuses its transient path counts, node
+identities and shared producer identities. It independently checks
+additional incoming references (including non-material datum references)
+and backend-specific operation eligibility. The analysis is not a
+persistent registry, a CAD handle map or a proof of saved geometry.
+Owner inspection binds role producer declarations by first authored use,
+without serializing the same Move source subtree at every level.
 
 Exact operation matching is independent of the requesting use.
 Pattern selection uses either a legacy index/name or a receiver-history
@@ -311,7 +327,13 @@ at the SolidCraft boundary, not a public CBPF selector.
 
 One ShapeTranslator owns the dependency and copy schedule for a plan.
 Operation-family translators produce typed PlannedCommand records and
-explicit target/tool dependencies. Planning does not query SolidCraft.
+explicit target/tool dependencies. The material receiver is a ResultKey,
+not a separate command index and role field. Ordinary and selected-role
+relative Move share the same transform lowering. The role resolver
+realizes the exact owner-local partition producer once. Integer
+command-index metadata remains distinct from material binding. Current
+tool and fixed-participant dependencies are integer results; role-valued
+tools are not qualified. Planning does not query SolidCraft.
 The plan context retains demanded applied feature spans; it is not a
 second history database. The current span can contain several commands
 for one authored composed cutter. A pattern binds observed feature names
@@ -335,21 +357,29 @@ The execution context owns attempted typed commands, owner-local names
 and edit invalidation. The solid executor owns ordered execution and
 the BodyExecution ledger. It requests topology or feature observations
 only where demanded by the plan. Result normalization and transition
-validation are adapter responsibilities; the generic ledger commits
-validated body and feature identities together. Each live body handle
-belongs to the current result index within its execution owner. A later
-operation that retains or reuses the handle does not revive an earlier
-material result. Historical feature references remain separate. An empty
-material result is valid, but an operation with no material result is
-not a final material root. Final roots must be unique and account for
-all current bodies. The topology executor stages new observations until
+validation are adapter responsibilities. The bound command determines the
+shared before/after owner observation demand. Scale and retained Split
+Move share the same exact receiver and inventory effect validation;
+identity Scale alone may report unchanged geometry. Split retains its
+partition effect and fixed-participant cut retains its distinct material
+effects. The generic ledger commits validated body and feature identities
+together. Each live body handle
+belongs to a current ResultKey within its execution owner: an ordinary
+producer index or a ResultRef containing the producer index and output
+role. Consuming one role does not consume its sibling. A later operation
+that retains or reuses a handle does not revive an earlier result, and a
+partly consumed complete result cannot resolve as a current complete set.
+Historical feature references remain separate. An empty material result
+is valid, but an operation with no material result is not a final material
+root. Final roots must be disjoint and account for all current bodies. The topology executor stages new observations until
 the validated transition commits.
 A failed CAD command is not a promise of rollback or safe retry.
 Do not retry an already mutated model silently.
 
-The current ledger records one body transition and optional feature
-identity per plan step. A logical operation that needs several CAD
-commands must retain the exact ordered feature span. Grouped edge
+The current ledger records one validated material transition (which may
+contain disjoint output roles) and optional feature identity per plan
+step. A logical operation that needs several CAD commands must retain
+the exact ordered feature span. Grouped edge
 modification is not an implemented general execution contract.
 
 The session and connector translate typed commands to the runtime
