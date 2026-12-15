@@ -465,9 +465,7 @@ def test_spacing_extent_replay(
 
 
 @pytest.mark.parametrize("mode", ["count_list", "spacing_extent"])
-def test_nonuniform_selected_profiles(
-    mode, native_case, native_session, native_query
-):
+def test_nonuniform_selected_profiles(mode, native_case, native_session, native_query):
     """Given: A nonuniform row and two exact initial circle identities.
     When: Edit its distance and grow or shrink unselected members.
     Then: The cut follows the selected curves, not a changing index set.
