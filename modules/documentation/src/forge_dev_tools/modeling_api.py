@@ -143,9 +143,7 @@ def specification_api_ids(step: Path, operations: list[dict[str, Any]]) -> set[s
     }
 
 
-def _effective_method_members(
-    owner: Any, owners: dict[str, Any]
-) -> dict[str, Any]:
+def _effective_method_members(owner: Any, owners: dict[str, Any]) -> dict[str, Any]:
     """Include internal-base methods without re-listing public ancestor methods.
 
     A direct override is a new binding even if a public ancestor has the
