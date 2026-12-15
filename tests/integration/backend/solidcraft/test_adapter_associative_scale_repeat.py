@@ -66,18 +66,12 @@ def test_repeated_associated_pivots(
     center = ScalePivot.center()
     vertex = ScalePivot.vertex(Anchor.FRONT_TOP_RIGHT)
     first_pivot, second_pivot = (vertex, center) if first_vertex else (center, vertex)
-    associated_a = ShapeIR(
-        ScaleIR(scaled, p["second_n"], first_pivot), name="Stock"
-    )
-    middle = ShapeIR(
-        BodyRotateIR(associated_a, (0, p["middle_deg"], 0)), name="Stock"
-    )
+    associated_a = ShapeIR(ScaleIR(scaled, p["second_n"], first_pivot), name="Stock")
+    middle = ShapeIR(BodyRotateIR(associated_a, (0, p["middle_deg"], 0)), name="Stock")
     associated_b = ShapeIR(
         ScaleIR(middle, (0.8, p["third_n"], 1.25), second_pivot), name="Stock"
     )
-    root = ShapeIR(
-        BodyRotateIR(associated_b, (p["last_deg"], 0, 0)), name="Stock"
-    )
+    root = ShapeIR(BodyRotateIR(associated_b, (p["last_deg"], 0, 0)), name="Stock")
     model = ModelIR((witness, root))
     authored = model.to_dict()
 
