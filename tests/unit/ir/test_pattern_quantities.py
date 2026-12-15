@@ -51,11 +51,14 @@ def test_invalid_count_is_rejected_in_each_domain(domain, count):
         assert caught.value.code == "INVALID_DIMENSION"
         assert caught.value.details["dimension"] == "count"
     else:
-        assert caught.value.code == {
-            "shape": "INVALID_SHAPE_PATTERN",
-            "sketch": "INVALID_SKETCH_PATTERN",
-            "occurrence": "INVALID_OCCURRENCE_PATTERN",
-        }[domain]
+        assert (
+            caught.value.code
+            == {
+                "shape": "INVALID_SHAPE_PATTERN",
+                "sketch": "INVALID_SKETCH_PATTERN",
+                "occurrence": "INVALID_OCCURRENCE_PATTERN",
+            }[domain]
+        )
 
 
 @pytest.mark.parametrize("domain", ["shape", "sketch", "occurrence"])

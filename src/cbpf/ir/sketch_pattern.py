@@ -77,9 +77,7 @@ class RectangularPatternIR:
             or self.auto_suppress
         ):
             raise _invalid("Extent requires a linear row without suppression.")
-        linear_pitch(
-            count, self.spacing, self.extent, code="INVALID_SKETCH_PATTERN"
-        )
+        linear_pitch(count, self.spacing, self.extent, code="INVALID_SKETCH_PATTERN")
         if self.spacing2 is not None:
             pattern_scalar(self.spacing2, code="INVALID_SKETCH_PATTERN", signed=True)
         _direction(self.direction)
