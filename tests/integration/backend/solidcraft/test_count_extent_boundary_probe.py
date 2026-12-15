@@ -648,14 +648,14 @@ def test_nonuniform_selected_profiles(mode, native_case, native_session, native_
             verify(backend, expected)
 
 
-@pytest.mark.parametrize("kind", ["body", "sketch"])
+@pytest.mark.parametrize("kind", ["body", "sketch", "cut"])
 @pytest.mark.parametrize("list_first", [False, True])
 def test_mixed_rectangular_distances_replay(
     kind, list_first, native_case, native_session, native_query
 ):
     """Given: A mixed two-axis grid with independent editable distances.
     When: Edit each parameter and reopen the saved model after each edit.
-    Then: Preserve the seed and measure the complete Cartesian membership.
+    Then: Preserve exact seed, grid identities and optional omitted address.
     """
     output, command = native_case(f"mixed_grid_{kind}_{list_first}")
     path = output / "model.sc"
@@ -668,6 +668,9 @@ def test_mixed_rectangular_distances_replay(
         ((0, -16, 16, -40, 40), (0, -20, -40, -60)),
         ((0, -16, 16, -40, 40), (0, -20, -40, -60, -75)),
         ((0, -16, 16), (0, -20, -40, -60, -75)),
+        ((0,), (0, -20, -40, -60, -75)),
+        ((0,), (0, -20, -40, -55)),
+        ((0, -16, 16, -40), (0, -20, -40, -55)),
     )
 
     def xy(a, b):
@@ -675,7 +678,40 @@ def test_mixed_rectangular_distances_replay(
 
     def verify(backend, index):
         gaps, reaches = states[index]
-        expected = sorted(xy(a, b) for a in gaps for b in reaches)
+        slots = {
+            (i, j): xy(a, b)
+            for i, a in enumerate(gaps)
+            for j, b in enumerate(reaches)
+        }
+        if kind == "cut":
+            # The address is a pair, not a flattened index in the edited grid.
+            slots.pop((1, 2), None)
+        expected = sorted(slots.values())
+        if kind == "cut":
+            bodies = {body.name: body for body in backend.measure()}
+            assert set(bodies) == {"Plate", "Witness"}
+            plate, witness = bodies["Plate"], bodies["Witness"]
+            assert plate.closed and witness.closed
+            assert plate.minimum == pytest.approx((-120, -120, -4))
+            assert plate.maximum == pytest.approx((120, 120, 4))
+            assert plate.volume_mm3 == pytest.approx(
+                240 * 240 * 8 - len(expected) * 8 * math.pi
+            )
+            assert witness.minimum == pytest.approx((-1, 199, -1))
+            assert witness.maximum == pytest.approx((1, 201, 1))
+            assert witness.volume_mm3 == pytest.approx(8)
+            faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
+            centers = {
+                tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+                for face in faces
+                if face.get("cylinder")
+                and face["cylinder"]["radius"] == pytest.approx(1)
+            }
+            assert centers == set(expected)
+            for identity, name in ((source, source_name), (feature, feature_name)):
+                row = query(backend, "timeline.inspect", {"feature": identity})
+                assert row["id"] == identity and row["name"] == name
+            return {}
         if kind == "body":
             bodies = backend.measure()
             assert len(bodies) == len(expected)
@@ -706,7 +742,8 @@ def test_mixed_rectangular_distances_replay(
         assert positions[seed] == (0, 0)
         assert sorted(positions.values()) == expected
         assert backend.measure() == ()
-        return positions
+        identities = {position: identity for identity, position in positions.items()}
+        return {slot: identities[position] for slot, position in slots.items()}
 
     with native_session(output, command, role="build") as backend:
         for name, value, unit in (
@@ -720,16 +757,16 @@ def test_mixed_rectangular_distances_replay(
                 {"name": name, "expression": value, "unit": unit},
             )
         list_axis, extent_axis = (1, 2) if list_first else (2, 1)
-        list_count = "count1" if kind == "body" else "count"
-        extent_spacing = "spacing1" if kind == "body" else "spacing"
+        list_count = "count" if kind == "sketch" else "count1"
+        extent_spacing = "spacing" if kind == "sketch" else "spacing1"
         if list_axis == 2:
             list_count = "count2"
         if extent_axis == 2:
             extent_spacing = "spacing2"
-        first_dir = "dir1" if kind == "body" else "dir"
+        first_dir = "dir" if kind == "sketch" else "dir1"
         options = {
-            first_dir: [1, 0, 0] if kind == "body" else [1, 0],
-            "dir2": [0, 1, 0] if kind == "body" else [0, 1],
+            first_dir: [1, 0] if kind == "sketch" else [1, 0, 0],
+            "dir2": [0, 1] if kind == "sketch" else [0, 1, 0],
             f"distance{list_axis}": "count_list",
             f"spacing_list{list_axis}": ["gap_mm", "1.5 * gap_mm"],
             list_count: "row_count",
@@ -742,12 +779,46 @@ def test_mixed_rectangular_distances_replay(
             "reversed": list_first,
             "reversed2": not list_first,
         }
-        if kind == "body":
-            backend.execute(ModelIR((ShapeIR(BoxIR(2, 2, 2), name="Seed"),)))
+        if kind != "sketch":
+            if kind == "cut":
+                backend.execute(
+                    ModelIR(
+                        (
+                            ShapeIR(BoxIR(240, 240, 8), name="Plate"),
+                            ShapeIR(
+                                BoxIR(2, 2, 2), position=(0, 200, 0), name="Witness"
+                            ),
+                        )
+                    )
+                )
+                source = query(
+                    backend,
+                    "solid.cylinder",
+                    {
+                        "diameter": 2,
+                        "height": 20,
+                        "base": [0, 0, -10],
+                        "axis": [0, 0, 1],
+                        "operation": "cut",
+                        "targets": ["Plate"],
+                    },
+                )["feature"]
+                source_name = query(backend, "timeline.inspect", {"feature": source})[
+                    "name"
+                ]
+                # Both axes initially have four stations. The command's
+                # 1-based number selects the same address in either axis order.
+                selection = {
+                    "features": [source_name],
+                    "skip": [7 if list_first else 10],
+                }
+            else:
+                backend.execute(ModelIR((ShapeIR(BoxIR(2, 2, 2), name="Seed"),)))
+                selection = {"bodies": ["Seed"]}
             result = query(
                 backend,
                 "solid.pattern.rectangular",
-                {"bodies": ["Seed"], **options},
+                {**selection, **options},
             )
             feature = result["feature"]
             feature_name = query(backend, "timeline.inspect", {"feature": feature})[
@@ -780,6 +851,9 @@ def test_mixed_rectangular_distances_replay(
             ("span_mm", 60),
             ("span_mm", 75),
             ("row_count", 3),
+            ("row_count", 1),
+            ("span_mm", 55),
+            ("row_count", 4),
         )
         for index, (parameter, value) in enumerate(edits, start=1):
             result = query(
@@ -787,6 +861,11 @@ def test_mixed_rectangular_distances_replay(
             )
             assert result["errors"] == [], result
             current = verify(backend, index)
+            assert all(
+                current[slot] == previous[slot]
+                for slot in current.keys() & previous.keys()
+            )
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             assert verify(backend, index) == current
+            previous = current
