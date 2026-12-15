@@ -26,8 +26,9 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S169 | P3f — Receiver-relative associative Scale pivots | Accepted; permanent evidence and exact archive verified |
 | S170 | P3e — Terminal oriented Split retention | Accepted; permanent evidence and exact archive verified |
 | S171 | P3e — Relative Move after oriented retention | Accepted; permanent evidence and exact archive verified |
-| S172 | P3e — Independent oriented Split results | Candidate; neutral ownership first (#1044) |
-| Subsequent steps | Other composition | Research; allocate in dependency order |
+| S172 | P3e — Independent oriented Split results | Accepted; #1084 merged at fea0ca6d; permanent qualification and archive verified (49526114308) |
+| Next bounded step (proposed S173) | P3 — Material result composition consolidation | Architecture-first; existing behavior first, no new public contract; record change and acceptance scope before implementation |
+| Subsequent steps | Remaining P3 obligations, then P4–P6 | No feature-by-feature extension track; advance on architecture exit criteria |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
@@ -63,8 +64,12 @@ record accepted terminal Keep modes, permanent 49503180832, evidence
 [S171 review](../dhf/history/reviews/step0171-retained-side-move.md)
 record accepted relative Move after oriented retention, permanent
 49511250802, evidence d9af0124 and exact snapshot 54dd5727.
-Continue independent side references in P3e before allocating dependent
-milestones. Frustum-associated centers and dynamic side selection remain separate.
+S172 Ready 49524872532, DEV fea0ca6d and permanent 49526114308 are recorded;
+permanent qualification and archive jobs succeeded and the snapshot has no
+file differences against the accepted source. The final step review remains
+subject to the normal retrospective policy. The maintainer's 2026-12-15
+architecture-first direction below supersedes the earlier next-step focus.
+Frustum-associated centers and dynamic side selection remain separate.
 Independent #1074 run 49493538809 passed eight oriented convex retention
 and stable side-operation cases. First terminal Keep proposal is restricted
 to Box plus relative Move; general concave membership remains blocked. Preserve the earlier cylinder-grid work
@@ -79,6 +84,73 @@ research may continue. P3b member identity and dynamic participation
 remain separate backend gaps. P2 public sketch authoring remains open.
 P4–P6 retain their approved order. Use consumer models as independent
 witnesses rather than the order of the library program.
+
+### P3 completion — architecture first (maintainer direction 2026-12-15)
+
+The objective is a consistent Forge object model with composable operations
+and fewer artificial consumer restrictions, not maximum individual CAD feature
+coverage. Complete the existing P3 package; do not create a nested architecture
+program, restart P1–P3, or use Scale/Split as a feature checklist. Preserve
+qualified public behavior and immutable history. P4–P6 retain their order.
+
+**Source review baseline.** Compare accepted S164 source
+`33250bc60be216c558acc8d615185bc18334f184` with S172
+`fea0ca6da019596d40d6594997fd601890d607f9`:
+26 changed product Python files, +1831/-133 lines; 34 changed Python test
+files, +5795/-0 lines. These are diff counts, not measured complexity or
+proof of duplication. Targeted static source review found these concrete
+obligations, not a request for a wholesale rewrite:
+
+| Priority | Observed code | P3 completion obligation |
+| --- | --- | --- |
+| 1 | `frontend/bodies/shape.py`: _require_scalar_result, move, scale, split; `ir/component.py`: exclusive material ownership | Reuse owner-local material result/demand semantics; avoid history-specific allow flags and duplicated registration. Retain frontend atomicity and direct IR validation. |
+| 2 | `backend/core/execution.py`: ResultRef/ResultKey; `backend/solidcraft/translators/plan.py`: target_role restricted to Move | Make existing logical result references first-class in the relevant shared planning and binding paths, including tools where appropriate. Preserve exact identity, cardinality, ownership and current command checks. |
+| 3 | `backend/solidcraft/translators/shape.py`: _realize_split_side duplicates Move; `translators/transforms.py`: normal transform planning | Resolve producer/output identity through one owner-local planning path; reuse normal operation lowering. Separate backend role binding and proven capability constraints from material source history. |
+| 4 | `ir/component.py`: _shape_role_dict, _validate_exclusive_material_ownership; planner repeats specific restrictions | Consolidate neutral graph/role accounting and serialization for existing results, without inventing a second IR or changing external encoding silently. Keep layer-specific checks where they prove different invariants. |
+| 5 | `backend/solidcraft/results.py`: _scale_transition, _retained_move_transition and fixed-owner checks; `executors/solid.py` | Share genuinely common material effects and ownership validation, retaining exact operation-specific exceptions, failure checks and feature identity. |
+
+**Execution order.** Finish S172 retrospective first. Next bounded candidate
+is internal P3 consolidation (proposed S173): start from obligations 2–3,
+trace existing frontend/IR ownership through the planner and ledger, and
+remove the duplicate Move route while preserving accepted behavior. Record
+the exact design, impacted code and regression matrix before editing.
+Address obligations 1, 4 and 5 in dependency order within P3, combining
+compatible changes into coherent milestones; do not assign a step per audit
+finding. No new public contract or geometry behavior is implied. Do not
+stack dependent candidates before acceptance. Use existing Lineage,
+Relation, Continuity, material_dependencies, ResultRef, BodyExecution and
+atomic registration; extend their contracts only when demonstrated necessary.
+No speculative registries, generalized geometry kernel, inheritance redesign
+or file splitting solely to reduce line counts.
+
+**Acceptance and exit.** Apply the permanent
+[architecture acceptance rule](../dhf/architecture/development-policy.md#architecture-quality-and-composition)
+to every candidate. Use current public examples, neutral IR and scripted
+tests first; retain measured SolidCraft regression/parameter-edit/reopen
+evidence at the appropriate layer. Verify ordinary and role-selected Move
+use the same lowering, shared producer executes once, both roles remain
+accounted for, equal-but-distinct producers remain distinct, invalid/stale/
+cross-owner/duplicate references fail atomically, and shared definitions
+remain independent of occurrence placement. Use existing Scale/Boolean/
+Pattern contracts as additional representative witnesses where applicable,
+not new per-combination implementations. Test unsupported demands explicitly
+at their owning boundary. Review actual before/after diff, special paths,
+duplicated rules and affected owners; count source changes as a diagnostic,
+not a line-count quota. P3 is done when the listed obligations are resolved
+or explicitly bounded with a concrete demonstrated reason, supported
+ordinary/role results share composition infrastructure, remaining real
+backend gaps are documented separately, and full qualification passes.
+Then proceed to P4; do not continue abstracting for hypothetical cases.
+
+**Parked research.** Preserve #1074, #1075, #1080 and related Scale/Split
+evidence without allocating functional steps. Independent side Scale may
+be used as a bounded architecture witness after shared result handling is
+established and the concrete contract is approved; it is not the next
+feature goal. Defer analytic frustum pivots, additional associative-pivot
+variants, long expression workarounds and dynamic concave membership until
+a concrete need or upstream capability change. Keep CNC relief and stacked
+bridges in P5. No change to production Forge, runtime, MAIN, or accepted
+snapshots.
 
 Maintainer wishlist 2026-12-14 13:07 UTC: retain Split, Scale and
 CNC dogbone/T-bone reliefs (#1034). Proposed architecture placement is
@@ -400,7 +472,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
 | P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
-| P3 | Result Cardinality and Ownership | S154 planned roles; S158–S161 bounded ordinary tools; S162 closes integrated P3a/P3b. S163 is the approved fixed-participant joint cut; S164 plans reviewed occurrence ownership. Member and dynamic participation gaps remain under #1030/#1032/#1033. |
+| P3 | Result Cardinality and Ownership | S154 planned roles; S158–S161 bounded ordinary tools; S162 closes integrated P3a/P3b. S163 is the approved fixed-participant joint cut; S164 accepted occurrence ownership; S165–S172 bounded Split/Scale. Complete shared result planning, ownership and composition per the active P3 completion section above before P4. Member and dynamic participation gaps remain under #1030/#1032/#1033. |
 | P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |

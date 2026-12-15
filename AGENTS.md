@@ -37,6 +37,11 @@ live issues/PRs; resume only the assigned workstream.
   obtain approval for new behavior, contract or architecture changes.
   Routine parity and internal implementation within approved scope follow
   the detailed policy without repeated approval.
+- Apply the [architecture acceptance rule](docs/dhf/architecture/development-policy.md#architecture-quality-and-composition)
+  before implementation and Ready. Review actual code reuse, result ownership,
+  duplicate paths and backend capability boundaries; green functional tests
+  alone do not prove an architecture improvement. Resolve material design
+  debt within the active work package rather than starting a parallel roadmap.
 - Keep frontend and IR backend-independent. Use independent expected
   behavior and the cheapest reliable test layer; backend integration tests
   consume neutral IR, not public frontend constructors.

@@ -26,6 +26,61 @@ Engineering text is English; user interaction follows the user's language.
 - Work on issue branches and PRs into dev; promote dev to main after review. Current governance, plans, handoff and accepted development state belong on dev (or the explicitly selected working track). Main is the stable release lane and points agents to the active track; do not maintain a second live plan on main. Never invent merge automation before policy exists.
 - Reuse shared CI/template ownership; do not modify production Forge or external repositories without a separate approved change.
 
+## Architecture quality and composition
+
+Maintainer direction 2026-12-15 (#947/#948): the architecture program
+improves Forge itself, not the number of CAD feature variants. Apply this
+rule within each existing work package; do not create a recurring parallel
+architecture program.
+
+Before implementation, add a short code-design review to the existing
+change record: identify current owners, shared contracts and execution
+paths, the precise architecture problem or consumer restriction, and
+whether it is a neutral semantic restriction or a demonstrated backend
+capability limitation. Identify existing code that can be reused or
+simplified. For a new operation composition, trace at least one existing
+and one proposed use through the same authoring, IR, planner and execution
+boundaries. Research evidence proves capability, not design quality or
+permission to expand scope.
+
+Before Ready, review the actual source diff and record in the existing PR
+or change record:
+
+- Whether normal operation lowering is reused regardless of material
+  producer; identify and justify any new special path, allow flag, type
+  whitelist or duplicated validation.
+- Whether material identities, ownership, cardinality, references and
+  parameter dependencies are preserved by their existing owners; keep
+  backend-specific capability restrictions in the adapter unless a genuine
+  neutral invariant requires a restriction.
+- Which duplicated or obsolete paths were removed or why retaining them
+  is necessary. For changes to central owners, report before/after source
+  size or relevant responsibility/branch changes as a diagnostic, not
+  a numeric target. Smaller files alone do not prove better architecture.
+- Focused behavioral and architecture regression evidence for both
+  ordinary and composed results; preserve independent geometry checks,
+  negative cases and the complete existing acceptance gate.
+
+Do not mark an architecture milestone Ready when its stated improvement
+is demonstrated only by a new feature or green geometry tests while its
+shared code path remains unimplemented. Correct material design defects
+within the same approved work package before dependent work. Record
+justified, bounded exceptions with evidence and a concrete exit or review
+trigger in the existing plan/issue; no speculative cleanup, generic
+framework, hidden fallback or automatic expansion of the public contract.
+Add targeted executable architecture tests where a stable invariant can
+be expressed, preferably within the current static or unit test owner;
+do not add a separate CI pipeline or blanket line-count threshold.
+The existing qualification/merge policy remains unchanged; the design
+review is an additional required engineering acceptance decision, not a
+claim that CI can automatically judge maintainability.
+
+After acceptance, include the actual architecture delta and unresolved
+exceptions in the existing step retrospective. At work-package exit,
+verify its original code-level objectives against the accepted source,
+then advance to the next existing roadmap package. Stop refining when
+those objectives and qualification are met.
+
 ## Python infrastructure module ownership
 
 Maintainer-directed 2026-12-05 (#479, Change 0197): organize repository
