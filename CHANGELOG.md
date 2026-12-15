@@ -49,6 +49,16 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0175] - 2026-12-15
+
+### Internal implementation
+
+- **Changed:** `Shape.scale(...)`, `Shape.split(...)`, relative Move
+  of a retained Split result and fixed-participant `cut(...)` share
+  material effect and ownership validation. Existing geometry, supported
+  composition and diagnostic behavior are unchanged. No model-source
+  migration is required.
+
 ## [Step 0174] - 2026-12-15
 
 ### Internal implementation

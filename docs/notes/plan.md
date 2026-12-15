@@ -29,6 +29,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S172 | P3e — Independent oriented Split results | Accepted; #1084 merged at fea0ca6d; permanent qualification and archive verified (49526114308) |
 | S173 | P3 — Material result planning consolidation | Accepted; permanent and exact archive verified (49536349318); shared Move lowering and ResultKey binding |
 | S174 | P3 — Shared material authoring and ownership | Accepted; permanent and exact archive verified (49542554711); shared commit and neutral accounting |
+| S175 | P3 — Shared material transition validation | Candidate; Change 0444, common owner observation and managed effect validation |
 | Subsequent steps | Remaining P3 obligations, then P4–P6 | No feature-by-feature extension track; advance on architecture exit criteria |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
@@ -116,9 +117,10 @@ obligations, not a request for a wholesale rewrite:
 S174 accepted: shared authoring and material graph accounting
 (obligations 1 and 4 in part; [Change 0443](../dhf/changes/0443-shared-material-authoring-ownership.md),
 [review](../dhf/history/reviews/step0174-shared-material-authoring-ownership.md)).
-Review remaining history restrictions and shared material effect validation
-(obligation 5) after acceptance, combining compatible changes into coherent
-milestones; do not assign a step per audit finding. No new public contract or geometry behavior is implied. Do not
+S175 consolidates material effect validation (obligation 5;
+[Change 0444](../dhf/changes/0444-shared-material-transitions.md)).
+Review residual history restrictions at P3 exit; do not assign a step
+per audit finding. No new public contract or geometry behavior is implied. Do not
 stack dependent candidates before acceptance. Use existing Lineage,
 Relation, Continuity, material_dependencies, ResultRef, BodyExecution and
 atomic registration; extend their contracts only when demonstrated necessary.

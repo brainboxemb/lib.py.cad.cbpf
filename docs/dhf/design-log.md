@@ -1,3 +1,11 @@
+# Step0175 — Shared material transition validation (Candidate)
+
+[Change 0444](changes/0444-shared-material-transitions.md), #947.
+Internal P3 consolidation of bound-command owner observation, managed
+scope and receiver effects. Preserve public behavior, exact diagnostics,
+neutral IR and runtime command schema. Pinned production SCPF 0baee90c
+unchanged; no new parity or capability claim. Qualification pending.
+
 # Step0174 — Shared material authoring and ownership (Accepted)
 
 [Change 0443](changes/0443-shared-material-authoring-ownership.md), #947.
