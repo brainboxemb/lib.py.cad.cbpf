@@ -431,7 +431,7 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(2), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
-    shift = ParameterIR("stock_x_mm", LiteralIR(0), "mm")
+    shift = ParameterIR("stock_x_mm", LiteralIR(1), "mm")
     stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
     stock = ShapeIR(BodyMoveIR(stock, (shift, 0, 0)), name="Stock")
     witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
@@ -441,7 +441,7 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
         "height_mm": 6,
         "section_mm": 2,
         "angle_deg": 0,
-        "stock_x_mm": 0,
+        "stock_x_mm": 1,
         "move_y_mm": 15,
     }
 
@@ -512,7 +512,18 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
+        failed = native_query(
+            backend,
+            "parameters.change",
+            {"name": "section_mm", "expression": 40},
+        )
+        partition_name = dict(features)[partition]
+        assert any(
+            error["feature"] == partition_name and "does not cut" in error["error"]
+            for error in failed["errors"]
+        ), failed
         for key, value in (
+            ("section_mm", 2),
             ("section_mm", -3),
             ("height_mm", 9),
             ("angle_deg", 180),
