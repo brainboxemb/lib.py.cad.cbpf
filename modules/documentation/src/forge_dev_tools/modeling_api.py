@@ -143,6 +143,29 @@ def specification_api_ids(step: Path, operations: list[dict[str, Any]]) -> set[s
     }
 
 
+def _effective_method_members(owner: Any, owners: dict[str, Any]) -> dict[str, Any]:
+    """Include internal-base methods without re-listing public ancestor methods.
+
+    A direct override is a new binding even if a public ancestor has the
+    same name. An inherited implementation is only omitted when that exact
+    implementation is already exposed by a documented public ancestor.
+    """
+    public = {item.canonical_path for item in owners.values()}
+    ancestors = [base for base in owner.mro() if base.canonical_path in public]
+    members = dict(owner.members)
+    for name, member in owner.all_members.items():
+        if name in members or not member.is_function:
+            continue
+        if any(
+            name in base.all_members
+            and base.all_members[name].canonical_path == member.canonical_path
+            for base in ancestors
+        ):
+            continue
+        members[name] = member
+    return members
+
+
 def validate_bindings(
     step: Path, package: Any, operations: list[dict[str, Any]]
 ) -> dict[str, Any]:
@@ -155,10 +178,19 @@ def validate_bindings(
     shape_path = config["shape"]
     owner_paths = [shape_path, *config.get("method_owners", [])]
     owners = {path: package[path.removeprefix(f"{namespace}.")] for path in owner_paths}
+    effective_inventory = config.get("effective_method_inventory", False)
+    method_members = {
+        path: (
+            _effective_method_members(owner, owners)
+            if effective_inventory
+            else owner.members
+        )
+        for path, owner in owners.items()
+    }
     expected = {
         f"{path}.{name}"
-        for path, owner in owners.items()
-        for name, member in owner.members.items()
+        for path, members in method_members.items()
+        for name, member in members.items()
         if member.is_function
         and (
             not name.startswith("_")
@@ -264,7 +296,11 @@ def validate_bindings(
         elif op["form"] == "method" and symbols[0] != f"{owner_path}.{op['name']}":
             raise ValueError(f"Method name mismatch: {op['id']}")
         for symbol in symbols:
-            member = package[symbol.removeprefix(f"{namespace}.")]
+            member = (
+                method_members[owner_path][op["name"]]
+                if effective_inventory and op["form"] == "method"
+                else package[symbol.removeprefix(f"{namespace}.")]
+            )
             if op["form"] == "property":
                 if (
                     symbol != f"{owner_path}.{op['name']}"
@@ -292,7 +328,10 @@ def validate_bindings(
                         symbol,
                         False,
                     )
-                    if str(overload.returns) != op["returns"]:
+                    annotation = str(overload.returns)
+                    if annotation == "Self" and effective_inventory:
+                        annotation = owner_path.rsplit(".", 1)[-1]
+                    if annotation != op["returns"]:
                         raise ValueError(f"Overload return mismatch: {symbol}")
             if op["form"] == "function":
                 if (

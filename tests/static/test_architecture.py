@@ -644,6 +644,7 @@ def test_layer_dependencies() -> None:
         "frontend/features/__init__.py": set(),
         "frontend/transformations/__init__.py": set(),
         "frontend/components/component.py": {
+            "abc",
             "cbpf.frontend.parameters.compensation",
             "cbpf.frontend.components.properties",
             "cbpf.ir.exploded_view",
