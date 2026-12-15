@@ -317,7 +317,11 @@ and a partial-to-exact end-copy transition. Both start and center rows
 must retain the expected cardinality without duplicate ends. Also extend
 the mixed through-all cut witnesses with an initially zero finite
 opposite side, preserving its expression and editing it to a positive
-length and back. These additions are pending execution.
+length and back. Run 49569503938 at 431994d6 passed all 46 direct cases, including all
+four fractional pitch cases and both zero-initial mixed through-all sides.
+Run 49569100977 had failed a fixture assertion after a refactor omitted
+its comparison operand; restoring the saved-reopen equality corrected the
+fixture, not the backend. No geometry assertion was relaxed.
 
 The S177 implementation should keep authored scalar values separate from
 initial evaluated stations. The existing scalar-unit visitor already
@@ -346,3 +350,61 @@ in BooleanIR, the face-attached lowering, and exclusions for datum,
 joint-cut, sheet-metal and taper operations. Do not treat an initially
 zero bound as a fixed zero or expose an unbounded stand-alone body.
 The public mixed-side spelling remains unapproved.
+
+## Follow-up suppression and composition evidence
+
+Run 49569963845 at 6ff6fb08 passed all 48 direct research cases. The
+existing authored-count conditional and paired configuration rules also
+work for count_extent and count_list. The original sketch curve survives
+zero, one and positive counts, the cut is suppressed exactly at zero,
+and changing a distance while suppressed is retained on restoration.
+Both independent plate witnesses, feature identities and reopened rule
+states agree. This is measured feasibility for the existing exclusive
+count-based suppression strategy, not an approved change to its public
+distance restrictions.
+
+Run 49570921184 at 5789fe16 passed all 52 direct research cases. In a
+mixed rectangular grid, both axis orders preserve fixed selected curve
+identity and material volume through independent count and distance
+changes while the selected curve survives. Construction suppression
+stays attached to the observed surviving circle. After the list axis
+collapses to one and grows again, the removed circle is recreated with
+a different identity and its construction suppression is not inherited.
+The applied solid skip behaves differently: its logical pair survives
+shrink/regrowth. Do not merge these two suppression semantics into a
+common persistence promise. Run 49570618171 failed only formatting;
+the formatter correction changed no assertions. Build, verification and
+pages module checks succeeded on the qualified research head.
+
+For initial grid binding, keep the existing projection onto independent
+authored direction vectors. Match projected coordinates to the sorted
+expected axis stations relative to the original, checking each observed
+circle exactly once. Preserve the existing uniform-grid tolerance
+behavior; test distinct near-spaced stations for ambiguity rather than
+accepting the first approximate match. Preserve physical index order,
+the original's logical zero and the backend's original-inclusive skip
+address conversion. Selection remains fixed curve identity, not a
+dynamic set following a newly created endpoint. A two-axis distance
+contract remains a separate future public review.
+
+S176 remains accepted and unchanged. S177's exact public syntax still
+requires approval. These direct research results are not qualification
+of a CBPF implementation.
+
+## Invalid distance boundary evidence
+
+Run 49571586659 at d388fe48 passed all 60 direct research cases (52
+pattern cases and eight extrusion-side cases). Eight additional cases
+verify both SolidCraft pattern commands reject empty spacing lists,
+unused zero gaps at count one, pitch exceeding the full span, and pitch
+exceeding the centered half-span. Each rejection preserves the original
+body or sketch curve, exact geometry and absence of generated copies.
+The earlier run 49571356427 failed only formatting; no assertion change
+was required. Static/backend and affected module checks all passed on
+d388fe48. Backend test time was 37.19 seconds. The subsequent change is
+documentation only.
+
+Keep the S177 pre-mutation checks in the shared initial distance
+calculation rather than relying on SolidCraft rejection. The present
+evidence supports the bounded proposed distance combinations, and
+preserves the separate future rectangular and extrusion contracts.
