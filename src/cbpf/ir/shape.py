@@ -890,7 +890,7 @@ class ScaleIR(AuthoredOriginIR):
                 factor = positive_scalar_dimension(self.factor, "scale factor")
             if isinstance(self.origin, ScalePivot):
                 origin: XYZ | ScalePivot = self.origin
-                _scale_pivot_relative(self.source, origin)
+                _scale_pivot_relative(self.source, self.origin)
             else:
                 if not isinstance(self.origin, tuple) or len(self.origin) != 3:
                     raise _invalid_scale("Expected a literal XYZ or ScalePivot.")
