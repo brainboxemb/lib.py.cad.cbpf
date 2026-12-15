@@ -108,7 +108,9 @@ def test_count_extent_original_only_replay(
             options["extent1"] = parameter
         else:
             options["spacing_list1"] = [
-                parameter, f"2 * {parameter}", f"3 * {parameter}"
+                parameter,
+                f"2 * {parameter}",
+                f"3 * {parameter}",
             ]
         if kind == "body":
             result = query(
