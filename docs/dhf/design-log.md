@@ -1,4 +1,14 @@
-# Step0172 — Independent oriented Split results (Candidate)
+# Step0173 — Material result planning consolidation (Candidate)
+
+[Change 0442](changes/0442-material-result-planning.md), #947.
+Internal P3 consolidation: reuse ResultKey in receiver planning and the
+existing Move lowering, remove the parallel Split-side command path.
+Keep public API, neutral IR, serialization, owner accounting, command wire
+schema and qualified scope unchanged. Pinned production SCPF 0baee90c
+has no Split/Scale API; no public compatibility change. No runtime or
+production change. Candidate qualification pending.
+
+# Step0172 — Independent oriented Split results (Accepted)
 
 [Change 0441](changes/0441-independent-split-roles.md), #1044.
 One shared complete partition, two semantic material roles and bounded
@@ -6,7 +16,9 @@ relative Move. Preserve existing Keep and complete-partition behavior.
 Owner-local producer identity, exact role accounting and existing execution
 ledger; no engine names in neutral intent. Production SCPF 0baee90c has no
 Split API. Additive extension; no runtime or production changes.
-Candidate qualification pending; no public capability claim.
+Full Ready 49524872532 and permanent 49526114308 passed.
+Accepted DEV fea0ca6d, evidence b84d3d4f, exact snapshot d70d8830.
+[S172 review](history/reviews/step0172-independent-split-roles.md).
 
 # Step0171 — Relative Move after oriented retention (Accepted)
 

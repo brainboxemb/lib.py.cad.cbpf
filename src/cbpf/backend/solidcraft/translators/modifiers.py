@@ -218,7 +218,7 @@ def _join_edge_plan(
         if (
             not isinstance(step.command, CombineCommand)
             or step.command.operation != "join"
-            or step.target is None
+            or not isinstance(step.target, int)
             or step.tool is None
         ):
             raise _named_history_error(
@@ -267,7 +267,7 @@ def _operation_source(context: PlanContext, source: int, name: str) -> int:
             and not isinstance(command, FeatureMirrorCommand)
         ):
             break
-        if step.target is None:
+        if not isinstance(step.target, int):
             break
         source = step.target
     if len(matches) != 1:
@@ -315,7 +315,7 @@ def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4
             command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
         ) and (getattr(command, "operation", None) != "cut"):
             raise _named_history_error("Unsupported named material history.")
-        if step.target is None:
+        if not isinstance(step.target, int):
             raise _named_history_error("Missing observed extrusion source.")
         source = step.target
 

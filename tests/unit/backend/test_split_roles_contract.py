@@ -2,6 +2,7 @@
 
 import pytest
 
+import cbpf.backend.solidcraft.translators.shape as shape_translation
 from cbpf.backend.core.execution import ResultRef
 from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.move import MoveCommand
@@ -9,26 +10,55 @@ from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.results import ValidatedTransition, split_role_members
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, ShapeIR, SphereIR
-from cbpf.ir.shape import SplitIR, SplitSideIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyMoveIR, SplitIR, SplitSideIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
 
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-PLAN", id="TEST-SPLIT-ROLE-PLAN")
 @pytest.mark.parametrize("reverse", [False, True])
-def test_one_split_for_two_independent_moves(reverse):
+@pytest.mark.parametrize("symbolic", [False, True])
+def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
     """Given: A complete partition with two independently translated sides.
     When: Plan the model in either role order.
     Then: Emit one partition and bind each exact role once.
     """
+    shared_moves: list[BodyMoveIR] = []
+    lower_transform = shape_translation.plan_transform
+
+    def track_transform(shape, geometry, position, context):
+        if isinstance(geometry, BodyMoveIR):
+            shared_moves.append(geometry)
+        return lower_transform(shape, geometry, position, context)
+
+    monkeypatch.setattr(shape_translation, "plan_transform", track_transform)
     stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
     producer = ShapeIR(SplitIR(stock, Plane.YZ))
-    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE)).translated(15, 0, 0)
-    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE)).translated(-15, 0, 0)
+    distances = (
+        {
+            "positive": ParameterIR("positive_mm", LiteralIR(15), "mm"),
+            "negative": ParameterIR("negative_mm", LiteralIR(-15), "mm"),
+        }
+        if symbolic
+        else {"positive": 15, "negative": -15}
+    )
+    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE)).translated(
+        distances["positive"], 0, 0
+    )
+    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE)).translated(
+        distances["negative"], 0, 0
+    )
     objects = (negative, positive) if reverse else (positive, negative)
     model = ModelIR(objects)
     before = model.to_dict()
     commands, roots = ShapeTranslator().plan_model(model)
+    assert len(shared_moves) == 2
+    assert all(
+        move is obj.geometry
+        for move, obj in zip(shared_moves, model.objects, strict=True)
+    )
     assert roots == (2, 3)
     assert len(commands) == 4
     split = commands[1]
@@ -45,14 +75,34 @@ def test_one_split_for_two_independent_moves(reverse):
     roles = ("negative", "positive") if reverse else ("positive", "negative")
     for step, role in zip(commands[2:], roles, strict=True):
         assert isinstance(step.command, MoveCommand) and step.command.retained_split
-        assert step.target == 1 and step.target_role == role
-        assert step.command.bind(role, None).to_dict() == {
+        assert step.target == ResultRef(1, role)
+        assert step.target_index == 1
+        with pytest.raises(ForgeError, match="execution ledger"):
+            step.bind(["Stock", role])
+        expected = {
             "command": "solid.move",
             "params": {
                 "bodies": [role],
-                "translate": [15 if role == "positive" else -15, 0, 0],
+                "translate": [
+                    f"{role}_mm" if symbolic else (15 if role == "positive" else -15),
+                    0,
+                    0,
+                ],
             },
         }
+        assert step.command.bind(role, None).to_dict() == expected
+        ordinary = (
+            ShapeIR(BoxIR(20, 8, 6)).rotated(0, 0, 10).translated(distances[role], 0, 0)
+        )
+        ordinary_plan, ordinary_roots = ShapeTranslator().plan_model(
+            ModelIR((ordinary,))
+        )
+        assert shared_moves[-1] is ordinary.geometry
+        ordinary_move = ordinary_plan[-1]
+        assert isinstance(ordinary_move.command, MoveCommand)
+        assert not ordinary_move.command.retained_split
+        assert ordinary_move.target == 1 and ordinary_roots == (2,)
+        assert ordinary_move.command.bind(role, None).to_dict() == expected
     with pytest.raises(ForgeError):
         Plan.from_model(model)
     assert model.to_dict() == before
@@ -71,8 +121,8 @@ def test_untouched_sibling_and_ordered_continuation():
     commands, roots = ShapeTranslator().plan_model(ModelIR((positive, moved)))
     assert roots == (ResultRef(1, "positive"), 3)
     assert len(commands) == 4
-    assert commands[2].target == 1 and commands[2].target_role == "negative"
-    assert commands[3].target == 2 and commands[3].target_role is None
+    assert commands[2].target == ResultRef(1, "negative")
+    assert commands[3].target == 2
 
 
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-PLAN", id="TEST-SPLIT-ROLE-PRODUCERS")
@@ -97,7 +147,8 @@ def test_independent_producers_are_not_deduplicated():
     assert [
         i for i, step in enumerate(commands) if isinstance(step.command, SplitCommand)
     ] == [1, 4]
-    assert commands[2].target == 1 and commands[5].target == 4
+    assert commands[2].target == ResultRef(1, "positive")
+    assert commands[5].target == ResultRef(4, "positive")
 
 
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-PLAN", id="TEST-SPLIT-ROLE-EFFECT")

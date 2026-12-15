@@ -49,6 +49,16 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0173] - 2026-12-15
+
+### Internal implementation
+
+- **Changed:** Ordinary and role-selected relative body moves share the
+  same command-planning implementation and exact material-result binding.
+  Existing `Shape.move(...)`, Split side access, Scale and other public
+  modeling behavior are unchanged. No model-source migration is required.
+  The current backend capability limits remain unchanged.
+
 ## [Step 0172] - 2026-12-15
 
 ### Public API and behavior
