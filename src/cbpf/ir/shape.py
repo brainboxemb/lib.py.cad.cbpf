@@ -70,7 +70,7 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
 )
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
-from cbpf.ir.sketch_pattern import grid_origin_index, validate_grid_indices
+from cbpf.ir.sketch_pattern import grid_origin_index, linear_pitch, validate_grid_indices
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
@@ -1311,6 +1311,7 @@ class BodyPatternIR(SourceOperationIR):
     operation_ref: int | None = None
     operation_refs: tuple[int, ...] | None = None
     suppress: tuple[int | tuple[int, int], ...] = ()
+    extent: ScalarValue | None = None
 
     @property
     def has_feature_source(self) -> bool:
@@ -1336,7 +1337,12 @@ class BodyPatternIR(SourceOperationIR):
         if (
             self.kind not in ("linear", "rectangular", "circular", "path")
             or len(self.counts) != axes
-            or len(self.spacing) != (0 if self.kind == "circular" else axes)
+            or len(self.spacing)
+            != (0 if self.kind == "circular" or self.extent is not None else axes)
+            or (
+                self.extent is not None
+                and (self.kind != "linear" or bool(self.suppress))
+            )
             or len(self.alignment) != axes
             or len(self.reversed) != axes
             or any(a not in ("start", "center", "end") for a in self.alignment)
@@ -1368,6 +1374,13 @@ class BodyPatternIR(SourceOperationIR):
                 "INVALID_SHAPE_PATTERN",
                 "Invalid count, pitch or angle.",
                 "model_definition",
+            )
+        if self.kind == "linear":
+            linear_pitch(
+                self.counts[0],
+                self.spacing[0] if self.spacing else None,
+                self.extent,
+                code="INVALID_SHAPE_PATTERN",
             )
         if self.kind == "path":
             path = self.path
@@ -1483,6 +1496,8 @@ class BodyPatternIR(SourceOperationIR):
             ]
         if self.path is not None:
             result["path"] = self.path.to_dict()
+        if self.extent is not None:
+            result["extent"] = dimension_dict(self.extent)
         return result
 
     def suppression_grid(self) -> tuple[tuple[int, int], ...]:

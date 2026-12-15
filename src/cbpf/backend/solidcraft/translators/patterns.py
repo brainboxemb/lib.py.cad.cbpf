@@ -150,9 +150,14 @@ def emit_pattern(
     else:
         params.update(
             count1=native_scalar(geometry.counts[0], ""),
-            spacing1=native_scalar(geometry.spacing[0]),
             dir1=list(geometry.direction),
         )
+        if geometry.extent is None:
+            params["spacing1"] = native_scalar(geometry.spacing[0])
+        else:
+            params.update(
+                distance1="count_extent", extent1=native_scalar(geometry.extent)
+            )
         kind = "rectangular"
         if geometry.kind == "rectangular":
             assert geometry.direction2 is not None

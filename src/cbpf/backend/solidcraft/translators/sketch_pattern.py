@@ -9,6 +9,7 @@ from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
     RectangularPatternIR,
     SketchOperationIR,
+    linear_pitch,
 )
 
 
@@ -21,7 +22,6 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             count = f"if({count}, {count}, 1)"
         params: dict[str, object] = {
             "count": count,
-            "spacing": native_scalar(pattern.spacing),
             "count2": native_scalar(pattern.count2, ""),
             "dir": list(pattern.direction),
             "alignment": native_alignment(pattern.alignment),
@@ -29,20 +29,26 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             "reversed": pattern.reversed,
             "reversed2": pattern.reversed2,
         }
+        if pattern.extent is None:
+            assert pattern.spacing is not None
+            params["spacing"] = native_scalar(pattern.spacing)
+        else:
+            params.update(distance1="count_extent", extent1=native_scalar(pattern.extent))
         if pattern.direction2 is not None:
             params["dir2"] = list(pattern.direction2)
         if pattern.spacing2 is not None:
             params["spacing2"] = native_scalar(pattern.spacing2)
         shape = (int(scalar_value(pattern.count)), int(scalar_value(pattern.count2)))
+        pitch = linear_pitch(
+            pattern.count, pattern.spacing, pattern.extent, code="INVALID_SKETCH_PATTERN"
+        )
         grid = GridBinding(
             shape,
             pattern.direction,
             pattern.direction2,
             (
-                scalar_value(pattern.spacing),
-                scalar_value(
-                    pattern.spacing if pattern.spacing2 is None else pattern.spacing2
-                ),
+                pitch,
+                pitch if pattern.spacing2 is None else scalar_value(pattern.spacing2),
             ),
             pattern.suppress,
         )
