@@ -887,3 +887,174 @@ def test_mixed_rectangular_distances_replay(
             query(backend, "doc.open", {"path": str(path)})
             assert verify(backend, index) == current
             previous = current
+
+
+@pytest.mark.parametrize("mode", ["count_extent", "count_list"])
+def test_nonuniform_auto_suppression_boundary(
+    mode, native_case, native_session, native_query
+):
+    """Given: A count-driven nonuniform row and one exclusive cut.
+    When: Switch the count to zero, edit distance, and restore the row.
+    Then: The exact cut switches while the original curve stays editable.
+    """
+    output, command = native_case(f"auto_suppression_{mode}")
+    path = output / "model.sc"
+    query = native_query
+    initial = (0, 30, 60) if mode == "count_extent" else (0, 10, 30)
+    expanded = (0, 30, 60, 90) if mode == "count_extent" else (0, 15, 45, 60)
+
+    def verify(backend, expected):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Plate", "Witness"}
+        plate, witness = bodies["Plate"], bodies["Witness"]
+        assert plate.closed and witness.closed
+        assert plate.minimum == pytest.approx((-120, -20, -4))
+        assert plate.maximum == pytest.approx((120, 20, 4))
+        assert plate.volume_mm3 == pytest.approx(
+            240 * 40 * 8 - len(expected) * 32 * math.pi
+        )
+        assert witness.minimum == pytest.approx((-1, 99, -1))
+        assert witness.maximum == pytest.approx((1, 101, 1))
+        assert witness.volume_mm3 == pytest.approx(8)
+        faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
+        centers = {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in faces
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2)
+        }
+        assert centers == {(x, 0) for x in expected}
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == name
+        assert row["suppressed"] is (not expected)
+        assert row["error"] is None
+        state = query(backend, "sketch.inspect", {"sketch": sketch})
+        circles = [curve for curve in state["curves"] if curve["type"] == "circle"]
+        assert len(circles) == max(len(expected), 1)
+        assert all(curve["radius"] == pytest.approx(2) for curve in circles)
+        positions = {
+            curve["id"]: tuple(round(v, 6) for v in curve["center_at"])
+            for curve in circles
+        }
+        assert positions[seed] == (0, 0)
+        assert set(positions.values()) == {(x, 0) for x in expected or (0,)}
+        assert not state["failing"]
+        table = query(backend, "config.table", {})
+        assert {rule["id"] for rule in table["rules"]} == {"zero_lt", "zero_ge"}
+        assert all(rule["enabled"] for rule in table["rules"])
+
+    with native_session(output, command, role="build") as backend:
+        plate = ShapeIR(BoxIR(240, 40, 8), name="Plate")
+        witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
+        backend.execute(ModelIR((plate, witness)))
+        for key, value, unit in (("row_count", 3, ""), ("distance_mm", 10, "mm")):
+            query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": value, "unit": unit},
+            )
+        sketch = query(
+            backend,
+            "sketch.create",
+            {
+                "name": "Optional row",
+                "plane": {
+                    "origin": [0, 0, 4],
+                    "x_dir": [1, 0, 0],
+                    "y_dir": [0, 1, 0],
+                },
+            },
+        )["sketch"]
+        (seed,) = query(
+            backend, "sketch.circle.center", {"center": [0, 0], "radius": 2}
+        )["curves"]
+        options = (
+            {"extent1": "6 * distance_mm"}
+            if mode == "count_extent"
+            else {"spacing_list1": ["distance_mm", "2 * distance_mm"]}
+        )
+        query(
+            backend,
+            "sketch.pattern.rectangular",
+            {
+                "entities": [seed],
+                "dir": [1, 0],
+                "distance1": mode,
+                "count": "if(row_count, row_count, 1)",
+                **options,
+            },
+        )
+        query(backend, "sketch.finish", {})
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                "profiles": "all",
+                "through_all": True,
+                "direction": "negative",
+                "operation": "cut",
+                "targets": ["Plate"],
+            },
+        )["feature"]
+        name = query(backend, "timeline.inspect", {"feature": feature})["name"]
+        query(
+            backend,
+            "config.configure",
+            {"params": ["row_count"], "features": [name]},
+        )
+        query(
+            backend,
+            "config.row",
+            {
+                "name": "Default",
+                "values": {"param:row_count": "3", f"suppress:{name}": "false"},
+            },
+        )
+        # The existing automatic cut switch uses the authored count expression.
+        threshold = "if(row_count, row_count, row_count + max(abs(row_count), 1))"
+        rules = [
+            {
+                "id": f"zero_{operator}",
+                "name": f"zero_{operator}",
+                "enabled": True,
+                "condition": {
+                    "type": "parameter",
+                    "parameter": "row_count",
+                    "operator": operator,
+                    "expression": threshold,
+                },
+                "effect": {
+                    "type": "drive_suppression",
+                    "feature": feature,
+                    "value": suppressed,
+                },
+            }
+            for operator, suppressed in (("lt", True), ("ge", False))
+        ]
+        query(backend, "config.rule", {"rules": rules})
+        active = query(backend, "config.activate", {"row": "Default"})
+        assert active["errors"] == [] and active["matches"]
+        verify(backend, initial)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        verify(backend, initial)
+        for key, value, expected in (
+            ("row_count", 0, ()),
+            ("distance_mm", 15, ()),
+            ("row_count", 4, expanded),
+            ("row_count", 1, (0,)),
+            ("row_count", 0, ()),
+            ("distance_mm", 10, ()),
+            ("row_count", 3, initial),
+        ):
+            result = query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert result["errors"] == [], result
+            verify(backend, expected)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            verify(backend, expected)
