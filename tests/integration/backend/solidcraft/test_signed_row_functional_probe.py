@@ -451,3 +451,130 @@ def test_signed_omission_replay(
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             verify(backend, xs, f"{key}={value} reopened")
+
+
+@pytest.mark.parametrize("kind", ["body", "sketch_literal", "sketch_expression"])
+def test_circular_count_one_replay(kind, native_case, native_session, native_query):
+    """Research whether a one-original circular pattern can later grow.
+
+    Given: One body or circle offset from a fixed rotation center.
+    When: Author count one, grow to three, restore one and reopen.
+    Then: The original remains, with exactly the requested generated copies.
+    """
+    output, command = native_case(f"circular_count_one_{kind}")
+    path = output / "model.sc"
+    query = native_query
+
+    def verify(backend, count):
+        expected = []
+        for i in range(count):
+            angle = 2 * math.pi * i / count
+            if kind == "body":
+                expected.append((20 * math.cos(angle), 20 * math.sin(angle)))
+            else:
+                expected.append((20 - 20 * math.cos(angle), -20 * math.sin(angle)))
+        if kind == "body":
+            bodies = backend.measure()
+            assert len(bodies) == count
+            assert all(
+                body.closed and body.volume_mm3 == pytest.approx(24)
+                for body in bodies
+            )
+            observed = {
+                body.name: tuple(
+                    (body.minimum[n] + body.maximum[n]) / 2 for n in (0, 1)
+                )
+                for body in bodies
+            }
+            assert observed["Seed"] == pytest.approx((20, 0), abs=1e-6)
+            assert query(backend, "timeline.inspect", {"feature": feature})[
+                "id"
+            ] == feature
+        else:
+            assert not backend.measure()
+            state = query(backend, "sketch.inspect", {"sketch": sketch})
+            assert not state["failing"]
+            circles = [c for c in state["curves"] if c["type"] == "circle"]
+            assert len(circles) == count
+            assert all(c["radius"] == pytest.approx(2) for c in circles)
+            observed = {c["id"]: tuple(c["center_at"]) for c in circles}
+            assert observed[seed] == pytest.approx((0, 0), abs=1e-6)
+        assert len(observed) == len(expected)
+        for point in expected:
+            assert sum(
+                all(
+                    math.isclose(a, b, abs_tol=1e-6)
+                    for a, b in zip(actual, point, strict=True)
+                )
+                for actual in observed.values()
+            ) == 1
+
+    with native_session(output, command, role="build") as backend:
+        query(
+            backend,
+            "parameters.add",
+            {"name": "count_n", "expression": 1, "unit": ""},
+        )
+        if kind == "body":
+            backend.execute(
+                ModelIR(
+                    (ShapeIR(BoxIR(4, 3, 2), position=(20, 0, 0), name="Seed"),)
+                )
+            )
+            feature = query(
+                backend,
+                "solid.pattern.circular",
+                {
+                    "bodies": ["Seed"],
+                    "count": "count_n",
+                    "axis": {"dir": [0, 0, 1]},
+                    "angle": 360,
+                },
+            )["feature"]
+        else:
+            (sketch,) = backend.execute(
+                ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(4),)),))
+            ).created_sketches
+            (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+            seed = curve["id"]
+            query(backend, "sketch.edit", {"sketch": sketch})
+            pattern = query(
+                backend,
+                "sketch.pattern.circular",
+                {
+                    "sketch": sketch,
+                    "entities": [seed],
+                    "center": [20, 0],
+                    "count": 1 if kind == "sketch_literal" else "count_n",
+                    "angle": 360,
+                },
+            )["pattern"]
+            query(backend, "sketch.finish", {})
+        verify(backend, 1)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        verify(backend, 1)
+        for count in (3, 1, 3):
+            if kind == "sketch_literal":
+                query(backend, "sketch.edit", {"sketch": sketch})
+                result = query(
+                    backend,
+                    "sketch.pattern.circular",
+                    {"sketch": sketch, "pattern": pattern, "count": count},
+                )
+                assert result["pattern"] == pattern
+                query(backend, "sketch.finish", {})
+            else:
+                result = query(
+                    backend,
+                    "parameters.change",
+                    {"name": "count_n", "expression": count},
+                )
+                assert result["errors"] == [], result
+            verify(backend, count)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            verify(backend, count)
