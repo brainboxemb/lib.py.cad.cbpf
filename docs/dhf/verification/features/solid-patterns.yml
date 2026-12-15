@@ -442,3 +442,25 @@ verifications:
     criteria:
       - The public model retains ordinary neutral pattern intent, no explicit applied-feature selection or backend identity.
       - Exact physical centers, volumes and body counts agree through saved count and dimension edits.
+  - id: VER-PAT-LINEAR-EXTENT-IR
+    verifies: [SPEC-SOLPAT-LINEAR-EXTENT, SPEC-SKPAT-LINEAR-EXTENT, BKS-SC-SOLPAT-LINEAR-EXTENT, BKS-SC-SKPAT-LINEAR-EXTENT]
+    owner: unit.legacy
+    method: Author equivalent body, applied cut and sketch rows with literal and symbolic counts and extents.
+    criteria:
+      - Retain authored extent, scalar units and exact original-inclusive count, with no synthesized spacing field in the command.
+      - Invalid quantities and ambiguous distance choices are refused; count one resolves the original without dividing by zero.
+  - id: VER-PAT-LINEAR-EXTENT-REPLAY
+    verifies: [BKS-SC-SOLPAT-LINEAR-EXTENT, BKS-SC-SKPAT-LINEAR-EXTENT]
+    owner: integration.backend.solidcraft
+    method: Build body, sketch and applied cut rows at count one, save, reopen, edit count and extent and restore.
+    criteria:
+      - Start and centered reverse rows have independently expected first-to-last stations, exact source and retained identities.
+      - Count 1 to 4 to 3 to 1 to 4 and extent edits preserve closed body volumes, unaffected witnesses and surviving sketch slot identities.
+      - The existing command uses count_extent with named count and extent, not a frozen spacing.
+  - id: VER-PAT-LINEAR-EXTENT-PROFILE
+    verifies: [BKS-SC-SKPAT-LINEAR-EXTENT, SPEC-PROFSEL-GRID, SPEC-PROFSEL-EDIT]
+    owner: integration.backend.solidcraft
+    method: Select initial profiles of count-one and four-instance extent rows and edit the saved extent.
+    criteria:
+      - The exact selected disk regions retain their logical curve identities and expected bore centers and volume.
+      - A collapsed row resolves the original without introducing a second profile.

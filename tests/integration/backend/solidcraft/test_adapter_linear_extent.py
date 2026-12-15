@@ -5,16 +5,19 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
+from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face
 from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Faces, Plane
 
 
 @pytest.mark.parametrize("kind", ["body", "sketch"])
 @pytest.mark.parametrize("centered", [False, True])
+@pytest.mark.verifies("VER-PAT-LINEAR-EXTENT-REPLAY", id="TEST-PAT-LINEAR-EXTENT-REPLAY")
 def test_adapter_count_extent_original_only_replay(
     kind, centered, native_case, native_session, native_query
 ):
@@ -152,6 +155,7 @@ def test_adapter_count_extent_original_only_replay(
 
 
 @pytest.mark.parametrize("centered", [False, True])
+@pytest.mark.verifies("VER-PAT-LINEAR-EXTENT-REPLAY", id="TEST-PAT-LINEAR-EXTENT-CUT")
 def test_adapter_count_extent_applied_cut_replay(
     centered, native_case, native_session, native_query
 ):
@@ -255,6 +259,84 @@ def test_adapter_count_extent_applied_cut_replay(
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             verify(backend)
+
+
+@pytest.mark.parametrize("count", [1, 4])
+@pytest.mark.verifies(
+    "VER-PAT-LINEAR-EXTENT-PROFILE", id="TEST-PAT-LINEAR-EXTENT-PROFILE"
+)
+def test_adapter_extent_selected_profiles(
+    count, native_case, native_session, native_query
+):
+    """Given: A face-attached extent row with selected initial profiles.
+    When: Save, reopen and edit the extent with a fixed count.
+    Then: Preserve the selected original and third disk, or just the original.
+    """
+    output, command = native_case(f"extent_profiles_{count}")
+    path = output / "model.sc"
+    stock = ShapeIR(BoxIR(240, 40, 8), name="Plate")
+    length = ParameterIR("extent_mm", LiteralIR(90), "mm")
+    pattern = RectangularPatternIR(
+        PatternSourceIR(0),
+        count,
+        None,
+        1,
+        None,
+        (1, 0),
+        None,
+        "start",
+        "start",
+        False,
+        False,
+        extent=length,
+    )
+    sketch = SketchIR(
+        "Selected row", Face(stock, Faces.TOP), (Circle2DIR(4),), patterns=(pattern,)
+    )
+    indices = ((0, 0),) if count == 1 else ((0, 0), (2, 0))
+    cut = ShapeIR(
+        ExtrudeIR(
+            sketch,
+            None,
+            through_all=True,
+            profiles=PatternProfileSelectionIR(0, indices),
+        )
+    )
+    model = ModelIR((ShapeIR(BooleanIR(stock, cut, "cut")),))
+
+    def verify(backend, extent):
+        (body,) = backend.measure()
+        assert body.name == "Plate" and body.closed
+        assert body.volume_mm3 == pytest.approx(
+            240 * 40 * 8 - len(indices) * 32 * math.pi
+        )
+        faces = native_query(backend, "model.faces", {"body": "Plate"})["faces"]
+        centers = {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in faces
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2)
+        }
+        assert centers == (
+            {(0, 0)} if count == 1 else {(0, 0), (round(2 * extent / 3, 6), 0)}
+        )
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        verify(backend, 90)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        verify(backend, 90)
+        for extent in (60, 90):
+            edited = native_query(
+                backend,
+                "parameters.change",
+                {"name": "extent_mm", "expression": extent},
+            )
+            assert edited["errors"] == []
+            verify(backend, extent)
 
 
 def _verify_wire(backend, kind):

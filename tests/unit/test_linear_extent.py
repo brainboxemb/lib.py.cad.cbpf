@@ -10,6 +10,7 @@ from cbpf.ir.model import ModelIR
 
 @pytest.mark.parametrize("count", [1, 4])
 @pytest.mark.parametrize("symbolic", [False, True])
+@pytest.mark.verifies("VER-PAT-LINEAR-EXTENT-IR", id="TEST-PAT-LINEAR-EXTENT-IR")
 def test_shared_linear_extent_contract(count, symbolic):
     """Given: A body, an applied cut and a sketch row.
     When: Author the same count and extent on each source.
@@ -69,6 +70,7 @@ def test_shared_linear_extent_contract(count, symbolic):
         {"spacing": 30, "extent": 90},
     ],
 )
+@pytest.mark.verifies("VER-PAT-LINEAR-EXTENT-IR", id="TEST-PAT-LINEAR-EXTENT-INVALID")
 def test_distance_exclusivity_and_validation(arguments):
     """Given: Missing, conflicting or invalid distance input.
     When: Author a body or sketch row.
@@ -96,6 +98,7 @@ def test_extent_does_not_change_count_validation(count):
             sketch.linear_pattern(seed, count=count, extent=90)
 
 
+@pytest.mark.verifies("VER-PAT-LINEAR-EXTENT-IR", id="TEST-PAT-LINEAR-EXTENT-GRID")
 def test_extent_grid_collapsed_axes():
     """Given: A count-one row and a four-instance row.
     When: Resolve actual circle positions into initial indices.
