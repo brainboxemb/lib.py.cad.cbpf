@@ -580,3 +580,106 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("side", [-1, 1])
+def test_cut_exact_oriented_convex_side(side, native_case, native_session, native_query):
+    """Given: A complete Box partition and an independent cutting tool.
+    When: Cut one exact oriented side and edit stock, plane and cutter.
+    Then: Preserve the sibling, consumed tool, exact material and feature history.
+    """
+    output, command = native_case(f"split_oriented_cut_{side}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    section = ParameterIR("section_mm", LiteralIR(2), "mm")
+    angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
+    tool_x = ParameterIR("tool_x_mm", LiteralIR(6 * side), "mm")
+    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    tool = ShapeIR(BoxIR(4, 2, 12), anchor="bottom", name="Cutter")
+    tool = ShapeIR(BodyMoveIR(tool, (tool_x, 0, 0)), name="Cutter")
+    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    model = ModelIR((witness, ShapeIR(SplitIR(stock, plane)), tool))
+    values = {"height_mm": 6, "section_mm": 2, "angle_deg": 0, "tool_x_mm": 6 * side}
+
+    def verify(backend):
+        h, x, angle, tx = (
+            values[key]
+            for key in ("height_mm", "section_mm", "angle_deg", "tool_x_mm")
+        )
+        positive, negative = ((x, 10), (-10, x)) if angle == 0 else ((-10, x), (x, 10))
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", created, "Sentinel"}
+        for identity, bounds in (("Stock", positive), (created, negative)):
+            lo, hi = bounds
+            removed = 0
+            if identity == selected:
+                overlap = max(0, min(hi, tx + 2) - max(lo, tx - 2))
+                removed = 2 * h * overlap
+            body = measured[identity]
+            assert body.closed
+            assert body.minimum == pytest.approx((lo, -4, 0), abs=1e-5)
+            assert body.maximum == pytest.approx((hi, 4, h), abs=1e-5)
+            assert body.volume_mm3 == pytest.approx((hi - lo) * 8 * h - removed)
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+        for feature, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": feature})
+            assert row["id"] == feature and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (created,) = set(result.created_bodies) - {"Stock", "Cutter", "Sentinel"}
+        selected = "Stock" if side > 0 else created
+        reply = native_query(
+            backend,
+            "solid.combine",
+            {
+                "operation": "cut",
+                "target": selected,
+                "tools": ["Cutter"],
+                "keep_tools": False,
+            },
+        )
+        assert reply["removed_bodies"] == ["Cutter"]
+        assert reply["changed_bodies"] == [selected]
+        assert not reply["created_bodies"]
+        cut = reply["feature"]
+        assert type(cut) is int and cut not in result.created_features
+        features = [
+            (
+                feature,
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"],
+            )
+            for feature in (*result.created_features, cut)
+        ]
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("section_mm", -3),
+            ("height_mm", 9),
+            ("angle_deg", 180),
+            ("tool_x_mm", -6 * side),
+            ("section_mm", 4),
+            ("angle_deg", 0),
+            ("tool_x_mm", 6 * side),
+            ("height_mm", 6),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
