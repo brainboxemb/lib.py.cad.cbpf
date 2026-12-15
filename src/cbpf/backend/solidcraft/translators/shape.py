@@ -3,7 +3,12 @@
 from dataclasses import dataclass, field, fields, is_dataclass, replace
 from typing import Any
 
-from cbpf.backend.core.execution import ResultKey, ResultRef
+from cbpf.backend.core.execution import (
+    ResultKey,
+    ResultRef,
+    result_keys_overlap,
+    result_producer,
+)
 from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
@@ -216,6 +221,10 @@ class ShapeTranslator:
         retained_history: set[int] = set()
         for index, step in enumerate(commands):
             target_index = step.target_index
+            if isinstance(step.tool, ResultRef) or any(
+                isinstance(key, ResultRef) for key in step.fixed_targets
+            ):
+                raise _copy_error("Complete Split material results are terminal.")
             if (
                 step.extrusion is not None
                 and step.extrusion.independent_text
@@ -319,11 +328,7 @@ class ShapeTranslator:
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
-                source = commands[
-                    dependency.producer
-                    if isinstance(dependency, ResultRef)
-                    else dependency
-                ]
+                source = commands[result_producer(dependency)]
                 if dependency in scale_history and (
                     step.target != dependency or index not in scale_history
                 ):
@@ -1233,7 +1238,7 @@ def _validate_sheet_plan(
         target = step.target_index
         if step.sheet is not None:
             valid = target is None and step.tool is None
-        elif target in known or step.tool in known:
+        elif target in known or step.tool_index in known:
             rigid = isinstance(command, (MoveCommand, RotateCommand))
             valid = (
                 target in live
@@ -1381,17 +1386,13 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
 
 
 def _available(key: ResultKey, commands: list[PlannedCommand]) -> bool:
-    index = key.producer if isinstance(key, ResultRef) else key
+    index = result_producer(key)
     return not any(
-        step.tool == index
-        or index in step.fixed_targets
+        (step.tool is not None and result_keys_overlap(key, step.tool))
+        or any(result_keys_overlap(key, target) for target in step.fixed_targets)
         or (
-            step.target_index == index
-            and (
-                not isinstance(key, ResultRef)
-                or not isinstance(step.target, ResultRef)
-                or step.target == key
-            )
+            step.target is not None
+            and result_keys_overlap(key, step.target)
             and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
         )
         for step in commands[index + 1 :]

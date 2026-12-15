@@ -5,9 +5,11 @@ import pytest
 import cbpf.backend.solidcraft.translators.shape as shape_translation
 from cbpf.backend.core.execution import BodyExecution, ResultRef
 from cbpf.backend.mitcad.plan import Plan
+from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.results import ValidatedTransition, split_role_members
+from cbpf.backend.solidcraft.translators.plan import PlannedCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, ShapeIR, SphereIR
 from cbpf.ir.component import material_ownership
@@ -211,3 +213,39 @@ def test_role_transition_and_scope_refusals():
     )
     with pytest.raises(ForgeError, match="Box and relative Move"):
         ShapeTranslator().plan_model(model)
+
+
+def test_exact_operand_keys_do_not_flatten_roles():
+    """Given: An isolated plan binding and disjoint roles of one operation.
+    When: Resolve target and tool against the same material ledger.
+    Then: Keep both exact keys; the list helper cannot substitute producer names.
+
+    This tests internal binding, not eligibility for a public Split continuation.
+    """
+    execution: BodyExecution[str, int] = BodyExecution()
+    execution.record(("Stock",))
+    execution.record_roles(
+        (("positive", ("A",)), ("negative", ("B",))),
+        consumed=("Stock",),
+    )
+    target = ResultRef(1, "positive")
+    tool = ResultRef(1, "negative")
+    step = PlannedCommand(CombineCommand("cut"), target, tool)
+    assert step.target_index == step.tool_index == 1
+    with pytest.raises(ForgeError, match="execution ledger"):
+        step.bind(["Stock", "A"])
+    bound, receiver, operand = step.bind_material(
+        execution.operand, execution.operands, execution.fixed_operands
+    )
+    assert (receiver, operand) == ("A", "B")
+    assert bound == step.command.bind("A", "B")
+    # Consuming one exact role does not make the sibling unavailable.
+    steps = [
+        PlannedCommand(MoveCommand((1, 0, 0), None)),
+        PlannedCommand(SplitCommand(Plane.YZ), 0),
+        PlannedCommand(MoveCommand((1, 0, 0), None), target),
+    ]
+    assert not shape_translation._available(target, steps)
+    assert shape_translation._available(tool, steps)
+    assert not shape_translation._available(1, steps)
+    assert execution.final((target, tool)) == ("A", "B")

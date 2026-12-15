@@ -37,9 +37,15 @@ BodyExecution ledger, keeping scalar target/tool, complete-set and
 fixed-participant demand distinct. Legacy list binding remains a narrow
 test/plan inspection helper and must reject roles and complete sets.
 No fabricated ledger, new result registry or exposed role-valued tools
-or fixed targets. Keep metadata producer indices separate from exact
-material identity. Record any remaining asymmetric producer-index
-constraints explicitly rather than claiming R2 fully closed.
+or fixed targets. Internally, all planned material operands and fixed
+ledger selections use ResultKey; share producer-index and overlap
+semantics. The adapter explicitly preserves the existing role-valued
+tool/fixed participant refusal during planning, separately from
+binding. Test exact sibling-role independence and stale/aggregate
+refusal in isolated ledger and plan binding tests; these do not
+qualify a new public geometry composition. Keep metadata producer
+indices separate from exact material identity. Record any remaining
+constraints rather than claiming general role composition.
 
 ## Before/after path and acceptance
 

@@ -32,6 +32,25 @@ class ResultRef:
 ResultKey = int | ResultRef
 
 
+def valid_result_key(key: object) -> bool:
+    """Recognize an exact producer or output-role key, not a boolean index."""
+    return isinstance(key, ResultRef) or (type(key) is int and key >= 0)
+
+
+def result_producer(key: ResultKey) -> int:
+    """Read the operation index for metadata, without changing material identity."""
+    return key.producer if isinstance(key, ResultRef) else key
+
+
+def result_keys_overlap(first: ResultKey, second: ResultKey) -> bool:
+    """An aggregate overlaps its roles; two exact roles overlap only if equal."""
+    return result_producer(first) == result_producer(second) and (
+        not isinstance(first, ResultRef)
+        or not isinstance(second, ResultRef)
+        or first == second
+    )
+
+
 class BodyExecution(Generic[BodyHandle, FeatureHandle]):
     """Track ordered observed body results within one execution owner."""
 
@@ -70,7 +89,7 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
             )
         return identities
 
-    def fixed_operands(self, indices: tuple[int, ...]) -> tuple[BodyHandle, ...]:
+    def fixed_operands(self, indices: tuple[ResultKey, ...]) -> tuple[BodyHandle, ...]:
         """Resolve distinct current scalar results in authored order.
 
         The planner owns eligibility for fixed membership across saved edits.
@@ -78,7 +97,7 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
         """
         if (
             len(indices) < 2
-            or any(type(index) is not int for index in indices)
+            or any(not valid_result_key(index) for index in indices)
             or len(set(indices)) != len(indices)
         ):
             raise _invalid("Expected distinct fixed operand results.")
@@ -159,7 +178,9 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
         self, key: ResultKey, *, aggregate: bool
     ) -> tuple[BodyHandle, ...] | None:
         """Resolve current material without treating an aggregate as scalar."""
-        index = key.producer if isinstance(key, ResultRef) else key
+        if not valid_result_key(key):
+            raise _invalid("Missing earlier operation result.")
+        index = result_producer(key)
         if not 0 <= index < len(self._results):
             raise _invalid("Missing earlier operation result.")
         groups = self._results[index]
