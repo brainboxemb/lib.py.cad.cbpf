@@ -2534,3 +2534,58 @@ kernel shell counts (BodyFigures.kernel.shells). Classification of
 world-space points can provide an independent material-membership
 check inside each expected piece and outside the intervening gap.
 Neither a handle count nor total volume alone establishes connectivity.
+
+
+### Proposed retained-side Move slice (not a product change)
+
+The measured retained-side continuation supports a narrower first
+composition than independent side access. Preserve the existing
+`Shape.split(plane, keep=Keep.POSITIVE).move(x=..., y=..., z=...)`
+syntax and its negative counterpart. No new public selector or method
+is needed. Proposed first scope is an exclusive unannotated Box and
+existing relative Move history, one oriented retention and an ordered
+relative Move chain. Keep.BOTH remains terminal; other downstream
+operations and geometric references remain refused. Retain the
+current engine-independent partition boundary.
+
+Review of the merged S170 source (678f8e04, permanent acceptance
+pending) identifies the following implementation requirements:
+
+- Shape.move currently uses _require_scalar_result with the Scale
+  exception only. A narrow retained-Move eligibility decision must
+  preserve all other scalar-result refusals, including after Move.
+- ShapeIR.translated rejects every SplitIR, and BodyMoveIR's literal
+  composite-source validation excludes SplitIR. Introduce a neutral
+  distinction between a retained-side chain and a complete partition.
+  Both literal and symbolic nonzero translations must use BodyMoveIR,
+  not change the partition plane or initial source placement.
+- A downstream BodyMoveIR may conceal a SplitIR from immediate-type
+  guards. Audit references, material/appearance, copy, Boolean,
+  configuration, pattern, absolute positioning, rotation and Scale
+  in both frontend and direct IR. A Move-only exception must not
+  turn the whole retained history into an unrestricted scalar root.
+- SolidCraft plan_transform already lowers BodyMoveIR by realizing the
+  previous source and emitting one managed MoveCommand. No new command
+  or second body registry is needed. ShapeTranslator.plan_model
+  currently requires every SplitCommand to be a final root and rejects
+  every terminal_split dependency. Change these decisions together
+  for the exact bounded Move chain only; do not make all Split results
+  scalar on account of observed cardinality. Keep complete source
+  ownership and exact post-removal result commitment.
+- The executor already checks retained identity and owner membership.
+  Reuse its final one-handle result as the input to the existing
+  Move execution validation. The historical Split/Remove feature
+  identities are evidence, not live operands. Rotation about an
+  authored origin is a distinct unresolved contract.
+
+Proposed acceptance includes direct neutral and public source
+equivalence, symbolic and literal displacement, repeated moves and
+zero-offset behavior, atomic stale-source and unsupported-operation
+refusals before CAD execution, preserved complete/concave Split,
+and a measured independent geometry oracle with both retained sides,
+orientation reversal, source/plane/move edits, invalid-plane recovery,
+saved reopening, exact owner membership and unaffected sentinel.
+Root cases have direct-engine evidence; qualify definition-local
+cases independently before claiming them. The broader approved
+parts.positive/negative target remains a separate ownership design
+problem. No step number or implementation is allocated by this note.
