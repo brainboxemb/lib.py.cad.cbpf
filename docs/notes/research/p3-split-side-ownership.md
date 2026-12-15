@@ -104,3 +104,73 @@ corresponding general behavior is independently measured. Scale's
 stable scalar fixed-pivot implementation does not need to be coupled
 to an unproven dynamic side-selector design, but no dependent product
 change begins before the S165 permanent/archive boundary.
+
+## Bounded retention checkpoint (2026-12-15, accepted S168)
+
+The existing approved target remains unchanged. This is design preparation,
+not approval to begin a dependent product milestone before S169 acceptance.
+
+The measured #1050 run 49347677027 passed ten research cases. The four
+convex cases establish both retained sides with either plane-normal sign,
+through position and height edits. The four concave cases establish a
+counterexample, not general retention: at section x=8 mm and height=6 mm
+the intended negative half-space has 504 mm³ but fixed removal leaves
+792 mm³, including an unwanted 288 mm³ arm. The complementary direction
+works only while the discarded half-space remains scalar. Preserve these
+assertions and distinguish them from the two unrelated CNC cases.
+
+Reconfirmed against pinned SolidCraft 0.61.0 revision
+4779e45a4dc7e81bded1b43a708281fc55cd3988: eval.rs 34134–34204 forms
+positive then negative half-spaces, refuses a non-cutting plane, and
+appends further disconnected pieces after the first piece of each side.
+eval.rs 30274–30314 preserves the original body name on the first piece.
+features_more.rs 961–972 accepts only a fixed body list for solid.remove.
+The existing complete partition remains valid for concave stock; its
+result order does not establish a general side-membership selector.
+
+Research #1074 adds the independent missing convex cases: retain either
+side while an editable construction-plane angle crosses 90, 180 and 270
+degrees, edit offset/height, recover a non-cutting plane and reopen.
+The initial owner and feature identities remain part of the oracle.
+These new cases are pending measured results; do not infer them from
+the axis-aligned replay.
+
+### Proposed first implementation boundary
+
+Separate terminal retention from downstream side references. A bounded
+implementation of the approved keep argument can initially accept an
+exclusive provably convex Box history only. Both sides remain the
+unchanged default behavior, including the existing concave cases.
+The one-side result stays terminal until a distinct downstream contract
+is verified. Reject unsupported histories before executing geometry.
+Do not infer eligibility from an observed initial two-piece result.
+
+For the bounded two-piece case, one authored split with retention
+may realize two managed SolidCraft features. The adapter must account
+for both features and validate the intermediate split and final removal
+against the exact owner inventory. The original source is positive,
+the unique newly created result is negative; use only the actual
+validated identities, not generated name suffixes. The fixed discard
+member is valid only within the proven convex scope and while the
+split intersects the solid. Saved invalid plane edits must report the
+failure, and restoration must retain the intended side and features.
+
+Reuse the current BodyExecution ledger: one terminal retained result
+consumes the original source. Avoid registering both intermediate pieces
+and a final result as overlapping live owners. A possible bounded
+lowering is a compound adapter step which validates both operations and
+commits only the final transition, retaining both physical feature IDs
+in execution evidence. Review failure handling for a partially executed
+backend session; do not claim CAD transaction rollback unless proved.
+Alternatively an explicit plan consuming the complete intermediate
+result may transfer its surviving member atomically. Do not select one
+member through the generic scalar operand function. The implementation
+choice needs review against existing SolidExecutor and result validation;
+general producer/role selection remains a separate architecture change.
+
+Next proof after root angle replay: definition-local retention before
+occurrence placement, duplicate authored body labels and saved pose
+edits. Include invalid plane recovery, independent owner inventory and
+both feature identities. No arbitrary curved, concave or dynamically
+changing discard membership support is inferred. No product source
+or runtime has changed in this research branch.
