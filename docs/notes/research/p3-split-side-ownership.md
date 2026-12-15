@@ -452,3 +452,48 @@ factor and recovery, and saved reopening. This expands the direct
 command feasibility evidence but does not expand the S171 public
 contract. No general dynamic membership, associative pivot after
 partition, or arbitrary post-partition operation is established.
+
+
+### Concrete planner integration boundary after S171
+
+Review of merged S171 source 39aca410 confirms that the adapter already
+has distinct material-demand and feature-index paths. PlannedCommand's
+target/tool and final root references are currently integers, while
+operation_sources, projection_sources, named feature spans, configuration
+bindings and complete-set Pattern feature sources address operations.
+A later role-aware planner must not replace every integer index with a
+material key: only an actual material operand or final root requires the
+producer/role reference. Keep feature indices as command indices and
+keep the fixed-participant and projection paths outside the first
+Move-only role implementation.
+
+SolidExecutor creates a separate BodyExecution for each local solid plan,
+binds scalar operands through operand(), and commits only after command
+response, owner and topology checks. Reuse that execution scope. On a
+role-demanded stable convex Split, record its two validated disjoint
+outputs once instead of recording a terminal aggregate and duplicating
+or moving a selected handle into a fake operation. For ordinary BOTH
+with no side consumers, retain its existing unrestricted terminal
+partition path, including changing concave cardinality. The exact
+two-result restriction belongs only to the qualified role-aware plan.
+
+The S171 retained Move metadata already requests pre/post owner
+observations, exact target transition validation and a managed feature
+identity. A role-bound relative Move needs the same behavioral guarantees,
+including initially-zero parameter expressions, rather than a second
+Move command or different wire payload. Review a common, strictly
+scoped managed-Move validation contract before changing that metadata.
+For this first role scope, reject role-bound topology references and all
+other consumers before any CAD commands. Do not infer named-feature
+binding from the list of physical feature IDs: the existing named
+feature ledger and the chronological created_features list have
+different responsibilities.
+
+Acceptance must cover two independently authored but geometrically
+identical partitions in one owner, one split command per producer,
+independent side operations in either order, exact preservation of
+unconsumed siblings, no duplicate ancestor execution, stale or
+overlapping roots, cross-owner rejection, and untouched ordinary
+BOTH behavior. Use the existing exact-head and permanent qualification
+gates. No product implementation is begun while S171 acceptance is
+pending.
