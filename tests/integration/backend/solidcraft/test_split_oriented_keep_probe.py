@@ -154,14 +154,15 @@ def test_retain_oriented_convex_side(
 
 
 @pytest.mark.parametrize("side", [-1, 1])
+@pytest.mark.parametrize("moved", [False, True])
 def test_retain_convex_side_in_shared_definition(
-    side, native_case, native_session, native_query
+    side, moved, native_case, native_session, native_query
 ):
     """Given: A partitioned component and a root with the same authored label.
-    When: Retain a side before linking and placing two occurrences.
+    When: Retain and optionally move a side before linking and placing occurrences.
     Then: Preserve the shared material, occurrence poses and unrelated root.
     """
-    output, command = native_case(f"split_linked_keep_{side}")
+    output, command = native_case(f"split_linked_keep_{side}_{moved}")
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(7), "mm")
@@ -175,6 +176,9 @@ def test_retain_convex_side_in_shared_definition(
     model = ModelIR((witness, part))
     values = {"height_mm": 6, "section_mm": 7, "angle_deg": 0, "pose_mm": 100}
 
+    if moved:
+        values["move_y_mm"] = 15
+
     def verify(backend):
         h, x, angle, pose = (
             values[key] for key in ("height_mm", "section_mm", "angle_deg", "pose_mm")
@@ -182,10 +186,11 @@ def test_retain_convex_side_in_shared_definition(
         sign = 1 if angle == 0 else -1
         lo, hi = (0, x) if side * sign < 0 else (x, 20)
         volume = 8 * (hi - lo) * h
+        dy = values.get("move_y_mm", 0)
         expected = [
             ((49, -1, 0), (51, 1, 2), 8),
-            ((pose - 4, 10 + lo, 0), (pose + 4, 10 + hi, h), volume),
-            ((196, 20 - hi, 0), (204, 20 - lo, h), volume),
+            ((pose - dy - 4, 10 + lo, 0), (pose - dy + 4, 10 + hi, h), volume),
+            ((196 + dy, 20 - hi, 0), (204 + dy, 20 - lo, h), volume),
         ]
         measured = sorted(backend.measure(), key=lambda item: item.minimum)
         assert len(measured) == len(expected)
@@ -209,7 +214,7 @@ def test_retain_convex_side_in_shared_definition(
             (pose, 10, 0)
         )
         assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
-        for identity, name in ((partition, partition_name), (removal, removal_name)):
+        for identity, name in features:
             row = native_query(backend, "timeline.inspect", {"feature": identity})
             assert row["id"] == identity and row["name"] == name
 
@@ -243,6 +248,26 @@ def test_retain_convex_side_in_shared_definition(
         removal_name = native_query(backend, "timeline.inspect", {"feature": removal})[
             "name"
         ]
+        features = [(partition, partition_name), (removal, removal_name)]
+        if moved:
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": "move_y_mm", "expression": 15, "unit": "mm"},
+            )
+            reply = native_query(
+                backend,
+                "solid.move",
+                {"bodies": [kept], "translate": [0, "move_y_mm", 0]},
+            )
+            assert reply["changed_bodies"] == [kept]
+            assert not reply["created_bodies"] and not reply["removed_bodies"]
+            identity = reply["feature"]
+            assert type(identity) is int and identity not in {partition, removal}
+            name = native_query(backend, "timeline.inspect", {"feature": identity})[
+                "name"
+            ]
+            features.append((identity, name))
         active = native_query(backend, "component.activate", {"component": 0})
         assert active["active"] == 0
         native_query(
@@ -291,7 +316,7 @@ def test_retain_convex_side_in_shared_definition(
             error["feature"] == partition_name and "does not cut" in error["error"]
             for error in failed["errors"]
         ), failed
-        for key, value in (
+        edits = [
             ("section_mm", 13),
             ("height_mm", 9),
             ("pose_mm", 110),
@@ -300,7 +325,10 @@ def test_retain_convex_side_in_shared_definition(
             ("height_mm", 6),
             ("angle_deg", 0),
             ("pose_mm", 100),
-        ):
+        ]
+        if moved:
+            edits.extend((("move_y_mm", -20), ("move_y_mm", 5)))
+        for key, value in edits:
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )

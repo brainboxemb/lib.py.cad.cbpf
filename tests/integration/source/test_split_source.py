@@ -6,6 +6,7 @@ from cbpf.forge import Forge
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.shape import ShapeIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Keep
 
 SOURCE = """\
 from cbpf import Anchor, Box, Parameter, Plane
@@ -79,3 +80,33 @@ def test_rejected_partition_does_not_leak_roots():
     result = forge.load_model("from cbpf import Box\nmodel = Box(2, 3, 4)\n")
     assert len(result.objects) == 1
     assert not result.parameters
+
+
+@pytest.mark.parametrize("keep", list(Keep))
+@pytest.mark.verifies("VER-SHAPE-SPLIT-RETENTION-SOURCE", id="TEST-KEEP-SOURCE")
+def test_retention_file_and_memory(tmp_path, keep):
+    """Given: A public split with editable stock and plane.
+    When: Compile equivalent memory and file sources for each mode.
+    Then: Preserve the mode, exact source and independent parameter roles.
+    """
+    source = SOURCE.replace("Box, Parameter", "Box, Keep, Parameter").replace(
+        "move(x=section))", f"move(x=section), keep=Keep.{keep.name})"
+    )
+    path = tmp_path / "retention.py"
+    path.write_text(source, encoding="utf-8")
+    forge = Forge()
+    model = forge.load_model(source)
+    assert forge.load_file_model(path).to_dict() == model.to_dict()
+    partition, witness = model.objects
+    assert isinstance(partition, ShapeIR)
+    assert isinstance(partition.geometry, SplitIR)
+    assert partition.geometry.keep is keep
+    assert isinstance(witness, ShapeIR) and witness.name == "Sentinel"
+    assert {p.name: p.unit for p in model.parameters} == {
+        "section_mm": "mm",
+        "height_mm": "mm",
+    }
+    expected = forge.load_model(SOURCE).to_dict()
+    if keep is not Keep.BOTH:
+        expected["objects"][0]["geometry"]["keep"] = keep.value
+    assert model.to_dict() == expected

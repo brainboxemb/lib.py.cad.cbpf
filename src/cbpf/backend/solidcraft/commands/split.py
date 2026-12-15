@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 from cbpf.backend.solidcraft.commands.command import BodyCommand
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Keep, Plane
 from cbpf.shared.geometry.plane import standard_frame
 
 
@@ -14,6 +14,7 @@ class SplitCommand(BodyCommand):
 
     plane: Plane | ConstructionPlaneIR | int
     body_name: str | None = None
+    keep: Keep = Keep.BOTH
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind exactly one live source and no tool."""
