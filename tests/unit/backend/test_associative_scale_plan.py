@@ -21,9 +21,7 @@ from cbpf.shared.geometry.scale_pivot import ScalePivot
 def test_associative_scale_plan(vertex):
     """Keep the original receiver and require the complete vertex wire binding."""
     source = ShapeIR(BoxIR(6, 4, 8), name="Stock")
-    pivot = (
-        ScalePivot.vertex(Anchor.BACK_TOP_RIGHT) if vertex else ScalePivot.center()
-    )
+    pivot = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT) if vertex else ScalePivot.center()
     result = ShapeIR(ScaleIR(source, 1, pivot), name="Stock")
     commands, roots = ShapeTranslator().plan_model(ModelIR((result,)))
     assert roots == (1,)
@@ -62,9 +60,7 @@ def test_scale_vertex_binding():
     """Use only the exact receiver's three incident edges."""
     names = scale_vertex_edges(_edges(), "Stock", (0, 0, 0))
     assert names == ("X", "Y", "Z")
-    command = ScaleCommand(
-        2, (0, 0, 0), False, "Stock", "vertex", names
-    )
+    command = ScaleCommand(2, (0, 0, 0), False, "Stock", "vertex", names)
     assert command.to_dict()["params"] == {
         "bodies": ["Stock"],
         "factor": 2,
@@ -72,7 +68,9 @@ def test_scale_vertex_binding():
     }
 
 
-@pytest.mark.parametrize("failure", ["owner", "missing", "duplicate", "nan", "ambiguous"])
+@pytest.mark.parametrize(
+    "failure", ["owner", "missing", "duplicate", "nan", "ambiguous"]
+)
 @pytest.mark.verifies(
     "VER-SC-SHAPE-ASSOCIATIVE-SCALE-PLAN", id="TEST-ASSOCIATIVE-SCALE-EDGE-REFUSAL"
 )
