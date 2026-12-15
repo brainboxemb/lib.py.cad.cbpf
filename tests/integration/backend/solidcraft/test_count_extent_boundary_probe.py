@@ -149,13 +149,16 @@ def test_count_extent_original_only_replay(
     ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         assert verify(backend) == previous
-        for name, value in (
+        edits = [
             ("copies_count", 4),
             (parameter, 90 if mode == "count_extent" else 15),
             ("copies_count", 3),
             ("copies_count", 1),
             ("copies_count", 4),
-        ):
+        ]
+        if mode == "count_list":
+            edits.extend([("copies_count", 8), ("copies_count", 5)])
+        for name, value in edits:
             result = query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
@@ -177,28 +180,31 @@ def test_count_extent_original_only_replay(
 
 
 @pytest.mark.parametrize("centered", [False, True])
+@pytest.mark.parametrize("mode", ["count_extent", "count_list"])
 def test_count_extent_applied_cut_replay(
-    centered, native_case, native_session, native_query
+    centered, mode, native_case, native_session, native_query
 ):
     """Given: A plate with one applied bore and editable count and extent.
     When: Repeat the exact observed cut through growth, shrink and reopening.
     Then: Preserve the receiver, source feature and independent hole positions.
     """
-    output, command = native_case(f"count_extent_applied_{centered}")
+    output, command = native_case(f"{mode}_applied_{centered}")
     path = output / "model.sc"
     query = native_query
-    plate = ShapeIR(BoxIR(240, 40, 8), name="Plate")
+    width = 240 if mode == "count_extent" else 480
+    plate = ShapeIR(BoxIR(width, 40, 8), name="Plate")
     witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
-    count, extent = 1, 60
+    count, distance = 1, 60 if mode == "count_extent" else 10
+    parameter = "extent_mm" if mode == "count_extent" else "gap_mm"
 
     def verify(backend):
         bodies = {body.name: body for body in backend.measure()}
         assert set(bodies) == {"Plate", "Witness"}
         body, sentinel = bodies["Plate"], bodies["Witness"]
         assert body.closed and sentinel.closed
-        assert body.minimum == pytest.approx((-120, -20, -4))
-        assert body.maximum == pytest.approx((120, 20, 4))
-        assert body.volume_mm3 == pytest.approx(240 * 40 * 8 - count * 32 * math.pi)
+        assert body.minimum == pytest.approx((-width / 2, -20, -4))
+        assert body.maximum == pytest.approx((width / 2, 20, 4))
+        assert body.volume_mm3 == pytest.approx(width * 40 * 8 - count * 32 * math.pi)
         assert sentinel.volume_mm3 == pytest.approx(8)
         assert sentinel.minimum == pytest.approx((-1, 99, -1))
         assert sentinel.maximum == pytest.approx((1, 101, 1))
@@ -209,9 +215,12 @@ def test_count_extent_applied_cut_replay(
             if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2)
         }
         assert len(centers) == count
-        assert sorted(x for x, _ in centers) == pytest.approx(
-            _stations(count, extent, centered), abs=1e-6
+        offsets = (
+            _extent_offsets(count, distance, centered)
+            if mode == "count_extent"
+            else _list_offsets(count, distance, centered)
         )
+        assert sorted(x for x, _ in centers) == pytest.approx(sorted(offsets), abs=1e-6)
         assert all(y == 0 for _, y in centers)
         for identity, name in ((source, source_name), (feature, feature_name)):
             row = query(backend, "timeline.inspect", {"feature": identity})
@@ -235,24 +244,34 @@ def test_count_extent_applied_cut_replay(
         source_name = query(backend, "timeline.inspect", {"feature": source})["name"]
         for name, value, unit in (
             ("copies_count", count, ""),
-            ("extent_mm", extent, "mm"),
+            (parameter, distance, "mm"),
         ):
             query(
                 backend,
                 "parameters.add",
                 {"name": name, "expression": value, "unit": unit},
             )
+        options = {
+            "distance1": mode,
+            "alignment": "center" if centered else "right",
+            "reversed": centered,
+        }
+        if mode == "count_extent":
+            options["extent1"] = parameter
+        else:
+            options["spacing_list1"] = [
+                parameter,
+                f"2 * {parameter}",
+                f"3 * {parameter}",
+            ]
         result = query(
             backend,
             "solid.pattern.rectangular",
             {
                 "features": [source_name],
                 "count1": "copies_count",
-                "distance1": "count_extent",
-                "extent1": "extent_mm",
                 "dir1": [1, 0, 0],
-                "alignment": "center" if centered else "right",
-                "reversed": centered,
+                **options,
             },
         )
         feature = result["feature"]
@@ -265,13 +284,16 @@ def test_count_extent_applied_cut_replay(
     ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         verify(backend)
-        for name, value in (
+        edits = [
             ("copies_count", 4),
-            ("extent_mm", 90),
+            (parameter, 90 if mode == "count_extent" else 15),
             ("copies_count", 3),
             ("copies_count", 1),
             ("copies_count", 4),
-        ):
+        ]
+        if mode == "count_list":
+            edits.extend([("copies_count", 8), ("copies_count", 5)])
+        for name, value in edits:
             result = query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
@@ -279,15 +301,11 @@ def test_count_extent_applied_cut_replay(
             if name == "copies_count":
                 count = value
             else:
-                extent = value
+                distance = value
             verify(backend)
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             verify(backend)
-
-
-def _stations(count, extent, centered):
-    return sorted(_extent_offsets(count, extent, centered))
 
 
 def _extent_offsets(count, extent, centered):
@@ -354,6 +372,14 @@ def test_spacing_extent_replay(
         assert positions[seed] == pytest.approx(0)
         assert sorted(positions.values()) == pytest.approx(expected, abs=1e-6)
         assert not state["failing"]
+        return {
+            offset: next(
+                identity
+                for identity, x in positions.items()
+                if math.isclose(x, offset, abs_tol=1e-6)
+            )
+            for offset in expected
+        }
 
     def stations(extent):
         limit = extent / 2 if centered else extent
@@ -405,13 +431,13 @@ def test_spacing_extent_replay(
                 },
             )
             query(backend, "sketch.finish", {})
-        verify(backend, stations(80))
+        previous = verify(backend, stations(80))
         backend.save(path)
     with native_session(
         output, command, "reopen-session.json", role="verify"
     ) as backend:
         query(backend, "doc.open", {"path": str(path)})
-        verify(backend, stations(80))
+        assert verify(backend, stations(80)) == previous
         for extent in (90, 45, 30, 80):
             result = query(
                 backend,
@@ -419,7 +445,14 @@ def test_spacing_extent_replay(
                 {"name": "extent_mm", "expression": extent},
             )
             assert result["errors"] == [], result
-            verify(backend, stations(extent))
+            current = verify(backend, stations(extent))
+            if kind == "sketch":
+                # Observe, rather than assume, regular and special endpoint identity.
+                print(
+                    f"IDENTITY {centered=} {copy_at_end=} {extent=} "
+                    f"{previous=} {current=}"
+                )
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
-            verify(backend, stations(extent))
+            assert verify(backend, stations(extent)) == current
+            previous = current
