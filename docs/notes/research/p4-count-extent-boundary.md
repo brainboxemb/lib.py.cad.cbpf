@@ -126,8 +126,9 @@ fixed-target scope, not dynamic participant selection or To Next.
 
 ## Proposed next public distance contract — for review
 
-S176 count + extent is merged on DEV at e3d8dfea; permanent acceptance
-and archive remain the dependency before the next product milestone.
+S176 count + extent is accepted on DEV at e3d8dfea; permanent run
+49557430414 and snapshot/step0176 cc40e02a are verified. The accepted
+review is #1095; the next public contract still requires approval.
 Direct runtime feasibility: 49554791047 passed the ten count/extent
 and count/list cases; 49555744681 passed all eighteen cases including
 spacing/extent with and without end copies, start and center. Follow-up
@@ -257,3 +258,38 @@ a dynamic selected-endpoint identity. In spacing/extent, an existing
 selected endpoint can become a regular station while a new endpoint
 appears; verify fixed curve selection rather than assuming it follows
 the newest endpoint.
+
+## Completed follow-up qualification
+
+Run 49561297345 at 860da1b7 passed all 28 direct cases, including
+selected-profile cuts with nonuniform distances and finite symbolic
+opposite extrusion sides initially zero. Run 49562263055 at 832cab09
+passed all 34 direct cases, including six added applied-cut omission
+witnesses for count/extent, cyclic lists, and spacing/extent with end
+copies, in start and centered reverse alignment. An omitted logical
+slot remains omitted after distance changes and count shrink/regrowth.
+For derived count, an initially omitted endpoint slot can become a
+regular station; a new endpoint is not automatically omitted. Exact
+centers, closed material volume, feature identity, independent receiver
+and witness, parameter edits and save/reopen are checked.
+
+Run 49561851524 failed one new volume assertion: at centered extent
+95 mm the surviving 4 mm bores at -45 and -47.5 mm overlap, contradicting
+the independent-hole volume oracle. The observed 26.0976 mm³ discrepancy
+matches the intersecting circular area times 8 mm thickness. The corrected
+fixture uses extent 100 mm, retains a partial endpoint and checks the same
+exact geometry and identity assertions with disjoint bores. No product
+workaround. Earlier formatting, stale draft base, and mixed planar root
+fixture failures are retained in the run history.
+
+For the proposed next implementation, use one initial station calculation
+in both pattern owners, command translators, profile selection, skip
+validation and empty applied-repeat classification. Keep authored
+expressions in the commands. Existing Shape omission can be qualified
+against the measured logical-slot behavior. Sketch linear patterns
+currently expose auto_suppress, not an explicit suppress list. Sketch
+rectangular suppression uses construction curves rather than solid skip;
+these are distinct mechanisms. Do not silently add an option, widen
+construction suppression, or invent an authored zero-count switch for
+spacing/extent. The six extrusion witnesses establish feasibility, not
+a new public extrusion API. No research product code is merged.
