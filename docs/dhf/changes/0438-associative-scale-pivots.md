@@ -57,8 +57,14 @@ recovery after saved reopening. Do not support editing an already placed definit
 via owner-local direct commands: SolidCraft 0.61.0 specifies world-space
 solid.move origin and axis. The retained post-placement test demonstrates
 the mismatch if owner-local coordinates are sent after placement.
-Curved-primitive centre support uses the same public selector in a later
-bounded extension; no generic curved vertex or arbitrary topology support.
+Curved-primitive centre support uses the same public selector. New
+research #1073 proves the same relative-centre rule on anchored Sphere,
+Cylinder and Torus; their initial centre displacement is the negative
+symbolic anchor offset. A frustum instead requires its actual affine
+support intervals (#1070). Retain Box-only initial scope unless the
+maintainer approves including the symmetric primitives in S169; the
+asymmetric support extension remains a separate decision. No generic
+curved vertex or arbitrary topology support.
 Dynamic sets, downstream Boolean/pattern/modifier use, presentation,
 configuration, sheet metal and MitCAD remain outside this step.
 
@@ -97,8 +103,11 @@ unsupported generated expressions before issuing geometry commands;
 never truncate, substitute initial values, or introduce hidden input
 parameters just to fit the limit. The long-chain probe #1068 confirms that the runtime rejects a generated
 overlength rotation origin without changing bodies, owner inventory, or
-feature history (49386993986, c56a4818). Further expression-sharing or
-lowering design is independent if required.
+feature history (49386993986, c56a4818). Research #1072 shows that
+the observed rotation feature parameter table exposes translations and
+angle but not the derived rotation origin coordinates. There is no
+verified origin-alias reuse path; do not infer undocumented aliases.
+Further expression-sharing or lowering design is independent if required.
 Keep the existing fixed XYZ serialization; give associated selectors
 typed, distinguishable neutral serialization. Keep source and lineage
 exactly one same-receiver transform. The existing ShapeIR validation
@@ -160,6 +169,9 @@ Other adapters continue to reject unsupported Scale.
 | #1069 / 49385807906, 49387389258 | Four centre/vertex definition-before-placement cases passed, including initial factor one, invalid-factor recovery and saved edits; retained post-placement centre rotation failed after scale stage passed (vertex post-placement not reached) |
 | #1070 / 49386086615 | Generated oriented asymmetric frustum support expressions and saved edits passed |
 | #1068 / 49386993986 | All four repeated pivot cases replayed; generated overlength rotation origin rejected without geometry, ownership or timeline changes (5/5 focused cases passed) |
+| #1068 / 49484293088 | 5/5 focused cases passed; repeated pivot cases now also verify all twelve edges against the independent transformed vertex cloud throughout replay |
+| #1072 / 49484551440 | First rotation geometry correct; rotation-origin feature aliases unavailable through observed parameter table; retained negative research case |
+| #1073 / 49484591957 | 3/3 anchored Sphere, diagonal Cylinder and Torus centre/derived-origin replay cases passed using existing symbolic anchor offsets |
 
 Keep research branches unmerged. This proposal is not evidence that the
 public candidate works or that all geometry and owners are supported.
