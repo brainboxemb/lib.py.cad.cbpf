@@ -382,10 +382,14 @@ def test_move_exact_oriented_convex_sides(
                 {"bodies": [identity], "translate": [0, key, 0]},
             )
             feature = response["feature"]
-            assert type(feature) is int and feature not in {item[0] for item in features}
+            assert type(feature) is int and feature not in {
+                item[0] for item in features
+            }
             assert response["changed_bodies"] == [identity]
             assert not response["created_bodies"] and not response["removed_bodies"]
-            name = native_query(backend, "timeline.inspect", {"feature": feature})["name"]
+            name = native_query(backend, "timeline.inspect", {"feature": feature})[
+                "name"
+            ]
             features.append((feature, name))
         verify(backend)
         backend.save(design)
