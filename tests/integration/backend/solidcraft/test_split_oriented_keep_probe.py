@@ -299,7 +299,9 @@ def test_retain_convex_side_in_shared_definition(
                     "space": "local",
                 },
             )
-            assert placement["occurrence"] == occurrence and placement["pending"] is False
+            assert (
+                placement["occurrence"] == occurrence and placement["pending"] is False
+            )
         verify(backend)
         backend.save(design)
     with native_session(
