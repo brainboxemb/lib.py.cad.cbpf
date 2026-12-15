@@ -28,6 +28,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S171 | P3e — Relative Move after oriented retention | Accepted; permanent evidence and exact archive verified |
 | S172 | P3e — Independent oriented Split results | Accepted; #1084 merged at fea0ca6d; permanent qualification and archive verified (49526114308) |
 | S173 | P3 — Material result planning consolidation | Accepted; permanent and exact archive verified (49536349318); shared Move lowering and ResultKey binding |
+| S174 | P3 — Shared material authoring and ownership | Candidate; Change 0443, shared commit, neutral material accounting and serialization |
 | Subsequent steps | Remaining P3 obligations, then P4–P6 | No feature-by-feature extension track; advance on architecture exit criteria |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
@@ -110,14 +111,13 @@ obligations, not a request for a wholesale rewrite:
 | 4 | `ir/component.py`: _shape_role_dict, _validate_exclusive_material_ownership; planner repeats specific restrictions | Consolidate neutral graph/role accounting and serialization for existing results, without inventing a second IR or changing external encoding silently. Keep layer-specific checks where they prove different invariants. |
 | 5 | `backend/solidcraft/results.py`: _scale_transition, _retained_move_transition and fixed-owner checks; `executors/solid.py` | Share genuinely common material effects and ownership validation, retaining exact operation-specific exceptions, failure checks and feature identity. |
 
-**Execution order.** Finish S172 retrospective first. Next bounded candidate
-is internal P3 consolidation (S173, [Change 0442](../dhf/changes/0442-material-result-planning.md)): start from obligations 2–3,
-trace existing frontend/IR ownership through the planner and ledger, and
-remove the duplicate Move route while preserving accepted behavior. Record
-the exact design, impacted code and regression matrix before editing.
-Address obligations 1, 4 and 5 in dependency order within P3, combining
-compatible changes into coherent milestones; do not assign a step per audit
-finding. No new public contract or geometry behavior is implied. Do not
+**Execution order.** S173 accepted (obligations 2–3; [Change 0442](../dhf/changes/0442-material-result-planning.md),
+[review](../dhf/history/reviews/step0173-material-result-planning.md)).
+S174 consolidates existing authoring and material graph accounting
+(obligations 1 and 4; [Change 0443](../dhf/changes/0443-shared-material-authoring-ownership.md)).
+Review remaining history restrictions and shared material effect validation
+(obligation 5) after acceptance, combining compatible changes into coherent
+milestones; do not assign a step per audit finding. No new public contract or geometry behavior is implied. Do not
 stack dependent candidates before acceptance. Use existing Lineage,
 Relation, Continuity, material_dependencies, ResultRef, BodyExecution and
 atomic registration; extend their contracts only when demonstrated necessary.

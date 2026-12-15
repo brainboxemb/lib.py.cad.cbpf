@@ -3,7 +3,8 @@
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
-from cbpf.ir.component import ComponentIR
+from cbpf.ir.component import ComponentIR, material_ownership
+from cbpf.ir.operations.history import material_closure
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BooleanIR, SplitIR, SplitSideIR
@@ -29,6 +30,13 @@ def test_role_identity_and_serialization(reverse):
         sides = (negative, positive) if reverse else (positive, negative)
         roots.extend((sides[0].translated(3, 0, 0), sides[1]))
     model = ModelIR(tuple(roots))
+    paths, nodes, shared = material_ownership(model.objects)
+    assert shared == {id(producer) for producer in partitions}
+    assert set(paths) == set(nodes)
+    assert all(count == 1 for count in paths.values())
+    for producer in partitions:
+        assert nodes[id(producer)] is producer
+        assert material_closure(producer) == (producer, producer.geometry.source)
     payload = model.to_dict()
     assert payload == model.to_dict()
     for index in range(2):
@@ -106,3 +114,26 @@ def test_invalid_role_ownership():
         ModelIR((positive, negative)).to_dict()["objects"][0]["geometry"]["producer"]
         == producer.to_dict()
     )
+
+
+def test_role_serialization_reuses_source_payload(monkeypatch):
+    """Serialize each authored source subtree once per root, not per Move."""
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    producer = ShapeIR(SplitIR(stock, Plane.YZ))
+    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
+    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+    moved = positive.translated(3, 0, 0).translated(0, 4, 0)
+    model = ModelIR((moved, negative))
+    expected = model.to_dict()
+    original = ShapeIR.to_dict
+    calls: list[int] = []
+
+    def observe(shape):
+        calls.append(id(shape))
+        return original(shape)
+
+    monkeypatch.setattr(ShapeIR, "to_dict", observe)
+    assert model.to_dict() == expected
+    assert calls.count(id(positive)) == 1
+    assert calls.count(id(producer)) == 2
+    assert calls.count(id(stock)) == 2

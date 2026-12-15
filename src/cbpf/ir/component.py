@@ -604,60 +604,6 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
     ]
 
 
-def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, object]:
-    """Bind role references to deterministic first-use producer declarations."""
-    result = shape.to_dict()
-    _bind_role_payload(shape, result, producers)
-    return result
-
-
-def _bind_role_payload(
-    shape: ShapeIR, result: dict[str, object], producers: dict[int, int]
-) -> None:
-    """Bind role identity without repeating geometry serialization."""
-    geometry = shape.geometry
-    payload = result["geometry"]
-    assert isinstance(payload, dict)
-    if isinstance(geometry, SplitSideIR):
-        key = id(geometry.producer)
-        first = key not in producers
-        index = producers.setdefault(key, len(producers))
-        bound: dict[str, object] = {
-            "type": "split_side",
-            "role": payload["role"],
-            "producer_index": index,
-        }
-        if first:
-            bound["producer"] = payload["producer"]
-        result["geometry"] = bound
-    elif isinstance(geometry, BodyMoveIR) and isinstance(
-        split_history(shape), SplitSideIR
-    ):
-        source = payload["source"]
-        assert isinstance(source, dict)
-        _bind_role_payload(geometry.source, source, producers)
-
-
-def _contains_joint(objects: tuple[OwnerObject, ...]) -> bool:
-    return any(
-        isinstance(obj, JointIR)
-        or (isinstance(obj, ComponentIR) and _contains_joint(obj.objects))
-        for obj in objects
-    )
-
-
-def _identity_index(objects: tuple[OwnerObject, ...], target: object) -> int:
-    return next(index for index, item in enumerate(objects) if item is target)
-
-
-def _invalid_occurrence_pattern(message: str) -> ForgeError:
-    return ForgeError("INVALID_OCCURRENCE_PATTERN", message, "model_definition")
-
-
-def _invalid_datum(message: str) -> ForgeError:
-    return ForgeError("INVALID_OCCURRENCE_DATUM", message, "model_definition")
-
-
 def material_ownership(
     objects: tuple[OwnerObject, ...],
 ) -> tuple[dict[int, int], dict[int, ShapeIR], set[int]]:
@@ -774,3 +720,56 @@ def material_ownership(
             "model_definition",
         )
     return paths, nodes, set(role_uses)
+
+
+def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, object]:
+    """Bind role references to deterministic first-use producer declarations."""
+    result = shape.to_dict()
+    if isinstance(split_history(shape), SplitSideIR):
+        _bind_role_payload(shape, result, producers)
+    return result
+
+
+def _bind_role_payload(
+    shape: ShapeIR, result: dict[str, object], producers: dict[int, int]
+) -> None:
+    """Bind role identity without repeating geometry serialization."""
+    geometry = shape.geometry
+    payload = result["geometry"]
+    assert isinstance(payload, dict)
+    if isinstance(geometry, SplitSideIR):
+        key = id(geometry.producer)
+        first = key not in producers
+        index = producers.setdefault(key, len(producers))
+        bound: dict[str, object] = {
+            "type": "split_side",
+            "role": payload["role"],
+            "producer_index": index,
+        }
+        if first:
+            bound["producer"] = payload["producer"]
+        result["geometry"] = bound
+    elif isinstance(geometry, BodyMoveIR):
+        source = payload["source"]
+        assert isinstance(source, dict)
+        _bind_role_payload(geometry.source, source, producers)
+
+
+def _contains_joint(objects: tuple[OwnerObject, ...]) -> bool:
+    return any(
+        isinstance(obj, JointIR)
+        or (isinstance(obj, ComponentIR) and _contains_joint(obj.objects))
+        for obj in objects
+    )
+
+
+def _identity_index(objects: tuple[OwnerObject, ...], target: object) -> int:
+    return next(index for index, item in enumerate(objects) if item is target)
+
+
+def _invalid_occurrence_pattern(message: str) -> ForgeError:
+    return ForgeError("INVALID_OCCURRENCE_PATTERN", message, "model_definition")
+
+
+def _invalid_datum(message: str) -> ForgeError:
+    return ForgeError("INVALID_OCCURRENCE_DATUM", message, "model_definition")

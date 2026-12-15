@@ -49,6 +49,18 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0174] - 2026-12-15
+
+### Internal implementation
+
+- **Changed:** `Shape.move(...)`, `Shape.scale(...)`, `Shape.split(...)`,
+  joint `cut(...)` and Boolean applications reuse the same authoring
+  commit. Material ownership and role accounting share the existing
+  neutral analysis with backend planning. Inspection avoids repeatedly
+  serializing the same Move history. Failed registration restores the
+  prior roots and feature capture. Public modeling syntax and supported
+  geometry remain unchanged; no source migration is required.
+
 ## [Step 0173] - 2026-12-15
 
 ### Internal implementation
