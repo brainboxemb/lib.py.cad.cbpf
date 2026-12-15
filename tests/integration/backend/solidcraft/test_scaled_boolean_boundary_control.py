@@ -9,9 +9,7 @@ from cbpf.ir.shape import ScaleIR
 
 
 @pytest.mark.parametrize("operation", ["join", "intersect"])
-def test_scaled_boundary_control(
-    operation, native_case, native_session, native_query
-):
+def test_scaled_boundary_control(operation, native_case, native_session, native_query):
     """Distinguish material connectivity from identity and failed edits."""
     output, command = native_case(f"scaled_boundary_control_{operation}")
     design = output / "model.sc"
@@ -37,8 +35,12 @@ def test_scaled_boundary_control(
             assert body.volume_mm3 == pytest.approx(1920 + (hi - lo) * 24 - common)
             assert body.minimum == pytest.approx((-10, -6, 0))
             assert body.maximum == pytest.approx((max(10, hi), 6, 11))
-            measurement = native_query(backend, "inspect.measure", {"bodies": ["Stock"]})
-            row = next(item for item in measurement["bodies"] if item["name"] == "Stock")
+            measurement = native_query(
+                backend, "inspect.measure", {"bodies": ["Stock"]}
+            )
+            row = next(
+                item for item in measurement["bodies"] if item["name"] == "Stock"
+            )
             assert row["kernel"]["shells"] == (2 if overlap == 0 else 1)
             points = [[0, 0, 4], [(lo + hi) / 2, 0, 10], [0, 0, 10]]
             expected = ["inside", "inside", "outside"]
