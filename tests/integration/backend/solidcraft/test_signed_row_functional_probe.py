@@ -477,8 +477,7 @@ def test_circular_count_one_replay(kind, native_case, native_session, native_que
             bodies = backend.measure()
             assert len(bodies) == count
             assert all(
-                body.closed and body.volume_mm3 == pytest.approx(24)
-                for body in bodies
+                body.closed and body.volume_mm3 == pytest.approx(24) for body in bodies
             )
             observed = {
                 body.name: tuple(
@@ -487,9 +486,10 @@ def test_circular_count_one_replay(kind, native_case, native_session, native_que
                 for body in bodies
             }
             assert observed["Seed"] == pytest.approx((20, 0), abs=1e-6)
-            assert query(backend, "timeline.inspect", {"feature": feature})[
-                "id"
-            ] == feature
+            assert (
+                query(backend, "timeline.inspect", {"feature": feature})["id"]
+                == feature
+            )
         else:
             assert not backend.measure()
             state = query(backend, "sketch.inspect", {"sketch": sketch})
@@ -501,13 +501,16 @@ def test_circular_count_one_replay(kind, native_case, native_session, native_que
             assert observed[seed] == pytest.approx((0, 0), abs=1e-6)
         assert len(observed) == len(expected)
         for point in expected:
-            assert sum(
-                all(
-                    math.isclose(a, b, abs_tol=1e-6)
-                    for a, b in zip(actual, point, strict=True)
+            assert (
+                sum(
+                    all(
+                        math.isclose(a, b, abs_tol=1e-6)
+                        for a, b in zip(actual, point, strict=True)
+                    )
+                    for actual in observed.values()
                 )
-                for actual in observed.values()
-            ) == 1
+                == 1
+            )
 
     with native_session(output, command, role="build") as backend:
         query(
@@ -517,9 +520,7 @@ def test_circular_count_one_replay(kind, native_case, native_session, native_que
         )
         if kind == "body":
             backend.execute(
-                ModelIR(
-                    (ShapeIR(BoxIR(4, 3, 2), position=(20, 0, 0), name="Seed"),)
-                )
+                ModelIR((ShapeIR(BoxIR(4, 3, 2), position=(20, 0, 0), name="Seed"),))
             )
             feature = query(
                 backend,
