@@ -265,3 +265,15 @@ another producer. Dynamic role membership still requires a backend
 replay contract; a Python role map at initial creation cannot make a
 fixed native name list dynamic. Do not implement this broader ledger
 change in the terminal Keep milestone.
+
+Research #1074, run 49493538809 at
+41c7c2a2978850dd3f2ddc414918779e931430af, passed eight cases.
+The two additional cases bind Move to the original positive result
+alone or independently to each oriented convex side. Both exact
+physical names retain their role through normal reversal, signed
+section edits, independent editable translations, height and reopening.
+The unconsumed sibling, witness, owner inventory and distinct feature
+identities remain correct. This strengthens the fixed stable role
+feasibility, without changing the general dynamic side-set limitation.
+The first terminal Keep implementation remains separate from this
+later side-reference work.
