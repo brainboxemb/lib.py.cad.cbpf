@@ -27,7 +27,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S170 | P3e — Terminal oriented Split retention | Accepted; permanent evidence and exact archive verified |
 | S171 | P3e — Relative Move after oriented retention | Accepted; permanent evidence and exact archive verified |
 | S172 | P3e — Independent oriented Split results | Accepted; #1084 merged at fea0ca6d; permanent qualification and archive verified (49526114308) |
-| Next bounded step (proposed S173) | P3 — Material result composition consolidation | Architecture-first; existing behavior first, no new public contract; record change and acceptance scope before implementation |
+| S173 | P3 — Material result planning consolidation | Candidate; Change 0442, existing behavior only; shared Move lowering and ResultKey binding |
 | Subsequent steps | Remaining P3 obligations, then P4–P6 | No feature-by-feature extension track; advance on architecture exit criteria |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
@@ -66,8 +66,9 @@ record accepted relative Move after oriented retention, permanent
 49511250802, evidence d9af0124 and exact snapshot 54dd5727.
 S172 Ready 49524872532, DEV fea0ca6d and permanent 49526114308 are recorded;
 permanent qualification and archive jobs succeeded and the snapshot has no
-file differences against the accepted source. The final step review remains
-subject to the normal retrospective policy. The maintainer's 2026-12-15
+file differences against the accepted source.
+[S172 review](../dhf/history/reviews/step0172-independent-split-roles.md).
+The maintainer's 2026-12-15
 architecture-first direction below supersedes the earlier next-step focus.
 Frustum-associated centers and dynamic side selection remain separate.
 Independent #1074 run 49493538809 passed eight oriented convex retention
@@ -110,7 +111,7 @@ obligations, not a request for a wholesale rewrite:
 | 5 | `backend/solidcraft/results.py`: _scale_transition, _retained_move_transition and fixed-owner checks; `executors/solid.py` | Share genuinely common material effects and ownership validation, retaining exact operation-specific exceptions, failure checks and feature identity. |
 
 **Execution order.** Finish S172 retrospective first. Next bounded candidate
-is internal P3 consolidation (proposed S173): start from obligations 2–3,
+is internal P3 consolidation (S173, [Change 0442](../dhf/changes/0442-material-result-planning.md)): start from obligations 2–3,
 trace existing frontend/IR ownership through the planner and ledger, and
 remove the duplicate Move route while preserving accepted behavior. Record
 the exact design, impacted code and regression matrix before editing.
