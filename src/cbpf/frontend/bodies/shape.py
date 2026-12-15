@@ -686,9 +686,11 @@ class Shape:
         | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
         | None = None,
         *,
-        count: Scalar,
+        count: Scalar | None = None,
         spacing: Scalar | None = None,
         extent: Scalar | None = None,
+        spacing_list: list[Scalar] | None = None,
+        copy_at_end: bool = False,
         direction: Axis | Vector = Axis.X,
         alignment: str = "start",
         reversed: bool = False,
@@ -697,9 +699,14 @@ class Shape:
     ) -> Shape:
         """Repeat the body or an applied operation along one local direction.
 
-        Specify spacing between adjacent instances or the total extent.
+        Specify count and spacing, count and extent, count and a list of gaps,
+        or spacing and extent with an optional final copy at the end.
         Count includes the original; count one retains an editable pattern.
         """
+        if spacing_list is not None and not isinstance(spacing_list, list):
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN", "Expected a spacing list.", "model_definition"
+            )
         name, step, operation_ref, operation_refs = self._pattern_source(
             source, feature
         )
@@ -707,7 +714,7 @@ class Shape:
             BodyPatternIR(
                 self._intent,
                 "linear",
-                (dimension_value(count),),
+                () if count is None else (dimension_value(count),),
                 () if spacing is None else (dimension_value(spacing),),
                 direction.unit_vector(),
                 alignment=(alignment,),
@@ -718,6 +725,12 @@ class Shape:
                 operation_refs=operation_refs,
                 suppress=() if suppress is None else tuple(suppress),
                 extent=None if extent is None else dimension_value(extent),
+                spacing_list=(
+                    None if spacing_list is None else tuple(
+                        dimension_value(v) for v in spacing_list
+                    )
+                ),
+                copy_at_end=copy_at_end,
             )
         )
 

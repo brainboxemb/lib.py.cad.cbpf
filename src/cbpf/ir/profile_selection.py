@@ -3,7 +3,6 @@
 import math
 from dataclasses import dataclass
 
-from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.ir.sketch_pattern import RectangularPatternIR, validate_grid_indices
 from cbpf.shared.diagnostics import ForgeError
@@ -56,10 +55,7 @@ class PatternProfileSelectionIR:
             or not isinstance(sketch.entities[operation.source.index], Circle2DIR)
         ):
             raise _invalid("Selection requires a rectangular single-circle grid.")
-        shape = (
-            int(scalar_value(operation.count)),
-            int(scalar_value(operation.count2)),
-        )
+        shape = operation.initial_shape
         validate_grid_indices(self.indices, shape)
         if not self.indices:
             raise _invalid("Expected nonempty grid selection.")

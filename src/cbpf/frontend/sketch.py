@@ -328,9 +328,11 @@ class Sketch:
         self,
         source: Shape2D | SketchPattern,
         *,
-        count: Scalar,
+        count: Scalar | None = None,
         spacing: Scalar | None = None,
         extent: Scalar | None = None,
+        spacing_list: list[Scalar] | None = None,
+        copy_at_end: bool = False,
         direction: Axis | Vector = Axis.X,
         alignment: str = "start",
         reversed: bool = False,
@@ -340,9 +342,11 @@ class Sketch:
 
         Args:
             source: Earlier geometry in this Sketch.
-            count: Original-inclusive number of instances.
+            count: Original-inclusive number of instances, or omit with spacing and extent.
             spacing: Distance between adjacent instances in mm.
-            extent: Total first-to-last distance in mm, instead of spacing.
+            extent: Total first-to-last distance in mm.
+            spacing_list: Cyclic list of gaps in mm, with count.
+            copy_at_end: Add an exact endpoint with spacing and extent.
             direction: Local Axis.X, Axis.Y or nonzero planar Vector.
             alignment: Start, center or end position of the original.
             reversed: Reverse the direction.
@@ -352,9 +356,11 @@ class Sketch:
         Returns:
             Handle to the associative row and its original source.
         """
+        if spacing_list is not None and not isinstance(spacing_list, list):
+            raise _scope_error("Expected a spacing list.")
         operation = RectangularPatternIR(
             self._pattern_source(source),
-            dimension_value(count),
+            None if count is None else dimension_value(count),
             None if spacing is None else dimension_value(spacing),
             1,
             None,
@@ -366,6 +372,12 @@ class Sketch:
             False,
             auto_suppress=auto_suppress,
             extent=None if extent is None else dimension_value(extent),
+            spacing_list=(
+                None if spacing_list is None else tuple(
+                    dimension_value(v) for v in spacing_list
+                )
+            ),
+            copy_at_end=copy_at_end,
         )
         return self._add_pattern(operation)
 
