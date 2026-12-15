@@ -33,9 +33,7 @@ def test_associated_scale_authoring():
         assert tuple(map(scalar_value, intent.pivot_coordinates())) == (20, 10, 4)
         assert tuple(map(scalar_value, intent.origin_coordinates())) == (10, 5, 2)
         final = result.scale((2, 1, 1), origin=ScalePivot.center()).rotate(z=90)
-        assert tuple(map(scalar_value, final.to_ir().origin_coordinates())) == (
-            5, 5, 2
-        )
+        assert tuple(map(scalar_value, final.to_ir().origin_coordinates())) == (5, 5, 2)
         model = ModelIR((witness.to_ir(), final.to_ir()))
         assert {p.name: p.unit for p in model.parameters} == {
             "length_mm": "mm",
