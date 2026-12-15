@@ -4,6 +4,7 @@ import pytest
 
 from cbpf import (
     Anchor,
+    AnchorFrame,
     Assembly,
     Axis,
     Box,
@@ -14,7 +15,7 @@ from cbpf import (
 )
 from cbpf.forge import Forge
 from cbpf.frontend.authoring import collect_roots
-from cbpf.ir import ModelIR, PlacementIR
+from cbpf.ir import JointIR, ModelIR, PlacementIR
 from cbpf.ir.pose import Pose
 
 
@@ -190,9 +191,7 @@ def test_shared_placement_preserves_action_and_reference_identity(linked):
         assert receiver.on(top, x=2, y=3) is receiver
         copy = receiver.copy(name="Copy")
         assert copy.to_ir().source is intent
-        actions = tuple(
-            obj for obj in roots.values() if isinstance(obj, PlacementIR)
-        )
+        actions = tuple(obj for obj in roots.values() if isinstance(obj, PlacementIR))
         assert [action.operation for action in actions] == [
             "move",
             "rotate",
@@ -228,3 +227,37 @@ def test_shared_child_paths_keep_exact_occurrence_identity(linked):
         path = receiver.child("Part").datum(Anchor.TOP).path
         assert path[0] is receiver.to_ir()
         assert path[1] is part.to_ir()
+
+
+@pytest.mark.parametrize("linked", [False, True])
+def test_shared_attach_retains_exact_joint_endpoints(linked):
+    """Given: A stationary leaf and a definition or linked moving leaf.
+    When: Attach using explicit local frames.
+    Then: Preserve the exact endpoints, authored joint and receiver identity.
+    """
+    frame = AnchorFrame(origin=(0, 0, 0), z=(0, 0, 1), x=(1, 0, 0))
+    with collect_roots() as roots:
+        with Component("Support") as support:
+            Box(20, 20, 10)
+        with Component("Part") as part:
+            Box(10, 6, 4)
+        receiver = part.copy(name="Linked") if linked else part
+        before = tuple(roots.values())
+        with pytest.raises(ForgeError):
+            receiver.attach(receiver, parent=frame, child=frame, kind="revolute")
+        assert tuple(roots.values()) == before
+        assert receiver.attach(
+            support,
+            parent=frame,
+            child=frame,
+            kind="revolute",
+            value=30,
+            limits=(0, 90),
+            name="Hinge",
+        ) is receiver
+        joint = tuple(roots.values())[-1]
+        assert isinstance(joint, JointIR)
+        assert joint.parent is support.to_ir()
+        assert joint.child is receiver.to_ir()
+        assert joint.parent_anchor is frame and joint.child_anchor is frame
+        assert joint.value == 30 and joint.limits == (0, 90)

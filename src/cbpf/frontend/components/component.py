@@ -111,7 +111,7 @@ class _Placement(ABC):
         flip: bool = False,
         name: str = "Revolute",
     ) -> Self:
-        """Attach this moving occurrence with one SolidCraft revolute joint.
+        """Attach this moving occurrence with a persistent revolute joint.
 
         Args:
             target: Stationary sibling occurrence.

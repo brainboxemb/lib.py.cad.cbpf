@@ -154,8 +154,7 @@ def _effective_method_members(owner: Any, owners: dict[str, Any]) -> dict[str, A
     ancestors = [
         base
         for base in owner.mro()
-        if base.canonical_path in public
-        and base.canonical_path != owner.canonical_path
+        if base.canonical_path in public and base.canonical_path != owner.canonical_path
     ]
     members = dict(owner.members)
     for name, member in owner.all_members.items():
