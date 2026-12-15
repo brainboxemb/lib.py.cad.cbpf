@@ -61,9 +61,7 @@ def pattern_count(
     return int(result)
 
 
-def pattern_counts(
-    values: tuple[float | ScalarIR, ...], *, code: str
-) -> list[int]:
+def pattern_counts(values: tuple[float | ScalarIR, ...], *, code: str) -> list[int]:
     """Validate each axis and the total original-inclusive grid quantity."""
     counts = [pattern_count(value, code=code) for value in values]
     if math.prod(counts) > 500:
@@ -95,7 +93,11 @@ def linear_pitch(
     try:
         value = pattern_scalar(distance, code=code, signed=extent is None)
     except ForgeError as error:
-        raise ForgeError(code, "Invalid pattern distance.", "model_definition") from error
+        if error.code != code:
+            raise
+        raise ForgeError(
+            code, "Invalid pattern distance.", "model_definition"
+        ) from error
     if extent is None:
         return value
     instances = scalar_value(count)
