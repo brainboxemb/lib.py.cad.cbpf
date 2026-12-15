@@ -501,7 +501,9 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
         features = [
             (
                 identity,
-                native_query(backend, "timeline.inspect", {"feature": identity})["name"],
+                native_query(backend, "timeline.inspect", {"feature": identity})[
+                    "name"
+                ],
             )
             for identity in feature_ids
         ]
