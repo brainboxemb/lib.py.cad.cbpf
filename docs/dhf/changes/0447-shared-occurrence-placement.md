@@ -42,3 +42,7 @@ the proven linked/nested pattern limitation is not removed.
 4. Focused cheap qualification, then reconcile S177 permanent evidence
    and exact archive. Full Ready gate, controlled DEV integration,
    permanent qualification, archive and R3 closure. No change to MAIN.
+
+The source-order architecture check distinguishes a required private
+base from a trailing helper. Its generic prerequisite rule is tested
+against unrelated private classes and functions; no per-class waiver.

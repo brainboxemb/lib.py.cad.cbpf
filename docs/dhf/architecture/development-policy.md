@@ -15,7 +15,7 @@ Follow [meta.cad.solidcraft](https://github.com/brainboxemb/meta.cad.solidcraft/
 Engineering text is English; user interaction follows the user's language.
 
 - Document changes and design impact before implementation; obtain explicit approval before implementing the change.
-- Public/high-level definitions first; private helpers later. No unnecessary wrappers or speculative managers. Use type hints and Google-style public docstrings.
+- Public/high-level definitions first; private helpers later. A private base required by a public class in the same scope is a high-level prerequisite and must precede its subclass. Unrelated private helpers still follow public definitions. No unnecessary wrappers or speculative managers. Use type hints and Google-style public docstrings.
 - Keep frontend and IR free of engine/backend dependencies. Forge Engine owns execution, not frontend semantics.
 - Maintain exactly one active root package (`src/cbpf`, `tests`, `examples`, `api`); `ci.yml` identifies its milestone through `active_step` (historical snapshots retain their original marker). Never create a new step directory. Each accepted milestone is an immutable standalone Git snapshot on `archive/steps`, tagged `snapshot/stepXXXX`; never merge that lane back or rewrite tags.
 - Maintain the concise [active milestone design summary](../design-log.md), separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. It is a historical index input, not a second architecture or specification. Historical logs are retrospective documentation, not permission to change frozen implementation.

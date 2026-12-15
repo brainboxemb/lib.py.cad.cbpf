@@ -2201,17 +2201,42 @@ def test_body_facade_has_no_runtime_primitive_imports() -> None:
 
 
 def test_public_definitions_precede_private_helpers() -> None:
+    def violations(scope: ast.Module | ast.ClassDef) -> list[str]:
+        # A required base is a high-level prerequisite, not a trailing helper.
+        required_bases = {
+            base.id
+            for node in scope.body
+            if isinstance(node, ast.ClassDef) and not node.name.startswith("_")
+            for base in node.bases
+            if isinstance(base, ast.Name)
+        }
+        private_seen = False
+        misplaced = []
+        for node in scope.body:
+            if not isinstance(node, (ast.ClassDef, ast.FunctionDef)):
+                continue
+            if isinstance(node, ast.ClassDef) and node.name in required_bases:
+                if node.name.startswith("_"):
+                    continue
+            if node.name.startswith("_") and not node.name.startswith("__"):
+                private_seen = True
+            elif not node.name.startswith("_") and private_seen:
+                misplaced.append(node.name)
+        return misplaced
+
+    assert not violations(ast.parse("class _Base: pass\nclass Part(_Base): pass"))
+    assert violations(ast.parse("class _Other: pass\nclass Part: pass")) == ["Part"]
+    assert violations(
+        ast.parse("class _Base: pass\ndef _helper(): pass\nclass Part(_Base): pass")
+    ) == ["Part"]
+    assert violations(ast.parse("def _helper(): pass\ndef operation(): pass")) == [
+        "operation"
+    ]
     for path in SOURCE.rglob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         scopes = [tree, *(n for n in tree.body if isinstance(n, ast.ClassDef))]
         for scope in scopes:
-            private_seen = False
-            for node in scope.body:
-                if isinstance(node, (ast.ClassDef, ast.FunctionDef)):
-                    if node.name.startswith("_") and not node.name.startswith("__"):
-                        private_seen = True
-                    elif not node.name.startswith("_"):
-                        assert not private_seen, (path, node.name)
+            assert not (misplaced := violations(scope)), (path, misplaced)
 
 
 def test_solidcraft_executors_have_one_way_dependencies() -> None:
