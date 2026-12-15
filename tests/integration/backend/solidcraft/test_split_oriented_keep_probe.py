@@ -94,9 +94,9 @@ def test_retain_oriented_convex_side(side, native_case, native_session, native_q
         assert type(removal) is int and removal != partition
         assert response["removed_bodies"] == [discarded]
         assert not response["created_bodies"]
-        removal_name = native_query(
-            backend, "timeline.inspect", {"feature": removal}
-        )["name"]
+        removal_name = native_query(backend, "timeline.inspect", {"feature": removal})[
+            "name"
+        ]
         verify(backend)
         backend.save(design)
     with native_session(
