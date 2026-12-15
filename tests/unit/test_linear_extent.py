@@ -110,8 +110,7 @@ def test_extent_grid_collapsed_axes():
     ]
     assert single is not None and row is not None
     curves = [
-        {"id": str(i), "type": "circle", "center_at": [i * 30, 0]}
-        for i in range(4)
+        {"id": str(i), "type": "circle", "center_at": [i * 30, 0]} for i in range(4)
     ]
     assert single.resolve("0", ("0",), {"curves": curves[:1]}) == {(0, 0): "0"}
     assert row.resolve("0", ("0", "1", "2", "3"), {"curves": curves}) == {

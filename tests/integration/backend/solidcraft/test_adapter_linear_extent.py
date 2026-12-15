@@ -106,7 +106,10 @@ def test_adapter_count_extent_original_only_replay(
                 ModelIR(
                     (
                         SketchIR(
-                            "SeedSketch", Plane.XY, (Circle2DIR(4),), patterns=(pattern,)
+                            "SeedSketch",
+                            Plane.XY,
+                            (Circle2DIR(4),),
+                            patterns=(pattern,),
                         ),
                     )
                 )
@@ -207,15 +210,16 @@ def test_adapter_count_extent_applied_cut_replay(
         )
         executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
         feature = executed.created_features[-1]
-        feature_name = query(backend, "timeline.inspect", {"feature": feature})[
-            "name"
-        ]
+        feature_name = query(backend, "timeline.inspect", {"feature": feature})["name"]
         params = _verify_wire(backend, "body")
         (source_name,) = params["features"]
         (request,) = [
             row["request"]
             for row in backend.trace
-            if row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
+            if row.get("request", {})
+            .get("params", {})
+            .get("arguments", {})
+            .get("command")
             == "solid.cylinder"
         ]
         (response,) = [
