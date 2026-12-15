@@ -78,8 +78,8 @@ from cbpf.ir.sheet_metal import (
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.frame import XYZ
-from cbpf.shared.geometry.scale_pivot import ScalePivot
 from cbpf.shared.geometry.plane import ConstructionPlane
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 if TYPE_CHECKING:
     from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
