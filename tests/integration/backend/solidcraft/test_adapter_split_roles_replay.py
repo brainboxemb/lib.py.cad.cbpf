@@ -186,3 +186,85 @@ def test_move_independent_roles(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-REPLAY", id="TEST-SPLIT-ROLES-TWINS")
+def test_independent_equal_partitions(native_case, native_session, native_query):
+    """Given: Two equal but independently authored partitions of separate stock.
+    When: Move all four sides to distinct places and edit their common dimension.
+    Then: Preserve two producers, four disjoint bodies and exact role bindings.
+    """
+    output, command = native_case("split_roles_independent_equal")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    producers = tuple(
+        ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, height), anchor="bottom"), Plane.YZ))
+        for _ in range(2)
+    )
+    assert producers[0] == producers[1] and producers[0] is not producers[1]
+    roots = tuple(
+        ShapeIR(SplitSideIR(producer, role)).translated(dx, dy, 0)
+        for producer, dy in zip(producers, (-20, 20), strict=True)
+        for role, dx in ((Keep.NEGATIVE, -15), (Keep.POSITIVE, 15))
+    )
+    model = ModelIR(roots)
+
+    def verify(backend, h):
+        measured = {body.name: body for body in backend.measure()}
+        assert len(measured) == 4 and set(measured) == set(expected)
+        for name, (x, y) in expected.items():
+            body = measured[name]
+            assert body.closed
+            assert body.minimum == pytest.approx((x, y - 4, 0))
+            assert body.maximum == pytest.approx((x + 10, y + 4, h))
+            assert body.volume_mm3 == pytest.approx(80 * h)
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(expected)
+        for identity, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": identity})
+            assert row["id"] == identity and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        wire = [item.to_dict() for item in backend.last_commands]
+        splits = [row["params"] for row in wire if row["command"] == "solid.split_body"]
+        moves = [row["params"] for row in wire if row["command"] == "solid.move"]
+        assert len(splits) == 2 and len(moves) == 4
+        expected = {}
+        for i, dy in enumerate((-20, 20)):
+            negative, positive = moves[2 * i : 2 * i + 2]
+            assert negative["translate"] == [-15, dy, 0]
+            assert positive["translate"] == [15, dy, 0]
+            assert positive["bodies"] == [splits[i]["body"]]
+            (negative_body,) = negative["bodies"]
+            (positive_body,) = positive["bodies"]
+            expected[negative_body] = (-25, dy)
+            expected[positive_body] = (15, dy)
+        assert len(expected) == 4
+        assert set(result.created_bodies) == set(expected)
+        assert not any(row["command"] == "solid.remove" for row in wire)
+        features = [
+            (
+                identity,
+                native_query(backend, "timeline.inspect", {"feature": identity})[
+                    "name"
+                ],
+            )
+            for identity in result.created_features
+        ]
+        assert len(features) == len({identity for identity, _ in features})
+        verify(backend, 6)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 6)
+        edit = native_query(
+            backend, "parameters.change", {"name": "height_mm", "expression": 9}
+        )
+        assert edit["errors"] == [], edit
+        verify(backend, 9)
+        backend.save(design)
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 9)
