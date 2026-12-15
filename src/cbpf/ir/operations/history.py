@@ -93,6 +93,22 @@ def material_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
     return (lineage.receiver, *lineage.tools)
 
 
+def material_closure(node: ShapeIR) -> tuple[ShapeIR, ...]:
+    """Return unique material dependencies in first-use order, by identity."""
+    members: dict[int, ShapeIR] = {}
+
+    def visit(current: ShapeIR) -> None:
+        key = id(current)
+        if key in members:
+            return
+        members[key] = current
+        for dependency in material_dependencies(current):
+            visit(dependency)
+
+    visit(node)
+    return tuple(members.values())
+
+
 def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, ...]:
     """Find exact authored applications, newest first, independently of use.
 

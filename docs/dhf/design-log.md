@@ -1,4 +1,13 @@
-# Step0173 — Material result planning consolidation (Candidate)
+# Step0174 — Shared material authoring and ownership (Candidate)
+
+[Change 0443](changes/0443-shared-material-authoring-ownership.md), #947.
+Internal P3 consolidation of existing application commit, exclusive
+preflight, material ownership traversal and role inspection serialization.
+No public geometry capability, syntax, wire schema or runtime change.
+Pinned production SCPF 0baee90c has no Split/Scale API; preserved existing
+public compatibility boundaries. Candidate qualification pending.
+
+# Step0173 — Material result planning consolidation (Accepted)
 
 [Change 0442](changes/0442-material-result-planning.md), #947.
 Internal P3 consolidation: reuse ResultKey in receiver planning and the
@@ -6,7 +15,10 @@ existing Move lowering, remove the parallel Split-side command path.
 Keep public API, neutral IR, serialization, owner accounting, command wire
 schema and qualified scope unchanged. Pinned production SCPF 0baee90c
 has no Split/Scale API; no public compatibility change. No runtime or
-production change. Candidate qualification pending.
+production change. Ready 49535323427 and permanent 49536349318 passed.
+Accepted DEV 6cb020a7, evidence 5a4b0f29, exact snapshot d48c6691.
+Extended 49537518086 passed.
+[S173 review](history/reviews/step0173-material-result-planning.md).
 
 # Step0172 — Independent oriented Split results (Accepted)
 

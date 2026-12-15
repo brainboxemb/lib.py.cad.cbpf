@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import material_dependencies
+from cbpf.ir.operations.history import material_closure, material_dependencies
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.shape import (
@@ -487,7 +487,7 @@ def validate_owner(
 ) -> None:
     """Check local chronology, labels and unique recursive identities."""
     if used is None:
-        _validate_exclusive_material_ownership(objects)
+        material_ownership(objects)
     identities = set() if used is None else used
     seen: set[int] = set()
     labels: set[str] = set()
@@ -604,68 +604,16 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
     ]
 
 
-def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, object]:
-    """Bind role references to deterministic first-use producer declarations."""
-    result = shape.to_dict()
-    geometry = shape.geometry
-    if isinstance(geometry, SplitSideIR):
-        key = id(geometry.producer)
-        first = key not in producers
-        index = producers.setdefault(key, len(producers))
-        payload: dict[str, object] = {
-            "type": "split_side",
-            "role": geometry.keep.value,
-            "producer_index": index,
-        }
-        if first:
-            payload["producer"] = geometry.producer.to_dict()
-        result["geometry"] = payload
-    elif isinstance(geometry, BodyMoveIR) and isinstance(
-        split_history(shape), SplitSideIR
-    ):
-        result["geometry"] = {
-            "type": "body_move",
-            "source": _shape_role_dict(geometry.source, producers),
-            "offset": [dimension_dict(value) for value in geometry.offset],
-        }
-    return result
-
-
-def _contains_joint(objects: tuple[OwnerObject, ...]) -> bool:
-    return any(
-        isinstance(obj, JointIR)
-        or (isinstance(obj, ComponentIR) and _contains_joint(obj.objects))
-        for obj in objects
-    )
-
-
-def _identity_index(objects: tuple[OwnerObject, ...], target: object) -> int:
-    return next(index for index, item in enumerate(objects) if item is target)
-
-
-def _invalid_occurrence_pattern(message: str) -> ForgeError:
-    return ForgeError("INVALID_OCCURRENCE_PATTERN", message, "model_definition")
-
-
-def _invalid_datum(message: str) -> ForgeError:
-    return ForgeError("INVALID_OCCURRENCE_DATUM", message, "model_definition")
-
-
-def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> None:
-    """Reject independent reuse of consumed exclusive material dependencies."""
+def material_ownership(
+    objects: tuple[OwnerObject, ...],
+) -> tuple[dict[int, int], dict[int, ShapeIR], set[int]]:
+    """Validate exclusive material use and return transient identity accounting."""
     paths: dict[int, int] = {}
+    nodes: dict[int, ShapeIR] = {}
     exclusive: set[int] = set()
     partitions: set[int] = set()
     scales: set[int] = set()
     role_uses: dict[int, tuple[int, set[Keep]]] = {}
-
-    def mark(node: ShapeIR, members: set[int]) -> None:
-        key = id(node)
-        if key in members:
-            return
-        members.add(key)
-        for dependency in material_dependencies(node):
-            mark(dependency, members)
 
     def visit(
         node: ShapeIR,
@@ -700,6 +648,7 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
         if count >= 2:
             return
         paths[key] = count + 1
+        nodes[key] = node
         if isinstance(node.geometry, SplitSideIR):
             side = node.geometry
             producer_key = id(side.producer)
@@ -717,12 +666,12 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
                 roles.add(side.keep)
             partitions.add(key)
             return
-        if isinstance(node.geometry, JointCutIR):
-            mark(node, exclusive)
-        if isinstance(node.geometry, SplitIR):
-            mark(node, partitions)
-        if isinstance(node.geometry, ScaleIR):
-            mark(node, scales)
+        if isinstance(node.geometry, JointCutIR) and key not in exclusive:
+            exclusive.update(id(member) for member in material_closure(node))
+        if isinstance(node.geometry, SplitIR) and key not in partitions:
+            partitions.update(id(member) for member in material_closure(node))
+        if isinstance(node.geometry, ScaleIR) and key not in scales:
+            scales.update(id(member) for member in material_closure(node))
         for dependency in material_dependencies(node):
             visit(
                 dependency,
@@ -770,3 +719,57 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
             "Scale requires exclusive material dependencies in one owner.",
             "model_definition",
         )
+    return paths, nodes, set(role_uses)
+
+
+def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, object]:
+    """Bind role references to deterministic first-use producer declarations."""
+    result = shape.to_dict()
+    if isinstance(split_history(shape), SplitSideIR):
+        _bind_role_payload(shape, result, producers)
+    return result
+
+
+def _bind_role_payload(
+    shape: ShapeIR, result: dict[str, object], producers: dict[int, int]
+) -> None:
+    """Bind role identity without repeating geometry serialization."""
+    geometry = shape.geometry
+    payload = result["geometry"]
+    assert isinstance(payload, dict)
+    if isinstance(geometry, SplitSideIR):
+        key = id(geometry.producer)
+        first = key not in producers
+        index = producers.setdefault(key, len(producers))
+        bound: dict[str, object] = {
+            "type": "split_side",
+            "role": payload["role"],
+            "producer_index": index,
+        }
+        if first:
+            bound["producer"] = payload["producer"]
+        result["geometry"] = bound
+    elif isinstance(geometry, BodyMoveIR):
+        source = payload["source"]
+        assert isinstance(source, dict)
+        _bind_role_payload(geometry.source, source, producers)
+
+
+def _contains_joint(objects: tuple[OwnerObject, ...]) -> bool:
+    return any(
+        isinstance(obj, JointIR)
+        or (isinstance(obj, ComponentIR) and _contains_joint(obj.objects))
+        for obj in objects
+    )
+
+
+def _identity_index(objects: tuple[OwnerObject, ...], target: object) -> int:
+    return next(index for index, item in enumerate(objects) if item is target)
+
+
+def _invalid_occurrence_pattern(message: str) -> ForgeError:
+    return ForgeError("INVALID_OCCURRENCE_PATTERN", message, "model_definition")
+
+
+def _invalid_datum(message: str) -> ForgeError:
+    return ForgeError("INVALID_OCCURRENCE_DATUM", message, "model_definition")

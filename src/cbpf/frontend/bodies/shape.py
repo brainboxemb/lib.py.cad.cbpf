@@ -122,35 +122,13 @@ def cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape:
     operands = (*targets, tool)
     for operand in operands:
         operand._require_scalar_result()
-    remaining = require_material_roots(
+    remaining = _require_exclusive_roots(
         *operands, operation="Joint cut", code="INVALID_BOOLEAN"
     )
-    if any(operand._configuration is not None for operand in operands):
-        raise invalid_configuration("Configure after geometry is complete.")
-    if any(operand._parameter_edits for operand in operands):
-        raise ForgeError(
-            "INVALID_PARAMETER_EDIT",
-            "Set parameters after geometry is complete.",
-            "model_definition",
-        )
     intent = ShapeIR(
         JointCutIR(tuple(target.to_ir() for target in targets), tool.to_ir())
     )
-    validate_owner(
-        (*tuple(root.to_ir() for root in remaining if isinstance(root, Shape)), intent)
-    )
-    (prepared,), scope = prepare_capture((intent,))
-    if scope is not None:
-        raise ForgeError(
-            "INVALID_FEATURE", "Joint cut cannot be named.", "model_definition"
-        )
-    result = Shape.__new__(Shape)
-    result._configuration = None
-    result._parameter_edits = ()
-    result._intent = prepared
-    with atomic_registration():
-        register(result, *operands, intent=prepared)
-    return result
+    return _commit_exclusive(intent, remaining, *operands)
 
 
 class Shape:
@@ -295,20 +273,15 @@ class Shape:
                 require_material_roots(self, operation="Move", code="INVALID_SPLIT")
                 if intent is self._intent:
                     return self
-                result = Shape(intent)
-                register(result, self)
-                return result
+                return _commit_application((intent,), self)
         if split_history(self._intent) is not None:
             require_material_roots(self, operation="Move", code="INVALID_SPLIT")
         else:
             require_owned(self)
-        result = Shape(
-            self._intent.translated(
-                dimension_value(x), dimension_value(y), dimension_value(z)
-            )
+        intent = self._intent.translated(
+            dimension_value(x), dimension_value(y), dimension_value(z)
         )
-        register(result, self)
-        return result
+        return _commit_application((intent,), self)
 
     @overload
     def rotate(self, axis: Axis, angle: Scalar) -> Shape: ...
@@ -369,17 +342,9 @@ class Shape:
             The same material receiver, retaining ordered rigid-transform composition.
         """
         self._require_scalar_result(allow_scale=True)
-        remaining = require_material_roots(
+        remaining = _require_exclusive_roots(
             self, operation="Scale", code="INVALID_SCALE"
         )
-        if self._configuration is not None:
-            raise invalid_configuration("Configure after geometry is complete.")
-        if self._parameter_edits:
-            raise ForgeError(
-                "INVALID_PARAMETER_EDIT",
-                "Set parameters after geometry is complete.",
-                "model_definition",
-            )
         value: ScalarValue | ScalarXYZ
         if isinstance(factor, tuple):
             if len(factor) != 3:
@@ -391,24 +356,7 @@ class Shape:
         else:
             value = dimension_value(factor)
         intent = ShapeIR(ScaleIR(self._intent, value, origin), name=self.name)
-        validate_owner(
-            (
-                *tuple(root.to_ir() for root in remaining if isinstance(root, Shape)),
-                intent,
-            )
-        )
-        (prepared,), scope = prepare_capture((intent,))
-        if scope is not None:
-            raise ForgeError(
-                "INVALID_FEATURE", "Scale cannot be named.", "model_definition"
-            )
-        result = Shape.__new__(Shape)
-        result._configuration = None
-        result._parameter_edits = ()
-        result._intent = prepared
-        with atomic_registration():
-            register(result, self, intent=prepared)
-        return result
+        return _commit_exclusive(intent, remaining, self)
 
     def split(
         self, plane: Plane | ConstructionPlane, *, keep: Keep = Keep.BOTH
@@ -426,37 +374,12 @@ class Shape:
             ForgeError: Invalid ownership, plane or terminal result use.
         """
         self._require_scalar_result()
-        remaining = require_material_roots(
+        remaining = _require_exclusive_roots(
             self, operation="Split", code="INVALID_SPLIT"
         )
-        if self._configuration is not None:
-            raise invalid_configuration("Configure after geometry is complete.")
-        if self._parameter_edits:
-            raise ForgeError(
-                "INVALID_PARAMETER_EDIT",
-                "Set parameters after geometry is complete.",
-                "model_definition",
-            )
         support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
         intent = ShapeIR(SplitIR(self._intent, support, keep))
-        validate_owner(
-            (
-                *tuple(root.to_ir() for root in remaining if isinstance(root, Shape)),
-                intent,
-            )
-        )
-        (prepared,), scope = prepare_capture((intent,))
-        if scope is not None:
-            raise ForgeError(
-                "INVALID_FEATURE", "Split cannot be named.", "model_definition"
-            )
-        result = Shape.__new__(Shape)
-        result._configuration = None
-        result._parameter_edits = ()
-        result._intent = prepared
-        with atomic_registration():
-            register(result, self, intent=prepared)
-        return result
+        return _commit_exclusive(intent, remaining, self)
 
     @property
     def positive(self) -> Shape:
@@ -1519,29 +1442,7 @@ class Shape:
                     "model_definition",
                 )
             previous = intent
-        intents, scope = prepare_capture(application.steps)
-        results = []
-        for intent in intents:
-            result = Shape.__new__(Shape)
-            result._configuration = None
-            result._parameter_edits = ()
-            result._intent = intent
-            results.append(result)
-        final = results[-1]
-        prior_capture = scope._intent if scope is not None else None
-        try:
-            with atomic_registration():
-                for intermediate in results[:-1]:
-                    track_owned(intermediate)
-                    track_owned(intermediate.to_ir())
-                register(final, self, *application.consumed, intent=final.to_ir())
-                if scope is not None:
-                    scope._intent = final.to_ir()
-        except BaseException:
-            if scope is not None:
-                scope._intent = prior_capture
-            raise
-        return final
+        return _commit_application(application.steps, self, *application.consumed)
 
     def _pattern_source(
         self,
@@ -1603,3 +1504,56 @@ class Shape:
         result = Shape(ShapeIR(intent))
         register(result, self)
         return result
+
+
+def _require_exclusive_roots(
+    *operands: Shape, operation: str, code: str
+) -> tuple[object, ...]:
+    """Preflight exact roots and metadata even without an active collector."""
+    remaining = require_material_roots(*operands, operation=operation, code=code)
+    if any(operand._configuration is not None for operand in operands):
+        raise invalid_configuration("Configure after geometry is complete.")
+    if any(operand._parameter_edits for operand in operands):
+        raise ForgeError(
+            "INVALID_PARAMETER_EDIT",
+            "Set parameters after geometry is complete.",
+            "model_definition",
+        )
+    return remaining
+
+
+def _commit_exclusive(
+    intent: ShapeIR, remaining: tuple[object, ...], *operands: Shape
+) -> Shape:
+    """Check prospective exclusive material ownership before committing."""
+    validate_owner(
+        (*tuple(root.to_ir() for root in remaining if isinstance(root, Shape)), intent)
+    )
+    return _commit_application((intent,), *operands)
+
+
+def _commit_application(steps: tuple[ShapeIR, ...], *operands: object) -> Shape:
+    """Commit prepared material intent and feature capture atomically."""
+    intents, scope = prepare_capture(steps)
+    results = []
+    for intent in intents:
+        result = Shape.__new__(Shape)
+        result._configuration = None
+        result._parameter_edits = ()
+        result._intent = intent
+        results.append(result)
+    final = results[-1]
+    prior_capture = scope._intent if scope is not None else None
+    try:
+        with atomic_registration():
+            for intermediate in results[:-1]:
+                track_owned(intermediate)
+                track_owned(intermediate.to_ir())
+            register(final, *operands, intent=final.to_ir())
+            if scope is not None:
+                scope._intent = final.to_ir()
+    except BaseException:
+        if scope is not None:
+            scope._intent = prior_capture
+        raise
+    return final

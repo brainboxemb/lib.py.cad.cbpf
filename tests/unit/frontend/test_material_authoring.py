@@ -1,0 +1,118 @@
+"""Check shared frontend commit without expanding modeling capabilities."""
+
+from functools import partial
+
+import pytest
+
+import cbpf.frontend.bodies.shape as authoring
+from cbpf import Box, ForgeError, Parameter, Plane, cut, feature
+from cbpf.frontend.authoring import collect_roots, register
+from cbpf.ir.shape import SplitSideIR
+
+
+@pytest.mark.parametrize(
+    "operation", ["move", "role-move", "scale", "split", "joint-cut", "boolean"]
+)
+def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
+    """Given: Current material operands and a selected operation.
+    When: Registration fails after changing the owner and is retried.
+    Then: Restore exact roots and reuse the same commit for the successful retry.
+    """
+    with collect_roots() as roots:
+        stock = Box(20, 8, 6)
+        witness = Box(2, 2, 2)
+        if operation == "role-move":
+            partition = stock.split(Plane.YZ)
+            side = partition.positive
+            action = partial(side.move, x=3)
+        elif operation == "joint-cut":
+            tool = Box(1, 2, 3)
+            action = partial(cut, targets=(stock, witness), tool=tool)
+        else:
+            actions = {
+                "move": lambda: stock.move(x=3),
+                "scale": lambda: stock.scale(2),
+                "split": lambda: stock.split(Plane.YZ),
+                "boolean": lambda: stock - witness,
+            }
+            action = actions[operation]
+        before = tuple(roots.values())
+        commit = authoring._commit_application
+        calls = []
+
+        def observe(steps, *operands):
+            calls.append((steps, operands))
+            return commit(steps, *operands)
+
+        def fail(result, *operands, intent=None):
+            register(result, *operands, intent=intent)
+            if not isinstance(result.to_ir().geometry, SplitSideIR):
+                raise RuntimeError("registration failed")
+
+        monkeypatch.setattr(authoring, "_commit_application", observe)
+        with monkeypatch.context() as patch:
+            patch.setattr(authoring, "register", fail)
+            with pytest.raises(RuntimeError, match="registration failed"):
+                action()
+        assert tuple(roots.values()) == before
+        assert len(calls) == 1
+
+        result = action()
+        assert len(calls) == 2
+        assert result.to_ir() is calls[-1][0][-1]
+        if operation == "role-move":
+            assert tuple(roots.values()) == (witness, partition.negative, result)
+        elif operation in ("joint-cut", "boolean"):
+            assert tuple(roots.values()) == (result,)
+        else:
+            assert tuple(roots.values()) == (witness, result)
+
+
+@pytest.mark.parametrize("operation", ["scale", "split"])
+@pytest.mark.parametrize("metadata", ["configured", "edited"])
+def test_exclusive_preflight_without_collector(operation, metadata):
+    """Given: A configured or edited stock outside a collector.
+    When: Request an exclusive material operation.
+    Then: Reject it without discarding its final metadata.
+    """
+    size = Parameter("size_mm", 20)
+    stock = Box(size, 8, 6)
+    if metadata == "configured":
+        stock.configure(active="A", columns=(size,), rows={"A": (20,)})
+        expected = "INVALID_CONFIGURATION"
+    else:
+        stock.set(size_mm=21)
+        expected = "INVALID_PARAMETER_EDIT"
+    config, edits = stock._configuration, stock._parameter_edits
+    with pytest.raises(ForgeError) as caught:
+        if operation == "scale":
+            stock.scale(2)
+        else:
+            stock.split(Plane.YZ)
+    assert caught.value.code == expected
+    assert stock._configuration is config and stock._parameter_edits is edits
+
+
+def test_move_capture_and_root_rollback(monkeypatch):
+    """Given: A current primitive and an active feature capture.
+    When: Move registration fails after mutation and is retried.
+    Then: Restore the original root and capture before a successful retry.
+    """
+    with collect_roots() as roots:
+        stock = Box(20, 8, 6)
+        handle = feature("Moved")
+
+        def fail(result, *operands, intent=None):
+            register(result, *operands, intent=intent)
+            raise RuntimeError("registration failed")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(authoring, "register", fail)
+            with pytest.raises(RuntimeError, match="registration failed"), handle:
+                stock.move(x=3)
+        assert tuple(roots.values()) == (stock,)
+        assert handle._intent is None
+        with handle:
+            moved = stock.move(x=3)
+        assert tuple(roots.values()) == (moved,)
+        assert handle._configuration_target() is moved.to_ir()
