@@ -233,3 +233,35 @@ definition-local retention before two distinct linked occurrence
 poses and duplicate authored labels. Use the existing public Split
 tests as regression witnesses. This design does not implement or
 authorize a new numbered milestone before S169 permanent acceptance.
+
+The added relative-Move witnesses passed 6/6 in run 49493043186,
+head 0c0c9e0698e6a08969596e1744f512aaac026a9d. They exercise both
+orientations with an editable source translation, while all original
+root and shared-definition witnesses remain green. All six explicitly
+require an empty changed-body list on removal in addition to the exact
+removed identity and empty created-body list. This closes the measured
+Box/relative Move scope of the proposed terminal retention candidate.
+
+### Later side references: ownership representation boundary
+
+The current core BodyExecution stores an ordered tuple (or None) per
+operation index and a single live owner index per native handle.
+operand, operands and final all validate the full result at that index.
+Thus a singleton observed at a split side cannot be represented by
+duplicating an ordinary index or by treating a partially consumed
+partition as fully live. A future result reference could instead pair
+the producer index with a semantic role. The same ledger would store
+disjoint member tuples per producer role and map each handle to its
+one live result reference. Ordinary operations retain the existing
+whole-result role and compatibility paths.
+
+Resolve the whole partition only while every role remains live.
+Resolve one role only with an explicit role reference and its authored
+scalar/complete-set demand; preserve its independent sibling. A
+consumer transfers only its selected role, and final accounting
+requires the exact union of live roles and resulting roots, without
+overlapping whole/side references. Repeated reads must not create
+another producer. Dynamic role membership still requires a backend
+replay contract; a Python role map at initial creation cannot make a
+fixed native name list dynamic. Do not implement this broader ledger
+change in the terminal Keep milestone.
