@@ -18,8 +18,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (1) true 480 Min: [-10,-4,0]
 Max: [0,4,6] Box true 480 Min: [0,-4,0]
-Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 4, 6 ], &#34;minimum&#34;: [ -10, -4, 0 ], &#34;name&#34;: &#34;Box (1)&#34;, &#34;volume_mm3&#34;: 480 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;de638828-a69f-4161-8a84-ba06ee8e14f8&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
-Source revision: 3df9af3124684bd891601a6eec5164e444162bea" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/material-split/" itemprop="url" />
+Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 4, 6 ], &#34;minimum&#34;: [ -10, -4, 0 ], &#34;name&#34;: &#34;Box (1)&#34;, &#34;volume_mm3&#34;: 480 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;9c04095f-5db1-42d8-9602-630505679c62&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
+Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/material-split/" itemprop="url" />
 
 <meta property="og:title" content="Partition a rectangular solid">
 <meta
@@ -424,6 +424,8 @@ Source revision: 3df9af3124684bd891601a6eec5164e444162bea" /><link rel="canonica
             
           
         
+          
+        
       
     
       
@@ -621,7 +623,7 @@ model = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ)
       &#34;volume_mm3&#34;: 480
     }
   ],
-  &#34;execution_id&#34;: &#34;de638828-a69f-4161-8a84-ba06ee8e14f8&#34;,
+  &#34;execution_id&#34;: &#34;9c04095f-5db1-42d8-9602-630505679c62&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -631,8 +633,8 @@ model = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0167 · passed
-  Source revision: 3df9af3124684bd891601a6eec5164e444162bea
+  step0170 · passed
+  Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
   
   
 
@@ -658,9 +660,9 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (1) true 480 Min: [-10,-4,0]
 Max: [0,4,6] Box true 480 Min: [0,-4,0]
-Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 4, 6 ], &#34;minimum&#34;: [ -10, -4, 0 ], &#34;name&#34;: &#34;Box (1)&#34;, &#34;volume_mm3&#34;: 480 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;de638828-a69f-4161-8a84-ba06ee8e14f8&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
-Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
-	<meta itemprop="wordCount" content="632">
+Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 4, 6 ], &#34;minimum&#34;: [ -10, -4, 0 ], &#34;name&#34;: &#34;Box (1)&#34;, &#34;volume_mm3&#34;: 480 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;9c04095f-5db1-42d8-9602-630505679c62&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
+Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3">
+	<meta itemprop="wordCount" content="655">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Partition a rectangular solid">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -672,8 +674,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box (1) true 480 Min: [-10,-4,0]
 Max: [0,4,6] Box true 480 Min: [0,-4,0]
-Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 4, 6 ], &#34;minimum&#34;: [ -10, -4, 0 ], &#34;name&#34;: &#34;Box (1)&#34;, &#34;volume_mm3&#34;: 480 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;de638828-a69f-4161-8a84-ba06ee8e14f8&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
-Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
+Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 0, 4, 6 ], &#34;minimum&#34;: [ -10, -4, 0 ], &#34;name&#34;: &#34;Box (1)&#34;, &#34;volume_mm3&#34;: 480 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;9c04095f-5db1-42d8-9602-630505679c62&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
+Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -919,6 +921,16 @@ Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/keep/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Keep</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/dev/api/geometry/plane/"
       
     >
@@ -933,6 +945,16 @@ Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/scalepivot/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
     </a>
   </div>
               
@@ -1232,7 +1254,7 @@ Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/material_split/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/material_split/preview.png" alt="Native preview of Partition a rectangular solid" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_split/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_split/preview.png" alt="Native preview of Partition a rectangular solid" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1621,6 +1643,8 @@ Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
             
           
         
+          
+        
       
     
       
@@ -1697,7 +1721,7 @@ Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/examples/material_split/model.py"><code>examples/material_split/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/examples/material_split/model.py"><code>examples/material_split/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Plane</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">Plane</span><span class="o">.</span><span class="n">YZ</span><span class="p">)</span>
@@ -1818,18 +1842,18 @@ Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
       "volume_mm3": 480
     }
   ],
-  "execution_id": "de638828-a69f-4161-8a84-ba06ee8e14f8",
+  "execution_id": "9c04095f-5db1-42d8-9602-630505679c62",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/material_split/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/material_split/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/material_split/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/material_split/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/material_split/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_split/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_split/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_split/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_split/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_split/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0167 · passed</p>
-  <p>Source revision: <code>3df9af3124684bd891601a6eec5164e444162bea</code></p>
+  <p>step0170 · passed</p>
+  <p>Source revision: <code>678f8e04841fa7d738ea9b17aff100baaf5b76d3</code></p>
   
   
 </section>
@@ -1848,15 +1872,15 @@ Source revision: 3df9af3124684bd891601a6eec5164e444162bea">
     
     <li><details class="forge-details" id="example-api-transformations-split" data-workspace-record="API: split"><summary>split</summary>
       <p>Partition a solid with an owner-local plane.</p>
-      <p><code>shape.split(plane)</code></p>
-      <p>Keep every material piece produced by one editable plane partition.
-The source is consumed and the complete result replaces it.
-The result is terminal, even when a particular partition contains only two pieces.
-Individual side selection, scalar continuation and arbitrary source histories are outside this first implementation.
+      <p><code>shape.split(plane, *, keep=Keep.BOTH)</code></p>
+      <p>Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history.
+Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side.
+The source is consumed and the retained result replaces it.
+The result is terminal even when it contains one piece. Side references and scalar continuation are not supported.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>plane</code> · Plane | ConstructionPlane</dt><dd>Standard or transformed plane in the owning coordinate system.</dd></dl>
+        <dl><dt><code>plane</code> · Plane | ConstructionPlane</dt><dd>Standard or transformed plane in the owning coordinate system.</dd><dt><code>keep</code> · Keep</dt><dd>Retain both sides or one supported oriented side.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/dev/api/transformations/#transformations-split">Full API Reference</a></p>
     </details></li>
@@ -2007,6 +2031,12 @@ Individual side selection, scalar continuation and arbitrary source histories ar
               
                 <p><a href="#example-bks-sc-shape-plane-partition" data-forge-record-link>BKS-SC-SHAPE-PLANE-PARTITION</a> — Apply a single managed plane split to an exclusive stable source in its definition frame. Bind a reusable construction plane when transformed. Validate the retained source and all newly produced solids against the complete observed inventory and owner membership. Do not infer the result from a fixed number of pieces. Retain the operation identity and geometry through valid saved parameter edits. Reject unsupported source histories and downstream scalar operations.</p>
                 
+              
+            
+              
+            
+              
+            
               
             
               
@@ -2261,6 +2291,12 @@ Individual side selection, scalar continuation and arbitrary source histories ar
                 
                   <p><a href="#example-spec-shape-plane-partition" data-forge-record-link>SPEC-SHAPE-PLANE-PARTITION</a> — Consume one exact current material source with a standard or transformed owner-local plane. Preserve all resulting solids, including multiple pieces on one side, without choosing a scalar member. Preserve authored plane expressions, source ownership and independent material. Refuse independent reuse of consumed dependencies and unsupported scalar continuation.</p>
                   
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -2571,10 +2607,10 @@ Individual side selection, scalar continuation and arbitrary source histories ar
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SPLIT-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/tests/integration/forge/test_public_split.py#L10">Test source</a></p>
-                <code>tests/integration/forge/test_public_split.py::test_split_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-SPLIT-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/tests/integration/forge/test_public_split.py#L10">Test source</a></p>
+                <code>tests/integration/forge/test_public_split.py::test_split_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/material_split/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_split/session.json">Wire trace</a>
 
 
               
@@ -2718,6 +2754,12 @@ Individual side selection, scalar continuation and arbitrary source histories ar
           <p>Apply a single managed plane split to an exclusive stable source in its definition frame. Bind a reusable construction plane when transformed. Validate the retained source and all newly produced solids against the complete observed inventory and owner membership. Do not infer the result from a fixed number of pieces. Retain the operation identity and geometry through valid saved parameter edits. Reject unsupported source histories and downstream scalar operations.</p>
           <p>Realizes: <a href="#example-spec-shape-plane-partition" data-forge-record-link>SPEC-SHAPE-PLANE-PARTITION</a> </p>
         </details>
+      
+    
+      
+    
+      
+    
       
     
       
@@ -2975,6 +3017,12 @@ Individual side selection, scalar continuation and arbitrary source histories ar
             
             <p><a href="/lib.py.cad.cbpf/dev/specifications/features/shape-composition/#spec-shape-plane-partition">Full specification</a></p>
           </details>
+        
+      
+        
+      
+        
+      
         
       
         
@@ -3397,7 +3445,7 @@ Individual side selection, scalar continuation and arbitrary source histories ar
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3f32abec317e215977c6ef8a0fc0017e0aa973e3527b098bf91a1ee3292718b4.js" integrity="sha256-PzKr7DF&#43;IVl3xu&#43;KD8ABfgqpc&#43;NSewmL&#43;Roe4yknGLQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9cc9a0b95c0e2ea99a03de87158456afb756c88bf1b11dee1225382a07ed2ed1.js" integrity="sha256-nMmguVwOLqmaA96HFYRWr7dWyIvxsR3uEiU4KgftLtE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

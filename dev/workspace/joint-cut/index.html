@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Shorten two independent blocks – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Remove a 2 mm layer from two separate 5 × 5 × 10 mm blocks.
 Model source examples/joint_cut/model.py
 from cbpf import Anchor, Box, Rectangle2D, Sketch, cut a = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=-10) b = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=10) with Sketch(&#34;Cutters&#34;) as sketch: Rectangle2D(30, 7) model = cut(targets=(a, b), tool=sketch.extrude(2)) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -18,8 +18,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;targets&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 5, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 5 }, &#34;position&#34;: [ -10, 0, 0 ] }, { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 5, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 5 }, &#34;position&#34;: [ 10, 0, 0 ] } ], &#34;tool&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 2, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 30, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 7 } ], &#34;name&#34;: &#34;Cutters&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;joint_cut&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 200 Min: [-12.5,-2.5,2]
 Max: [-7.5,2.5,10] Box2 true 200 Min: [7.5,-2.5,2]
-Max: [12.5,2.5,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -7.5, 2.5, 10 ], &#34;minimum&#34;: [ -12.5, -2.5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 12.5, 2.5, 10 ], &#34;minimum&#34;: [ 7.5, -2.5, 2 ], &#34;name&#34;: &#34;Box2&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;70cb78c0-f26b-42aa-9492-7396ff1b2a5e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
-Source revision: 3df9af3124684bd891601a6eec5164e444162bea
+Max: [12.5,2.5,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -7.5, 2.5, 10 ], &#34;minimum&#34;: [ -12.5, -2.5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 12.5, 2.5, 10 ], &#34;minimum&#34;: [ 7.5, -2.5, 2 ], &#34;name&#34;: &#34;Box2&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;3dc63693-ae9f-43e4-85e4-a54d237104d1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
+Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
 Related record Overview API Reference cut Remove material from several separate solids in one operation.
 cut(*, targets, tool)
 Select two or more distinct shapes and one separate cutting tool. The cut removes overlapping material from every selected shape, without joining them. A shape that is not selected remains unchanged even if the tool intersects it. All selected shapes and the tool must belong to the same owning model or component and must not be used independently elsewhere. **Supported SolidCraft inputs.** Use independent Boxes or Z-axis Cylinders with supported relative moves, and an unnamed, untransformed positive finite extrusion of a rectangle or circle sketch on Plane.XY. Multiple rectangles or circles, including nested loops, use ordinary default extrusion profile selection. A component definition may be shared by linked occurrences; the cut changes that definition for every placement. Target and tool dimensions and supported placements remain editable. **Result.** The operation returns one Shape representing the remaining material of all selected shapes. A selected body may split, remain unchanged or disappear completely. Subsequent valid saved parameter edits may restore material. The result is terminal, even when only one body remains: it cannot be used for further geometry, single-body references, naming, configuration or presentation. Edit the existing model parameters in the saved SolidCraft model. **Limitations.** No prior split or pattern target, individual member selection, cross-owner cut, or annotated component is supported. Target material, appearance and feature metadata are excluded. The tool cannot have a name, feature metadata, material, appearance, attached face, through-all extent or taper. Sketch offset, origin, rotation, dimensions, patterns, projected geometry and explicit region selection are excluded. Use ordinary subtraction (-) for a single receiving shape. MitCAD execution is not supported. Parameters targets · tuple[Shape, ...] Two or more distinct current shapes in the same owner. tool · Shape Separate finite cutting extrusion. Full API Reference
@@ -157,6 +157,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cylinder Z
+            
+          
+            
+          
+            
+          
             
           
             
@@ -630,6 +636,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               SlotOverall2D cut in plate
             
           
@@ -942,6 +954,14 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Scale around an original corner and then the current center
+            
+          
+            
+              Scale a sphere into an ellipsoid
+            
+          
+            
               Scale a rectangular solid independently along XYZ
             
           
@@ -951,6 +971,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Partition a rectangular solid
+            
+          
+            
+              Retain the positive side of a rectangular solid
             
           
             
@@ -1394,6 +1418,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Named polygon
             
           
@@ -1691,6 +1721,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Shorten two independent blocks
+            
+          
+            
+          
+            
+          
             
           
             
@@ -2056,6 +2092,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Mirror an asymmetric body
             
           
@@ -2335,6 +2377,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Fixed dimension used for pattern count and spacing
+            
+          
+            
+          
+            
+          
             
           
             
@@ -2802,6 +2850,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Ordered occurrence placement
             
           
@@ -3015,6 +3069,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Explicit oblique sketch frame
+            
+          
+            
+          
+            
+          
             
           
             
@@ -3498,6 +3558,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Nested named components
             
           
@@ -3715,6 +3781,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Configured child definition
+            
+          
+            
+          
+            
+          
             
           
             
@@ -4260,6 +4332,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
+          
+            
               Editable sheet blank
             
           
@@ -4330,6 +4408,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
+          
+            
+          
+            
           
             
           
@@ -5313,7 +5397,7 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
       &#34;volume_mm3&#34;: 200
     }
   ],
-  &#34;execution_id&#34;: &#34;70cb78c0-f26b-42aa-9492-7396ff1b2a5e&#34;,
+  &#34;execution_id&#34;: &#34;3dc63693-ae9f-43e4-85e4-a54d237104d1&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5323,8 +5407,8 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0167 · passed
-  Source revision: 3df9af3124684bd891601a6eec5164e444162bea
+  step0170 · passed
+  Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
   
   
 
@@ -5593,6 +5677,12 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
             
               
             
+              
+            
+              
+            
+              
+            
             
             
               
@@ -5765,6 +5855,12 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
                 
                   SPEC-SHAPE-JOINT-CUT — Select at least two distinct current shapes and one distinct tool in the same owner, with exclusive material dependencies. Remove the tool&#39;s overlapping material from every selected shape, preserving the authored order and without joining them or affecting unselected material. Replace the selected roots and tool atomically. Preserve a terminal material result even when no body or only one body remains. Do not select an arbitrary single-body datum or permit further geometry, annotation or configuration on this result.
                   
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -6304,6 +6400,12 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
     
       
     
+      
+    
+      
+    
+      
+    
     
       
         
@@ -6479,6 +6581,12 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
             
             Full specification
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -6802,7 +6910,7 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
 
 	<meta itemprop="name" content="Shorten two independent blocks">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Remove a 2 mm layer from two separate 5 × 5 × 10 mm blocks.
 Model source examples/joint_cut/model.py
 from cbpf import Anchor, Box, Rectangle2D, Sketch, cut a = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=-10) b = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=10) with Sketch(&#34;Cutters&#34;) as sketch: Rectangle2D(30, 7) model = cut(targets=(a, b), tool=sketch.extrude(2)) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -6810,8 +6918,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;targets&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 5, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 5 }, &#34;position&#34;: [ -10, 0, 0 ] }, { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 5, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 5 }, &#34;position&#34;: [ 10, 0, 0 ] } ], &#34;tool&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 2, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 30, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 7 } ], &#34;name&#34;: &#34;Cutters&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;joint_cut&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 200 Min: [-12.5,-2.5,2]
 Max: [-7.5,2.5,10] Box2 true 200 Min: [7.5,-2.5,2]
-Max: [12.5,2.5,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -7.5, 2.5, 10 ], &#34;minimum&#34;: [ -12.5, -2.5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 12.5, 2.5, 10 ], &#34;minimum&#34;: [ 7.5, -2.5, 2 ], &#34;name&#34;: &#34;Box2&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;70cb78c0-f26b-42aa-9492-7396ff1b2a5e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
-Source revision: 3df9af3124684bd891601a6eec5164e444162bea
+Max: [12.5,2.5,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -7.5, 2.5, 10 ], &#34;minimum&#34;: [ -12.5, -2.5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 12.5, 2.5, 10 ], &#34;minimum&#34;: [ 7.5, -2.5, 2 ], &#34;name&#34;: &#34;Box2&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;3dc63693-ae9f-43e4-85e4-a54d237104d1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
+Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
 Related record Overview API Reference cut Remove material from several separate solids in one operation.
 cut(*, targets, tool)
 Select two or more distinct shapes and one separate cutting tool. The cut removes overlapping material from every selected shape, without joining them. A shape that is not selected remains unchanged even if the tool intersects it. All selected shapes and the tool must belong to the same owning model or component and must not be used independently elsewhere. **Supported SolidCraft inputs.** Use independent Boxes or Z-axis Cylinders with supported relative moves, and an unnamed, untransformed positive finite extrusion of a rectangle or circle sketch on Plane.XY. Multiple rectangles or circles, including nested loops, use ordinary default extrusion profile selection. A component definition may be shared by linked occurrences; the cut changes that definition for every placement. Target and tool dimensions and supported placements remain editable. **Result.** The operation returns one Shape representing the remaining material of all selected shapes. A selected body may split, remain unchanged or disappear completely. Subsequent valid saved parameter edits may restore material. The result is terminal, even when only one body remains: it cannot be used for further geometry, single-body references, naming, configuration or presentation. Edit the existing model parameters in the saved SolidCraft model. **Limitations.** No prior split or pattern target, individual member selection, cross-owner cut, or annotated component is supported. Target material, appearance and feature metadata are excluded. The tool cannot have a name, feature metadata, material, appearance, attached face, through-all extent or taper. Sketch offset, origin, rotation, dimensions, patterns, projected geometry and explicit region selection are excluded. Use ordinary subtraction (-) for a single receiving shape. MitCAD execution is not supported. Parameters targets · tuple[Shape, ...] Two or more distinct current shapes in the same owner. tool · Shape Separate finite cutting extrusion. Full API Reference
@@ -6826,11 +6934,11 @@ tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_docume
 Linked specifications BKS-SC-SHAPE-JOINT-CUT Support stable independent Boxes and Z-axis Cylinders with supported relative moves, and a positive finite unshifted XY sketch extrusion of rectangle or circle entities using ordinary default profile selection. Use one explicit ordered target list, not a scalar receiver or temporary tool body. Validate the complete inventory and definition ownership before and after the operation, including unchanged bodies and empty definitions. Retain the exact selected participation during supported saved parameter edits, including splitting, removal and restoration, also in linked definitions. Reject unverified input and downstream result families before CAD execution.
 Realizes: SPEC-SHAPE-JOINT-CUT SPEC-SHAPE-JOINT-CUT Select at least two distinct current shapes and one distinct tool in the same owner, with exclusive material dependencies. Remove the tool&#39;s overlapping material from every selected shape, preserving the authored order and without joining them or affecting unselected material. Replace the selected roots and tool atomically. Preserve a terminal material result even when no body or only one body remains. Do not select an arbitrary single-body datum or permit further geometry, annotation or configuration on this result.
 Full specification">
-	<meta itemprop="wordCount" content="1650">
+	<meta itemprop="wordCount" content="1674">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Shorten two independent blocks">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Remove a 2 mm layer from two separate 5 × 5 × 10 mm blocks.
 Model source examples/joint_cut/model.py
 from cbpf import Anchor, Box, Rectangle2D, Sketch, cut a = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=-10) b = Box(5, 5, 10, anchor=Anchor.BOTTOM).move(x=10) with Sketch(&#34;Cutters&#34;) as sketch: Rectangle2D(30, 7) model = cut(targets=(a, b), tool=sketch.extrude(2)) Model parameters Declared parameters from the expected model IR; not measured backend values.
@@ -6838,8 +6946,8 @@ No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;targets&#34;: [ { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 5, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 5 }, &#34;position&#34;: [ -10, 0, 0 ] }, { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 5, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 5 }, &#34;position&#34;: [ 10, 0, 0 ] } ], &#34;tool&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 2, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 30, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 7 } ], &#34;name&#34;: &#34;Cutters&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;joint_cut&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 200 Min: [-12.5,-2.5,2]
 Max: [-7.5,2.5,10] Box2 true 200 Min: [7.5,-2.5,2]
-Max: [12.5,2.5,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -7.5, 2.5, 10 ], &#34;minimum&#34;: [ -12.5, -2.5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 12.5, 2.5, 10 ], &#34;minimum&#34;: [ 7.5, -2.5, 2 ], &#34;name&#34;: &#34;Box2&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;70cb78c0-f26b-42aa-9492-7396ff1b2a5e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0167 · passed
-Source revision: 3df9af3124684bd891601a6eec5164e444162bea
+Max: [12.5,2.5,10] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ -7.5, 2.5, 10 ], &#34;minimum&#34;: [ -12.5, -2.5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 }, { &#34;closed&#34;: true, &#34;maximum&#34;: [ 12.5, 2.5, 10 ], &#34;minimum&#34;: [ 7.5, -2.5, 2 ], &#34;name&#34;: &#34;Box2&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;3dc63693-ae9f-43e4-85e4-a54d237104d1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
+Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
 Related record Overview API Reference cut Remove material from several separate solids in one operation.
 cut(*, targets, tool)
 Select two or more distinct shapes and one separate cutting tool. The cut removes overlapping material from every selected shape, without joining them. A shape that is not selected remains unchanged even if the tool intersects it. All selected shapes and the tool must belong to the same owning model or component and must not be used independently elsewhere. **Supported SolidCraft inputs.** Use independent Boxes or Z-axis Cylinders with supported relative moves, and an unnamed, untransformed positive finite extrusion of a rectangle or circle sketch on Plane.XY. Multiple rectangles or circles, including nested loops, use ordinary default extrusion profile selection. A component definition may be shared by linked occurrences; the cut changes that definition for every placement. Target and tool dimensions and supported placements remain editable. **Result.** The operation returns one Shape representing the remaining material of all selected shapes. A selected body may split, remain unchanged or disappear completely. Subsequent valid saved parameter edits may restore material. The result is terminal, even when only one body remains: it cannot be used for further geometry, single-body references, naming, configuration or presentation. Edit the existing model parameters in the saved SolidCraft model. **Limitations.** No prior split or pattern target, individual member selection, cross-owner cut, or annotated component is supported. Target material, appearance and feature metadata are excluded. The tool cannot have a name, feature metadata, material, appearance, attached face, through-all extent or taper. Sketch offset, origin, rotation, dimensions, patterns, projected geometry and explicit region selection are excluded. Use ordinary subtraction (-) for a single receiving shape. MitCAD execution is not supported. Parameters targets · tuple[Shape, ...] Two or more distinct current shapes in the same owner. tool · Shape Separate finite cutting extrusion. Full API Reference
@@ -7099,6 +7207,16 @@ Full specification">
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/keep/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Keep</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/dev/api/geometry/plane/"
       
     >
@@ -7113,6 +7231,16 @@ Full specification">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">Reference</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/scalepivot/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
     </a>
   </div>
               
@@ -7617,6 +7745,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -7888,6 +8022,12 @@ Full specification">
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
+            
+          
+            
+          
             
           
             
@@ -8305,6 +8445,14 @@ Full specification">
             
           
             
+              <option value="material-associative-scale">Scale around an original corner and then the current center</option>
+            
+          
+            
+              <option value="material-primitive-scale">Scale a sphere into an ellipsoid</option>
+            
+          
+            
               <option value="material-scale">Scale a rectangular solid independently along XYZ</option>
             
           
@@ -8314,6 +8462,10 @@ Full specification">
           
             
               <option value="material-split">Partition a rectangular solid</option>
+            
+          
+            
+              <option value="material-split-retention">Retain the positive side of a rectangular solid</option>
             
           
             
@@ -8757,6 +8909,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -9054,6 +9212,12 @@ Full specification">
           
             
               <option value="joint-cut" selected>Shorten two independent blocks</option>
+            
+          
+            
+          
+            
+          
             
           
             
@@ -9419,6 +9583,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9698,6 +9868,12 @@ Full specification">
           
             
               <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
+            
+          
+            
+          
+            
+          
             
           
             
@@ -10165,6 +10341,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10493,6 +10675,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="move">Move a box</option>
             
           
@@ -10698,6 +10886,12 @@ Full specification">
           
             
               <option value="attach-top">Top attachment of an oriented cylinder</option>
+            
+          
+            
+          
+            
+          
             
           
             
@@ -11221,6 +11415,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11349,6 +11549,12 @@ Full specification">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
+          
+            
+          
+            
           
             
           
@@ -12001,6 +12207,12 @@ Full specification">
             
           
             
+          
+            
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -12041,7 +12253,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/joint_cut/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1816414401c727a784d8e318910754b62522359f/step0167/examples/joint_cut/preview.png" alt="Native preview of Shorten two independent blocks" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/joint_cut/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/joint_cut/preview.png" alt="Native preview of Shorten two independent blocks" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12506,7 +12718,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/examples/joint_cut/model.py"><code>examples/joint_cut/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/examples/joint_cut/model.py"><code>examples/joint_cut/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span><span class="p">,</span> <span class="n">cut</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">a</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">10</span><span class="p">)</span>
@@ -12676,18 +12888,18 @@ Full specification">
       "volume_mm3": 200
     }
   ],
-  "execution_id": "70cb78c0-f26b-42aa-9492-7396ff1b2a5e",
+  "execution_id": "3dc63693-ae9f-43e4-85e4-a54d237104d1",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/joint_cut/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/joint_cut/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/joint_cut/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/joint_cut/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/joint_cut/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/joint_cut/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/joint_cut/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/joint_cut/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/joint_cut/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/joint_cut/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0167 · passed</p>
-  <p>Source revision: <code>3df9af3124684bd891601a6eec5164e444162bea</code></p>
+  <p>step0170 · passed</p>
+  <p>Source revision: <code>678f8e04841fa7d738ea9b17aff100baaf5b76d3</code></p>
   
   
 </section>
@@ -12956,6 +13168,12 @@ Full specification">
             
               
             
+              
+            
+              
+            
+              
+            
             
             
               
@@ -13128,6 +13346,12 @@ Full specification">
                 
                   <p><a href="#example-spec-shape-joint-cut" data-forge-record-link>SPEC-SHAPE-JOINT-CUT</a> — Select at least two distinct current shapes and one distinct tool in the same owner, with exclusive material dependencies. Remove the tool&#39;s overlapping material from every selected shape, preserving the authored order and without joining them or affecting unselected material. Replace the selected roots and tool atomically. Preserve a terminal material result even when no body or only one body remains. Do not select an arbitrary single-body datum or permit further geometry, annotation or configuration on this result.</p>
                   
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -13440,10 +13664,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-JOINT-CUT-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3df9af3124684bd891601a6eec5164e444162bea/tests/integration/forge/test_joint_cut_authoring_probe.py#L161">Test source</a></p>
-                <code>tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-JOINT-CUT-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/tests/integration/forge/test_joint_cut_authoring_probe.py#L161">Test source</a></p>
+                <code>tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1816414401c727a784d8e318910754b62522359f/step0167/examples/joint_cut/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/joint_cut/session.json">Wire trace</a>
 
 
               
@@ -13585,6 +13809,12 @@ Full specification">
           <p>Support stable independent Boxes and Z-axis Cylinders with supported relative moves, and a positive finite unshifted XY sketch extrusion of rectangle or circle entities using ordinary default profile selection. Use one explicit ordered target list, not a scalar receiver or temporary tool body. Validate the complete inventory and definition ownership before and after the operation, including unchanged bodies and empty definitions. Retain the exact selected participation during supported saved parameter edits, including splitting, removal and restoration, also in linked definitions. Reject unverified input and downstream result families before CAD execution.</p>
           <p>Realizes: <a href="#example-spec-shape-joint-cut" data-forge-record-link>SPEC-SHAPE-JOINT-CUT</a> </p>
         </details>
+      
+    
+      
+    
+      
+    
       
     
       
@@ -13842,6 +14072,12 @@ Full specification">
             
             <p><a href="/lib.py.cad.cbpf/dev/specifications/features/shape-composition/#spec-shape-joint-cut">Full specification</a></p>
           </details>
+        
+      
+        
+      
+        
+      
         
       
         
@@ -14270,7 +14506,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.3f32abec317e215977c6ef8a0fc0017e0aa973e3527b098bf91a1ee3292718b4.js" integrity="sha256-PzKr7DF&#43;IVl3xu&#43;KD8ABfgqpc&#43;NSewmL&#43;Roe4yknGLQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9cc9a0b95c0e2ea99a03de87158456afb756c88bf1b11dee1225382a07ed2ed1.js" integrity="sha256-nMmguVwOLqmaA96HFYRWr7dWyIvxsR3uEiU4KgftLtE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
