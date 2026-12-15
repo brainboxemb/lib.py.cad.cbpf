@@ -2336,3 +2336,83 @@ The upstream-history counterexamples in #1026 distinguish stable fixed
 participants from complete result membership. The research-only #1031
 prototype is not a new public contract or an accepted implementation.
 S161 remains accepted; S162 parked.
+
+
+## 29. Post-S169 preparation: oriented members versus retained results (2026-12-15)
+
+S169 is accepted and archived. S170 #1077 remains a candidate; do not
+infer accepted behavior from the implementation. Change 0439 deliberately
+keeps all Split results terminal, including one-sided retention. The
+neutral selector is a Keep enum; the SolidCraft adapter validates the
+partition and removes one opposite observed body only in the bounded
+Box/relative Move scope. No stable side accessor has been delivered.
+
+### Independently observed feasibility
+
+| Research evidence | Exact scope | Not established |
+| --- | --- | --- |
+| [#1074 / 49493538809](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49493538809), head 41c7c2a2 | Six terminal convex retention cases and two direct side-move cases. One or both sides of one Box partition move independently, with editable height, plane offset, normal reversal and saved reopening. | General side membership, public accessors, cross-owner or arbitrary downstream operations. |
+| [#1075 / 49492870636](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49492870636), head a334ea3b | Consuming cut with a scaled Box receiver or scaled Box tool, partial and contained intersections, saved factor and geometry edits. | Join, intersection, disconnected or absent results, or every scaled primitive. |
+| #1050 / #1032 | A fixed removal on concave stock can leave 792 rather than the expected 504 mm³ after an edit. | A producer-side selector that follows current membership. |
+
+The first two results are measured research, not a basis for silently
+lifting scalar terminal guards. The last result is a silent geometry
+failure, not just a missing body name.
+
+### Design questions for a future side-reference slice
+
+The approved target refers to positive and negative material results,
+not physical body names. A side can contain more than one body. Keep
+the authored partition producer and orientation as immutable neutral
+identity. A selector belongs to that producer and its owner; it cannot
+be reconstructed from a generated name, ordinal or current body count.
+
+Review two distinct extensions rather than merging their semantics:
+
+1. Continuation of an explicitly retained result (one kept side of an
+   exclusive Box). One terminal result is already the only live owner.
+   A future scalar operation may be admitted in a bounded adapter
+   envelope only after a measured retained-side continuation probe.
+2. Independent consumption of positive and negative results of one
+   complete partition. A single partition executes once, and the two
+   selected results must own disjoint material. Selecting one side must
+   not invalidate its sibling or leave an overlapping whole-result root.
+   The existing BodyExecution ledger records one ordered result per
+   operation and maps each live handle to exactly one result index.
+   Its record/final contract cannot represent two independently live
+   side roots simply by aliasing the same split result index. Review
+   explicit logical result bindings before selecting an implementation.
+
+The neutral IR must not encode SolidCraft's observed positive-source
+and negative-created-body naming convention. That convention is
+adapter-local evidence for a specific convex family. Do not introduce
+a parallel body registry, and do not change the default partition
+serialization, ownership or complete-set behavior.
+
+### Proposed verification checkpoints (not implementation authorization)
+
+| Check | Independent expectation |
+| --- | --- |
+| Retained positive and negative Box sides followed by relative Move | Only retained material moves; exact volume and bounds after offset, normal reversal, stock height and move edits. |
+| Both sides selected and moved independently | One split feature, two distinct side bindings, no duplicate stock creation; sibling and sentinel unchanged when only one moves. |
+| One side explicitly consumed by another operation | The untouched sibling remains a current root; consumed side and original stock cannot be reused independently. |
+| Whole partition and one side selected together | Reject overlapping material ownership before CAD execution. |
+| Foreign owner or repeated same-side selection | Reject without partial authoring or execution ledger mutation. |
+| Concave side that changes from one to two pieces | Keep the complete partition behavior; refuse unsupported side-specific lowering rather than freezing initial membership. |
+| Invalid plane then recovery and save/reopen | Report the invalid split; supported restored state retains orientation and exact measured material. |
+| Other adapters | Neutral intent survives planning; explicit unsupported diagnostics, no cross-adapter dependency. |
+
+For a retained-side continuation probe, use a 20 × 8 × 6 mm centered
+Box and YZ at x=2. Positive volume is 384 mm³ and negative is 576 mm³;
+a 15 mm Y translation preserves volume and moves the selected Y bounds
+from [-4,4] to [11,19]. Reversal at 180 degrees exchanges the oriented
+X half-spaces, not the physical feature identity. Include a separate
+2 mm cube witness. Measure after each edit and reopening; initial
+geometry alone cannot establish associative binding.
+
+The scaled-cut feasibility can be prepared separately with no public
+syntax change, but must preserve exact source consumption, scalar
+eligibility, unrelated material and existing transform restrictions.
+Do not start a dependent numbered product step until S170 is qualified,
+merged, permanently accepted and archived. No new public contract,
+step allocation or product changes are authorized by this note.
