@@ -1,0 +1,617 @@
+{
+  "schema": 1,
+  "step": "step0176",
+  "source_sha": "e3d8dfeaecc0f63b3bf3c03d86f5b90cadcf1534",
+  "native_scope": "primary",
+  "nodes": [
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_exploded_views",
+      "id": "TEST-EXPLODED-SC-NATIVE",
+      "verifies": [
+        "VER-EXPLODED-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_nested_exploded_view",
+      "id": "TEST-EXPLODED-SC-NESTED",
+      "verifies": [
+        "VER-EXPLODED-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_spans.py::test_composite_span_geometry[linear]",
+      "id": "TEST-SOLPAT-SPAN-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-SPAN-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_spans.py::test_composite_span_geometry[rectangular]",
+      "id": "TEST-SOLPAT-SPAN-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-SPAN-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_spans.py::test_composite_span_geometry[circular]",
+      "id": "TEST-SOLPAT-SPAN-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-SPAN-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_spans.py::test_composite_span_geometry[path]",
+      "id": "TEST-SOLPAT-SPAN-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-SPAN-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_spans.py::test_composite_span_geometry[mirror]",
+      "id": "TEST-SOLPAT-SPAN-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-SPAN-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_spans.py::test_dependent_join_cut_span_geometry[rectangular]",
+      "id": "TEST-SOLPAT-ADDITIVE-GROUP-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-ADDITIVE-GROUP-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_spans.py::test_dependent_join_cut_span_geometry[mirror]",
+      "id": "TEST-SOLPAT-ADDITIVE-GROUP-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-ADDITIVE-GROUP-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_linear_extent.py::test_adapter_count_extent_original_only_replay[False-body]",
+      "id": "TEST-PAT-LINEAR-EXTENT-REPLAY",
+      "verifies": [
+        "VER-PAT-LINEAR-EXTENT-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_linear_extent.py::test_adapter_count_extent_original_only_replay[False-sketch]",
+      "id": "TEST-PAT-LINEAR-EXTENT-REPLAY",
+      "verifies": [
+        "VER-PAT-LINEAR-EXTENT-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_linear_extent.py::test_adapter_count_extent_original_only_replay[True-body]",
+      "id": "TEST-PAT-LINEAR-EXTENT-REPLAY",
+      "verifies": [
+        "VER-PAT-LINEAR-EXTENT-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_linear_extent.py::test_adapter_count_extent_original_only_replay[True-sketch]",
+      "id": "TEST-PAT-LINEAR-EXTENT-REPLAY",
+      "verifies": [
+        "VER-PAT-LINEAR-EXTENT-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_linear_extent.py::test_adapter_count_extent_applied_cut_replay[False]",
+      "id": "TEST-PAT-LINEAR-EXTENT-CUT",
+      "verifies": [
+        "VER-PAT-LINEAR-EXTENT-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_linear_extent.py::test_adapter_count_extent_applied_cut_replay[True]",
+      "id": "TEST-PAT-LINEAR-EXTENT-CUT",
+      "verifies": [
+        "VER-PAT-LINEAR-EXTENT-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_linear_extent.py::test_adapter_extent_selected_profiles[1]",
+      "id": "TEST-PAT-LINEAR-EXTENT-PROFILE",
+      "verifies": [
+        "VER-PAT-LINEAR-EXTENT-PROFILE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_linear_extent.py::test_adapter_extent_selected_profiles[4]",
+      "id": "TEST-PAT-LINEAR-EXTENT-PROFILE",
+      "verifies": [
+        "VER-PAT-LINEAR-EXTENT-PROFILE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_pattern_suppression_saved_edits",
+      "id": "TEST-CONFIG-SC-SHEET-PATTERN-SWITCH",
+      "verifies": [
+        "VER-CONFIG-SC-SHEET-PATTERN-SWITCH"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_pattern_initial_absence",
+      "id": "TEST-CONFIG-SC-SHEET-INITIAL-ABSENT",
+      "verifies": [
+        "VER-CONFIG-SC-SHEET-INITIAL-ABSENT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits[fixed]",
+      "id": "TEST-SC-SHEET-FOLD-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-FOLD-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_fold_saved_edits[sketch]",
+      "id": "TEST-SC-SHEET-FOLD-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-FOLD-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_edge_flange_saved_edits",
+      "id": "TEST-SC-SHEET-EDGE-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-EDGE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_hem_saved_edits",
+      "id": "TEST-SC-SHEET-HEM-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-HEM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_path_flange_saved_edits",
+      "id": "TEST-SC-SHEET-PATH-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-PATH-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_perforate_saved_edits",
+      "id": "TEST-SC-SHEET-PERFORATE-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-PERFORATE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_cut_pattern_fold_saved_edits",
+      "id": "TEST-SC-SHEET-CUT-PATTERN-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CUT-PATTERN-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_components_saved_edits[2]",
+      "id": "TEST-SC-SHEET-COMPONENT-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-COMPONENT-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_components_saved_edits[1]",
+      "id": "TEST-SC-SHEET-COMPONENT-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-COMPONENT-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_counterbore_and_formed_cuts[False]",
+      "id": "TEST-SC-SHEET-PHYSICAL-CUT-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-PHYSICAL-CUT-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_counterbore_and_formed_cuts[True]",
+      "id": "TEST-SC-SHEET-PHYSICAL-CUT-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-PHYSICAL-CUT-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_contour_ordinary_hole[False]",
+      "id": "TEST-SC-SHEET-CONTOUR-HOLE-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CONTOUR-HOLE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_sheet_contour_ordinary_hole[True]",
+      "id": "TEST-SC-SHEET-CONTOUR-HOLE-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CONTOUR-HOLE-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_sketch_patterns",
+      "id": "TEST-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS",
+      "verifies": [
+        "VER-SC-SHEET-INDEPENDENT-SKETCH-PATTERNS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_grouped_sheet_bodies_saved_edits",
+      "id": "TEST-SC-SHEET-MIXED-OWNER",
+      "verifies": [
+        "VER-SC-SHEET-MIXED-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_optional_cut_before_fold_in_linked_component[120]",
+      "id": "TEST-CONFIG-SC-SHEET-PRE-FOLD-SWITCH",
+      "verifies": [
+        "VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_optional_cut_before_fold_in_linked_component[50]",
+      "id": "TEST-CONFIG-SC-SHEET-PRE-FOLD-SWITCH",
+      "verifies": [
+        "VER-CONFIG-SC-SHEET-PRE-FOLD-SWITCH"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_switches_saved_edits[False]",
+      "id": "TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
+      "verifies": [
+        "VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_independent_sheet_switches_saved_edits[True]",
+      "id": "TEST-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES",
+      "verifies": [
+        "VER-CONFIG-SC-INDEPENDENT-SHEET-SWITCHES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_bracket_fixed_edge_names",
+      "id": "TEST-SC-SHEET-BRACKET-EDGE-NAMES",
+      "verifies": [
+        "VER-SC-SHEET-BRACKET-EDGE-NAMES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_bracket_semantic_edge_names[cardinal]",
+      "id": "TEST-SC-SHEET-BRACKET-SEMANTIC",
+      "verifies": [
+        "VER-SC-SHEET-BRACKET-SEMANTIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_bracket_semantic_edge_names[named]",
+      "id": "TEST-SC-SHEET-BRACKET-SEMANTIC",
+      "verifies": [
+        "VER-SC-SHEET-BRACKET-SEMANTIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_semantic_sheet_owner[cardinal]",
+      "id": "TEST-SC-SHEET-EDGE-OWNER",
+      "verifies": [
+        "VER-SC-SHEET-EDGE-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_semantic_sheet_owner[named]",
+      "id": "TEST-SC-SHEET-EDGE-OWNER",
+      "verifies": [
+        "VER-SC-SHEET-EDGE-OWNER"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_named_sheet_skin_direction[top]",
+      "id": "TEST-SC-SHEET-NAMED-SKIN",
+      "verifies": [
+        "VER-SC-SHEET-NAMED-SKIN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sheet_continuation.py::test_adapter_named_sheet_skin_direction[bottom]",
+      "id": "TEST-SC-SHEET-NAMED-SKIN",
+      "verifies": [
+        "VER-SC-SHEET-NAMED-SKIN"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[rect]",
+      "id": "TEST-SC-SHELL-NATIVE-WALL-EDIT",
+      "verifies": [
+        "VER-SC-SHELL-NATIVE-WALL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits[round]",
+      "id": "TEST-SC-SHELL-NATIVE-WALL-EDIT",
+      "verifies": [
+        "VER-SC-SHELL-NATIVE-WALL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_impossible_thickness",
+      "id": "TEST-SC-SHELL-IMPOSSIBLE",
+      "verifies": [
+        "VER-SC-SHELL-IMPOSSIBLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_replay.py::test_partition_saved_plane_and_height",
+      "id": "TEST-SPLIT-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-PLANE-PARTITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_replay.py::test_partition_concave_changes_cardinality",
+      "id": "TEST-SPLIT-CONCAVE",
+      "verifies": [
+        "VER-SC-SHAPE-PLANE-PARTITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_replay.py::test_partition_linked_definition_before_placement",
+      "id": "TEST-SPLIT-LINKED",
+      "verifies": [
+        "VER-SC-SHAPE-PLANE-PARTITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_replay.py::test_partition_editable_angle",
+      "id": "TEST-SPLIT-OBLIQUE",
+      "verifies": [
+        "VER-SC-SHAPE-PLANE-PARTITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_move_independent_roles[False-order0]",
+      "id": "TEST-SPLIT-ROLES-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_move_independent_roles[False-order1]",
+      "id": "TEST-SPLIT-ROLES-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_move_independent_roles[False-order2]",
+      "id": "TEST-SPLIT-ROLES-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_move_independent_roles[False-order3]",
+      "id": "TEST-SPLIT-ROLES-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_move_independent_roles[True-order0]",
+      "id": "TEST-SPLIT-ROLES-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_move_independent_roles[True-order1]",
+      "id": "TEST-SPLIT-ROLES-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_move_independent_roles[True-order2]",
+      "id": "TEST-SPLIT-ROLES-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_move_independent_roles[True-order3]",
+      "id": "TEST-SPLIT-ROLES-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_split_roles_replay.py::test_independent_equal_partitions",
+      "id": "TEST-SPLIT-ROLES-TWINS",
+      "verifies": [
+        "VER-SC-SHAPE-SPLIT-ROLES-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants",
+      "id": "TEST-OCCURRENCE-INSTANCE-NATIVE",
+      "verifies": [
+        "VER-OCCURRENCE-INSTANCE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_component_instances_native.py::test_fresh_instances_after_editable_pose_and_atomic_edits",
+      "id": "TEST-OCCURRENCE-INSTANCE-EDITABLE",
+      "verifies": [
+        "VER-OCCURRENCE-INSTANCE-EDITABLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_composed_cut_pattern_native.py::test_composed_cut_pattern_saved_edits",
+      "id": "TEST-SOLPAT-NATIVE-COMPOSED",
+      "verifies": [
+        "VER-SOLPAT-NATIVE-COMPOSED"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_authoring_replay[False]",
+      "id": "TEST-JOINT-CUT-PUBLIC",
+      "verifies": [
+        "VER-SHAPE-JOINT-CUT-AUTHORING"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_authoring_replay[True]",
+      "id": "TEST-JOINT-CUT-PUBLIC",
+      "verifies": [
+        "VER-SHAPE-JOINT-CUT-AUTHORING"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_documented_example",
+      "id": "TEST-JOINT-CUT-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-JOINT-CUT-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_loft_native.py::test_loft_documented_example",
+      "id": "TEST-SC-LOFT-EXAMPLE",
+      "verifies": [
+        "VER-SC-LOFT-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_loft_native.py::test_loft_saved_height_and_radius",
+      "id": "TEST-SC-LOFT-SAVED-EDIT",
+      "verifies": [
+        "VER-SC-LOFT-SAVED-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_profile_identity_native.py::test_fixed_grid_profiles_survive_growth_and_characterize_deletion",
+      "id": "TEST-PROFSEL-NATIVE-IDENTITIES",
+      "verifies": [
+        "VER-PROFSEL-NATIVE-IDENTITIES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_drafted_tool_repeat.py::test_public_drafted_tool_repeat[socket]",
+      "id": "TEST-DRAFT-REPEAT-PUBLIC",
+      "verifies": [
+        "VER-DRAFT-REPEAT-PUBLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_drafted_tool_repeat.py::test_public_drafted_tool_repeat[key]",
+      "id": "TEST-DRAFT-REPEAT-PUBLIC",
+      "verifies": [
+        "VER-DRAFT-REPEAT-PUBLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_occurrence_pattern.py::test_public_component_row_example",
+      "id": "TEST-OCCURRENCE-PATTERN-PUBLIC",
+      "verifies": [
+        "VER-OCCURRENCE-PATTERN-PUBLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_split.py::test_split_documented_example",
+      "id": "TEST-SPLIT-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-PLANE-PARTITION-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_split.py::test_retention_documented_example",
+      "id": "TEST-KEEP-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-SPLIT-RETENTION-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_split.py::test_retention_move_documented_example",
+      "id": "TEST-KEEP-MOVE-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-SPLIT-MOVE-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_split.py::test_independent_split_documented_example",
+      "id": "TEST-SPLIT-ROLES-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-SPLIT-ROLES-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_successive_symbolic_cylinder_patterns",
+      "id": "TEST-SHAPE-SYMBOLIC-CYLINDER-PUBLIC",
+      "verifies": [
+        "VER-SHAPE-SYMBOLIC-CYLINDER-PUBLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_busprint_base_symbolic_spacers",
+      "id": "TEST-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT",
+      "verifies": [
+        "VER-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_busprint_base_ordinary_symbolic_spacers",
+      "id": "TEST-SHAPE-SYMBOLIC-PATTERN-BUSPRINT",
+      "verifies": [
+        "VER-SHAPE-SYMBOLIC-PATTERN-BUSPRINT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_sheet_blank_saved_edit",
+      "id": "TEST-SC-SHEET-BLANK-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-BLANK-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_sheet_contour_saved_edit",
+      "id": "TEST-SC-SHEET-CONTOUR-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CONTOUR-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_blank]",
+      "id": "TEST-SC-SHEET-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_contour]",
+      "id": "TEST-SC-SHEET-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies[independent_bodies-40]",
+      "id": "TEST-SHAPE-INDEPENDENT",
+      "verifies": [
+        "VER-SHAPE-INDEPENDENT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies[overlapping_bodies-0]",
+      "id": "TEST-SHAPE-INDEPENDENT",
+      "verifies": [
+        "VER-SHAPE-INDEPENDENT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_independent_bodies.py::test_split_cut",
+      "id": "TEST-SHAPE-SPLIT-CUT",
+      "verifies": [
+        "VER-SHAPE-SPLIT-CUT"
+      ]
+    }
+  ]
+}
