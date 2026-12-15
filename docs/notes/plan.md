@@ -26,7 +26,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S169 | P3f — Receiver-relative associative Scale pivots | Accepted; permanent evidence and exact archive verified |
 | S170 | P3e — Terminal oriented Split retention | Accepted; permanent evidence and exact archive verified |
 | S171 | P3e — Relative Move after oriented retention | Accepted; permanent evidence and exact archive verified |
-| Subsequent steps | Side references and other composition | Research; allocate in dependency order |
+| S172 | P3e — Independent oriented Split results | Candidate; neutral ownership first (#1044) |
+| Subsequent steps | Other composition | Research; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
