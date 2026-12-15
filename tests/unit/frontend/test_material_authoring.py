@@ -136,7 +136,9 @@ def test_move_capture_and_root_rollback(monkeypatch):
         ("complete", "cut", False),
     ],
 )
-def test_existing_continuation_contract_across_owners(local, history, operation, accepted):
+def test_existing_continuation_contract_across_owners(
+    local, history, operation, accepted
+):
     """Given: The same material history at root or in a component.
     When: Apply an existing continuation or an independent material consumer.
     Then: Preserve the qualified operation and owner rules, without scope mutation on refusal.

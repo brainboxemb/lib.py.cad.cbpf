@@ -204,7 +204,9 @@ class PlannedCommand:
 
         def operand(key: ResultKey | None) -> str | None:
             if isinstance(key, ResultRef):
-                raise planning_error("Bind a material role through the execution ledger.")
+                raise planning_error(
+                    "Bind a material role through the execution ledger."
+                )
             return results[key] if key is not None else None
 
         command, _, _ = self.bind_material(

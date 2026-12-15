@@ -973,9 +973,7 @@ class ScaleIR(AuthoredOriginIR):
 
     def lineage(self) -> Lineage:
         """Retain the same material receiver, not a new partition."""
-        return Lineage(
-            self.source, relation=Relation.TRANSFORM, use=MaterialUse.SCALE
-        )
+        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.SCALE)
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Transform the authored origin while retaining its dependencies."""
@@ -1039,9 +1037,7 @@ class BodyMoveIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(
-            self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE
-        )
+        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE)
 
     def __post_init__(self) -> None:
         """Validate source and preserve an ordered symbolic or literal displacement."""
@@ -1272,9 +1268,7 @@ class BodyRotateIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(
-            self.source, relation=Relation.TRANSFORM, use=MaterialUse.ROTATE
-        )
+        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.ROTATE)
 
     def __post_init__(self) -> None:
         """Validate a typed source and finite nonzero XYZ degrees."""

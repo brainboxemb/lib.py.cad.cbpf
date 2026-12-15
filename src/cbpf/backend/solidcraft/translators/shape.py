@@ -267,9 +267,7 @@ class ShapeTranslator:
             )
             use = step.command.material_use
             if isinstance(step.command, ScaleCommand) or step.target in scale_history:
-                if (
-                    not RestrictedMaterial.SCALED.accepts(use) or not plain_continuation
-                ):
+                if not RestrictedMaterial.SCALED.accepts(use) or not plain_continuation:
                     raise _copy_error(
                         "Scale history supports only ordered Scale, Move and Rotate."
                     )
