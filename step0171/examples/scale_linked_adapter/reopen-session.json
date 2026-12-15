@@ -1,0 +1,2981 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5229,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5229,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c0e15de8917bdf3b68c4f3fd98749d05-457\",\n  \"revision\": 556879328912902\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5230,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5230,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5231,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5231,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c0e15de8917bdf3b68c4f3fd98749d05-458\",\n  \"revision\": 556879328912904\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5232,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5232,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5233,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5233,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5234,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5234,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5235,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5235,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5236,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5236,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5237,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5237,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          98.5,\n          35.0,\n          9.0\n        ],\n        \"min\": [\n          96.5,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          7.0,\n          9.0\n        ],\n        \"min\": [\n          201.5,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 216.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 440.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5238,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5238,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5239,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5239,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5240,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "fx_n",
+            "expression": 0.75
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5240,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.75,\n  \"errors\": [],\n  \"expression\": \"0.75\",\n  \"name\": \"fx_n\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 0.75\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5241,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5241,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          98.5,\n          20.0,\n          9.0\n        ],\n        \"min\": [\n          96.5,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 81.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          14.5,\n          9.0\n        ],\n        \"min\": [\n          201.5,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 81.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 170.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5242,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5242,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5243,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5243,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5244,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5244,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 12571,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5245,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5245,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5246,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5246,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          98.5,\n          20.0,\n          9.0\n        ],\n        \"min\": [\n          96.5,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 81.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          14.5,\n          9.0\n        ],\n        \"min\": [\n          201.5,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 81.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 170.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5247,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5247,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5248,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5248,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5249,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5249,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 9.0,\n  \"errors\": [],\n  \"expression\": \"9\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 9.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5250,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5250,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          98.5,\n          20.0,\n          13.5\n        ],\n        \"min\": [\n          96.5,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 121.5\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          14.5,\n          13.5\n        ],\n        \"min\": [\n          201.5,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 121.5\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 251.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5251,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5251,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5252,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5252,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5253,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5253,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 12869,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5254,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5254,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5255,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5255,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          98.5,\n          20.0,\n          13.5\n        ],\n        \"min\": [\n          96.5,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 121.5\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          14.5,\n          13.5\n        ],\n        \"min\": [\n          201.5,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 121.5\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 251.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5256,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5256,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5257,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5257,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5258,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "fy_n",
+            "expression": 1.25
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5258,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.25,\n  \"errors\": [],\n  \"expression\": \"1.25\",\n  \"name\": \"fy_n\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 1.25\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5259,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5259,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          99.25,\n          20.0,\n          13.5\n        ],\n        \"min\": [\n          94.25,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 303.75\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          14.5,\n          13.5\n        ],\n        \"min\": [\n          200.75,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 303.75\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 615.5\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5260,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5260,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5261,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5261,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5262,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5262,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 13819,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5263,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5263,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5264,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5264,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          99.25,\n          20.0,\n          13.5\n        ],\n        \"min\": [\n          94.25,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 303.75\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          14.5,\n          13.5\n        ],\n        \"min\": [\n          200.75,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 303.75\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 615.5\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5265,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5265,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5266,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5266,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5267,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "offset_mm",
+            "expression": 110
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5267,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 110.0,\n  \"errors\": [],\n  \"expression\": \"110\",\n  \"name\": \"offset_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 110.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5268,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5268,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          109.25,\n          20.0,\n          13.5\n        ],\n        \"min\": [\n          104.25,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 303.75\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          14.5,\n          13.5\n        ],\n        \"min\": [\n          200.75,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 303.75\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 615.5\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5269,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5269,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5270,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5270,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5271,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5271,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 13809,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5272,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5272,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5273,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5273,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          109.25,\n          20.0,\n          13.5\n        ],\n        \"min\": [\n          104.25,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 303.75\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          14.5,\n          13.5\n        ],\n        \"min\": [\n          200.75,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 303.75\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 615.5\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5274,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5274,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5275,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5275,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5276,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "fz_n",
+            "expression": 0.5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5276,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.5,\n  \"errors\": [],\n  \"expression\": \"0.5\",\n  \"name\": \"fz_n\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 0.5\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5277,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5277,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          109.25,\n          20.0,\n          4.5\n        ],\n        \"min\": [\n          104.25,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 101.25\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          14.5,\n          4.5\n        ],\n        \"min\": [\n          200.75,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 101.25\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 210.5\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5278,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5278,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5279,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5279,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5280,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5280,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 13620,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5281,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5281,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5282,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5282,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          109.25,\n          20.0,\n          4.5\n        ],\n        \"min\": [\n          104.25,\n          15.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 101.25\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          14.5,\n          4.5\n        ],\n        \"min\": [\n          200.75,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 101.25\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 210.5\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5283,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5283,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5284,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5284,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5285,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "fx_n",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5285,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"fx_n\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5286,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5286,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          109.25,\n          35.0,\n          4.5\n        ],\n        \"min\": [\n          104.25,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 270.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          7.0,\n          4.5\n        ],\n        \"min\": [\n          200.75,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 270.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 548.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5287,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5287,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5288,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5288,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5289,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5289,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 15735,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5290,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5290,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5291,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5291,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          109.25,\n          35.0,\n          4.5\n        ],\n        \"min\": [\n          104.25,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 270.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          7.0,\n          4.5\n        ],\n        \"min\": [\n          200.75,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 270.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 548.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5292,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5292,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5293,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5293,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5294,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5294,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"errors\": [],\n  \"expression\": \"6\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5295,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5295,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          109.25,\n          35.0,\n          3.0\n        ],\n        \"min\": [\n          104.25,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 180.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          7.0,\n          3.0\n        ],\n        \"min\": [\n          200.75,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 180.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 368.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5296,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5296,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5297,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5297,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5298,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5298,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 15685,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5299,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5299,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5300,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5300,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          109.25,\n          35.0,\n          3.0\n        ],\n        \"min\": [\n          104.25,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 180.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          205.75,\n          7.0,\n          3.0\n        ],\n        \"min\": [\n          200.75,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 180.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 368.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5301,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5301,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5302,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5302,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5303,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "fy_n",
+            "expression": 0.5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5303,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.5,\n  \"errors\": [],\n  \"expression\": \"0.5\",\n  \"name\": \"fy_n\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 0.5\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5304,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5304,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          108.5,\n          35.0,\n          3.0\n        ],\n        \"min\": [\n          106.5,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          7.0,\n          3.0\n        ],\n        \"min\": [\n          201.5,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 72.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 152.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5305,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5305,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5306,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5306,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5307,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5307,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 14597,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5308,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5308,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5309,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5309,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          108.5,\n          35.0,\n          3.0\n        ],\n        \"min\": [\n          106.5,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          7.0,\n          3.0\n        ],\n        \"min\": [\n          201.5,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 72.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 152.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5310,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5310,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5311,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5311,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5312,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "fz_n",
+            "expression": 1.5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5312,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.5,\n  \"errors\": [],\n  \"expression\": \"1.5\",\n  \"name\": \"fz_n\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 1.5\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5313,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5313,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          108.5,\n          35.0,\n          9.0\n        ],\n        \"min\": [\n          106.5,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          7.0,\n          9.0\n        ],\n        \"min\": [\n          201.5,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 216.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 440.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5314,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5314,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5315,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5315,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5316,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5316,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 14732,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5317,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5317,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5318,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5318,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          108.5,\n          35.0,\n          9.0\n        ],\n        \"min\": [\n          106.5,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          7.0,\n          9.0\n        ],\n        \"min\": [\n          201.5,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 216.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 440.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5319,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5319,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5320,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5320,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5321,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "offset_mm",
+            "expression": 100
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5321,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 100.0,\n  \"errors\": [],\n  \"expression\": \"100\",\n  \"name\": \"offset_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 100.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5322,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5322,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          98.5,\n          35.0,\n          9.0\n        ],\n        \"min\": [\n          96.5,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          7.0,\n          9.0\n        ],\n        \"min\": [\n          201.5,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 216.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 440.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5323,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5323,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5324,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5324,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5325,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5325,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 14793,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5326,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5326,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0171/native-workers/worker-2/examples/scale_linked_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5327,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5327,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          98.5,\n          35.0,\n          9.0\n        ],\n        \"min\": [\n          96.5,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          203.5,\n          7.0,\n          9.0\n        ],\n        \"min\": [\n          201.5,\n          -5.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (Part:2)\",\n      \"volume_mm3\": 216.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 440.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5328,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5328,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\",\n        \"Scale1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5329,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5329,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"component\": 2,\n    \"factor\": \"1\",\n    \"factors\": [\n      \"fx_n\",\n      \"fy_n\",\n      \"fz_n\"\n    ],\n    \"origin\": [\n      1.0,\n      2.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fx_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d8\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fy_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"fz_n\",\n      \"label\": \"Z scale\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
