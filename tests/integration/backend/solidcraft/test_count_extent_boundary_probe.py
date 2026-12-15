@@ -5,8 +5,6 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
-from cbpf.ir.primitives3d import CylinderIR
-from cbpf.ir.shape import BooleanIR
 from cbpf.shared.geometry import Plane
 
 
@@ -170,8 +168,6 @@ def test_count_extent_applied_cut_replay(
     path = output / "model.sc"
     query = native_query
     plate = ShapeIR(BoxIR(240, 40, 8), name="Plate")
-    cutter = ShapeIR(CylinderIR(4, 20))
-    cut = ShapeIR(BooleanIR(plate, cutter, "cut"))
     witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
     count, extent = 1, 60
 
@@ -200,8 +196,20 @@ def test_count_extent_applied_cut_replay(
             assert row["id"] == identity and row["name"] == name
 
     with native_session(output, command, role="build") as backend:
-        executed = backend.execute(ModelIR((witness, cut)))
-        source = executed.created_features[-1]
+        backend.execute(ModelIR((witness, plate)))
+        cut = query(
+            backend,
+            "solid.cylinder",
+            {
+                "diameter": 4,
+                "height": 20,
+                "base": [0, 0, -10],
+                "axis": [0, 0, 1],
+                "operation": "cut",
+                "targets": ["Plate"],
+            },
+        )
+        source = cut["feature"]
         source_name = query(backend, "timeline.inspect", {"feature": source})["name"]
         for name, value, unit in (
             ("copies_count", count, ""),
