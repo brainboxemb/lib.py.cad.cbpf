@@ -604,9 +604,7 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
     ]
 
 
-def _shape_role_dict(
-    shape: ShapeIR, producers: dict[int, int]
-) -> dict[str, object]:
+def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, object]:
     """Bind role references to deterministic first-use producer declarations."""
     result = shape.to_dict()
     geometry = shape.geometry

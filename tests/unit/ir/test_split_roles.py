@@ -1,0 +1,109 @@
+"""Verify independent oriented Split role intent and material ownership."""
+
+import pytest
+
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.component import ComponentIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BooleanIR, SplitIR, SplitSideIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Keep, Plane
+
+
+@pytest.mark.verifies("VER-SHAPE-SPLIT-ROLES-IR", id="TEST-SPLIT-ROLE-IDENTITY")
+@pytest.mark.parametrize("reverse", [False, True])
+def test_role_identity_and_serialization(reverse):
+    """Given: Two geometrically equal but independently authored partitions.
+    When: Move both oriented roles in either order and inspect the model.
+    Then: Emit exactly two producer declarations with distinct local indices.
+    """
+    partitions = tuple(
+        ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ)) for _ in range(2)
+    )
+    assert partitions[0] == partitions[1] and partitions[0] is not partitions[1]
+    roots = []
+    for producer in partitions:
+        positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
+        negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+        sides = (negative, positive) if reverse else (positive, negative)
+        roots.extend((sides[0].translated(3, 0, 0), sides[1]))
+    model = ModelIR(tuple(roots))
+    payload = model.to_dict()
+    assert payload == model.to_dict()
+    for index in range(2):
+        moved, untouched = payload["objects"][2 * index : 2 * index + 2]
+        role = moved["geometry"]["source"]["geometry"]
+        sibling = untouched["geometry"]
+        assert role["producer_index"] == sibling["producer_index"] == index
+        assert role["producer"] == partitions[index].to_dict()
+        assert "producer" not in sibling
+        assert {role["role"], sibling["role"]} == {"positive", "negative"}
+        assert moved["geometry"]["offset"] == [3, 0, 0]
+    assert ModelIR((partitions[0],)).to_dict()["objects"] == [
+        partitions[0].to_dict()
+    ]
+
+
+@pytest.mark.verifies("VER-SHAPE-SPLIT-ROLES-IR", id="TEST-SPLIT-ROLE-DEPENDENCIES")
+def test_role_parameter_dependencies():
+    """Given: A shared partition with a parameter and independently moved sides.
+    When: Compile direct neutral model intent.
+    Then: Preserve the shared declaration and independent length expressions.
+    """
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    offset = ParameterIR("distance_mm", LiteralIR(15), "mm")
+    producer = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, height)), Plane.YZ))
+    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
+    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+    moved = positive.translated(0, offset, 0).translated(3, 0, 1)
+    model = ModelIR((negative, moved))
+    assert {p.name: p.unit for p in model.parameters} == {
+        "height_mm": "mm",
+        "distance_mm": "mm",
+    }
+    assert moved.geometry.source.geometry.source is positive
+    assert positive.geometry.producer is negative.geometry.producer is producer
+    assert moved.translated(0, 0, 0) is moved
+    for side in (positive, moved, negative):
+        with pytest.raises(ForgeError):
+            side.center_position()
+        with pytest.raises(ForgeError):
+            side.rotated(0, 0, 30)
+
+
+@pytest.mark.verifies("VER-SHAPE-SPLIT-ROLES-IR", id="TEST-SPLIT-ROLE-REFUSALS")
+def test_invalid_role_ownership():
+    """Given: One complete partition and two explicit side references.
+    When: Reuse the stock, omit or duplicate a side, or consume the aggregate.
+    Then: Reject invalid ownership before any backend execution.
+    """
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    producer = ShapeIR(SplitIR(stock, Plane.YZ))
+    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
+    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+    repeated = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
+    moved = positive.translated(3, 0, 0)
+    for roots in (
+        (positive,),
+        (positive, positive, negative),
+        (positive, repeated, negative),
+        (positive, negative, producer),
+        (positive, negative, stock),
+        (positive, moved, negative),
+        (ShapeIR(BooleanIR(moved, ShapeIR(BoxIR(2, 2, 2)))), negative),
+    ):
+        with pytest.raises(ForgeError, match="Split"):
+            ModelIR(roots)
+    with pytest.raises(ForgeError):
+        SplitSideIR(producer, Keep.BOTH)
+    with pytest.raises(ForgeError):
+        SplitSideIR(ShapeIR(SplitIR(stock, Plane.YZ, Keep.POSITIVE)), Keep.NEGATIVE)
+    with pytest.raises(ForgeError):
+        ShapeIR(SplitSideIR(producer, Keep.POSITIVE), name="Side")
+    component = ComponentIR("Part", (positive, negative))
+    with pytest.raises(ForgeError):
+        ModelIR((component, ComponentIR("Other", (positive, negative))))
+    assert ModelIR((positive, negative)).to_dict()["objects"][0]["geometry"][
+        "producer"
+    ] == producer.to_dict()

@@ -520,3 +520,10 @@ verifications:
     method: Execute the documented relative Move after retaining one side.
     criteria:
       - One closed 480 mm³ body with bounds (0,11,0) to (10,19,6) mm.
+  - id: VER-SHAPE-SPLIT-ROLES-IR
+    verifies: [SPEC-SHAPE-SPLIT-ROLES]
+    owner: unit.ir
+    method: Construct exact producer and side references, validate owner accounting and serialize independent partitions.
+    criteria:
+      - Preserve one producer declaration per identity and both oriented roles.
+      - Reject partial, duplicate, foreign, overlapping or unsupported material use.
