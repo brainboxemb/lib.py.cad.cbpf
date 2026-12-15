@@ -656,3 +656,17 @@ A registration is not itself a modeling capability. The additional declaration `
 | `drawing.center_marks.from_holes` | [drawing_centre_circle.rs:57–62](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/drawing_centre_circle.rs#L57-L62), [117–160](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/drawing_centre_circle.rs#L117-L160) | Input cardinality determines result type: one mark; two marks plus line; >=3 circle; validate references before adding, reject duplicate holes. Exact result cardinality applies to documentation too. |
 
 This table accounts for all 25 additions (14 grouped or individual rows). Handler/description-only entries still need target test/fixture evidence, and all need a scope decision. It does not turn the 377 original modeling candidate IDs into 402 automatically.
+
+
+### Recheck measured 0.61.0 quantity counterexamples in the 0.65.0 source
+
+The separate [functional reconciliation](solidcraft-input-matrix-reconciliation-s178.md), sections 30–35, records actual 0.61.0 research #1107, run 49643257105: 27 focused CAD cases, 20 pass and 7 fail. This is not a target-engine execution.
+
+| Observed original-runtime behavior | 0.65.0 source inspection |
+| --- | --- |
+| Ordinary signed rectangular spacing supports body, applied effect, sketch and linked occurrence; all 12 pass. | No target capability conclusion beyond the source-delta review; signed rectangular replay must be requalified if the target engine is adopted. |
+| Applied omission survives retirement/recreation; sketch construction suppression is lost when the slot is recreated (both spacing signs). | [Retirement](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/sketch/src/pattern.rs#L345-L352) still removes retired instance geometry and [copying](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/sketch/src/pattern.rs#L803-L815) still takes construction state from the seed. No fix demonstrated by the target source. |
+| Circular count one succeeds for body expression and sketch literal but fails for sketch expression. | [Command](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/sketch_pattern.rs#L146-L158) still invokes the special expression validator, and [circular_quantity](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/sketch/src/pattern.rs#L254-L262) still imposes count >=2. General numeric count path remains separate. |
+| Solid source ceiling is 10,000, sketch ceiling 500; CBPF public limit 500. | [Solid maximum constant](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/doc/src/eval.rs#L23510-L23513) remains 10,000. No expanded-count qualification or API amendment authorized. |
+
+Upgrading alone must not be presented as a resolution of the original functional inconsistencies. Keep direct command evidence, accepted CBPF contract and target source inference separate.
