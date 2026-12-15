@@ -4,10 +4,9 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.shared.geometry import Plane
 
 
 @pytest.mark.parametrize("direction", ["positive", "negative"])
@@ -38,8 +37,8 @@ def test_independent_finite_sides(direction, native_case, native_session, native
 
     with native_session(output, command, role="build") as backend:
         witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
-        profile = SketchIR("Profile", Plane.XY, (Circle2DIR(10),))
-        (sketch,) = backend.execute(ModelIR((witness, profile))).created_sketches
+        backend.execute(ModelIR((witness,)))
+        sketch = _circle_sketch(backend, query, "Profile", 0)
         for key, value in (("first_mm", first), ("second_mm", second)):
             query(
                 backend,
@@ -121,10 +120,8 @@ def test_mixed_cut_sides(unbounded_side, native_case, native_session, native_que
         stock = ShapeIR(BoxIR(40, 40, dimension), name="Stock")
         above = ShapeIR(BoxIR(20, 20, 2), position=(0, 0, 100), name="Above")
         below = ShapeIR(BoxIR(20, 20, 2), position=(0, 0, -100), name="Below")
-        profile = SketchIR("Bore", Plane.XY, (Circle2DIR(10),), offset=10)
-        (sketch,) = backend.execute(
-            ModelIR((stock, above, below, profile))
-        ).created_sketches
+        backend.execute(ModelIR((stock, above, below)))
+        sketch = _circle_sketch(backend, query, "Bore", 10)
         query(
             backend,
             "parameters.add",
@@ -168,3 +165,22 @@ def test_mixed_cut_sides(unbounded_side, native_case, native_session, native_que
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             verify(backend)
+
+
+def _circle_sketch(backend, query, name, z):
+    # Direct command probe: do not ask CBPF to admit a mixed planar root.
+    sketch = query(
+        backend,
+        "sketch.create",
+        {
+            "name": name,
+            "plane": {
+                "origin": [0, 0, z],
+                "x_dir": [1, 0, 0],
+                "y_dir": [0, 1, 0],
+            },
+        },
+    )["sketch"]
+    query(backend, "sketch.circle.center", {"center": [0, 0], "radius": 5})
+    query(backend, "sketch.finish", {})
+    return sketch
