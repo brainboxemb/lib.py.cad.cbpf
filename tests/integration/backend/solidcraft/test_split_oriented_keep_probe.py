@@ -455,12 +455,15 @@ def test_move_exact_oriented_convex_sides(
 
 
 @pytest.mark.parametrize("side", [-1, 1])
-def test_move_retained_convex_side(side, native_case, native_session, native_query):
+@pytest.mark.parametrize("initial", [0, 15])
+def test_move_retained_convex_side(
+    side, initial, native_case, native_session, native_query
+):
     """Given: A Box partition and exact removal of the opposite oriented side.
     When: Move the surviving side and edit the plane, stock and move distance.
     Then: Preserve the intended retained material and all managed feature IDs.
     """
-    output, command = native_case(f"split_retained_move_{side}")
+    output, command = native_case(f"split_retained_move_{side}_{initial}")
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(2), "mm")
@@ -476,7 +479,7 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
         "section_mm": 2,
         "angle_deg": 0,
         "stock_x_mm": 1,
-        "move_y_mm": 15,
+        "move_y_mm": initial,
     }
 
     def verify(backend):
@@ -520,7 +523,7 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
         native_query(
             backend,
             "parameters.add",
-            {"name": "move_y_mm", "expression": 15, "unit": "mm"},
+            {"name": "move_y_mm", "expression": initial, "unit": "mm"},
         )
         move = native_query(
             backend,
