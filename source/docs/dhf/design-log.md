@@ -1,11 +1,21 @@
-# Step0176 — Linear pattern count and extent (Candidate)
+# Step0177 — Shared operation and result contracts (Candidate)
+
+[Change 0446](changes/0446-shared-operation-result-contracts.md), #947.
+Architecture correction against audit #1098 R1/R2. Preserve existing
+public behavior, neutral encoding, ownership and SolidCraft command
+schema. One continuation policy and shared exact operand binding;
+qualification and finding-level closure pending.
+
+# Step0176 — Linear pattern count and extent (Accepted)
 
 [Change 0445](changes/0445-linear-pattern-extent.md), #947.
 Approved 2026-12-15 13:34 UTC. Existing body/sketch pattern owners and
 source binding retain authored extent, with shared initial pitch
 semantics and the existing result demand. Pinned production SCPF
 0baee90c: preserve existing spacing API; extent is a CBPF extension,
-production parity not claimed. Qualification pending.
+production parity not claimed. Ready 49555436410 and permanent
+49557430414 passed; DEV e3d8dfea, evidence 3e85eeaa,
+exact snapshot cc40e02a. [S176 review](history/reviews/step0176-linear-pattern-extent.md).
 
 # Step0175 — Shared material transition validation (Accepted)
 
