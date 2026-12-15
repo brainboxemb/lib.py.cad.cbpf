@@ -93,6 +93,7 @@ from cbpf.ir.shape import (
     ShapeIR,
     ShellIR,
     SplitIR,
+    split_history,
 )
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
@@ -205,6 +206,7 @@ class ShapeTranslator:
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
         scale_history: set[int] = set()
+        retained_history: set[int] = set()
         for index, step in enumerate(commands):
             if (
                 step.extrusion is not None
@@ -263,8 +265,21 @@ class ShapeTranslator:
                         "Scale history supports only ordered Scale, Move and Rotate."
                     )
                 scale_history.add(index)
+            if step.target in retained_history:
+                if (
+                    not isinstance(step.command, MoveCommand)
+                    or step.tool is not None
+                    or step.fixed_targets
+                    or step.material is not None
+                    or step.appearance is not None
+                    or step.named_feature is not None
+                    or step.feature_target is not None
+                    or step.pattern_source
+                ):
+                    raise _copy_error("Retained Split supports only relative Move.")
+                retained_history.add(index)
             if isinstance(step.command, SplitCommand) and (
-                index not in roots
+                (step.command.keep is Keep.BOTH and index not in roots)
                 or step.target is None
                 or step.tool is not None
                 or commands[step.target].result_role != "single"
@@ -276,8 +291,13 @@ class ShapeTranslator:
                 )
             ):
                 raise _copy_error(
-                    "Split requires an unannotated terminal result and stable scalar source."
+                    "Split requires an unannotated result and stable scalar source."
                 )
+            if (
+                isinstance(step.command, SplitCommand)
+                and step.command.keep is not Keep.BOTH
+            ):
+                retained_history.add(index)
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
@@ -290,8 +310,15 @@ class ShapeTranslator:
                     )
                 if source.result_role == "terminal_joint":
                     raise _copy_error("Joint material results are terminal.")
-                if source.result_role == "terminal_split":
-                    raise _copy_error("Split material results are terminal.")
+                if dependency in retained_history and (
+                    step.target != dependency or index not in retained_history
+                ):
+                    raise _copy_error("Retained Split cannot be an independent operand.")
+                if (
+                    source.result_role == "terminal_split"
+                    and dependency not in retained_history
+                ):
+                    raise _copy_error("Complete Split material results are terminal.")
                 if dependency in step.fixed_targets and source.result_role != "single":
                     raise _copy_error(
                         "Fixed participants require stable scalar results."
@@ -320,6 +347,11 @@ class ShapeTranslator:
             for index in scale_history
         ):
             raise _copy_error("Scale history must end at one authored root.")
+        if any(
+            index not in roots and _available(index, commands)
+            for index in retained_history
+        ):
+            raise _copy_error("Retained Split history must end at one authored root.")
         _bind_projection_sources(commands, roots, model.objects, owner)
         _validate_sheet_plan(commands, roots)
         for switch in switches:
@@ -840,6 +872,12 @@ class ShapeTranslator:
                 PlannedCommand(SplitCommand(geometry.plane, keep=geometry.keep), source)
             )
             return len(commands) - 1
+        if isinstance(geometry, BodyMoveIR) and split_history(shape) is not None:
+            if parent != (0, 0, 0):
+                raise _copy_error("Retained Split requires an owner-local Move.")
+            return plan_transform(
+                shape, geometry, parent, _PlanContext(self, commands, copies)
+            )
         position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             return plan_pattern(
