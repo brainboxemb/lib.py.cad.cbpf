@@ -13,7 +13,10 @@ from cbpf.ir.shape import ScaleIR
     "VER-SHAPE-ASSOCIATIVE-SCALE-INTENT", id="TEST-ASSOCIATIVE-SCALE-INTENT"
 )
 def test_associated_scale_authoring():
-    """Preserve the exact source and update the authored origin symbolically."""
+    """Given: A parameterized corner-anchored Box and independent witness.
+    When: Author associated scale and rotation.
+    Then: Preserve source identity and symbolic authored origin.
+    """
     with collect_roots() as roots:
         length = Parameter("length_mm", 20)
         factor = Parameter("factor_n", 0.5)
@@ -46,7 +49,10 @@ def test_associated_scale_authoring():
     "VER-SHAPE-ASSOCIATIVE-SCALE-INTENT", id="TEST-ASSOCIATIVE-SCALE-INVALID-CORNER"
 )
 def test_scale_vertex_requires_full_corner(anchor):
-    """Refuse a face center or edge midpoint rather than selecting a vertex."""
+    """Given: A face, edge or center anchor.
+    When: Author a vertex selector.
+    Then: Reject an incomplete corner.
+    """
     with pytest.raises(ForgeError, match="complete Box corner"):
         ScalePivot.vertex(anchor)
 
@@ -56,7 +62,10 @@ def test_scale_vertex_requires_full_corner(anchor):
     "VER-SHAPE-ASSOCIATIVE-SCALE-INTENT", id="TEST-ASSOCIATIVE-SCALE-SOURCE-REFUSAL"
 )
 def test_associated_scale_refuses_unsupported_source(kind):
-    """Refuse unsupported geometry without consuming the current root."""
+    """Given: Geometry outside the associated selector scope.
+    When: Author the scale.
+    Then: Refuse it without consuming the current root.
+    """
     with collect_roots() as roots:
         if kind == "sphere_vertex":
             stock = Sphere(6)
