@@ -220,3 +220,98 @@ def test_scaled_overlap_operand_replay(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("operation", ["cut", "join", "intersect"])
+def test_scaled_operand_disjoint_membership(
+    operation, native_case, native_session, native_query
+):
+    """Given: A stock and scaled cutter with initially overlapping material.
+    When: Increase scale until the cutter no longer intersects the stock.
+    Then: Test the geometric set result and restoration, not a fixed body count.
+    """
+    output, command = native_case(f"scaled_disjoint_{operation}")
+    design = output / "model.sc"
+    factor = ParameterIR("factor_n", LiteralIR(1), "")
+    stock = ShapeIR(BoxIR(20, 12, 8), anchor="bottom", name="Stock")
+    tool = ShapeIR(BoxIR(6, 4, 6), position=(8, 0, 5), anchor="bottom", name="Cutter")
+    tool = ShapeIR(ScaleIR(tool, (factor, 1, 1), (1, 0, 0)), name="Cutter")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((witness, stock, tool))
+
+    def verify(backend, f):
+        tool_lo, tool_hi = 1 + 4 * f, 1 + 10 * f
+        overlap = max(0, min(10, tool_hi) - max(-10, tool_lo))
+        common = overlap * 4 * 3
+        expected = []
+        if operation == "cut":
+            expected = [((-10, -6, 0), (10, 6, 8), 1920 - common)]
+        elif operation == "join":
+            if overlap:
+                expected = [
+                    (
+                        (-10, -6, 0),
+                        (max(10, tool_hi), 6, 11),
+                        1920 + (tool_hi - tool_lo) * 24 - common,
+                    )
+                ]
+            else:
+                expected = [
+                    ((-10, -6, 0), (10, 6, 8), 1920),
+                    ((tool_lo, -2, 5), (tool_hi, 2, 11), (tool_hi - tool_lo) * 24),
+                ]
+        elif overlap:
+            expected = [((tool_lo, -2, 5), (10, 2, 8), common)]
+        measured = {body.name: body for body in backend.measure()}
+        sentinel = measured.pop("Sentinel")
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        assert len(measured) == len(expected)
+        for body, (lo, hi, volume) in zip(
+            sorted(measured.values(), key=lambda item: item.minimum),
+            sorted(expected),
+            strict=True,
+        ):
+            assert body.closed
+            assert body.minimum == pytest.approx(lo, abs=1e-5)
+            assert body.maximum == pytest.approx(hi, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume)
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1
+        assert set(nodes[0]["bodies"]) == {*measured, "Sentinel"}
+        row = native_query(backend, "timeline.inspect", {"feature": identity})
+        assert row["id"] == identity and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(model)
+        response = native_query(
+            backend,
+            "solid.combine",
+            {
+                "operation": operation,
+                "target": "Stock",
+                "tools": ["Cutter"],
+                "keep_tools": False,
+            },
+        )
+        identity = response["feature"]
+        name = native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+        verify(backend, 1)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 1)
+        for factor_value in (3, 1):
+            edit = native_query(
+                backend,
+                "parameters.change",
+                {"name": "factor_n", "expression": factor_value},
+            )
+            assert edit["errors"] == [], (operation, edit)
+            verify(backend, factor_value)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, factor_value)
