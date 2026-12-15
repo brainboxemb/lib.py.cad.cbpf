@@ -39,7 +39,7 @@ ownership; the added option is an extension, not a parity claim.
 | Permanent | 49557430414, qualification and archive jobs passed |
 | Evidence | 3e85eeaa123e190b090a251fd726dd983e722ed3 |
 | Archive | snapshot/step0176, cc40e02a342048ff7bde9534ffb1a204c0540b51 |
-| Extended | 49558822621, independent qualification active at review |
+| Extended | 49558822621, independent qualification passed |
 | Exact candidate, merge and DEV tree | eff49bfaf775f005c494b3ecbe073a6a9016c693 |
 
 Full Ready and permanent: 2287 unit, 504 source integration, 539
