@@ -46,35 +46,6 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
         """Return the current immutable view of observed live identities."""
         return frozenset(self._live)
 
-    def _members(
-        self, key: ResultKey, *, aggregate: bool
-    ) -> tuple[BodyHandle, ...] | None:
-        """Resolve current material without treating an aggregate as scalar."""
-        index = key.producer if isinstance(key, ResultRef) else key
-        if not 0 <= index < len(self._results):
-            raise _invalid("Missing earlier operation result.")
-        groups = self._results[index]
-        if isinstance(key, ResultRef):
-            members = groups.get(key.role)
-            if members is None or any(self._live.get(h) != key for h in members):
-                return None
-            return members
-        if None in groups:
-            members = groups[None]
-            if members is None or any(self._live.get(h) != index for h in members):
-                return None
-            return members
-        if not aggregate:
-            return None
-        result: list[BodyHandle] = []
-        for role, members in groups.items():
-            assert role is not None and members is not None
-            owner = ResultRef(index, role)
-            if any(self._live.get(h) != owner for h in members):
-                return None
-            result.extend(members)
-        return tuple(result)
-
     def operand(self, index: ResultKey | None) -> BodyHandle | None:
         """Resolve exactly one live body from an earlier logical result."""
         if index is None:
@@ -154,6 +125,65 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
         }
         self._record(groups, consumed, feature)
 
+    def record_feature(self, index: int, handle: FeatureHandle) -> None:
+        """Bind the current operation to its observed feature identity."""
+        if index != len(self._results) or index in self._features or handle is None:
+            raise _invalid("Invalid named feature identity.")
+        self._features[index] = handle
+
+    def feature(self, index: int) -> FeatureHandle:
+        """Resolve a feature produced by an earlier operation."""
+        if index not in self._features or not 0 <= index < len(self._results):
+            raise _invalid("Missing named feature identity.")
+        return self._features[index]
+
+    def final(self, roots: tuple[ResultKey, ...]) -> tuple[BodyHandle, ...]:
+        """Require disjoint current roots to account for every surviving body."""
+        if len(roots) != len(set(roots)):
+            raise _invalid("Duplicate model root result.")
+        result: list[BodyHandle] = []
+        seen: set[BodyHandle] = set()
+        for root in roots:
+            identities = self._members(root, aggregate=True)
+            if identities is None:
+                raise _invalid("Model root is not a current material result.")
+            if seen.intersection(identities):
+                raise _invalid("Overlapping model root results.")
+            seen.update(identities)
+            result.extend(identities)
+        if self._live.keys() != seen:
+            raise _invalid("Unexpected surviving model results.")
+        return tuple(result)
+
+    def _members(
+        self, key: ResultKey, *, aggregate: bool
+    ) -> tuple[BodyHandle, ...] | None:
+        """Resolve current material without treating an aggregate as scalar."""
+        index = key.producer if isinstance(key, ResultRef) else key
+        if not 0 <= index < len(self._results):
+            raise _invalid("Missing earlier operation result.")
+        groups = self._results[index]
+        if isinstance(key, ResultRef):
+            members = groups.get(key.role)
+            if members is None or any(self._live.get(h) != key for h in members):
+                return None
+            return members
+        if None in groups:
+            members = groups[None]
+            if members is None or any(self._live.get(h) != index for h in members):
+                return None
+            return members
+        if not aggregate:
+            return None
+        result: list[BodyHandle] = []
+        for role, members in groups.items():
+            assert role is not None and members is not None
+            owner = ResultRef(index, role)
+            if any(self._live.get(h) != owner for h in members):
+                return None
+            result.extend(members)
+        return tuple(result)
+
     def _record(
         self,
         groups: dict[str | None, tuple[BodyHandle, ...] | None],
@@ -185,37 +215,6 @@ class BodyExecution(Generic[BodyHandle, FeatureHandle]):
         self._results.append(groups)
         if feature is not None:
             self._features[index] = feature
-
-    def record_feature(self, index: int, handle: FeatureHandle) -> None:
-        """Bind the current operation to its observed feature identity."""
-        if index != len(self._results) or index in self._features or handle is None:
-            raise _invalid("Invalid named feature identity.")
-        self._features[index] = handle
-
-    def feature(self, index: int) -> FeatureHandle:
-        """Resolve a feature produced by an earlier operation."""
-        if index not in self._features or not 0 <= index < len(self._results):
-            raise _invalid("Missing named feature identity.")
-        return self._features[index]
-
-    def final(self, roots: tuple[ResultKey, ...]) -> tuple[BodyHandle, ...]:
-        """Require disjoint current roots to account for every surviving body."""
-        if len(roots) != len(set(roots)):
-            raise _invalid("Duplicate model root result.")
-        result: list[BodyHandle] = []
-        seen: set[BodyHandle] = set()
-        for root in roots:
-            identities = self._members(root, aggregate=True)
-            if identities is None:
-                raise _invalid("Model root is not a current material result.")
-            if seen.intersection(identities):
-                raise _invalid("Overlapping model root results.")
-            seen.update(identities)
-            result.extend(identities)
-        if self._live.keys() != seen:
-            raise _invalid("Unexpected surviving model results.")
-        return tuple(result)
-
 
 def _invalid(message: str) -> ForgeError:
     return ForgeError("BACKEND_INVALID_RESPONSE", message, "backend_execution")
