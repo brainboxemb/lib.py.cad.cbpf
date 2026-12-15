@@ -2589,3 +2589,30 @@ Root cases have direct-engine evidence; qualify definition-local
 cases independently before claiming them. The broader approved
 parts.positive/negative target remains a separate ownership design
 problem. No step number or implementation is allocated by this note.
+
+
+### Independent Boolean boundary controls
+
+Focused [49504098607](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49504098607)
+at 96196ac7 passed both separate boundary controls on the merged
+S170 source. The original two-body and empty-result oracles remain
+unchanged in #1075. The focused run intentionally selects the new
+test file only; it is not acceptance of the original broader suite.
+
+For disconnected Join, one Stock identity contains two closed
+kernel shells. Volume is the sum of the independent box volumes,
+the bounds enclose both pieces, and exact point classification
+reports material inside both pieces and outside the intervening
+gap. Returning to an overlapping factor restores one shell.
+Saved reopening preserves these results and the managed feature
+identity. Intersect reports an explicit empty-intersection error
+when overlap disappears, then recovers at a valid factor with
+exact overlap bounds and volume and saved reopening. This does
+not establish publication of an empty successful result.
+
+Consequently body count, shell count and authored result cardinality
+are distinct. A future scaled Boolean contract cannot require one
+connected component just because one body handle is retained, or
+promise successful empty Intersect. Review the existing Boolean
+contract first rather than changing the desired test results to
+fit the observed command. No product implementation is changed.
