@@ -1534,6 +1534,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/execution.py": {"cbpf.backend.core.execution"},
         "backend/core/execution.py": {
+            "dataclasses",
             "collections.abc",
             "typing",
             "cbpf.shared.diagnostics",
