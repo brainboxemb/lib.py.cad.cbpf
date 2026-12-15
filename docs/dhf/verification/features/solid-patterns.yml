@@ -464,3 +464,10 @@ verifications:
     criteria:
       - The exact selected disk regions retain their logical curve identities and expected bore centers and volume.
       - A collapsed row resolves the original without introducing a second profile.
+  - id: VER-PAT-LINEAR-DISTANCES-IR
+    verifies: [SPEC-SOLPAT-LINEAR-DISTANCES, SPEC-SKPAT-LINEAR-DISTANCES, BKS-SC-SOLPAT-LINEAR-DISTANCES, BKS-SC-SKPAT-LINEAR-DISTANCES]
+    owner: unit.legacy
+    method: Author equivalent cyclic and derived-count rows; inspect initial stations and commands.
+    criteria:
+      - Preserve exact authored distance fields and scalar units, original-inclusive quantity and initial observed profile index mapping.
+      - Reject invalid combinations, unused invalid gaps, out-of-span pitches and excessive quantity.
