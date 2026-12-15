@@ -172,7 +172,10 @@ def test_existing_neutral_continuation_and_plan_agree(
 
 
 def test_restricted_origin_preserves_exact_receiver_and_role():
-    """Find the authored restricted result without crossing an unrelated operation."""
+    """Given: Restricted results and their ordered continuation histories.
+    When: Resolve the restriction and its authored origin.
+    Then: Preserve the exact origin without crossing unrelated operations.
+    """
     stock = ShapeIR(BoxIR(20, 8, 6))
     scale = ShapeIR(ScaleIR(stock, 2))
     moved_scale = ShapeIR(BodyMoveIR(scale, (1, 0, 0)))
@@ -201,7 +204,10 @@ def test_restricted_origin_preserves_exact_receiver_and_role():
 
 
 def test_owner_and_planner_consult_shared_continuation_policy(monkeypatch):
-    """Observe the shared rule at both existing independent validation boundaries."""
+    """Given: A valid moved scale and a policy that refuses its continuation.
+    When: Validate ownership and separately plan the existing model.
+    Then: Both independent checks consult the shared policy.
+    """
     stock = ShapeIR(BoxIR(20, 8, 6))
     scale = ShapeIR(ScaleIR(stock, 2))
     moved = ShapeIR(BodyMoveIR(scale, (1, 0, 0)))

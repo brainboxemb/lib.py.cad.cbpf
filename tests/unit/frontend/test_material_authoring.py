@@ -174,7 +174,10 @@ def test_existing_continuation_contract_across_owners(
 
 
 def test_frontend_consults_shared_continuation_policy(monkeypatch):
-    """Refuse a direct continuation when the shared policy refuses it."""
+    """Given: A scaled body and a shared policy that refuses Move.
+    When: Author a relative displacement.
+    Then: Consult the shared rule and preserve the original root.
+    """
     with collect_roots() as roots:
         result = Box(20, 8, 6).scale(2)
         before = tuple(roots.values())
