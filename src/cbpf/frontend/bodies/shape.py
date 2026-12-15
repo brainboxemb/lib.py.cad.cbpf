@@ -76,7 +76,7 @@ from cbpf.ir.sheet_metal import (
     valid_sheet_history,
 )
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Plane, Vector
+from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Keep, Plane, Vector
 from cbpf.shared.geometry.frame import XYZ
 from cbpf.shared.geometry.plane import ConstructionPlane
 from cbpf.shared.geometry.scale_pivot import ScalePivot
@@ -389,14 +389,17 @@ class Shape:
             register(result, self, intent=prepared)
         return result
 
-    def split(self, plane: Plane | ConstructionPlane) -> Shape:
+    def split(
+        self, plane: Plane | ConstructionPlane, *, keep: Keep = Keep.BOTH
+    ) -> Shape:
         """Partition the current shape with an editable owner-local plane.
 
         Args:
             plane: Standard or transformed plane in the material owner.
+            keep: Retain both sides or one oriented side of supported convex stock.
 
         Returns:
-            The terminal material result containing all partition pieces.
+            The terminal material result containing the retained partition pieces.
 
         Raises:
             ForgeError: Invalid ownership, plane or terminal result use.
@@ -414,7 +417,7 @@ class Shape:
                 "model_definition",
             )
         support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
-        intent = ShapeIR(SplitIR(self._intent, support))
+        intent = ShapeIR(SplitIR(self._intent, support, keep))
         validate_owner(
             (
                 *tuple(root.to_ir() for root in remaining if isinstance(root, Shape)),
