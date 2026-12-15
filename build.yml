@@ -1,4 +1,6 @@
 schema: 1
-branch: issue/947-s178-shared-placement
+branch: issue/947-signed-row-functional-probe
 steps: [step0178]
-layers: [static, unit, docs, integration]
+layers: [static, backend]
+library_tests:
+  - integration/backend/solidcraft/test_signed_row_functional_probe.py
