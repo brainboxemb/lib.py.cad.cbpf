@@ -604,6 +604,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
         },
         "ir/operations/history.py": {
+            "cbpf.shared.geometry.keep",
             "cbpf.ir.primitives3d.box",
             "__future__",
             "collections.abc",
@@ -740,6 +741,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
         },
         "backend/solidcraft/commands/rotate.py": {
+            "cbpf.ir.operations.history",
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
             "cbpf.shared.geometry.rotation",
@@ -767,6 +769,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/scale.py": {
+            "cbpf.ir.operations.history",
             "typing",
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
@@ -1827,7 +1830,9 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.move",
             "cbpf.backend.solidcraft.commands.command",
         },
-        "backend/solidcraft/commands/command.py": {"abc", "dataclasses", "__future__"},
+        "backend/solidcraft/commands/command.py": {
+            "abc", "dataclasses", "__future__", "typing", "cbpf.ir.operations.history",
+        },
         "backend/solidcraft/sketch_projection.py": {
             "dataclasses",
             "typing",
@@ -1881,6 +1886,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/move.py": {
+            "cbpf.ir.operations.history",
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
         },
@@ -1893,6 +1899,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/plan.py": {
+            "collections.abc",
             "cbpf.backend.core.execution",
             "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.extrude",

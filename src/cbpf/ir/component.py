@@ -7,12 +7,17 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import material_closure, material_dependencies
+from cbpf.ir.operations.history import (
+    MaterialUse,
+    RestrictedMaterial,
+    lineage_of,
+    material_closure,
+    material_dependencies,
+)
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.shape import (
     BodyMoveIR,
-    BodyRotateIR,
     JointCutIR,
     ScaleIR,
     ShapeIR,
@@ -620,23 +625,28 @@ def material_ownership(
         *,
         owner: int,
         root: bool = False,
-        scale_allowed: bool = False,
-        split_allowed: bool = False,
+        allowed: frozenset[RestrictedMaterial] = frozenset(),
     ) -> None:
-        if isinstance(node.geometry, ScaleIR) and not scale_allowed:
+        if isinstance(node.geometry, ScaleIR) and RestrictedMaterial.SCALED not in allowed:
             raise ForgeError(
                 "INVALID_SCALE",
                 "Scale history requires a final contiguous transform chain.",
                 "model_definition",
             )
-        if isinstance(node.geometry, SplitSideIR) and not (root or split_allowed):
+        if isinstance(node.geometry, SplitSideIR) and not (
+            root or RestrictedMaterial.RETAINED_SPLIT in allowed
+        ):
             raise ForgeError(
                 "INVALID_SPLIT",
                 "Split sides support only relative Move.",
                 "model_definition",
             )
         if isinstance(node.geometry, SplitIR) and not (
-            root or (split_allowed and node.geometry.keep is not Keep.BOTH)
+            root
+            or (
+                RestrictedMaterial.RETAINED_SPLIT in allowed
+                and node.geometry.keep is not Keep.BOTH
+            )
         ):
             raise ForgeError(
                 "INVALID_SPLIT",
@@ -672,14 +682,11 @@ def material_ownership(
             partitions.update(id(member) for member in material_closure(node))
         if isinstance(node.geometry, ScaleIR) and key not in scales:
             scales.update(id(member) for member in material_closure(node))
+        lineage = lineage_of(node)
+        use = lineage.use if lineage is not None else MaterialUse.OTHER
+        continuation = frozenset(result for result in allowed if result.accepts(use))
         for dependency in material_dependencies(node):
-            visit(
-                dependency,
-                owner=owner,
-                scale_allowed=scale_allowed
-                and isinstance(node.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR)),
-                split_allowed=split_allowed and isinstance(node.geometry, BodyMoveIR),
-            )
+            visit(dependency, owner=owner, allowed=continuation)
 
     def walk(roots: tuple[OwnerObject, ...], owner: int) -> None:
         for root in roots:
@@ -688,8 +695,9 @@ def material_ownership(
                     root,
                     owner=owner,
                     root=True,
-                    scale_allowed=True,
-                    split_allowed=True,
+                    allowed=frozenset(
+                        (RestrictedMaterial.SCALED, RestrictedMaterial.RETAINED_SPLIT)
+                    ),
                 )
             elif isinstance(root, ComponentIR):
                 walk(root.objects, id(root))

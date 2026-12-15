@@ -35,10 +35,13 @@ from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.component import validate_owner
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
+    MaterialUse,
     Relation,
+    RestrictedMaterial,
     is_pattern_source,
     operation_offsets,
     resolve_applied,
+    restricted_material,
 )
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.parameter_edits import ParameterEditIR
@@ -65,7 +68,6 @@ from cbpf.ir.shape import (
     SplitIR,
     SplitSideIR,
     body_label,
-    has_scale_history,
     split_history,
 )
 from cbpf.ir.sheet_metal import (
@@ -263,7 +265,7 @@ class Shape:
         Returns:
             A translated shape without modifying the original.
         """
-        self._require_scalar_result(allow_scale=True, allow_retained_move=True)
+        self._require_scalar_result(MaterialUse.MOVE)
         if isinstance(split_history(self._intent), SplitSideIR):
             intent = self._intent.translated(
                 dimension_value(x), dimension_value(y), dimension_value(z)
@@ -313,7 +315,7 @@ class Shape:
         Raises:
             ForgeError: Invalid or mixed rotation forms, or invalid angles.
         """
-        self._require_scalar_result(allow_scale=True)
+        self._require_scalar_result(MaterialUse.ROTATE)
         require_owned(self)
         angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
         result = Shape(
@@ -341,7 +343,7 @@ class Shape:
         Returns:
             The same material receiver, retaining ordered rigid-transform composition.
         """
-        self._require_scalar_result(allow_scale=True)
+        self._require_scalar_result(MaterialUse.SCALE)
         remaining = _require_exclusive_roots(
             self, operation="Scale", code="INVALID_SCALE"
         )
@@ -1286,31 +1288,28 @@ class Shape:
         register(views[0], parent, intent=views[0]._intent)
         register(views[1], intent=views[1]._intent)
 
-    def _require_scalar_result(
-        self, *, allow_scale: bool = False, allow_retained_move: bool = False
-    ) -> None:
-        """Reject terminal results and unsupported uses of restricted histories."""
-        if not allow_scale and has_scale_history(self._intent):
+    def _require_scalar_result(self, use: MaterialUse = MaterialUse.OTHER) -> None:
+        """Check the existing continuation demand before authoring a change."""
+        result = restricted_material(self._intent)
+        if result is None or result.accepts(use):
+            return
+        if result is RestrictedMaterial.SCALED:
             raise ForgeError(
                 "INVALID_SCALE",
                 "Scale history supports only ordered Scale, Move and Rotate operations.",
                 "model_definition",
             )
-        partition = split_history(self._intent)
-        if partition is not None and not (
-            allow_retained_move and partition.keep is not Keep.BOTH
-        ):
-            raise ForgeError(
-                "INVALID_SPLIT",
-                "Split material result is terminal.",
-                "model_definition",
-            )
-        if isinstance(self._intent.geometry, JointCutIR):
+        if result is RestrictedMaterial.JOINT:
             raise ForgeError(
                 "INVALID_BOOLEAN",
                 "Joint material result is terminal.",
                 "model_definition",
             )
+        raise ForgeError(
+            "INVALID_SPLIT",
+            "Split material result is terminal.",
+            "model_definition",
+        )
 
     def _edge_modifier(
         self,

@@ -36,6 +36,30 @@ class Continuity(str, Enum):
     BOUNDARY = "boundary"
 
 
+class MaterialUse(Enum):
+    """Distinguish the existing continuation demands of a material operation."""
+
+    OTHER = "other"
+    MOVE = "move"
+    ROTATE = "rotate"
+    SCALE = "scale"
+
+
+class RestrictedMaterial(Enum):
+    """Current bounded continuation of an already authored material result."""
+
+    SCALED = "scaled"
+    RETAINED_SPLIT = "retained_split"
+    COMPLETE_SPLIT = "complete_split"
+    JOINT = "joint"
+
+    def accepts(self, use: MaterialUse) -> bool:
+        """One rule shared by authoring, owner validation and command planning."""
+        if self is RestrictedMaterial.SCALED:
+            return use in (MaterialUse.MOVE, MaterialUse.ROTATE, MaterialUse.SCALE)
+        return self is RestrictedMaterial.RETAINED_SPLIT and use is MaterialUse.MOVE
+
+
 @dataclass(frozen=True)
 class Lineage:
     """Exact authored receiver, dependencies and operation relationship."""
@@ -45,6 +69,7 @@ class Lineage:
     source_keys: tuple[object, ...] = field(default=(), compare=False, repr=False)
     relation: Relation = Relation.MODIFIER
     continuity: Continuity = Continuity.SAME
+    use: MaterialUse = field(default=MaterialUse.OTHER, compare=False)
 
 
 @runtime_checkable
@@ -61,6 +86,26 @@ def lineage_of(node: ShapeIR) -> Lineage | None:
     geometry = node.geometry
     if isinstance(geometry, LineageProvider):
         return geometry.lineage()
+    return None
+
+
+def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
+    """Identify the existing bounded material history, not its body count."""
+    from cbpf.ir.shape import JointCutIR, has_scale_history, split_history
+
+    if has_scale_history(node):
+        return RestrictedMaterial.SCALED
+    partition = split_history(node)
+    if partition is not None:
+        from cbpf.shared.geometry.keep import Keep
+
+        return (
+            RestrictedMaterial.COMPLETE_SPLIT
+            if partition.keep is Keep.BOTH
+            else RestrictedMaterial.RETAINED_SPLIT
+        )
+    if isinstance(node.geometry, JointCutIR):
+        return RestrictedMaterial.JOINT
     return None
 
 
