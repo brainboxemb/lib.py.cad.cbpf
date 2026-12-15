@@ -357,8 +357,13 @@ The execution context owns attempted typed commands, owner-local names
 and edit invalidation. The solid executor owns ordered execution and
 the BodyExecution ledger. It requests topology or feature observations
 only where demanded by the plan. Result normalization and transition
-validation are adapter responsibilities; the generic ledger commits
-validated body and feature identities together. Each live body handle
+validation are adapter responsibilities. The bound command determines the
+shared before/after owner observation demand. Scale and retained Split
+Move share the same exact receiver and inventory effect validation;
+identity Scale alone may report unchanged geometry. Split retains its
+partition effect and fixed-participant cut retains its distinct material
+effects. The generic ledger commits validated body and feature identities
+together. Each live body handle
 belongs to a current ResultKey within its execution owner: an ordinary
 producer index or a ResultRef containing the producer index and output
 role. Consuming one role does not consume its sibling. A later operation

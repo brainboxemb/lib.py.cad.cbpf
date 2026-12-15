@@ -29,8 +29,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S172 | P3e — Independent oriented Split results | Accepted; #1084 merged at fea0ca6d; permanent qualification and archive verified (49526114308) |
 | S173 | P3 — Material result planning consolidation | Accepted; permanent and exact archive verified (49536349318); shared Move lowering and ResultKey binding |
 | S174 | P3 — Shared material authoring and ownership | Accepted; permanent and exact archive verified (49542554711); shared commit and neutral accounting |
-| S175 | P3 — Shared material transition validation | Candidate; Change 0444, common owner observation and managed effect validation |
-| Subsequent steps | Remaining P3 obligations, then P4–P6 | No feature-by-feature extension track; advance on architecture exit criteria |
+| S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
+| Next package | P4 — Pattern Distance and Extrusion Extent | First count + extent contract proposed; review public scope before implementation |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
@@ -117,10 +117,13 @@ obligations, not a request for a wholesale rewrite:
 S174 accepted: shared authoring and material graph accounting
 (obligations 1 and 4 in part; [Change 0443](../dhf/changes/0443-shared-material-authoring-ownership.md),
 [review](../dhf/history/reviews/step0174-shared-material-authoring-ownership.md)).
-S175 consolidates material effect validation (obligation 5;
+S175 accepted: shared material effect validation (obligation 5;
 [Change 0444](../dhf/changes/0444-shared-material-transitions.md)).
-Review residual history restrictions at P3 exit; do not assign a step
-per audit finding. No new public contract or geometry behavior is implied. Do not
+The [P3 exit review](../dhf/history/reviews/step0175-shared-material-transitions.md)
+records all five obligations, actual code changes, qualification and
+remaining explicit compatibility and capability limits. The bounded
+P3 implementation program is closed. No further feature-by-feature
+Scale/Split milestones are allocated. No new public contract or geometry behavior is implied. Do not
 stack dependent candidates before acceptance. Use existing Lineage,
 Relation, Continuity, material_dependencies, ResultRef, BodyExecution and
 atomic registration; extend their contracts only when demonstrated necessary.
@@ -144,7 +147,9 @@ not a line-count quota. P3 is done when the listed obligations are resolved
 or explicitly bounded with a concrete demonstrated reason, supported
 ordinary/role results share composition infrastructure, remaining real
 backend gaps are documented separately, and full qualification passes.
-Then proceed to P4; do not continue abstracting for hypothetical cases.
+This bounded exit is recorded at accepted S175; the residual continuation
+restrictions and role-valued tool gaps remain explicit, with review triggers.
+Proceed to P4; do not continue abstracting for hypothetical cases.
 
 **Parked research.** Preserve #1074, #1075, #1080 and related Scale/Split
 evidence without allocating functional steps. Independent side Scale may
@@ -476,8 +481,8 @@ independent; no catalog migration is an acceptance gate for these steps.
 | --- | --- | --- |
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
 | P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
-| P3 | Result Cardinality and Ownership | S154 planned roles; S158–S161 bounded ordinary tools; S162 closes integrated P3a/P3b. S163 is the approved fixed-participant joint cut; S164 accepted occurrence ownership; S165–S172 bounded Split/Scale. Complete shared result planning, ownership and composition per the active P3 completion section above before P4. Member and dynamic participation gaps remain under #1030/#1032/#1033. |
-| P4 | Pattern Distance and Extrusion Extent | Design available in #948 (formerly P3). |
+| P3 | Result Cardinality and Ownership | Bounded implementation accepted through S175; shared result planning, ownership and effects consolidated. See S175 exit review for remaining scope restrictions and member/dynamic participation gaps #1030/#1032/#1033. |
+| P4 | Pattern Distance and Extrusion Extent | Next package. Existing design in #948 (formerly P3); count + extent research #1092 passed four direct body/sketch cases on 0.61.0. Proposed linear pattern contract requires public scope review before implementation. |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |
 
