@@ -53,9 +53,7 @@ def test_associated_scale_shared_definition(
     )
     rotated = ShapeIR(BodyRotateIR(stock, (0, 0, angle)), name="Stock")
     scaled = ShapeIR(ScaleIR(rotated, (first, 0.5, 2), (2, -1, 1)), name="Stock")
-    pivot = (
-        ScalePivot.vertex(Anchor.BACK_TOP_RIGHT) if vertex else ScalePivot.center()
-    )
+    pivot = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT) if vertex else ScalePivot.center()
     associated = ShapeIR(ScaleIR(scaled, factor, pivot), name="Stock")
     root = ShapeIR(
         BodyRotateIR(associated, (0, parameter("last_deg"), 0)), name="Stock"
@@ -145,7 +143,9 @@ def test_associated_scale_shared_definition(
         assert set(nodes[component]["bodies"]) == {receiver}
         occurrences = {row["id"]: row for row in nodes[component]["occurrences"]}
         assert set(occurrences) == {source_id, linked_id}
-        assert occurrences[source_id]["transform"][3][:3] == pytest.approx((pose, 10, 0))
+        assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
+            (pose, 10, 0)
+        )
         assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
         for feature, name in features:
             row = native_query(backend, "timeline.inspect", {"feature": feature})
