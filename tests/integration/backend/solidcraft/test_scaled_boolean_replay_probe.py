@@ -222,7 +222,7 @@ def test_scaled_overlap_operand_replay(
             verify(backend)
 
 
-@pytest.mark.parametrize("operation", ["cut", "join", "intersect"])
+@pytest.mark.parametrize("operation", ["cut", "intersect", "join"])
 def test_scaled_operand_disjoint_membership(
     operation, native_case, native_session, native_query
 ):
