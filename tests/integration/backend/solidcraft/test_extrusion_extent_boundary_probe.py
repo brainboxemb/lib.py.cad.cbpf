@@ -29,9 +29,7 @@ def test_independent_finite_sides(direction, native_case, native_session, native
         assert witness.minimum == pytest.approx((99, -1, -1))
         assert witness.maximum == pytest.approx((101, 1, 1))
         assert witness.volume_mm3 == pytest.approx(8)
-        lower, upper = (
-            (-second, first) if direction == "positive" else (-first, second)
-        )
+        lower, upper = (-second, first) if direction == "positive" else (-first, second)
         assert result.minimum == pytest.approx((-5, -5, lower))
         assert result.maximum == pytest.approx((5, 5, upper))
         assert result.volume_mm3 == pytest.approx(math.pi * 25 * (first + second))
