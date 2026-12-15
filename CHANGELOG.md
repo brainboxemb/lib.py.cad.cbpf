@@ -55,9 +55,8 @@ and API of the step in which they appear.
 
 - **Changed:** A Box partition retained with `Keep.POSITIVE` or
   `Keep.NEGATIVE` supports ordered relative `Shape.move(...)` calls.
-  Literal distances and parameter expressions remain editable, including
-  initially zero parameter values. Each managed Move preserves the
-  retained side and its independent operation identity.
+  Use literal distances or editable parameter expressions. Each managed
+  Move preserves the retained side and its independent operation identity.
 
   ```python
   from cbpf import Box, Keep, Parameter, Plane
