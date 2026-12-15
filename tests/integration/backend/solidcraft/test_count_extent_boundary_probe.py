@@ -520,7 +520,7 @@ def test_spacing_extent_replay(
                         assert previous[-previous_end] == current[-current_end]
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
-            assert verify(backend, positive)
+            assert verify(backend, positive) == current
             previous = current
 
 
