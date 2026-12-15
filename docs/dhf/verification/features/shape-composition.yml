@@ -424,3 +424,27 @@ verifications:
     method: Compile equivalent file and memory sources with symbolic sphere radius and factor.
     criteria:
       - Exact neutral primitive and scale serialization, independent length and unitless roles.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-INTENT
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale, geometry.scalepivot]
+    owner: unit.frontend
+    method: Author center and vertex selectors and reject unsupported or incomplete selections.
+    criteria:
+      - Retain exact source, point intent, origin expressions and parameter roles without consuming rejected sources.
+  - id: VER-SC-SHAPE-ASSOCIATIVE-SCALE-PLAN
+    verifies: [BKS-SC-SHAPE-ASSOCIATIVE-SCALE]
+    owner: unit.backend
+    method: Plan typed point selectors, validate incident edges and reject overlength rotation expressions.
+    criteria:
+      - Preserve exact receiver, refuse invalid topology and emit no unqualified vertex selector.
+  - id: VER-SC-SHAPE-ASSOCIATIVE-SCALE-REPLAY
+    verifies: [BKS-SC-SHAPE-ASSOCIATIVE-SCALE]
+    owner: integration.backend.solidcraft
+    method: Replay all original Box corners, repeated pivots and anchored symmetric primitives.
+    criteria:
+      - Measure independent bounds, volume, exact Box edges, unchanged witness and saved feature identities.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-EXAMPLE
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, BKS-SC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented Box corner and center scale example.
+    criteria:
+      - One closed body with bounds (5,5,2) to (25,10,4) mm and volume 200 mm³.
