@@ -395,6 +395,7 @@ def test_layer_dependencies() -> None:
         },
         "compilation/__init__.py": set(),
         "compilation/compiler.py": {
+            "cbpf.ir.shape",
             "cbpf.ir.exploded_view",
             "cbpf.frontend.parameters",
             "cbpf.ir.parameter",

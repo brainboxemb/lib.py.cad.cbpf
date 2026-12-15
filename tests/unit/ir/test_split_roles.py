@@ -40,9 +40,7 @@ def test_role_identity_and_serialization(reverse):
         assert "producer" not in sibling
         assert {role["role"], sibling["role"]} == {"positive", "negative"}
         assert moved["geometry"]["offset"] == [3, 0, 0]
-    assert ModelIR((partitions[0],)).to_dict()["objects"] == [
-        partitions[0].to_dict()
-    ]
+    assert ModelIR((partitions[0],)).to_dict()["objects"] == [partitions[0].to_dict()]
 
 
 @pytest.mark.verifies("VER-SHAPE-SPLIT-ROLES-IR", id="TEST-SPLIT-ROLE-DEPENDENCIES")
@@ -104,6 +102,7 @@ def test_invalid_role_ownership():
     component = ComponentIR("Part", (positive, negative))
     with pytest.raises(ForgeError):
         ModelIR((component, ComponentIR("Other", (positive, negative))))
-    assert ModelIR((positive, negative)).to_dict()["objects"][0]["geometry"][
-        "producer"
-    ] == producer.to_dict()
+    assert (
+        ModelIR((positive, negative)).to_dict()["objects"][0]["geometry"]["producer"]
+        == producer.to_dict()
+    )
