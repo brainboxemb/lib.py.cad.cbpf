@@ -432,3 +432,23 @@ for incomplete/stale role selection until a separately approved way
 to request a single side exists; Keep.POSITIVE/NEGATIVE already
 provides explicit removal intent. This avoids silently discarding
 the sibling. No public side-access contract has yet been implemented.
+
+
+### S171 Ready and side-scale follow-up evidence
+
+S171 full Ready run 49509659839 passed at 96d5e099 with 2,223 unit,
+500 source integration, 539 tooling, seven architecture and 876 measured
+SolidCraft cases. The full qualification uses the unchanged existing
+composition evidence and API validation gates. Exact tested merge tree
+a7236b0761ceabfdb71a5683c68d8f69f660fa60. Permanent DEV qualification
+and archive remain separate acceptance requirements.
+
+Research #1074 at a77d7247 passed all eighteen measured cases in
+49510616416. The two added cases scale only one exact oriented convex
+side about a fixed owner-local point. They independently check the
+selected geometry, untouched sibling and witness, feature identities,
+owner inventory, normal reversal, factor/height/offset edits, invalid
+factor and recovery, and saved reopening. This expands the direct
+command feasibility evidence but does not expand the S171 public
+contract. No general dynamic membership, associative pivot after
+partition, or arbitrary post-partition operation is established.
