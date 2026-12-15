@@ -237,3 +237,23 @@ accepted S176 e3d8dfea, retains its complete active product source and
 adds only the two independent feasibility fixtures, research notes and
 a focused branch-local qualification request. Product source and
 snapshots are unchanged. The follow-up cases have not yet been executed.
+
+Run 49560630639 at c5676e6b passed all 24 cases: 20 pattern
+and four extrusion-side witnesses. Cyclic lists repeat beyond their
+first cycle and preserve surviving sketch slots; applied cuts retain
+receiver and feature identity. Spacing/extent sketch endpoints keep
+their curve IDs across the tested partial-to-exact transition, and
+common positions keep their IDs through growth/shrink and saved reopen.
+Both independent finite extrusion directions and mixed finite/through-all
+cuts passed saved edits with exact volumes, bounds and untouched witnesses.
+The first extrusion fixture failed before direct commands because CBPF
+does not admit mixed planar roots; using explicit SolidCraft sketch
+commands isolates the intended backend question without changing CBPF.
+
+The final focused additions test composition with an existing fixed
+profile selection for nonuniform rows and initially zero symbolic
+opposite extrusion distance. This does not imply a public contract or
+a dynamic selected-endpoint identity. In spacing/extent, an existing
+selected endpoint can become a regular station while a new endpoint
+appears; verify fixed curve selection rather than assuming it follows
+the newest endpoint.

@@ -10,15 +10,18 @@ from cbpf.ir.scalar import LiteralIR
 
 
 @pytest.mark.parametrize("direction", ["positive", "negative"])
-def test_independent_finite_sides(direction, native_case, native_session, native_query):
+@pytest.mark.parametrize("initial_second", [4, 0])
+def test_independent_finite_sides(
+    direction, initial_second, native_case, native_session, native_query
+):
     """Given: Two independent length parameters on opposite sketch sides.
     When: Save and edit each side separately without recreating the feature.
     Then: Exact bounds, volume, feature and unrelated body remain valid.
     """
-    output, command = native_case(f"finite_sides_{direction}")
+    output, command = native_case(f"finite_sides_{direction}_{initial_second}")
     path = output / "model.sc"
     query = native_query
-    first, second = 10, 4
+    first, second = 10, initial_second
 
     def verify(backend):
         bodies = {body.name: body for body in backend.measure()}
@@ -69,7 +72,7 @@ def test_independent_finite_sides(direction, native_case, native_session, native
             ("first_mm", 17),
             ("second_mm", 7),
             ("first_mm", 10),
-            ("second_mm", 4),
+            ("second_mm", initial_second),
         ):
             edited = query(
                 backend, "parameters.change", {"name": key, "expression": value}

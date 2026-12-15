@@ -462,3 +462,149 @@ def test_spacing_extent_replay(
             query(backend, "doc.open", {"path": str(path)})
             assert verify(backend, stations(extent)) == current
             previous = current
+
+
+@pytest.mark.parametrize("mode", ["count_list", "spacing_extent"])
+def test_nonuniform_selected_profiles(
+    mode, native_case, native_session, native_query
+):
+    """Given: A nonuniform row and two exact initial circle identities.
+    When: Edit its distance and grow or shrink unselected members.
+    Then: The cut follows the selected curves, not a changing index set.
+    """
+    output, command = native_case(f"selected_{mode}")
+    path = output / "model.sc"
+    query = native_query
+
+    def verify(backend, expected):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Plate", "Witness"}
+        plate, witness = bodies["Plate"], bodies["Witness"]
+        assert plate.closed and witness.closed
+        assert plate.minimum == pytest.approx((-240, -20, -4))
+        assert plate.maximum == pytest.approx((240, 20, 4))
+        assert plate.volume_mm3 == pytest.approx(480 * 40 * 8 - 64 * math.pi)
+        assert witness.volume_mm3 == pytest.approx(8)
+        assert witness.minimum == pytest.approx((-1, 99, -1))
+        assert witness.maximum == pytest.approx((1, 101, 1))
+        circles = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+        selected = {
+            tuple(round(v, 6) for v in curve["center_at"])
+            for curve in circles
+            if curve["id"] in selected_ids
+        }
+        assert selected == {(0, 0), (expected, 0)}
+        faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
+        centers = {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in faces
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2)
+        }
+        assert centers == selected
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        plate = ShapeIR(BoxIR(480, 40, 8), name="Plate")
+        witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
+        backend.execute(ModelIR((plate, witness)))
+        if mode == "count_list":
+            parameters = (("copies_count", 4, ""), ("gap_mm", 10, "mm"))
+            options = {
+                "count": "copies_count",
+                "spacing_list1": ["gap_mm", "2 * gap_mm", "3 * gap_mm"],
+            }
+            initial = 30
+            edits = (
+                ("gap_mm", 15, 45),
+                ("copies_count", 7, 45),
+                ("copies_count", 3, 45),
+                ("gap_mm", 10, 30),
+            )
+        else:
+            parameters = (("extent_mm", 80, "mm"),)
+            options = {
+                "spacing": 15,
+                "extent1": "extent_mm",
+                "copy_at_end1": True,
+            }
+            initial = 80
+            # The old endpoint becomes a regular slot; a new endpoint is unselected.
+            edits = (
+                ("extent_mm", 90, 90),
+                ("extent_mm", 95, 90),
+                ("extent_mm", 80, 80),
+            )
+        for parameter, value, unit in parameters:
+            query(
+                backend,
+                "parameters.add",
+                {"name": parameter, "expression": value, "unit": unit},
+            )
+        sketch = query(
+            backend,
+            "sketch.create",
+            {
+                "name": "Selected row",
+                "plane": {
+                    "origin": [0, 0, 4],
+                    "x_dir": [1, 0, 0],
+                    "y_dir": [0, 1, 0],
+                },
+            },
+        )["sketch"]
+        (seed,) = query(
+            backend, "sketch.circle.center", {"center": [0, 0], "radius": 2}
+        )["curves"]
+        query(
+            backend,
+            "sketch.pattern.rectangular",
+            {
+                "entities": [seed],
+                "dir": [1, 0],
+                "distance1": mode,
+                **options,
+            },
+        )
+        query(backend, "sketch.finish", {})
+        curves = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+        selected_ids = {
+            curve["id"]
+            for curve in curves
+            if math.isclose(curve["center_at"][0], initial, abs_tol=1e-6)
+            or curve["id"] == seed
+        }
+        assert len(selected_ids) == 2
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                "profiles": [
+                    {"curves": [identity]} for identity in sorted(selected_ids)
+                ],
+                "through_all": True,
+                "direction": "negative",
+                "operation": "cut",
+                "targets": ["Plate"],
+            },
+        )["feature"]
+        name = query(backend, "timeline.inspect", {"feature": feature})["name"]
+        verify(backend, initial)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        verify(backend, initial)
+        for parameter, value, expected in edits:
+            result = query(
+                backend,
+                "parameters.change",
+                {"name": parameter, "expression": value},
+            )
+            assert result["errors"] == []
+            verify(backend, expected)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            verify(backend, expected)
