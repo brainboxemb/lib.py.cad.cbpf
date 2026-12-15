@@ -223,6 +223,30 @@ def test_repeated_associated_pivots(
             * values["third_n"]
         )
         assert body.volume_mm3 == pytest.approx(volume, rel=1e-6)
+        # Bounds and volume alone do not prove the actual material corner
+        # correspondence after a sequence of noncommuting transformations.
+        # Compare the complete twelve-edge graph against the independent cloud.
+        observed = native_query(backend, "model.edges", {"body": "Stock"})["edges"]
+        assert len(observed) == 12
+        assert len({edge["name"] for edge in observed}) == 12
+        actual = set()
+        for edge in observed:
+            endpoints = []
+            for key in ("start", "end"):
+                matches = [
+                    i
+                    for i, point in enumerate(points)
+                    if edge[key] == pytest.approx(point, abs=1e-5)
+                ]
+                assert len(matches) == 1, (key, edge, points)
+                endpoints.append(matches[0])
+            actual.add(tuple(sorted(endpoints)))
+        expected = {
+            (i, j)
+            for i, j in itertools.combinations(range(8), 2)
+            if (i ^ j) in (1, 2, 4)
+        }
+        assert actual == expected
         sentinel = measured["Sentinel"]
         assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
         assert sentinel.minimum == pytest.approx((69, -1, 0))
