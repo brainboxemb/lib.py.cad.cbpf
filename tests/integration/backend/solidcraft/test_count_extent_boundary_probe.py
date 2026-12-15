@@ -1141,6 +1141,7 @@ def test_nonuniform_auto_suppression_boundary(
             query(backend, "doc.open", {"path": str(path)})
             verify(backend, expected)
 
+
 @pytest.mark.parametrize("kind", ["body", "sketch"])
 @pytest.mark.parametrize("boundary", ["empty_list", "unused_zero", "span", "half_span"])
 def test_nonuniform_invalid_distance_boundary(
@@ -1202,4 +1203,3 @@ def test_nonuniform_invalid_distance_boundary(
             assert not state["failing"]
             query(backend, "sketch.finish", {})
             assert backend.measure() == ()
-
