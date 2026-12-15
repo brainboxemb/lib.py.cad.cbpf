@@ -590,7 +590,10 @@ class ShapeIR:
         """Resolve the centered geometry position without backend knowledge."""
         if isinstance(self.geometry, ScaleIR):
             raise _scale_result_reference()
-        if isinstance(self.geometry, SplitIR) or split_history(self) is not None:
+        if (
+            isinstance(self.geometry, (SplitIR, SplitSideIR))
+            or split_history(self) is not None
+        ):
             raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
             raise _joint_result_reference()
@@ -658,7 +661,10 @@ class ShapeIR:
         geometry = self.geometry
         if isinstance(geometry, ScaleIR):
             raise _scale_result_reference()
-        if isinstance(geometry, SplitIR) or split_history(self) is not None:
+        if (
+            isinstance(geometry, (SplitIR, SplitSideIR))
+            or split_history(self) is not None
+        ):
             raise _split_result_reference()
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.orientation_frame()
