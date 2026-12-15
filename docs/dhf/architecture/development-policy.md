@@ -81,6 +81,61 @@ verify its original code-level objectives against the accepted source,
 then advance to the next existing roadmap package. Stop refining when
 those objectives and qualification are met.
 
+### Audit closure and roadmap transition
+
+An accepted step is not automatically an accepted architecture finding.
+While a maintainer-directed architecture audit is active, maintain one
+closure table in the current plan linked to the existing audit and issue.
+Do not start a parallel milestone sequence.
+
+Before allocating a numbered step, record in the existing change record:
+
+- Classification: architecture correction, necessary architecture witness,
+  or functional coverage. Cite the audit finding and exact accepted
+  source showing the defect. Explain why the work is necessary now.
+- Existing and proposed owners and call paths. Identify the duplicated
+  decisions or type-specific paths that will be removed, and the behavior
+  and genuine domain distinctions that must remain.
+- A bounded, testable exit condition. Compare equivalent existing
+  operations across relevant Shape, Sketch, Component and Occurrence
+  domains; name any inapplicable case and its reason. Prefer an
+  executable regression of the common contract, including invalid
+  ownership, identity and cardinality cases when applicable.
+- Public API impact and deferrable scope. A SolidCraft UI capability
+  or a successful feasibility probe is not a reason to prioritize
+  functional coverage. For necessary new witnesses, explain why
+  existing features cannot prove the contract and obtain scope approval.
+
+Before Ready, inspect the actual candidate diff against its accepted
+base, not the design description. Record the previous and current
+decision sites and shared implementation, tests with independent
+expected results, any remaining exception and its owning layer.
+A finding cannot be marked closed merely because a feature works,
+because one path was improved, or because all tests passed. A
+behavior-preserving internal correction does not require new public
+functionality. Do not remove required boundary validation just to reduce
+the number of conditionals. Add targeted regression checks to existing
+test owners wherever the invariant is expressible; a general
+maintainability judgment still requires source review.
+
+After permanent qualification, update the same closure table with the
+accepted revision, exact evidence, and status of each affected finding.
+A partial resolution stays open with the remaining defect and next
+bounded correction identified. A justified exception is recorded with
+source or backend evidence and explicit scope; it is not silently
+treated as a resolved generic contract. Do not schedule optional feature
+coverage while architecture findings remain open unless the maintainer
+explicitly accepts the deferral. No automatic transition to the next
+feature package based on test counts or a completed step number.
+Report the finding-level status in each progress report, separating
+accepted, candidate, and deferred work.
+
+This supplements the existing design review and merge policy. It does
+not add a CI workflow or make a claim that CI can measure OO quality
+automatically. Use the existing exact-head acceptance process and
+existing approval scope; no extra owner approval is required for routine
+implementation or integration within an approved correction.
+
 ## Python infrastructure module ownership
 
 Maintainer-directed 2026-12-05 (#479, Change 0197): organize repository

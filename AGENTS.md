@@ -42,6 +42,14 @@ live issues/PRs; resume only the assigned workstream.
   duplicate paths and backend capability boundaries; green functional tests
   alone do not prove an architecture improvement. Resolve material design
   debt within the active work package rather than starting a parallel roadmap.
+- While the object-model audit findings remain open, use the
+  [current audit closure table](docs/notes/plan.md#object-model-audit-closure)
+  as the active scope. Before allocating a step, record the finding,
+  concrete code defect, intended shared owner and exit evidence.
+  Do not promote feature coverage ahead of unresolved architecture
+  findings without an explicit maintainer roadmap decision. At Ready,
+  reconcile the exact source diff and executable regression evidence
+  with that finding; qualification alone does not close it.
 - Keep frontend and IR backend-independent. Use independent expected
   behavior and the cheapest reliable test layer; backend integration tests
   consume neutral IR, not public frontend constructors.
