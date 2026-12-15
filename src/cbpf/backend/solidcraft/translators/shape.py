@@ -812,19 +812,19 @@ class ShapeTranslator:
             identity = all(value == 1 for value in values)
             if isinstance(origin, ScalePivot):
                 if origin.kind == "center":
-                    command = ScaleCommand(wire, None, identity, about="centre")
+                    scale_command = ScaleCommand(wire, None, identity, about="centre")
                 else:
                     px, py, pz = geometry.pivot_coordinates()
-                    command = ScaleCommand(
+                    scale_command = ScaleCommand(
                         wire,
                         (scalar_value(px), scalar_value(py), scalar_value(pz)),
                         identity,
                         about="vertex",
                     )
             else:
-                command = ScaleCommand(wire, origin, identity)
+                scale_command = ScaleCommand(wire, origin, identity)
             source = self._realize(geometry.source, parent, commands, copies)
-            commands.append(PlannedCommand(command, source))
+            commands.append(PlannedCommand(scale_command, source))
             return len(commands) - 1
         if isinstance(geometry, SplitIR):
             if parent != (0, 0, 0) or not _stable_split_source(geometry.source):
