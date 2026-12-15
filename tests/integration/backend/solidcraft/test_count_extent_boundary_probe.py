@@ -679,9 +679,7 @@ def test_mixed_rectangular_distances_replay(
     def verify(backend, index):
         gaps, reaches = states[index]
         slots = {
-            (i, j): xy(a, b)
-            for i, a in enumerate(gaps)
-            for j, b in enumerate(reaches)
+            (i, j): xy(a, b) for i, a in enumerate(gaps) for j, b in enumerate(reaches)
         }
         if kind == "cut":
             # The address is a pair, not a flattened index in the edited grid.
