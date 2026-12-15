@@ -536,3 +536,41 @@ remain exclusive to its owner. A cut can change output cardinality, so
 the first downstream cut contract requires independent stable-scalar
 evidence and explicit refusal of changing membership. General dynamic
 side membership is not solved by the producer/role ledger alone.
+
+
+### S172 measured product scope and next scale feasibility
+
+Exact candidate head 4fe49ff09e39d0eac0ed9df5c40e13d6a57c9965
+passed focused qualification 49524521476: 2,243 unit, 504 source
+integration, seven architecture and thirteen measured CAD cases.
+The new cases cover independent moves on either or both sides,
+root and shared definitions, parameterized initially-zero translation,
+repeated moves, normal reversal, invalid-plane recovery, source and
+plane edits and saved reopening. Two geometrically equal independent
+producers remain distinct through actual native execution and height
+edits. The public example measures two closed 480 mm³ bodies, one Split
+and two Move commands, with no removal. Both roots must be within one
+contiguous owner-local solid group. Full Ready 49524872532 was started
+at this exact head; focused acceptance alone is not DEV acceptance.
+
+Research-only #1074 at 0051be9e passed twenty-two measured cases
+in 49525214364. Two added cases independently apply fixed-origin
+anisotropic Scale followed by relative Move to both oriented sides in
+either order inside a shared component definition. One scale initially
+evaluates to one. The independent oracles check affine bounds and
+volumes, role and feature identity, the unrelated root, owner inventory,
+linked occurrence placements, editable scale factors, section and height,
+normal reversal, and saved reopening. This is native feasibility,
+not a public Scale continuation contract.
+
+The next fixed-point side-transform candidate can reuse ScaleCommand,
+its exact receiver/owner response contract and the role-aware operand
+path. Do not derive a fabricated origin or datum from a Split side.
+A fixed owner-local point is independent of the side's geometric
+center; associated center/vertex, rotations requiring an authored
+origin and arbitrary downstream consumers remain separate. The neutral
+side-history traversal and owner-local serialization must preserve the
+exact shared producer through any newly supported transform. Extend the
+bounded operation family in planner and validation together, not merely
+relax the frontend terminal guard. Do not allocate a numbered step
+before S172 permanent acceptance and exact archive.
