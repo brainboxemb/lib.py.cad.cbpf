@@ -1,3 +1,11 @@
+# Step0179 — Shared pattern quantities (Candidate)
+
+[Change 0448](changes/0448-shared-pattern-quantities.md), #947.
+R4 architecture correction: shared neutral quantity validation and
+existing SolidCraft row fields without unifying result identities or
+extending the qualified pattern modes. S178 permanent acceptance is
+independent of this branch.
+
 # Step0178 — Shared Component and Occurrence placement (Candidate)
 
 [Change 0447](changes/0447-shared-occurrence-placement.md), #947.
