@@ -1241,3 +1241,132 @@ def test_scale_and_move_both_sides_in_shared_definition(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("before", [-1, 1])
+def test_ordered_noncommuting_side_transforms(
+    before, native_case, native_session, native_query
+):
+    """Given: Two oriented sides with independent scale and move expressions.
+    When: Apply opposite orders of noncommuting transforms to the sides.
+    Then: Preserve the affine operation order, both roles and editable history.
+    """
+    output, command = native_case(f"split_side_transform_order_{before}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    section = ParameterIR("section_mm", LiteralIR(2), "mm")
+    angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
+    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    model = ModelIR((witness, ShapeIR(SplitIR(stock, plane))))
+    values = {
+        "height_mm": 6,
+        "section_mm": 2,
+        "angle_deg": 0,
+        "positive_factor": 1.5,
+        "negative_factor": 0.75,
+        "positive_x_mm": 5,
+        "negative_x_mm": -7,
+    }
+    names = {1: "positive", -1: "negative"}
+
+    def verify(backend):
+        h, x, angle_value = (
+            values[key] for key in ("height_mm", "section_mm", "angle_deg")
+        )
+        sign = 1 if angle_value == 0 else -1
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Sentinel", *role_bodies.values()}
+        for side, identity in role_bodies.items():
+            lo, hi = (x, 10) if side * sign > 0 else (-10, x)
+            factor = values[f"{names[side]}_factor"]
+            dx = values[f"{names[side]}_x_mm"]
+            delta = factor * dx if side == before else dx
+            xmin = 1 + factor * (lo - 1) + delta
+            xmax = 1 + factor * (hi - 1) + delta
+            body = measured[identity]
+            assert body.closed
+            assert body.minimum == pytest.approx((xmin, -4, 0), abs=1e-5)
+            assert body.maximum == pytest.approx((xmax, 4, h), abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(8 * h * (hi - lo) * factor)
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+        for identity, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": identity})
+            assert row["id"] == identity and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (negative,) = set(result.created_bodies) - {"Stock", "Sentinel"}
+        role_bodies = {1: "Stock", -1: negative}
+        features = [
+            (
+                identity,
+                native_query(backend, "timeline.inspect", {"feature": identity})[
+                    "name"
+                ],
+            )
+            for identity in result.created_features
+        ]
+        for side in (before, -before):
+            body = role_bodies[side]
+            factor = f"{names[side]}_factor"
+            distance = f"{names[side]}_x_mm"
+            for key, unit in ((factor, ""), (distance, "mm")):
+                native_query(
+                    backend,
+                    "parameters.add",
+                    {"name": key, "expression": values[key], "unit": unit},
+                )
+            move = ("solid.move", {"bodies": [body], "translate": [distance, 0, 0]})
+            scale = (
+                "solid.scale",
+                {"bodies": [body], "origin": [1, 0, 0], "factors": [factor, 1, 1]},
+            )
+            for name, params in ((move, scale) if side == before else (scale, move)):
+                reply = native_query(backend, name, params)
+                assert reply["changed_bodies"] == [body]
+                assert not reply["created_bodies"] and not reply["removed_bodies"]
+                feature = reply["feature"]
+                assert type(feature) is int and feature not in dict(features)
+                features.append(
+                    (
+                        feature,
+                        native_query(backend, "timeline.inspect", {"feature": feature})[
+                            "name"
+                        ],
+                    )
+                )
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("positive_factor", 0.5),
+            ("negative_x_mm", -12),
+            ("section_mm", -3),
+            ("height_mm", 9),
+            ("angle_deg", 180),
+            ("negative_factor", 2),
+            ("positive_x_mm", 0),
+            ("positive_factor", 1),
+            ("angle_deg", 0),
+            ("height_mm", 6),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
