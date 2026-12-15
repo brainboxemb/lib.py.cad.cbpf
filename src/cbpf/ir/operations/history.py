@@ -90,22 +90,40 @@ def lineage_of(node: ShapeIR) -> Lineage | None:
     return None
 
 
+def restricted_origin(node: ShapeIR) -> tuple[RestrictedMaterial, ShapeIR] | None:
+    """Find the exact restricted result along its permitted continuation."""
+    from cbpf.ir.shape import JointCutIR, ScaleIR, SplitIR, SplitSideIR
+
+    allowed = frozenset(RestrictedMaterial)
+    while allowed:
+        geometry = node.geometry
+        if isinstance(geometry, ScaleIR):
+            restriction = RestrictedMaterial.SCALED
+        elif isinstance(geometry, (SplitIR, SplitSideIR)):
+            restriction = (
+                RestrictedMaterial.COMPLETE_SPLIT
+                if geometry.keep is Keep.BOTH
+                else RestrictedMaterial.RETAINED_SPLIT
+            )
+        elif isinstance(geometry, JointCutIR):
+            restriction = RestrictedMaterial.JOINT
+        else:
+            lineage = lineage_of(node)
+            if lineage is None or lineage.continuity is Continuity.BOUNDARY:
+                return None
+            allowed = frozenset(
+                restriction for restriction in allowed if restriction.accepts(lineage.use)
+            )
+            node = lineage.receiver
+            continue
+        return (restriction, node) if restriction in allowed else None
+    return None
+
+
 def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
     """Identify the existing bounded material history, not its body count."""
-    from cbpf.ir.shape import JointCutIR, has_scale_history, split_history
-
-    if has_scale_history(node):
-        return RestrictedMaterial.SCALED
-    partition = split_history(node)
-    if partition is not None:
-        return (
-            RestrictedMaterial.COMPLETE_SPLIT
-            if partition.keep is Keep.BOTH
-            else RestrictedMaterial.RETAINED_SPLIT
-        )
-    if isinstance(node.geometry, JointCutIR):
-        return RestrictedMaterial.JOINT
-    return None
+    origin = restricted_origin(node)
+    return origin[0] if origin is not None else None
 
 
 def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:

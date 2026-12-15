@@ -209,7 +209,6 @@ class PlannedCommand:
 
     def bind(self, results: list[str]) -> Command:
         """Inspect scalar-index binding without pretending a list is a live ledger."""
-
         if any(
             isinstance(key, ResultRef)
             for key in (self.target, self.tool, *self.fixed_targets)
