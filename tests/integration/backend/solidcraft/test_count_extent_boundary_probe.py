@@ -10,20 +10,27 @@ from cbpf.shared.geometry import Plane
 
 @pytest.mark.parametrize("kind", ["body", "sketch"])
 @pytest.mark.parametrize("centered", [False, True])
+@pytest.mark.parametrize("mode", ["count_extent", "count_list"])
 def test_count_extent_original_only_replay(
-    kind, centered, native_case, native_session, native_query
+    kind, centered, mode, native_case, native_session, native_query
 ):
     """Given: A single seed and independent count and extent parameters.
     When: Start at count one, grow, edit extent, shrink and reopen.
     Then: Preserve the seed and verify physical stations and saved associations.
     """
-    output, command = native_case(f"count_extent_{kind}_{centered}")
+    output, command = native_case(f"{mode}_{kind}_{centered}")
     path = output / "model.sc"
     query = native_query
-    count, extent = 1, 60
+    count, distance = 1, 60 if mode == "count_extent" else 10
+    parameter = "extent_mm" if mode == "count_extent" else "gap_mm"
 
     def verify(backend):
-        expected = _stations(count, extent, centered)
+        offsets = (
+            _extent_offsets(count, distance, centered)
+            if mode == "count_extent"
+            else _list_offsets(count, distance, centered)
+        )
+        expected = sorted(offsets)
         if kind == "body":
             bodies = backend.measure()
             assert len(bodies) == count + 1
@@ -58,8 +65,14 @@ def test_count_extent_original_only_replay(
         assert sorted(positions.values()) == pytest.approx(expected, abs=1e-6)
         assert not state["failing"]
         assert backend.measure() == ()
-        pitch = extent / (count - 1) if count > 1 else 1
-        return {round(x / pitch): identity for identity, x in positions.items()}
+        return {
+            slot: next(
+                identity
+                for identity, x in positions.items()
+                if math.isclose(x, offset, abs_tol=1e-6)
+            )
+            for slot, offset in enumerate(offsets)
+        }
 
     with native_session(output, command, role="build") as backend:
         if kind == "body":
@@ -79,7 +92,7 @@ def test_count_extent_original_only_replay(
             seed = curve["id"]
         for name, value, unit in (
             ("copies_count", count, ""),
-            ("extent_mm", extent, "mm"),
+            (parameter, distance, "mm"),
         ):
             query(
                 backend,
@@ -87,11 +100,16 @@ def test_count_extent_original_only_replay(
                 {"name": name, "expression": value, "unit": unit},
             )
         options = {
-            "distance1": "count_extent",
-            "extent1": "extent_mm",
+            "distance1": mode,
             "alignment": "center" if centered else "right",
             "reversed": centered,
         }
+        if mode == "count_extent":
+            options["extent1"] = parameter
+        else:
+            options["spacing_list1"] = [
+                parameter, f"2 * {parameter}", f"3 * {parameter}"
+            ]
         if kind == "body":
             result = query(
                 backend,
@@ -131,7 +149,7 @@ def test_count_extent_original_only_replay(
         assert verify(backend) == previous
         for name, value in (
             ("copies_count", 4),
-            ("extent_mm", 90),
+            (parameter, 90 if mode == "count_extent" else 15),
             ("copies_count", 3),
             ("copies_count", 1),
             ("copies_count", 4),
@@ -143,7 +161,7 @@ def test_count_extent_original_only_replay(
             if name == "copies_count":
                 count = value
             else:
-                extent = value
+                distance = value
             current = verify(backend)
             # Sketch instance identity is distinct from generated body names.
             assert all(
@@ -267,13 +285,29 @@ def test_count_extent_applied_cut_replay(
 
 
 def _stations(count, extent, centered):
+    return sorted(_extent_offsets(count, extent, centered))
+
+
+def _extent_offsets(count, extent, centered):
     if count == 1:
         return [0]
     pitch = extent / (count - 1)
     if centered:
-        # Original, negative, positive, negative, ... for reversed center.
-        return sorted(
+        return [
             (-(index + 1) // 2 if index % 2 else index // 2) * pitch
             for index in range(count)
-        )
+        ]
     return [index * pitch for index in range(count)]
+
+
+def _list_offsets(count, gap, centered):
+    # The cyclic list starts again independently on each side of the original.
+    def reach(steps):
+        return sum(gap * (1 + index % 3) for index in range(steps))
+
+    if centered:
+        return [
+            -reach((index + 1) // 2) if index % 2 else reach(index // 2)
+            for index in range(count)
+        ]
+    return [reach(index) for index in range(count)]

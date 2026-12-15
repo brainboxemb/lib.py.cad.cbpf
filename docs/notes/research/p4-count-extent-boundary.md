@@ -74,3 +74,35 @@ whole-body repetition says so; count one is not a scalar exception.
 No change to the result ownership architecture. Gap lists and spacing/extent
 derived counts are later P4 cases, not prerequisites for this first contract.
 Review the public spelling and scope before any product implementation.
+
+## Follow-up evidence and distance-list preparation
+
+Run 49551884502 at 13772b28 passed all six direct count_extent
+witnesses, including the two applied-cut cases. The maintainer approved
+the first count + extent public contract, now implemented separately in
+S176 / Change 0445. No research code is merged.
+
+The pinned upstream pattern tests establish that a count_list repeats
+the authored positive gap list and that centered rows restart the list
+on each side independently. With gaps [10, 20, 30], count 5:
+
+- Start: 0, 10, 30, 60, 70.
+- Center (logical order): 0, 10, -10, 30, -30.
+- Center reversed: 0, -10, 10, -30, 30.
+
+The initial count-one symbolic-list case and survival of logical sketch
+slot identity after count and gap edits are not demonstrated by those
+specific upstream tests. The same independent replay fixture now
+covers those cases without using the uniform pitch calculation for a
+nonuniform row. This is feasibility only: do not expose a new keyword
+or change the active product step without review.
+
+For spacing_extent the upstream solid tests explicitly reject spacing
+longer than the extent (or half the extent for centered rows). An exact
+divisor does not introduce a duplicate end station. Consequently the
+initial cardinality calculation and boundary validation must be shared
+where equivalent, but no automatic clamp or uniform original-only
+promise should be inferred. Retain the existing body/curve source
+owners and effect validation. A nonuniform row must not be interpreted
+by GridBinding as a uniform grid; review actual selection demands
+before widening that contract.
