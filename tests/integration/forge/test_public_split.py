@@ -95,7 +95,9 @@ def test_retention_documented_example(native_case, forge_session, snapshot_examp
 
 
 @pytest.mark.verifies("VER-SHAPE-SPLIT-MOVE-EXAMPLE", id="TEST-KEEP-MOVE-EXAMPLE")
-def test_retention_move_documented_example(native_case, forge_session, snapshot_examples):
+def test_retention_move_documented_example(
+    native_case, forge_session, snapshot_examples
+):
     """Given: A public 20 by 8 by 6 mm box.
     When: Retain the positive side of the centered YZ partition and move it.
     Then: Measure one closed 480 mm³ body and retain the evidence.

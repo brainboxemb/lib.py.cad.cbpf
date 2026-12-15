@@ -313,7 +313,9 @@ class ShapeTranslator:
                 if dependency in retained_history and (
                     step.target != dependency or index not in retained_history
                 ):
-                    raise _copy_error("Retained Split cannot be an independent operand.")
+                    raise _copy_error(
+                        "Retained Split cannot be an independent operand."
+                    )
                 if (
                     source.result_role == "terminal_split"
                     and dependency not in retained_history
