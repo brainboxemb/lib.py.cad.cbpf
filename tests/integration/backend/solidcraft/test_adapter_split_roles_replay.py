@@ -14,7 +14,9 @@ from cbpf.shared.geometry import Keep, Plane
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-REPLAY", id="TEST-SPLIT-ROLES-REPLAY")
 @pytest.mark.parametrize("order", [(1, -1), (-1, 1), (1,), (-1,)])
 @pytest.mark.parametrize("linked", [False, True])
-def test_move_independent_roles(order, linked, native_case, native_session, native_query):
+def test_move_independent_roles(
+    order, linked, native_case, native_session, native_query
+):
     """Given: A convex partition, independent move expressions and a witness.
     When: Move either or both sides, edit stock and plane, and reopen the model.
     Then: Preserve the shared producer, both role geometries and feature identities.
