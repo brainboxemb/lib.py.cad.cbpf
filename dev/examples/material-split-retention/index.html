@@ -16,8 +16,8 @@ from cbpf import Anchor, Box, Keep, Plane model = Box(20, 8, 6, anchor=Anchor.BO
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;keep&#34;: &#34;positive&#34;, &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 480 Min: [0,-4,0]
-Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;2b4e50f1-f32e-4e6b-adbc-2921da997bb1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
-Source revision: 39aca410eca1c0a2344843b397a70819c153edf3" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/material-split-retention/" itemprop="url" />
+Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;fdd416b6-1770-41dd-8b64-67350213cdb5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
+Source revision: fea0ca6da019596d40d6594997fd601890d607f9" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/material-split-retention/" itemprop="url" />
 
 <meta property="og:title" content="Retain the positive side of a rectangular solid">
 <meta
@@ -589,7 +589,7 @@ model = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ, keep=Keep.POSITIVE)
       &#34;volume_mm3&#34;: 480
     }
   ],
-  &#34;execution_id&#34;: &#34;2b4e50f1-f32e-4e6b-adbc-2921da997bb1&#34;,
+  &#34;execution_id&#34;: &#34;fdd416b6-1770-41dd-8b64-67350213cdb5&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -599,8 +599,8 @@ model = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ, keep=Keep.POSITIVE)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0171 · passed
-  Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
+  step0172 · passed
+  Source revision: fea0ca6da019596d40d6594997fd601890d607f9
   
   
 
@@ -624,9 +624,9 @@ from cbpf import Anchor, Box, Keep, Plane model = Box(20, 8, 6, anchor=Anchor.BO
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;keep&#34;: &#34;positive&#34;, &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 480 Min: [0,-4,0]
-Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;2b4e50f1-f32e-4e6b-adbc-2921da997bb1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
-Source revision: 39aca410eca1c0a2344843b397a70819c153edf3">
-	<meta itemprop="wordCount" content="536">
+Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;fdd416b6-1770-41dd-8b64-67350213cdb5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
+Source revision: fea0ca6da019596d40d6594997fd601890d607f9">
+	<meta itemprop="wordCount" content="607">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Retain the positive side of a rectangular solid">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -636,8 +636,8 @@ from cbpf import Anchor, Box, Keep, Plane model = Box(20, 8, 6, anchor=Anchor.BO
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;keep&#34;: &#34;positive&#34;, &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 480 Min: [0,-4,0]
-Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;2b4e50f1-f32e-4e6b-adbc-2921da997bb1&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
-Source revision: 39aca410eca1c0a2344843b397a70819c153edf3">
+Max: [10,4,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 4, 6 ], &#34;minimum&#34;: [ 0, -4, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;fdd416b6-1770-41dd-8b64-67350213cdb5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
+Source revision: fea0ca6da019596d40d6594997fd601890d607f9">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -1216,7 +1216,7 @@ Source revision: 39aca410eca1c0a2344843b397a70819c153edf3">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_retention/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_retention/preview.png" alt="Native preview of Retain the positive side of a rectangular solid" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_retention/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_retention/preview.png" alt="Native preview of Retain the positive side of a rectangular solid" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -1678,7 +1678,7 @@ Source revision: 39aca410eca1c0a2344843b397a70819c153edf3">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/examples/material_split_retention/model.py"><code>examples/material_split_retention/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fea0ca6da019596d40d6594997fd601890d607f9/examples/material_split_retention/model.py"><code>examples/material_split_retention/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Keep</span><span class="p">,</span> <span class="n">Plane</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">Plane</span><span class="o">.</span><span class="n">YZ</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="n">Keep</span><span class="o">.</span><span class="n">POSITIVE</span><span class="p">)</span>
@@ -1772,18 +1772,18 @@ Source revision: 39aca410eca1c0a2344843b397a70819c153edf3">
       "volume_mm3": 480
     }
   ],
-  "execution_id": "2b4e50f1-f32e-4e6b-adbc-2921da997bb1",
+  "execution_id": "fdd416b6-1770-41dd-8b64-67350213cdb5",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_retention/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_retention/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_retention/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_retention/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_retention/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_retention/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_retention/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_retention/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_retention/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_retention/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0171 · passed</p>
-  <p>Source revision: <code>39aca410eca1c0a2344843b397a70819c153edf3</code></p>
+  <p>step0172 · passed</p>
+  <p>Source revision: <code>fea0ca6da019596d40d6594997fd601890d607f9</code></p>
   
   
 </section>
@@ -1806,7 +1806,7 @@ Source revision: 39aca410eca1c0a2344843b397a70819c153edf3">
       <p>Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history.
 Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side.
 The source is consumed and the retained result replaces it.
-With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. Keep.BOTH remains terminal. Independent side references, rotation and other geometry operations are not supported.
+With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. With Keep.BOTH on an exclusive Box and relative Move history, use the positive and negative properties to reference the sides independently. Reading a side does not change the material. The first move preserves the sibling; both sides must remain accounted for in the same contiguous owner-local solid group. Use implicit model roots, rather than assigning a single side or the consumed complete partition to model. The complete result does not support a direct move. Rotation, general concave side membership and other consumers are not supported.
 </p>
       
         <h3>Parameters</h3>
@@ -1971,6 +1971,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
               
                 <p><a href="#example-bks-sc-shape-split-retention" data-forge-record-link>BKS-SC-SHAPE-SPLIT-RETENTION</a> — Restrict non-BOTH retention to exclusive Box and relative Move. Validate the complete two-piece partition and exact owner, then remove the opposite observed side with a managed feature. Commit only the retained result and preserve both feature identities.</p>
                 
+              
+            
               
             
               
@@ -2233,6 +2235,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
                 
                   <p><a href="#example-spec-shape-split-retention" data-forge-record-link>SPEC-SHAPE-SPLIT-RETENTION</a> — Keep both sides by default or retain exactly the chosen oriented side of supported convex stock. Preserve source ownership, plane expressions and unrelated material. Keep.BOTH remains terminal.</p>
                   
+                
+              
                 
               
                 
@@ -2541,10 +2545,10 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-KEEP-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/tests/integration/forge/test_public_split.py#L54">Test source</a></p>
-                <code>tests/integration/forge/test_public_split.py::test_retention_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-KEEP-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fea0ca6da019596d40d6594997fd601890d607f9/tests/integration/forge/test_public_split.py#L54">Test source</a></p>
+                <code>tests/integration/forge/test_public_split.py::test_retention_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_retention/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_retention/session.json">Wire trace</a>
 
 
               
@@ -2698,6 +2702,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
           <p>Restrict non-BOTH retention to exclusive Box and relative Move. Validate the complete two-piece partition and exact owner, then remove the opposite observed side with a managed feature. Commit only the retained result and preserve both feature identities.</p>
           <p>Realizes: <a href="#example-spec-shape-split-retention" data-forge-record-link>SPEC-SHAPE-SPLIT-RETENTION</a> </p>
         </details>
+      
+    
       
     
       
@@ -2963,6 +2969,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
             
             <p><a href="/lib.py.cad.cbpf/dev/specifications/features/shape-composition/#spec-shape-split-retention">Full specification</a></p>
           </details>
+        
+      
         
       
         
@@ -3383,7 +3391,7 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7ba3d7ec1f8af764611d89844e67652067b1efec7b9a9e338a94b62678aae23b.js" integrity="sha256-e6PX7B&#43;K92RhHYmETmdlIGex7&#43;x7mp4zipS2Jniq4js="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.2f9c65997f78306a9a8b82c088cf7749eca5ab113c1d60fb15f40da2236e9271.js" integrity="sha256-L5xlmX94MGqai4LAiM93SeylqxE8HWD7FfQNoiNuknE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

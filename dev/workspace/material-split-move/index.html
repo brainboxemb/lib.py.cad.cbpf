@@ -10,20 +10,20 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Move the retained side of a partition – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/material_split_move/model.py
 from cbpf import Anchor, Box, Keep, Plane model = ( Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ, keep=Keep.POSITIVE).move(y=15) ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;offset&#34;: [ 0, 15, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;keep&#34;: &#34;positive&#34;, &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 480 Min: [0,11,0]
-Max: [10,19,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 19, 6 ], &#34;minimum&#34;: [ 0, 11, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;f5eb303a-caba-4928-889d-26a004ad2445&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
-Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
+Max: [10,19,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 19, 6 ], &#34;minimum&#34;: [ 0, 11, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;30293e5b-a165-4451-849b-8f3ade37b942&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
+Source revision: fea0ca6da019596d40d6594997fd601890d607f9
 Related record Overview API Reference move Translate a body by relative XYZ distances.
 shape.move(x=0, y=0, z=0)
-Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. A retained side of an exclusive Box partition may be moved with relative XYZ distances. Keep.BOTH remains terminal; other operations on a retained side are not supported. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
+Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
 split Partition a solid with an owner-local plane.
 shape.split(plane, *, keep=Keep.BOTH)
-Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history. Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side. The source is consumed and the retained result replaces it. With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. Keep.BOTH remains terminal. Independent side references, rotation and other geometry operations are not supported. Parameters plane · Plane | ConstructionPlane Standard or transformed plane in the owning coordinate system. keep · Keep Retain both sides or one supported oriented side. Full API Reference
+Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history. Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side. The source is consumed and the retained result replaces it. With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. With Keep.BOTH on an exclusive Box and relative Move history, use the positive and negative properties to reference the sides independently. Reading a side does not change the material. The first move preserves the sibling; both sides must remain accounted for in the same contiguous owner-local solid group. Use implicit model roots, rather than assigning a single side or the consumed complete partition to model. The complete result does not support a direct move. Rotation, general concave side membership and other consumers are not supported. Parameters plane · Plane | ConstructionPlane Standard or transformed plane in the owning coordinate system. keep · Keep Retain both sides or one supported oriented side. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SHAPE-SPLIT-MOVE-EXAMPLE Execute the documented relative Move after retaining one side.
 Acceptance criteria One closed 480 mm³ body with bounds (0,11,0) to (10,19,6) mm. Linked specifications and requirements BKS-SC-SHAPE-SPLIT-MOVE — Reuse the validated retained Box side and bind each ordered Move to its exact current material identity before occurrence placement. Refuse complete partition and any other consumer of retained history.
@@ -158,6 +158,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -534,6 +536,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Ellipse2D
+            
+          
             
           
             
@@ -1059,6 +1063,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Reusable angled sketch support
             
           
@@ -1360,6 +1366,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Circular frustum
+            
+          
             
           
             
@@ -1763,6 +1771,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               moved cut
             
           
@@ -2111,6 +2121,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Mirror an asymmetric body
             
           
@@ -2390,6 +2402,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Fixed dimension used for pattern count and spacing
+            
+          
             
           
             
@@ -2873,6 +2887,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Ordered occurrence placement
             
           
@@ -3205,6 +3221,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Move both oriented sides independently
+            
+          
+            
           
             
           
@@ -3416,6 +3436,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Top attachment of an oriented cylinder
+            
+          
             
           
             
@@ -3804,6 +3826,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Configured child definition
+            
+          
             
           
             
@@ -4365,6 +4389,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Editable sheet blank
             
           
@@ -4435,6 +4461,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
           
             
           
@@ -5372,7 +5400,7 @@ model = (
       &#34;volume_mm3&#34;: 480
     }
   ],
-  &#34;execution_id&#34;: &#34;f5eb303a-caba-4928-889d-26a004ad2445&#34;,
+  &#34;execution_id&#34;: &#34;30293e5b-a165-4451-849b-8f3ade37b942&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5382,8 +5410,8 @@ model = (
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0171 · passed
-  Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
+  step0172 · passed
+  Source revision: fea0ca6da019596d40d6594997fd601890d607f9
   
   
 
@@ -5417,7 +5445,7 @@ For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the ne
 
 **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
 
-A retained side of an exclusive Box partition may be moved with relative XYZ distances. Keep.BOTH remains terminal; other operations on a retained side are not supported.
+A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported.
 
 Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions.
 
@@ -5438,7 +5466,7 @@ Displacements may contain parameter expressions. Primitive positioning and order
       Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history.
 Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side.
 The source is consumed and the retained result replaces it.
-With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. Keep.BOTH remains terminal. Independent side references, rotation and other geometry operations are not supported.
+With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. With Keep.BOTH on an exclusive Box and relative Move history, use the positive and negative properties to reference the sides independently. Reading a side does not change the material. The first move preserves the sibling; both sides must remain accounted for in the same contiguous owner-local solid group. Use implicit model roots, rather than assigning a single side or the consumed complete partition to model. The complete result does not support a direct move. Rotation, general concave side membership and other consumers are not supported.
 
       
         Parameters
@@ -5605,6 +5633,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
               
                 BKS-SC-SHAPE-SPLIT-MOVE — Reuse the validated retained Box side and bind each ordered Move to its exact current material identity before occurrence placement. Refuse complete partition and any other consumer of retained history.
                 
+              
+            
               
             
               
@@ -5867,6 +5897,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
                 
                   SPEC-SHAPE-SPLIT-MOVE — Translate one explicitly retained half-space using ordered relative XYZ displacements in its material owner. Preserve exact partition intent, operation order, parameter expressions and independent material. Zero displacement emits no feature. Refuse independent reuse, scalar datums, other operations and complete partition Move.
                   
+                
+              
                 
               
             
@@ -6408,6 +6440,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
     
       
     
+      
+    
     
       
         
@@ -6597,6 +6631,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
             
             Full specification
           
+        
+      
         
       
     
@@ -6914,20 +6950,20 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
 
 	<meta itemprop="name" content="Move the retained side of a partition">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/material_split_move/model.py
 from cbpf import Anchor, Box, Keep, Plane model = ( Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ, keep=Keep.POSITIVE).move(y=15) ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;offset&#34;: [ 0, 15, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;keep&#34;: &#34;positive&#34;, &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 480 Min: [0,11,0]
-Max: [10,19,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 19, 6 ], &#34;minimum&#34;: [ 0, 11, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;f5eb303a-caba-4928-889d-26a004ad2445&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
-Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
+Max: [10,19,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 19, 6 ], &#34;minimum&#34;: [ 0, 11, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;30293e5b-a165-4451-849b-8f3ade37b942&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
+Source revision: fea0ca6da019596d40d6594997fd601890d607f9
 Related record Overview API Reference move Translate a body by relative XYZ distances.
 shape.move(x=0, y=0, z=0)
-Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. A retained side of an exclusive Box partition may be moved with relative XYZ distances. Keep.BOTH remains terminal; other operations on a retained side are not supported. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
+Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
 split Partition a solid with an owner-local plane.
 shape.split(plane, *, keep=Keep.BOTH)
-Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history. Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side. The source is consumed and the retained result replaces it. With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. Keep.BOTH remains terminal. Independent side references, rotation and other geometry operations are not supported. Parameters plane · Plane | ConstructionPlane Standard or transformed plane in the owning coordinate system. keep · Keep Retain both sides or one supported oriented side. Full API Reference
+Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history. Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side. The source is consumed and the retained result replaces it. With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. With Keep.BOTH on an exclusive Box and relative Move history, use the positive and negative properties to reference the sides independently. Reading a side does not change the material. The first move preserves the sibling; both sides must remain accounted for in the same contiguous owner-local solid group. Use implicit model roots, rather than assigning a single side or the consumed complete partition to model. The complete result does not support a direct move. Rotation, general concave side membership and other consumers are not supported. Parameters plane · Plane | ConstructionPlane Standard or transformed plane in the owning coordinate system. keep · Keep Retain both sides or one supported oriented side. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SHAPE-SPLIT-MOVE-EXAMPLE Execute the documented relative Move after retaining one side.
 Acceptance criteria One closed 480 mm³ body with bounds (0,11,0) to (10,19,6) mm. Linked specifications and requirements BKS-SC-SHAPE-SPLIT-MOVE — Reuse the validated retained Box side and bind each ordered Move to its exact current material identity before occurrence placement. Refuse complete partition and any other consumer of retained history.
@@ -6939,24 +6975,24 @@ tests/integration/forge/test_public_split.py::test_retention_move_documented_exa
 Linked specifications BKS-SC-SHAPE-SPLIT-MOVE Reuse the validated retained Box side and bind each ordered Move to its exact current material identity before occurrence placement. Refuse complete partition and any other consumer of retained history.
 Realizes: SPEC-SHAPE-SPLIT-MOVE SPEC-SHAPE-SPLIT-MOVE Translate one explicitly retained half-space using ordered relative XYZ displacements in its material owner. Preserve exact partition intent, operation order, parameter expressions and independent material. Zero displacement emits no feature. Refuse independent reuse, scalar datums, other operations and complete partition Move.
 Full specification">
-	<meta itemprop="wordCount" content="1368">
+	<meta itemprop="wordCount" content="1467">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Move the retained side of a partition">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/material_split_move/model.py
 from cbpf import Anchor, Box, Keep, Plane model = ( Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ, keep=Keep.POSITIVE).move(y=15) ) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;offset&#34;: [ 0, 15, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;keep&#34;: &#34;positive&#34;, &#34;plane&#34;: &#34;YZ&#34;, &#34;source&#34;: { &#34;anchor&#34;: &#34;bottom&#34;, &#34;geometry&#34;: { &#34;height&#34;: 6, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 8 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;split&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 480 Min: [0,11,0]
-Max: [10,19,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 19, 6 ], &#34;minimum&#34;: [ 0, 11, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;f5eb303a-caba-4928-889d-26a004ad2445&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
-Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
+Max: [10,19,6] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 19, 6 ], &#34;minimum&#34;: [ 0, 11, 0 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 480 } ], &#34;execution_id&#34;: &#34;30293e5b-a165-4451-849b-8f3ade37b942&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0172 · passed
+Source revision: fea0ca6da019596d40d6594997fd601890d607f9
 Related record Overview API Reference move Translate a body by relative XYZ distances.
 shape.move(x=0, y=0, z=0)
-Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. A retained side of an exclusive Box partition may be moved with relative XYZ distances. Keep.BOTH remains terminal; other operations on a retained side are not supported. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
+Move a primitive or combined body by the specified X, Y and Z displacements in millimeters. The displacements are measured in the owning coordinate system, and omitted values are zero. The original shape is unchanged. For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z. **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect. A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported. Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions. Parameters x · Scalar (mm) Relative X displacement. y · Scalar (mm) Relative Y displacement. z · Scalar (mm) Relative Z displacement. Full API Reference
 split Partition a solid with an owner-local plane.
 shape.split(plane, *, keep=Keep.BOTH)
-Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history. Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side. The source is consumed and the retained result replaces it. With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. Keep.BOTH remains terminal. Independent side references, rotation and other geometry operations are not supported. Parameters plane · Plane | ConstructionPlane Standard or transformed plane in the owning coordinate system. keep · Keep Retain both sides or one supported oriented side. Full API Reference
+Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history. Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side. The source is consumed and the retained result replaces it. With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. With Keep.BOTH on an exclusive Box and relative Move history, use the positive and negative properties to reference the sides independently. Reading a side does not change the material. The first move preserves the sibling; both sides must remain accounted for in the same contiguous owner-local solid group. Use implicit model roots, rather than assigning a single side or the consumed complete partition to model. The complete result does not support a direct move. Rotation, general concave side membership and other consumers are not supported. Parameters plane · Plane | ConstructionPlane Standard or transformed plane in the owning coordinate system. keep · Keep Retain both sides or one supported oriented side. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SHAPE-SPLIT-MOVE-EXAMPLE Execute the documented relative Move after retaining one side.
 Acceptance criteria One closed 480 mm³ body with bounds (0,11,0) to (10,19,6) mm. Linked specifications and requirements BKS-SC-SHAPE-SPLIT-MOVE — Reuse the validated retained Box side and bind each ordered Move to its exact current material identity before occurrence placement. Refuse complete partition and any other consumer of retained history.
@@ -7759,6 +7795,8 @@ Full specification">
             
           
             
+          
+            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -8030,6 +8068,8 @@ Full specification">
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
             
           
             
@@ -8555,6 +8595,8 @@ Full specification">
             
           
             
+          
+            
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
             
           
@@ -8856,6 +8898,8 @@ Full specification">
           
             
               <option value="loft-frustum">Circular frustum</option>
+            
+          
             
           
             
@@ -9259,6 +9303,8 @@ Full specification">
             
           
             
+          
+            
               <option value="moved-cut">moved cut</option>
             
           
@@ -9607,6 +9653,8 @@ Full specification">
             
           
             
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9886,6 +9934,8 @@ Full specification">
           
             
               <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
+            
+          
             
           
             
@@ -10369,6 +10419,8 @@ Full specification">
             
           
             
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10701,6 +10753,10 @@ Full specification">
             
           
             
+              <option value="material-split-roles">Move both oriented sides independently</option>
+            
+          
+            
           
             
           
@@ -10912,6 +10968,8 @@ Full specification">
           
             
               <option value="attach-top">Top attachment of an oriented cylinder</option>
+            
+          
             
           
             
@@ -11451,6 +11509,8 @@ Full specification">
             
           
             
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11579,6 +11639,8 @@ Full specification">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -12247,6 +12309,8 @@ Full specification">
             
           
             
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -12287,7 +12351,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_move/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_move/preview.png" alt="Native preview of Move the retained side of a partition" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_move/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_move/preview.png" alt="Native preview of Move the retained side of a partition" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12757,7 +12821,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/examples/material_split_move/model.py"><code>examples/material_split_move/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fea0ca6da019596d40d6594997fd601890d607f9/examples/material_split_move/model.py"><code>examples/material_split_move/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Keep</span><span class="p">,</span> <span class="n">Plane</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="p">(</span>
@@ -12868,18 +12932,18 @@ Full specification">
       "volume_mm3": 480
     }
   ],
-  "execution_id": "f5eb303a-caba-4928-889d-26a004ad2445",
+  "execution_id": "30293e5b-a165-4451-849b-8f3ade37b942",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_move/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_move/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_move/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_move/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_move/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_move/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_move/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_move/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_move/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_move/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0171 · passed</p>
-  <p>Source revision: <code>39aca410eca1c0a2344843b397a70819c153edf3</code></p>
+  <p>step0172 · passed</p>
+  <p>Source revision: <code>fea0ca6da019596d40d6594997fd601890d607f9</code></p>
   
   
 </section>
@@ -12913,7 +12977,7 @@ For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the ne
 
 **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
 
-A retained side of an exclusive Box partition may be moved with relative XYZ distances. Keep.BOTH remains terminal; other operations on a retained side are not supported.
+A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported.
 
 Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions.
 </p>
@@ -12934,7 +12998,7 @@ Displacements may contain parameter expressions. Primitive positioning and order
       <p>Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history.
 Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side.
 The source is consumed and the retained result replaces it.
-With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. Keep.BOTH remains terminal. Independent side references, rotation and other geometry operations are not supported.
+With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. With Keep.BOTH on an exclusive Box and relative Move history, use the positive and negative properties to reference the sides independently. Reading a side does not change the material. The first move preserves the sibling; both sides must remain accounted for in the same contiguous owner-local solid group. Use implicit model roots, rather than assigning a single side or the consumed complete partition to model. The complete result does not support a direct move. Rotation, general concave side membership and other consumers are not supported.
 </p>
       
         <h3>Parameters</h3>
@@ -13101,6 +13165,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
               
                 <p><a href="#example-bks-sc-shape-split-move" data-forge-record-link>BKS-SC-SHAPE-SPLIT-MOVE</a> — Reuse the validated retained Box side and bind each ordered Move to its exact current material identity before occurrence placement. Refuse complete partition and any other consumer of retained history.</p>
                 
+              
+            
               
             
               
@@ -13363,6 +13429,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
                 
                   <p><a href="#example-spec-shape-split-move" data-forge-record-link>SPEC-SHAPE-SPLIT-MOVE</a> — Translate one explicitly retained half-space using ordered relative XYZ displacements in its material owner. Preserve exact partition intent, operation order, parameter expressions and independent material. Zero displacement emits no feature. Refuse independent reuse, scalar datums, other operations and complete partition Move.</p>
                   
+                
+              
                 
               
             
@@ -13669,10 +13737,10 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-KEEP-MOVE-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/tests/integration/forge/test_public_split.py#L98">Test source</a></p>
-                <code>tests/integration/forge/test_public_split.py::test_retention_move_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-KEEP-MOVE-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fea0ca6da019596d40d6594997fd601890d607f9/tests/integration/forge/test_public_split.py#L98">Test source</a></p>
+                <code>tests/integration/forge/test_public_split.py::test_retention_move_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split_move/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split_move/session.json">Wire trace</a>
 
 
               
@@ -13828,6 +13896,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
           <p>Reuse the validated retained Box side and bind each ordered Move to its exact current material identity before occurrence placement. Refuse complete partition and any other consumer of retained history.</p>
           <p>Realizes: <a href="#example-spec-shape-split-move" data-forge-record-link>SPEC-SHAPE-SPLIT-MOVE</a> </p>
         </details>
+      
+    
       
     
       
@@ -14093,6 +14163,8 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
             
             <p><a href="/lib.py.cad.cbpf/dev/specifications/features/shape-composition/#spec-shape-split-move">Full specification</a></p>
           </details>
+        
+      
         
       
     
@@ -14515,7 +14587,7 @@ With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ord
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7ba3d7ec1f8af764611d89844e67652067b1efec7b9a9e338a94b62678aae23b.js" integrity="sha256-e6PX7B&#43;K92RhHYmETmdlIGex7&#43;x7mp4zipS2Jniq4js="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.2f9c65997f78306a9a8b82c088cf7749eca5ab113c1d60fb15f40da2236e9271.js" integrity="sha256-L5xlmX94MGqai4LAiM93SeylqxE8HWD7FfQNoiNuknE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
