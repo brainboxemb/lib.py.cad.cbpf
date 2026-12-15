@@ -267,7 +267,9 @@ class ShapeTranslator:
             )
             use = step.command.material_use
             if isinstance(step.command, ScaleCommand) or step.target in scale_history:
-                if not RestrictedMaterial.SCALED.accepts(use) or not plain_continuation:
+                if (
+                    not RestrictedMaterial.SCALED.accepts(use) or not plain_continuation
+                ):
                     raise _copy_error(
                         "Scale history supports only ordered Scale, Move and Rotate."
                     )
@@ -281,7 +283,10 @@ class ShapeTranslator:
                 ):
                     raise _copy_error("Expected an exact oriented Split producer.")
             if step.target in retained_history or isinstance(step.target, ResultRef):
-                if not RestrictedMaterial.RETAINED_SPLIT.accepts(use) or not plain_continuation:
+                if (
+                    not RestrictedMaterial.RETAINED_SPLIT.accepts(use)
+                    or not plain_continuation
+                ):
                     raise _copy_error("Retained Split supports only relative Move.")
                 assert isinstance(step.command, MoveCommand)
                 commands[index] = replace(

@@ -1831,7 +1831,11 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/command.py": {
-            "abc", "dataclasses", "__future__", "typing", "cbpf.ir.operations.history",
+            "abc",
+            "dataclasses",
+            "__future__",
+            "typing",
+            "cbpf.ir.operations.history",
         },
         "backend/solidcraft/sketch_projection.py": {
             "dataclasses",

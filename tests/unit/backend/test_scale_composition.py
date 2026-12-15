@@ -8,12 +8,14 @@ from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
+from cbpf.ir.operations.history import MaterialUse, lineage_of
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.scalar import BinaryIR, LiteralIR, scale_length_by
-from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, BooleanIR, ScaleIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Keep, Plane
 
 
 @pytest.mark.verifies(
@@ -92,3 +94,64 @@ def test_scale_chain_refused_by_mitcad():
     with pytest.raises(ForgeError, match="Material scale"):
         Plan.from_model(model)
     assert model.to_dict() == authored
+
+
+@pytest.mark.parametrize("local", [False, True])
+@pytest.mark.parametrize(
+    "history, operation, expected_use",
+    [
+        ("scale", "move", MaterialUse.MOVE),
+        ("scale", "rotate", MaterialUse.ROTATE),
+        ("scale", "scale", MaterialUse.SCALE),
+        ("scale", "cut", None),
+        ("retained", "move", MaterialUse.MOVE),
+        ("retained", "rotate", None),
+        ("retained", "scale", None),
+        ("retained", "cut", None),
+        ("complete", "move", None),
+        ("complete", "rotate", None),
+        ("complete", "scale", None),
+        ("complete", "cut", None),
+    ],
+)
+def test_existing_neutral_continuation_and_plan_agree(
+    local, history, operation, expected_use
+):
+    """Given: A neutral history and the same independent root or component owner.
+    When: Construct a consuming operation directly, bypassing the frontend.
+    Then: Enforce the existing continuation matrix and preserve exact command use.
+    """
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    if history == "scale":
+        source = ShapeIR(ScaleIR(stock, 2))
+    else:
+        keep = Keep.POSITIVE if history == "retained" else Keep.BOTH
+        source = ShapeIR(SplitIR(stock, Plane.YZ, keep))
+
+    def construct():
+        geometry = {
+            "move": lambda: BodyMoveIR(source, (3, 0, 0)),
+            "rotate": lambda: BodyRotateIR(source, (0, 0, 10)),
+            "scale": lambda: ScaleIR(source, 2),
+            "cut": lambda: BooleanIR(source, ShapeIR(BoxIR(2, 2, 2)), "cut"),
+        }[operation]()
+        result = ShapeIR(geometry)
+        owner = ComponentIR("Part", (result,)) if local else None
+        ModelIR((owner,) if owner is not None else (result,))
+        return result, owner
+
+    if expected_use is None:
+        with pytest.raises(ForgeError):
+            construct()
+        return
+    result, owner = construct()
+    lineage = lineage_of(result)
+    assert lineage is not None and lineage.receiver is source
+    assert lineage.use is expected_use
+    model = ModelIR((result,))
+    before = model.to_dict()
+    commands, roots = ShapeTranslator().plan_model(model, owner=owner)
+    assert roots == (2,)
+    assert commands[-1].target == 1
+    assert commands[-1].command.material_use is expected_use
+    assert model.to_dict() == before

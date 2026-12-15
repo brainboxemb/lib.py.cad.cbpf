@@ -627,7 +627,10 @@ def material_ownership(
         root: bool = False,
         allowed: frozenset[RestrictedMaterial] = frozenset(),
     ) -> None:
-        if isinstance(node.geometry, ScaleIR) and RestrictedMaterial.SCALED not in allowed:
+        if (
+            isinstance(node.geometry, ScaleIR)
+            and RestrictedMaterial.SCALED not in allowed
+        ):
             raise ForgeError(
                 "INVALID_SCALE",
                 "Scale history requires a final contiguous transform chain.",

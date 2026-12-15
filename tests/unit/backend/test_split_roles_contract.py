@@ -3,7 +3,7 @@
 import pytest
 
 import cbpf.backend.solidcraft.translators.shape as shape_translation
-from cbpf.backend.core.execution import ResultRef
+from cbpf.backend.core.execution import BodyExecution, ResultRef
 from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.split import SplitCommand
@@ -85,6 +85,12 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
             "plane": {"normal": [1, 0, 0], "origin": [0, 0, 0]},
         },
     }
+    execution: BodyExecution[str, int] = BodyExecution()
+    execution.record(("Stock",))
+    execution.record_roles(
+        (("positive", ("positive",)), ("negative", ("negative",))),
+        consumed=("Stock",),
+    )
     roles = ("negative", "positive") if reverse else ("positive", "negative")
     for step, role in zip(commands[2:], roles, strict=True):
         assert isinstance(step.command, MoveCommand) and step.command.retained_split
@@ -104,6 +110,16 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
             },
         }
         assert step.command.bind(role, None).to_dict() == expected
+        bound, target, tool = step.bind_material(
+            execution.operand, execution.operands, execution.fixed_operands
+        )
+        assert (target, tool) == (role, None)
+        assert bound.to_dict() == expected
+        execution.record((role,), consumed=(role,))
+        with pytest.raises(ForgeError, match="live operand"):
+            step.bind_material(
+                execution.operand, execution.operands, execution.fixed_operands
+            )
         ordinary = (
             ShapeIR(BoxIR(20, 8, 6)).rotated(0, 0, 10).translated(distances[role], 0, 0)
         )
@@ -116,6 +132,7 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
         assert not ordinary_move.command.retained_split
         assert ordinary_move.target == 1 and ordinary_roots == (2,)
         assert ordinary_move.command.bind(role, None).to_dict() == expected
+        assert ordinary_move.bind(["Stock", role]).to_dict() == expected
     with pytest.raises(ForgeError):
         Plan.from_model(model)
     assert model.to_dict() == before

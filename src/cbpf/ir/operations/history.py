@@ -8,6 +8,7 @@ from enum import Enum
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.keep import Keep
 
 if TYPE_CHECKING:
     from cbpf.ir.shape import ShapeIR
@@ -97,8 +98,6 @@ def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
         return RestrictedMaterial.SCALED
     partition = split_history(node)
     if partition is not None:
-        from cbpf.shared.geometry.keep import Keep
-
         return (
             RestrictedMaterial.COMPLETE_SPLIT
             if partition.keep is Keep.BOTH

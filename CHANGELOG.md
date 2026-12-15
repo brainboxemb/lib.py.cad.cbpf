@@ -49,6 +49,18 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0177] - 2026-12-15
+
+### Internal architecture
+
+- **Changed:** Existing Scale, Split and ordered material transformation
+  continuation rules share one policy across authoring, owner validation
+  and SolidCraft planning. Planned and executed scalar, complete-set
+  and fixed-participant operands share their binding route. Existing
+  supported operations, public syntax, geometry and model-source
+  compatibility are unchanged; no additional geometry combinations
+  are enabled.
+
 ## [Step 0176] - 2026-12-15
 
 ### Public API and behavior

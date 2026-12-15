@@ -91,6 +91,23 @@ def test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy(coun
     assert isinstance(command, PatternCommand)
     assert command.feature_sources == (1,)
     assert command.count == 2
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Seed",))
+    members = ("Seed",) if count == 1 else ("Seed", "B", "A", "C")
+    execution.record(members, consumed=("Seed",))
+    bound, target, tool = plan[2].bind_material(
+        execution.operand, execution.operands, execution.fixed_operands
+    )
+    assert target is None and tool is None
+    assert isinstance(bound, PatternCommand) and bound.members == members
+    assert bound.bind_features(("ObservedProducer",)).to_dict()["params"][
+        "features"
+    ] == ["ObservedProducer"]
+    execution.record(("Seed",), consumed=("Seed",))
+    with pytest.raises(ForgeError, match="complete live operand"):
+        plan[2].bind_material(
+            execution.operand, execution.operands, execution.fixed_operands
+        )
     for source in (first, root):
         moved = ShapeIR(BodyMoveIR(source, (0, 0, 2)))
         with pytest.raises(ForgeError, match="terminal"):
