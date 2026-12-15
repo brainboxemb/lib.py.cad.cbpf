@@ -109,6 +109,7 @@ from cbpf.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Direction, Edges, Faces, Plane
 from cbpf.shared.geometry.frame import Frame
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 
 class ShapeTranslator:
@@ -807,15 +808,23 @@ class ShapeTranslator:
                 )
             else:
                 wire = native_scalar(geometry.factor, "")
+            origin = geometry.origin
+            identity = all(value == 1 for value in values)
+            if isinstance(origin, ScalePivot):
+                if origin.kind == "center":
+                    command = ScaleCommand(wire, None, identity, about="centre")
+                else:
+                    px, py, pz = geometry.pivot_coordinates()
+                    command = ScaleCommand(
+                        wire,
+                        (scalar_value(px), scalar_value(py), scalar_value(pz)),
+                        identity,
+                        about="vertex",
+                    )
+            else:
+                command = ScaleCommand(wire, origin, identity)
             source = self._realize(geometry.source, parent, commands, copies)
-            commands.append(
-                PlannedCommand(
-                    ScaleCommand(
-                        wire, geometry.origin, all(value == 1 for value in values)
-                    ),
-                    source,
-                )
-            )
+            commands.append(PlannedCommand(command, source))
             return len(commands) - 1
         if isinstance(geometry, SplitIR):
             if parent != (0, 0, 0) or not _stable_split_source(geometry.source):
