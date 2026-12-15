@@ -497,3 +497,42 @@ overlapping roots, cross-owner rejection, and untouched ordinary
 BOTH behavior. Use the existing exact-head and permanent qualification
 gates. No product implementation is begun while S171 acceptance is
 pending.
+
+
+### S172 bounded implementation and refreshed feasibility evidence
+
+S171 permanent run 49511250802 and Extended 49512419290 passed;
+snapshot/step0171 is archived. DEV roadmap #1083 preserves the existing
+P3 order and defers stacked bridges to P5 (#1082).
+
+The ledger research branch #1080 was synchronized with accepted DEV
+and passed 2,231 unit tests and seven architecture tests in run
+49521508042 at 2959352f. The added controls distinguish equal role
+labels belonging to different producers, prevent historical physical
+handle reuse from resurrecting a consumed result, and transfer an
+entire producer aggregate without overlapping material ownership.
+The direct command research branch #1074, at 57ce4c0d, passed twenty
+measured cases in run 49522274765. The two added shared-definition
+cases move both sides independently in either order before placing
+linked occurrences. They measure exact world-space results and
+definition-local membership through normal reversal, editable
+geometry and translation, invalid-plane recovery and saved reopening.
+
+Change 0441 (#1084) begins the bounded S172 product candidate:
+explicit neutral SplitSideIR, deterministic owner-local producer
+indices, lazy frontend views with atomic first consumption, explicit
+incomplete-selection refusal, and one role-demanded Split execution
+through the existing owner ledger. A role-bound Move uses the existing
+managed Move response checks. Static, unit and source integration
+qualification passed in 49523418735 at a3877450, before the measured
+product replay and executable public example were added. This is
+candidate evidence only; full exact-head qualification, permanent
+DEV and archive are still required.
+
+For later P3e consumers, keep the direct-command cut/scale feasibility
+separate from public acceptance. A side consumer may transfer exactly
+its selected role while leaving the sibling live; a consumed tool must
+remain exclusive to its owner. A cut can change output cardinality, so
+the first downstream cut contract requires independent stable-scalar
+evidence and explicit refusal of changing membership. General dynamic
+side membership is not solved by the producer/role ledger alone.
