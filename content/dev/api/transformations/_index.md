@@ -5,9 +5,9 @@ title: "Transformations"
 
 ## Reference {#modeling-api}
 
-Step: **step0171** · Qualification: **passed**
+Step: **step0172** · Qualification: **passed**
 
-Source revision: `39aca410eca1c0a2344843b397a70819c153edf3`
+Source revision: `fea0ca6da019596d40d6594997fd601890d607f9`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -76,11 +76,11 @@ model = b.align(a.top, b.top)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/align_top/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/align_top/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/align_top/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/stub_align_top/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.align/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/align_top/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/align_top/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/align_top/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/stub_align_top/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.align/1.json)
 
 {{< /forge-details >}}
 
@@ -180,13 +180,13 @@ model = (a + (b + c)).at(x=12, z=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/absolute_composite/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/absolute_composite/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/absolute_composite/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/stub_absolute_composite/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.at/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.at/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.at/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/absolute_composite/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/absolute_composite/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/absolute_composite/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/stub_absolute_composite/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.at/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.at/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.at/3.json)
 
 {{< /forge-details >}}
 
@@ -289,13 +289,13 @@ model = box - cutter.attach(box.top, cutter.center)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/attach_side/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/attach_side/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/attach_side/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/stub_attach_side/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.attach/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.attach/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.attach/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/attach_side/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/attach_side/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/attach_side/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/stub_attach_side/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.attach/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.attach/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.attach/3.json)
 
 {{< /forge-details >}}
 
@@ -360,7 +360,7 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.construction-plane-move/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.construction-plane-move/1.json)
 
 {{< /forge-details >}}
 
@@ -425,7 +425,7 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.construction-plane-rotate/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.construction-plane-rotate/1.json)
 
 {{< /forge-details >}}
 
@@ -542,12 +542,12 @@ model = cut.mirror(Plane.YZ, source=cutter)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/mirror_shape/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/mirror_shape/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/mirror_shape/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/stub_mirror_shape/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.mirror/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.mirror/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/mirror_shape/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/mirror_shape/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/mirror_shape/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/stub_mirror_shape/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.mirror/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.mirror/2.json)
 
 {{< /forge-details >}}
 
@@ -605,7 +605,7 @@ For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the ne
 
 **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
 
-A retained side of an exclusive Box partition may be moved with relative XYZ distances. Keep.BOTH remains terminal; other operations on a retained side are not supported.
+A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported.
 
 Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions.
 
@@ -663,6 +663,16 @@ model = (
 )
 ```
 
+**Move both oriented sides independently**
+
+```python
+from cbpf import Anchor, Box, Plane
+
+parts = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ)
+left = parts.negative.move(x=-15)
+right = parts.positive.move(x=15)
+```
+
 {{< /forge-details >}}
 
 **Move a box:** {{< forge-example-link "dev" "examples/move/model.py" >}}
@@ -675,6 +685,8 @@ model = (
 
 **Move the retained side of a partition:** {{< forge-example-link "dev" "examples/material_split_move/model.py" >}}
 
+**Move both oriented sides independently:** {{< forge-example-link "dev" "examples/material_split_roles/model.py" >}}
+
 {{< forge-details "Support and verification" >}}
 
 **Support**
@@ -685,15 +697,16 @@ model = (
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/moved_join/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/moved_join/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/moved_join/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/stub_moved_join/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.move/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.move/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.move/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.move/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.move/5.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/moved_join/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/moved_join/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/moved_join/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/stub_moved_join/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.move/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.move/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.move/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.move/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.move/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.move/6.json)
 
 {{< /forge-details >}}
 
@@ -788,12 +801,12 @@ sketch.extrude(height_mm)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.move2d/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.move2d/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.move2d/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.move2d/2.json)
 
 {{< /forge-details >}}
 
@@ -898,13 +911,13 @@ model = plate + pin.on(plate.top)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/on_top/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/on_top/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/on_top/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/stub_on_top/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.on/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.on/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.on/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/on_top/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/on_top/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/on_top/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/stub_on_top/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.on/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.on/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.on/3.json)
 
 {{< /forge-details >}}
 
@@ -969,7 +982,7 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.plane-move/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.plane-move/1.json)
 
 {{< /forge-details >}}
 
@@ -1034,7 +1047,7 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.plane-rotate/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.plane-rotate/1.json)
 
 {{< /forge-details >}}
 
@@ -1134,12 +1147,12 @@ model = plate.rotate(Axis.Z, 90)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/rotate_shape/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/rotate_shape/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/rotate_shape/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/stub_rotate_shape/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.rotate/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.rotate/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/rotate_shape/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/rotate_shape/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/rotate_shape/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/stub_rotate_shape/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.rotate/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.rotate/2.json)
 
 {{< /forge-details >}}
 
@@ -1236,13 +1249,13 @@ model = scaled.scale((2, 1, 1), origin=ScalePivot.center())
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_scale/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_scale/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_scale/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.scale/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.scale/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.scale/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.scale/4.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_scale/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.scale/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.scale/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.scale/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.scale/4.json)
 
 {{< /forge-details >}}
 
@@ -1279,11 +1292,11 @@ shape.split(plane, *, keep=Keep.BOTH)
 | plane | [Plane](../geometry/#geometry-plane) &#124; [ConstructionPlane](../geometry/#geometry-constructionplane) | — | Required | Standard or transformed plane in the owning coordinate system.  |
 | keep | [Keep](../geometry/#geometry-keep) | — | Keep.BOTH | Retain both sides or one supported oriented side.  |
 
-**Returns:** Shape. The retained material partition. One retained side supports relative moves.
+**Returns:** Shape. The retained material partition. A retained side or an explicitly referenced oriented side supports relative moves.
 
 **Behavior and limitations**
 
-Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history. Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side. The source is consumed and the retained result replaces it. With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. Keep.BOTH remains terminal. Independent side references, rotation and other geometry operations are not supported.
+Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history. Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side. The source is consumed and the retained result replaces it. With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. With Keep.BOTH on an exclusive Box and relative Move history, use the positive and negative properties to reference the sides independently. Reading a side does not change the material. The first move preserves the sibling; both sides must remain accounted for in the same contiguous owner-local solid group. Use implicit model roots, rather than assigning a single side or the consumed complete partition to model. The complete result does not support a direct move. Rotation, general concave side membership and other consumers are not supported.
 
 {{< forge-details "Complete examples" >}}
 
@@ -1313,6 +1326,16 @@ model = (
 )
 ```
 
+**Move both oriented sides independently**
+
+```python
+from cbpf import Anchor, Box, Plane
+
+parts = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ)
+left = parts.negative.move(x=-15)
+right = parts.positive.move(x=15)
+```
+
 {{< /forge-details >}}
 
 **Partition a rectangular solid:** {{< forge-example-link "dev" "examples/material_split/model.py" >}}
@@ -1320,6 +1343,8 @@ model = (
 **Retain the positive side of a rectangular solid:** {{< forge-example-link "dev" "examples/material_split_retention/model.py" >}}
 
 **Move the retained positive side:** {{< forge-example-link "dev" "examples/material_split_move/model.py" >}}
+
+**Move both oriented sides independently:** {{< forge-example-link "dev" "examples/material_split_roles/model.py" >}}
 
 {{< forge-details "Support and verification" >}}
 
@@ -1331,12 +1356,13 @@ model = (
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_split/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.split/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.split/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/transformations.split/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/examples/material_split/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.split/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.split/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.split/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b43ffc33568b30f460f381eb4c26e1312d5b1fd5/step0172/api-examples/transformations.split/4.json)
 
 {{< /forge-details >}}
 
