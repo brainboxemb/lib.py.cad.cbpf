@@ -6,7 +6,7 @@ import math
 from dataclasses import dataclass, field
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
-from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
+from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.operations.history import (
     MaterialUse,
     RestrictedMaterial,
@@ -14,6 +14,7 @@ from cbpf.ir.operations.history import (
     material_closure,
     material_dependencies,
 )
+from cbpf.ir.pattern_quantities import pattern_count, pattern_scalar
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.shape import (
@@ -191,16 +192,19 @@ class OccurrencePatternIR:
         """Validate original-inclusive quantities without freezing expressions."""
         if not isinstance(self.source, (ComponentIR, OccurrenceIR)):
             raise _invalid_occurrence_pattern("Expected an occurrence source.")
-        count = positive_scalar_dimension(self.count, "count")
-        number = float(scalar_value(count))
-        if not number.is_integer() or number > 500:
-            raise _invalid_occurrence_pattern("Count must be an integer from 1 to 500.")
-        spacing = positive_scalar_dimension(self.spacing, "spacing")
+        count = pattern_count(
+            self.count, code="INVALID_OCCURRENCE_PATTERN", dimension_name="count"
+        )
+        spacing = pattern_scalar(
+            self.spacing, code="INVALID_OCCURRENCE_PATTERN", dimension_name="spacing"
+        )
         if not isinstance(self.direction, tuple) or len(self.direction) != 3:
             raise _invalid_occurrence_pattern("Expected a finite XYZ direction.")
         direction = Vector(*self.direction).unit_vector()
-        object.__setattr__(self, "count", count)
-        object.__setattr__(self, "spacing", spacing)
+        if not isinstance(self.count, ScalarIR):
+            object.__setattr__(self, "count", float(count))
+        if not isinstance(self.spacing, ScalarIR):
+            object.__setattr__(self, "spacing", spacing)
         object.__setattr__(self, "direction", direction)
 
     def to_dict(self, source_index: int) -> dict[str, object]:

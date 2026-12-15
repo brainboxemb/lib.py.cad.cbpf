@@ -20,8 +20,7 @@ class OccurrencePatternCommand(Command):
             "command": "solid.pattern.rectangular",
             "params": {
                 "occurrences": [[self.source]],
-                "count1": self.count,
-                "spacing1": self.spacing,
+                **rectangular_row_fields(self.count, self.spacing),
                 "dir1": list(self.direction),
             },
         }
@@ -99,3 +98,19 @@ class PatternCommand(Command):
             "command": "solid.pattern." + self.kind,
             "params": {**self.params, **source},
         }
+
+
+def rectangular_row_fields(
+    count: float | str,
+    spacing: float | str | None,
+    extent: float | str | None = None,
+    *,
+    sketch: bool = False,
+) -> dict[str, object]:
+    """Serialize shared first-axis quantities without choosing the source binding."""
+    result: dict[str, object] = {"count" if sketch else "count1": count}
+    if extent is None:
+        result["spacing" if sketch else "spacing1"] = spacing
+    else:
+        result.update(distance1="count_extent", extent1=extent)
+    return result

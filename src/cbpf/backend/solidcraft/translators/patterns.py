@@ -3,7 +3,7 @@
 import math
 
 from cbpf.backend.solidcraft.commands import CombineCommand
-from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand, rectangular_row_fields
 from cbpf.backend.solidcraft.pattern_alignment import (
     native_alignment,
     native_grid_skips,
@@ -149,15 +149,13 @@ def emit_pattern(
         kind = "circular"
     else:
         params.update(
-            count1=native_scalar(geometry.counts[0], ""),
-            dir1=list(geometry.direction),
-        )
-        if geometry.extent is None:
-            params["spacing1"] = native_scalar(geometry.spacing[0])
-        else:
-            params.update(
-                distance1="count_extent", extent1=native_scalar(geometry.extent)
+            rectangular_row_fields(
+                native_scalar(geometry.counts[0], ""),
+                native_scalar(geometry.spacing[0]) if geometry.spacing else None,
+                native_scalar(geometry.extent) if geometry.extent is not None else None,
             )
+        )
+        params["dir1"] = list(geometry.direction)
         kind = "rectangular"
         if geometry.kind == "rectangular":
             assert geometry.direction2 is not None
