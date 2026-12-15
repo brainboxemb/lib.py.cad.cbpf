@@ -2469,3 +2469,38 @@ reopen. Qualify linked definitions separately before claiming them.
 Review no-contact, empty and disconnected outcomes before exposing
 broader result composition. No new public signature or product
 implementation is authorized here.
+
+
+### Retained-side continuation research (2026-12-15)
+
+Research #1074, exact head 5b5e57d8,
+[run 49502570293](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49502570293),
+passed ten selected SolidCraft cases, including both new retained-side
+Move cases. After complete partition and managed removal of the opposite
+side, one managed Move acts on the exact retained handle. Editable
+stock displacement, height, plane offset and normal reversal, move
+distance (positive and negative), invalid-plane recovery and saved
+reopen agree with independent bounds and volume. The unrelated cube,
+exact owner membership and distinct partition, removal and Move feature
+identities survive. The earlier eight cases remain intact.
+
+The first new run was rejected for stale PR base metadata. The
+research branch was synchronized to the accepted DEV tree with its
+three research files retained. That synchronization had no incremental
+software change and did not execute the probes. The subsequent
+invalid-plane recovery addition triggered execution; a formatting-only
+failure was corrected before the successful run above. Do not count
+the skipped synchronization as measured evidence.
+
+This establishes the bounded feasibility of a retained-side continuation
+independently of a product change. It does not establish the public
+contract or a side-selection API for a complete partition. The present
+BodyExecution tests explicitly reject partial result ownership and
+duplicate final roots. PlannedCommand uses the previous command index
+for both target and tool and identifies all Split commands as
+terminal_split. A future complete-partition side reference therefore
+requires a deliberate distinction between one producer operation and
+multiple disjoint logical result identities. An explicitly retained
+single side does not require that larger ledger extension. Maintain
+owner-local identity and separate historical feature references.
+No new product step or public contract is selected here.
