@@ -3,7 +3,10 @@
 import math
 
 from cbpf.backend.solidcraft.commands import CombineCommand
-from cbpf.backend.solidcraft.commands.pattern import PatternCommand, rectangular_row_fields
+from cbpf.backend.solidcraft.commands.pattern import (
+    PatternCommand,
+    rectangular_row_fields,
+)
 from cbpf.backend.solidcraft.pattern_alignment import (
     native_alignment,
     native_grid_skips,
