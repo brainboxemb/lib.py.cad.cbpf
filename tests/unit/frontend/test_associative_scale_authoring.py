@@ -64,7 +64,7 @@ def test_associated_scale_refuses_unsupported_source(kind):
             stock = Sphere(6)
             pivot = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)
         elif kind == "cone_center":
-            stock = Cone(6, 8, 2)
+            stock = Cone(d=6, h=8, top_d=2)
             pivot = ScalePivot.center()
         else:
             stock = Box(10, 10, 10) - Box(2, 2, 2)
