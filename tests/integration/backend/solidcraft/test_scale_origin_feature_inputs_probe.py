@@ -189,7 +189,9 @@ def test_reuse_associated_origin_feature_inputs(
             assert response["errors"] == [], response
             values[key] = value
             verify(backend, True)
-            assert {row["name"] for row in parameter_rows(backend, "user")} == set(values)
+            assert {row["name"] for row in parameter_rows(backend, "user")} == set(
+                values
+            )
             for feature, name in features:
                 row = native_query(backend, "timeline.inspect", {"feature": feature})
                 assert row["id"] == feature and row["name"] == name
