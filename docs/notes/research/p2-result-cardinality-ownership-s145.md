@@ -2416,3 +2416,56 @@ eligibility, unrelated material and existing transform restrictions.
 Do not start a dependent numbered product step until S170 is qualified,
 merged, permanently accepted and archived. No new public contract,
 step allocation or product changes are authorized by this note.
+
+
+### Scaled Boolean operand research (2026-12-15)
+
+On the accepted S169 baseline, research #1075 at a1d94eee,
+[run 49502166018](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49502166018),
+passed all six selected SolidCraft cases: Cut, connected Join and
+nonempty Intersect, each with a scaled receiver or tool. The four
+new cases used the same independent stock/tool bounds and overlap
+formula as the Cut control. They check consumed tool, one closed
+retained receiver, unrelated witness, exact feature identities and
+saved edits. The measured result does not establish disconnected
+Join, empty Intersect, split Cut, arbitrary primitive or associative
+pivot combinations.
+
+Let the independent Box X intervals be [a,b] and [c,d], overlap
+L = min(b,d) - max(a,c), stock height h between 5 and 11 mm.
+The common volume is 4 L (h-5); the connected Join volume is
+12h(b-a) + 24(d-c) - common. Intersect bounds are
+(max(a,c),-2,5) to (min(b,d),2,h). These are independent geometric
+oracles, not a reconstruction from the command response. The
+positive-overlap precondition is checked for each tested edit.
+
+Source review of the S170 candidate (db21f31a; no product modification):
+
+- Both Shape._apply_operand and Shape._apply_to currently call
+  _require_scalar_result without allowing Scale. This protects both
+  receiver and tool. An eventual bounded extension must distinguish
+  ordinary Shape operands from feature applications; do not make
+  allow_scale=True the general default.
+- BooleanIR already preserves the ordered left/right dependency,
+  consuming lineage and left authored origin. Its serialization
+  does not need an engine handle or a special scaled-Boolean type.
+- ShapeTranslator.plan_model currently rejects any non-transform
+  consumer of scale_history and separately rejects Scale as an
+  independent tool. These are distinct checks; changing only one
+  would leave the other path unsupported. Exclusive dependency
+  validation remains necessary for both branches.
+- has_scale_history recognizes a contiguous transform chain, not
+  arbitrary transitive Boolean ancestry. The first proposed slice
+  must explicitly review post-Boolean consumers and the result
+  cardinality contract. Do not silently permit references or
+  arbitrary downstream features just because the immediate
+  geometry becomes BooleanIR.
+
+Proposed acceptance: exact public and neutral source equivalence for
+both operand roles; atomic stale/cross-owner/source-reuse refusals;
+unchanged unsupported feature applications; exact Combine and
+BodyExecution effects; independent geometry through edits and save
+reopen. Qualify linked definitions separately before claiming them.
+Review no-contact, empty and disconnected outcomes before exposing
+broader result composition. No new public signature or product
+implementation is authorized here.
