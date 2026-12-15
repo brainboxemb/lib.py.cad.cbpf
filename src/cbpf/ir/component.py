@@ -17,6 +17,7 @@ from cbpf.ir.shape import (
     ScaleIR,
     ShapeIR,
     SplitIR,
+    SplitSideIR,
     has_scale_history,
     split_history,
 )
@@ -588,6 +589,7 @@ def validate_owner(
 def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
     """Serialize each owner independently with ordered local indices."""
     indices = {id(obj): index for index, obj in enumerate(objects)}
+    producers: dict[int, int] = {}
     return [
         obj.to_dict(indices[id(obj.source)])
         if isinstance(obj, (OccurrenceIR, OccurrencePatternIR))
@@ -595,9 +597,40 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
         if isinstance(obj, PlacementIR)
         else obj.to_dict(indices)
         if isinstance(obj, JointIR)
+        else _shape_role_dict(obj, producers)
+        if isinstance(obj, ShapeIR)
         else obj.to_dict()
         for obj in objects
     ]
+
+
+def _shape_role_dict(
+    shape: ShapeIR, producers: dict[int, int]
+) -> dict[str, object]:
+    """Bind role references to deterministic first-use producer declarations."""
+    result = shape.to_dict()
+    geometry = shape.geometry
+    if isinstance(geometry, SplitSideIR):
+        key = id(geometry.producer)
+        first = key not in producers
+        index = producers.setdefault(key, len(producers))
+        payload: dict[str, object] = {
+            "type": "split_side",
+            "role": geometry.keep.value,
+            "producer_index": index,
+        }
+        if first:
+            payload["producer"] = geometry.producer.to_dict()
+        result["geometry"] = payload
+    elif isinstance(geometry, BodyMoveIR) and isinstance(
+        split_history(shape), SplitSideIR
+    ):
+        result["geometry"] = {
+            "type": "body_move",
+            "source": _shape_role_dict(geometry.source, producers),
+            "offset": [dimension_dict(value) for value in geometry.offset],
+        }
+    return result
 
 
 def _contains_joint(objects: tuple[OwnerObject, ...]) -> bool:
@@ -626,6 +659,7 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
     exclusive: set[int] = set()
     partitions: set[int] = set()
     scales: set[int] = set()
+    role_uses: dict[int, tuple[int, set[Keep]]] = {}
 
     def mark(node: ShapeIR, members: set[int]) -> None:
         key = id(node)
@@ -638,6 +672,7 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
     def visit(
         node: ShapeIR,
         *,
+        owner: int,
         root: bool = False,
         scale_allowed: bool = False,
         split_allowed: bool = False,
@@ -646,6 +681,12 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
             raise ForgeError(
                 "INVALID_SCALE",
                 "Scale history requires a final contiguous transform chain.",
+                "model_definition",
+            )
+        if isinstance(node.geometry, SplitSideIR) and not (root or split_allowed):
+            raise ForgeError(
+                "INVALID_SPLIT",
+                "Split sides support only relative Move.",
                 "model_definition",
             )
         if isinstance(node.geometry, SplitIR) and not (
@@ -661,6 +702,23 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
         if count >= 2:
             return
         paths[key] = count + 1
+        if isinstance(node.geometry, SplitSideIR):
+            side = node.geometry
+            producer_key = id(side.producer)
+            if producer_key not in role_uses:
+                role_uses[producer_key] = (owner, {side.keep})
+                visit(side.producer, owner=owner, root=True)
+            else:
+                previous_owner, roles = role_uses[producer_key]
+                if previous_owner != owner or side.keep in roles:
+                    raise ForgeError(
+                        "INVALID_SPLIT",
+                        "Split roles must be distinct in the same owner.",
+                        "model_definition",
+                    )
+                roles.add(side.keep)
+            partitions.add(key)
+            return
         if isinstance(node.geometry, JointCutIR):
             mark(node, exclusive)
         if isinstance(node.geometry, SplitIR):
@@ -670,19 +728,32 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
         for dependency in material_dependencies(node):
             visit(
                 dependency,
+                owner=owner,
                 scale_allowed=scale_allowed
                 and isinstance(node.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR)),
                 split_allowed=split_allowed and isinstance(node.geometry, BodyMoveIR),
             )
 
-    def walk(roots: tuple[OwnerObject, ...]) -> None:
+    def walk(roots: tuple[OwnerObject, ...], owner: int) -> None:
         for root in roots:
             if isinstance(root, ShapeIR):
-                visit(root, root=True, scale_allowed=True, split_allowed=True)
+                visit(
+                    root,
+                    owner=owner,
+                    root=True,
+                    scale_allowed=True,
+                    split_allowed=True,
+                )
             elif isinstance(root, ComponentIR):
-                walk(root.objects)
+                walk(root.objects, id(root))
 
-    walk(objects)
+    walk(objects, 0)
+    if any(roles != {Keep.POSITIVE, Keep.NEGATIVE} for _, roles in role_uses.values()):
+        raise ForgeError(
+            "INVALID_SPLIT",
+            "Both oriented Split roles must remain accounted for.",
+            "model_definition",
+        )
     if any(paths[key] != 1 for key in exclusive):
         raise ForgeError(
             "INVALID_BOOLEAN",
