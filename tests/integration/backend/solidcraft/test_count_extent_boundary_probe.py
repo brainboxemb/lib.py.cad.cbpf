@@ -331,7 +331,8 @@ def test_count_extent_applied_cut_replay(
         if omit and mode != "spacing_extent":
             edits.append(("copies_count", 5))
         if mode == "spacing_extent":
-            edits = [(parameter, value) for value in (90, 95, 45, 80)]
+            # Keep every surviving 4 mm bore disjoint at the partial endpoint.
+            edits = [(parameter, value) for value in (90, 100, 45, 80)]
         for name, value in edits:
             result = query(
                 backend, "parameters.change", {"name": name, "expression": value}
