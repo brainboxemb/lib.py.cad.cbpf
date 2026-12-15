@@ -169,7 +169,7 @@ def plan_transform(
             return context.emit(PlannedCommand(MoveCommand(position, None), mirrored))
         return mirrored
     assert isinstance(geometry, BodyMoveIR)
-    source = context.realize(geometry.source, position)
+    source = context.realize_material(geometry.source, position)
     dx, dy, dz = geometry.offset
     move = MoveCommand((native_scalar(dx), native_scalar(dy), native_scalar(dz)), None)
     return context.emit(PlannedCommand(move, source))

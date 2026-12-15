@@ -3,12 +3,12 @@
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
+from cbpf.backend.core.execution import ResultKey, ResultRef
 from cbpf.backend.solidcraft.commands import (
     BoxCommand,
     CombineCommand,
     Command,
     CylinderCommand,
-    MoveCommand,
     SphereCommand,
 )
 from cbpf.backend.solidcraft.commands.cone import ConeCommand
@@ -53,7 +53,7 @@ class PlannedCommand:
     """One native command with indices of prior observed body results."""
 
     command: Command
-    target: int | None = None
+    target: ResultKey | None = None
     tool: int | None = None
     extrusion: ExtrudePlan | None = None
     expected_name: str | None = None
@@ -85,19 +85,9 @@ class PlannedCommand:
     sheet_continuation_sketch: SketchIR | None = None
     projection_sources: tuple[int, ...] = ()
     fixed_targets: tuple[int, ...] = ()
-    target_role: str | None = None
 
     def __post_init__(self) -> None:
-        """Keep fixed participation and oriented roles distinct from scalar inputs."""
-        if self.target_role is not None and (
-            self.target_role not in ("positive", "negative")
-            or self.target is None
-            or self.tool is not None
-            or self.fixed_targets
-            or not isinstance(self.command, MoveCommand)
-            or not self.command.retained_split
-        ):
-            raise planning_error("Invalid oriented Split operand.")
+        """Keep fixed participation distinct from a single material input."""
         if self.fixed_targets and (
             self.target is not None
             or self.tool is not None
@@ -111,6 +101,11 @@ class PlannedCommand:
             or len(set(self.fixed_targets)) != len(self.fixed_targets)
         ):
             raise planning_error("Invalid fixed-participant command plan.")
+
+    @property
+    def target_index(self) -> int | None:
+        """Return the producer command index for metadata, not material binding."""
+        return self.target.producer if isinstance(self.target, ResultRef) else self.target
 
     @property
     def target_demand(self) -> Literal["single", "complete_set", "fixed"]:
@@ -172,8 +167,8 @@ class PlannedCommand:
         Returns:
             The command with its required native inputs bound.
         """
-        if self.target_role is not None:
-            raise planning_error("Bind an oriented role through the execution ledger.")
+        if isinstance(self.target, ResultRef):
+            raise planning_error("Bind a material role through the execution ledger.")
         if self.fixed_targets:
             assert isinstance(self.command, ExtrudeCommand)
             return self.command.bind_targets(
@@ -189,6 +184,12 @@ class PlanContext(Protocol):
 
     def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
         """Realize the exact earlier operand using the shared copy scheduler."""
+        ...
+
+    def realize_material(
+        self, shape: ShapeIR, parent: tuple[float, float, float]
+    ) -> ResultKey:
+        """Resolve the exact material result, including a selected output role."""
         ...
 
     def next_index(self) -> int:
@@ -255,7 +256,8 @@ def resolve_feature_spans(
     ancestor: int | None = receiver
     while ancestor is not None:
         ancestors.add(ancestor)
-        ancestor = context.step(ancestor).target
+        target = context.step(ancestor).target
+        ancestor = target if isinstance(target, int) else None
     if (
         any(not span for span in spans)
         or len(set(indices)) != len(indices)

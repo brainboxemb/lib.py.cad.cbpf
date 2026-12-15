@@ -162,7 +162,6 @@ class ShapeTranslator:
         self.validate_pattern_tool_uses(model)
         commands: list[PlannedCommand] = []
         roots: list[ResultKey] = []
-        role_producers: dict[int, int] = {}
         if model.configuration is not None and model.configuration.switches:
             switches = model.configuration.switches
         copies = _CopyPlan(switches={id(switch.feature): switch for switch in switches})
@@ -193,29 +192,26 @@ class ShapeTranslator:
                     "Mixed or multiple planar roots are not supported.",
                     "backend_translation",
                 )
-            if isinstance(split_history(obj), SplitSideIR):
-                roots.append(
-                    self._realize_split_side(obj, commands, copies, role_producers)
-                )
-                continue
             attached = self._native_root_attachment(
                 obj, realized, root_ids, commands, copies
             )
             index = (
-                self._realize(obj, (0, 0, 0), commands, copies)
+                self._realize_material(obj, (0, 0, 0), commands, copies)
                 if attached is None
                 else attached
             )
             if attached is not None:
-                commands[index] = _presentation(commands[index], obj)
+                commands[attached] = _presentation(commands[attached], obj)
             roots.append(index)
-            realized[id(obj)] = index
+            if isinstance(index, int):
+                realized[id(obj)] = index
         for index in dict.fromkeys(copies.results.values()):
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
         scale_history: set[int] = set()
         retained_history: set[int] = set()
         for index, step in enumerate(commands):
+            target_index = step.target_index
             if (
                 step.extrusion is not None
                 and step.extrusion.independent_text
@@ -241,9 +237,9 @@ class ShapeTranslator:
                     "Joint cut requires an unconfigured, unannotated root result."
                 )
             if isinstance(step.command, ScaleCommand) and (
-                step.target is None
+                target_index is None
                 or step.tool is not None
-                or commands[step.target].result_role != "single"
+                or commands[target_index].result_role != "single"
                 or model.configuration is not None
                 or switches
                 or step.material is not None
@@ -273,12 +269,15 @@ class ShapeTranslator:
                         "Scale history supports only ordered Scale, Move and Rotate."
                     )
                 scale_history.add(index)
-            if step.target_role is not None:
-                assert step.target is not None
-                producer = commands[step.target].command
-                if not isinstance(producer, SplitCommand) or not producer.role_outputs:
+            if isinstance(step.target, ResultRef):
+                producer = commands[step.target.producer].command
+                if (
+                    not isinstance(producer, SplitCommand)
+                    or not producer.role_outputs
+                    or step.target.role not in ("positive", "negative")
+                ):
                     raise _copy_error("Expected an exact oriented Split producer.")
-            if step.target in retained_history or step.target_role is not None:
+            if step.target in retained_history or isinstance(step.target, ResultRef):
                 if (
                     not isinstance(step.command, MoveCommand)
                     or step.tool is not None
@@ -301,9 +300,9 @@ class ShapeTranslator:
                     and index not in roots
                 )
                 or (step.command.role_outputs and step.command.keep is not Keep.BOTH)
-                or step.target is None
+                or target_index is None
                 or step.tool is not None
-                or commands[step.target].result_role != "single"
+                or commands[target_index].result_role != "single"
                 or model.configuration is not None
                 or switches
                 or (
@@ -322,7 +321,9 @@ class ShapeTranslator:
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
-                source = commands[dependency]
+                source = commands[
+                    dependency.producer if isinstance(dependency, ResultRef) else dependency
+                ]
                 if dependency in scale_history and (
                     step.target != dependency or index not in scale_history
                 ):
@@ -340,7 +341,9 @@ class ShapeTranslator:
                 if (
                     source.result_role == "terminal_split"
                     and dependency not in retained_history
-                    and not (dependency == step.target and step.target_role is not None)
+                    and not (
+                        dependency == step.target and isinstance(dependency, ResultRef)
+                    )
                 ):
                     raise _copy_error("Complete Split material results are terminal.")
                 if dependency in step.fixed_targets and source.result_role != "single":
@@ -785,47 +788,37 @@ class ShapeTranslator:
             self._emit_copies(shape, index, commands, copies)
         return index
 
-    def _realize_split_side(
+    def _realize_material(
         self,
         shape: ShapeIR,
+        parent: tuple[float, float, float],
         commands: list[PlannedCommand],
         copies: "_CopyPlan",
-        producers: dict[int, int],
     ) -> ResultKey:
-        """Lower one producer once and bind only explicitly selected roles."""
+        """Resolve an exact output role or realize the ordinary material source."""
         geometry = shape.geometry
-        if isinstance(geometry, SplitSideIR):
-            producer = geometry.producer
-            partition = producer.geometry
-            if not isinstance(partition, SplitIR) or not _box_split_source(
-                partition.source
-            ):
-                raise _copy_error(
-                    "Independent Split sides require Box and relative Move."
-                )
-            key = id(producer)
-            if key not in producers:
-                index = self._realize(producer, (0, 0, 0), commands, copies)
-                step = commands[index]
-                assert isinstance(step.command, SplitCommand)
-                commands[index] = replace(
-                    step, command=replace(step.command, role_outputs=True)
-                )
-                producers[key] = index
-            return ResultRef(producers[key], geometry.keep.value)
-        if not isinstance(geometry, BodyMoveIR):
-            raise _copy_error("Independent Split sides support only relative Move.")
-        source = self._realize_split_side(geometry.source, commands, copies, producers)
-        dx, dy, dz = geometry.offset
-        move = MoveCommand(
-            (native_scalar(dx), native_scalar(dy), native_scalar(dz)),
-            None,
-            retained_split=True,
-        )
-        target = source.producer if isinstance(source, ResultRef) else source
-        role = source.role if isinstance(source, ResultRef) else None
-        commands.append(PlannedCommand(move, target, target_role=role))
-        return len(commands) - 1
+        if not isinstance(geometry, SplitSideIR):
+            return self._realize(shape, parent, commands, copies)
+        producer = geometry.producer
+        partition = producer.geometry
+        if (
+            parent != (0, 0, 0)
+            or not isinstance(partition, SplitIR)
+            or not _box_split_source(partition.source)
+        ):
+            raise _copy_error(
+                "Independent Split sides require Box and relative Move."
+            )
+        key = id(producer)
+        if key not in copies.role_producers:
+            index = self._realize(producer, parent, commands, copies)
+            step = commands[index]
+            assert isinstance(step.command, SplitCommand)
+            commands[index] = replace(
+                step, command=replace(step.command, role_outputs=True)
+            )
+            copies.role_producers[key] = index
+        return ResultRef(copies.role_producers[key], geometry.keep.value)
 
     def _emit_copies(
         self,
@@ -995,7 +988,7 @@ class ShapeTranslator:
                         named_source = source
                         while commands[named_source].sheet is None:
                             target = commands[named_source].target
-                            if target is None:
+                            if not isinstance(target, int):
                                 raise _copy_error("Missing named sheet base.")
                             named_source = target
                         base = commands[named_source].sheet
@@ -1079,6 +1072,7 @@ class _CopyPlan:
 
     dependencies: dict[int, list[ShapeIR]] = field(default_factory=dict)
     results: dict[int, int] = field(default_factory=dict)
+    role_producers: dict[int, int] = field(default_factory=dict)
     seen: set[int] = field(default_factory=set)
     names: set[str] = field(default_factory=set)
     named_features: set[str] = field(default_factory=set)
@@ -1136,7 +1130,17 @@ class _PlanContext:
     copies: _CopyPlan
 
     def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
-        return self.translator._realize(shape, parent, self.commands, self.copies)
+        result = self.realize_material(shape, parent)
+        if not isinstance(result, int):
+            raise _copy_error("Operation requires a scalar command result.")
+        return result
+
+    def realize_material(
+        self, shape: ShapeIR, parent: tuple[float, float, float]
+    ) -> ResultKey:
+        return self.translator._realize_material(
+            shape, parent, self.commands, self.copies
+        )
 
     def next_index(self) -> int:
         return len(self.commands)
@@ -1196,7 +1200,8 @@ def _component_presentation(
     """Resolve explicit inherited annotations before applying owner defaults."""
     explicit: list[tuple[MaterialIR | None, str | None]] = []
     for index, step in enumerate(commands):
-        inherited = explicit[step.target] if step.target is not None else (None, None)
+        target = step.target_index
+        inherited = explicit[target] if target is not None else (None, None)
         material = step.material or inherited[0]
         appearance = step.appearance or inherited[1]
         explicit.append((material, appearance))
@@ -1271,7 +1276,7 @@ def _validate_sheet_plan(
     known: set[int] = set()
     for index, step in enumerate(commands):
         command = step.command
-        target = step.target
+        target = step.target_index
         if step.sheet is not None:
             valid = target is None and step.tool is None
         elif target in known or step.tool in known:
@@ -1427,8 +1432,12 @@ def _available(key: ResultKey, commands: list[PlannedCommand]) -> bool:
         step.tool == index
         or index in step.fixed_targets
         or (
-            step.target == index
-            and (not isinstance(key, ResultRef) or step.target_role in (None, key.role))
+            step.target_index == index
+            and (
+                not isinstance(key, ResultRef)
+                or not isinstance(step.target, ResultRef)
+                or step.target == key
+            )
             and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
         )
         for step in commands[index + 1 :]

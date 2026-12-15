@@ -6,7 +6,7 @@ import math
 from collections.abc import Set
 from dataclasses import replace
 
-from cbpf.backend.core.execution import BodyExecution, ResultRef
+from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.box import BoxCommand
 from cbpf.backend.solidcraft.commands.draft import DraftCommand
@@ -138,11 +138,7 @@ class SolidExecutor:
                 target, tool = None, None
                 command = command.bind_set(execution.operands(step.target))
             else:
-                if step.target_role is not None:
-                    assert step.target is not None
-                    target = execution.operand(ResultRef(step.target, step.target_role))
-                else:
-                    target = execution.operand(step.target)
+                target = execution.operand(step.target)
                 tool = execution.operand(step.tool)
                 command = command.bind(target, tool)
             live = execution.live

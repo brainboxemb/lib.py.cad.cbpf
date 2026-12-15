@@ -1893,6 +1893,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/plan.py": {
+            "cbpf.backend.core.execution",
             "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.extrude",
             "cbpf.backend.solidcraft.commands.cone",
