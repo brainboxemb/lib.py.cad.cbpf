@@ -84,7 +84,8 @@ def test_associated_centre_anchored_symmetric_primitive(
         row[j] = add_scalar(scale_length_by(a, s), scale_length_by(b, c))
         delta = tuple(row)
     delta = tuple(
-        scale_length_by(q, f) for q, f in zip(delta, (p["first_n"], 0.5, 2), strict=True)
+        scale_length_by(q, f)
+        for q, f in zip(delta, (p["first_n"], 0.5, 2), strict=True)
     )
     factors = (p["second_n"], 1.25, 0.75)
     origin = add_xyz(
