@@ -29,14 +29,16 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
         if pattern.auto_suppress and isinstance(count, str):
             # Keep zero legal without masking negative or fractional counts.
             params["count"] = f"if({count}, {count}, 1)"
-        params.update({
-            "count2": native_scalar(pattern.count2, ""),
-            "dir": list(pattern.direction),
-            "alignment": native_alignment(pattern.alignment),
-            "alignment2": native_alignment(pattern.alignment2),
-            "reversed": pattern.reversed,
-            "reversed2": pattern.reversed2,
-        })
+        params.update(
+            {
+                "count2": native_scalar(pattern.count2, ""),
+                "dir": list(pattern.direction),
+                "alignment": native_alignment(pattern.alignment),
+                "alignment2": native_alignment(pattern.alignment2),
+                "reversed": pattern.reversed,
+                "reversed2": pattern.reversed2,
+            }
+        )
         if pattern.direction2 is not None:
             params["dir2"] = list(pattern.direction2)
         if pattern.spacing2 is not None:
@@ -49,7 +51,9 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             pattern.direction2,
             (
                 pitch,
-                (pitch or 0) if pattern.spacing2 is None else scalar_value(pattern.spacing2),
+                (pitch or 0)
+                if pattern.spacing2 is None
+                else scalar_value(pattern.spacing2),
             ),
             pattern.suppress,
             offsets=tuple(sorted(stations)) if pitch is None else None,

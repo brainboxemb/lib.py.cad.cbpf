@@ -80,7 +80,8 @@ class GridBinding:
 def _station_coordinate(offset: float, stations: tuple[float, ...]) -> int:
     """Match one projected coordinate to an unambiguous initial station."""
     matches = [
-        i for i, value in enumerate(stations)
+        i
+        for i, value in enumerate(stations)
         if math.isclose(offset, value, rel_tol=0, abs_tol=1e-6)
     ]
     if len(matches) != 1:

@@ -238,6 +238,7 @@ def linear_row(
     These values validate initial membership; the backend receives authored
     expressions and owns subsequent model recomputation.
     """
+
     def invalid(message: str) -> ForgeError:
         return ForgeError(code, message, "model_definition")
 
@@ -288,7 +289,11 @@ def linear_row(
         quantity = float(scalar_value(count))
     except OverflowError as error:
         raise invalid("Pattern count must be an integer from 1 to 500.") from error
-    if not math.isfinite(quantity) or not quantity.is_integer() or not 1 <= quantity <= 500:
+    if (
+        not math.isfinite(quantity)
+        or not quantity.is_integer()
+        or not 1 <= quantity <= 500
+    ):
         raise invalid("Pattern count must be an integer from 1 to 500.")
     instances = int(quantity)
     if copy_at_end:

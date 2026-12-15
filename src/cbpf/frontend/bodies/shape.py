@@ -726,9 +726,9 @@ class Shape:
                 suppress=() if suppress is None else tuple(suppress),
                 extent=None if extent is None else dimension_value(extent),
                 spacing_list=(
-                    None if spacing_list is None else tuple(
-                        dimension_value(v) for v in spacing_list
-                    )
+                    None
+                    if spacing_list is None
+                    else tuple(dimension_value(v) for v in spacing_list)
                 ),
                 copy_at_end=copy_at_end,
             )
