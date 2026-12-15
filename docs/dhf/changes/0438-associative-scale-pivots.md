@@ -1,7 +1,9 @@
 # Change 0438 — Receiver-relative associative Scale pivots (S169)
 
 Refs #947/#948/#1048. Maintainer approved the proposed public API on 2026-12-15 at
-07:12 UTC. Implement the bounded S169 candidate; acceptance is pending. S168 is accepted and archived
+07:12 UTC. Implement the bounded S169 candidate; accepted 2026-12-15.
+See the [S169 review](../history/reviews/step0169-associative-scale-pivots.md)
+for exact Ready, permanent and archive evidence. S168 is accepted and archived
 at d6a720b2; Ready 49374178099, permanent 49375899140 and Extended
 49377130408 passed. Current DEV 3ae4d9e4 includes its retrospective.
 

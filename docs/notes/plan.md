@@ -23,8 +23,9 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S166 | P3f — Fixed-point positive scalar Scale | Accepted; permanent evidence and exact archive verified |
 | S167 | P3f — Ordered scalar Scale and rigid transform composition | Accepted; permanent evidence and exact archive verified |
 | S168 | P3f — Scale of stable analytic primitives | Accepted; permanent evidence and exact archive verified |
-| S169 | P3f — Receiver-relative associative Scale pivots | Approved; candidate implementation and qualification (#1048/#1071) |
-| Subsequent steps | Oriented side retention/selection and other composition | Research; allocate in dependency order |
+| S169 | P3f — Receiver-relative associative Scale pivots | Accepted; permanent evidence and exact archive verified |
+| S170 | P3e — Terminal oriented Split retention | Candidate; qualification pending (#1044) |
+| Subsequent steps | Side references and other composition | Research; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
@@ -48,12 +49,14 @@ evidence e9fdbc71 and exact snapshot 9f9ccef8.
 [Change 0437](../dhf/changes/0437-primitive-scale.md) and the
 [S168 review](../dhf/history/reviews/step0168-primitive-scale.md)
 record the accepted five analytic primitive sources, permanent 49375899140,
-evidence 4ade6496 and exact snapshot d6a720b2. Independent associative
-pivot research #1064–#1066 passed thirteen measured cases, including
-exact owner-qualified corners after affine history and asymmetric bounds
-centre followed by authored-origin rotation. The public point-only pivot contract was approved on 2026-12-15;
-[Change 0438](../dhf/changes/0438-associative-scale-pivots.md) is the S169
-candidate (#1048/#1071). Dynamic side selection remains separate. Preserve the earlier cylinder-grid work
+evidence 4ade6496 and exact snapshot d6a720b2. [Change 0438](../dhf/changes/0438-associative-scale-pivots.md) and the
+[S169 review](../dhf/history/reviews/step0169-associative-scale-pivots.md)
+record the accepted associative center and original Box corner selectors,
+permanent 49492648311, evidence b4cefa25 and exact snapshot 8ff6ecc4a.
+Frustum-associated centers and dynamic side selection remain separate.
+Independent #1074 run 49493538809 passed eight oriented convex retention
+and stable side-operation cases. First terminal Keep proposal is restricted
+to Box plus relative Move; general concave membership remains blocked. Preserve the earlier cylinder-grid work
 (Change 0430 / #1024) on its branch without an assigned step number.
 It may receive a new number when the general architecture permits it.
 No historical snapshot or tag is rewritten.

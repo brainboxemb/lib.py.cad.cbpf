@@ -14,6 +14,8 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+- Add terminal oriented Split retention for Box and relative Move histories with `keep=Keep.POSITIVE` or `Keep.NEGATIVE`; default `Keep.BOTH` retains the full partition.
+
 ### Public API and behavior
 
 - **Changed:** `Hole.at(x, y, z)` with omitted `direction` delegates

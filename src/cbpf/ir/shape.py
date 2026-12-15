@@ -72,7 +72,7 @@ from cbpf.ir.sheet_metal import (
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
 from cbpf.ir.sketch_pattern import grid_origin_index, validate_grid_indices
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Plane, Vector
+from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 from cbpf.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
 from cbpf.shared.geometry.plane import standard_frame
@@ -831,6 +831,7 @@ class SplitIR:
 
     source: ShapeIR
     plane: Plane | ConstructionPlaneIR
+    keep: Keep = Keep.BOTH
 
     def __post_init__(self) -> None:
         """Validate neutral intent without assigning a body count or engine identity."""
@@ -839,6 +840,10 @@ class SplitIR:
         ):
             raise ForgeError(
                 "INVALID_SPLIT", "Expected a shape and plane.", "model_definition"
+            )
+        if not isinstance(self.keep, Keep):
+            raise ForgeError(
+                "INVALID_SPLIT", "Expected a Keep value.", "model_definition"
             )
         if isinstance(self.source.geometry, (JointCutIR, SplitIR)):
             raise _split_result_reference()
@@ -853,6 +858,7 @@ class SplitIR:
         """Retain the complete partition intent and editable plane."""
         return {
             "type": "split",
+            **({"keep": self.keep.value} if self.keep is not Keep.BOTH else {}),
             "source": self.source.to_dict(),
             "plane": (
                 self.plane.value

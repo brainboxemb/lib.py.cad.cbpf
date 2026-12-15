@@ -60,6 +60,7 @@ def test_public_api_source_contract() -> None:
         "Direction",
         "Faces",
         "Edges",
+        "Keep",
         "Plane",
         "Reference",
         "ScalePivot",
@@ -127,6 +128,11 @@ def test_public_api_source_contract() -> None:
                 member["name"],
             )
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
+    assert {item["name"]: item["value"] for item in geometry["Keep"]["values"]} == {
+        "POSITIVE": "positive",
+        "NEGATIVE": "negative",
+        "BOTH": "both",
+    }
     cardinals = {"TOP", "BOTTOM", "LEFT", "RIGHT", "FRONT", "BACK"}
     expected_faces = cardinals | {
         f"{role}_{face}" for role in ("INNER", "OUTER", "RIM") for face in cardinals

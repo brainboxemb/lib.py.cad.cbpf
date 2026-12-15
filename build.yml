@@ -1,10 +1,8 @@
 schema: 1
-branch: issue/1048-s169-associative-scale-pivots
-steps: [step0169]
+branch: issue/1044-s170-oriented-retention
+steps: [step0170]
 layers: [static, unit, docs, integration, backend]
 library_tests:
-  - integration/backend/solidcraft/test_adapter_associative_scale_corner.py
-  - integration/backend/solidcraft/test_adapter_associative_scale_repeat.py
-  - integration/backend/solidcraft/test_adapter_associative_scale_symmetric.py
-  - integration/backend/solidcraft/test_adapter_associative_scale_linked.py
-  - integration/forge/test_public_scale.py
+  - integration/backend/solidcraft/test_adapter_split_retention_replay.py
+  - integration/backend/solidcraft/test_adapter_split_replay.py
+  - integration/forge/test_public_split.py

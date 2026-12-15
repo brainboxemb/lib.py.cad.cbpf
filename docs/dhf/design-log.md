@@ -1,4 +1,14 @@
-# Step0169 — Receiver-relative associative Scale pivots (Candidate)
+# Step0170 — Terminal oriented Split retention (Candidate)
+
+[Change 0439](changes/0439-oriented-split-retention.md), #1044.
+S169 permanent and exact archive verified. Approved Keep modes, initial
+exclusive Box/relative Move scope; default BOTH unchanged and all
+results terminal. Exact two-piece partition then managed removal,
+validated owner inventory and final single ledger transition. No
+dynamic side references, arbitrary concave retention or runtime change.
+Candidate qualification pending.
+
+# Step0169 — Receiver-relative associative Scale pivots (Accepted)
 
 [Change 0438](changes/0438-associative-scale-pivots.md), #1048/#1071.
 Approved 2026-12-15. Extend Shape.scale(origin=...) with the immutable
@@ -9,7 +19,10 @@ definition-local construction. Pinned production SCPF 0baee90c has no
 scale API: additive CBPF extension, no production or runtime change.
 Retain existing scalar ownership and reference guards. Frustum
 associated center, dynamic sets and post-placement direct editing remain
-deferred. Candidate qualification pending.
+deferred. Full Ready 49491355270 and permanent 49492648311 passed:
+2203 unit, 495 integration, 539 tooling, 7 architecture, 864 SolidCraft.
+Accepted DEV 8556c275, evidence b4cefa25, exact snapshot 8ff6ecc4a.
+[S169 review](history/reviews/step0169-associative-scale-pivots.md).
 
 # Step0168 — Scale of stable analytic primitives (Accepted)
 
