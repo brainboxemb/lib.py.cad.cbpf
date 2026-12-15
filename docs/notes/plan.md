@@ -30,7 +30,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S173 | P3 — Material result planning consolidation | Accepted; permanent and exact archive verified (49536349318); shared Move lowering and ResultKey binding |
 | S174 | P3 — Shared material authoring and ownership | Accepted; permanent and exact archive verified (49542554711); shared commit and neutral accounting |
 | S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
-| Next package | P4 — Pattern Distance and Extrusion Extent | First count + extent contract proposed; review public scope before implementation |
+| S176 | P4 — Linear pattern count and extent | Approved; Change 0445, body/sketch/applied sources; candidate qualification |
+| Next | P4 — Remaining distance and extrusion extent contracts | Review scope and evidence after S176 acceptance |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)

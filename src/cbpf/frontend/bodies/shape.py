@@ -687,14 +687,19 @@ class Shape:
         | None = None,
         *,
         count: Scalar,
-        spacing: Scalar,
+        spacing: Scalar | None = None,
+        extent: Scalar | None = None,
         direction: Axis | Vector = Axis.X,
         alignment: str = "start",
         reversed: bool = False,
         feature: Feature | None = None,
         suppress: list[int] | None = None,
     ) -> Shape:
-        """Repeat the body or an applied operation along one local direction."""
+        """Repeat the body or an applied operation along one local direction.
+
+        Specify spacing between adjacent instances or the total extent.
+        Count includes the original; count one retains an editable pattern.
+        """
         name, step, operation_ref, operation_refs = self._pattern_source(
             source, feature
         )
@@ -703,7 +708,7 @@ class Shape:
                 self._intent,
                 "linear",
                 (dimension_value(count),),
-                (dimension_value(spacing),),
+                () if spacing is None else (dimension_value(spacing),),
                 direction.unit_vector(),
                 alignment=(alignment,),
                 reversed=(reversed,),
@@ -712,6 +717,7 @@ class Shape:
                 operation_ref=operation_ref,
                 operation_refs=operation_refs,
                 suppress=() if suppress is None else tuple(suppress),
+                extent=None if extent is None else dimension_value(extent),
             )
         )
 

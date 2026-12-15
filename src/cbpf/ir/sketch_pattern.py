@@ -35,7 +35,7 @@ class RectangularPatternIR:
 
     source: PatternSourceIR
     count: float | ScalarIR = field(metadata={"unit_role": ""})
-    spacing: float | ScalarIR
+    spacing: float | ScalarIR | None
     count2: float | ScalarIR = field(metadata={"unit_role": ""})
     spacing2: float | ScalarIR | None
     direction: tuple[float, float]
@@ -46,6 +46,7 @@ class RectangularPatternIR:
     reversed2: bool
     suppress: tuple[tuple[int, int], ...] = ()
     auto_suppress: bool = False
+    extent: float | ScalarIR | None = None
 
     def __post_init__(self) -> None:
         """Validate count, pitch, and sketch-local direction contracts."""
@@ -61,7 +62,17 @@ class RectangularPatternIR:
             raise _invalid("Automatic suppression requires one original linear row.")
         if _count(self.count) * _count(self.count2) > 500:
             raise _invalid("A grid may contain at most 500 instances.")
-        _nonzero(self.spacing)
+        if self.extent is not None and (
+            self.count2 != 1
+            or self.spacing2 is not None
+            or self.direction2 is not None
+            or self.suppress
+            or self.auto_suppress
+        ):
+            raise _invalid("Extent requires a linear row without suppression.")
+        linear_pitch(
+            self.count, self.spacing, self.extent, code="INVALID_SKETCH_PATTERN"
+        )
         if self.spacing2 is not None:
             _nonzero(self.spacing2)
         _direction(self.direction)
@@ -90,7 +101,7 @@ class RectangularPatternIR:
             "type": "rectangular_pattern",
             "source": self.source.to_dict(),
             "count": dimension_dict(self.count),
-            "spacing": dimension_dict(self.spacing),
+            "spacing": None if self.spacing is None else dimension_dict(self.spacing),
             "count2": dimension_dict(self.count2),
             "spacing2": (
                 None if self.spacing2 is None else dimension_dict(self.spacing2)
@@ -106,6 +117,8 @@ class RectangularPatternIR:
             result["suppress"] = [list(index) for index in self.suppress]
         if self.auto_suppress:
             result["auto_suppress"] = True
+        if self.extent is not None:
+            result["extent"] = dimension_dict(self.extent)
         return result
 
 
@@ -169,6 +182,34 @@ class SketchMirrorIR:
 
 
 SketchOperationIR = RectangularPatternIR | CircularPatternIR | SketchMirrorIR
+
+
+def linear_pitch(
+    count: float | ScalarIR,
+    spacing: float | ScalarIR | None,
+    extent: float | ScalarIR | None,
+    *,
+    code: str,
+) -> float:
+    """Validate a distance choice and evaluate the initial physical pitch.
+
+    A count-one extent has no gap; return zero for numeric position checks,
+    never as an authored or runtime spacing expression.
+    """
+    if (spacing is None) == (extent is None):
+        raise ForgeError(
+            code, "Specify exactly one of spacing or extent.", "model_definition"
+        )
+    distance = spacing if extent is None else extent
+    if isinstance(distance, bool) or not isinstance(distance, (int, float, ScalarIR)):
+        raise ForgeError(code, "Expected a scalar distance.", "model_definition")
+    value = float(scalar_value(distance))
+    if not math.isfinite(value) or value == 0 or (extent is not None and value < 0):
+        raise ForgeError(code, "Invalid pattern distance.", "model_definition")
+    if extent is None:
+        return value
+    instances = scalar_value(count)
+    return 0 if instances == 1 else value / (instances - 1)
 
 
 def validate_grid_indices(

@@ -47,8 +47,12 @@ class GridBinding:
         for identity, curve in records.items():
             x, y = curve["center_at"]
             dx, dy = x - ox, y - oy
-            u = (dx * by - dy * bx) / det / abs(self.pitch[0])
-            v = (ax * dy - ay * dx) / det / abs(self.pitch[1])
+            u = _grid_coordinate(
+                (dx * by - dy * bx) / det, self.pitch[0], self.shape[0]
+            )
+            v = _grid_coordinate(
+                (ax * dy - ay * dx) / det, self.pitch[1], self.shape[1]
+            )
             i, j = round(u), round(v)
             if (
                 not math.isclose(u, i, abs_tol=1e-6)
@@ -67,6 +71,15 @@ class GridBinding:
         }:
             raise _invalid("Native grid positions do not match the authored counts.")
         return indexed
+
+
+def _grid_coordinate(offset: float, pitch: float, count: int) -> float:
+    """A collapsed axis must stay at the original position, without division."""
+    if count == 1 and pitch == 0:
+        if not math.isclose(offset, 0, abs_tol=1e-6):
+            raise _invalid("Circle centers do not form the authored grid.")
+        return 0
+    return offset / abs(pitch)
 
 
 def _normalized(vector: tuple[float, float]) -> tuple[float, float]:
