@@ -5,6 +5,7 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
@@ -146,6 +147,145 @@ def test_retain_oriented_convex_side(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
             assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-RETENTION-REPLAY", id="TEST-KEEP-LINKED")
+@pytest.mark.parametrize("side", [-1, 1])
+def test_retain_convex_side_in_shared_definition(
+    side, native_case, native_session, native_query
+):
+    """Given: A partitioned component and a root with the same authored label.
+    When: Retain a side before linking and placing two occurrences.
+    Then: Preserve the shared material, occurrence poses and unrelated root.
+    """
+    output, command = native_case(f"split_linked_keep_{side}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    section = ParameterIR("section_mm", LiteralIR(7), "mm")
+    angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
+    stock = ShapeIR(
+        BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
+    part = ComponentIR("Part", (ShapeIR(SplitIR(stock, plane, keep)),))
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Stock")
+    pose = ParameterIR("pose_mm", LiteralIR(100), "mm")
+    linked = OccurrenceIR(part, "Linked", inherit_pose=False)
+    model = ModelIR(
+        (
+            witness,
+            part,
+            PlacementIR(part, "at", (pose, 10, 0), (0, 0, 90)),
+            linked,
+            PlacementIR(linked, "at", (200, 20, 0), (0, 0, -90)),
+        )
+    )
+    values = {"height_mm": 6, "section_mm": 7, "angle_deg": 0, "pose_mm": 100}
+
+    def verify(backend):
+        h, x, angle, pose = (
+            values[key] for key in ("height_mm", "section_mm", "angle_deg", "pose_mm")
+        )
+        sign = 1 if angle == 0 else -1
+        lo, hi = (0, x) if side * sign < 0 else (x, 20)
+        volume = 8 * (hi - lo) * h
+        expected = [
+            ((49, -1, 0), (51, 1, 2), 8),
+            ((pose - 4, 10 + lo, 0), (pose + 4, 10 + hi, h), volume),
+            ((196, 20 - hi, 0), (204, 20 - lo, h), volume),
+        ]
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (minimum, maximum, expected_volume) in zip(
+            measured, sorted(expected), strict=True
+        ):
+            assert body.closed
+            assert body.minimum == pytest.approx(minimum, abs=1e-5)
+            assert body.maximum == pytest.approx(maximum, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(expected_volume)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, component}
+        assert nodes[0]["bodies"] == ["Stock"]
+        assert nodes[component]["bodies"] == [kept]
+        occurrences = {row["id"]: row for row in nodes[component]["occurrences"]}
+        assert set(occurrences) == {source_id, linked_id}
+        assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
+            (pose, 10, 0)
+        )
+        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
+        for identity, name in ((partition, partition_name), (removal, removal_name)):
+            row = native_query(backend, "timeline.inspect", {"feature": identity})
+            assert row["id"] == identity and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (definition,) = result.created_components
+        component, source_id = definition.component, definition.occurrence
+        (split,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.split_body"
+        ]
+        positive = split["body"]
+        assert positive != "Stock"
+        (kept,) = definition.bodies
+        (linked_result,) = result.created_occurrences
+        linked_id = linked_result.occurrence
+        assert linked_result.component == component
+        (remove,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.remove"
+        ]
+        (discarded,) = remove["bodies"]
+        assert discarded != kept
+        assert (positive == kept) is (side > 0)
+        partition, removal = result.created_features[-2:]
+        partition_name = native_query(
+            backend, "timeline.inspect", {"feature": partition}
+        )["name"]
+        removal_name = native_query(backend, "timeline.inspect", {"feature": removal})[
+            "name"
+        ]
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        failed = native_query(
+            backend,
+            "parameters.change",
+            {"name": "section_mm", "expression": 22},
+        )
+        assert any(
+            error["feature"] == partition_name and "does not cut" in error["error"]
+            for error in failed["errors"]
+        ), failed
+        for key, value in (
+            ("section_mm", 13),
+            ("height_mm", 9),
+            ("pose_mm", 110),
+            ("angle_deg", 180),
+            ("section_mm", 2),
+            ("height_mm", 6),
+            ("angle_deg", 0),
+            ("pose_mm", 100),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
             values[key] = value
             verify(backend)
             backend.save(design)
