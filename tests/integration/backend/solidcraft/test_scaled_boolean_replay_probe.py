@@ -1,0 +1,110 @@
+"""Research scalar Scale as an exact consuming Boolean operand."""
+
+import pytest
+
+from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyMoveIR, ScaleIR
+
+
+@pytest.mark.parametrize("scale_tool", [False, True])
+def test_scaled_cut_operand_replay(scale_tool, native_case, native_session, native_query):
+    """Given: A scaled target or tool, an ordinary cutting box and a witness.
+    When: Bind a consuming native cut and vary the intersection and scale.
+    Then: Preserve material geometry, exact ownership and saved feature identities.
+    """
+    output, command = native_case(f"scaled_cut_{scale_tool}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(8), "mm")
+    position = ParameterIR("position_mm", LiteralIR(8), "mm")
+    factor = ParameterIR("factor_n", LiteralIR(1), "")
+    stock = ShapeIR(BoxIR(20, 12, height), anchor="bottom", name="Stock")
+    tool = ShapeIR(
+        BoxIR(6, 4, 6), position=(0, 0, 5), anchor="bottom", name="Cutter"
+    )
+    tool = ShapeIR(BodyMoveIR(tool, (position, 0, 0)), name="Cutter")
+    if scale_tool:
+        tool = ShapeIR(ScaleIR(tool, (factor, 1, 1), (1, 0, 0)), name="Cutter")
+    else:
+        stock = ShapeIR(ScaleIR(stock, (factor, 1, 1), (1, 0, 0)), name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    model = ModelIR((witness, stock, tool))
+    values = {"height_mm": 8, "position_mm": 8, "factor_n": 1}
+
+    def verify(backend):
+        h, x, f = (values[key] for key in ("height_mm", "position_mm", "factor_n"))
+        stock_lo, stock_hi = (-10, 10) if scale_tool else (1 - 11 * f, 1 + 9 * f)
+        tool_lo, tool_hi = (
+            (1 + (x - 4) * f, 1 + (x + 2) * f) if scale_tool else (x - 3, x + 3)
+        )
+        overlap = min(stock_hi, tool_hi) - max(stock_lo, tool_lo)
+        assert overlap > 0
+        expected = (stock_hi - stock_lo) * 12 * h - overlap * 4 * (h - 5)
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", "Sentinel"}
+        body = measured["Stock"]
+        assert body.closed
+        assert body.minimum == pytest.approx((stock_lo, -6, 0), abs=1e-5)
+        assert body.maximum == pytest.approx((stock_hi, 6, h), abs=1e-5)
+        assert body.volume_mm3 == pytest.approx(expected, rel=1e-6)
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+        for feature, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": feature})
+            assert row["id"] == feature and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        assert set(result.created_bodies) == {"Stock", "Cutter", "Sentinel"}
+        response = native_query(
+            backend,
+            "solid.combine",
+            {
+                "operation": "cut",
+                "target": "Stock",
+                "tools": ["Cutter"],
+                "keep_tools": False,
+            },
+        )
+        cut = response["feature"]
+        assert type(cut) is int and cut not in result.created_features
+        assert response["removed_bodies"] == ["Cutter"]
+        assert not response["created_bodies"]
+        features = [
+            (
+                feature,
+                native_query(backend, "timeline.inspect", {"feature": feature})["name"],
+            )
+            for feature in (*result.created_features, cut)
+        ]
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        for key, value in (
+            ("factor_n", 0.75),
+            ("height_mm", 9),
+            ("position_mm", 7),
+            ("factor_n", 2),
+            ("position_mm", 8),
+            ("factor_n", 1.5),
+            ("height_mm", 8),
+            ("factor_n", 1),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], edit
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
