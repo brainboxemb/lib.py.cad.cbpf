@@ -1,3 +1,43 @@
+# Step0170 — Terminal oriented Split retention (Candidate)
+
+[Change 0439](changes/0439-oriented-split-retention.md), #1044.
+S169 permanent and exact archive verified. Approved Keep modes, initial
+exclusive Box/relative Move scope; default BOTH unchanged and all
+results terminal. Exact two-piece partition then managed removal,
+validated owner inventory and final single ledger transition. No
+dynamic side references, arbitrary concave retention or runtime change.
+Candidate qualification pending.
+
+# Step0169 — Receiver-relative associative Scale pivots (Accepted)
+
+[Change 0438](changes/0438-associative-scale-pivots.md), #1048/#1071.
+Approved 2026-12-15. Extend Shape.scale(origin=...) with the immutable
+ScalePivot.center() and ScalePivot.vertex(Anchor...) selectors. Existing
+literal XYZ behavior is unchanged. Box, Sphere, Cylinder and ring Torus
+centers; original Box vertices only; stable ordered transforms and
+definition-local construction. Pinned production SCPF 0baee90c has no
+scale API: additive CBPF extension, no production or runtime change.
+Retain existing scalar ownership and reference guards. Frustum
+associated center, dynamic sets and post-placement direct editing remain
+deferred. Full Ready 49491355270 and permanent 49492648311 passed:
+2203 unit, 495 integration, 539 tooling, 7 architecture, 864 SolidCraft.
+Accepted DEV 8556c275, evidence b4cefa25, exact snapshot 8ff6ecc4a.
+[S169 review](history/reviews/step0169-associative-scale-pivots.md).
+
+# Step0168 — Scale of stable analytic primitives (Accepted)
+
+[Change 0437](changes/0437-primitive-scale.md), #1062.
+Extend the existing exact scalar receiver guard to Box, Cylinder,
+Sphere, Cone and ring Torus with ordered Scale/Move/Rotate histories.
+No public signature, neutral IR or runtime change. Research #1059
+run 49369001357 passed sixteen curved affine cases, now replayed through
+the neutral adapter. Oriented bounds anchors and public source/example
+coverage also passed. Full Ready 49374178099 and permanent 49375899140:
+2187 unit, 494 integration, 539 tooling, 7 architecture, 844 SolidCraft.
+Accepted DEV 36b60c8d, evidence 4ade6496, exact snapshot d6a720b2.
+[S168 review](history/reviews/step0168-primitive-scale.md).
+Associative point-only pivots remain a separate contract (#1048).
+
 # Step0167 — Ordered scalar Scale and rigid transformation composition (Accepted)
 
 [Change 0436](changes/0436-scale-transform-composition.md), #1053.

@@ -151,3 +151,27 @@ specifications:
       current authored origin retains that origin. Keep derived length and
       unitless factor roles, operation order and editable dependencies.
       Refuse other consumers, annotations and external datums of the chain.
+  - id: SPEC-SHAPE-PRIMITIVE-SCALE
+    title: Scale stable analytic primitives
+    statement: >-
+      Retain the authored Box, Cylinder, Sphere, Cone or ring Torus
+      and its exact ordered scale, move and rotation history.
+      Preserve dimension expressions, bounds anchors and oriented axes.
+      The affine transform applies to the material rather than replacing
+      the primitive dimensions. Other histories and consumers remain
+      outside this bounded extension.
+  - id: SPEC-SHAPE-ASSOCIATIVE-SCALE
+    title: Scale about a receiver-relative point
+    statement: >-
+      Retain literal XYZ scaling and add a typed current bounds center
+      or original Box material vertex. Center selection accepts Box,
+      Sphere, Cylinder and ring Torus; vertex selection accepts all eight
+      original Box corners only. Preserve editable dimensions, factors,
+      ordered Scale, Move and Rotate, authored origin and exact ownership.
+      Reject unsupported sources and incomplete corner selectors.
+  - id: SPEC-SHAPE-SPLIT-RETENTION
+    title: Retain an oriented half-space of a plane partition
+    statement: >-
+      Keep both sides by default or retain exactly the chosen oriented
+      side of supported convex stock. Preserve source ownership, plane
+      expressions and unrelated material. The result remains terminal.

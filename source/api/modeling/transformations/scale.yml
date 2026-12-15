@@ -1,16 +1,20 @@
 id: transformations.scale
 name: scale
 form: method
-summary: Scale material about a fixed owner-local point.
+summary: Scale material about a fixed or associative point.
 description: |
-  Scale a box uniformly or independently along owner-local X, Y and Z axes.
+  Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes.
   Factors are strictly positive dimensionless numbers or expressions.
-  The fixed origin is specified in millimeters in the owning coordinate system.
+  A fixed XYZ origin is specified in millimeters in the owning coordinate system.
+  ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus.
+  ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales.
+  The selector follows the receiver when its dimensions or earlier transforms change.
   Factor one retains an editable scale feature.
   The source body is retained, with its geometry transformed.
-  Supports a box with an ordered chain of Scale, Move and Rotate operations.
+  Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations.
   Rotation uses the transformed authored origin, not the original position or the owner origin.
-  Associative pivot references, other geometry operations and dynamic result sets are not yet supported.
+  Associated center selection on Cone, other geometry operations and dynamic result sets are not supported.
+  In SolidCraft, a derived rotation origin must fit the 4096-character expression limit.
 usage:
   - description: Scale an asymmetric box along independent axes.
     code: |
@@ -19,7 +23,7 @@ usage:
       model = Box(20, 10, 4).scale((2, 0.5, 1))
 parameters:
   - {name: factor, type: "Scalar | tuple[Scalar, Scalar, Scalar]", description: Positive uniform factor or independent XYZ factors.}
-  - {name: origin, type: "XYZ", kind: keyword-only, default: [0, 0, 0], default_kind: tuple, description: Fixed owner-local pivot in mm.}
+  - {name: origin, type: "XYZ | ScalePivot", kind: keyword-only, default: [0, 0, 0], default_kind: tuple, description: Fixed owner-local point in mm or a receiver-relative center or Box corner.}
 returns: Shape
 return_description: The same material receiver with scaled geometry.
 examples:
@@ -29,3 +33,9 @@ examples:
   - name: Compose scale, move and rotation
     file: examples/material_scale_composition/model.py
     expected_file: examples/material_scale_composition/expected-ir.yml
+  - name: Scale a sphere into an ellipsoid
+    file: examples/material_primitive_scale/model.py
+    expected_file: examples/material_primitive_scale/expected-ir.yml
+  - name: Scale around an original corner and then the current center
+    file: examples/material_associative_scale/model.py
+    expected_file: examples/material_associative_scale/expected-ir.yml

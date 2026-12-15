@@ -77,9 +77,9 @@ Dimensions, math, reference geometry and path elements.
 
 ## Complete operation index {#modeling-api}
 
-Step: **step0167** · Qualification: **passed**
+Step: **step0170** · Qualification: **passed**
 
-Source revision: `3df9af3124684bd891601a6eec5164e444162bea`
+Source revision: `678f8e04841fa7d738ea9b17aff100baaf5b76d3`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -350,6 +350,8 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "geometry-direction" "" >}} [Direction](geometry/direction/#geometry-direction)
 - {{< forge-anchor "geometry-edges" "" >}} [Edges](geometry/edges/#geometry-edges)
 - {{< forge-anchor "geometry-faces" "" >}} [Faces](geometry/faces/#geometry-faces)
+- {{< forge-anchor "geometry-keep" "" >}} [Keep](geometry/keep/#geometry-keep)
 - {{< forge-anchor "geometry-plane" "" >}} [Plane](geometry/plane/#geometry-plane)
 - {{< forge-anchor "geometry-reference" "" >}} [Reference](geometry/reference/#geometry-reference)
+- {{< forge-anchor "geometry-scalepivot" "" >}} [ScalePivot](geometry/scalepivot/#geometry-scalepivot)
 - {{< forge-anchor "geometry-vector" "" >}} [Vector](geometry/vector/#geometry-vector)

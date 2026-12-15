@@ -4,9 +4,9 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Step: **step0167** · Qualification: **passed**
+Step: **step0170** · Qualification: **passed**
 
-Source revision: `3df9af3124684bd891601a6eec5164e444162bea`
+Source revision: `678f8e04841fa7d738ea9b17aff100baaf5b76d3`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -506,6 +506,26 @@ plate = Box(60, 40, 10)
 face = plate.face(Faces.TOP)
 ```
 
+#### Keep {#geometry-keep}
+
+**Type:** Enum
+
+Select the material retained by an oriented plane partition. POSITIVE follows the plane normal; NEGATIVE retains the opposite half-space. BOTH retains the complete partition.
+
+| Member | Value | Meaning |
+| --- | --- | --- |
+| `Keep.POSITIVE` | positive | Retain the positive half-space. |
+| `Keep.NEGATIVE` | negative | Retain the negative half-space. |
+| `Keep.BOTH` | both | Retain both half-spaces. |
+
+Retain the positive side of a rectangular solid.
+
+```python
+from cbpf import Box, Keep, Plane
+
+model = Box(20, 8, 6).split(Plane.YZ, keep=Keep.POSITIVE)
+```
+
 #### Plane {#geometry-plane}
 
 **Type:** Enum
@@ -657,6 +677,57 @@ body = body + Loft([lower, upper])
 with Sketch("Current top", plane=body.top) as cut:
     Circle2D(d=4)
 model = body - cut.extrude(2, dir=Direction.NEGATIVE)
+```
+
+#### ScalePivot {#geometry-scalepivot}
+
+**Type:** Value object
+
+Select the point that remains fixed during a scale operation on the current body. Use ScalePivot.center() for the midpoint of the current bounding box. This is not a mass centroid. Use ScalePivot.vertex(anchor) for an original Box material corner. Choose a full three-axis Anchor, such as Anchor.BACK_TOP_RIGHT. After rotation, this point follows the original corner rather than a corner of the current bounding box. Center selection supports Box, Sphere, Cylinder and ring Torus with ordered move, rotate and scale operations. Vertex selection supports Box only. A ScalePivot belongs to the receiving scale operation and cannot select another body.
+
+```python
+ScalePivot(kind: Literal['center', 'vertex'], anchor: Anchor | None)
+```
+
+| Field | Type |
+| --- | --- |
+| `kind` | Literal&#91;'center', 'vertex'&#93; |
+| `anchor` | Anchor &#124; None |
+
+```python
+ScalePivot.center(cls) -> ScalePivot
+```
+
+Select the midpoint of the receiver's current bounds.
+
+```python
+ScalePivot.vertex(cls, anchor: Anchor) -> ScalePivot
+```
+
+Select a material corner of the original authored Box.
+
+```python
+ScalePivot.to_dict() -> dict[str, object]
+```
+
+Retain the semantic point selection, not observed topology.
+
+Scale around the current center.
+
+```python
+from cbpf import Box, ScalePivot
+
+model = Box(60, 40, 10).scale(1.5, origin=ScalePivot.center())
+```
+
+Keep an original material corner fixed.
+
+```python
+from cbpf import Anchor, Box, ScalePivot
+
+model = Box(60, 40, 10).rotate(z=30).scale(
+    1.5, origin=ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)
+)
 ```
 
 #### Vector {#geometry-vector}

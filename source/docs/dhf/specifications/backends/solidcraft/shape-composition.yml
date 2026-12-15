@@ -114,3 +114,32 @@ specifications:
       observed body and owner and preserve the derived rotation pivot
       expression. Do not approximate anisotropic geometry with a rigid
       orientation frame. Refuse unverified consumers before execution.
+  - id: BKS-SC-SHAPE-PRIMITIVE-SCALE
+    title: Execute analytic primitive rooted affine transformations
+    realizes: [SPEC-SHAPE-PRIMITIVE-SCALE]
+    statement: >-
+      Accept the five stable analytic primitive classes and their ordered
+      Scale, Move and Rotate histories through the existing scalar
+      receiver and exact owner validation. Retain the affine authored
+      origin, independent bodies and managed feature identity on saved
+      edits. Reject unsupported source histories before execution.
+  - id: BKS-SC-SHAPE-ASSOCIATIVE-SCALE
+    title: Execute exact receiver-relative Scale pivots
+    realizes: [SPEC-SHAPE-ASSOCIATIVE-SCALE]
+    statement: >-
+      Use the managed center selector or exactly three distinct incident
+      edges of the observed live Box receiver. Refuse ambiguous, missing
+      or foreign topology rather than falling back to XYZ selection.
+      Preserve the derived authored rotation origin as expressions and
+      reject unsupported expression lengths before geometry execution.
+      Preserve exact feature, body and owner effects through saved
+      parameter edits, including definition geometry before occurrence
+      placement.
+  - id: BKS-SC-SHAPE-SPLIT-RETENTION
+    title: Execute bounded convex split retention
+    realizes: [SPEC-SHAPE-SPLIT-RETENTION]
+    statement: >-
+      Restrict non-BOTH retention to exclusive Box and relative Move.
+      Validate the complete two-piece partition and exact owner, then
+      remove the opposite observed side with a managed feature. Commit
+      only the retained result and preserve both feature identities.

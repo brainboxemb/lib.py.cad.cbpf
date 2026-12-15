@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0167**
+Step: **step0170**
 
-Source revision: `3df9af3124684bd891601a6eec5164e444162bea`
+Source revision: `678f8e04841fa7d738ea9b17aff100baaf5b76d3`
 
 Qualification: **passed**
 
@@ -257,8 +257,8 @@ Qualification: **passed**
 | [Plane.move](../api/transformations/#transformations-plane-move) | Method | `plane.move(x=0, y=0, z=0)` | Translate a plane along the owning X, Y and Z axes. |
 | [Plane.rotate](../api/transformations/#transformations-plane-rotate) | Method | `plane.rotate(x=0, y=0, z=0)` | Rotate a plane around its own origin. |
 | [Shape.rotate](../api/transformations/#transformations-rotate) | Method | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body about its local origin. |
-| [Shape.scale](../api/transformations/#transformations-scale) | Method | `shape.scale(factor, *, origin=(0, 0, 0))` | Scale material about a fixed owner-local point. |
-| [Shape.split](../api/transformations/#transformations-split) | Method | `shape.split(plane)` | Partition a solid with an owner-local plane. |
+| [Shape.scale](../api/transformations/#transformations-scale) | Method | `shape.scale(factor, *, origin=(0, 0, 0))` | Scale material about a fixed or associative point. |
+| [Shape.split](../api/transformations/#transformations-split) | Method | `shape.split(plane, *, keep=Keep.BOTH)` | Partition a solid with an owner-local plane. |
 
 ## Body operations
 
@@ -329,8 +329,10 @@ Qualification: **passed**
 | [Direction](../api/geometry/direction/#geometry-direction) | `Direction.POSITIVE` |
 | [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
 | [Faces](../api/geometry/faces/#geometry-faces) | `Faces.TOP` |
+| [Keep](../api/geometry/keep/#geometry-keep) | `Keep.POSITIVE` |
 | [Plane](../api/geometry/plane/#geometry-plane) | `Plane.XY` |
 | [Reference](../api/geometry/reference/#geometry-reference) | `Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)` |
+| [ScalePivot](../api/geometry/scalepivot/#geometry-scalepivot) | `ScalePivot(kind: Literal['center', 'vertex'], anchor: Anchor | None)` |
 | [Vector](../api/geometry/vector/#geometry-vector) | `Vector(x: float, y: float, z: float)` |
 
 ## Examples

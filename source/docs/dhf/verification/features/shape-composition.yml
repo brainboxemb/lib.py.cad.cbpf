@@ -400,3 +400,93 @@ verifications:
     method: Compile equivalent file and memory source with inferred parameters.
     criteria:
       - Identical neutral serialization, correct units and exact transformed authored origin.
+  - id: VER-SC-SHAPE-PRIMITIVE-SCALE-PLAN
+    verifies: [BKS-SC-SHAPE-PRIMITIVE-SCALE]
+    owner: unit.backend
+    method: Plan all five supported primitive sources.
+    criteria:
+      - Preserve the primitive and exact scalar scale operation.
+  - id: VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY
+    verifies: [BKS-SC-SHAPE-PRIMITIVE-SCALE]
+    owner: integration.backend.solidcraft
+    method: Execute direct and rotated curved primitive scale and oriented anchored axial primitives with saved edits.
+    criteria:
+      - Analytic affine support bounds, determinant volume, unchanged witness and managed feature identity.
+  - id: VER-SHAPE-PRIMITIVE-SCALE-EXAMPLE
+    verifies: [SPEC-SHAPE-PRIMITIVE-SCALE, BKS-SC-SHAPE-PRIMITIVE-SCALE, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented scaled sphere.
+    criteria:
+      - Closed ellipsoid of dimensions 24 by 6 by 12 mm and volume 288 pi mm³.
+  - id: VER-SHAPE-PRIMITIVE-SCALE-SOURCE
+    verifies: [SPEC-SHAPE-PRIMITIVE-SCALE, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory sources with symbolic sphere radius and factor.
+    criteria:
+      - Exact neutral primitive and scale serialization, independent length and unitless roles.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-INTENT
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale, geometry.scalepivot]
+    owner: unit.frontend
+    method: Author center and vertex selectors and reject unsupported or incomplete selections.
+    criteria:
+      - Retain exact source, point intent, origin expressions and parameter roles without consuming rejected sources.
+  - id: VER-SC-SHAPE-ASSOCIATIVE-SCALE-PLAN
+    verifies: [BKS-SC-SHAPE-ASSOCIATIVE-SCALE]
+    owner: unit.backend
+    method: Plan typed point selectors, validate incident edges and reject overlength rotation expressions.
+    criteria:
+      - Preserve exact receiver, refuse invalid topology and emit no unqualified vertex selector.
+  - id: VER-SC-SHAPE-ASSOCIATIVE-SCALE-REPLAY
+    verifies: [BKS-SC-SHAPE-ASSOCIATIVE-SCALE]
+    owner: integration.backend.solidcraft
+    method: Replay all original Box corners, repeated pivots and anchored symmetric primitives.
+    criteria:
+      - Measure independent bounds, volume, exact Box edges, unchanged witness and saved feature identities.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-EXAMPLE
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, BKS-SC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented Box corner and center scale example.
+    criteria:
+      - One closed body with bounds (5,5,2) to (25,10,4) mm and volume 200 mm³.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-SOURCE
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory sources with two associated pivots.
+    criteria:
+      - Preserve exact neutral selectors, inferred parameter roles and transformed authored origin.
+  - id: VER-SHAPE-SPLIT-RETENTION-INTENT
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: unit.frontend
+    method: Author explicit retention, default BOTH and invalid modes.
+    criteria:
+      - Preserve exact source, default serialization and atomic rejection.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-EFFECT
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: unit.backend
+    method: Validate retained and discarded members and exact removal effects.
+    criteria:
+      - Reject invalid membership, effects or feature identities.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-REPLAY
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: integration.backend.solidcraft
+    method: Measure both retained sides with editable angle, offset and moved stock.
+    criteria:
+      - Preserve independent oriented bounds and volumes, witness and feature identities through reopening.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-PLAN
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: unit.backend
+    method: Plan each retention mode and reject unqualified source or adapter.
+    criteria:
+      - Preserve exact terminal binding, mode and wire command without executing unsupported geometry.
+  - id: VER-SHAPE-SPLIT-RETENTION-SOURCE
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: integration.source
+    method: Compile equivalent file and memory source for every retention mode.
+    criteria:
+      - Preserve exact source, explicit mode, default serialization and parameter units.
+  - id: VER-SHAPE-SPLIT-RETENTION-EXAMPLE
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, BKS-SC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: integration.forge
+    method: Execute the documented positive-side partition of a box.
+    criteria:
+      - One closed body with bounds (0,-4,0) to (10,4,6) mm and volume 480 mm³.
