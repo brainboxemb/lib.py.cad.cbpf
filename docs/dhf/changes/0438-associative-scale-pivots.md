@@ -1,8 +1,7 @@
-# Proposed Change 0438 — Receiver-relative associative Scale pivots (S169)
+# Change 0438 — Receiver-relative associative Scale pivots (S169)
 
-Refs #947/#948/#1048. Proposal only: public contract and bounded
-implementation design for maintainer review. No active milestone change,
-product implementation or acceptance claim. S168 is accepted and archived
+Refs #947/#948/#1048. Maintainer approved the proposed public API on 2026-12-15 at
+07:12 UTC. Implement the bounded S169 candidate; acceptance is pending. S168 is accepted and archived
 at d6a720b2; Ready 49374178099, permanent 49375899140 and Extended
 49377130408 passed. Current DEV 3ae4d9e4 includes its retrospective.
 
@@ -10,7 +9,7 @@ at d6a720b2; Ready 49374178099, permanent 49375899140 and Extended
 
 Add a point-only, receiver-relative scale pivot without changing the
 existing fixed-point contract, transform order, material ownership or
-rigid datum meaning. Proposed API:
+rigid datum meaning. Approved API:
 
 ```python
 from cbpf import Anchor, Box, Parameter, ScalePivot
@@ -24,9 +23,9 @@ model = model.scale(
 ).rotate(y=20)
 ```
 
-This is proposed usage, not executable S168 behavior. The existing
+This is S169 usage, not executable S168 behavior. The existing
 `Shape.scale(factor, *, origin=(0, 0, 0))` retains its default, positional
-factor forms, length units and positive-factor validation. The proposed
+factor forms, length units and positive-factor validation. The
 origin union is literal XYZ or an immutable ScalePivot value.
 
 - `ScalePivot.center()`: midpoint of the current owner-axis bounding box,
@@ -46,10 +45,11 @@ point and rigid orientation). Do not use scaled bodies as rigid frames,
 and do not enable external face/datum operations by removing existing
 guards. No additional Shape roots, material result types or registries.
 
-Initial scope: stable Box with exclusive ordered Move/Rotate/Scale
+Initial scope: stable Box, Sphere, Cylinder and ring Torus with exclusive
+ordered Move/Rotate/Scale
 history, uniform and XYZ factors, root owner or unannotated root-level
 component definition including linked occurrences. Include repeated
-centre and vertex Scale in either order and subsequent rigid transforms.
+centre and Box vertex Scale in either order and subsequent rigid transforms.
 Build definition geometry before captured occurrence placement, as the
 existing AssemblyExecutor does. Both centre and vertex cases in this
 order passed #1069, including initial factor one and invalid-factor
@@ -61,9 +61,9 @@ Curved-primitive centre support uses the same public selector. New
 research #1073 proves the same relative-centre rule on anchored Sphere,
 Cylinder and Torus; their initial centre displacement is the negative
 symbolic anchor offset. A frustum instead requires its actual affine
-support intervals (#1070). Retain Box-only initial scope unless the
-maintainer approves including the symmetric primitives in S169; the
-asymmetric support extension remains a separate decision. No generic
+support intervals (#1070). Include the three symmetric primitives for centre selection, as proposed
+in the latest work report; the asymmetric support extension remains a
+separate decision. No generic
 curved vertex or arbitrary topology support.
 Dynamic sets, downstream Boolean/pattern/modifier use, presentation,
 configuration, sheet metal and MitCAD remain outside this step.
@@ -137,8 +137,8 @@ Other adapters continue to reject unsupported Scale.
 
 ## Verification and ordered work
 
-1. Obtain public contract and initial scope approval. Reconfirm current
-   DEV and exact S168 evidence; allocate S169 and Change 0438 only then.
+1. Public API approved on 2026-12-15; current DEV and exact S168 evidence
+   reconfirmed. Allocate S169 and Change 0438.
 2. Implement minimal neutral selector and relative point math, reusing
    origin/history/scalar owners. Frontend and direct IR validation, exact
    source identity, compatible fixed XYZ serialization, resolved units
@@ -173,5 +173,5 @@ Other adapters continue to reject unsupported Scale.
 | #1072 / 49484551440 | First rotation geometry correct; rotation-origin feature aliases unavailable through observed parameter table; retained negative research case |
 | #1073 / 49484591957 | 3/3 anchored Sphere, diagonal Cylinder and Torus centre/derived-origin replay cases passed using existing symbolic anchor offsets |
 
-Keep research branches unmerged. This proposal is not evidence that the
-public candidate works or that all geometry and owners are supported.
+Keep research branches unmerged. This design and research are not acceptance evidence for the public
+candidate. The actual adapter and public model tests must pass.
