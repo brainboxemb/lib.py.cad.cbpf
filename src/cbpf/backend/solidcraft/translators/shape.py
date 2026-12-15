@@ -61,12 +61,12 @@ from cbpf.backend.solidcraft.translators.sheet_metal import (
 )
 from cbpf.backend.solidcraft.translators.sketch_features import plan_sketch_feature
 from cbpf.backend.solidcraft.translators.transforms import plan_transform
-from cbpf.ir.component import ComponentIR
+from cbpf.ir.component import ComponentIR, material_ownership
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
-from cbpf.ir.operations.history import material_dependencies
+from cbpf.ir.operations.history import material_closure, material_dependencies
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.revolve import RevolveIR
@@ -433,41 +433,15 @@ class ShapeTranslator:
 
     def validate_pattern_tool_uses(self, model: ModelIR) -> None:
         """Audit exclusive authored use of tools, complete sets and joint results."""
-        paths: dict[int, int] = {}
+        paths, nodes, role_producers = material_ownership(model.objects)
         candidates: dict[int, tuple[ShapeIR, ...]] = {}
         complete_sets: dict[int, tuple[ShapeIR, ...]] = {}
         joint_results: dict[int, tuple[ShapeIR, ...]] = {}
         split_results: dict[int, tuple[ShapeIR, ...]] = {}
-        role_producers: set[int] = set()
         scale_results: dict[int, tuple[ShapeIR, ...]] = {}
 
-        def joint_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
-            members: list[ShapeIR] = []
-            seen: set[int] = set()
-
-            def collect(current: ShapeIR) -> None:
-                if id(current) in seen:
-                    return
-                seen.add(id(current))
-                members.append(current)
-                for dependency in material_dependencies(current):
-                    collect(dependency)
-
-            collect(node)
-            return tuple(members)
-
-        def visit(node: ShapeIR) -> None:
-            key = id(node)
-            if paths.get(key, 0) >= 2:
-                return
-            paths[key] = paths.get(key, 0) + 1
+        for key, node in nodes.items():
             geometry = node.geometry
-            if isinstance(geometry, SplitSideIR):
-                key = id(geometry.producer)
-                if key not in role_producers:
-                    role_producers.add(key)
-                    visit(geometry.producer)
-                return
             if isinstance(geometry, BooleanIR):
                 pattern = geometry.right.geometry
                 if (
@@ -488,22 +462,11 @@ class ShapeTranslator:
                 ):
                     complete_sets[key] = (geometry.source, prior.source)
             if isinstance(geometry, JointCutIR):
-                joint_results[key] = joint_dependencies(node)
+                joint_results[key] = material_closure(node)
             if isinstance(geometry, SplitIR):
-                split_results[key] = joint_dependencies(node)
+                split_results[key] = material_closure(node)
             if isinstance(geometry, ScaleIR):
-                scale_results[key] = joint_dependencies(node)
-            for dependency in material_dependencies(node):
-                visit(dependency)
-
-        def roots(objects: tuple[object, ...]) -> None:
-            for obj in objects:
-                if isinstance(obj, ShapeIR):
-                    visit(obj)
-                elif isinstance(obj, ComponentIR):
-                    roots(obj.objects)
-
-        roots(model.objects)
+                scale_results[key] = material_closure(node)
         if (
             not candidates
             and not complete_sets
@@ -549,25 +512,18 @@ class ShapeTranslator:
                 )
 
         for members in joint_results.values():
-            if any(
-                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
-                for node in members
-            ):
+            if any(incoming.get(id(node)) != 1 for node in members):
                 raise _copy_error(
                     "Joint cut dependencies require exclusive authored use."
                 )
         for members in split_results.values():
             if any(
-                paths.get(id(node)) != 1
-                or incoming.get(id(node)) != (2 if id(node) in role_producers else 1)
+                incoming.get(id(node)) != (2 if id(node) in role_producers else 1)
                 for node in members
             ):
                 raise _copy_error("Split dependencies require exclusive authored use.")
         for members in scale_results.values():
-            if any(
-                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
-                for node in members
-            ):
+            if any(incoming.get(id(node)) != 1 for node in members):
                 raise _copy_error("Scale dependencies require exclusive authored use.")
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:

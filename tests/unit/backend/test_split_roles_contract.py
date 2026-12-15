@@ -10,6 +10,7 @@ from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.results import ValidatedTransition, split_role_members
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, ShapeIR, SphereIR
+from cbpf.ir.component import material_ownership
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyMoveIR, SplitIR, SplitSideIR
@@ -53,6 +54,18 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
     objects = (negative, positive) if reverse else (positive, negative)
     model = ModelIR(objects)
     before = model.to_dict()
+    analyses = []
+
+    def observe_ownership(objects):
+        result = material_ownership(objects)
+        analyses.append(result)
+        return result
+
+    monkeypatch.setattr(shape_translation, "material_ownership", observe_ownership)
+    # The audit uses the neutral owner graph, not its own material traversal.
+    ShapeTranslator().validate_pattern_tool_uses(model)
+    assert len(analyses) == 1
+    assert analyses[0][2] == {id(producer)}
     commands, roots = ShapeTranslator().plan_model(model)
     assert len(shared_moves) == 2
     assert all(
