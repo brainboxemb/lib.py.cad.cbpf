@@ -8,6 +8,7 @@ from enum import Enum
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.keep import Keep
 
 if TYPE_CHECKING:
     from cbpf.ir.shape import ShapeIR
@@ -36,6 +37,30 @@ class Continuity(str, Enum):
     BOUNDARY = "boundary"
 
 
+class MaterialUse(Enum):
+    """Distinguish the existing continuation demands of a material operation."""
+
+    OTHER = "other"
+    MOVE = "move"
+    ROTATE = "rotate"
+    SCALE = "scale"
+
+
+class RestrictedMaterial(Enum):
+    """Current bounded continuation of an already authored material result."""
+
+    SCALED = "scaled"
+    RETAINED_SPLIT = "retained_split"
+    COMPLETE_SPLIT = "complete_split"
+    JOINT = "joint"
+
+    def accepts(self, use: MaterialUse) -> bool:
+        """One rule shared by authoring, owner validation and command planning."""
+        if self is RestrictedMaterial.SCALED:
+            return use in (MaterialUse.MOVE, MaterialUse.ROTATE, MaterialUse.SCALE)
+        return self is RestrictedMaterial.RETAINED_SPLIT and use is MaterialUse.MOVE
+
+
 @dataclass(frozen=True)
 class Lineage:
     """Exact authored receiver, dependencies and operation relationship."""
@@ -45,6 +70,7 @@ class Lineage:
     source_keys: tuple[object, ...] = field(default=(), compare=False, repr=False)
     relation: Relation = Relation.MODIFIER
     continuity: Continuity = Continuity.SAME
+    use: MaterialUse = field(default=MaterialUse.OTHER, compare=False)
 
 
 @runtime_checkable
@@ -62,6 +88,44 @@ def lineage_of(node: ShapeIR) -> Lineage | None:
     if isinstance(geometry, LineageProvider):
         return geometry.lineage()
     return None
+
+
+def restricted_origin(node: ShapeIR) -> tuple[RestrictedMaterial, ShapeIR] | None:
+    """Find the exact restricted result along its permitted continuation."""
+    from cbpf.ir.shape import JointCutIR, ScaleIR, SplitIR, SplitSideIR
+
+    allowed = frozenset(RestrictedMaterial)
+    while allowed:
+        geometry = node.geometry
+        if isinstance(geometry, ScaleIR):
+            restriction = RestrictedMaterial.SCALED
+        elif isinstance(geometry, (SplitIR, SplitSideIR)):
+            restriction = (
+                RestrictedMaterial.COMPLETE_SPLIT
+                if geometry.keep is Keep.BOTH
+                else RestrictedMaterial.RETAINED_SPLIT
+            )
+        elif isinstance(geometry, JointCutIR):
+            restriction = RestrictedMaterial.JOINT
+        else:
+            lineage = lineage_of(node)
+            if lineage is None or lineage.continuity is Continuity.BOUNDARY:
+                return None
+            allowed = frozenset(
+                restriction
+                for restriction in allowed
+                if restriction.accepts(lineage.use)
+            )
+            node = lineage.receiver
+            continue
+        return (restriction, node) if restriction in allowed else None
+    return None
+
+
+def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
+    """Identify the existing bounded material history, not its body count."""
+    origin = restricted_origin(node)
+    return origin[0] if origin is not None else None
 
 
 def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:

@@ -5,7 +5,45 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active priority — numbered architecture milestones (maintainer direction 2026-12-14)
+## Active priority — object-model consistency (2026-12-15)
+
+The maintainer confirmed the architecture-first priority after the renewed
+S176 audit (#1098) and the reassignment of S177. This section supersedes
+earlier automatic progression into P4 feature coverage. Historical
+accepted steps and existing qualification evidence remain unchanged.
+
+### Object-model audit closure
+
+Use the [current S176 audit](research/object-model-audit-s176.md) and
+issue #947, not a feature checklist or a new architecture program.
+The following table is the active finding-level progress record.
+
+| Finding | Status | Required evidence before closure |
+| --- | --- | --- |
+| R1 — Repeated continuation policy | Open; S177 focus | One shared semantic rule for equivalent existing demands; remove duplicated history restrictions where they do not prove distinct invariants; preserve boundary validation and diagnostic behavior. |
+| R2 — Asymmetric material result keys | Open; S177 focus | Existing exact result references use a consistent binding contract at applicable operand boundaries; no substitution of aggregate/first body for a role; preserve existing eligibility and ownership. |
+| R3 — Component/Occurrence placement | Open | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
+| R4 — Common pattern quantity semantics | Open | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
+| R5 — Residual planner/reference duplication | Open; conditional scope | Resolve or explicitly bound each concrete duplicated rule identified by the audit; no speculative generalized topology or dispatcher rewrite. |
+
+S177 is reserved for a bounded correction of R1/R2. Its detailed design
+and acceptance criteria must be recorded before code changes. A
+partial resolution is not closure of both findings. Allocate later
+numbered steps only after acceptance of the current one. Apply the
+[audit closure rule](../dhf/architecture/development-policy.md#audit-closure-and-roadmap-transition)
+to every step and update this table with exact accepted source/evidence.
+Do not proceed to optional features merely because a numbered step
+has been accepted. Any deferral of an unresolved architecture finding
+requires an explicit roadmap decision, with the remaining risk visible.
+
+Parked: #1097, former S177 distance-mode candidate; preserve its source
+and #1096 research without an active milestone number. Additional
+distance options, extrusion extents and advanced feature coverage retain
+their research/backlog status. A new capability is a witness only when
+the current architecture contract cannot be proven with existing
+functionality. Do not expand an already approved correction silently.
+
+## Accepted milestone history — numbered sequence (maintainer direction 2026-12-14)
 
 The maintainer approved the numbered milestone sequence at 12:53 UTC.
 The general architecture program (#947 / #948) remains the modeling
@@ -30,8 +68,9 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S173 | P3 — Material result planning consolidation | Accepted; permanent and exact archive verified (49536349318); shared Move lowering and ResultKey binding |
 | S174 | P3 — Shared material authoring and ownership | Accepted; permanent and exact archive verified (49542554711); shared commit and neutral accounting |
 | S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
-| S176 | P4 — Linear pattern count and extent | Approved; Change 0445, body/sketch/applied sources; candidate qualification |
-| Next | P4 — Remaining distance and extrusion extent contracts | Review scope and evidence after S176 acceptance |
+| S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
+| S177 | Shared Operation and Result Contracts | R1/R2 internal candidate; qualification and closure review pending |
+| Later | P4 — Additional distance modes and extrusion extents | Parked functional coverage; reassess after audit closure |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
@@ -71,6 +110,12 @@ S172 Ready 49524872532, DEV fea0ca6d and permanent 49526114308 are recorded;
 permanent qualification and archive jobs succeeded and the snapshot has no
 file differences against the accepted source.
 [S172 review](../dhf/history/reviews/step0172-independent-split-roles.md).
+S176 Ready 49555436410, DEV e3d8dfea, permanent 49557430414,
+evidence 3e85eeaa and exact snapshot cc40e02a are verified.
+[Change 0445](../dhf/changes/0445-linear-pattern-extent.md) and
+[S176 review](../dhf/history/reviews/step0176-linear-pattern-extent.md).
+The [next linear distance proposal](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-p4-count-extent-research/docs/notes/research/p4-count-extent-boundary.md#proposed-next-public-distance-contract--for-review)
+is not approved product implementation; research #1092 remains isolated.
 The maintainer's 2026-12-15
 architecture-first direction below supersedes the earlier next-step focus.
 Frustum-associated centers and dynamic side selection remain separate.
@@ -86,7 +131,7 @@ and [P3 architecture review](https://github.com/brainboxemb/lib.py.cad.cbpf/blob
 Use one numbered product milestone at a time; independent feasibility
 research may continue. P3b member identity and dynamic participation
 remain separate backend gaps. P2 public sketch authoring remains open.
-P4–P6 retain their approved order. Use consumer models as independent
+P4–P6 retain their backlog order, subject to the active audit closure above. Use consumer models as independent
 witnesses rather than the order of the library program.
 
 ### P3 completion — architecture first (maintainer direction 2026-12-15)
@@ -95,7 +140,7 @@ The objective is a consistent Forge object model with composable operations
 and fewer artificial consumer restrictions, not maximum individual CAD feature
 coverage. Complete the existing P3 package; do not create a nested architecture
 program, restart P1–P3, or use Scale/Split as a feature checklist. Preserve
-qualified public behavior and immutable history. P4–P6 retain their order.
+qualified public behavior and immutable history. P4–P6 are deferred behind the active audit closure above.
 
 **Source review baseline.** Compare accepted S164 source
 `33250bc60be216c558acc8d615185bc18334f184` with S172
@@ -150,7 +195,7 @@ ordinary/role results share composition infrastructure, remaining real
 backend gaps are documented separately, and full qualification passes.
 This bounded exit is recorded at accepted S175; the residual continuation
 restrictions and role-valued tool gaps remain explicit, with review triggers.
-Proceed to P4; do not continue abstracting for hypothetical cases.
+Historical P3 exit decision: proceed to P4. Superseded for execution order by the current audit closure above; do not abstract for hypothetical cases.
 
 **Parked research.** Preserve #1074, #1075, #1080 and related Scale/Split
 evidence without allocating functional steps. Independent side Scale may
@@ -483,7 +528,7 @@ independent; no catalog migration is an acceptance gate for these steps.
 | P1 | Applied Operation Composition | Bounded S141–S146 scope accepted; retain recorded limits. |
 | P2 | Sketch Dimensions and Geometric Constraints | Bounded internal S147–S153 accepted; public related sketch authoring remains for review. |
 | P3 | Result Cardinality and Ownership | Bounded implementation accepted through S175; shared result planning, ownership and effects consolidated. See S175 exit review for remaining scope restrictions and member/dynamic participation gaps #1030/#1032/#1033. |
-| P4 | Pattern Distance and Extrusion Extent | Next package. Existing design in #948 (formerly P3); count + extent research #1092 passed four direct body/sketch cases on 0.61.0. Proposed linear pattern contract requires public scope review before implementation. |
+| P4 | Pattern Distance and Extrusion Extent | S176 accepted; remaining functional coverage parked behind the active object-model audit closure. Preserve existing design and research in #948/#1096. |
 | P5 | Feature and Reference Coverage | Partial design in #948 (formerly P4); coordinate sketch references with P2. |
 | P6 | Remaining Modeling Domains | Review scope (formerly P5). |
 

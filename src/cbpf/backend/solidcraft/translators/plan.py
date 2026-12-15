@@ -1,9 +1,15 @@
 """Immutable native command plans and exact dependency metadata."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-from cbpf.backend.core.execution import ResultKey, ResultRef
+from cbpf.backend.core.execution import (
+    ResultKey,
+    ResultRef,
+    result_producer,
+    valid_result_key,
+)
 from cbpf.backend.solidcraft.commands import (
     BoxCommand,
     CombineCommand,
@@ -54,7 +60,7 @@ class PlannedCommand:
 
     command: Command
     target: ResultKey | None = None
-    tool: int | None = None
+    tool: ResultKey | None = None
     extrusion: ExtrudePlan | None = None
     expected_name: str | None = None
     named_feature: str | None = None
@@ -84,7 +90,7 @@ class PlannedCommand:
     initially_suppressed: bool = False
     sheet_continuation_sketch: SketchIR | None = None
     projection_sources: tuple[int, ...] = ()
-    fixed_targets: tuple[int, ...] = ()
+    fixed_targets: tuple[ResultKey, ...] = ()
 
     def __post_init__(self) -> None:
         """Keep fixed participation distinct from a single material input."""
@@ -97,7 +103,7 @@ class PlannedCommand:
             or self.command.targets
             or self.extrusion is None
             or len(self.fixed_targets) < 2
-            or any(type(index) is not int or index < 0 for index in self.fixed_targets)
+            or any(not valid_result_key(index) for index in self.fixed_targets)
             or len(set(self.fixed_targets)) != len(self.fixed_targets)
         ):
             raise planning_error("Invalid fixed-participant command plan.")
@@ -105,9 +111,12 @@ class PlannedCommand:
     @property
     def target_index(self) -> int | None:
         """Return the producer command index for metadata, not material binding."""
-        return (
-            self.target.producer if isinstance(self.target, ResultRef) else self.target
-        )
+        return None if self.target is None else result_producer(self.target)
+
+    @property
+    def tool_index(self) -> int | None:
+        """Return the tool producer for metadata only."""
+        return None if self.tool is None else result_producer(self.tool)
 
     @property
     def target_demand(self) -> Literal["single", "complete_set", "fixed"]:
@@ -160,25 +169,61 @@ class PlannedCommand:
             return "variable"
         return "single"
 
+    def bind_material(
+        self,
+        operand: Callable[[ResultKey | None], str | None],
+        operands: Callable[[ResultKey], tuple[str, ...]] | None,
+        fixed_operands: Callable[[tuple[ResultKey, ...]], tuple[str, ...]],
+    ) -> tuple[Command, str | None, str | None]:
+        """Bind the exact material demand with one scalar/set/fixed resolver path."""
+        command = self.command
+        if self.target_demand == "fixed":
+            if (
+                not isinstance(command, ExtrudeCommand)
+                or self.target is not None
+                or self.tool is not None
+            ):
+                raise ForgeError(
+                    "BACKEND_INVALID_RESPONSE",
+                    "Invalid fixed participant command.",
+                    "backend_execution",
+                )
+            return command.bind_targets(fixed_operands(self.fixed_targets)), None, None
+        if self.target_demand == "complete_set":
+            if (
+                not isinstance(command, PatternCommand)
+                or self.target is None
+                or self.tool is not None
+                or command.feature_sources != (self.target,)
+            ):
+                raise ForgeError(
+                    "BACKEND_INVALID_RESPONSE",
+                    "Missing exact complete-set producer.",
+                    "backend_execution",
+                )
+            if operands is None:
+                raise ValueError("Expected one source body.")
+            return command.bind_set(operands(self.target)), None, None
+        target, tool = operand(self.target), operand(self.tool)
+        return command.bind(target, tool), target, tool
+
     def bind(self, results: list[str]) -> Command:
-        """Resolve dependency indices against preceding observed body results.
-
-        Args:
-            results: Actual native body identities in command order.
-
-        Returns:
-            The command with its required native inputs bound.
-        """
-        if isinstance(self.target, ResultRef):
+        """Inspect scalar-index binding without pretending a list is a live ledger."""
+        if any(
+            isinstance(key, ResultRef)
+            for key in (self.target, self.tool, *self.fixed_targets)
+        ):
             raise planning_error("Bind a material role through the execution ledger.")
-        if self.fixed_targets:
-            assert isinstance(self.command, ExtrudeCommand)
-            return self.command.bind_targets(
-                tuple(results[index] for index in self.fixed_targets)
-            )
-        target = results[self.target] if self.target is not None else None
-        tool = results[self.tool] if self.tool is not None else None
-        return self.command.bind(target, tool)
+
+        def operand(key: ResultKey | None) -> str | None:
+            return None if key is None else results[result_producer(key)]
+
+        command, _, _ = self.bind_material(
+            operand,
+            None,
+            lambda keys: tuple(results[result_producer(key)] for key in keys),
+        )
+        return command
 
 
 class PlanContext(Protocol):

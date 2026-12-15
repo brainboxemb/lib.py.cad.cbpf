@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+from cbpf.backend.core.execution import BodyExecution, ResultRef
 from cbpf.backend.mitcad.plan import Plan as MitcadPlan
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.translators import ShapeTranslator
@@ -158,6 +159,35 @@ def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
     assert step.extrusion is not None
     assert step.extrusion.sketch is tool.geometry.source
     command = step.bind(["Sentinel", "B", "A"])
+    execution: BodyExecution[str, int] = BodyExecution()
+    for name in ("Sentinel", "B", "A"):
+        execution.record((name,))
+    bound, target, tool = step.bind_material(
+        execution.operand, execution.operands, execution.fixed_operands
+    )
+    assert bound == command and target is None and tool is None
+    execution.record(("B",), consumed=("B",))
+    with pytest.raises(ForgeError, match="live operand"):
+        step.bind_material(
+            execution.operand, execution.operands, execution.fixed_operands
+        )
+    assert execution.live == {"Sentinel", "B", "A"}
+    # Exact fixed-key binding is a ledger contract, not a public role cut.
+    roles: BodyExecution[str, int] = BodyExecution()
+    roles.record(("Stock",))
+    roles.record_roles(
+        (("positive", ("A",)), ("negative", ("B",))),
+        consumed=("Stock",),
+    )
+    role_step = replace(
+        step, fixed_targets=(ResultRef(1, "negative"), ResultRef(1, "positive"))
+    )
+    role_bound, receiver, tool = role_step.bind_material(
+        roles.operand, roles.operands, roles.fixed_operands
+    )
+    assert role_bound == command and receiver is None and tool is None
+    with pytest.raises(ForgeError, match="execution ledger"):
+        role_step.bind(["Stock", "A"])
     assert isinstance(command, ExtrudeCommand)
     assert command.bind_sketch(7, ()).to_dict() == {
         "command": "solid.extrude",
