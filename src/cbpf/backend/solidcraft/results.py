@@ -591,6 +591,64 @@ def observe_fixed_owner(
     return definitions
 
 
+def split_retention_members(
+    command: SplitCommand, split: ValidatedTransition
+) -> tuple[str, str]:
+    """Bind retained and discarded sides only in the proven two-piece scope."""
+    if (
+        command.keep not in (Keep.POSITIVE, Keep.NEGATIVE)
+        or len(split.identities) != 2
+        or split.identities[0] != command.body_name
+        or len(set(split.identities)) != 2
+        or split.consumed != (command.body_name,)
+        or split.feature is None
+    ):
+        raise _invalid("Invalid two-piece retention transition.")
+    positive, negative = split.identities
+    return (
+        (positive, negative) if command.keep is Keep.POSITIVE else (negative, positive)
+    )
+
+
+def validate_split_retention(
+    command: SplitCommand,
+    split: ValidatedTransition,
+    response: dict[str, Any],
+    *,
+    owner: int,
+    live: Set[str],
+    completed: Set[str],
+    before: dict[str, Any],
+    after: dict[str, Any],
+) -> tuple[ValidatedTransition, int]:
+    """Validate managed removal and return only the final retained transition."""
+    retained, discarded = split_retention_members(command, split)
+    intermediate = (live - set(split.consumed)) | set(split.identities)
+    inventory = observe_fixed_owner(before, owner, intermediate, completed)
+    observed = normalize_response(response)
+    if (
+        observed.removed != (discarded,)
+        or observed.created
+        or observed.changed
+        or set(observed.bodies) != (intermediate | completed) - {discarded}
+    ):
+        raise _invalid("Invalid oriented retention removal effects.")
+    removal = feature_identity(response, "Missing managed retention feature identity.")
+    if removal == split.feature:
+        raise _invalid("Repeated partition feature identity.")
+    _verify_fixed_owner_transition(
+        owner,
+        intermediate,
+        completed,
+        ValidatedTransition((), (discarded,), removal, None),
+        inventory,
+        after,
+    )
+    return ValidatedTransition(
+        (retained,), split.consumed, split.feature, None
+    ), removal
+
+
 def _verify_fixed_owner_transition(
     owner: int,
     live: Set[str],
@@ -654,64 +712,6 @@ def _scale_transition(
         raise _invalid("Invalid material scale effects.")
     identity = feature_identity(response, "Missing managed scale feature identity.")
     return ValidatedTransition((target,), (target,), identity, None)
-
-
-def split_retention_members(
-    command: SplitCommand, split: ValidatedTransition
-) -> tuple[str, str]:
-    """Bind retained and discarded sides only in the proven two-piece scope."""
-    if (
-        command.keep not in (Keep.POSITIVE, Keep.NEGATIVE)
-        or len(split.identities) != 2
-        or split.identities[0] != command.body_name
-        or len(set(split.identities)) != 2
-        or split.consumed != (command.body_name,)
-        or split.feature is None
-    ):
-        raise _invalid("Invalid two-piece retention transition.")
-    positive, negative = split.identities
-    return (
-        (positive, negative) if command.keep is Keep.POSITIVE else (negative, positive)
-    )
-
-
-def validate_split_retention(
-    command: SplitCommand,
-    split: ValidatedTransition,
-    response: dict[str, Any],
-    *,
-    owner: int,
-    live: Set[str],
-    completed: Set[str],
-    before: dict[str, Any],
-    after: dict[str, Any],
-) -> tuple[ValidatedTransition, int]:
-    """Validate managed removal and return only the final retained transition."""
-    retained, discarded = split_retention_members(command, split)
-    intermediate = (live - set(split.consumed)) | set(split.identities)
-    inventory = observe_fixed_owner(before, owner, intermediate, completed)
-    observed = normalize_response(response)
-    if (
-        observed.removed != (discarded,)
-        or observed.created
-        or observed.changed
-        or set(observed.bodies) != (intermediate | completed) - {discarded}
-    ):
-        raise _invalid("Invalid oriented retention removal effects.")
-    removal = feature_identity(response, "Missing managed retention feature identity.")
-    if removal == split.feature:
-        raise _invalid("Repeated partition feature identity.")
-    _verify_fixed_owner_transition(
-        owner,
-        intermediate,
-        completed,
-        ValidatedTransition((), (discarded,), removal, None),
-        inventory,
-        after,
-    )
-    return ValidatedTransition(
-        (retained,), split.consumed, split.feature, None
-    ), removal
 
 
 def _split_transition(
