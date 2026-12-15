@@ -61,9 +61,7 @@ def test_associated_centre_anchored_symmetric_primitive(
         ScaleIR(scaled, (p["second_n"], 1.25, 0.75), ScalePivot.center()),
         name="Stock",
     )
-    root = ShapeIR(
-        BodyRotateIR(associated, (0, p["last_deg"], 0)), name="Stock"
-    )
+    root = ShapeIR(BodyRotateIR(associated, (0, p["last_deg"], 0)), name="Stock")
     model = ModelIR((witness, root))
     authored = model.to_dict()
 
@@ -138,7 +136,9 @@ def test_associated_centre_anchored_symmetric_primitive(
     d, o, _, _, _ = expected("final")
     point = tuple(scalar_value(q) for q in associated.geometry.pivot_coordinates())
     old_origin = tuple(scalar_value(q) for q in scaled.origin_coordinates())
-    assert tuple(a - b for a, b in zip(point, old_origin, strict=True)) == pytest.approx(d)
+    assert tuple(
+        a - b for a, b in zip(point, old_origin, strict=True)
+    ) == pytest.approx(d)
     assert tuple(
         scalar_value(q) for q in associated.origin_coordinates()
     ) == pytest.approx(o, abs=1e-10)
