@@ -180,6 +180,8 @@ def test_count_extent_applied_cut_replay(
         assert body.maximum == pytest.approx((120, 20, 4))
         assert body.volume_mm3 == pytest.approx(240 * 40 * 8 - count * 32 * math.pi)
         assert sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((-1, 99, -1))
+        assert sentinel.maximum == pytest.approx((1, 101, 1))
         faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
         centers = {
             tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
