@@ -624,19 +624,21 @@ def split_retention_members(
     command: SplitCommand, split: ValidatedTransition
 ) -> tuple[str, str]:
     """Bind retained and discarded sides only in the proven two-piece scope."""
-    if (
-        command.keep not in (Keep.POSITIVE, Keep.NEGATIVE)
-        or len(split.identities) != 2
-        or split.identities[0] != command.body_name
-        or len(set(split.identities)) != 2
-        or split.consumed != (command.body_name,)
-        or split.feature is None
-    ):
+    if command.keep not in (Keep.POSITIVE, Keep.NEGATIVE) or command.role_outputs:
         raise _invalid("Invalid two-piece retention transition.")
-    positive, negative = split.identities
+    positive, negative = _oriented_partition_members(command, split)
     return (
         (positive, negative) if command.keep is Keep.POSITIVE else (negative, positive)
     )
+
+
+def split_role_members(
+    command: SplitCommand, split: ValidatedTransition
+) -> tuple[str, str]:
+    """Bind the positive and negative roles of an explicitly demanded partition."""
+    if not command.role_outputs or command.keep is not Keep.BOTH:
+        raise _invalid("Expected both explicit Split roles.")
+    return _oriented_partition_members(command, split)
 
 
 def validate_split_retention(
@@ -759,6 +761,22 @@ def _retained_move_transition(
         raise _invalid("Invalid retained Split Move effects.")
     identity = feature_identity(response, "Missing managed retained Move identity.")
     return ValidatedTransition((target,), (target,), identity, None)
+
+
+def _oriented_partition_members(
+    command: SplitCommand, split: ValidatedTransition
+) -> tuple[str, str]:
+    """Require the original positive and unique additional negative body."""
+    if (
+        len(split.identities) != 2
+        or split.identities[0] != command.body_name
+        or len(set(split.identities)) != 2
+        or split.consumed != (command.body_name,)
+        or split.feature is None
+    ):
+        raise _invalid("Invalid two-piece oriented partition transition.")
+    positive, negative = split.identities
+    return positive, negative
 
 
 def _split_transition(

@@ -520,3 +520,41 @@ verifications:
     method: Execute the documented relative Move after retaining one side.
     criteria:
       - One closed 480 mm³ body with bounds (0,11,0) to (10,19,6) mm.
+  - id: VER-SHAPE-SPLIT-ROLES-IR
+    verifies: [SPEC-SHAPE-SPLIT-ROLES]
+    owner: unit.ir
+    method: Construct exact producer and side references, validate owner accounting and serialize independent partitions.
+    criteria:
+      - Preserve one producer declaration per identity and both oriented roles.
+      - Reject partial, duplicate, foreign, overlapping or unsupported material use.
+  - id: VER-SHAPE-SPLIT-ROLES-INTENT
+    verifies: [SPEC-SHAPE-SPLIT-ROLES, transformations.split, transformations.move]
+    owner: unit.frontend
+    method: Read stable semantic side views and consume them through ordered Move.
+    criteria:
+      - Preserve both current roots, refuse stale or foreign use and roll back failed authoring.
+  - id: VER-SHAPE-SPLIT-ROLES-SOURCE
+    verifies: [SPEC-SHAPE-SPLIT-ROLES, transformations.split]
+    owner: integration.source
+    method: Compile equivalent file and memory source and reject incomplete selection.
+    criteria:
+      - Preserve deterministic shared producer identity, independent side moves and parameter units.
+  - id: VER-SC-SHAPE-SPLIT-ROLES-PLAN
+    verifies: [BKS-SC-SHAPE-SPLIT-ROLES]
+    owner: unit.backend
+    method: Plan exact producer roles and ordered Move without issuing CAD commands.
+    criteria:
+      - One split per producer; correct target roles and final roots, with no arbitrary body selection.
+      - Reject malformed role transitions and unsupported source families.
+  - id: VER-SC-SHAPE-SPLIT-ROLES-REPLAY
+    verifies: [BKS-SC-SHAPE-SPLIT-ROLES]
+    owner: integration.backend.solidcraft
+    method: Measure independent side moves with editable plane, source and distances in root and shared definitions.
+    criteria:
+      - One split per producer; both sides and unrelated material survive with exact oriented geometry and saved feature identities.
+  - id: VER-SHAPE-SPLIT-ROLES-EXAMPLE
+    verifies: [SPEC-SHAPE-SPLIT-ROLES, BKS-SC-SHAPE-SPLIT-ROLES, transformations.split, transformations.move]
+    owner: integration.forge
+    method: Execute the documented independent side moves.
+    criteria:
+      - Two closed 480 mm³ bodies, one partition and two independent moves without removal.

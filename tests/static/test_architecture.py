@@ -395,6 +395,7 @@ def test_layer_dependencies() -> None:
         },
         "compilation/__init__.py": set(),
         "compilation/compiler.py": {
+            "cbpf.ir.shape",
             "cbpf.ir.exploded_view",
             "cbpf.frontend.parameters",
             "cbpf.ir.parameter",
@@ -1535,6 +1536,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/execution.py": {"cbpf.backend.core.execution"},
         "backend/core/execution.py": {
+            "dataclasses",
             "collections.abc",
             "typing",
             "cbpf.shared.diagnostics",
@@ -2003,6 +2005,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/shape.py": {
+            "cbpf.backend.core.execution",
             "cbpf.shared.geometry.scale_pivot",
             "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",

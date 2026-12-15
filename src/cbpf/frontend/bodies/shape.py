@@ -7,6 +7,7 @@ from fnmatch import fnmatchcase
 from typing import TYPE_CHECKING, Literal, Sequence, overload
 
 from cbpf.frontend.authoring import (
+    active_owner_roots,
     atomic_registration,
     register,
     require_application,
@@ -62,6 +63,7 @@ from cbpf.ir.shape import (
     ShapeIR,
     ShellIR,
     SplitIR,
+    SplitSideIR,
     body_label,
     has_scale_history,
     split_history,
@@ -153,6 +155,9 @@ def cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape:
 
 class Shape:
     """A geometry object with shared placement and composition operations."""
+
+    _split_views: tuple[Shape, Shape] | None = None
+    _split_parent: Shape | None = None
 
     def __init__(self, intent: ShapeIR) -> None:
         """Own one immutable backend-neutral shape definition."""
@@ -281,6 +286,18 @@ class Shape:
             A translated shape without modifying the original.
         """
         self._require_scalar_result(allow_scale=True, allow_retained_move=True)
+        if isinstance(split_history(self._intent), SplitSideIR):
+            intent = self._intent.translated(
+                dimension_value(x), dimension_value(y), dimension_value(z)
+            )
+            with atomic_registration():
+                self._activate_split_side()
+                require_material_roots(self, operation="Move", code="INVALID_SPLIT")
+                if intent is self._intent:
+                    return self
+                result = Shape(intent)
+                register(result, self)
+                return result
         if split_history(self._intent) is not None:
             require_material_roots(self, operation="Move", code="INVALID_SPLIT")
         else:
@@ -403,7 +420,7 @@ class Shape:
             keep: Retain both sides or one oriented side of supported convex stock.
 
         Returns:
-            The retained partition, with relative Move available for one retained side.
+            The partition; select a side before moving either side independently.
 
         Raises:
             ForgeError: Invalid ownership, plane or terminal result use.
@@ -440,6 +457,16 @@ class Shape:
         with atomic_registration():
             register(result, self, intent=prepared)
         return result
+
+    @property
+    def positive(self) -> Shape:
+        """Reference the side of a complete split pointed to by the plane normal."""
+        return self._split_side(Keep.POSITIVE)
+
+    @property
+    def negative(self) -> Shape:
+        """Reference the opposite oriented side of a complete split."""
+        return self._split_side(Keep.NEGATIVE)
 
     def mirror(
         self,
@@ -1289,6 +1316,46 @@ class Shape:
     def to_ir(self) -> ShapeIR:
         """Return the immutable intent; no second tree is built."""
         return self._intent
+
+    def _split_side(self, keep: Keep) -> Shape:
+        """Resolve the same semantic view without registering geometry on read."""
+        require_owned(self)
+        geometry = self._intent.geometry
+        if not isinstance(geometry, SplitIR) or geometry.keep is not Keep.BOTH:
+            raise ForgeError(
+                "INVALID_SPLIT",
+                "Select a side of a complete Split result.",
+                "model_definition",
+            )
+        if self._split_views is None:
+            views = []
+            for role in (Keep.POSITIVE, Keep.NEGATIVE):
+                view = Shape.__new__(Shape)
+                view._configuration = None
+                view._parameter_edits = ()
+                view._intent = ShapeIR(SplitSideIR(self._intent, role))
+                view._split_parent = self
+                views.append(view)
+            self._split_views = (views[0], views[1])
+        for view in self._split_views:
+            track_owned(view, support=self)
+            track_owned(view._intent, support=self)
+        return self._split_views[0 if keep is Keep.POSITIVE else 1]
+
+    def _activate_split_side(self) -> None:
+        """Replace the current aggregate with both roles on first consumption."""
+        parent = self._split_parent
+        require_owned(self)
+        if parent is None:
+            return
+        require_owned(parent)
+        if not any(root is parent for root in active_owner_roots(required=False)):
+            return
+        require_material_roots(parent, operation="Split", code="INVALID_SPLIT")
+        views = parent._split_views
+        assert views is not None
+        register(views[0], parent, intent=views[0]._intent)
+        register(views[1], intent=views[1]._intent)
 
     def _require_scalar_result(
         self, *, allow_scale: bool = False, allow_retained_move: bool = False

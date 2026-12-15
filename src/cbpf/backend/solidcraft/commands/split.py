@@ -15,6 +15,7 @@ class SplitCommand(BodyCommand):
     plane: Plane | ConstructionPlaneIR | int
     body_name: str | None = None
     keep: Keep = Keep.BOTH
+    role_outputs: bool = False
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind exactly one live source and no tool."""

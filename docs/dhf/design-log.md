@@ -1,4 +1,14 @@
-# Step0171 — Relative Move after oriented retention (Candidate)
+# Step0172 — Independent oriented Split results (Candidate)
+
+[Change 0441](changes/0441-independent-split-roles.md), #1044.
+One shared complete partition, two semantic material roles and bounded
+relative Move. Preserve existing Keep and complete-partition behavior.
+Owner-local producer identity, exact role accounting and existing execution
+ledger; no engine names in neutral intent. Production SCPF 0baee90c has no
+Split API. Additive extension; no runtime or production changes.
+Candidate qualification pending; no public capability claim.
+
+# Step0171 — Relative Move after oriented retention (Accepted)
 
 [Change 0440](changes/0440-retained-side-move.md), #1044.
 S170 permanent and exact archive verified. Continue the approved
@@ -8,7 +18,11 @@ new syntax, arbitrary scalar use, complete partition side access
 or backend-specific IR. Pinned production SCPF 0baee90c has no
 Split API; additive CBPF behavior, no production or runtime change.
 Preserve existing ownership ledger and partition boundary.
-Candidate qualification pending.
+Full Ready 49509659839 and permanent 49511250802 passed: 2223 unit,
+500 source integration, 539 tooling, 7 architecture, 876 SolidCraft.
+Accepted DEV 39aca410, evidence d9af0124, exact snapshot 54dd5727.
+Extended 49512419290 passed.
+[S171 review](history/reviews/step0171-retained-side-move.md).
 
 # Step0170 — Terminal oriented Split retention (Accepted)
 

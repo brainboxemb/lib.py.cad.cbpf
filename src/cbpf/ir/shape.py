@@ -92,6 +92,7 @@ __all__ = [
     "BooleanIR",
     "JointCutIR",
     "SplitIR",
+    "SplitSideIR",
     "ScaleIR",
     "CounterboreIR",
     "CountersinkIR",
@@ -133,6 +134,7 @@ class ShapeIR:
         | BooleanIR
         | JointCutIR
         | SplitIR
+        | SplitSideIR
         | ScaleIR
         | BodyMoveIR
         | BodyMirrorIR
@@ -177,6 +179,7 @@ class ShapeIR:
                 BooleanIR,
                 JointCutIR,
                 SplitIR,
+                SplitSideIR,
                 ScaleIR,
                 BodyMoveIR,
                 BodyMirrorIR,
@@ -271,6 +274,7 @@ class ShapeIR:
                     BooleanIR,
                     JointCutIR,
                     SplitIR,
+                    SplitSideIR,
                     ScaleIR,
                     BodyMoveIR,
                     BodyMirrorIR,
@@ -586,7 +590,10 @@ class ShapeIR:
         """Resolve the centered geometry position without backend knowledge."""
         if isinstance(self.geometry, ScaleIR):
             raise _scale_result_reference()
-        if isinstance(self.geometry, SplitIR) or split_history(self) is not None:
+        if (
+            isinstance(self.geometry, (SplitIR, SplitSideIR))
+            or split_history(self) is not None
+        ):
             raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
             raise _joint_result_reference()
@@ -654,7 +661,10 @@ class ShapeIR:
         geometry = self.geometry
         if isinstance(geometry, ScaleIR):
             raise _scale_result_reference()
-        if isinstance(geometry, SplitIR) or split_history(self) is not None:
+        if (
+            isinstance(geometry, (SplitIR, SplitSideIR))
+            or split_history(self) is not None
+        ):
             raise _split_result_reference()
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.orientation_frame()
@@ -878,6 +888,39 @@ class SplitIR:
 
 
 @dataclass(frozen=True)
+class SplitSideIR:
+    """One oriented material role of an exact complete partition."""
+
+    producer: ShapeIR
+    keep: Keep
+
+    def __post_init__(self) -> None:
+        """Require one complete producer and an explicit oriented role."""
+        if (
+            not isinstance(self.producer, ShapeIR)
+            or not isinstance(self.producer.geometry, SplitIR)
+            or self.producer.geometry.keep is not Keep.BOTH
+            or self.keep not in (Keep.POSITIVE, Keep.NEGATIVE)
+            or not isinstance(self.keep, Keep)
+        ):
+            raise _split_result_reference()
+
+    def lineage(self) -> Lineage:
+        """Keep the original producer dependency without copying its stock."""
+        return Lineage(
+            self.producer, relation=Relation.PARTITION, continuity=Continuity.BOUNDARY
+        )
+
+    def to_dict(self) -> dict[str, object]:
+        """Inspect the role and producer; owner serialization binds shared identity."""
+        return {
+            "type": "split_side",
+            "role": self.keep.value,
+            "producer": self.producer.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
 class ScaleIR(AuthoredOriginIR):
     """Scale one material receiver about a fixed or associated point."""
 
@@ -1008,6 +1051,7 @@ class BodyMoveIR(SourceOperationIR):
                 (
                     BooleanIR,
                     SplitIR,
+                    SplitSideIR,
                     ScaleIR,
                     BodyMoveIR,
                     BodyMirrorIR,
@@ -2110,12 +2154,12 @@ def body_label(name: str | None) -> str | None:
     return name.strip()
 
 
-def split_history(shape: ShapeIR) -> SplitIR | None:
+def split_history(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
     """Identify a partition reached through ordered relative moves."""
     while isinstance(shape.geometry, BodyMoveIR):
         shape = shape.geometry.source
     geometry = shape.geometry
-    return geometry if isinstance(geometry, SplitIR) else None
+    return geometry if isinstance(geometry, (SplitIR, SplitSideIR)) else None
 
 
 def has_scale_history(shape: ShapeIR) -> bool:

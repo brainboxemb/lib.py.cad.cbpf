@@ -8,6 +8,7 @@ from cbpf.backend.solidcraft.commands import (
     CombineCommand,
     Command,
     CylinderCommand,
+    MoveCommand,
     SphereCommand,
 )
 from cbpf.backend.solidcraft.commands.cone import ConeCommand
@@ -84,9 +85,19 @@ class PlannedCommand:
     sheet_continuation_sketch: SketchIR | None = None
     projection_sources: tuple[int, ...] = ()
     fixed_targets: tuple[int, ...] = ()
+    target_role: str | None = None
 
     def __post_init__(self) -> None:
-        """Keep fixed participation distinct from scalar and complete-set inputs."""
+        """Keep fixed participation and oriented roles distinct from scalar inputs."""
+        if self.target_role is not None and (
+            self.target_role not in ("positive", "negative")
+            or self.target is None
+            or self.tool is not None
+            or self.fixed_targets
+            or not isinstance(self.command, MoveCommand)
+            or not self.command.retained_split
+        ):
+            raise planning_error("Invalid oriented Split operand.")
         if self.fixed_targets and (
             self.target is not None
             or self.tool is not None
@@ -161,6 +172,8 @@ class PlannedCommand:
         Returns:
             The command with its required native inputs bound.
         """
+        if self.target_role is not None:
+            raise planning_error("Bind an oriented role through the execution ledger.")
         if self.fixed_targets:
             assert isinstance(self.command, ExtrudeCommand)
             return self.command.bind_targets(
