@@ -709,7 +709,9 @@ def validate_split_retention(
         inventory,
         after,
     )
-    return ValidatedTransition((retained,), split.consumed, split.feature, None), removal
+    return ValidatedTransition(
+        (retained,), split.consumed, split.feature, None
+    ), removal
 
 
 def _split_transition(

@@ -13,9 +13,14 @@ usage:
       from cbpf import Anchor, Box, Plane
 
       model = Box(20, 8, 6, anchor=Anchor.BOTTOM).split(Plane.YZ)
+  - description: Retain the positive side of a box cut 2 mm from its center.
+    code: |
+      from cbpf import Box, Keep, Plane
+
+      model = Box(20, 8, 6).split(Plane.YZ.move(x=2), keep=Keep.POSITIVE)
 parameters:
   - {name: plane, type: "Plane | ConstructionPlane", description: Standard or transformed plane in the owning coordinate system.}
-  - {name: keep, type: Keep, kind: keyword-only, default: Keep.BOTH, description: Retain both sides or one supported oriented side.}
+  - {name: keep, type: Keep, kind: keyword-only, default: Keep.BOTH, default_kind: symbol, description: Retain both sides or one supported oriented side.}
 returns: Shape
 return_description: The retained terminal material partition.
 examples:
