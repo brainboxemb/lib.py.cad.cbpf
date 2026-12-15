@@ -951,6 +951,18 @@ Additional source review at the original 0.61.0 pin:
 The S179 draft test asserting a shared circular count-one refusal is an existing public-boundary check, not evidence that SolidCraft has that same limit in every domain. Research decision witness: compare a circular material pattern and sketch circular patterns with numeric versus parameter-expression count one; author one, grow to three, restore one, reopen and check exact seed/copy membership and geometry where admitted. Inconsistent results are retained. The test is isolated on research #1107. A new accepted public count range, path-travel behavior, extent/list mode or resource limit is not authorized by this source review.
 
 
+### 34.1 Executed circular count-one witness
+
+Research #1107 exact head `32af0ce5399ba1179528819e5e01f48f4f78b44a`, [run 49643257105](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49643257105/job/152895638613), 0.61.0. All **27** focused cases executed: **20 passed, 7 failed**, 912 deselected, 16.35 s. Static formatting passed after applying the formatter's exact previous diff. The original signed-spacing and omission results reproduced without change.
+
+| Circular count-one input | Actual outcome |
+| --- | --- |
+| Body, parameter expression | Passed: initial count one, save/reopen, 1→3→1→3, exact seed and rotated copy centers, closed bodies and unchanged per-body volume; feature identity retained. |
+| Sketch, literal count | Passed: initial count one, explicit editing 1→3→1→3, save/reopen, exact circle centers/radii and original curve identity; pattern identity retained. |
+| Sketch, parameter expression | Rejected on initial authoring with count one: `circular pattern Quantity must be a whole number from 2 to 500`. No later replay claimed for this case. |
+
+The [test](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/32af0ce5399ba1179528819e5e01f48f4f78b44a/tests/integration/backend/solidcraft/test_signed_row_functional_probe.py) exercises exact geometry and membership, not only command acceptance. This confirms the literal/expression divergence predicted by the source. It is not a general two-instance SolidCraft minimum, and an equivalent symbolic sketch circular count-one contract is not established by the numeric result. A CBPF API change for circular count one is outside the proposed signed-spacing amendment. Preserve the current public circular boundary until the separate functional decision; do not lower symbolic counts to literals or introduce a surrogate pattern. No path count-one execution, zero-spacing execution, or expanded 10,000-instance qualification is claimed.
+
 ## 35. Minimal S179 amendment candidate (subject to approval)
 
 Exact draft S179 head `6a1073ec3166ae4057cd5212176f6b41b06f7af5`, not accepted DEV. The measured signed-row results justify an amendment of the existing R4 candidate, not another architecture program.
