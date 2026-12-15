@@ -132,14 +132,20 @@ Research #1074 adds the independent missing convex cases: retain either
 side while an editable construction-plane angle crosses 90, 180 and 270
 degrees, edit offset/height, recover a non-cutting plane and reopen.
 The initial owner and feature identities remain part of the oracle.
-These new cases are pending measured results; do not infer them from
-the axis-aligned replay.
+Root replay passed 2/2 in run 49491545780. Extended replay passed 4/4
+in run 49492054196 at a9608661eb804a8492f34942967d8e09e9e33ba5:
+both root cases and both shared-definition cases. The latter retain
+one exact side before occurrence placement and verify two distinct
+poses, duplicate authored labels, height/offset/pose edits, normal
+reversal, invalid-plane recovery and saved reopening.
 
 ### Proposed first implementation boundary
 
 Separate terminal retention from downstream side references. A bounded
 implementation of the approved keep argument can initially accept an
-exclusive provably convex Box history only. Both sides remain the
+exclusive Box with the existing supported relative Move history only.
+This deliberately excludes other convex primitives and histories until
+measured under the same retention contract. Both sides remain the
 unchanged default behavior, including the existing concave cases.
 The one-side result stays terminal until a distinct downstream contract
 is verified. Reject unsupported histories before executing geometry.
@@ -168,9 +174,11 @@ member through the generic scalar operand function. The implementation
 choice needs review against existing SolidExecutor and result validation;
 general producer/role selection remains a separate architecture change.
 
-Next proof after root angle replay: definition-local retention before
-occurrence placement, duplicate authored body labels and saved pose
-edits. Include invalid plane recovery, independent owner inventory and
-both feature identities. No arbitrary curved, concave or dynamically
+Both root angle replay and definition-local retention evidence are now
+available. The implementation must reproduce these independent oracles
+through the public API and adapter, including both feature identities
+and exact owner inventory. Additional negative coverage must reject
+concave/unsupported sources before CAD commands and malformed split or
+removal responses before committing the retained ledger result. No arbitrary curved, concave or dynamically
 changing discard membership support is inferred. No product source
 or runtime has changed in this research branch.
