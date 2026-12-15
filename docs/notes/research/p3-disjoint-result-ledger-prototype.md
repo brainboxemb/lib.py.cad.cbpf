@@ -64,3 +64,6 @@ transfer of multiple disjoint role members. The role identity is
 (producer, role), not the role alone or the physical body handle.
 This remains an isolated experiment; the adapter must still establish
 that saved replay can bind the complete set of a requested role.
+
+Re-run the complete prototype suite against accepted S171, with producer
+identity and physical handle reuse controls retained.

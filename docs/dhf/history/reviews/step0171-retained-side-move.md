@@ -1,0 +1,56 @@
+# S171 — Relative Move after oriented retention
+
+Date: 2026-12-15 UTC. Change 0440, PR #1079, issue #1044.
+
+## Accepted scope
+
+An explicitly retained positive or negative side of an exclusive
+Box partition supports ordered relative Move using the existing method,
+literal distances and editable expressions. Shared definition-local
+construction is verified before occurrence placement. The neutral
+partition and BodyMoveIR retain ordered source ownership. The SolidCraft
+adapter requests exact owner and managed feature validation for this
+restricted Move composition without changing the command wire format.
+Complete Split remains terminal; other downstream operations and
+independent side references are not accepted. No production Forge,
+runtime or MAIN change.
+
+## Evidence
+
+| Check | Result |
+| --- | --- |
+| Candidate head | 96d5e099961f385911633f3e65031cbc178861d5 |
+| Focused | 49509322340, passed |
+| Full Ready | 49509659839, passed |
+| Accepted DEV | 39aca410eca1c0a2344843b397a70819c153edf3 |
+| Permanent | 49511250802, fresh execution, backend 219.2 s |
+| Counts | 2223 unit, 500 source integration, 539 tooling, 7 architecture, 876 SolidCraft |
+| Evidence | d9af01243934adcb415b3e117c5e9807bb0f9577 |
+| Archive | snapshot/step0171, 54dd5727069b068433269068968e321f891273a2 |
+| Extended | 49512419290, passed |
+
+The tested merge, accepted source and archive trees are identical:
+a7236b0761ceabfdb71a5683c68d8f69f660fa60. Total counted tests 4145.
+The archive records its source and evidence revision explicitly.
+
+## Execution review
+
+Corrected unused test variable, formatting, neutral ownership and
+type narrowing before focused acceptance. Identified missing managed
+Move feature identity and added exact material, ownership and feature
+validation for the bounded continuation. No qualification gate or
+geometry oracle was weakened. Permanent reuse was declined by the
+existing inventory gate; fresh execution passed. The changelog was
+corrected after archival by Markdown-only #1081 for S170 and S171;
+future numbered entries must be checked before archival and preferably
+included in the candidate. Existing snapshots were preserved.
+Actual total productive elapsed time is unavailable.
+
+Independent research during qualification: #1074 run 49510616416
+passed eighteen oriented side cases including independent cut and
+scale, retained Move and initially zero expressions. #1080 run
+49509969336 passed 2221 unit and seven architecture tests for the
+disjoint role ledger prototype. Both remain research only. Next,
+independent side references require distinct semantic roles, shared
+producer identity, owner accounting, neutral serialization and
+measured replay. Keep the existing P3 then P4 then P5 priority.

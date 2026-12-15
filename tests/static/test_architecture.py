@@ -744,6 +744,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "cbpf.shared.geometry.keep",
             "cbpf.ir.operations.history",
             "math",
             "cbpf.shared.geometry.anchor_frame",
@@ -1705,6 +1706,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.commands.move",
             "cbpf.shared.geometry",
             "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",
