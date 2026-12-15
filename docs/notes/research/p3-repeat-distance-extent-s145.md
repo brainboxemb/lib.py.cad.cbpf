@@ -161,3 +161,28 @@ public distance type is approved here. Compare existing production SCPF
 behavior before proposing the final public contract. Do not begin P4
 product implementation until the active P3 decision and accepted
 milestone sequence permit it.
+
+
+### Production comparison at pinned SCPF revision
+
+Read production SCPF at 0baee90cba948910821673293c2c58b8c58673f5:
+cadlib/src/scpf/frontend/{shape,patterns,sketch}.py and
+cadlib/src/scpf/ir/operations.py. Production's rectangular applied-feature
+and sketch pattern APIs require count and spacing; they have no extent
+or gap-list option. Production shape patterns accept an explicit
+applied-feature source, a direct positive integer Parameter and fixed
+direction; their alignment vocabulary is left/center/right. Its sketch
+pattern has the existing 500-instance bound and optional second pitch.
+Production circular pattern additionally accepts AxisLine or a shifted
+fixed origin; this is a separate compatibility gap from distance modes.
+
+Production Sketch.extrude accepts a signed finite distance, sym=True
+(total thickness), or Depth.THROUGH_ALL on an attached target.
+Its ExtrudeIR has one distance, direction and through_all flag, not
+independent finite or mixed sides. The CBPF existing literal interval is
+already an extension. Consequently the proposed rectangular distance
+modes and independent symbolic/mixed extrusion sides are extensions
+rather than routine production parity. Keep existing CBPF syntax,
+default alignment and result behavior; the production comparison does
+not authorize changing them. Do not assign new public names or steps
+without review.
