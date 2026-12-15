@@ -309,6 +309,10 @@ def test_retain_convex_side_in_shared_definition(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
+        if moved:
+            assert len(features) == 3
+        else:
+            assert len(features) == 2
         failed = native_query(
             backend,
             "parameters.change",
