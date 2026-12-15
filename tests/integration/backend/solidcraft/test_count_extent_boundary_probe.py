@@ -646,3 +646,147 @@ def test_nonuniform_selected_profiles(mode, native_case, native_session, native_
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             verify(backend, expected)
+
+
+@pytest.mark.parametrize("kind", ["body", "sketch"])
+@pytest.mark.parametrize("list_first", [False, True])
+def test_mixed_rectangular_distances_replay(
+    kind, list_first, native_case, native_session, native_query
+):
+    """Given: A mixed two-axis grid with independent editable distances.
+    When: Edit each parameter and reopen the saved model after each edit.
+    Then: Preserve the seed and measure the complete Cartesian membership.
+    """
+    output, command = native_case(f"mixed_grid_{kind}_{list_first}")
+    path = output / "model.sc"
+    query = native_query
+    # Independent explicit positions in logical distance-axis coordinates.
+    states = (
+        ((0, -12, 12, -30), (0, -20, -40, -55)),
+        ((0, -16, 16, -40), (0, -20, -40, -55)),
+        ((0, -16, 16, -40, 40), (0, -20, -40, -55)),
+        ((0, -16, 16, -40, 40), (0, -20, -40, -60)),
+        ((0, -16, 16, -40, 40), (0, -20, -40, -60, -75)),
+        ((0, -16, 16), (0, -20, -40, -60, -75)),
+    )
+
+    def xy(a, b):
+        return (a, b) if list_first else (b, a)
+
+    def verify(backend, index):
+        gaps, reaches = states[index]
+        expected = sorted(xy(a, b) for a in gaps for b in reaches)
+        if kind == "body":
+            bodies = backend.measure()
+            assert len(bodies) == len(expected)
+            assert all(
+                body.closed and body.volume_mm3 == pytest.approx(8) for body in bodies
+            )
+            positions = {
+                body.name: tuple(
+                    round((lo + hi) / 2, 6)
+                    for lo, hi in zip(body.minimum, body.maximum)
+                )
+                for body in bodies
+            }
+            assert positions["Seed"] == (0, 0, 0)
+            assert sorted(positions.values()) == [(x, y, 0) for x, y in expected]
+            row = query(backend, "timeline.inspect", {"feature": feature})
+            assert row["id"] == feature and row["name"] == feature_name
+            return {}
+        state = query(backend, "sketch.inspect", {"sketch": sketch})
+        circles = [curve for curve in state["curves"] if curve["type"] == "circle"]
+        assert len(circles) == len(expected)
+        assert all(curve["radius"] == pytest.approx(1) for curve in circles)
+        assert not state["failing"]
+        positions = {
+            curve["id"]: tuple(round(v, 6) for v in curve["center_at"])
+            for curve in circles
+        }
+        assert positions[seed] == (0, 0)
+        assert sorted(positions.values()) == expected
+        assert backend.measure() == ()
+        return positions
+
+    with native_session(output, command, role="build") as backend:
+        for name, value, unit in (
+            ("row_count", 4, ""),
+            ("gap_mm", 12, "mm"),
+            ("span_mm", 55, "mm"),
+        ):
+            query(
+                backend,
+                "parameters.add",
+                {"name": name, "expression": value, "unit": unit},
+            )
+        list_axis, extent_axis = (1, 2) if list_first else (2, 1)
+        list_count = "count1" if kind == "body" else "count"
+        extent_spacing = "spacing1" if kind == "body" else "spacing"
+        if list_axis == 2:
+            list_count = "count2"
+        if extent_axis == 2:
+            extent_spacing = "spacing2"
+        first_dir = "dir1" if kind == "body" else "dir"
+        options = {
+            first_dir: [1, 0, 0] if kind == "body" else [1, 0],
+            "dir2": [0, 1, 0] if kind == "body" else [0, 1],
+            f"distance{list_axis}": "count_list",
+            f"spacing_list{list_axis}": ["gap_mm", "1.5 * gap_mm"],
+            list_count: "row_count",
+            f"distance{extent_axis}": "spacing_extent",
+            f"extent{extent_axis}": "span_mm",
+            f"copy_at_end{extent_axis}": True,
+            extent_spacing: 20,
+            "alignment": "center" if list_first else "left",
+            "alignment2": "left" if list_first else "center",
+            "reversed": list_first,
+            "reversed2": not list_first,
+        }
+        if kind == "body":
+            backend.execute(ModelIR((ShapeIR(BoxIR(2, 2, 2), name="Seed"),)))
+            result = query(
+                backend,
+                "solid.pattern.rectangular",
+                {"bodies": ["Seed"], **options},
+            )
+            feature = result["feature"]
+            feature_name = query(backend, "timeline.inspect", {"feature": feature})[
+                "name"
+            ]
+        else:
+            (sketch,) = backend.execute(
+                ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(2),)),))
+            ).created_sketches
+            (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+            seed = curve["id"]
+            query(backend, "sketch.edit", {"sketch": sketch})
+            result = query(
+                backend,
+                "sketch.pattern.rectangular",
+                {"sketch": sketch, "entities": [seed], **options},
+            )
+            assert result["pattern"]
+            query(backend, "sketch.finish", {})
+        previous = verify(backend, 0)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        assert verify(backend, 0) == previous
+        edits = (
+            ("gap_mm", 16),
+            ("row_count", 5),
+            ("span_mm", 60),
+            ("span_mm", 75),
+            ("row_count", 3),
+        )
+        for index, (parameter, value) in enumerate(edits, start=1):
+            result = query(
+                backend, "parameters.change", {"name": parameter, "expression": value}
+            )
+            assert result["errors"] == [], result
+            current = verify(backend, index)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            assert verify(backend, index) == current
