@@ -70,7 +70,11 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
 )
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
-from cbpf.ir.sketch_pattern import grid_origin_index, linear_pitch, validate_grid_indices
+from cbpf.ir.sketch_pattern import (
+    grid_origin_index,
+    linear_pitch,
+    validate_grid_indices,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES

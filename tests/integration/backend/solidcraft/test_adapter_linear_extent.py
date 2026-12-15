@@ -89,13 +89,27 @@ def test_adapter_count_extent_original_only_replay(
             ]
         else:
             pattern = RectangularPatternIR(
-                PatternSourceIR(0), n, None, 1, None, (1, 0), None,
-                alignment, "start", centered, False, extent=length,
+                PatternSourceIR(0),
+                n,
+                None,
+                1,
+                None,
+                (1, 0),
+                None,
+                alignment,
+                "start",
+                centered,
+                False,
+                extent=length,
             )
             (sketch,) = backend.execute(
-                ModelIR((
-                    SketchIR("SeedSketch", Plane.XY, (Circle2DIR(4),), patterns=(pattern,)),
-                ))
+                ModelIR(
+                    (
+                        SketchIR(
+                            "SeedSketch", Plane.XY, (Circle2DIR(4),), patterns=(pattern,)
+                        ),
+                    )
+                )
             ).created_sketches
             (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
             seed = curve["id"]
@@ -181,7 +195,11 @@ def test_adapter_count_extent_applied_cut_replay(
         cutter = ShapeIR(CylinderIR(4, 20))
         bore = ShapeIR(BooleanIR(plate, cutter, "cut"))
         pattern = BodyPatternIR(
-            bore, "linear", (n,), (), (1, 0, 0),
+            bore,
+            "linear",
+            (n,),
+            (),
+            (1, 0, 0),
             alignment=("center" if centered else "start",),
             reversed=(centered,),
             source_step=0,
@@ -189,7 +207,9 @@ def test_adapter_count_extent_applied_cut_replay(
         )
         executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
         feature = executed.created_features[-1]
-        feature_name = query(backend, "timeline.inspect", {"feature": feature})["name"]
+        feature_name = query(backend, "timeline.inspect", {"feature": feature})[
+            "name"
+        ]
         params = _verify_wire(backend, "body")
         (source_name,) = params["features"]
         (request,) = [

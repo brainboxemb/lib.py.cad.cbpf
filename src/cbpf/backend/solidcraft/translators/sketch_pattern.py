@@ -33,14 +33,19 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             assert pattern.spacing is not None
             params["spacing"] = native_scalar(pattern.spacing)
         else:
-            params.update(distance1="count_extent", extent1=native_scalar(pattern.extent))
+            params.update(
+                distance1="count_extent", extent1=native_scalar(pattern.extent)
+            )
         if pattern.direction2 is not None:
             params["dir2"] = list(pattern.direction2)
         if pattern.spacing2 is not None:
             params["spacing2"] = native_scalar(pattern.spacing2)
         shape = (int(scalar_value(pattern.count)), int(scalar_value(pattern.count2)))
         pitch = linear_pitch(
-            pattern.count, pattern.spacing, pattern.extent, code="INVALID_SKETCH_PATTERN"
+            pattern.count,
+            pattern.spacing,
+            pattern.extent,
+            code="INVALID_SKETCH_PATTERN",
         )
         grid = GridBinding(
             shape,

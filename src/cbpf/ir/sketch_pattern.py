@@ -197,7 +197,9 @@ def linear_pitch(
     never as an authored or runtime spacing expression.
     """
     if (spacing is None) == (extent is None):
-        raise ForgeError(code, "Specify exactly one of spacing or extent.", "model_definition")
+        raise ForgeError(
+            code, "Specify exactly one of spacing or extent.", "model_definition"
+        )
     distance = spacing if extent is None else extent
     if isinstance(distance, bool) or not isinstance(distance, (int, float, ScalarIR)):
         raise ForgeError(code, "Expected a scalar distance.", "model_definition")
