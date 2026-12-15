@@ -74,9 +74,7 @@ def test_managed_single_receiver_validation_precedence(
             command, {}, **(kwargs | {"target": "Witness", "native_owner": -1})
         )
     with pytest.raises(ForgeError, match=scope_error):
-        validate_transition(
-            command, {}, **(kwargs | {"fixed_owner_after": None})
-        )
+        validate_transition(command, {}, **(kwargs | {"fixed_owner_after": None}))
     with pytest.raises(ForgeError, match=owner_error):
         validate_transition(command, {}, **(kwargs | {"native_owner": True}))
     with pytest.raises(ForgeError, match="Missing body identity lists"):
@@ -98,9 +96,7 @@ def test_fixed_cut_retains_response_first_precedence():
     with pytest.raises(ForgeError, match="Missing fixed participant ownership"):
         validate_transition(command, _response(), **missing)
     with pytest.raises(ForgeError, match="Invalid fixed participant component owner"):
-        validate_transition(
-            command, _response(), **(kwargs | {"native_owner": -1})
-        )
+        validate_transition(command, _response(), **(kwargs | {"native_owner": -1}))
     assert validate_transition(command, _response(), **kwargs) == ValidatedTransition(
         ("Stock", "Witness"), ("Stock", "Witness"), 42, None
     )
