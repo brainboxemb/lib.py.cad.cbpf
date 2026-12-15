@@ -6,7 +6,7 @@ description: |
   Keep every material piece by default, or retain one oriented half-space of an exclusive Box with relative Move history.
   Keep.POSITIVE follows the plane normal; Keep.NEGATIVE retains the opposite side.
   The source is consumed and the retained result replaces it.
-  The result is terminal even when it contains one piece. Side references and scalar continuation are not supported.
+  With Keep.POSITIVE or Keep.NEGATIVE, the retained piece may be translated by ordered relative move calls. Keep.BOTH remains terminal. Independent side references, rotation and other geometry operations are not supported.
 usage:
   - description: Partition a centered box across YZ.
     code: |
@@ -22,7 +22,7 @@ parameters:
   - {name: plane, type: "Plane | ConstructionPlane", description: Standard or transformed plane in the owning coordinate system.}
   - {name: keep, type: Keep, kind: keyword-only, default: Keep.BOTH, default_kind: symbol, description: Retain both sides or one supported oriented side.}
 returns: Shape
-return_description: The retained terminal material partition.
+return_description: The retained material partition. One retained side supports relative moves.
 examples:
   - name: Partition a rectangular solid
     file: examples/material_split/model.py
@@ -30,3 +30,6 @@ examples:
   - name: Retain the positive side of a rectangular solid
     file: examples/material_split_retention/model.py
     expected_file: examples/material_split_retention/expected-ir.yml
+  - name: Move the retained positive side
+    file: examples/material_split_move/model.py
+    expected_file: examples/material_split_move/expected-ir.yml

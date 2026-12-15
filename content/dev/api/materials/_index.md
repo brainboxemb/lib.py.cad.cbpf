@@ -5,9 +5,9 @@ title: "Material"
 
 ## Reference {#modeling-api}
 
-Step: **step0170** · Qualification: **passed**
+Step: **step0171** · Qualification: **passed**
 
-Source revision: `678f8e04841fa7d738ea9b17aff100baaf5b76d3`
+Source revision: `39aca410eca1c0a2344843b397a70819c153edf3`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -96,10 +96,10 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/api-examples/components.material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/components.material/1.json)
 
 {{< /forge-details >}}
 
@@ -186,10 +186,10 @@ model.with_material(Material("Unused", density_g_cm3=1.0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/component_presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/component_presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/component_presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/api-examples/components.with-material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/component_presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/component_presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/component_presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/components.with-material/1.json)
 
 {{< /forge-details >}}
 
@@ -254,10 +254,10 @@ body = body.with_appearance("#B80D0A")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/api-examples/body.with-material/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/api-examples/body.with-material/1.json)
 
 {{< /forge-details >}}
 
