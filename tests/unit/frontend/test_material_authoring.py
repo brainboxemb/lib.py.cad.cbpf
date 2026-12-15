@@ -14,7 +14,10 @@ from cbpf.ir.shape import SplitSideIR
     "operation", ["move", "role-move", "scale", "split", "joint-cut", "boolean"]
 )
 def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
-    """Reuse the actual commit and restore roots after a post-mutation failure."""
+    """Given: Current material operands and a selected operation.
+    When: Registration fails after changing the owner and is retried.
+    Then: Restore exact roots and reuse the same commit for the successful retry.
+    """
     with collect_roots() as roots:
         stock = Box(20, 8, 6)
         witness = Box(2, 2, 2)
@@ -68,7 +71,10 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
 @pytest.mark.parametrize("operation", ["scale", "split"])
 @pytest.mark.parametrize("metadata", ["configured", "edited"])
 def test_exclusive_preflight_without_collector(operation, metadata):
-    """Preserve final metadata even when authoring outside a collection scope."""
+    """Given: A configured or edited stock outside a collector.
+    When: Request an exclusive material operation.
+    Then: Reject it without discarding its final metadata.
+    """
     size = Parameter("size_mm", 20)
     stock = Box(size, 8, 6)
     if metadata == "configured":
@@ -88,7 +94,10 @@ def test_exclusive_preflight_without_collector(operation, metadata):
 
 
 def test_move_capture_and_root_rollback(monkeypatch):
-    """Keep the original root and unbound feature after failed Move registration."""
+    """Given: A current primitive and an active feature capture.
+    When: Move registration fails after mutation and is retried.
+    Then: Restore the original root and capture before a successful retry.
+    """
     with collect_roots() as roots:
         stock = Box(20, 8, 6)
         handle = feature("Moved")

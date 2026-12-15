@@ -117,7 +117,10 @@ def test_invalid_role_ownership():
 
 
 def test_role_serialization_reuses_source_payload(monkeypatch):
-    """Serialize each authored source subtree once per root, not per Move."""
+    """Given: A shared partition and two ordered moves of one role.
+    When: Serialize the owner-local model.
+    Then: Serialize each source subtree once per root, not per Move.
+    """
     stock = ShapeIR(BoxIR(20, 8, 6))
     producer = ShapeIR(SplitIR(stock, Plane.YZ))
     positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))

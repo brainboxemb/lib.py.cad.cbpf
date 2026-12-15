@@ -666,11 +666,11 @@ def material_ownership(
                 roles.add(side.keep)
             partitions.add(key)
             return
-        if isinstance(node.geometry, JointCutIR):
+        if isinstance(node.geometry, JointCutIR) and key not in exclusive:
             exclusive.update(id(member) for member in material_closure(node))
-        if isinstance(node.geometry, SplitIR):
+        if isinstance(node.geometry, SplitIR) and key not in partitions:
             partitions.update(id(member) for member in material_closure(node))
-        if isinstance(node.geometry, ScaleIR):
+        if isinstance(node.geometry, ScaleIR) and key not in scales:
             scales.update(id(member) for member in material_closure(node))
         for dependency in material_dependencies(node):
             visit(

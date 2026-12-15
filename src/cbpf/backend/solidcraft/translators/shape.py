@@ -512,25 +512,18 @@ class ShapeTranslator:
                 )
 
         for members in joint_results.values():
-            if any(
-                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
-                for node in members
-            ):
+            if any(incoming.get(id(node)) != 1 for node in members):
                 raise _copy_error(
                     "Joint cut dependencies require exclusive authored use."
                 )
         for members in split_results.values():
             if any(
-                paths.get(id(node)) != 1
-                or incoming.get(id(node)) != (2 if id(node) in role_producers else 1)
+                incoming.get(id(node)) != (2 if id(node) in role_producers else 1)
                 for node in members
             ):
                 raise _copy_error("Split dependencies require exclusive authored use.")
         for members in scale_results.values():
-            if any(
-                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
-                for node in members
-            ):
+            if any(incoming.get(id(node)) != 1 for node in members):
                 raise _copy_error("Scale dependencies require exclusive authored use.")
 
     def validate_copy_groups(self, groups: list[ModelIR]) -> None:
