@@ -27,7 +27,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S170 | P3e — Terminal oriented Split retention | Accepted; permanent evidence and exact archive verified |
 | S171 | P3e — Relative Move after oriented retention | Accepted; permanent evidence and exact archive verified |
 | S172 | P3e — Independent oriented Split results | Accepted; #1084 merged at fea0ca6d; permanent qualification and archive verified (49526114308) |
-| S173 | P3 — Material result planning consolidation | Candidate; Change 0442, existing behavior only; shared Move lowering and ResultKey binding |
+| S173 | P3 — Material result planning consolidation | Accepted; permanent and exact archive verified (49536349318); shared Move lowering and ResultKey binding |
 | Subsequent steps | Remaining P3 obligations, then P4–P6 | No feature-by-feature extension track; advance on architecture exit criteria |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
