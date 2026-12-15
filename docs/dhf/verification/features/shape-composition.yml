@@ -472,3 +472,21 @@ verifications:
     method: Measure both retained sides with editable angle, offset and moved stock.
     criteria:
       - Preserve independent oriented bounds and volumes, witness and feature identities through reopening.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-PLAN
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: unit.backend
+    method: Plan each retention mode and reject unqualified source or adapter.
+    criteria:
+      - Preserve exact terminal binding, mode and wire command without executing unsupported geometry.
+  - id: VER-SHAPE-SPLIT-RETENTION-SOURCE
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: integration.source
+    method: Compile equivalent file and memory source for every retention mode.
+    criteria:
+      - Preserve exact source, explicit mode, default serialization and parameter units.
+  - id: VER-SHAPE-SPLIT-RETENTION-EXAMPLE
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, BKS-SC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: integration.forge
+    method: Execute the documented positive-side partition of a box.
+    criteria:
+      - One closed body with bounds (0,-4,0) to (10,4,6) mm and volume 480 mm³.

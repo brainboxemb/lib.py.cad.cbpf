@@ -448,6 +448,8 @@ class SolidExecutor:
             retention_feature = None
             if isinstance(command, SplitCommand) and command.keep is not Keep.BOTH:
                 assert fixed_owner_after is not None
+                if transition.feature in features:
+                    raise invalid_response("Repeated partition feature identity.")
                 _, discarded = split_retention_members(command, transition)
                 removed = self._context.execute(RemoveCommand(discarded))
                 after = native_payload(

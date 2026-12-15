@@ -6,6 +6,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "shared/geometry/keep.py": {"enum"},
         "shared/geometry/scale_pivot.py": {
             "dataclasses",
             "typing",
@@ -1037,6 +1038,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
         },
         "shared/geometry/__init__.py": {
+            "cbpf.shared.geometry.keep",
             "cbpf.shared.geometry.edges",
             "cbpf.shared.geometry.faces",
             "cbpf.shared.geometry.direction",
@@ -1605,6 +1607,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/results.py": {
+            "cbpf.shared.geometry",
             "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.draft",
@@ -1701,6 +1704,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.shared.geometry",
             "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",
             "cbpf.backend.solidcraft.commands.draft",

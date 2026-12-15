@@ -2,12 +2,16 @@
 
 import pytest
 
+from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.results import (
     ValidatedTransition,
     split_retention_members,
     validate_split_retention,
 )
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import BoxIR, ModelIR, ShapeIR, SphereIR
+from cbpf.ir.shape import SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
@@ -33,7 +37,7 @@ def test_retention_effect(keep):
         "feature": 43,
     }
 
-    def validate(reply):
+    def validate(reply, final=after):
         return validate_split_retention(
             command,
             split,
@@ -42,7 +46,7 @@ def test_retention_effect(keep):
             live={"Stock", "Witness"},
             completed=set(),
             before=before,
-            after=after,
+            after=final,
         )
 
     assert validate(response) == (
@@ -51,6 +55,8 @@ def test_retention_effect(keep):
     )
     for invalid in (
         {"feature": 42},
+        {"feature": None},
+        {"bodies": [retained]},
         {"removed_bodies": [retained]},
         {"changed_bodies": ["Witness"]},
         {"created_bodies": ["Extra"]},
@@ -58,7 +64,51 @@ def test_retention_effect(keep):
         with pytest.raises(ForgeError):
             validate(response | invalid)
     with pytest.raises(ForgeError):
+        validate(response, {"components": [{"id": 0, "bodies": [retained]}]})
+    with pytest.raises(ForgeError):
         split_retention_members(
             command,
             ValidatedTransition(("Stock", "New", "Extra"), ("Stock",), 42, None),
         )
+
+
+@pytest.mark.parametrize("keep", list(Keep))
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-RETENTION-PLAN", id="TEST-KEEP-PLAN")
+def test_retention_plan(keep):
+    """Given: A neutral Box partition with an explicit mode.
+    When: Plan the model and bind the split command.
+    Then: Preserve the terminal result and mode without changing the wire command.
+    """
+    stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
+    model = ModelIR((ShapeIR(SplitIR(stock, Plane.YZ, keep)),))
+    original = model.to_dict()
+    commands, roots = ShapeTranslator().plan_model(model)
+    assert roots == (1,)
+    assert commands[-1].target == 0
+    assert commands[-1].result_role == "terminal_split"
+    command = commands[-1].command
+    assert isinstance(command, SplitCommand) and command.keep is keep
+    assert command.bind("Stock", None).to_dict() == {
+        "command": "solid.split_body",
+        "params": {
+            "body": "Stock",
+            "plane": {"normal": [1, 0, 0], "origin": [0, 0, 0]},
+        },
+    }
+    assert model.to_dict() == original
+    with pytest.raises(ForgeError) as caught:
+        Plan.from_model(model)
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert model.to_dict() == original
+
+
+@pytest.mark.parametrize("keep", [Keep.POSITIVE, Keep.NEGATIVE])
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-RETENTION-PLAN", id="TEST-KEEP-REJECT")
+def test_retention_rejects_unqualified_primitive(keep):
+    """Given: A neutral partition of a sphere.
+    When: Request oriented retention in the bounded adapter.
+    Then: Refuse before executing any CAD commands.
+    """
+    model = ModelIR((ShapeIR(SplitIR(ShapeIR(SphereIR(6)), Plane.YZ, keep)),))
+    with pytest.raises(ForgeError, match="stable unannotated source"):
+        ShapeTranslator().plan_model(model)
