@@ -1,6 +1,7 @@
 schema: 1
-branch: issue/947-s176-count-extent
+branch: issue/947-p4-distance-extent-research-s176
 steps: [step0176]
 layers: [static, backend]
 library_tests:
-  - integration/backend/solidcraft/test_adapter_linear_extent.py
+  - integration/backend/solidcraft/test_count_extent_boundary_probe.py
+  - integration/backend/solidcraft/test_extrusion_extent_boundary_probe.py

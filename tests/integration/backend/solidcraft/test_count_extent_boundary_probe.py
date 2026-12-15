@@ -1,0 +1,458 @@
+"""Research original-inclusive count and extent without a new CBPF contract."""
+
+import math
+
+import pytest
+
+from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.shared.geometry import Plane
+
+
+@pytest.mark.parametrize("kind", ["body", "sketch"])
+@pytest.mark.parametrize("centered", [False, True])
+@pytest.mark.parametrize("mode", ["count_extent", "count_list"])
+def test_count_extent_original_only_replay(
+    kind, centered, mode, native_case, native_session, native_query
+):
+    """Given: A single seed and independent count and extent parameters.
+    When: Start at count one, grow, edit extent, shrink and reopen.
+    Then: Preserve the seed and verify physical stations and saved associations.
+    """
+    output, command = native_case(f"{mode}_{kind}_{centered}")
+    path = output / "model.sc"
+    query = native_query
+    count, distance = 1, 60 if mode == "count_extent" else 10
+    parameter = "extent_mm" if mode == "count_extent" else "gap_mm"
+
+    def verify(backend):
+        offsets = (
+            _extent_offsets(count, distance, centered)
+            if mode == "count_extent"
+            else _list_offsets(count, distance, centered)
+        )
+        expected = sorted(offsets)
+        if kind == "body":
+            bodies = backend.measure()
+            assert len(bodies) == count + 1
+            by_name = {body.name: body for body in bodies}
+            witness = by_name.pop("Witness")
+            assert witness.volume_mm3 == pytest.approx(8)
+            assert witness.minimum == pytest.approx((-1, 99, -1))
+            assert witness.maximum == pytest.approx((1, 101, 1))
+            assert all(
+                body.closed and body.volume_mm3 == pytest.approx(24)
+                for body in by_name.values()
+            )
+            positions = {
+                name: (body.minimum[0] + body.maximum[0]) / 2
+                for name, body in by_name.items()
+            }
+            assert positions["Seed"] == pytest.approx(0)
+            assert sorted(positions.values()) == pytest.approx(expected)
+            row = query(backend, "timeline.inspect", {"feature": feature})
+            assert row["id"] == feature and row["name"] == feature_name
+            return {}
+        state = query(backend, "sketch.inspect", {"sketch": sketch})
+        circles = [curve for curve in state["curves"] if curve["type"] == "circle"]
+        assert len(circles) == count
+        assert all(
+            curve["radius"] == pytest.approx(2)
+            and curve["center_at"][1] == pytest.approx(0, abs=1e-6)
+            for curve in circles
+        )
+        positions = {curve["id"]: curve["center_at"][0] for curve in circles}
+        assert positions[seed] == pytest.approx(0, abs=1e-6)
+        assert sorted(positions.values()) == pytest.approx(expected, abs=1e-6)
+        assert not state["failing"]
+        assert backend.measure() == ()
+        return {
+            slot: next(
+                identity
+                for identity, x in positions.items()
+                if math.isclose(x, offset, abs_tol=1e-6)
+            )
+            for slot, offset in enumerate(offsets)
+        }
+
+    with native_session(output, command, role="build") as backend:
+        if kind == "body":
+            backend.execute(
+                ModelIR(
+                    (
+                        ShapeIR(BoxIR(4, 3, 2), name="Seed"),
+                        ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness"),
+                    )
+                )
+            )
+        else:
+            (sketch,) = backend.execute(
+                ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(4),)),))
+            ).created_sketches
+            (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+            seed = curve["id"]
+        for name, value, unit in (
+            ("copies_count", count, ""),
+            (parameter, distance, "mm"),
+        ):
+            query(
+                backend,
+                "parameters.add",
+                {"name": name, "expression": value, "unit": unit},
+            )
+        options = {
+            "distance1": mode,
+            "alignment": "center" if centered else "right",
+            "reversed": centered,
+        }
+        if mode == "count_extent":
+            options["extent1"] = parameter
+        else:
+            options["spacing_list1"] = [
+                parameter,
+                f"2 * {parameter}",
+                f"3 * {parameter}",
+            ]
+        if kind == "body":
+            result = query(
+                backend,
+                "solid.pattern.rectangular",
+                {
+                    "bodies": ["Seed"],
+                    "count1": "copies_count",
+                    "dir1": [1, 0, 0],
+                    **options,
+                },
+            )
+            feature = result["feature"]
+            feature_name = query(backend, "timeline.inspect", {"feature": feature})[
+                "name"
+            ]
+        else:
+            query(backend, "sketch.edit", {"sketch": sketch})
+            result = query(
+                backend,
+                "sketch.pattern.rectangular",
+                {
+                    "sketch": sketch,
+                    "entities": [seed],
+                    "count": "copies_count",
+                    "dir": [1, 0],
+                    **options,
+                },
+            )
+            assert result["pattern"]
+            query(backend, "sketch.finish", {})
+        previous = verify(backend)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        assert verify(backend) == previous
+        edits = [
+            ("copies_count", 4),
+            (parameter, 90 if mode == "count_extent" else 15),
+            ("copies_count", 3),
+            ("copies_count", 1),
+            ("copies_count", 4),
+        ]
+        if mode == "count_list":
+            edits.extend([("copies_count", 8), ("copies_count", 5)])
+        for name, value in edits:
+            result = query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert result["errors"] == [], result
+            if name == "copies_count":
+                count = value
+            else:
+                distance = value
+            current = verify(backend)
+            # Sketch instance identity is distinct from generated body names.
+            assert all(
+                current[slot] == previous[slot]
+                for slot in current.keys() & previous.keys()
+            )
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            assert verify(backend) == current
+            previous = current
+
+
+@pytest.mark.parametrize("centered", [False, True])
+@pytest.mark.parametrize("mode", ["count_extent", "count_list"])
+def test_count_extent_applied_cut_replay(
+    centered, mode, native_case, native_session, native_query
+):
+    """Given: A plate with one applied bore and editable count and extent.
+    When: Repeat the exact observed cut through growth, shrink and reopening.
+    Then: Preserve the receiver, source feature and independent hole positions.
+    """
+    output, command = native_case(f"{mode}_applied_{centered}")
+    path = output / "model.sc"
+    query = native_query
+    width = 240 if mode == "count_extent" else 480
+    plate = ShapeIR(BoxIR(width, 40, 8), name="Plate")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
+    count, distance = 1, 60 if mode == "count_extent" else 10
+    parameter = "extent_mm" if mode == "count_extent" else "gap_mm"
+
+    def verify(backend):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Plate", "Witness"}
+        body, sentinel = bodies["Plate"], bodies["Witness"]
+        assert body.closed and sentinel.closed
+        assert body.minimum == pytest.approx((-width / 2, -20, -4))
+        assert body.maximum == pytest.approx((width / 2, 20, 4))
+        assert body.volume_mm3 == pytest.approx(width * 40 * 8 - count * 32 * math.pi)
+        assert sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((-1, 99, -1))
+        assert sentinel.maximum == pytest.approx((1, 101, 1))
+        faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
+        centers = {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in faces
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2)
+        }
+        assert len(centers) == count
+        offsets = (
+            _extent_offsets(count, distance, centered)
+            if mode == "count_extent"
+            else _list_offsets(count, distance, centered)
+        )
+        assert sorted(x for x, _ in centers) == pytest.approx(sorted(offsets), abs=1e-6)
+        assert all(y == 0 for _, y in centers)
+        for identity, name in ((source, source_name), (feature, feature_name)):
+            row = query(backend, "timeline.inspect", {"feature": identity})
+            assert row["id"] == identity and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((witness, plate)))
+        cut = query(
+            backend,
+            "solid.cylinder",
+            {
+                "diameter": 4,
+                "height": 20,
+                "base": [0, 0, -10],
+                "axis": [0, 0, 1],
+                "operation": "cut",
+                "targets": ["Plate"],
+            },
+        )
+        source = cut["feature"]
+        source_name = query(backend, "timeline.inspect", {"feature": source})["name"]
+        for name, value, unit in (
+            ("copies_count", count, ""),
+            (parameter, distance, "mm"),
+        ):
+            query(
+                backend,
+                "parameters.add",
+                {"name": name, "expression": value, "unit": unit},
+            )
+        options = {
+            "distance1": mode,
+            "alignment": "center" if centered else "right",
+            "reversed": centered,
+        }
+        if mode == "count_extent":
+            options["extent1"] = parameter
+        else:
+            options["spacing_list1"] = [
+                parameter,
+                f"2 * {parameter}",
+                f"3 * {parameter}",
+            ]
+        result = query(
+            backend,
+            "solid.pattern.rectangular",
+            {
+                "features": [source_name],
+                "count1": "copies_count",
+                "dir1": [1, 0, 0],
+                **options,
+            },
+        )
+        feature = result["feature"]
+        assert feature != source
+        feature_name = query(backend, "timeline.inspect", {"feature": feature})["name"]
+        verify(backend)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        verify(backend)
+        edits = [
+            ("copies_count", 4),
+            (parameter, 90 if mode == "count_extent" else 15),
+            ("copies_count", 3),
+            ("copies_count", 1),
+            ("copies_count", 4),
+        ]
+        if mode == "count_list":
+            edits.extend([("copies_count", 8), ("copies_count", 5)])
+        for name, value in edits:
+            result = query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert result["errors"] == [], result
+            if name == "copies_count":
+                count = value
+            else:
+                distance = value
+            verify(backend)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            verify(backend)
+
+
+def _extent_offsets(count, extent, centered):
+    if count == 1:
+        return [0]
+    pitch = extent / (count - 1)
+    if centered:
+        return [
+            (-(index + 1) // 2 if index % 2 else index // 2) * pitch
+            for index in range(count)
+        ]
+    return [index * pitch for index in range(count)]
+
+
+def _list_offsets(count, gap, centered):
+    # The cyclic list starts again independently on each side of the original.
+    def reach(steps):
+        return sum(gap * (1 + index % 3) for index in range(steps))
+
+    if centered:
+        return [
+            -reach((index + 1) // 2) if index % 2 else reach(index // 2)
+            for index in range(count)
+        ]
+    return [reach(index) for index in range(count)]
+
+
+@pytest.mark.parametrize("kind", ["body", "sketch"])
+@pytest.mark.parametrize("centered", [False, True])
+@pytest.mark.parametrize("copy_at_end", [False, True])
+def test_spacing_extent_replay(
+    kind, centered, copy_at_end, native_case, native_session, native_query
+):
+    """Given: A fixed pitch and editable extent without an authored count.
+    When: Cross exact divisors and partial end intervals, then reopen.
+    Then: Derive the physical stations without duplicate end copies.
+    """
+    output, command = native_case(f"spacing_extent_{kind}_{centered}_{copy_at_end}")
+    path = output / "model.sc"
+    query = native_query
+
+    def verify(backend, positive):
+        expected = (
+            sorted([0, *positive, *(-x for x in positive)])
+            if centered
+            else [0, *positive]
+        )
+        if kind == "body":
+            bodies = backend.measure()
+            assert len(bodies) == len(expected)
+            assert all(
+                body.closed and body.volume_mm3 == pytest.approx(8) for body in bodies
+            )
+            positions = {
+                body.name: (body.minimum[0] + body.maximum[0]) / 2 for body in bodies
+            }
+            assert positions["Seed"] == pytest.approx(0)
+            assert sorted(positions.values()) == pytest.approx(expected)
+            return
+        state = query(backend, "sketch.inspect", {"sketch": sketch})
+        circles = [curve for curve in state["curves"] if curve["type"] == "circle"]
+        assert len(circles) == len(expected)
+        positions = {curve["id"]: curve["center_at"][0] for curve in circles}
+        assert positions[seed] == pytest.approx(0)
+        assert sorted(positions.values()) == pytest.approx(expected, abs=1e-6)
+        assert not state["failing"]
+        return {
+            offset: next(
+                identity
+                for identity, x in positions.items()
+                if math.isclose(x, offset, abs_tol=1e-6)
+            )
+            for offset in expected
+        }
+
+    def stations(extent):
+        limit = extent / 2 if centered else extent
+        result = [15 * n for n in range(1, int(limit // 15) + 1)]
+        if copy_at_end and not math.isclose(result[-1], limit):
+            result.append(limit)
+        return result
+
+    with native_session(output, command, role="build") as backend:
+        query(
+            backend,
+            "parameters.add",
+            {"name": "extent_mm", "expression": 80, "unit": "mm"},
+        )
+        options = {
+            "distance1": "spacing_extent",
+            "extent1": "extent_mm",
+            "copy_at_end1": copy_at_end,
+            "alignment": "center" if centered else "right",
+        }
+        if kind == "body":
+            backend.execute(ModelIR((ShapeIR(BoxIR(2, 2, 2), name="Seed"),)))
+            query(
+                backend,
+                "solid.pattern.rectangular",
+                {
+                    "bodies": ["Seed"],
+                    "dir1": [1, 0, 0],
+                    "spacing1": 15,
+                    **options,
+                },
+            )
+        else:
+            (sketch,) = backend.execute(
+                ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(2),)),))
+            ).created_sketches
+            (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+            seed = curve["id"]
+            query(backend, "sketch.edit", {"sketch": sketch})
+            query(
+                backend,
+                "sketch.pattern.rectangular",
+                {
+                    "sketch": sketch,
+                    "entities": [seed],
+                    "dir": [1, 0],
+                    "spacing": 15,
+                    **options,
+                },
+            )
+            query(backend, "sketch.finish", {})
+        previous = verify(backend, stations(80))
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        assert verify(backend, stations(80)) == previous
+        for extent in (90, 45, 30, 80):
+            result = query(
+                backend,
+                "parameters.change",
+                {"name": "extent_mm", "expression": extent},
+            )
+            assert result["errors"] == [], result
+            current = verify(backend, stations(extent))
+            if kind == "sketch":
+                # Observe, rather than assume, regular and special endpoint identity.
+                print(
+                    f"IDENTITY {centered=} {copy_at_end=} {extent=} "
+                    f"{previous=} {current=}"
+                )
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            assert verify(backend, stations(extent)) == current
+            previous = current
