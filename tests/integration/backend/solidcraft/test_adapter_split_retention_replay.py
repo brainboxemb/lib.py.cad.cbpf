@@ -161,7 +161,7 @@ def test_retain_convex_side_in_shared_definition(
     side, moved, native_case, native_session, native_query
 ):
     """Given: A partitioned component and a root with the same authored label.
-    When: Retain a side before linking and placing two occurrences.
+    When: Retain and optionally move a side before placing two occurrences.
     Then: Preserve the shared material, occurrence poses and unrelated root.
     """
     output, command = native_case(f"split_linked_keep_{side}_{moved}")
@@ -271,7 +271,7 @@ def test_retain_convex_side_in_shared_definition(
             )
             for identity in feature_ids
         ]
-        partition_name = features[0][1]
+        partition_name = dict(features)[partition]
         if moved:
             (move,) = [
                 item.to_dict()["params"]

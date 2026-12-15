@@ -49,3 +49,6 @@ examples:
   - name: Move a composite Boolean tool
     file: examples/moved_composite_tool/model.py
     expected_file: examples/moved_composite_tool/expected-ir.yml
+  - name: Move the retained side of a partition
+    file: examples/material_split_move/model.py
+    expected_file: examples/material_split_move/expected-ir.yml

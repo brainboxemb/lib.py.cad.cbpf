@@ -54,3 +54,18 @@ Production SCPF at 0baee90c has no Split contract. This is an additive
 CBPF extension of existing method composition, not a change to
 production Forge. No runtime, other backend or consumer migration.
 No claim of general partition member identity or concave retention.
+
+## Candidate checkpoint
+
+Independent shared-definition retained Move research #1074, exact
+head fa4449e2, run 49507349512 passed all twelve cases, including both
+new definition-local Move cases, the original no-Move controls and
+independent world bounds through saved edits. The initial false-mode
+failure was a test variable collision; correct the variable without
+changing the oracle. The stale-base synchronization and format failure
+are recorded separately. Candidate review identified the neutral owner
+validator's root-only partition restriction. Permit only a final
+contiguous relative Move chain for explicit retention, while preserving
+exclusive paths and the occurrence datum refusal. The first candidate
+run 49507957582 stopped on an unused test variable; no measured product
+qualification is claimed yet.

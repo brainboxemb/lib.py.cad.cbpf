@@ -744,6 +744,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "cbpf.shared.geometry.keep",
             "cbpf.ir.operations.history",
             "math",
             "cbpf.shared.geometry.anchor_frame",
