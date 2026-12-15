@@ -277,3 +277,78 @@ identities remain correct. This strengthens the fixed stable role
 feasibility, without changing the general dynamic side-set limitation.
 The first terminal Keep implementation remains separate from this
 later side-reference work.
+
+
+## S170 accepted / S171 candidate: follow-up role design (2026-12-15)
+
+S170 is permanently qualified and archived. S171 #1079 extends only
+the retained single side with relative Move. Focused run 49509322340
+passed 2,223 unit, 500 source integration, 17 measured backend cases,
+and all selected static, documentation and tooling checks. This is
+candidate evidence, not the next accepted milestone. The first measured
+candidate exposed that ordinary Move did not preserve the managed
+feature ID in its execution result. The corrected scope carries
+retained-split metadata on the existing MoveCommand; wire representation
+is unchanged. Exact owner membership and the distinct Move feature are
+validated before committing the retained material transition.
+
+Independent #1074 run 49507349512 at fa4449e2 passed twelve cases,
+including two retained-side Move cases inside a shared component
+definition. Subsequent run 49509466315 at 96876360 passed all fourteen
+cases. The two additions cut the exact selected positive or negative
+convex side with a separate consumed tool, with independent bounds and
+volumes for both sides, an unrelated witness, exact feature history,
+plane-normal reversal, cutter and stock parameter edits, and reopening.
+These are direct command feasibility results, not a public side access
+or general Boolean continuation contract.
+
+### Neutral and authoring implications
+
+A side reference must identify the same authored producer and the
+oriented role, independent of any physical body handle. The current
+owner validation recursively counts paths through material dependencies
+and explicitly requires one path through a Split result and its source.
+A legal two-role graph necessarily has two references to one producer;
+simply relaxing this check to allow two paths would also permit duplicate
+consumption of the same role or independent reuse of the stock. Instead
+validate the producer exactly once and the two distinct outgoing roles
+separately. Continue to forbid the full partition as a simultaneous
+material root or consumer when any role is consumed.
+
+The current frontend authoring scope registers one object root per
+identity; register removes consumed operands from that ordered scope.
+Use the existing scope and its atomic_registration rollback, not a
+second independent body registry. Repeated side access should resolve
+the same semantic operand, and material consumption must invalidate
+only that role. Any transition from the aggregate root into two
+disjoint roots needs to be atomic and must account for the unused
+sibling. A read alone must not emit CAD operations or discard geometry.
+
+The current compiler's implicit roots include every current Shape;
+explicit model selection can choose a single Shape (even when other
+roots exist). A role-aware change must explicitly define or reject
+incomplete selected partition roots and stale aggregate selection.
+Never silently regenerate a discarded ancestor or lose a sibling when
+the user selects one moved side as model. The first bounded design can
+require complete disjoint role coverage through implicit owner roots;
+the original untouched complete-partition path remains unchanged.
+This is a proposed semantic restriction pending review, not a change
+to the existing compiler.
+
+owner_dict currently serializes Shape trees recursively; occurrences
+and placement actions already serialize owner-local indices. A future
+split side serialization needs an owner-local producer reference or
+another explicit shared DAG representation to distinguish one shared
+producer from two identical but independently authored splits. Do not
+derive shared identity from equality, geometry or names, and preserve
+the existing default Split serialization. Prove deterministic
+serialization, file/memory compilation, ownership and atomic refusal
+before enabling backend planning.
+
+Research-only #1080 prototypes producer/role keys in the existing
+BodyExecution ledger; ordinary operation indices still address whole
+results. It addresses ownership mechanics only, not saved dynamic
+side membership or a public API. The prototype deliberately excludes
+empty roles until their logical lifetime is defined. The next numbered
+implementation must not start before S171 permanent acceptance and
+archive. Keep the existing concave counterexample and backend gaps.
