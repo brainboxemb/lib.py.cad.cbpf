@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field, fields, is_dataclass, replace
 from typing import Any
 
+from cbpf.backend.core.execution import ResultKey, ResultRef
 from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
@@ -93,6 +94,7 @@ from cbpf.ir.shape import (
     ShapeIR,
     ShellIR,
     SplitIR,
+    SplitSideIR,
     split_history,
 )
 from cbpf.ir.sheet_metal import (
@@ -154,12 +156,13 @@ class ShapeTranslator:
         *,
         owner: ComponentIR | None = None,
         switches: tuple[SuppressionSwitchIR, ...] = (),
-    ) -> tuple[list[PlannedCommand], tuple[int, ...]]:
+    ) -> tuple[list[PlannedCommand], tuple[ResultKey, ...]]:
         """Return ordered commands and the final result index of each root."""
         self.validate_sheet_scope(model, owner=owner)
         self.validate_pattern_tool_uses(model)
         commands: list[PlannedCommand] = []
-        roots: list[int] = []
+        roots: list[ResultKey] = []
+        role_producers: dict[int, int] = {}
         if model.configuration is not None and model.configuration.switches:
             switches = model.configuration.switches
         copies = _CopyPlan(switches={id(switch.feature): switch for switch in switches})
@@ -190,6 +193,11 @@ class ShapeTranslator:
                     "Mixed or multiple planar roots are not supported.",
                     "backend_translation",
                 )
+            if isinstance(split_history(obj), SplitSideIR):
+                roots.append(
+                    self._realize_split_side(obj, commands, copies, role_producers)
+                )
+                continue
             attached = self._native_root_attachment(
                 obj, realized, root_ids, commands, copies
             )
@@ -265,7 +273,12 @@ class ShapeTranslator:
                         "Scale history supports only ordered Scale, Move and Rotate."
                     )
                 scale_history.add(index)
-            if step.target in retained_history:
+            if step.target_role is not None:
+                assert step.target is not None
+                producer = commands[step.target].command
+                if not isinstance(producer, SplitCommand) or not producer.role_outputs:
+                    raise _copy_error("Expected an exact oriented Split producer.")
+            if step.target in retained_history or step.target_role is not None:
                 if (
                     not isinstance(step.command, MoveCommand)
                     or step.tool is not None
@@ -282,7 +295,12 @@ class ShapeTranslator:
                 )
                 retained_history.add(index)
             if isinstance(step.command, SplitCommand) and (
-                (step.command.keep is Keep.BOTH and index not in roots)
+                (
+                    step.command.keep is Keep.BOTH
+                    and not step.command.role_outputs
+                    and index not in roots
+                )
+                or (step.command.role_outputs and step.command.keep is not Keep.BOTH)
                 or step.target is None
                 or step.tool is not None
                 or commands[step.target].result_role != "single"
@@ -322,6 +340,7 @@ class ShapeTranslator:
                 if (
                     source.result_role == "terminal_split"
                     and dependency not in retained_history
+                    and not (dependency == step.target and step.target_role is not None)
                 ):
                     raise _copy_error("Complete Split material results are terminal.")
                 if dependency in step.fixed_targets and source.result_role != "single":
@@ -414,6 +433,7 @@ class ShapeTranslator:
         complete_sets: dict[int, tuple[ShapeIR, ...]] = {}
         joint_results: dict[int, tuple[ShapeIR, ...]] = {}
         split_results: dict[int, tuple[ShapeIR, ...]] = {}
+        role_producers: set[int] = set()
         scale_results: dict[int, tuple[ShapeIR, ...]] = {}
 
         def joint_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
@@ -437,6 +457,12 @@ class ShapeTranslator:
                 return
             paths[key] = paths.get(key, 0) + 1
             geometry = node.geometry
+            if isinstance(geometry, SplitSideIR):
+                key = id(geometry.producer)
+                if key not in role_producers:
+                    role_producers.add(key)
+                    visit(geometry.producer)
+                return
             if isinstance(geometry, BooleanIR):
                 pattern = geometry.right.geometry
                 if (
@@ -527,7 +553,8 @@ class ShapeTranslator:
                 )
         for members in split_results.values():
             if any(
-                paths.get(id(node)) != 1 or incoming.get(id(node)) != 1
+                paths.get(id(node)) != 1
+                or incoming.get(id(node)) != (2 if id(node) in role_producers else 1)
                 for node in members
             ):
                 raise _copy_error("Split dependencies require exclusive authored use.")
@@ -757,6 +784,48 @@ class ShapeTranslator:
             copies.results[key] = index
             self._emit_copies(shape, index, commands, copies)
         return index
+
+    def _realize_split_side(
+        self,
+        shape: ShapeIR,
+        commands: list[PlannedCommand],
+        copies: "_CopyPlan",
+        producers: dict[int, int],
+    ) -> ResultKey:
+        """Lower one producer once and bind only explicitly selected roles."""
+        geometry = shape.geometry
+        if isinstance(geometry, SplitSideIR):
+            producer = geometry.producer
+            partition = producer.geometry
+            if not isinstance(partition, SplitIR) or not _box_split_source(
+                partition.source
+            ):
+                raise _copy_error(
+                    "Independent Split sides require Box and relative Move."
+                )
+            key = id(producer)
+            if key not in producers:
+                index = self._realize(producer, (0, 0, 0), commands, copies)
+                step = commands[index]
+                assert isinstance(step.command, SplitCommand)
+                commands[index] = replace(
+                    step, command=replace(step.command, role_outputs=True)
+                )
+                producers[key] = index
+            return ResultRef(producers[key], geometry.keep.value)
+        if not isinstance(geometry, BodyMoveIR):
+            raise _copy_error("Independent Split sides support only relative Move.")
+        source = self._realize_split_side(geometry.source, commands, copies, producers)
+        dx, dy, dz = geometry.offset
+        move = MoveCommand(
+            (native_scalar(dx), native_scalar(dy), native_scalar(dz)),
+            None,
+            retained_split=True,
+        )
+        target = source.producer if isinstance(source, ResultRef) else source
+        role = source.role if isinstance(source, ResultRef) else None
+        commands.append(PlannedCommand(move, target, target_role=role))
+        return len(commands) - 1
 
     def _emit_copies(
         self,
@@ -1122,7 +1191,7 @@ class _PlanContext:
 
 
 def _component_presentation(
-    commands: list[PlannedCommand], roots: list[int], owner: ComponentIR
+    commands: list[PlannedCommand], roots: list[ResultKey], owner: ComponentIR
 ) -> None:
     """Resolve explicit inherited annotations before applying owner defaults."""
     explicit: list[tuple[MaterialIR | None, str | None]] = []
@@ -1193,7 +1262,7 @@ def _valid_final_sheet_root(root: ShapeIR) -> bool:
     return valid_sheet_history(current)
 
 
-def _validate_sheet_plan(commands: list[PlannedCommand], roots: list[int]) -> None:
+def _validate_sheet_plan(commands: list[PlannedCommand], roots: list[ResultKey]) -> None:
     """Mark each exact sheet chain and retain its receiver after final placement."""
     live: set[int] = set()
     placed: set[int] = set()
@@ -1264,7 +1333,7 @@ def _validate_sheet_plan(commands: list[PlannedCommand], roots: list[int]) -> No
 
 def _bind_projection_sources(
     commands: list[PlannedCommand],
-    roots: list[int],
+    roots: list[ResultKey],
     objects: tuple[object, ...],
     owner: ComponentIR | None,
 ) -> None:
@@ -1309,9 +1378,10 @@ def _bind_projection_sources(
                 for obj, root in zip(objects, roots, strict=True)
                 if obj is projection.source
             ]
-            if len(matches) != 1 or matches[0] >= index:
+            source_index = matches[0] if len(matches) == 1 else None
+            if not isinstance(source_index, int) or source_index >= index:
                 raise _copy_error("Projection requires an exact earlier source root.")
-            source = commands[matches[0]]
+            source = commands[source_index]
             if (
                 source.extrusion is None
                 or source.extrusion.sketch is not projection.sketch
@@ -1319,7 +1389,7 @@ def _bind_projection_sources(
                 or source.tool is not None
             ):
                 raise _copy_error("Projection source is not an exact direct extrusion.")
-            sources.append(matches[0])
+            sources.append(source_index)
         commands[index] = replace(step, projection_sources=tuple(sources))
 
 
@@ -1349,12 +1419,17 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
     return False
 
 
-def _available(index: int, commands: list[PlannedCommand]) -> bool:
+def _available(key: ResultKey, commands: list[PlannedCommand]) -> bool:
+    index = key.producer if isinstance(key, ResultRef) else key
     return not any(
         step.tool == index
         or index in step.fixed_targets
         or (
             step.target == index
+            and (
+                not isinstance(key, ResultRef)
+                or step.target_role in (None, key.role)
+            )
             and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
         )
         for step in commands[index + 1 :]
