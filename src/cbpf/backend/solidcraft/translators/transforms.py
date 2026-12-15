@@ -58,7 +58,9 @@ def plan_transform(
             if any(
                 isinstance(value, str) and len(value) > 4096 for value in native_pivot
             ):
-                raise planning_error("Rotation origin expression exceeds 4096 characters.")
+                raise planning_error(
+                    "Rotation origin expression exceeds 4096 characters."
+                )
             result = source
             axes = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
             for axis, angle in zip(axes, geometry.angles, strict=True):
