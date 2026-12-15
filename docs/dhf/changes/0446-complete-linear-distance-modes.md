@@ -7,6 +7,14 @@ end in the solid and sketch Rectangular Pattern tools:
 docs/feature-patterns.md, docs/sketch-patterns.md and
 docs/book/command-guides/solid.pattern.rectangular.md.
 
+## Classification
+
+Functional parity, not a new architecture milestone. The maintainer's
+15:30 UTC clarification prioritizes consistent object semantics and code
+quality over feature catalogue completeness. Complete this approved bounded
+candidate; further distance modes are not an automatic priority. Reuse
+existing audit obligations, without starting another architecture program.
+
 ## Objective and public contract
 
 Expose the two remaining one-direction distance choices using the existing

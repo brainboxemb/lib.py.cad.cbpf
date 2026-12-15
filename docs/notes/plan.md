@@ -5,7 +5,36 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active priority — numbered architecture milestones (maintainer direction 2026-12-14)
+## Active priority — object-model consistency (maintainer clarification 2026-12-15 15:30 UTC)
+
+The primary objective is consistent object-oriented code and operation
+composition, not completion of the SolidCraft UI feature catalogue.
+Direct mapping to an existing SolidCraft UI capability is a boundary
+for new public functionality, not a scheduling priority by itself.
+Apply the existing architecture audits and P3 exit findings; do not
+start another architecture program or repeat the audit.
+
+Before proposing another numbered step, classify it explicitly:
+architecture correction (name the actual duplicated rule, inconsistent
+ownership or arbitrary asymmetry), representative architecture witness
+(name the shared contract it proves), or functional coverage (defer
+unless it has a concrete present dependency or the maintainer prioritizes
+it). State why it belongs now rather than in advanced follow-up work.
+Use equivalent operations on Shape, component definitions and occurrences,
+and sketch or applied features where meaningful. Share operation semantics
+and result/ownership infrastructure instead of per-type exception ladders.
+Distinct material and occurrence semantics and measured backend limits
+remain explicit; symmetry does not mean pretending unlike objects are
+interchangeable. Do not equate test count or UI option count with progress
+on the architecture.
+
+S177 is already approved and implemented as a functional coverage
+candidate; complete bounded qualification without enlarging its scope.
+Before assigning another P4 step, reconcile the remaining items with
+the existing roadmap and report the architecture relevance and deferral
+tradeoff. Preserve P3 acceptance and P4–P6 records.
+
+## Numbered milestone history (maintainer direction 2026-12-14)
 
 The maintainer approved the numbered milestone sequence at 12:53 UTC.
 The general architecture program (#947 / #948) remains the modeling
@@ -32,7 +61,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
 | S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
 | S177 | P4 — Complete linear distance modes | Approved UI mapping; candidate qualification pending |
-| Later | P4 — Two-direction distances and extrusion extents | Retain approved package order; concrete contracts require review |
+| Later | P4 — Two-direction distances and extrusion extents | Functional coverage candidates; justify priority against object-model consistency before allocation |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
