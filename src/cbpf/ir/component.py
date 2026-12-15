@@ -16,7 +16,7 @@ from cbpf.ir.operations.history import (
 )
 from cbpf.ir.pattern_quantities import pattern_count, pattern_scalar
 from cbpf.ir.presentation import MaterialIR, rgb_color
-from cbpf.ir.scalar import ScalarIR, scalar_value
+from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyMoveIR,
     JointCutIR,
