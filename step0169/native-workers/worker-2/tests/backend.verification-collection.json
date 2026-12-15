@@ -1,0 +1,1081 @@
+{
+  "schema": 1,
+  "step": "step0169",
+  "source_sha": "8556c275337623451bcb16a6d3329a34597fc6cd",
+  "native_scope": "primary",
+  "nodes": [
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_saved_geometry[1]",
+      "id": "TEST-DRAFT-GEOMETRY",
+      "verifies": [
+        "VER-DRAFT-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_saved_geometry[-1]",
+      "id": "TEST-DRAFT-GEOMETRY",
+      "verifies": [
+        "VER-DRAFT-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_refuses_absent_cardinal_face",
+      "id": "TEST-DRAFT-ABSENT-FACE",
+      "verifies": [
+        "VER-DRAFT-AMBIGUOUS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull[XY-position0-faces0]",
+      "id": "TEST-DRAFT-STANDARD-PLANES",
+      "verifies": [
+        "VER-DRAFT-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull[XZ-position1-faces1]",
+      "id": "TEST-DRAFT-STANDARD-PLANES",
+      "verifies": [
+        "VER-DRAFT-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull[YZ-position2-faces2]",
+      "id": "TEST-DRAFT-STANDARD-PLANES",
+      "verifies": [
+        "VER-DRAFT-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_named_negative_profile",
+      "id": "TEST-DRAFT-PROFILE-GEOMETRY",
+      "verifies": [
+        "VER-DRAFT-PROFILE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_named_and_cardinal_draft[False]",
+      "id": "TEST-DRAFT-PROFILE-MIXED",
+      "verifies": [
+        "VER-DRAFT-PROFILE-MIXED"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_named_and_cardinal_draft[True]",
+      "id": "TEST-DRAFT-PROFILE-MIXED",
+      "verifies": [
+        "VER-DRAFT-PROFILE-MIXED"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_four_named_key_faces",
+      "id": "TEST-DRAFT-KEY-FOUR-FACES",
+      "verifies": [
+        "VER-DRAFT-PROFILE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_drafted_tool_repeat.py::test_drafted_join_repeat[1]",
+      "id": "TEST-DRAFT-JOIN-REPEAT",
+      "verifies": [
+        "VER-DRAFT-REPEAT-JOIN-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_drafted_tool_repeat.py::test_drafted_join_repeat[3]",
+      "id": "TEST-DRAFT-JOIN-REPEAT",
+      "verifies": [
+        "VER-DRAFT-REPEAT-JOIN-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_drafted_tool_repeat.py::test_drafted_cut_row_mirror[1]",
+      "id": "TEST-DRAFT-CUT-ROW-MIRROR",
+      "verifies": [
+        "VER-DRAFT-REPEAT-MIRROR-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_drafted_tool_repeat.py::test_drafted_cut_row_mirror[3]",
+      "id": "TEST-DRAFT-CUT-ROW-MIRROR",
+      "verifies": [
+        "VER-DRAFT-REPEAT-MIRROR-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_exploded_views",
+      "id": "TEST-EXPLODED-SC-NATIVE",
+      "verifies": [
+        "VER-EXPLODED-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_exploded_view.py::test_native_nested_exploded_view",
+      "id": "TEST-EXPLODED-SC-NESTED",
+      "verifies": [
+        "VER-EXPLODED-SC-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_modifier_pattern_saved_edits[chamfer]",
+      "id": "TEST-SOLPAT-MODIFIER-EDIT",
+      "verifies": [
+        "VER-SOLPAT-MODIFIER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_modifier_pattern_saved_edits[fillet]",
+      "id": "TEST-SOLPAT-MODIFIER-EDIT",
+      "verifies": [
+        "VER-SOLPAT-MODIFIER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_grouped_pattern_saved_edits[chamfer]",
+      "id": "TEST-SOLPAT-GROUP-RECTANGULAR",
+      "verifies": [
+        "VER-SOLPAT-GROUP-RECTANGULAR"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_grouped_pattern_saved_edits[fillet]",
+      "id": "TEST-SOLPAT-GROUP-RECTANGULAR",
+      "verifies": [
+        "VER-SOLPAT-GROUP-RECTANGULAR"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_direct_feature_mirror[chamfer]",
+      "id": "TEST-FMIRROR-GEOMETRY",
+      "verifies": [
+        "VER-FMIRROR-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_direct_feature_mirror[fillet]",
+      "id": "TEST-FMIRROR-GEOMETRY",
+      "verifies": [
+        "VER-FMIRROR-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[mirror-copies]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[mirror-seed]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[linear]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[rectangular]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[circular]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[path]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[mirror-mirror]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[pattern-mirror]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[complete]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_recursive_feature_group[suppressed]",
+      "id": "TEST-SOLPAT-RECURSIVE-GEOMETRY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_empty_repeat_preserves_seed[mirror-False]",
+      "id": "TEST-SOLPAT-RECURSIVE-EMPTY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-EMPTY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_empty_repeat_preserves_seed[mirror-True]",
+      "id": "TEST-SOLPAT-RECURSIVE-EMPTY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-EMPTY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_empty_repeat_preserves_seed[pattern-False]",
+      "id": "TEST-SOLPAT-RECURSIVE-EMPTY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-EMPTY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_feature_pattern.py::test_adapter_empty_repeat_preserves_seed[pattern-True]",
+      "id": "TEST-SOLPAT-RECURSIVE-EMPTY",
+      "verifies": [
+        "VER-SOLPAT-RECURSIVE-EMPTY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool[join-grid-1]",
+      "id": "TEST-SHAPE-PATTERN-TOOL-GEOMETRY",
+      "verifies": [
+        "VER-SHAPE-PATTERN-TOOL-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool[join-grid-3]",
+      "id": "TEST-SHAPE-PATTERN-TOOL-GEOMETRY",
+      "verifies": [
+        "VER-SHAPE-PATTERN-TOOL-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool[cut-grid-1]",
+      "id": "TEST-SHAPE-PATTERN-TOOL-GEOMETRY",
+      "verifies": [
+        "VER-SHAPE-PATTERN-TOOL-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool[cut-grid-3]",
+      "id": "TEST-SHAPE-PATTERN-TOOL-GEOMETRY",
+      "verifies": [
+        "VER-SHAPE-PATTERN-TOOL-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool[join-overlap-3]",
+      "id": "TEST-SHAPE-PATTERN-TOOL-GEOMETRY",
+      "verifies": [
+        "VER-SHAPE-PATTERN-TOOL-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool[cut-overlap-3]",
+      "id": "TEST-SHAPE-PATTERN-TOOL-GEOMETRY",
+      "verifies": [
+        "VER-SHAPE-PATTERN-TOOL-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool[cut-outside-1]",
+      "id": "TEST-SHAPE-PATTERN-TOOL-GEOMETRY",
+      "verifies": [
+        "VER-SHAPE-PATTERN-TOOL-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_ordinary_pattern_tool.py::test_ordinary_pattern_tool[cut-outside-3]",
+      "id": "TEST-SHAPE-PATTERN-TOOL-GEOMETRY",
+      "verifies": [
+        "VER-SHAPE-PATTERN-TOOL-GEOMETRY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[False-flats-6-both]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[False-flats-4-x]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[False-flats-8-y]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[False-corners-6-both]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[False-corners-4-x]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[False-corners-8-y]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[True-flats-6-both]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[True-flats-4-x]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[True-flats-8-y]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[True-corners-6-both]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[True-corners-4-x]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_polygon_edits.py::test_polygon_center_after_reopen[True-corners-8-y]",
+      "id": "TEST-SC-POLYGON-CENTER-EDIT",
+      "verifies": [
+        "VER-SC-POLYGON-CENTER-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_scale_composition.py::test_scale_then_move_rotate_replay[False-True]",
+      "id": "TEST-SCALE-COMPOSITION-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_scale_composition.py::test_scale_then_move_rotate_replay[False-False]",
+      "id": "TEST-SCALE-COMPOSITION-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_scale_composition.py::test_scale_then_move_rotate_replay[True-True]",
+      "id": "TEST-SCALE-COMPOSITION-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_scale_composition.py::test_scale_then_move_rotate_replay[True-False]",
+      "id": "TEST-SCALE-COMPOSITION-REPLAY",
+      "verifies": [
+        "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_scale_composition.py::test_rotate_before_scale_preserves_affine_geometry[True]",
+      "id": "TEST-SCALE-ROTATE-FIRST",
+      "verifies": [
+        "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_scale_composition.py::test_rotate_before_scale_preserves_affine_geometry[False]",
+      "id": "TEST-SCALE-ROTATE-FIRST",
+      "verifies": [
+        "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_scale_composition.py::test_scale_transform_chain_shared_definition",
+      "id": "TEST-SCALE-COMPOSITION-LINKED",
+      "verifies": [
+        "VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit[center0-radius]",
+      "id": "TEST-SKDIM-CIRCLE-EDIT",
+      "verifies": [
+        "VER-SKDIM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit[center0-diameter]",
+      "id": "TEST-SKDIM-CIRCLE-EDIT",
+      "verifies": [
+        "VER-SKDIM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit[center1-radius]",
+      "id": "TEST-SKDIM-CIRCLE-EDIT",
+      "verifies": [
+        "VER-SKDIM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_circle_driving_size_and_solid_edit[center1-diameter]",
+      "id": "TEST-SKDIM-CIRCLE-EDIT",
+      "verifies": [
+        "VER-SKDIM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_line_length_and_heading_edits[start0]",
+      "id": "TEST-SKDIM-LINE-EDIT",
+      "verifies": [
+        "VER-SKDIM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_line_length_and_heading_edits[start1]",
+      "id": "TEST-SKDIM-LINE-EDIT",
+      "verifies": [
+        "VER-SKDIM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_arc_chord_edits[1]",
+      "id": "TEST-SKDIM-ARC-EDIT",
+      "verifies": [
+        "VER-SKDIM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_arc_chord_edits[-1]",
+      "id": "TEST-SKDIM-ARC-EDIT",
+      "verifies": [
+        "VER-SKDIM-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_line_relations",
+      "id": "TEST-SKREL-LINES",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_circles",
+      "id": "TEST-SKREL-ROUND",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_point_alignment[horizontal]",
+      "id": "TEST-SKREL-POINT-ALIGNMENT",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_point_alignment[vertical]",
+      "id": "TEST-SKREL-POINT-ALIGNMENT",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_lines",
+      "id": "TEST-SKREL-EQUAL-LINES",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_arc_center_alignment",
+      "id": "TEST-SKREL-ARC-CENTER",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_rectangle_extrusion",
+      "id": "TEST-SKREL-RECTANGLE",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_coincident_centers",
+      "id": "TEST-SKREL-COINCIDENT-CENTERS",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_only_chain",
+      "id": "TEST-SKREL-GEOMETRIC-ONLY",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_geometric_equal_conflicting_radii_refused",
+      "id": "TEST-SKREL-CONFLICT",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_unqualified_point_merge_refused",
+      "id": "TEST-SKREL-POINT-MERGE-REFUSED",
+      "verifies": [
+        "VER-SKREL-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_driving_point_coordinates",
+      "id": "TEST-SKCOORD-LINE",
+      "verifies": [
+        "VER-SKCOORD-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_crown_revolve",
+      "id": "TEST-SKCOORD-CROWN",
+      "verifies": [
+        "VER-SKCOORD-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_impossible_crown_is_refused",
+      "id": "TEST-SKCOORD-CROWN-IMPOSSIBLE",
+      "verifies": [
+        "VER-SKCOORD-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_connected_line_arc_tangents",
+      "id": "TEST-SKARC-LINE-TANGENT",
+      "verifies": [
+        "VER-SKARC-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_connected_opposite_curvature_arcs",
+      "id": "TEST-SKARC-ARC-TANGENT",
+      "verifies": [
+        "VER-SKARC-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_circle_preserves_separate_centers",
+      "id": "TEST-SKARC-POINT-ON-CIRCLE",
+      "verifies": [
+        "VER-SKARC-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_moving_line",
+      "id": "TEST-SKARC-POINT-ON-LINE",
+      "verifies": [
+        "VER-SKARC-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_point_on_moving_arc",
+      "id": "TEST-SKARC-POINT-ON-ARC",
+      "verifies": [
+        "VER-SKARC-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_open_tangent_arc_edits[1]",
+      "id": "TEST-SKPATH-OPEN-EDIT",
+      "verifies": [
+        "VER-SKPATH-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_open_tangent_arc_edits[-1]",
+      "id": "TEST-SKPATH-OPEN-EDIT",
+      "verifies": [
+        "VER-SKPATH-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_major_roll_contour",
+      "id": "TEST-SKPATH-MAJOR-ROLL",
+      "verifies": [
+        "VER-SKPATH-SHEET"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_associative_projection_edits[circle]",
+      "id": "TEST-SKPROJ-EDIT",
+      "verifies": [
+        "VER-SKPROJ-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_associative_projection_edits[line]",
+      "id": "TEST-SKPROJ-EDIT",
+      "verifies": [
+        "VER-SKPROJ-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_construction_projection_without_relation",
+      "id": "TEST-SKPROJ-CONSTRUCTION",
+      "verifies": [
+        "VER-SKPROJ-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_two_projected_members_drive_one_center",
+      "id": "TEST-SKPROJ-MULTIPLE-LINKS",
+      "verifies": [
+        "VER-SKPROJ-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_adapter_sketch_dimensions.py::test_related_extrusion_and_revolve_keep_independent_roots",
+      "id": "TEST-SKCOORD-INDEPENDENT-ROOTS",
+      "verifies": [
+        "VER-SKCOORD-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/backend/solidcraft/test_construction_plane_native.py::test_native_rotated_positioned_sketch",
+      "id": "TEST-SC-FRAME-SAVED-EDIT",
+      "verifies": [
+        "VER-SC-FRAME-SAVED-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_component_instances_native.py::test_fresh_mirrored_instances_and_variants",
+      "id": "TEST-OCCURRENCE-INSTANCE-NATIVE",
+      "verifies": [
+        "VER-OCCURRENCE-INSTANCE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_component_instances_native.py::test_fresh_instances_after_editable_pose_and_atomic_edits",
+      "id": "TEST-OCCURRENCE-INSTANCE-EDITABLE",
+      "verifies": [
+        "VER-OCCURRENCE-INSTANCE-EDITABLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_detached_multi_profile_cut_native.py::test_detached_multi_profile_cut_saved_edit",
+      "id": "TEST-EXTRUDE-DETACHED-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-DETACHED-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_positive-96000-minimum0-maximum0]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_negative-96000-minimum1-maximum1]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_symmetric-96000-minimum2-maximum2]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_interval-96000-minimum3-maximum3]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_xz-96000-minimum4-maximum4]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_tube-1130.9733552923256-minimum5-maximum5]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_cut-83433.62938564083-minimum6-maximum6]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_union-96000-minimum7-maximum7]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_intersection-12566.370614359172-minimum8-maximum8]",
+      "id": "TEST-EXTRUDE-NATIVE",
+      "verifies": [
+        "VER-EXTRUDE-NATIVE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[single-I-YZ-1-1-0]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[counter-O-XY--1-1-1]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[dot-i-XZ-1-2-0]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[space-I O-XY-1-2-1]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[word-HELLO-XY-1-5-1]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering[multiple_counters-ABP-XY-1-3-4]",
+      "id": "TEST-EXTRUDE-TEXT",
+      "verifies": [
+        "VER-EXTRUDE-TEXT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_documented_independent_text",
+      "id": "TEST-EXTRUDE-TEXT-EXAMPLE",
+      "verifies": [
+        "VER-EXTRUDE-TEXT-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_extrude_native.py::test_independent_lettering_owners",
+      "id": "TEST-EXTRUDE-TEXT-OWNERS",
+      "verifies": [
+        "VER-EXTRUDE-TEXT-OWNERS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_authoring_replay[False]",
+      "id": "TEST-JOINT-CUT-PUBLIC",
+      "verifies": [
+        "VER-SHAPE-JOINT-CUT-AUTHORING"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_authoring_replay[True]",
+      "id": "TEST-JOINT-CUT-PUBLIC",
+      "verifies": [
+        "VER-SHAPE-JOINT-CUT-AUTHORING"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_joint_cut_authoring_probe.py::test_joint_cut_documented_example",
+      "id": "TEST-JOINT-CUT-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-JOINT-CUT-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_loft_native.py::test_loft_documented_example",
+      "id": "TEST-SC-LOFT-EXAMPLE",
+      "verifies": [
+        "VER-SC-LOFT-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_loft_native.py::test_loft_saved_height_and_radius",
+      "id": "TEST-SC-LOFT-SAVED-EDIT",
+      "verifies": [
+        "VER-SC-LOFT-SAVED-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_drafted_tool_repeat.py::test_public_drafted_tool_repeat[socket]",
+      "id": "TEST-DRAFT-REPEAT-PUBLIC",
+      "verifies": [
+        "VER-DRAFT-REPEAT-PUBLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_drafted_tool_repeat.py::test_public_drafted_tool_repeat[key]",
+      "id": "TEST-DRAFT-REPEAT-PUBLIC",
+      "verifies": [
+        "VER-DRAFT-REPEAT-PUBLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_occurrence_pattern.py::test_public_component_row_example",
+      "id": "TEST-OCCURRENCE-PATTERN-PUBLIC",
+      "verifies": [
+        "VER-OCCURRENCE-PATTERN-PUBLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_scale.py::test_scale_documented_example",
+      "id": "TEST-SCALE-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-SCALE-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_scale.py::test_public_scale_composition_example",
+      "id": "TEST-SCALE-COMPOSITION-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-SCALE-COMPOSITION-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_scale.py::test_public_primitive_scale_example",
+      "id": "TEST-PRIMITIVE-SCALE-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-PRIMITIVE-SCALE-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_scale.py::test_public_associative_scale_example",
+      "id": "TEST-ASSOCIATIVE-SCALE-EXAMPLE",
+      "verifies": [
+        "VER-SHAPE-ASSOCIATIVE-SCALE-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_successive_symbolic_cylinder_patterns",
+      "id": "TEST-SHAPE-SYMBOLIC-CYLINDER-PUBLIC",
+      "verifies": [
+        "VER-SHAPE-SYMBOLIC-CYLINDER-PUBLIC"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_busprint_base_symbolic_spacers",
+      "id": "TEST-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT",
+      "verifies": [
+        "VER-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_public_symbolic_cylinder_repeat.py::test_busprint_base_ordinary_symbolic_spacers",
+      "id": "TEST-SHAPE-SYMBOLIC-PATTERN-BUSPRINT",
+      "verifies": [
+        "VER-SHAPE-SYMBOLIC-PATTERN-BUSPRINT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[linear]",
+      "id": "TEST-SOLPAT-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SOLPAT-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[rectangular]",
+      "id": "TEST-SOLPAT-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SOLPAT-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[circular]",
+      "id": "TEST-SOLPAT-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SOLPAT-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[feature]",
+      "id": "TEST-SOLPAT-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SOLPAT-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shape_patterns_native.py::test_shape_pattern[path]",
+      "id": "TEST-SOLPAT-NATIVE-EXAMPLES",
+      "verifies": [
+        "VER-SOLPAT-NATIVE-EXAMPLES"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shape_patterns_native.py::test_feature_mirror_example",
+      "id": "TEST-FMIRROR-PUBLIC-EXAMPLE",
+      "verifies": [
+        "VER-FMIRROR-PUBLIC-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shape_patterns_native.py::test_partial_circular_body_phase",
+      "id": "TEST-SOLPAT-CIRCULAR-PHASE",
+      "verifies": [
+        "VER-SOLPAT-CIRCULAR-PHASE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shape_patterns_native.py::test_asymmetric_path_orientation",
+      "id": "TEST-SOLPAT-PATH-ORIENTATION",
+      "verifies": [
+        "VER-SOLPAT-PATH-ORIENTATION"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_sheet_blank_saved_edit",
+      "id": "TEST-SC-SHEET-BLANK-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-BLANK-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_sheet_contour_saved_edit",
+      "id": "TEST-SC-SHEET-CONTOUR-EDIT",
+      "verifies": [
+        "VER-SC-SHEET-CONTOUR-EDIT"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_blank]",
+      "id": "TEST-SC-SHEET-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_sheet_metal_native.py::test_documented_sheet_example[sheet_contour]",
+      "id": "TEST-SC-SHEET-EXAMPLE",
+      "verifies": [
+        "VER-SC-SHEET-EXAMPLE"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_outer_rim_edge",
+      "id": "TEST-SHELL-NATIVE-RIM",
+      "verifies": [
+        "VER-SHELL-NATIVE-RIM"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[False]",
+      "id": "TEST-SHELL-NATIVE-FACE-ATTACHMENT",
+      "verifies": [
+        "VER-SHELL-NATIVE-FACE-SELECT",
+        "VER-SHELL-NATIVE-ATTACHED-CUTS"
+      ]
+    },
+    {
+      "nodeid": "tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment[True]",
+      "id": "TEST-SHELL-NATIVE-FACE-ATTACHMENT",
+      "verifies": [
+        "VER-SHELL-NATIVE-FACE-SELECT",
+        "VER-SHELL-NATIVE-ATTACHED-CUTS"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_contour_transformations_native.py::test_documented_independent_rounded_contours",
+      "id": "TEST-SC-CMIRROR-REOPEN",
+      "verifies": [
+        "VER-SC-CMIRROR-REOPEN"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies[independent_bodies-40]",
+      "id": "TEST-SHAPE-INDEPENDENT",
+      "verifies": [
+        "VER-SHAPE-INDEPENDENT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_independent_bodies.py::test_independent_native_bodies[overlapping_bodies-0]",
+      "id": "TEST-SHAPE-INDEPENDENT",
+      "verifies": [
+        "VER-SHAPE-INDEPENDENT"
+      ]
+    },
+    {
+      "nodeid": "tests/native_legacy/test_independent_bodies.py::test_split_cut",
+      "id": "TEST-SHAPE-SPLIT-CUT",
+      "verifies": [
+        "VER-SHAPE-SPLIT-CUT"
+      ]
+    }
+  ]
+}
