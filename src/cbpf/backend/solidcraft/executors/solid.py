@@ -48,6 +48,7 @@ from cbpf.backend.solidcraft.results import (
     feature_identity,
     has_direct_pattern_feature_result,
     observe_fixed_owner,
+    requires_owner_observation,
     split_retention_members,
     split_role_members,
     validate_split_retention,
@@ -339,11 +340,7 @@ class SolidExecutor:
             fixed_owner_before = None
             fixed_owner_after = None
             retained_move = isinstance(command, MoveCommand) and command.retained_split
-            if (
-                step.fixed_targets
-                or isinstance(command, (SplitCommand, ScaleCommand))
-                or retained_move
-            ):
+            if requires_owner_observation(command):
                 fixed_owner_before = observe_fixed_owner(
                     native_payload(
                         session.call(
