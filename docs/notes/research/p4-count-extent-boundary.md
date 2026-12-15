@@ -106,3 +106,19 @@ promise should be inferred. Retain the existing body/curve source
 owners and effect validation. A nonuniform row must not be interpreted
 by GridBinding as a uniform grid; review actual selection demands
 before widening that contract.
+
+## Independent extrusion extent preparation
+
+The pinned SolidCraft 0.61.0 schema exposes distance and distance2 as
+length expressions, direction as the primary side, and through_all plus
+through_all2 independently. Existing CBPF finite intervals are literal
+and its through-all scope is an attached cut. No new public contract is
+approved in this branch.
+
+Two bounded probes exercise independently symbolic finite sides on a
+new body and one unbounded side plus a finite opposite side on an
+explicit target. Both directions, independent parameter edits, exact
+bounds/volume and stable feature identity are checked across saved
+reopening. The mixed cut includes distinct witnesses above and below
+the target along the drilling axis. This establishes only the measured
+fixed-target scope, not dynamic participant selection or To Next.
