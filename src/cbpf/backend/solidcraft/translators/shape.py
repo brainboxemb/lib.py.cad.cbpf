@@ -1262,7 +1262,9 @@ def _valid_final_sheet_root(root: ShapeIR) -> bool:
     return valid_sheet_history(current)
 
 
-def _validate_sheet_plan(commands: list[PlannedCommand], roots: list[ResultKey]) -> None:
+def _validate_sheet_plan(
+    commands: list[PlannedCommand], roots: list[ResultKey]
+) -> None:
     """Mark each exact sheet chain and retain its receiver after final placement."""
     live: set[int] = set()
     placed: set[int] = set()
@@ -1426,10 +1428,7 @@ def _available(key: ResultKey, commands: list[PlannedCommand]) -> bool:
         or index in step.fixed_targets
         or (
             step.target == index
-            and (
-                not isinstance(key, ResultRef)
-                or step.target_role in (None, key.role)
-            )
+            and (not isinstance(key, ResultRef) or step.target_role in (None, key.role))
             and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
         )
         for step in commands[index + 1 :]

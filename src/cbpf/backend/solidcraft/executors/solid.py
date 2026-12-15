@@ -140,9 +140,7 @@ class SolidExecutor:
             else:
                 if step.target_role is not None:
                     assert step.target is not None
-                    target = execution.operand(
-                        ResultRef(step.target, step.target_role)
-                    )
+                    target = execution.operand(ResultRef(step.target, step.target_role))
                 else:
                     target = execution.operand(step.target)
                 tool = execution.operand(step.tool)

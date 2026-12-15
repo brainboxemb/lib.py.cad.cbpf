@@ -539,3 +539,10 @@ verifications:
     method: Compile equivalent file and memory source and reject incomplete selection.
     criteria:
       - Preserve deterministic shared producer identity, independent side moves and parameter units.
+  - id: VER-SC-SHAPE-SPLIT-ROLES-PLAN
+    verifies: [BKS-SC-SHAPE-SPLIT-ROLES]
+    owner: unit.backend
+    method: Plan exact producer roles and ordered Move without issuing CAD commands.
+    criteria:
+      - One split per producer; correct target roles and final roots, with no arbitrary body selection.
+      - Reject malformed role transitions and unsupported source families.

@@ -2,7 +2,8 @@
 
 import pytest
 
-from cbpf import Forge, ForgeError
+from cbpf.forge import Forge
+from cbpf.shared.diagnostics import ForgeError
 
 SOURCE = """from cbpf import Box, Parameter, Plane
 
