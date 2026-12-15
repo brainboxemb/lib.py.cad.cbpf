@@ -352,3 +352,83 @@ side membership or a public API. The prototype deliberately excludes
 empty roles until their logical lifetime is defined. The next numbered
 implementation must not start before S171 permanent acceptance and
 archive. Keep the existing concave counterexample and backend gaps.
+
+
+### Additional measured ownership and identity controls
+
+The producer/role ledger prototype #1080 at 7bc1a4f0 passed static
+checks, all seven architecture checks and 2,221 unit tests in
+49509969336. Existing ordinary-index tests remain in the suite.
+The four new controls exercise one producer with disjoint roles,
+independent role transfer and sibling preservation, multi-member
+role-set accounting, and rejection of malformed or overlapping role
+records without changing existing live results. The owner-local
+reference is scoped to its execution ledger, not globally unique.
+The planner must reject foreign-owner references before lowering.
+Do not merge this research branch as a product change.
+
+The direct-command oriented replay #1074 at 47c5610c passed all
+sixteen cases in 49510060445, including initially zero parameterized
+Move on each retained side. SolidCraft still reports a distinct
+managed Move feature and exactly the retained changed-body identity
+when the initial evaluated translation is zero. Subsequent nonzero
+edits, invalid partition recovery, independent material bounds and
+saved reopening pass. This supports the strict S171 response contract
+without weakening changed-body checks for an initially zero expression.
+
+### Bounded public side-access design questions
+
+The approved target names are parts.positive and parts.negative.
+A future first implementation should be bounded to Keep.BOTH on the
+existing stable Box/Move family, with one Split producer and two
+explicit disjoint roles. The direct cut cases are capability evidence,
+not a reason to admit all Boolean/modifier consumers in the initial
+side-access step. Qualify relative Move and independent sibling
+preservation first, then extend only supported compositions.
+
+One possible authoring sequence is to cache two immutable role views
+on the complete partition without registering independent geometry
+on read. The first consuming operation would atomically replace the
+aggregate root with both role roots, then consume the chosen one
+using the current authoring scope. A subsequent read of the other
+view would resolve the same object; reuse of the consumed view would
+be rejected. Do not give the partition a mutable geometry snapshot
+or silently create a fresh split from the original stock. Evaluate
+this approach against direct IR construction, configuration and
+feature capture before implementation. An alternative eager role
+registration requires a canonical untouched aggregate representation
+to preserve the existing no-selection contract.
+
+For neutral validation, separate the material-use count for each
+role from traversal of the shared producer. Visit the actual producer
+and its exclusive stock once, require distinct role references in the
+same owner, forbid a simultaneous aggregate root, and require complete
+material accounting across the final owner roots. Do not broaden the
+existing generic duplicate-source permission. The SolidCraft translator
+must likewise realize the partition once per owner, carry exact
+producer/role operands instead of adding a dummy CAD operation per
+selector, and check availability and final roots per role. Existing
+copy-dependency scheduling, named-feature history and component
+execution must remain separate from this material-role identity.
+
+For inspection serialization, a deterministic first-use producer
+reference is preferable to a runtime object ID, a CAD body label or
+structural-equality deduplication. Review an optional owner-local
+partition declaration table (or an equivalent explicit shared DAG
+encoding) that appears only with authored side references. Existing
+non-side models retain their exact serialization. Two independently
+authored but geometrically identical producers must remain distinct.
+A bounded Move-only serializer may reuse existing recursive Shape
+payloads while making their shared producer identity explicit; do not
+introduce a broad new generic serialization framework merely to
+support this first case. Round-trip/source equivalence and exact
+producer count need proof before selecting an encoding.
+
+The compiler's existing implicit root path is a suitable first
+boundary to account for both independent final sides. The behavior of
+an explicit model variable that selects only one role or a consumed
+aggregate is a material contract decision. Recommend explicit refusal
+for incomplete/stale role selection until a separately approved way
+to request a single side exists; Keep.POSITIVE/NEGATIVE already
+provides explicit removal intent. This avoids silently discarding
+the sibling. No public side-access contract has yet been implemented.
