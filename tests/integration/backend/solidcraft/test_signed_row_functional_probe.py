@@ -267,3 +267,174 @@ def test_signed_row_saved_replay(
             query(backend, "doc.open", {"path": str(path)})
             assert verify(backend, xs, y2) == current
             previous = current
+
+
+@pytest.mark.parametrize("kind", ["applied", "sketch"])
+@pytest.mark.parametrize("layout", ["right", "center_reversed", "grid"])
+def test_signed_omission_replay(kind, layout, native_case, native_session, native_query):
+    """Distinguish physical initial selection from persistent logical omission.
+
+    Given: Negative pitch and an omitted generated logical slot.
+    When: Reverse the pitch, reopen, shrink the grid, and restore its size.
+    Then: The same logical slot remains omitted, not the initial physical index.
+    """
+    output, command = native_case(f"signed_omission_{kind}_{layout}")
+    path = output / "model.sc"
+    query = native_query
+    grid = layout == "grid"
+    centered = layout == "center_reversed"
+    omitted_slot = (2, 1 if grid else 0)
+    stages = [
+        (None, None, [0, -15, -30, -45]),
+        ("pitch_mm", 15, [0, 15, 30, 45]),
+        ("count_n", 2, [0, 15]),
+        ("count_n", 4, [0, 15, 30, 45]),
+        ("pitch_mm", -15, [0, -15, -30, -45]),
+    ]
+    if centered:
+        stages = [
+            (None, None, [0, 15, -15, 30]),
+            ("pitch_mm", 15, [0, -15, 15, -30]),
+            ("count_n", 2, [0, -15]),
+            ("count_n", 4, [0, -15, 15, -30]),
+            ("pitch_mm", -15, [0, 15, -15, 30]),
+        ]
+
+    def positions(xs):
+        return {
+            (i, j): (x, y)
+            for i, x in enumerate(xs)
+            for j, y in enumerate([0, -12] if grid else [0])
+        }
+
+    def circles(backend):
+        return [
+            c
+            for c in query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+            if c["type"] == "circle"
+        ]
+
+    def verify(backend, xs):
+        expected = positions(xs)
+        omitted = expected.pop(omitted_slot, None)
+        if kind == "applied":
+            (plate,) = backend.measure()
+            assert plate.closed and plate.name == "Plate"
+            assert plate.volume_mm3 == pytest.approx(
+                200 * 80 * 8 - len(expected) * 32 * math.pi
+            )
+            faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
+            centers = {
+                tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+                for face in faces
+                if face.get("cylinder")
+                and face["cylinder"]["radius"] == pytest.approx(2)
+            }
+            assert centers == set(expected.values())
+        else:
+            observed = circles(backend)
+            active = {
+                tuple(round(v, 6) for v in c["center_at"][:2])
+                for c in observed
+                if not c.get("construction")
+            }
+            suppressed = {
+                tuple(round(v, 6) for v in c["center_at"][:2])
+                for c in observed
+                if c.get("construction")
+            }
+            assert active == set(expected.values())
+            assert suppressed == ({omitted} if omitted is not None else set())
+            assert len(observed) == len(expected) + (omitted is not None)
+            assert all(c["radius"] == pytest.approx(2) for c in observed)
+            assert any(c["id"] == seed for c in observed if not c.get("construction"))
+
+    with native_session(output, command, role="build") as backend:
+        if kind == "applied":
+            backend.execute(ModelIR((ShapeIR(BoxIR(200, 80, 8), name="Plate"),)))
+            source = query(
+                backend,
+                "solid.cylinder",
+                {
+                    "diameter": 4,
+                    "height": 20,
+                    "base": [0, 0, -10],
+                    "axis": [0, 0, 1],
+                    "operation": "cut",
+                    "targets": ["Plate"],
+                },
+            )["feature"]
+            name = query(backend, "timeline.inspect", {"feature": source})["name"]
+        else:
+            (sketch,) = backend.execute(
+                ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(4),)),))
+            ).created_sketches
+            (curve,) = circles(backend)
+            seed = curve["id"]
+        for key, value, unit in (("count_n", 4, ""), ("pitch_mm", -15, "mm")):
+            query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": value, "unit": unit},
+            )
+        options = {
+            "alignment": "center" if centered else "right",
+            "reversed": centered,
+        }
+        if grid:
+            options.update(count2=2, spacing2=-12, alignment2="right")
+        if kind == "applied":
+            if grid:
+                options["dir2"] = [0, 1, 0]
+            query(
+                backend,
+                "solid.pattern.rectangular",
+                {
+                    **options,
+                    "features": [name],
+                    "count1": "count_n",
+                    "spacing1": "pitch_mm",
+                    "dir1": [1, 0, 0],
+                    "skip": [6 if grid else 3],
+                },
+            )
+        else:
+            query(backend, "sketch.edit", {"sketch": sketch})
+            query(
+                backend,
+                "sketch.pattern.rectangular",
+                {
+                    **options,
+                    "sketch": sketch,
+                    "entities": [seed],
+                    "count": "count_n",
+                    "spacing": "pitch_mm",
+                    "dir": [1, 0],
+                },
+            )
+            point = positions(stages[0][2])[omitted_slot]
+            (target,) = [
+                c["id"]
+                for c in circles(backend)
+                if tuple(round(v, 6) for v in c["center_at"][:2]) == point
+            ]
+            query(
+                backend, "sketch.construction", {"curves": [target], "value": True}
+            )
+            query(backend, "sketch.finish", {})
+        verify(backend, stages[0][2])
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        verify(backend, stages[0][2])
+        for key, value, xs in stages[1:]:
+            edited = query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edited["errors"] == [], (key, edited)
+            verify(backend, xs)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            verify(backend, xs)
