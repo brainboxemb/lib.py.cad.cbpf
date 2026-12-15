@@ -20,7 +20,8 @@ preserve the untouched sibling; subsequent reads refer to the same
 original role and cannot silently regenerate consumed material. Initial
 scope is the existing qualified exclusive Box/relative Move source
 family, complete partition, and ordered relative Move only. The model
-must account for both sides. A single explicit model selection that
+must account for both sides in one contiguous owner-local solid group.
+Cross-group material scheduling is deferred. A single explicit model selection that
 drops a sibling or resurrects the consumed aggregate is refused; use
 the existing Keep modes for explicit removal. Existing complete Split
 with no side selection keeps its exact representation and behavior.

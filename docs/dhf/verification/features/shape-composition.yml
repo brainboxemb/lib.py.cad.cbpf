@@ -546,3 +546,15 @@ verifications:
     criteria:
       - One split per producer; correct target roles and final roots, with no arbitrary body selection.
       - Reject malformed role transitions and unsupported source families.
+  - id: VER-SC-SHAPE-SPLIT-ROLES-REPLAY
+    verifies: [BKS-SC-SHAPE-SPLIT-ROLES]
+    owner: integration.backend.solidcraft
+    method: Measure independent side moves with editable plane, source and distances in root and shared definitions.
+    criteria:
+      - One split per producer; both sides and unrelated material survive with exact oriented geometry and saved feature identities.
+  - id: VER-SHAPE-SPLIT-ROLES-EXAMPLE
+    verifies: [SPEC-SHAPE-SPLIT-ROLES, BKS-SC-SHAPE-SPLIT-ROLES, transformations.split, transformations.move]
+    owner: integration.forge
+    method: Execute the documented independent side moves.
+    criteria:
+      - Two closed 480 mm³ bodies, one partition and two independent moves without removal.

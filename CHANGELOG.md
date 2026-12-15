@@ -49,6 +49,33 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0172] - 2026-12-15
+
+### Public API and behavior
+
+- **Added:** A complete Box partition exposes its oriented sides through
+  `Shape.positive` and `Shape.negative`. Move either side independently
+  with literal distances or editable expressions; the sibling remains.
+  Both side histories refer to one partition feature.
+
+  ```python
+  from cbpf import Box, Plane
+
+  parts = Box(20, 8, 6).split(Plane.YZ)
+  left = parts.negative.move(x=-15)
+  right = parts.positive.move(x=15)
+  ```
+
+  Use implicit model roots to preserve both sides. Reading a side does not
+  consume material. Stale and incomplete selections are refused. Existing
+  complete partitions and explicit Keep modes require no source migration.
+
+### Known limitations
+
+- Independent sides support Box and relative Move history within one
+  contiguous owner-local solid group. Rotation, Boolean operations,
+  Scale, general concave side membership and MitCAD remain unsupported.
+
 ## [Step 0171] - 2026-12-15
 
 ### Public API and behavior

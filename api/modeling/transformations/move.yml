@@ -9,7 +9,7 @@ description: |
 
   **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
 
-  A retained side of an exclusive Box partition may be moved with relative XYZ distances. Keep.BOTH remains terminal; other operations on a retained side are not supported.
+  A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported.
 
   Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions.
 usage:
@@ -52,3 +52,6 @@ examples:
   - name: Move the retained side of a partition
     file: examples/material_split_move/model.py
     expected_file: examples/material_split_move/expected-ir.yml
+  - name: Move both oriented sides independently
+    file: examples/material_split_roles/model.py
+    expected_file: examples/material_split_roles/expected-ir.yml
