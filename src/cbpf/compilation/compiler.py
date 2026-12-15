@@ -24,6 +24,7 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR, parameter_references
 from cbpf.ir.parameter_edits import invalid_edit
 from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.shape import SplitIR, SplitSideIR, split_history
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -213,6 +214,16 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             "model_load",
         )
     intent = model.to_ir()
+    if isinstance(model, Shape) and isinstance(model.to_ir().geometry, SplitIR):
+        for root in roots.values():
+            if isinstance(root, Shape):
+                side = split_history(root.to_ir())
+                if isinstance(side, SplitSideIR) and side.producer is intent:
+                    raise ForgeError(
+                        "INVALID_SPLIT",
+                        "Select current Split roles, not the consumed partition.",
+                        "model_load",
+                    )
     if any(
         isinstance(obj, JointIR) and (obj.parent is intent or obj.child is intent)
         for obj in roots.values()

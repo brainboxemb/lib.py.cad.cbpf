@@ -1,0 +1,132 @@
+"""Check exact oriented Split role planning and response validation."""
+
+import pytest
+
+from cbpf.backend.core.execution import ResultRef
+from cbpf.backend.mitcad.plan import Plan
+from cbpf.backend.solidcraft.commands.move import MoveCommand
+from cbpf.backend.solidcraft.commands.split import SplitCommand
+from cbpf.backend.solidcraft.results import ValidatedTransition, split_role_members
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir import BoxIR, ModelIR, ShapeIR, SphereIR
+from cbpf.ir.shape import SplitIR, SplitSideIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Keep, Plane
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-PLAN", id="TEST-SPLIT-ROLE-PLAN")
+@pytest.mark.parametrize("reverse", [False, True])
+def test_one_split_for_two_independent_moves(reverse):
+    """Given: A complete partition with two independently translated sides.
+    When: Plan the model in either role order.
+    Then: Emit one partition and bind each exact role once.
+    """
+    stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
+    producer = ShapeIR(SplitIR(stock, Plane.YZ))
+    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE)).translated(15, 0, 0)
+    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE)).translated(-15, 0, 0)
+    objects = (negative, positive) if reverse else (positive, negative)
+    model = ModelIR(objects)
+    before = model.to_dict()
+    commands, roots = ShapeTranslator().plan_model(model)
+    assert roots == (2, 3)
+    assert len(commands) == 4
+    split = commands[1]
+    assert isinstance(split.command, SplitCommand)
+    assert split.command.role_outputs and split.command.keep is Keep.BOTH
+    assert split.target == 0
+    assert split.command.bind("Stock", None).to_dict() == {
+        "command": "solid.split_body",
+        "params": {
+            "body": "Stock",
+            "plane": {"normal": [1, 0, 0], "origin": [0, 0, 0]},
+        },
+    }
+    roles = ("negative", "positive") if reverse else ("positive", "negative")
+    for step, role in zip(commands[2:], roles, strict=True):
+        assert isinstance(step.command, MoveCommand) and step.command.retained_split
+        assert step.target == 1 and step.target_role == role
+        assert step.command.bind(role, None).to_dict() == {
+            "command": "solid.move",
+            "params": {
+                "bodies": [role],
+                "translate": [15 if role == "positive" else -15, 0, 0],
+            },
+        }
+    with pytest.raises(ForgeError):
+        Plan.from_model(model)
+    assert model.to_dict() == before
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-PLAN", id="TEST-SPLIT-ROLE-SIBLING")
+def test_untouched_sibling_and_ordered_continuation():
+    """Given: A partition with one side moved twice and one untouched side.
+    When: Plan the two final material results.
+    Then: Keep the sibling as an exact producer role without a dummy command.
+    """
+    producer = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ))
+    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
+    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+    moved = negative.translated(-15, 0, 0).translated(0, 3, 0)
+    commands, roots = ShapeTranslator().plan_model(ModelIR((positive, moved)))
+    assert roots == (ResultRef(1, "positive"), 3)
+    assert len(commands) == 4
+    assert commands[2].target == 1 and commands[2].target_role == "negative"
+    assert commands[3].target == 2 and commands[3].target_role is None
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-PLAN", id="TEST-SPLIT-ROLE-PRODUCERS")
+def test_independent_producers_are_not_deduplicated():
+    """Given: Two equal but distinct complete partitions.
+    When: Plan a moved positive role and untouched negative role from each.
+    Then: Realize each producer exactly once and keep their identities separate.
+    """
+    producers = tuple(
+        ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ)) for _ in range(2)
+    )
+    objects = tuple(
+        root
+        for producer in producers
+        for root in (
+            ShapeIR(SplitSideIR(producer, Keep.POSITIVE)).translated(15, 0, 0),
+            ShapeIR(SplitSideIR(producer, Keep.NEGATIVE)),
+        )
+    )
+    commands, roots = ShapeTranslator().plan_model(ModelIR(objects))
+    assert roots == (2, ResultRef(1, "negative"), 5, ResultRef(4, "negative"))
+    assert [
+        i for i, step in enumerate(commands) if isinstance(step.command, SplitCommand)
+    ] == [1, 4]
+    assert commands[2].target == 1 and commands[5].target == 4
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-PLAN", id="TEST-SPLIT-ROLE-EFFECT")
+def test_role_transition_and_scope_refusals():
+    """Given: A demanded complete partition and malformed observed transitions.
+    When: Bind oriented roles or plan an unsupported source family.
+    Then: Refuse every ambiguous result before committing ownership.
+    """
+    command = SplitCommand(Plane.YZ, "Stock", role_outputs=True)
+    valid = ValidatedTransition(("Stock", "New"), ("Stock",), 42, None)
+    assert split_role_members(command, valid) == ("Stock", "New")
+    for invalid in (
+        ValidatedTransition(("Stock",), ("Stock",), 42, None),
+        ValidatedTransition(("New", "Stock"), ("Stock",), 42, None),
+        ValidatedTransition(("Stock", "Stock"), ("Stock",), 42, None),
+        ValidatedTransition(("Stock", "New", "Extra"), ("Stock",), 42, None),
+        ValidatedTransition(("Stock", "New"), ("Other",), 42, None),
+        ValidatedTransition(("Stock", "New"), ("Stock",), None, None),
+    ):
+        with pytest.raises(ForgeError):
+            split_role_members(command, invalid)
+    with pytest.raises(ForgeError):
+        split_role_members(SplitCommand(Plane.YZ, "Stock"), valid)
+    producer = ShapeIR(SplitIR(ShapeIR(SphereIR(6)), Plane.YZ))
+    model = ModelIR(
+        tuple(
+            ShapeIR(SplitSideIR(producer, role))
+            for role in (Keep.POSITIVE, Keep.NEGATIVE)
+        )
+    )
+    with pytest.raises(ForgeError, match="Box and relative Move"):
+        ShapeTranslator().plan_model(model)

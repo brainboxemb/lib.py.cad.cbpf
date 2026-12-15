@@ -1,3 +1,13 @@
+# Step0172 — Independent oriented Split results (Candidate)
+
+[Change 0441](changes/0441-independent-split-roles.md), #1044.
+One shared complete partition, two semantic material roles and bounded
+relative Move. Preserve existing Keep and complete-partition behavior.
+Owner-local producer identity, exact role accounting and existing execution
+ledger; no engine names in neutral intent. Production SCPF 0baee90c has no
+Split API. Additive extension; no runtime or production changes.
+Candidate qualification pending; no public capability claim.
+
 # Step0171 — Relative Move after oriented retention (Accepted)
 
 [Change 0440](changes/0440-retained-side-move.md), #1044.

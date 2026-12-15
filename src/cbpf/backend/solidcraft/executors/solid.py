@@ -6,7 +6,7 @@ import math
 from collections.abc import Set
 from dataclasses import replace
 
-from cbpf.backend.core.execution import BodyExecution
+from cbpf.backend.core.execution import BodyExecution, ResultRef
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.box import BoxCommand
 from cbpf.backend.solidcraft.commands.draft import DraftCommand
@@ -49,6 +49,7 @@ from cbpf.backend.solidcraft.results import (
     has_direct_pattern_feature_result,
     observe_fixed_owner,
     split_retention_members,
+    split_role_members,
     validate_split_retention,
     validate_transition,
     verify_body_owner,
@@ -137,7 +138,11 @@ class SolidExecutor:
                 target, tool = None, None
                 command = command.bind_set(execution.operands(step.target))
             else:
-                target = execution.operand(step.target)
+                if step.target_role is not None:
+                    assert step.target is not None
+                    target = execution.operand(ResultRef(step.target, step.target_role))
+                else:
+                    target = execution.operand(step.target)
                 tool = execution.operand(step.tool)
                 command = command.bind(target, tool)
             live = execution.live
@@ -453,6 +458,11 @@ class SolidExecutor:
             )
             if retained_move and transition.feature in features:
                 raise invalid_response("Repeated retained Move feature identity.")
+            role_members: tuple[str, str] | None = None
+            if isinstance(command, SplitCommand) and command.role_outputs:
+                if transition.feature in features:
+                    raise invalid_response("Repeated partition feature identity.")
+                role_members = split_role_members(command, transition)
             retention_feature = None
             if isinstance(command, SplitCommand) and command.keep is not Keep.BOTH:
                 assert fixed_owner_after is not None
@@ -504,11 +514,18 @@ class SolidExecutor:
                 operation_features.append(transition.feature)
             if retention_feature is not None:
                 operation_features.append(retention_feature)
-            execution.record(
-                None if step.result_role == "none" else identities,
-                consumed=transition.consumed,
-                feature=None if named_binding is None else named_binding[1],
-            )
+            if role_members is not None:
+                positive, negative = role_members
+                execution.record_roles(
+                    (("positive", (positive,)), ("negative", (negative,))),
+                    consumed=transition.consumed,
+                )
+            else:
+                execution.record(
+                    None if step.result_role == "none" else identities,
+                    consumed=transition.consumed,
+                    feature=None if named_binding is None else named_binding[1],
+                )
             self.topology.commit(index, topology_observation)
             if named_binding is not None:
                 if step.feature_suppressed:

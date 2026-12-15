@@ -1,0 +1,84 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "body_move",
+        "source": {
+          "geometry": {
+            "type": "split_side",
+            "role": "negative",
+            "producer_index": 0,
+            "producer": {
+              "geometry": {
+                "type": "split",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 20,
+                    "width": 8,
+                    "height": 6
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "anchor": "bottom"
+                },
+                "plane": "YZ"
+              },
+              "position": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "offset": [
+          -15,
+          0,
+          0
+        ]
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "geometry": {
+        "type": "body_move",
+        "source": {
+          "geometry": {
+            "type": "split_side",
+            "role": "positive",
+            "producer_index": 0
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "offset": [
+          15,
+          0,
+          0
+        ]
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

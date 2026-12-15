@@ -2,6 +2,7 @@
 
 import pytest
 
+from cbpf.backend.core.execution import ResultRef
 from cbpf.backend.execution import BodyExecution
 from cbpf.shared.diagnostics import ForgeError
 
@@ -190,3 +191,207 @@ def test_failed_transfer_preserves_current_result_ownership():
     execution.record(("A",), consumed=("A",), feature="Accepted")
     assert execution.final((2, 1)) == ("A", "B")
     assert execution.feature(2) == "Accepted"
+
+
+def test_disjoint_roles_of_one_producer():
+    """Given: A stock and unrelated witness in one owner.
+    When: Record both oriented output roles from one producer.
+    Then: Resolve the roles or whole set without overlapping roots.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Stock",))
+    execution.record(("Witness",))
+    execution.record_roles(
+        (("positive", ("A",)), ("negative", ("B",))),
+        consumed=("Stock",),
+        feature="Partition",
+    )
+    positive, negative = ResultRef(2, "positive"), ResultRef(2, "negative")
+    assert execution.operand(positive) == "A"
+    assert execution.operand(negative) == "B"
+    assert execution.operands(2) == ("A", "B")
+    assert execution.final((2, 1)) == ("A", "B", "Witness")
+    assert execution.final((positive, negative, 1)) == ("A", "B", "Witness")
+    assert execution.feature(2) == "Partition"
+    with pytest.raises(ForgeError, match="exactly one"):
+        execution.operand(2)
+    with pytest.raises(ForgeError, match="Overlapping"):
+        execution.final((2, positive, 1))
+    with pytest.raises(ForgeError, match="live operand"):
+        execution.operand(0)
+
+
+def test_disjoint_role_transfer_preserves_sibling():
+    """Given: One partition with two independently owned roles.
+    When: Transfer each role to a later ordinary operation.
+    Then: Preserve the sibling until consumed and keep feature identity.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Stock",))
+    execution.record(("Witness",))
+    execution.record_roles(
+        (("positive", ("A",)), ("negative", ("B",))),
+        consumed=("Stock",),
+        feature="Partition",
+    )
+    positive, negative = ResultRef(2, "positive"), ResultRef(2, "negative")
+    execution.record(("A",), consumed=("A",), feature="MoveA")
+    assert execution.operand(3) == "A"
+    assert execution.operand(negative) == "B"
+    assert execution.final((3, negative, 1)) == ("A", "B", "Witness")
+    with pytest.raises(ForgeError, match="live operand"):
+        execution.operand(positive)
+    with pytest.raises(ForgeError, match="complete live operand"):
+        execution.operands(2)
+    with pytest.raises(ForgeError, match="current material"):
+        execution.final((2, 3, 1))
+    execution.record(("B",), consumed=("B",), feature="MoveB")
+    assert execution.final((3, 4, 1)) == ("A", "B", "Witness")
+    assert execution.feature(2) == "Partition"
+    assert execution.feature(3) == "MoveA"
+    assert execution.feature(4) == "MoveB"
+
+
+def test_multibody_role_partial_loss_is_not_scalar_selection():
+    """Given: One role containing two bodies and its separate sibling.
+    When: Consume only one member of the first role.
+    Then: Reject that partial role and preserve its sibling.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Stock",))
+    execution.record_roles(
+        (("positive", ("A", "C")), ("negative", ("B",))),
+        consumed=("Stock",),
+    )
+    positive, negative = ResultRef(1, "positive"), ResultRef(1, "negative")
+    assert execution.operands(positive) == ("A", "C")
+    with pytest.raises(ForgeError, match="exactly one"):
+        execution.operand(positive)
+    execution.record(("D",), consumed=("A",))
+    assert execution.operand(negative) == "B"
+    with pytest.raises(ForgeError, match="complete live operand"):
+        execution.operands(positive)
+    with pytest.raises(ForgeError, match="current material"):
+        execution.final((positive, negative, 2))
+
+
+def test_invalid_role_record_is_atomic():
+    """Given: One source and a foreign-to-partition current body.
+    When: Attempt invalid disjoint-role transitions.
+    Then: Keep the old result and permit a valid commit at the same index.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Stock",), feature="StockFeature")
+    execution.record(("Witness",))
+    for roles in (
+        (("positive", ("A",)), ("negative", ("A",))),
+        (("positive", ("A",)), ("positive", ("B",))),
+        (("positive", ("A",)), ("negative", ("Witness",))),
+        (("positive", ("A",)), ("negative", ())),
+    ):
+        with pytest.raises(ForgeError):
+            execution.record_roles(roles, consumed=("Stock",), feature="Rejected")
+        assert execution.final((0, 1)) == ("Stock", "Witness")
+        with pytest.raises(ForgeError, match="Missing named feature"):
+            execution.feature(2)
+    execution.record_roles(
+        (("positive", ("A",)), ("negative", ("B",))),
+        consumed=("Stock",),
+        feature="Partition",
+    )
+    assert execution.final((2, 1)) == ("A", "B", "Witness")
+    assert execution.feature(2) == "Partition"
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_equal_role_names_from_distinct_producers(reverse):
+    """Given: Two partitions in one execution owner with equal role labels.
+    When: Transfer one role from each producer in either order.
+    Then: Resolve each exact producer, preserve siblings and never alias roles.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("StockA",))
+    execution.record_roles(
+        (("positive", ("A1",)), ("negative", ("A2",))),
+        consumed=("StockA",),
+        feature="PartitionA",
+    )
+    execution.record(("StockB",))
+    execution.record_roles(
+        (("positive", ("B1",)), ("negative", ("B2",))),
+        consumed=("StockB",),
+        feature="PartitionB",
+    )
+    a = ResultRef(1, "positive")
+    b = ResultRef(3, "positive")
+    a_sibling = ResultRef(1, "negative")
+    b_sibling = ResultRef(3, "negative")
+    targets = [(a, "A1"), (b, "B1")]
+    if reverse:
+        targets.reverse()
+    for key, name in targets:
+        assert execution.operand(key) == name
+        execution.record((name,), consumed=(name,))
+        with pytest.raises(ForgeError, match="live operand"):
+            execution.operand(key)
+        assert execution.operand(a_sibling) == "A2"
+        assert execution.operand(b_sibling) == "B2"
+    assert execution.final((4, 5, a_sibling, b_sibling)) == (
+        targets[0][1],
+        targets[1][1],
+        "A2",
+        "B2",
+    )
+    assert execution.feature(1) == "PartitionA"
+    assert execution.feature(3) == "PartitionB"
+
+
+def test_reused_physical_name_does_not_restore_stale_role():
+    """Given: A partition role removed and later recreated under the same name.
+    When: Resolve the old role and the newly authored ordinary result.
+    Then: Only the current result owns the reused handle.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Stock",))
+    execution.record_roles(
+        (("positive", ("A",)), ("negative", ("B",))),
+        consumed=("Stock",),
+        feature="Partition",
+    )
+    positive, negative = ResultRef(1, "positive"), ResultRef(1, "negative")
+    execution.record(None, consumed=("A",), feature="Remove")
+    execution.record(("A",), feature="NewBody")
+    assert execution.operand(3) == "A"
+    assert execution.operand(negative) == "B"
+    assert execution.final((3, negative)) == ("A", "B")
+    with pytest.raises(ForgeError, match="live operand"):
+        execution.operand(positive)
+    with pytest.raises(ForgeError, match="complete live operand"):
+        execution.operands(1)
+    assert execution.feature(1) == "Partition"
+
+
+def test_complete_role_set_transfer_is_atomic():
+    """Given: Two disjoint multi-member roles and a separate witness.
+    When: Transfer their complete aggregate to an ordinary result.
+    Then: Both old roles are stale and the witness remains independently live.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Stock",))
+    execution.record(("Witness",))
+    execution.record_roles(
+        (("positive", ("A", "C")), ("negative", ("B", "D"))),
+        consumed=("Stock",),
+        feature="Partition",
+    )
+    members = execution.operands(2)
+    assert members == ("A", "C", "B", "D")
+    execution.record(members, consumed=members, feature="Transform")
+    for role in ("positive", "negative", "missing"):
+        with pytest.raises(ForgeError, match="complete live operand"):
+            execution.operands(ResultRef(2, role))
+    with pytest.raises(ForgeError, match="complete live operand"):
+        execution.operands(2)
+    assert execution.final((3, 1)) == (*members, "Witness")
+    assert execution.feature(2) == "Partition"
+    assert execution.feature(3) == "Transform"
