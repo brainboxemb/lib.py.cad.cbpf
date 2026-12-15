@@ -30,8 +30,9 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S173 | P3 — Material result planning consolidation | Accepted; permanent and exact archive verified (49536349318); shared Move lowering and ResultKey binding |
 | S174 | P3 — Shared material authoring and ownership | Accepted; permanent and exact archive verified (49542554711); shared commit and neutral accounting |
 | S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
-| S176 | P4 — Linear pattern count and extent | Approved; Change 0445, body/sketch/applied sources; candidate qualification |
-| Next | P4 — Remaining distance and extrusion extent contracts | Review scope and evidence after S176 acceptance |
+| S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
+| Next | P4 — Complete linear distance modes | Proposed count + spacing list and spacing + extent; review public contract and research before implementation |
+| Later | P4 — Two-direction distances and extrusion extents | Retain approved package order; concrete contracts require review |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
@@ -71,6 +72,12 @@ S172 Ready 49524872532, DEV fea0ca6d and permanent 49526114308 are recorded;
 permanent qualification and archive jobs succeeded and the snapshot has no
 file differences against the accepted source.
 [S172 review](../dhf/history/reviews/step0172-independent-split-roles.md).
+S176 Ready 49555436410, DEV e3d8dfea, permanent 49557430414,
+evidence 3e85eeaa and exact snapshot cc40e02a are verified.
+[Change 0445](../dhf/changes/0445-linear-pattern-extent.md) and
+[S176 review](../dhf/history/reviews/step0176-linear-pattern-extent.md).
+The [next linear distance proposal](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/issue/947-p4-count-extent-research/docs/notes/research/p4-count-extent-boundary.md#proposed-next-public-distance-contract--for-review)
+is not approved product implementation; research #1092 remains isolated.
 The maintainer's 2026-12-15
 architecture-first direction below supersedes the earlier next-step focus.
 Frustum-associated centers and dynamic side selection remain separate.
