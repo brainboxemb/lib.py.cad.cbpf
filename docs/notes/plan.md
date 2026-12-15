@@ -23,7 +23,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S166 | P3f — Fixed-point positive scalar Scale | Accepted; permanent evidence and exact archive verified |
 | S167 | P3f — Ordered scalar Scale and rigid transform composition | Accepted; permanent evidence and exact archive verified |
 | S168 | P3f — Scale of stable analytic primitives | Accepted; permanent evidence and exact archive verified |
-| Subsequent steps | Oriented side retention/selection, associative Scale pivots and other composition | Research and approved target; allocate in dependency order |
+| S169 | P3f — Receiver-relative associative Scale pivots | Approved; candidate implementation and qualification (#1048/#1071) |
+| Subsequent steps | Oriented side retention/selection and other composition | Research; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
@@ -50,8 +51,9 @@ record the accepted five analytic primitive sources, permanent 49375899140,
 evidence 4ade6496 and exact snapshot d6a720b2. Independent associative
 pivot research #1064–#1066 passed thirteen measured cases, including
 exact owner-qualified corners after affine history and asymmetric bounds
-centre followed by authored-origin rotation. The public point-only pivot
-contract requires review (#1048); dynamic side selection remains separate. Preserve the earlier cylinder-grid work
+centre followed by authored-origin rotation. The public point-only pivot contract was approved on 2026-12-15;
+[Change 0438](../dhf/changes/0438-associative-scale-pivots.md) is the S169
+candidate (#1048/#1071). Dynamic side selection remains separate. Preserve the earlier cylinder-grid work
 (Change 0430 / #1024) on its branch without an assigned step number.
 It may receive a new number when the general architecture permits it.
 No historical snapshot or tag is rewritten.
