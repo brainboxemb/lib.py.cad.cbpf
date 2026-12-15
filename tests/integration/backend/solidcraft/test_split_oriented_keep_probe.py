@@ -139,6 +139,7 @@ def test_retain_oriented_convex_side(side, native_case, native_session, native_q
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
 
+
 @pytest.mark.parametrize("side", [-1, 1])
 def test_retain_convex_side_in_shared_definition(
     side, native_case, native_session, native_query
@@ -163,8 +164,7 @@ def test_retain_convex_side_in_shared_definition(
 
     def verify(backend):
         h, x, angle, pose = (
-            values[key]
-            for key in ("height_mm", "section_mm", "angle_deg", "pose_mm")
+            values[key] for key in ("height_mm", "section_mm", "angle_deg", "pose_mm")
         )
         sign = 1 if angle == 0 else -1
         lo, hi = (0, x) if side * sign < 0 else (x, 20)
@@ -195,9 +195,7 @@ def test_retain_convex_side_in_shared_definition(
         assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
             (pose, 10, 0)
         )
-        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx(
-            (200, 20, 0)
-        )
+        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
         for identity, name in ((partition, partition_name), (removal, removal_name)):
             row = native_query(backend, "timeline.inspect", {"feature": identity})
             assert row["id"] == identity and row["name"] == name
