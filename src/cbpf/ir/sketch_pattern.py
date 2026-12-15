@@ -144,7 +144,8 @@ class CircularPatternIR:
         """Validate angular extent and original-inclusive count."""
         if pattern_count(self.count, code="INVALID_SKETCH_PATTERN") < 2:
             raise _invalid("Circular patterns require at least two instances.")
-        if abs(pattern_scalar(self.angle, code="INVALID_SKETCH_PATTERN", signed=True)) > 360:
+        angle = pattern_scalar(self.angle, code="INVALID_SKETCH_PATTERN", signed=True)
+        if abs(angle) > 360:
             raise _invalid("Circular angle must not exceed 360 degrees.")
         if (
             not isinstance(self.center, tuple)
