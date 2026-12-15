@@ -36,6 +36,8 @@ def test_public_api_source_contract() -> None:
         in reference
     )
     assert "Vector(1, 1, 0)" in reference
+    assert "ScalePivot.center()" in reference
+    assert "ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)" in reference
     assert (
         "Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)"
         in reference
@@ -60,6 +62,7 @@ def test_public_api_source_contract() -> None:
         "Edges",
         "Plane",
         "Reference",
+        "ScalePivot",
         "Vector",
     }
     assert "profile.extrude(distance, *, dir=None, name=None, taper_deg=0)" in reference
