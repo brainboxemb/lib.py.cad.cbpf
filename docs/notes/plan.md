@@ -31,7 +31,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S174 | P3 — Shared material authoring and ownership | Accepted; permanent and exact archive verified (49542554711); shared commit and neutral accounting |
 | S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
 | S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
-| Next | P4 — Complete linear distance modes | Proposed count + spacing list and spacing + extent; review public contract and research before implementation |
+| S177 | P4 — Complete linear distance modes | Approved UI mapping; candidate qualification pending |
 | Later | P4 — Two-direction distances and extrusion extents | Retain approved package order; concrete contracts require review |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)

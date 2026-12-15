@@ -49,6 +49,27 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0177] - 2026-12-15
+
+### Public API and behavior
+
+- **Added:** `Shape.linear_pattern(...)` and `Sketch.linear_pattern(...)`
+  accept count with a cyclic `spacing_list`, or spacing and extent
+  without count, optionally with `copy_at_end=True`. The latter derives
+  the number of instances within the available span. Count includes the
+  original and all end copies, initially at most 500. Distances may be
+  parameter expressions. Existing applied-feature omission works with
+  the distance choices; sketch automatic suppression remains restricted
+  to count and scalar spacing. No model-source migration is required.
+
+  ```python
+  from cbpf import Box
+
+  model = Box(10, 6, 4).linear_pattern(
+      spacing=30, extent=80, copy_at_end=True
+  )
+  ```
+
 ## [Step 0176] - 2026-12-15
 
 ### Public API and behavior
