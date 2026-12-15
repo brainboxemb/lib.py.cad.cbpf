@@ -21,7 +21,9 @@ from cbpf.ir import (
     SketchIR,
     SphereIR,
 )
-from cbpf.ir.shape import SplitIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyMoveIR, BooleanIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
@@ -144,3 +146,55 @@ def test_retention_rejects_dynamic_side_membership(keep):
     model = ModelIR((ShapeIR(SplitIR(stock, Plane.YZ, keep)),))
     with pytest.raises(ForgeError, match="Split retention requires Box"):
         ShapeTranslator().plan_model(model)
+
+
+@pytest.mark.parametrize("keep", [Keep.POSITIVE, Keep.NEGATIVE])
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-MOVE-PLAN", id="TEST-KEEP-MOVE-PLAN")
+def test_retained_move_plan(keep):
+    """Given: An exclusive retained side and two ordered displacements.
+    When: Plan the model and bind each exact prior result.
+    Then: Use the existing Move commands without a scalar datum or copy.
+    """
+    stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
+    retained = ShapeIR(SplitIR(stock, Plane.YZ, keep))
+    distance = ParameterIR("move_mm", LiteralIR(15), "mm")
+    first = ShapeIR(BodyMoveIR(retained, (0, distance, 0)))
+    second = first.translated(3, 0, 1)
+    model = ModelIR((second,))
+    before = model.to_dict()
+    commands, roots = ShapeTranslator().plan_model(model)
+    assert roots == (3,)
+    assert [step.target for step in commands] == [None, 0, 1, 2]
+    assert isinstance(commands[1].command, SplitCommand)
+    assert commands[1].command.keep is keep
+    for step, offset in zip(commands[2:], ([0, "move_mm", 0], [3, 0, 1]), strict=True):
+        assert step.command.bind("Retained", None).to_dict() == {
+            "command": "solid.move",
+            "params": {"bodies": ["Retained"], "translate": offset},
+        }
+    with pytest.raises(ForgeError) as caught:
+        Plan.from_model(model)
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert model.to_dict() == before
+
+    for result in (retained, first, second):
+        with pytest.raises(ForgeError):
+            result.center_position()
+        with pytest.raises(ForgeError):
+            result.rotated(0, 0, 30)
+    witness = ShapeIR(BoxIR(2, 2, 2))
+    for left, right in ((second, witness), (witness, second)):
+        with pytest.raises(ForgeError):
+            ShapeTranslator().plan_model(ModelIR((ShapeIR(BooleanIR(left, right)),)))
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-MOVE-PLAN", id="TEST-KEEP-MOVE-BOTH")
+def test_complete_partition_move_is_refused():
+    """Given: A complete partition and literal or symbolic displacement.
+    When: Attempt direct neutral Move construction.
+    Then: Never select an arbitrary member of the complete result.
+    """
+    complete = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ))
+    for distance in (3, ParameterIR("move_mm", LiteralIR(3), "mm")):
+        with pytest.raises(ForgeError):
+            BodyMoveIR(complete, (distance, 0, 0))

@@ -143,3 +143,10 @@ specifications:
       Validate the complete two-piece partition and exact owner, then
       remove the opposite observed side with a managed feature. Commit
       only the retained result and preserve both feature identities.
+  - id: BKS-SC-SHAPE-SPLIT-MOVE
+    title: Execute relative Move after bounded retention
+    realizes: [SPEC-SHAPE-SPLIT-MOVE]
+    statement: >-
+      Reuse the validated retained Box side and bind each ordered Move
+      to its exact current material identity before occurrence placement.
+      Refuse complete partition and any other consumer of retained history.

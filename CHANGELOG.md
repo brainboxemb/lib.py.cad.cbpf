@@ -14,6 +14,17 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+- **Added:** A retained `Keep.POSITIVE` or `Keep.NEGATIVE` Box partition
+  supports ordered relative `move(...)` calls. `Keep.BOTH`, side accessors
+  and other operations on retained geometry remain unsupported. No model
+  migration is required.
+
+  ```python
+  from cbpf import Box, Keep, Plane
+
+  model = Box(20, 8, 6).split(Plane.YZ, keep=Keep.POSITIVE).move(y=15)
+  ```
+
 - Add terminal oriented Split retention for Box and relative Move histories with `keep=Keep.POSITIVE` or `Keep.NEGATIVE`; default `Keep.BOTH` retains the full partition.
 
 ### Public API and behavior

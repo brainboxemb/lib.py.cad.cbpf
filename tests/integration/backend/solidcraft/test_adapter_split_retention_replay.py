@@ -156,14 +156,15 @@ def test_retain_oriented_convex_side(
 
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-RETENTION-REPLAY", id="TEST-KEEP-LINKED")
 @pytest.mark.parametrize("side", [-1, 1])
+@pytest.mark.parametrize("moved", [False, True])
 def test_retain_convex_side_in_shared_definition(
-    side, native_case, native_session, native_query
+    side, moved, native_case, native_session, native_query
 ):
     """Given: A partitioned component and a root with the same authored label.
     When: Retain a side before linking and placing two occurrences.
     Then: Preserve the shared material, occurrence poses and unrelated root.
     """
-    output, command = native_case(f"split_linked_keep_{side}")
+    output, command = native_case(f"split_linked_keep_{side}_{moved}")
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(7), "mm")
@@ -173,7 +174,11 @@ def test_retain_convex_side_in_shared_definition(
     )
     plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
     keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
-    part = ComponentIR("Part", (ShapeIR(SplitIR(stock, plane, keep)),))
+    retained = ShapeIR(SplitIR(stock, plane, keep))
+    if moved:
+        distance = ParameterIR("move_y_mm", LiteralIR(15), "mm")
+        retained = retained.translated(0, distance, 0)
+    part = ComponentIR("Part", (retained,))
     witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Stock")
     pose = ParameterIR("pose_mm", LiteralIR(100), "mm")
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)
@@ -188,6 +193,9 @@ def test_retain_convex_side_in_shared_definition(
     )
     values = {"height_mm": 6, "section_mm": 7, "angle_deg": 0, "pose_mm": 100}
 
+    if moved:
+        values["move_y_mm"] = 15
+
     def verify(backend):
         h, x, angle, pose = (
             values[key] for key in ("height_mm", "section_mm", "angle_deg", "pose_mm")
@@ -195,10 +203,11 @@ def test_retain_convex_side_in_shared_definition(
         sign = 1 if angle == 0 else -1
         lo, hi = (0, x) if side * sign < 0 else (x, 20)
         volume = 8 * (hi - lo) * h
+        dy = values.get("move_y_mm", 0)
         expected = [
             ((49, -1, 0), (51, 1, 2), 8),
-            ((pose - 4, 10 + lo, 0), (pose + 4, 10 + hi, h), volume),
-            ((196, 20 - hi, 0), (204, 20 - lo, h), volume),
+            ((pose - dy - 4, 10 + lo, 0), (pose - dy + 4, 10 + hi, h), volume),
+            ((196 + dy, 20 - hi, 0), (204 + dy, 20 - lo, h), volume),
         ]
         measured = sorted(backend.measure(), key=lambda item: item.minimum)
         assert len(measured) == len(expected)
@@ -222,7 +231,7 @@ def test_retain_convex_side_in_shared_definition(
             (pose, 10, 0)
         )
         assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
-        for identity, name in ((partition, partition_name), (removal, removal_name)):
+        for identity, name in features:
             row = native_query(backend, "timeline.inspect", {"feature": identity})
             assert row["id"] == identity and row["name"] == name
 
@@ -249,13 +258,27 @@ def test_retain_convex_side_in_shared_definition(
         (discarded,) = remove["bodies"]
         assert discarded != kept
         assert (positive == kept) is (side > 0)
-        partition, removal = result.created_features[-2:]
-        partition_name = native_query(
-            backend, "timeline.inspect", {"feature": partition}
-        )["name"]
-        removal_name = native_query(backend, "timeline.inspect", {"feature": removal})[
-            "name"
+        feature_ids = (
+            result.created_features[-3:] if moved else result.created_features[-2:]
+        )
+        partition = feature_ids[0]
+        features = [
+            (
+                identity,
+                native_query(backend, "timeline.inspect", {"feature": identity})[
+                    "name"
+                ],
+            )
+            for identity in feature_ids
         ]
+        partition_name = features[0][1]
+        if moved:
+            (move,) = [
+                item.to_dict()["params"]
+                for item in backend.last_commands
+                if item.to_dict()["command"] == "solid.move"
+            ]
+            assert move == {"bodies": [kept], "translate": [0, "move_y_mm", 0]}
         verify(backend)
         backend.save(design)
     with native_session(
@@ -272,7 +295,7 @@ def test_retain_convex_side_in_shared_definition(
             error["feature"] == partition_name and "does not cut" in error["error"]
             for error in failed["errors"]
         ), failed
-        for key, value in (
+        edits = [
             ("section_mm", 13),
             ("height_mm", 9),
             ("pose_mm", 110),
@@ -281,6 +304,135 @@ def test_retain_convex_side_in_shared_definition(
             ("height_mm", 6),
             ("angle_deg", 0),
             ("pose_mm", 100),
+        ]
+        if moved:
+            edits.extend((("move_y_mm", -20), ("move_y_mm", 5)))
+        for key, value in edits:
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-SPLIT-MOVE-REPLAY", id="TEST-KEEP-MOVE-REPLAY")
+@pytest.mark.parametrize("side", [-1, 1])
+def test_move_retained_convex_side(side, native_case, native_session, native_query):
+    """Given: A Box partition and exact removal of the opposite oriented side.
+    When: Move the surviving side and edit the plane, stock and move distance.
+    Then: Preserve the intended retained material and all managed feature IDs.
+    """
+    output, command = native_case(f"split_retained_move_{side}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    section = ParameterIR("section_mm", LiteralIR(2), "mm")
+    angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
+    shift = ParameterIR("stock_x_mm", LiteralIR(1), "mm")
+    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    stock = ShapeIR(BodyMoveIR(stock, (shift, 0, 0)), name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
+    retained = ShapeIR(SplitIR(stock, plane, keep))
+    distance = ParameterIR("move_y_mm", LiteralIR(15), "mm")
+    model = ModelIR((witness, retained.translated(0, distance, 0).translated(3, 0, 1)))
+    values = {
+        "height_mm": 6,
+        "section_mm": 2,
+        "angle_deg": 0,
+        "stock_x_mm": 1,
+        "move_y_mm": 15,
+    }
+
+    def verify(backend):
+        h, x, angle, dx, dy = (
+            values[key]
+            for key in (
+                "height_mm",
+                "section_mm",
+                "angle_deg",
+                "stock_x_mm",
+                "move_y_mm",
+            )
+        )
+        sign = 1 if angle == 0 else -1
+        lo, hi = (x, dx + 10) if side * sign > 0 else (dx - 10, x)
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {kept, "Sentinel"}
+        body = measured[kept]
+        assert body.closed
+        assert body.minimum == pytest.approx((lo + 3, dy - 4, 1), abs=1e-5)
+        assert body.maximum == pytest.approx((hi + 3, dy + 4, h + 1), abs=1e-5)
+        assert body.volume_mm3 == pytest.approx((hi - lo) * 8 * h)
+        witness_body = measured["Sentinel"]
+        assert witness_body.closed and witness_body.volume_mm3 == pytest.approx(8)
+        assert witness_body.minimum == pytest.approx((49, -1, 0))
+        assert witness_body.maximum == pytest.approx((51, 1, 2))
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+        for feature, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": feature})
+            assert row["id"] == feature and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (kept,) = set(result.created_bodies) - {"Sentinel"}
+        assert (kept == "Stock") is (side > 0)
+        partition, removal, first_move, second_move = result.created_features[-4:]
+        feature_ids = (partition, removal, first_move, second_move)
+        assert all(type(identity) is int for identity in feature_ids)
+        assert len(set(feature_ids)) == 4
+        wire = [item.to_dict() for item in backend.last_commands]
+        (remove,) = [row for row in wire if row["command"] == "solid.remove"]
+        (discarded,) = remove["params"]["bodies"]
+        assert discarded != kept
+        moves = [row["params"] for row in wire if row["command"] == "solid.move"]
+        assert moves[-2:] == [
+            {"bodies": [kept], "translate": [0, "move_y_mm", 0]},
+            {"bodies": [kept], "translate": [3, 0, 1]},
+        ]
+        features = [
+            (
+                identity,
+                native_query(backend, "timeline.inspect", {"feature": identity})[
+                    "name"
+                ],
+            )
+            for identity in feature_ids
+        ]
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        failed = native_query(
+            backend,
+            "parameters.change",
+            {"name": "section_mm", "expression": 40},
+        )
+        partition_name = dict(features)[partition]
+        assert any(
+            error["feature"] == partition_name and "does not cut" in error["error"]
+            for error in failed["errors"]
+        ), failed
+        for key, value in (
+            ("section_mm", 2),
+            ("section_mm", -3),
+            ("height_mm", 9),
+            ("angle_deg", 180),
+            ("stock_x_mm", 3),
+            ("move_y_mm", -20),
+            ("section_mm", 4),
+            ("angle_deg", 0),
+            ("stock_x_mm", -2),
+            ("height_mm", 6),
+            ("move_y_mm", 15),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
