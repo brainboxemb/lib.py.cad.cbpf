@@ -322,7 +322,9 @@ class ShapeTranslator:
                 if dependency is None:
                     continue
                 source = commands[
-                    dependency.producer if isinstance(dependency, ResultRef) else dependency
+                    dependency.producer
+                    if isinstance(dependency, ResultRef)
+                    else dependency
                 ]
                 if dependency in scale_history and (
                     step.target != dependency or index not in scale_history
@@ -806,9 +808,7 @@ class ShapeTranslator:
             or not isinstance(partition, SplitIR)
             or not _box_split_source(partition.source)
         ):
-            raise _copy_error(
-                "Independent Split sides require Box and relative Move."
-            )
+            raise _copy_error("Independent Split sides require Box and relative Move.")
         key = id(producer)
         if key not in copies.role_producers:
             index = self._realize(producer, parent, commands, copies)

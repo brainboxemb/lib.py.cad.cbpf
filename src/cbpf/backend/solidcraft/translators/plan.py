@@ -50,7 +50,7 @@ class JoinEdgePlan:
 
 @dataclass(frozen=True)
 class PlannedCommand:
-    """One native command with indices of prior observed body results."""
+    """One SolidCraft command with keys of prior observed material results."""
 
     command: Command
     target: ResultKey | None = None
@@ -105,7 +105,9 @@ class PlannedCommand:
     @property
     def target_index(self) -> int | None:
         """Return the producer command index for metadata, not material binding."""
-        return self.target.producer if isinstance(self.target, ResultRef) else self.target
+        return (
+            self.target.producer if isinstance(self.target, ResultRef) else self.target
+        )
 
     @property
     def target_demand(self) -> Literal["single", "complete_set", "fixed"]:
@@ -183,7 +185,7 @@ class PlanContext(Protocol):
     """Only the current plan dependencies needed by operation lowering."""
 
     def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
-        """Realize the exact earlier operand using the shared copy scheduler."""
+        """Resolve an operand whose command index is required by the planner."""
         ...
 
     def realize_material(

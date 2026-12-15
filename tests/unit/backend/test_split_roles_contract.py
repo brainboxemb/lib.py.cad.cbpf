@@ -2,6 +2,7 @@
 
 import pytest
 
+import cbpf.backend.solidcraft.translators.shape as shape_translation
 from cbpf.backend.core.execution import ResultRef
 from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.move import MoveCommand
@@ -11,7 +12,7 @@ from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, ShapeIR, SphereIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import SplitIR, SplitSideIR
+from cbpf.ir.shape import BodyMoveIR, SplitIR, SplitSideIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
@@ -19,11 +20,20 @@ from cbpf.shared.geometry import Keep, Plane
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-ROLES-PLAN", id="TEST-SPLIT-ROLE-PLAN")
 @pytest.mark.parametrize("reverse", [False, True])
 @pytest.mark.parametrize("symbolic", [False, True])
-def test_one_split_for_two_independent_moves(reverse, symbolic):
+def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
     """Given: A complete partition with two independently translated sides.
     When: Plan the model in either role order.
     Then: Emit one partition and bind each exact role once.
     """
+    shared_moves: list[BodyMoveIR] = []
+    lower_transform = shape_translation.plan_transform
+
+    def track_transform(shape, geometry, position, context):
+        if isinstance(geometry, BodyMoveIR):
+            shared_moves.append(geometry)
+        return lower_transform(shape, geometry, position, context)
+
+    monkeypatch.setattr(shape_translation, "plan_transform", track_transform)
     stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
     producer = ShapeIR(SplitIR(stock, Plane.YZ))
     distances = (
@@ -44,6 +54,11 @@ def test_one_split_for_two_independent_moves(reverse, symbolic):
     model = ModelIR(objects)
     before = model.to_dict()
     commands, roots = ShapeTranslator().plan_model(model)
+    assert len(shared_moves) == 2
+    assert all(
+        move is obj.geometry
+        for move, obj in zip(shared_moves, model.objects, strict=True)
+    )
     assert roots == (2, 3)
     assert len(commands) == 4
     split = commands[1]
@@ -76,12 +91,13 @@ def test_one_split_for_two_independent_moves(reverse, symbolic):
             },
         }
         assert step.command.bind(role, None).to_dict() == expected
-        ordinary = ShapeIR(BoxIR(20, 8, 6)).rotated(0, 0, 10).translated(
-            distances[role], 0, 0
+        ordinary = (
+            ShapeIR(BoxIR(20, 8, 6)).rotated(0, 0, 10).translated(distances[role], 0, 0)
         )
         ordinary_plan, ordinary_roots = ShapeTranslator().plan_model(
             ModelIR((ordinary,))
         )
+        assert shared_moves[-1] is ordinary.geometry
         ordinary_move = ordinary_plan[-1]
         assert isinstance(ordinary_move.command, MoveCommand)
         assert not ordinary_move.command.retained_split
