@@ -1,0 +1,262 @@
+"""Adapter count/extent patterns, measured through saved parameter edits."""
+
+import math
+
+import pytest
+
+from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives3d import CylinderIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR
+from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.shared.geometry import Plane
+
+
+@pytest.mark.parametrize("kind", ["body", "sketch"])
+@pytest.mark.parametrize("centered", [False, True])
+def test_adapter_count_extent_original_only_replay(
+    kind, centered, native_case, native_session, native_query
+):
+    """Given: A single seed and independent count and extent parameters.
+    When: Start at count one, grow, edit extent, shrink and reopen.
+    Then: Preserve the seed and verify physical stations and saved associations.
+    """
+    output, command = native_case(f"count_extent_{kind}_{centered}")
+    path = output / "model.sc"
+    query = native_query
+    count, extent = 1, 60
+
+    def verify(backend):
+        expected = _stations(count, extent, centered)
+        if kind == "body":
+            bodies = backend.measure()
+            assert len(bodies) == count + 1
+            by_name = {body.name: body for body in bodies}
+            witness = by_name.pop("Witness")
+            assert witness.volume_mm3 == pytest.approx(8)
+            assert witness.minimum == pytest.approx((-1, 99, -1))
+            assert witness.maximum == pytest.approx((1, 101, 1))
+            assert all(
+                body.closed and body.volume_mm3 == pytest.approx(24)
+                for body in by_name.values()
+            )
+            positions = {
+                name: (body.minimum[0] + body.maximum[0]) / 2
+                for name, body in by_name.items()
+            }
+            assert positions["Seed"] == pytest.approx(0)
+            assert sorted(positions.values()) == pytest.approx(expected)
+            row = query(backend, "timeline.inspect", {"feature": feature})
+            assert row["id"] == feature and row["name"] == feature_name
+            return {}
+        state = query(backend, "sketch.inspect", {"sketch": sketch})
+        circles = [curve for curve in state["curves"] if curve["type"] == "circle"]
+        assert len(circles) == count
+        assert all(
+            curve["radius"] == pytest.approx(2)
+            and curve["center_at"][1] == pytest.approx(0, abs=1e-6)
+            for curve in circles
+        )
+        positions = {curve["id"]: curve["center_at"][0] for curve in circles}
+        assert positions[seed] == pytest.approx(0, abs=1e-6)
+        assert sorted(positions.values()) == pytest.approx(expected, abs=1e-6)
+        assert not state["failing"]
+        assert backend.measure() == ()
+        pitch = extent / (count - 1) if count > 1 else 1
+        return {round(x / pitch): identity for identity, x in positions.items()}
+
+    with native_session(output, command, role="build") as backend:
+        n = ParameterIR("copies_count", LiteralIR(count), "")
+        length = ParameterIR("extent_mm", LiteralIR(extent), "mm")
+        alignment = "center" if centered else "start"
+        if kind == "body":
+            pattern = BodyPatternIR(
+                ShapeIR(BoxIR(4, 3, 2), name="Seed"),
+                "linear",
+                (n,),
+                (),
+                (1, 0, 0),
+                alignment=(alignment,),
+                reversed=(centered,),
+                extent=length,
+            )
+            witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
+            executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
+            feature = executed.created_features[-1]
+            feature_name = query(backend, "timeline.inspect", {"feature": feature})[
+                "name"
+            ]
+        else:
+            pattern = RectangularPatternIR(
+                PatternSourceIR(0), n, None, 1, None, (1, 0), None,
+                alignment, "start", centered, False, extent=length,
+            )
+            (sketch,) = backend.execute(
+                ModelIR((
+                    SketchIR("SeedSketch", Plane.XY, (Circle2DIR(4),), patterns=(pattern,)),
+                ))
+            ).created_sketches
+            (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+            seed = curve["id"]
+        _verify_wire(backend, kind)
+        previous = verify(backend)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        assert verify(backend) == previous
+        for name, value in (
+            ("copies_count", 4),
+            ("extent_mm", 90),
+            ("copies_count", 3),
+            ("copies_count", 1),
+            ("copies_count", 4),
+        ):
+            result = query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert result["errors"] == [], result
+            if name == "copies_count":
+                count = value
+            else:
+                extent = value
+            current = verify(backend)
+            # Sketch instance identity is distinct from generated body names.
+            assert all(
+                current[slot] == previous[slot]
+                for slot in current.keys() & previous.keys()
+            )
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            assert verify(backend) == current
+            previous = current
+
+
+@pytest.mark.parametrize("centered", [False, True])
+def test_adapter_count_extent_applied_cut_replay(
+    centered, native_case, native_session, native_query
+):
+    """Given: A plate with one applied bore and editable count and extent.
+    When: Repeat the exact observed cut through growth, shrink and reopening.
+    Then: Preserve the receiver, source feature and independent hole positions.
+    """
+    output, command = native_case(f"count_extent_applied_{centered}")
+    path = output / "model.sc"
+    query = native_query
+    plate = ShapeIR(BoxIR(240, 40, 8), name="Plate")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
+    count, extent = 1, 60
+
+    def verify(backend):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Plate", "Witness"}
+        body, sentinel = bodies["Plate"], bodies["Witness"]
+        assert body.closed and sentinel.closed
+        assert body.minimum == pytest.approx((-120, -20, -4))
+        assert body.maximum == pytest.approx((120, 20, 4))
+        assert body.volume_mm3 == pytest.approx(240 * 40 * 8 - count * 32 * math.pi)
+        assert sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((-1, 99, -1))
+        assert sentinel.maximum == pytest.approx((1, 101, 1))
+        faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
+        centers = {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in faces
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2)
+        }
+        assert len(centers) == count
+        assert sorted(x for x, _ in centers) == pytest.approx(
+            _stations(count, extent, centered), abs=1e-6
+        )
+        assert all(y == 0 for _, y in centers)
+        for identity, name in ((source, source_name), (feature, feature_name)):
+            row = query(backend, "timeline.inspect", {"feature": identity})
+            assert row["id"] == identity and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        n = ParameterIR("copies_count", LiteralIR(count), "")
+        length = ParameterIR("extent_mm", LiteralIR(extent), "mm")
+        cutter = ShapeIR(CylinderIR(4, 20))
+        bore = ShapeIR(BooleanIR(plate, cutter, "cut"))
+        pattern = BodyPatternIR(
+            bore, "linear", (n,), (), (1, 0, 0),
+            alignment=("center" if centered else "start",),
+            reversed=(centered,),
+            source_step=0,
+            extent=length,
+        )
+        executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
+        feature = executed.created_features[-1]
+        feature_name = query(backend, "timeline.inspect", {"feature": feature})["name"]
+        params = _verify_wire(backend, "body")
+        (source_name,) = params["features"]
+        (request,) = [
+            row["request"]
+            for row in backend.trace
+            if row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
+            == "solid.cylinder"
+        ]
+        (response,) = [
+            row["response"]
+            for row in backend.trace
+            if row.get("response", {}).get("id") == request["id"]
+        ]
+        source = backend._payload(response["result"])["feature"]
+        assert feature != source
+        verify(backend)
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        verify(backend)
+        for name, value in (
+            ("copies_count", 4),
+            ("extent_mm", 90),
+            ("copies_count", 3),
+            ("copies_count", 1),
+            ("copies_count", 4),
+        ):
+            result = query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert result["errors"] == [], result
+            if name == "copies_count":
+                count = value
+            else:
+                extent = value
+            verify(backend)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            verify(backend)
+
+
+def _verify_wire(backend, kind):
+    command = (
+        "solid.pattern.rectangular" if kind == "body" else "sketch.pattern.rectangular"
+    )
+    (params,) = [
+        c.to_dict()["params"]
+        for c in backend.last_commands
+        if c.to_dict()["command"] == command
+    ]
+    assert params["distance1"] == "count_extent"
+    assert params["extent1"] == "extent_mm"
+    assert params["count1" if kind == "body" else "count"] == "copies_count"
+    assert "spacing1" not in params and "spacing" not in params
+    return params
+
+
+def _stations(count, extent, centered):
+    if count == 1:
+        return [0]
+    pitch = extent / (count - 1)
+    if centered:
+        # Original, negative, positive, negative, ... for reversed center.
+        return sorted(
+            (-(index + 1) // 2 if index % 2 else index // 2) * pitch
+            for index in range(count)
+        )
+    return [index * pitch for index in range(count)]
