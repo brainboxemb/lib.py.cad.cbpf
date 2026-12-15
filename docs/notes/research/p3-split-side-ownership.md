@@ -182,3 +182,54 @@ concave/unsupported sources before CAD commands and malformed split or
 removal responses before committing the retained ledger result. No arbitrary curved, concave or dynamically
 changing discard membership support is inferred. No product source
 or runtime has changed in this research branch.
+
+### Terminal lowering design (reviewed against integrated S169)
+
+For the first bounded retention step, keep the same SplitIR and
+PARTITION/BOUNDARY lineage. Add the approved Keep enum and optional
+keyword-only keep argument; omit the default BOTH from existing
+serialized models. No side object, new ledger role or result index is
+needed for a terminal retained result. Keep the existing terminal_split
+classification even when the retained material happens to be one body.
+The current frontend consumption and translator incoming-reference
+preflight remain authoritative.
+
+Carry retention intent in SplitCommand as adapter metadata, not an
+extra field in the native solid.split_body payload. The translator's
+existing stable split predicate must be further restricted for non-BOTH
+retention to Box plus supported Move wrappers. Existing complete
+partition qualification and supported concave paths stay unchanged.
+
+In SolidExecutor, use the existing split response validation before any
+removal, including exact whole-document membership and owner observations.
+For non-BOTH, require exactly two identities, with the original target
+as the positive and the unique newly created handle as the negative
+under the pinned native contract. Select retained/discarded by the
+explicit enum, not list sorting or a name convention. Execute one bound
+RemoveCommand through ExecutionContext.execute (retaining command
+evidence). Validate that its reported removed set is exactly the
+discarded handle, no new or changed handles, a distinct valid feature
+identity, and the same owner inventory minus that handle.
+
+Commit only a final ValidatedTransition with the retained identity,
+the original input consumed, and the managed split feature. Record the
+removal feature in the same operation's created_features sequence and
+the discarded name in the existing removed_body_names set after both
+validations. Preserve chronological split/remove feature ordering.
+Do not register an overlapping intermediate owner or select a member
+from an already committed terminal partition. Failed intermediate or
+removal validation must not call execution.record, expose a partially
+validated material result, or continue executing later commands.
+A partial native mutation may remain in the failed backend session;
+no native rollback capability is assumed.
+
+Test independently: default serialization unchanged; invalid enum;
+non-BOTH concave and unsupported sources refused before CAD calls;
+malformed two-piece transition, created/changed/removed mismatches,
+wrong owner, duplicate feature, failed removal and unchanged ledger;
+both sides and orientations; relative Move, parameter height/plane
+edits, invalid-plane recovery, exact feature and command evidence;
+definition-local retention before two distinct linked occurrence
+poses and duplicate authored labels. Use the existing public Split
+tests as regression witnesses. This design does not implement or
+authorize a new numbered milestone before S169 permanent acceptance.
