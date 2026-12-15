@@ -329,7 +329,8 @@ class Sketch:
         source: Shape2D | SketchPattern,
         *,
         count: Scalar,
-        spacing: Scalar,
+        spacing: Scalar | None = None,
+        extent: Scalar | None = None,
         direction: Axis | Vector = Axis.X,
         alignment: str = "start",
         reversed: bool = False,
@@ -341,6 +342,7 @@ class Sketch:
             source: Earlier geometry in this Sketch.
             count: Original-inclusive number of instances.
             spacing: Distance between adjacent instances in mm.
+            extent: Total first-to-last distance in mm, instead of spacing.
             direction: Local Axis.X, Axis.Y or nonzero planar Vector.
             alignment: Start, center or end position of the original.
             reversed: Reverse the direction.
@@ -353,7 +355,7 @@ class Sketch:
         operation = RectangularPatternIR(
             self._pattern_source(source),
             dimension_value(count),
-            dimension_value(spacing),
+            None if spacing is None else dimension_value(spacing),
             1,
             None,
             _pattern_direction(direction),
@@ -363,6 +365,7 @@ class Sketch:
             reversed,
             False,
             auto_suppress=auto_suppress,
+            extent=None if extent is None else dimension_value(extent),
         )
         return self._add_pattern(operation)
 

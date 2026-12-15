@@ -17,3 +17,10 @@ specifications:
       the observed exclusive cut. Preserve authored parameter dependencies,
       existing user parameter inventory and persisted cut identity on save,
       reopen and native edits. Do not introduce a second sketch or cut.
+  - id: BKS-SC-SKPAT-LINEAR-EXTENT
+    realizes: [SPEC-SKPAT-LINEAR-EXTENT]
+    statement: >-
+      Emit the existing rectangular sketch pattern with count_extent and the
+      authored count and extent expressions. Bind the actual source curves.
+      For initial profile selection use physical station positions; a
+      zero-gap axis has only its original station and requires no division.

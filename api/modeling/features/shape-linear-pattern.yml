@@ -5,7 +5,7 @@ summary: Repeat a body or applied feature along a straight line.
 description: |
   **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
 
-  **Count and pitch.** Count includes the original and must evaluate to an integer from 1 to 500. A count of one retains an editable pattern with no additional copies. Spacing is a positive center-to-center pitch in millimeters. Direction is relative to the owning component.
+  **Count and pitch.** Count includes the original and must evaluate to an integer from 1 to 500. A count of one retains an editable pattern with no additional copies. Specify either a positive center-to-center spacing or a positive total extent from the first to last station, in millimeters. Both may be parameter expressions. Extent remains constant when count changes. Direction is relative to the owning component.
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
@@ -17,7 +17,7 @@ description: |
 
   **Drafted joins.** Immediately after joining a separately drafted box or a supported straight-contour extrusion, supply that drafted tool as source. Repeat its applied join on the same body, not the independent tool. This case supports a start-aligned, unreversed row without omissions, including an editable count of one.
 
-  **Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types and body or sheet omission are not supported. Other direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
+  **Limitations.** Extent cannot currently be combined with suppress. Arbitrary histories, copied bodies, unsupported composite tool types and body or sheet omission are not supported. Other direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
 usage:
   - description: Repeat a hole along a row, leaving two empty positions.
     code: |
@@ -58,10 +58,16 @@ usage:
       
       seed = Box(10, 6, 4)
       seed = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
+  - description: Distribute four bodies over a fixed span of 90 mm.
+    code: |
+      from cbpf import Box
+
+      model = Box(10, 6, 4).linear_pattern(count=4, extent=90)
 parameters:
   - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
   - {name: count, type: "Scalar", kind: keyword-only, description: Number of instances including the original.}
-  - {name: spacing, type: "Scalar", kind: keyword-only, description: Positive center-to-center pitch in mm.}
+  - {name: spacing, type: "Scalar | None", kind: keyword-only, default: null, description: Positive center-to-center pitch in mm; mutually exclusive with extent.}
+  - {name: extent, type: "Scalar | None", kind: keyword-only, default: null, description: Positive first-to-last distance in mm; mutually exclusive with spacing.}
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Direction in the owning component.}
   - {name: alignment, type: "str", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
@@ -76,3 +82,6 @@ examples:
   - name: Legacy explicitly named cut pattern
     file: examples/shape_pattern_feature/model.py
     expected_file: examples/shape_pattern_feature/expected-ir.yml
+  - name: Linear pattern with fixed extent
+    file: examples/shape_pattern_extent/model.py
+    expected_file: examples/shape_pattern_extent/expected-ir.yml

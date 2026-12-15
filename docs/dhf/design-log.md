@@ -1,10 +1,21 @@
-# Step0175 — Shared material transition validation (Candidate)
+# Step0176 — Linear pattern count and extent (Candidate)
+
+[Change 0445](changes/0445-linear-pattern-extent.md), #947.
+Approved 2026-12-15 13:34 UTC. Existing body/sketch pattern owners and
+source binding retain authored extent, with shared initial pitch
+semantics and the existing result demand. Pinned production SCPF
+0baee90c: preserve existing spacing API; extent is a CBPF extension,
+production parity not claimed. Qualification pending.
+
+# Step0175 — Shared material transition validation (Accepted)
 
 [Change 0444](changes/0444-shared-material-transitions.md), #947.
 Internal P3 consolidation of bound-command owner observation, managed
 scope and receiver effects. Preserve public behavior, exact diagnostics,
 neutral IR and runtime command schema. Pinned production SCPF 0baee90c
-unchanged; no new parity or capability claim. Qualification pending.
+unchanged; no new parity or capability claim. Ready 49546748825 and
+permanent 49549216079 passed; DEV 62a9a4e4, evidence 7d0e5e03,
+exact snapshot e4f2ee62. [S175 and P3 exit review](history/reviews/step0175-shared-material-transitions.md).
 
 # Step0174 — Shared material authoring and ownership (Accepted)
 
