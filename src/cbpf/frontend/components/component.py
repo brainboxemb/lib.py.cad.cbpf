@@ -197,6 +197,7 @@ class _Placement(ABC):
         _place(self, "at", (x, y, z), rotation)
         return self
 
+
 class Component(_Placement):
     """Own independently authored solid shapes, not a Boolean shape."""
 

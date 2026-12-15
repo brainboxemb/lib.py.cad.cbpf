@@ -22,14 +22,17 @@ The following table is the active finding-level progress record.
 | --- | --- | --- |
 | R1 — Repeated continuation policy | Open; S177 focus | One shared semantic rule for equivalent existing demands; remove duplicated history restrictions where they do not prove distinct invariants; preserve boundary validation and diagnostic behavior. |
 | R2 — Asymmetric material result keys | Open; S177 focus | Existing exact result references use a consistent binding contract at applicable operand boundaries; no substitution of aggregate/first body for a role; preserve existing eligibility and ownership. |
-| R3 — Component/Occurrence placement | Open | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
+| R3 — Component/Occurrence placement | Open; S178 candidate | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
 | R4 — Common pattern quantity semantics | Open | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
 | R5 — Residual planner/reference duplication | Open; conditional scope | Resolve or explicitly bound each concrete duplicated rule identified by the audit; no speculative generalized topology or dispatcher rewrite. |
 
 S177 is reserved for a bounded correction of R1/R2. Its detailed design
 and acceptance criteria must be recorded before code changes. A
 partial resolution is not closure of both findings. Allocate later
-numbered steps only after acceptance of the current one. Apply the
+steps only within the approved audit scope; following the maintainer's
+2026-12-15 clarification, independent branch implementation may start
+after the preceding step is merged, but acceptance and publication
+remain serialized. Apply the
 [audit closure rule](../dhf/architecture/development-policy.md#audit-closure-and-roadmap-transition)
 to every step and update this table with exact accepted source/evidence.
 Do not proceed to optional features merely because a numbered step
@@ -70,6 +73,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
 | S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
 | S177 | Shared Operation and Result Contracts | R1/R2 internal candidate; qualification and closure review pending |
+| S178 | Shared Component and Occurrence placement | R3 candidate; predecessor acceptance and closure required before Ready |
 | Later | P4 — Additional distance modes and extrusion extents | Parked functional coverage; reassess after audit closure |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)

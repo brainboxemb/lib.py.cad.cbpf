@@ -49,6 +49,16 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0178] - 2026-12-15
+
+### Internal architecture
+
+- **Changed:** Component and Occurrence share the existing placement
+  methods, including copy, child and datum selection, joints, alignment,
+  surface placement and rigid transforms. The public operation signatures,
+  exact occurrence identity, placement order and supported geometry are
+  unchanged. No model-source migration is required.
+
 ## [Step 0177] - 2026-12-15
 
 ### Internal architecture

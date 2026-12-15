@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from cbpf import Box, Component, ForgeError, Parameter
+from cbpf import Anchor, Assembly, Axis, Box, Component, ForgeError, Occurrence, Parameter
+from cbpf.frontend.authoring import collect_roots
 from cbpf.forge import Forge
 from cbpf.ir import ModelIR, PlacementIR
 from cbpf.ir.pose import Pose
@@ -142,3 +143,74 @@ def test_symbolic_occurrence_position_intent():
     assert pose.position[0] is distance.ir
     assert pose.position[1:] == (2, 3)
     assert tuple(row[3] for row in pose.matrix()[:3]) == (20, 2, 3)
+
+
+@pytest.mark.parametrize(
+    "method",
+    ["copy", "child", "datum", "attach", "align", "on", "move", "rotate", "at"],
+)
+def test_placement_methods_have_one_implementation(method):
+    """Given: The two public placement receivers and a named assembly.
+    When: Inspect their equivalent placement operations.
+    Then: The exact same method implements each contract.
+    """
+    assert getattr(Component, method) is getattr(Occurrence, method)
+    assert getattr(Assembly, method) is getattr(Component, method)
+
+
+@pytest.mark.parametrize("linked", [False, True])
+def test_shared_placement_preserves_action_and_reference_identity(linked):
+    """Given: A completed definition or its linked placement.
+    When: Copy, move, rotate, align and place on an independent support.
+    Then: The exact receiver and ordered actions remain independent.
+    """
+    with collect_roots() as roots:
+        with Component("Support") as support:
+            Box(20, 20, 10)
+        with Component("Part") as part:
+            Box(10, 6, 4)
+        receiver = part.copy(name="Linked") if linked else part
+        intent = receiver.to_ir()
+        assert receiver.move(x=12) is receiver
+        assert receiver.rotate(Axis.Z, 90) is receiver
+        assert receiver.at(x=15, rotation=(0, 0, 0)) is receiver
+        top = support.datum(Anchor.TOP)
+        bottom = receiver.datum(Anchor.BOTTOM)
+        assert bottom.path[0] is intent
+        assert receiver.align(top, bottom) is receiver
+        assert receiver.on(top, x=2, y=3) is receiver
+        copy = receiver.copy(name="Copy")
+        assert copy.to_ir().source is intent
+        actions = tuple(
+            obj for obj in roots.values() if isinstance(obj, PlacementIR)
+        )
+        assert [action.operation for action in actions] == [
+            "move", "rotate", "at", "at", "at"
+        ]
+        assert all(action.target is intent for action in actions)
+        assert actions[3].relative.child.path[0] is intent
+        assert actions[4].relative.support.path[0] is support.to_ir()
+        assert actions[4].relative.child.path[0] is intent
+        assert actions[4].xyz == (2, 3, 7)
+        before = tuple(roots.values())
+        with Component("Other"):
+            with pytest.raises(ForgeError):
+                receiver.move(x=1)
+        assert tuple(roots.values())[:-1] == before
+    assert receiver.to_ir() is intent
+
+
+@pytest.mark.parametrize("linked", [False, True])
+def test_shared_child_paths_keep_exact_occurrence_identity(linked):
+    """Given: A named assembly and an optional linked assembly.
+    When: Select a direct child and its local datum.
+    Then: Preserve the full semantic path and exact child definition.
+    """
+    with collect_roots():
+        with Assembly("Group") as group:
+            with Component("Part") as part:
+                Box(10, 6, 4)
+        receiver = group.copy(name="Linked") if linked else group
+        path = receiver.child("Part").datum(Anchor.TOP).path
+        assert path[0] is receiver.to_ir()
+        assert path[1] is part.to_ir()

@@ -198,8 +198,13 @@ not necessary to ask again for routine implementation choices.
   formatting, typing, tests and documentation independently. Internal refactoring
   is permitted within the approved design and scope.
 - Complete one active modeling step at a time: implement, qualify, merge to dev,
-  publish its accepted evidence, and archive its exact revision before starting the next dependent step.
-  Design preparation may continue, but do not stack unaccepted implementations.
+  publish its accepted evidence, and archive its exact revision before accepting the next step.
+  Maintainer clarification 2026-12-15: after a step is merged to dev, the next
+  approved, independent correction may be implemented and qualified on its
+  own issue branch while permanent qualification and archiving run. Do not
+  modify or race the preceding accepted source and evidence; reconcile the
+  actual dev base and predecessor's exact archive before Ready and merge.
+  Do not stack dependent unmerged implementations.
   Consumer catalog, Extended and Pages work remain independent; do not wait
   on their PRs or jobs before continuing Forge development. Preserve frozen
   snapshots. Do not hold an accepted Forge step for a consumer migration.

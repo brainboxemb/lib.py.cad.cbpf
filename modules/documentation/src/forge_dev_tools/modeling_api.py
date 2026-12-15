@@ -151,7 +151,12 @@ def _effective_method_members(owner: Any, owners: dict[str, Any]) -> dict[str, A
     implementation is already exposed by a documented public ancestor.
     """
     public = {item.canonical_path for item in owners.values()}
-    ancestors = [base for base in owner.mro() if base.canonical_path in public]
+    ancestors = [
+        base
+        for base in owner.mro()
+        if base.canonical_path in public
+        and base.canonical_path != owner.canonical_path
+    ]
     members = dict(owner.members)
     for name, member in owner.all_members.items():
         if name in members or not member.is_function:
@@ -398,6 +403,7 @@ def generate_modeling(
     operations = load_contract(step)
     bindings = validate_bindings(step, package, operations)
     evidence = {entry["symbol"]: entry for entry in inventory}
+    config = _load_yaml(api_metadata_path(step, "api-bindings.yml"))
     for op in operations:
         binding = bindings[op["id"]]
         entry = evidence[binding["evidence"]]
@@ -432,20 +438,23 @@ def generate_modeling(
             path = f"../api-examples/{op['id']}/{index}.json"
             if (output / path).is_file():
                 op["evidence"][f"example_{index}_ir"] = path
-        op["implementation"] = [
-            {
-                "symbol": symbol,
-                "source": str(
-                    Path(
-                        package[symbol.removeprefix(f"{namespace}.")].filepath
-                    ).relative_to(step)
-                ),
-                "line": package[symbol.removeprefix(f"{namespace}.")].lineno,
-            }
-            for symbol in binding["symbols"]
-        ]
+        implementations = []
+        for symbol in binding["symbols"]:
+            owner_path, _, name = symbol.rpartition(".")
+            member = (
+                package[owner_path.removeprefix(f"{namespace}.")].all_members[name]
+                if config.get("effective_method_inventory") and op["form"] == "method"
+                else package[symbol.removeprefix(f"{namespace}.")]
+            )
+            implementations.append(
+                {
+                    "symbol": symbol,
+                    "source": str(Path(member.filepath).relative_to(step)),
+                    "line": member.lineno,
+                }
+            )
+        op["implementation"] = implementations
     data = {"schema": 1, "step": step_name(step), "operations": operations}
-    config = _load_yaml(api_metadata_path(step, "api-bindings.yml"))
     auxiliary = set(config.get("auxiliary_types", []))
     types = [entry for entry in inventory if "value_type" in entry]
     if {entry["symbol"] for entry in types} != auxiliary:
