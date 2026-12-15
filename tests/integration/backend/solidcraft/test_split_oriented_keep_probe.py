@@ -1004,3 +1004,240 @@ def test_move_both_sides_in_shared_definition(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_scale_and_move_both_sides_in_shared_definition(
+    reverse, native_case, native_session, native_query
+):
+    """Given: A two-sided partition in a reusable component definition.
+    When: Scale then move both sides, link and place two occurrences.
+    Then: Preserve the distinct roles and shared geometry through saved edits.
+    """
+    output, command = native_case(f"split_linked_scale_both_{reverse}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    section = ParameterIR("section_mm", LiteralIR(7), "mm")
+    angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
+    stock = ShapeIR(
+        BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
+    )
+    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    part = ComponentIR("Part", (ShapeIR(SplitIR(stock, plane)),))
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Stock")
+    model = ModelIR((witness, part))
+    values = {
+        "height_mm": 6,
+        "section_mm": 7,
+        "angle_deg": 0,
+        "pose_mm": 100,
+        "positive_y_mm": 15,
+        "negative_y_mm": -20,
+        "positive_factor": 1,
+        "negative_factor": 0.75,
+    }
+
+    def verify(backend):
+        h, x, angle, pose = (
+            values[key] for key in ("height_mm", "section_mm", "angle_deg", "pose_mm")
+        )
+        positive, negative = ((x, 20), (0, x)) if angle == 0 else ((0, x), (x, 20))
+        expected = [((49, -1, 0), (51, 1, 2), 8)]
+        for (lo, hi), key in (
+            (positive, "positive_y_mm"),
+            (negative, "negative_y_mm"),
+        ):
+            dy = values[key]
+            factor = values[key.replace("_y_mm", "_factor")]
+            lo, hi = 1 + factor * (lo - 1), 1 + factor * (hi - 1)
+            volume = 8 * (hi - lo) * h
+            expected.extend(
+                (
+                    ((pose - dy - 4, 10 + lo, 0), (pose - dy + 4, 10 + hi, h), volume),
+                    ((196 + dy, 20 - hi, 0), (204 + dy, 20 - lo, h), volume),
+                )
+            )
+        measured = sorted(backend.measure(), key=lambda item: item.minimum)
+        assert len(measured) == len(expected)
+        for body, (minimum, maximum, volume) in zip(
+            measured, sorted(expected), strict=True
+        ):
+            assert body.closed
+            assert body.minimum == pytest.approx(minimum, abs=1e-5)
+            assert body.maximum == pytest.approx(maximum, abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(volume)
+        nodes = {
+            entry["id"]: entry
+            for entry in native_query(backend, "component.list", {})["components"]
+        }
+        assert set(nodes) == {0, component}
+        assert nodes[0]["bodies"] == ["Stock"]
+        assert set(nodes[component]["bodies"]) == {positive_body, negative_body}
+        occurrences = {row["id"]: row for row in nodes[component]["occurrences"]}
+        assert set(occurrences) == {source_id, linked_id}
+        assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
+            (pose, 10, 0)
+        )
+        assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
+        for identity, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": identity})
+            assert row["id"] == identity and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (definition,) = result.created_components
+        component, source_id = definition.component, definition.occurrence
+        (split,) = [
+            item.to_dict()["params"]
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "solid.split_body"
+        ]
+        positive_body = split["body"]
+        assert positive_body != "Stock" and positive_body in definition.bodies
+        (negative_body,) = set(definition.bodies) - {positive_body}
+        partition = result.created_features[-1]
+        features = [
+            (
+                partition,
+                native_query(backend, "timeline.inspect", {"feature": partition})[
+                    "name"
+                ],
+            )
+        ]
+        assert (
+            native_query(backend, "component.activate", {"component": component})[
+                "active"
+            ]
+            == component
+        )
+        moves = [
+            (positive_body, "positive_y_mm"),
+            (negative_body, "negative_y_mm"),
+        ]
+        if reverse:
+            moves.reverse()
+        for body, key in moves:
+            factor_key = key.replace("_y_mm", "_factor")
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": factor_key, "expression": values[factor_key], "unit": ""},
+            )
+            scaled = native_query(
+                backend,
+                "solid.scale",
+                {
+                    "bodies": [body],
+                    "origin": [1, 0, 0],
+                    "factors": [factor_key, 1, 1],
+                },
+            )
+            assert scaled["changed_bodies"] == [body] or (
+                values[factor_key] == 1 and not scaled["changed_bodies"]
+            )
+            assert not scaled["created_bodies"] and not scaled["removed_bodies"]
+            feature = scaled["feature"]
+            assert type(feature) is int and feature not in dict(features)
+            features.append(
+                (
+                    feature,
+                    native_query(backend, "timeline.inspect", {"feature": feature})[
+                        "name"
+                    ],
+                )
+            )
+            native_query(
+                backend,
+                "parameters.add",
+                {"name": key, "expression": values[key], "unit": "mm"},
+            )
+            reply = native_query(
+                backend, "solid.move", {"bodies": [body], "translate": [0, key, 0]}
+            )
+            assert reply["changed_bodies"] == [body]
+            assert not reply["created_bodies"] and not reply["removed_bodies"]
+            feature = reply["feature"]
+            assert type(feature) is int and feature not in dict(features)
+            features.append(
+                (
+                    feature,
+                    native_query(backend, "timeline.inspect", {"feature": feature})[
+                        "name"
+                    ],
+                )
+            )
+        assert (
+            native_query(backend, "component.activate", {"component": 0})["active"] == 0
+        )
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "pose_mm", "expression": values["pose_mm"], "unit": "mm"},
+        )
+        copy = native_query(backend, "occurrence.copy", {"occurrence": source_id})
+        assert copy["component"] == component
+        linked_id = copy["occurrence"]
+        for occurrence, matrix in (
+            (
+                source_id,
+                [[0, -1, 0, "pose_mm"], [1, 0, 0, 10], [0, 0, 1, 0], [0, 0, 0, 1]],
+            ),
+            (
+                linked_id,
+                [[0, 1, 0, 200], [-1, 0, 0, 20], [0, 0, 1, 0], [0, 0, 0, 1]],
+            ),
+        ):
+            reply = native_query(
+                backend,
+                "occurrence.move",
+                {
+                    "occurrence": occurrence,
+                    "capture": True,
+                    "move_grounded": True,
+                    "matrix": matrix,
+                    "space": "local",
+                },
+            )
+            assert reply["occurrence"] == occurrence and reply["pending"] is False
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        failed = native_query(
+            backend,
+            "parameters.change",
+            {"name": "section_mm", "expression": 22},
+        )
+        assert any(
+            error["feature"] == dict(features)[partition]
+            and "does not cut" in error["error"]
+            for error in failed["errors"]
+        ), failed
+        for key, value in (
+            ("section_mm", 7),
+            ("section_mm", 13),
+            ("height_mm", 9),
+            ("angle_deg", 180),
+            ("positive_factor", 1.5),
+            ("negative_factor", 2),
+            ("positive_y_mm", 25),
+            ("negative_y_mm", -12),
+            ("pose_mm", 110),
+            ("section_mm", 2),
+            ("angle_deg", 0),
+            ("positive_factor", 0.5),
+            ("negative_factor", 1),
+            ("height_mm", 6),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
