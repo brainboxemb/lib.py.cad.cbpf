@@ -687,3 +687,120 @@ def test_cut_exact_oriented_convex_side(
             backend.save(design)
             native_query(backend, "doc.open", {"path": str(design)})
             verify(backend)
+
+
+@pytest.mark.parametrize("side", [-1, 1])
+def test_scale_exact_oriented_convex_side(
+    side, native_case, native_session, native_query
+):
+    """Given: A complete Box partition and an unrelated witness.
+    When: Scale just one oriented side about a fixed owner-local point.
+    Then: Preserve the sibling, exact affine material and managed history.
+    """
+    output, command = native_case(f"split_oriented_scale_{side}")
+    design = output / "model.sc"
+    height = ParameterIR("height_mm", LiteralIR(6), "mm")
+    section = ParameterIR("section_mm", LiteralIR(2), "mm")
+    angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
+    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    model = ModelIR((witness, ShapeIR(SplitIR(stock, plane))))
+    values = {"height_mm": 6, "section_mm": 2, "angle_deg": 0, "factor_n": 1.5}
+    pivot_x = 1
+
+    def verify(backend):
+        h, x, angle, factor = (
+            values[key] for key in ("height_mm", "section_mm", "angle_deg", "factor_n")
+        )
+        positive, negative = ((x, 10), (-10, x)) if angle == 0 else ((-10, x), (x, 10))
+        measured = {body.name: body for body in backend.measure()}
+        assert set(measured) == {"Stock", created, "Sentinel"}
+        for identity, (lo, hi) in (("Stock", positive), (created, negative)):
+            stretch = factor if identity == selected else 1
+            xmin = pivot_x + stretch * (lo - pivot_x)
+            xmax = pivot_x + stretch * (hi - pivot_x)
+            body = measured[identity]
+            assert body.closed
+            assert body.minimum == pytest.approx((xmin, -4, 0), abs=1e-5)
+            assert body.maximum == pytest.approx((xmax, 4, h), abs=1e-5)
+            assert body.volume_mm3 == pytest.approx((hi - lo) * 8 * h * stretch)
+        sentinel = measured["Sentinel"]
+        assert sentinel.closed and sentinel.volume_mm3 == pytest.approx(8)
+        assert sentinel.minimum == pytest.approx((49, -1, 0))
+        assert sentinel.maximum == pytest.approx((51, 1, 2))
+        nodes = native_query(backend, "component.list", {})["components"]
+        assert len(nodes) == 1 and set(nodes[0]["bodies"]) == set(measured)
+        for identity, name in features:
+            row = native_query(backend, "timeline.inspect", {"feature": identity})
+            assert row["id"] == identity and row["name"] == name
+
+    with native_session(output, command, role="build") as backend:
+        result = backend.execute(model)
+        (created,) = set(result.created_bodies) - {"Stock", "Sentinel"}
+        selected = "Stock" if side > 0 else created
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "factor_n", "expression": 1.5, "unit": ""},
+        )
+        reply = native_query(
+            backend,
+            "solid.scale",
+            {
+                "bodies": [selected],
+                "origin": [pivot_x, 0, 0],
+                "factors": ["factor_n", 1, 1],
+            },
+        )
+        assert reply["changed_bodies"] == [selected]
+        assert not reply["created_bodies"] and not reply["removed_bodies"]
+        scale = reply["feature"]
+        assert type(scale) is int and scale not in result.created_features
+        features = [
+            (
+                identity,
+                native_query(backend, "timeline.inspect", {"feature": identity})[
+                    "name"
+                ],
+            )
+            for identity in (*result.created_features, scale)
+        ]
+        verify(backend)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend)
+        failed = native_query(
+            backend,
+            "parameters.change",
+            {"name": "factor_n", "expression": 0},
+        )
+        assert any(
+            error["feature"] == dict(features)[scale]
+            and "scale factors must be positive" in error["error"]
+            for error in failed["errors"]
+        ), failed
+        for key, value in (
+            ("factor_n", 1.5),
+            ("section_mm", -3),
+            ("height_mm", 9),
+            ("angle_deg", 180),
+            ("factor_n", 0.75),
+            ("section_mm", 4),
+            ("factor_n", 1),
+            ("angle_deg", 0),
+            ("factor_n", 2),
+            ("height_mm", 6),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == [], (key, edit)
+            values[key] = value
+            verify(backend)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend)
