@@ -18,6 +18,7 @@ class ResultRef:
     role: str
 
     def __post_init__(self) -> None:
+        """Require a valid producer and a nonempty logical role."""
         if (
             type(self.producer) is not int
             or self.producer < 0
