@@ -22,15 +22,17 @@ The following table is the active finding-level progress record.
 | --- | --- | --- |
 | R1 — Repeated continuation policy | Closed for current scope; S177 accepted | One shared semantic rule for equivalent existing demands; remove duplicated history restrictions where they do not prove distinct invariants; preserve boundary validation and diagnostic behavior. |
 | R2 — Asymmetric material result keys | Closed for current scope; S177 accepted | Existing exact result references use a consistent binding contract at applicable operand boundaries; no substitution of aggregate/first body for a role; preserve existing eligibility and ownership. |
-| R3 — Component/Occurrence placement | Open; S178 candidate | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
+| R3 — Component/Occurrence placement | Closed for current scope; S178 accepted | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
 | R4 — Common pattern quantity semantics | Open | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
 | R5 — Residual planner/reference duplication | Open; conditional scope | Resolve or explicitly bound each concrete duplicated rule identified by the audit; no speculative generalized topology or dispatcher rewrite. |
 
 S177 resolved the repeated continuation decision and asymmetric exact
 material binding for the existing supported operations. See the
 [accepted S177 review](../dhf/history/reviews/step0177-shared-operation-result-contracts.md)
-for source, tests and remaining qualified scope boundaries. R3–R5
-remain open. The next bounded correction is R3, shared placement.
+for source, tests and remaining qualified scope boundaries. R3 is closed
+for existing placement scope; see the [accepted S178 review](../dhf/history/reviews/step0178-shared-occurrence-placement.md).
+R4 and R5 remain open. S179 is the next bounded correction (R4), shared
+existing pattern quantities.
 Allocate later steps within the approved audit scope. Independent
 branch implementation may start after the preceding step is merged;
 acceptance and publication must remain serialized. Apply the
@@ -74,7 +76,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
 | S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
 | S177 | Shared Operation and Result Contracts | Accepted; R1/R2 current-scope closure, permanent qualification and exact archive verified (49589846781) |
-| S178 | Shared Component and Occurrence placement | R3 candidate; S177 archive verified, qualification pending |
+| S178 | Shared Component and Occurrence placement | Accepted; permanent 49599187217 and exact archive 323e95d6 verified; R3 current-scope closure |
 | Later | P4 — Additional distance modes and extrusion extents | Parked functional coverage; reassess after audit closure |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)

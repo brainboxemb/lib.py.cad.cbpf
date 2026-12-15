@@ -1,10 +1,12 @@
-# Step0178 — Shared Component and Occurrence placement (Candidate)
+# Step0178 — Shared Component and Occurrence placement (Accepted)
 
 [Change 0447](changes/0447-shared-occurrence-placement.md), #947.
 Architecture correction against audit #1098 R3. Independent branch
 development during S177 permanent qualification is explicitly approved;
 acceptance and publication remain serialized. Preserve public operations,
 exact placement identity and existing backend behavior.
+Accepted DEV ab27b3f2; permanent 49599187217 and exact archive
+323e95d6 verified. [Review](history/reviews/step0178-shared-occurrence-placement.md).
 
 # Step0177 — Shared operation and result contracts (Candidate)
 
