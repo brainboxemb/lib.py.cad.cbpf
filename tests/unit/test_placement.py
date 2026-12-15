@@ -247,7 +247,7 @@ def test_shared_attach_retains_exact_joint_endpoints(linked):
         with pytest.raises(ForgeError):
             receiver.attach(receiver, parent=frame, child=frame, kind="revolute")
         assert tuple(roots.values()) == before
-        assert receiver.attach(
+        attached = receiver.attach(
             support,
             parent=frame,
             child=frame,
@@ -255,7 +255,8 @@ def test_shared_attach_retains_exact_joint_endpoints(linked):
             value=30,
             limits=(0, 90),
             name="Hinge",
-        ) is receiver
+        )
+        assert attached is receiver
         joint = tuple(roots.values())[-1]
         assert isinstance(joint, JointIR)
         assert joint.parent is support.to_ir()
