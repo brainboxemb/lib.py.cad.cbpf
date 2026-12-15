@@ -271,7 +271,9 @@ def test_signed_row_saved_replay(
 
 @pytest.mark.parametrize("kind", ["applied", "sketch"])
 @pytest.mark.parametrize("layout", ["right", "center_reversed", "grid"])
-def test_signed_omission_replay(kind, layout, native_case, native_session, native_query):
+def test_signed_omission_replay(
+    kind, layout, native_case, native_session, native_query
+):
     """Distinguish physical initial selection from persistent logical omission.
 
     Given: Negative pitch and an omitted generated logical slot.
@@ -418,9 +420,7 @@ def test_signed_omission_replay(kind, layout, native_case, native_session, nativ
                 for c in circles(backend)
                 if tuple(round(v, 6) for v in c["center_at"][:2]) == point
             ]
-            query(
-                backend, "sketch.construction", {"curves": [target], "value": True}
-            )
+            query(backend, "sketch.construction", {"curves": [target], "value": True})
             query(backend, "sketch.finish", {})
         verify(backend, stages[0][2])
         backend.save(path)
