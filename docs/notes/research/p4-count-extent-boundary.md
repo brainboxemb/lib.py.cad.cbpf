@@ -122,3 +122,108 @@ bounds/volume and stable feature identity are checked across saved
 reopening. The mixed cut includes distinct witnesses above and below
 the target along the drilling axis. This establishes only the measured
 fixed-target scope, not dynamic participant selection or To Next.
+
+
+## Proposed next public distance contract — for review
+
+S176 count + extent is merged on DEV at e3d8dfea; permanent acceptance
+and archive remain the dependency before the next product milestone.
+Direct runtime feasibility: 49554791047 passed the ten count/extent
+and count/list cases; 49555744681 passed all eighteen cases including
+spacing/extent with and without end copies, start and center. Follow-up
+research adds cyclic wrap, applied-cut and endpoint identity observations.
+Do not merge the research branch or treat its runs as product qualification.
+
+Complete the remaining two linear distance modes as one coherent distance
+contract, subject to maintainer approval. Both existing public methods
+retain the same form (the sketch method additionally takes its source):
+
+```python
+row = stock.linear_pattern(count=4, spacing=30)
+row = stock.linear_pattern(count=4, extent=90)
+row = stock.linear_pattern(count=5, spacing_list=[10, 20, 30])
+row = stock.linear_pattern(spacing=30, extent=80)
+row = stock.linear_pattern(spacing=30, extent=80, copy_at_end=True)
+```
+
+| Inputs | Stations in start alignment, mm |
+| --- | --- |
+| count=4, spacing=30 | 0, 30, 60, 90 |
+| count=4, extent=90 | 0, 30, 60, 90 |
+| count=5, spacing_list=[10, 20, 30] | 0, 10, 30, 60, 70 |
+| spacing=30, extent=80 | 0, 30, 60 |
+| spacing=30, extent=80, copy_at_end=True | 0, 30, 60, 80 |
+
+Use an explicit spacing_list keyword rather than overloading the existing
+scalar spacing and rectangular two-axis spacing tuple. Exactly the four
+combinations above are valid, with count omitted only for spacing + extent.
+For count + list, validate each finite positive gap, including unused gaps
+at count one, and cycle the list from the original independently on both
+sides of a centered row. The original does not move. For spacing + extent,
+derive the initial original-inclusive count; no invented user parameter.
+Center reaches half the extent each way; an optional short last interval
+appears on each side. The existing SolidCraft refusal when pitch exceeds
+the available span (half-span for center) is explicit, rather than silently
+clamping to a seed. Exact divisors must not add another coincident end.
+Keep the existing maximum of 500 initial instances including end copies.
+Existing count + spacing and count + extent, signatures except optional
+count, and inspection encoding remain compatible.
+
+### Code-design review
+
+S176 extends the existing BodyPatternIR and RectangularPatternIR and
+shares linear_pitch. This returns a scalar and is not sufficient evidence
+for nonuniform positions or derived cardinality. Replace or extend that
+shared numerical responsibility once, for both actual callers. Distinguish
+authored scalar expressions from evaluated initial stations, and physical
+index order from SolidCraft logical slot order. Use the existing owner
+classes and exact selection/ledger paths, not a second pattern hierarchy.
+Do not add a per-distance executor. Inspect direct source owners:
+
+- frontend/bodies/shape.py and frontend/sketch.py: the same pattern authoring
+  and parameter extraction; no additional public pattern operation.
+- ir/shape.py BodyPatternIR and ir/sketch_pattern.py RectangularPatternIR:
+  validate the distance combination and expose evaluated initial quantity
+  and stations using one shared calculation; retain symbolic authored
+  quantities. Existing rectangular, path, circular and occurrence patterns
+  are unchanged. A derived count is not serialized as an authored count.
+- ir/parameter_units.py: count is dimensionless, each spacing-list entry
+  and extent is a length; preserve existing unit resolution for expressions.
+- backend/solidcraft/translators/patterns.py and sketch_pattern.py:
+  preserve existing command and source binding, lower the authored mode
+  and fields to count_list or spacing_extent. Initial expected count and
+  copies use the shared evaluated quantity. Do not send frozen offsets
+  or synthesize a count expression in the runtime command.
+- backend/solidcraft/sketch_grid.py and ir/profile_selection.py:
+  existing physical-grid evidence must resolve nonuniform station positions
+  against measured curves rather than dividing by a fictitious pitch.
+  Reuse one mapping approach and exact observed identities. The uniform
+  grid and collapsed axis regressions must remain intact. Selection denotes
+  fixed initial curves, not a dynamic subset after count changes.
+- backend/solidcraft/pattern_alignment.py: logical skip order and physical
+  order remain distinct; monotone gaps preserve the order but not uniform
+  positions. No implicit new suppression semantics. Explicitly qualify
+  or retain the existing unqualified omission/auto_suppress boundaries.
+  End-copy identity across edits requires observed evidence before exposing
+  dynamic selection semantics.
+
+Pinned SolidCraft implementation: crates/doc/src/eval.rs at
+4779e45a4dc7e81bded1b43a708281fc55cd3988, pattern_row and
+PatternRow::offsets (23130–23255). The same routine evaluates solid and
+sketch distances. The derived quantity uses reach=extent or extent/2,
+tolerance 1e-9*max(extent,1), and floor((reach+tolerance)/spacing).
+It rejects pitch beyond reach+tolerance; when a partial interval remains
+above tolerance it optionally adds one end slot per side. Test float
+divisors and the final total limit. CBPF's initial check must agree with
+the actual command; the modeler still owns recomputation after saved edits.
+The upstream limit on positive lengths and lists is a backend bound,
+not a new neutral CAD assumption unless existing CBPF policy requires it.
+
+Acceptance: same ordinary body, applied-feature and sketch sources;
+literal/symbolic counts, lengths, cyclic lists, both alignments/reversal,
+derived initial quantity and saved recomputation; exact independent
+stations/volumes and unaffected witnesses. Test invalid combinations
+before mutation and preserve previous serialized/wire examples. No
+production SCPF parity claim (its pinned public linear pattern has
+count + scalar spacing only). Two-direction distance modes and extrusion
+extents remain the next P4 work, not a prerequisite to this linear contract.
