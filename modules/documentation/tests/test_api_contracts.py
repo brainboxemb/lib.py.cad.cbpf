@@ -143,7 +143,9 @@ def test_inherited_api_contract_rejects_mismatched_declarations():
         resolve_aliases=True,
     )
     validate_bindings(ROOT, package, operations)
-    operation = next(op for op in operations if op["id"] == "components.rotate-component")
+    operation = next(
+        op for op in operations if op["id"] == "components.rotate-component"
+    )
     operation["overloads"][1][0]["default"] = 1
     with pytest.raises(ValueError, match="Parameter contract mismatch"):
         validate_bindings(ROOT, package, operations)

@@ -2,7 +2,16 @@ from pathlib import Path
 
 import pytest
 
-from cbpf import Anchor, Assembly, Axis, Box, Component, ForgeError, Occurrence, Parameter
+from cbpf import (
+    Anchor,
+    Assembly,
+    Axis,
+    Box,
+    Component,
+    ForgeError,
+    Occurrence,
+    Parameter,
+)
 from cbpf.frontend.authoring import collect_roots
 from cbpf.forge import Forge
 from cbpf.ir import ModelIR, PlacementIR
@@ -185,7 +194,11 @@ def test_shared_placement_preserves_action_and_reference_identity(linked):
             obj for obj in roots.values() if isinstance(obj, PlacementIR)
         )
         assert [action.operation for action in actions] == [
-            "move", "rotate", "at", "at", "at"
+            "move",
+            "rotate",
+            "at",
+            "at",
+            "at",
         ]
         assert all(action.target is intent for action in actions)
         assert actions[3].relative.child.path[0] is intent
@@ -194,6 +207,7 @@ def test_shared_placement_preserves_action_and_reference_identity(linked):
         assert actions[4].xyz == (2, 3, 7)
         before = tuple(roots.values())
         with Component("Other"):
+            Box(2, 2, 2)
             with pytest.raises(ForgeError):
                 receiver.move(x=1)
         assert tuple(roots.values())[:-1] == before
