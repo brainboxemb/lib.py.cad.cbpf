@@ -325,9 +325,7 @@ def test_spacing_extent_replay(
     When: Cross exact divisors and partial end intervals, then reopen.
     Then: Derive the physical stations without duplicate end copies.
     """
-    output, command = native_case(
-        f"spacing_extent_{kind}_{centered}_{copy_at_end}"
-    )
+    output, command = native_case(f"spacing_extent_{kind}_{centered}_{copy_at_end}")
     path = output / "model.sc"
     query = native_query
 
@@ -341,12 +339,10 @@ def test_spacing_extent_replay(
             bodies = backend.measure()
             assert len(bodies) == len(expected)
             assert all(
-                body.closed and body.volume_mm3 == pytest.approx(8)
-                for body in bodies
+                body.closed and body.volume_mm3 == pytest.approx(8) for body in bodies
             )
             positions = {
-                body.name: (body.minimum[0] + body.maximum[0]) / 2
-                for body in bodies
+                body.name: (body.minimum[0] + body.maximum[0]) / 2 for body in bodies
             }
             assert positions["Seed"] == pytest.approx(0)
             assert sorted(positions.values()) == pytest.approx(expected)
@@ -367,9 +363,11 @@ def test_spacing_extent_replay(
         return result
 
     with native_session(output, command, role="build") as backend:
-        query(backend, "parameters.add", {
-            "name": "extent_mm", "expression": 80, "unit": "mm"
-        })
+        query(
+            backend,
+            "parameters.add",
+            {"name": "extent_mm", "expression": 80, "unit": "mm"},
+        )
         options = {
             "distance1": "spacing_extent",
             "extent1": "extent_mm",
@@ -378,10 +376,16 @@ def test_spacing_extent_replay(
         }
         if kind == "body":
             backend.execute(ModelIR((ShapeIR(BoxIR(2, 2, 2), name="Seed"),)))
-            query(backend, "solid.pattern.rectangular", {
-                "bodies": ["Seed"], "dir1": [1, 0, 0],
-                "spacing1": 15, **options,
-            })
+            query(
+                backend,
+                "solid.pattern.rectangular",
+                {
+                    "bodies": ["Seed"],
+                    "dir1": [1, 0, 0],
+                    "spacing1": 15,
+                    **options,
+                },
+            )
         else:
             (sketch,) = backend.execute(
                 ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(2),)),))
@@ -389,10 +393,17 @@ def test_spacing_extent_replay(
             (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
             seed = curve["id"]
             query(backend, "sketch.edit", {"sketch": sketch})
-            query(backend, "sketch.pattern.rectangular", {
-                "sketch": sketch, "entities": [seed], "dir": [1, 0],
-                "spacing": 15, **options,
-            })
+            query(
+                backend,
+                "sketch.pattern.rectangular",
+                {
+                    "sketch": sketch,
+                    "entities": [seed],
+                    "dir": [1, 0],
+                    "spacing": 15,
+                    **options,
+                },
+            )
             query(backend, "sketch.finish", {})
         verify(backend, stations(80))
         backend.save(path)
@@ -402,9 +413,11 @@ def test_spacing_extent_replay(
         query(backend, "doc.open", {"path": str(path)})
         verify(backend, stations(80))
         for extent in (90, 45, 30, 80):
-            result = query(backend, "parameters.change", {
-                "name": "extent_mm", "expression": extent
-            })
+            result = query(
+                backend,
+                "parameters.change",
+                {"name": "extent_mm", "expression": extent},
+            )
             assert result["errors"] == [], result
             verify(backend, stations(extent))
             backend.save(path)
