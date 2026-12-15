@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.backend.core.execution import ResultRef
+from cbpf.backend.core.execution import ResultRef, result_keys_overlap, result_producer
 from cbpf.backend.execution import BodyExecution
 from cbpf.shared.diagnostics import ForgeError
 
@@ -395,3 +395,34 @@ def test_complete_role_set_transfer_is_atomic():
     assert execution.final((3, 1)) == (*members, "Witness")
     assert execution.feature(2) == "Partition"
     assert execution.feature(3) == "Transform"
+
+
+def test_exact_fixed_keys_share_scalar_resolution():
+    """Given: Two distinct material roles from one producer and an independent body.
+    When: Bind a fixed set of exact keys and consume one selected role.
+    Then: Preserve the other role, reject stale or aggregate keys and keep identities.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Stock",))
+    execution.record_roles(
+        (("positive", ("A",)), ("negative", ("B",))),
+        consumed=("Stock",),
+    )
+    execution.record(("Witness",))
+    positive = ResultRef(1, "positive")
+    negative = ResultRef(1, "negative")
+    assert result_producer(positive) == result_producer(negative) == 1
+    assert result_keys_overlap(1, positive)
+    assert result_keys_overlap(negative, 1)
+    assert not result_keys_overlap(positive, negative)
+    assert not result_keys_overlap(negative, 2)
+    assert execution.fixed_operands((negative, 2, positive)) == ("B", "Witness", "A")
+    for keys in ((1, 2), (positive, positive), (True, 2)):
+        with pytest.raises(ForgeError):
+            execution.fixed_operands(keys)
+    assert execution.final((positive, negative, 2)) == ("A", "B", "Witness")
+    execution.record(("A",), consumed=("A",))
+    with pytest.raises(ForgeError, match="live operand"):
+        execution.fixed_operands((positive, 2))
+    assert execution.fixed_operands((negative, 3)) == ("B", "A")
+    assert execution.final((3, negative, 2)) == ("A", "B", "Witness")

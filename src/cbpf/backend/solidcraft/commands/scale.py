@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from typing import Literal
 
 from cbpf.backend.solidcraft.commands.command import BodyCommand
+from cbpf.ir.operations.history import MaterialUse
 from cbpf.shared.geometry.frame import XYZ
 
 WireScalar = float | str
@@ -12,6 +13,8 @@ WireScalar = float | str
 @dataclass(frozen=True)
 class ScaleCommand(BodyCommand):
     """Scale one observed body about a fixed or associated point."""
+
+    material_use = MaterialUse.SCALE
 
     factor: WireScalar | tuple[WireScalar, WireScalar, WireScalar]
     origin: XYZ | None

@@ -1,3 +1,11 @@
+# Step0177 — Shared operation and result contracts (Candidate)
+
+[Change 0446](changes/0446-shared-operation-result-contracts.md), #947.
+Architecture correction against audit #1098 R1/R2. Preserve existing
+public behavior, neutral encoding, ownership and SolidCraft command
+schema. One continuation policy and shared exact operand binding;
+qualification and finding-level closure pending.
+
 # Step0176 — Linear pattern count and extent (Accepted)
 
 [Change 0445](changes/0445-linear-pattern-extent.md), #947.

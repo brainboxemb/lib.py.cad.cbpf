@@ -115,33 +115,9 @@ class SolidExecutor:
             source_bindings: dict[str, str] = {}
             source_sketch: int | None = None
             expected_new_bodies = 1
-            command = step.command
-            target: str | None
-            if step.target_demand == "fixed":
-                if (
-                    not isinstance(command, ExtrudeCommand)
-                    or step.target is not None
-                    or step.tool is not None
-                ):
-                    raise invalid_response("Invalid fixed participant command.")
-                target, tool = None, None
-                command = command.bind_targets(
-                    execution.fixed_operands(step.fixed_targets)
-                )
-            elif step.target_demand == "complete_set":
-                if (
-                    not isinstance(command, PatternCommand)
-                    or step.target is None
-                    or step.tool is not None
-                    or command.feature_sources != (step.target,)
-                ):
-                    raise invalid_response("Missing exact complete-set producer.")
-                target, tool = None, None
-                command = command.bind_set(execution.operands(step.target))
-            else:
-                target = execution.operand(step.target)
-                tool = execution.operand(step.tool)
-                command = command.bind(target, tool)
+            command, target, tool = step.bind_material(
+                execution.operand, execution.operands, execution.fixed_operands
+            )
             live = execution.live
             if isinstance(
                 command, (MirrorCommand, FeatureMirrorCommand, SplitCommand)

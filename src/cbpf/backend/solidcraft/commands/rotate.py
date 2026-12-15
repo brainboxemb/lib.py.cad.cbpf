@@ -3,12 +3,15 @@
 from dataclasses import dataclass, replace
 
 from cbpf.backend.solidcraft.commands.command import BodyCommand
+from cbpf.ir.operations.history import MaterialUse
 from cbpf.shared.geometry.rotation import Matrix4
 
 
 @dataclass(frozen=True)
 class RotateCommand(BodyCommand):
     """Rotate an existing body without creating a copy."""
+
+    material_use = MaterialUse.ROTATE
 
     matrix: Matrix4 | None
     body_name: str | None = None

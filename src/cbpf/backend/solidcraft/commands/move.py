@@ -3,11 +3,14 @@
 from dataclasses import dataclass, replace
 
 from cbpf.backend.solidcraft.commands.command import BodyCommand
+from cbpf.ir.operations.history import MaterialUse
 
 
 @dataclass(frozen=True)
 class MoveCommand(BodyCommand):
     """Translate a body identified by the preceding observed result."""
+
+    material_use = MaterialUse.MOVE
 
     offset: tuple[float | str, float | str, float | str]
     body_name: str | None

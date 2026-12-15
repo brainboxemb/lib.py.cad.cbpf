@@ -1,6 +1,10 @@
 schema: 1
-branch: issue/947-s176-count-extent
-steps: [step0176]
-layers: [static, backend]
+branch: issue/947-s177-shared-operation-result-contracts
+steps: [step0177]
+layers: [static, unit, integration, backend]
 library_tests:
-  - integration/backend/solidcraft/test_adapter_linear_extent.py
+  - integration/backend/solidcraft/test_adapter_split_roles_replay.py
+  - integration/backend/solidcraft/test_adapter_split_retention_replay.py
+  - integration/backend/solidcraft/test_adapter_scale_composition.py
+  - integration/backend/solidcraft/test_adapter_joint_cut_replay.py
+  - integration/backend/solidcraft/test_adapter_complete_set_replay.py

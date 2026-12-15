@@ -3,7 +3,12 @@
 from dataclasses import dataclass, field, fields, is_dataclass, replace
 from typing import Any
 
-from cbpf.backend.core.execution import ResultKey, ResultRef
+from cbpf.backend.core.execution import (
+    ResultKey,
+    ResultRef,
+    result_keys_overlap,
+    result_producer,
+)
 from cbpf.backend.core.references import local_owner_orientation
 from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
@@ -66,7 +71,11 @@ from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
-from cbpf.ir.operations.history import material_closure, material_dependencies
+from cbpf.ir.operations.history import (
+    RestrictedMaterial,
+    material_closure,
+    material_dependencies,
+)
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.revolve import RevolveIR
@@ -212,6 +221,10 @@ class ShapeTranslator:
         retained_history: set[int] = set()
         for index, step in enumerate(commands):
             target_index = step.target_index
+            if isinstance(step.tool, ResultRef) or any(
+                isinstance(key, ResultRef) for key in step.fixed_targets
+            ):
+                raise _copy_error("Complete Split material results are terminal.")
             if (
                 step.extrusion is not None
                 and step.extrusion.independent_text
@@ -252,19 +265,18 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Scale requires an unannotated transform chain and stable scalar source."
                 )
+            plain_continuation = not (
+                step.tool is not None
+                or step.fixed_targets
+                or step.material is not None
+                or step.appearance is not None
+                or step.named_feature is not None
+                or step.feature_target is not None
+                or step.pattern_source
+            )
+            use = step.command.material_use
             if isinstance(step.command, ScaleCommand) or step.target in scale_history:
-                if (
-                    not isinstance(
-                        step.command, (ScaleCommand, MoveCommand, RotateCommand)
-                    )
-                    or step.tool is not None
-                    or step.fixed_targets
-                    or step.material is not None
-                    or step.appearance is not None
-                    or step.named_feature is not None
-                    or step.feature_target is not None
-                    or step.pattern_source
-                ):
+                if not RestrictedMaterial.SCALED.accepts(use) or not plain_continuation:
                     raise _copy_error(
                         "Scale history supports only ordered Scale, Move and Rotate."
                     )
@@ -279,16 +291,11 @@ class ShapeTranslator:
                     raise _copy_error("Expected an exact oriented Split producer.")
             if step.target in retained_history or isinstance(step.target, ResultRef):
                 if (
-                    not isinstance(step.command, MoveCommand)
-                    or step.tool is not None
-                    or step.fixed_targets
-                    or step.material is not None
-                    or step.appearance is not None
-                    or step.named_feature is not None
-                    or step.feature_target is not None
-                    or step.pattern_source
+                    not RestrictedMaterial.RETAINED_SPLIT.accepts(use)
+                    or not plain_continuation
                 ):
                     raise _copy_error("Retained Split supports only relative Move.")
+                assert isinstance(step.command, MoveCommand)
                 commands[index] = replace(
                     step, command=replace(step.command, retained_split=True)
                 )
@@ -321,11 +328,7 @@ class ShapeTranslator:
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
-                source = commands[
-                    dependency.producer
-                    if isinstance(dependency, ResultRef)
-                    else dependency
-                ]
+                source = commands[result_producer(dependency)]
                 if dependency in scale_history and (
                     step.target != dependency or index not in scale_history
                 ):
@@ -1235,7 +1238,7 @@ def _validate_sheet_plan(
         target = step.target_index
         if step.sheet is not None:
             valid = target is None and step.tool is None
-        elif target in known or step.tool in known:
+        elif target in known or step.tool_index in known:
             rigid = isinstance(command, (MoveCommand, RotateCommand))
             valid = (
                 target in live
@@ -1383,17 +1386,13 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
 
 
 def _available(key: ResultKey, commands: list[PlannedCommand]) -> bool:
-    index = key.producer if isinstance(key, ResultRef) else key
+    index = result_producer(key)
     return not any(
-        step.tool == index
-        or index in step.fixed_targets
+        (step.tool is not None and result_keys_overlap(key, step.tool))
+        or any(result_keys_overlap(key, target) for target in step.fixed_targets)
         or (
-            step.target_index == index
-            and (
-                not isinstance(key, ResultRef)
-                or not isinstance(step.target, ResultRef)
-                or step.target == key
-            )
+            step.target is not None
+            and result_keys_overlap(key, step.target)
             and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
         )
         for step in commands[index + 1 :]

@@ -31,7 +31,9 @@ from cbpf.ir.loft import LoftIR
 from cbpf.ir.operations.history import (
     Continuity,
     Lineage,
+    MaterialUse,
     Relation,
+    RestrictedMaterial,
     at_history_offset,
     can_name,
     can_suppress,
@@ -39,6 +41,8 @@ from cbpf.ir.operations.history import (
     legacy_pattern_history,
     lineage_of,
     resolve_operation_refs,
+    restricted_material,
+    restricted_origin,
 )
 from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
@@ -204,7 +208,11 @@ class ShapeIR:
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
-        if split_history(self) is not None and (
+        restriction = restricted_material(self)
+        if restriction in (
+            RestrictedMaterial.RETAINED_SPLIT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+        ) and (
             self.name is not None
             or self.feature_name is not None
             or self.operation_name is not None
@@ -216,7 +224,7 @@ class ShapeIR:
             raise _split_result_reference()
         if (
             isinstance(self.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR))
-            and has_scale_history(self)
+            and restriction is RestrictedMaterial.SCALED
             and (
                 self.name != self.geometry.source.name
                 or self.feature_name is not None
@@ -972,7 +980,7 @@ class ScaleIR(AuthoredOriginIR):
 
     def lineage(self) -> Lineage:
         """Retain the same material receiver, not a new partition."""
-        return Lineage(self.source, relation=Relation.TRANSFORM)
+        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.SCALE)
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Transform the authored origin while retaining its dependencies."""
@@ -1036,7 +1044,7 @@ class BodyMoveIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(self.source, relation=Relation.TRANSFORM)
+        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE)
 
     def __post_init__(self) -> None:
         """Validate source and preserve an ordered symbolic or literal displacement."""
@@ -1267,7 +1275,7 @@ class BodyRotateIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(self.source, relation=Relation.TRANSFORM)
+        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.ROTATE)
 
     def __post_init__(self) -> None:
         """Validate a typed source and finite nonzero XYZ degrees."""
@@ -2175,17 +2183,17 @@ def body_label(name: str | None) -> str | None:
 
 def split_history(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
     """Identify a partition reached through ordered relative moves."""
-    while isinstance(shape.geometry, BodyMoveIR):
-        shape = shape.geometry.source
-    geometry = shape.geometry
-    return geometry if isinstance(geometry, (SplitIR, SplitSideIR)) else None
+    origin = restricted_origin(shape)
+    if origin is not None:
+        geometry = origin[1].geometry
+        if isinstance(geometry, (SplitIR, SplitSideIR)):
+            return geometry
+    return None
 
 
 def has_scale_history(shape: ShapeIR) -> bool:
     """Identify a scale within a contiguous same-receiver rigid transform chain."""
-    while isinstance(shape.geometry, (BodyMoveIR, BodyRotateIR)):
-        shape = shape.geometry.source
-    return isinstance(shape.geometry, ScaleIR)
+    return restricted_material(shape) is RestrictedMaterial.SCALED
 
 
 def _anchor(value: Anchor | str) -> Anchor:

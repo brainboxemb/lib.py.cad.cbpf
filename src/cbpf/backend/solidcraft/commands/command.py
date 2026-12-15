@@ -3,10 +3,15 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from typing import ClassVar
+
+from cbpf.ir.operations.history import MaterialUse
 
 
 class Command(ABC):
     """A native CAD operation, independent of transport and execution state."""
+
+    material_use: ClassVar[MaterialUse] = MaterialUse.OTHER
 
     @abstractmethod
     def to_dict(self) -> dict[str, object]:

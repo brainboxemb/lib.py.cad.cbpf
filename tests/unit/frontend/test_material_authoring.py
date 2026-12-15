@@ -5,8 +5,9 @@ from functools import partial
 import pytest
 
 import cbpf.frontend.bodies.shape as authoring
-from cbpf import Box, ForgeError, Parameter, Plane, cut, feature
-from cbpf.frontend.authoring import collect_roots, register
+from cbpf import Box, ForgeError, Keep, Parameter, Plane, cut, feature
+from cbpf.frontend.authoring import collect_component, collect_roots, register
+from cbpf.ir.operations.history import MaterialUse, RestrictedMaterial
 from cbpf.ir.shape import SplitSideIR
 
 
@@ -116,3 +117,82 @@ def test_move_capture_and_root_rollback(monkeypatch):
             moved = stock.move(x=3)
         assert tuple(roots.values()) == (moved,)
         assert handle._configuration_target() is moved.to_ir()
+
+
+@pytest.mark.parametrize("local", [False, True])
+@pytest.mark.parametrize(
+    "history, operation, accepted",
+    [
+        ("scale", "move", True),
+        ("scale", "rotate", True),
+        ("scale", "scale", True),
+        ("scale", "cut", False),
+        ("retained", "move", True),
+        ("retained", "rotate", False),
+        ("retained", "scale", False),
+        ("retained", "cut", False),
+        ("complete", "move", False),
+        ("complete", "rotate", False),
+        ("complete", "scale", False),
+        ("complete", "cut", False),
+    ],
+)
+def test_existing_continuation_contract_across_owners(
+    local, history, operation, accepted
+):
+    """Given: The same material history at root or in a component.
+    When: Apply an existing continuation or an independent material consumer.
+    Then: Preserve the qualified operation and owner rules, without scope mutation on refusal.
+    """
+    collector = collect_component if local else collect_roots
+    with collector() as roots:
+        stock = Box(20, 8, 6)
+        witness = Box(2, 2, 2)
+        if history == "scale":
+            result = stock.scale(2)
+        else:
+            keep = Keep.POSITIVE if history == "retained" else Keep.BOTH
+            result = stock.split(Plane.YZ, keep=keep)
+        before = tuple(roots.values())
+        action = {
+            "move": lambda: result.move(x=3),
+            "rotate": lambda: result.rotate(z=10),
+            "scale": lambda: result.scale(2),
+            "cut": lambda: result - witness,
+        }[operation]
+        if accepted:
+            continued = action()
+            assert continued.to_ir().geometry.source is result.to_ir()
+            assert tuple(roots.values()) == (witness, continued)
+        else:
+            with pytest.raises(ForgeError) as caught:
+                action()
+            assert caught.value.code == (
+                "INVALID_SCALE" if history == "scale" else "INVALID_SPLIT"
+            )
+            assert tuple(roots.values()) == before
+
+
+def test_frontend_consults_shared_continuation_policy(monkeypatch):
+    """Given: A scaled body and a shared policy that refuses Move.
+    When: Author a relative displacement.
+    Then: Consult the shared rule and preserve the original root.
+    """
+    with collect_roots() as roots:
+        result = Box(20, 8, 6).scale(2)
+        before = tuple(roots.values())
+        original = RestrictedMaterial.accepts
+        calls = []
+
+        def accepts(restriction, use):
+            calls.append((restriction, use))
+            if restriction is RestrictedMaterial.SCALED and use is MaterialUse.MOVE:
+                return False
+            return original(restriction, use)
+
+        monkeypatch.setattr(RestrictedMaterial, "accepts", accepts)
+        with pytest.raises(ForgeError) as caught:
+            result.move(x=3)
+        assert caught.value.code == "INVALID_SCALE"
+        assert (RestrictedMaterial.SCALED, MaterialUse.MOVE) in calls
+        assert tuple(roots.values()) == before
