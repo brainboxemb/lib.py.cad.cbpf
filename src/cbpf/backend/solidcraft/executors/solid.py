@@ -19,6 +19,7 @@ from cbpf.backend.solidcraft.commands.mirror import (
     MirrorCommand,
     RemoveCommand,
 )
+from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
@@ -336,7 +337,12 @@ class SolidExecutor:
                 perforation_before = self._sheets.observe_flat_pattern(target)
             fixed_owner_before = None
             fixed_owner_after = None
-            if step.fixed_targets or isinstance(command, (SplitCommand, ScaleCommand)):
+            retained_move = isinstance(command, MoveCommand) and command.retained_split
+            if (
+                step.fixed_targets
+                or isinstance(command, (SplitCommand, ScaleCommand))
+                or retained_move
+            ):
                 fixed_owner_before = observe_fixed_owner(
                     native_payload(
                         session.call(
@@ -445,6 +451,8 @@ class SolidExecutor:
                 fixed_owner_before=fixed_owner_before,
                 fixed_owner_after=fixed_owner_after,
             )
+            if retained_move and transition.feature in features:
+                raise invalid_response("Repeated retained Move feature identity.")
             retention_feature = None
             if isinstance(command, SplitCommand) and command.keep is not Keep.BOTH:
                 assert fixed_owner_after is not None

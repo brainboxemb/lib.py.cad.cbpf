@@ -11,6 +11,7 @@ class MoveCommand(BodyCommand):
 
     offset: tuple[float | str, float | str, float | str]
     body_name: str | None
+    retained_split: bool = False
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind the observed target while preserving this command's fields."""

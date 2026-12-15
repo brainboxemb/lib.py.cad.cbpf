@@ -210,9 +210,7 @@ def test_retain_convex_side_in_shared_definition(
         assert nodes[component]["bodies"] == [kept]
         occurrences = {row["id"]: row for row in nodes[component]["occurrences"]}
         assert set(occurrences) == {source_id, linked_id}
-        assert occurrences[source_id]["transform"][3][:3] == pytest.approx(
-            (pose, 10, 0)
-        )
+        assert occurrences[source_id]["transform"][3][:3] == pytest.approx((pose, 10, 0))
         assert occurrences[linked_id]["transform"][3][:3] == pytest.approx((200, 20, 0))
         for identity, name in features:
             row = native_query(backend, "timeline.inspect", {"feature": identity})

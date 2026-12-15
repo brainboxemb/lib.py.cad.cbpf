@@ -1,4 +1,20 @@
-# Step0170 — Terminal oriented Split retention (Candidate)
+# Step0171 — Relative Move after oriented retention (Accepted)
+
+[Change 0440](changes/0440-retained-side-move.md), #1044.
+S170 permanent and exact archive verified. Continue the approved
+oriented Split composition target through the existing relative
+Move method. One retained Box half-space may move repeatedly; no
+new syntax, arbitrary scalar use, complete partition side access
+or backend-specific IR. Pinned production SCPF 0baee90c has no
+Split API; additive CBPF behavior, no production or runtime change.
+Preserve existing ownership ledger and partition boundary.
+Full Ready 49509659839 and permanent 49511250802 passed: 2223 unit,
+500 source integration, 539 tooling, 7 architecture, 876 SolidCraft.
+Accepted DEV 39aca410, evidence d9af0124, exact snapshot 54dd5727.
+Extended 49512419290 passed.
+[S171 review](history/reviews/step0171-retained-side-move.md).
+
+# Step0170 — Terminal oriented Split retention (Accepted)
 
 [Change 0439](changes/0439-oriented-split-retention.md), #1044.
 S169 permanent and exact archive verified. Approved Keep modes, initial
@@ -6,7 +22,8 @@ exclusive Box/relative Move scope; default BOTH unchanged and all
 results terminal. Exact two-piece partition then managed removal,
 validated owner inventory and final single ledger transition. No
 dynamic side references, arbitrary concave retention or runtime change.
-Candidate qualification pending.
+Permanent 49503180832, evidence 51d43def and exact snapshot 70d06091.
+[S170 review](history/reviews/step0170-oriented-split-retention.md).
 
 # Step0169 — Receiver-relative associative Scale pivots (Accepted)
 

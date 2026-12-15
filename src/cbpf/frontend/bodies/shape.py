@@ -64,6 +64,7 @@ from cbpf.ir.shape import (
     SplitIR,
     body_label,
     has_scale_history,
+    split_history,
 )
 from cbpf.ir.sheet_metal import (
     FixedPoint,
@@ -279,8 +280,11 @@ class Shape:
         Returns:
             A translated shape without modifying the original.
         """
-        self._require_scalar_result(allow_scale=True)
-        require_owned(self)
+        self._require_scalar_result(allow_scale=True, allow_retained_move=True)
+        if split_history(self._intent) is not None:
+            require_material_roots(self, operation="Move", code="INVALID_SPLIT")
+        else:
+            require_owned(self)
         result = Shape(
             self._intent.translated(
                 dimension_value(x), dimension_value(y), dimension_value(z)
@@ -399,7 +403,7 @@ class Shape:
             keep: Retain both sides or one oriented side of supported convex stock.
 
         Returns:
-            The terminal material result containing the retained partition pieces.
+            The retained partition, with relative Move available for one retained side.
 
         Raises:
             ForgeError: Invalid ownership, plane or terminal result use.
@@ -1286,15 +1290,20 @@ class Shape:
         """Return the immutable intent; no second tree is built."""
         return self._intent
 
-    def _require_scalar_result(self, *, allow_scale: bool = False) -> None:
-        """Reject terminal results and unsupported uses of scale history."""
+    def _require_scalar_result(
+        self, *, allow_scale: bool = False, allow_retained_move: bool = False
+    ) -> None:
+        """Reject terminal results and unsupported uses of restricted histories."""
         if not allow_scale and has_scale_history(self._intent):
             raise ForgeError(
                 "INVALID_SCALE",
                 "Scale history supports only ordered Scale, Move and Rotate operations.",
                 "model_definition",
             )
-        if isinstance(self._intent.geometry, SplitIR):
+        partition = split_history(self._intent)
+        if partition is not None and not (
+            allow_retained_move and partition.keep is not Keep.BOTH
+        ):
             raise ForgeError(
                 "INVALID_SPLIT",
                 "Split material result is terminal.",

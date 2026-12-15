@@ -14,8 +14,6 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
-- Add terminal oriented Split retention for Box and relative Move histories with `keep=Keep.POSITIVE` or `Keep.NEGATIVE`; default `Keep.BOTH` retains the full partition.
-
 ### Public API and behavior
 
 - **Changed:** `Hole.at(x, y, z)` with omitted `direction` delegates
@@ -50,6 +48,66 @@ and API of the step in which they appear.
   0.62.0 return viewport observations for the exact ray request, which
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
+
+## [Step 0171] - 2026-12-15
+
+### Public API and behavior
+
+- **Changed:** A Box partition retained with `Keep.POSITIVE` or
+  `Keep.NEGATIVE` supports ordered relative `Shape.move(...)` calls.
+  Use literal distances or editable parameter expressions. Each managed
+  Move preserves the retained side and its independent operation identity.
+
+  ```python
+  from cbpf import Box, Keep, Parameter, Plane
+
+  distance = Parameter("move_mm", 15, unit="mm")
+  model = Box(20, 8, 6).split(Plane.YZ, keep=Keep.POSITIVE)
+  model = model.move(y=distance).move(z=10)
+  ```
+
+  The same composition works inside supported shared component
+  definitions before occurrence placement. No new method signatures or
+  model-source migration are required.
+
+### Known limitations
+
+- `Keep.BOTH` remains terminal. Independent side access, rotation,
+  Scale, Boolean operations and other downstream geometry or datum
+  references remain unsupported on retained results. General concave
+  side membership remains unsupported.
+
+## [Step 0170] - 2026-12-15
+
+### Public API and behavior
+
+- **Added:** `Shape.split(plane, keep=Keep.BOTH)` accepts the
+  keyword-only `keep` argument. `Keep.POSITIVE` retains material on
+  the side pointed to by the oriented plane normal; `Keep.NEGATIVE`
+  retains the opposite side. The default `Keep.BOTH` preserves
+  the complete partition and existing model behavior.
+
+  ```python
+  from cbpf import Box, Keep, Plane
+
+  stock = Box(20, 8, 6)
+  model = stock.split(Plane.YZ.move(x=2), keep=Keep.POSITIVE)
+  ```
+
+  This example retains the 384 mm³ portion on the positive side
+  of the plane at x=2 mm. Plane offsets, orientation and supported
+  source dimensions remain editable, including in shared component
+  definitions before occurrence placement. No model-source migration
+  is required.
+
+### Known limitations
+
+- One-sided retention supports exclusive unannotated Box geometry
+  and supported relative Move histories. General concave side
+  membership and independent side references remain unsupported.
+  At this milestone every Split result is terminal, even when only
+  one body is retained. Complete partition behavior is unchanged.
+  MitCAD execution is not supported.
 
 ## [Step 0169] - 2026-12-15
 
