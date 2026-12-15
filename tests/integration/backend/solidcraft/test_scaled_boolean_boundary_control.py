@@ -10,7 +10,10 @@ from cbpf.ir.shape import ScaleIR
 
 @pytest.mark.parametrize("operation", ["join", "intersect"])
 def test_scaled_boundary_control(operation, native_case, native_session, native_query):
-    """Distinguish material connectivity from identity and failed edits."""
+    """Given: Two intersecting boxes and a scaled tool.
+    When: Edit the scale through loss of overlap and restore overlap.
+    Then: Measure disconnected shells or explicit intersection error and recovery.
+    """
     output, command = native_case(f"scaled_boundary_control_{operation}")
     design = output / "model.sc"
     factor = ParameterIR("factor_n", LiteralIR(1), "")
