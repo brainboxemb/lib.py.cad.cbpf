@@ -16,17 +16,6 @@ and API of the step in which they appear.
 
 ### Public API and behavior
 
-- **Added:** A retained `Keep.POSITIVE` or `Keep.NEGATIVE` Box partition
-  supports ordered relative `move(...)` calls. `Keep.BOTH`, side accessors
-  and other operations on retained geometry remain unsupported. No model
-  migration is required.
-
-  ```python
-  from cbpf import Box, Keep, Plane
-
-  model = Box(20, 8, 6).split(Plane.YZ, keep=Keep.POSITIVE).move(y=15)
-  ```
-
 - **Changed:** `Hole.at(x, y, z)` with omitted `direction` delegates
   drilling direction and entry validity to SolidCraft in both Desktop and
   headless execution. The same applies to CounterboreHole, CountersinkHole
@@ -59,6 +48,35 @@ and API of the step in which they appear.
   0.62.0 return viewport observations for the exact ray request, which
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
+
+## [Step 0171] - 2026-12-15
+
+### Public API and behavior
+
+- **Changed:** A Box partition retained with `Keep.POSITIVE` or
+  `Keep.NEGATIVE` supports ordered relative `Shape.move(...)` calls.
+  Literal distances and parameter expressions remain editable, including
+  initially zero parameter values. Each managed Move preserves the
+  retained side and its independent operation identity.
+
+  ```python
+  from cbpf import Box, Keep, Parameter, Plane
+
+  distance = Parameter("move_mm", 15, unit="mm")
+  model = Box(20, 8, 6).split(Plane.YZ, keep=Keep.POSITIVE)
+  model = model.move(y=distance).move(z=10)
+  ```
+
+  The same composition works inside supported shared component
+  definitions before occurrence placement. No new method signatures or
+  model-source migration are required.
+
+### Known limitations
+
+- `Keep.BOTH` remains terminal. Independent side access, rotation,
+  Scale, Boolean operations and other downstream geometry or datum
+  references remain unsupported on retained results. General concave
+  side membership remains unsupported.
 
 ## [Step 0170] - 2026-12-15
 
