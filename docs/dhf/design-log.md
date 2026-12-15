@@ -1,11 +1,13 @@
-# Step0176 — Linear pattern count and extent (Candidate)
+# Step0176 — Linear pattern count and extent (Accepted)
 
 [Change 0445](changes/0445-linear-pattern-extent.md), #947.
 Approved 2026-12-15 13:34 UTC. Existing body/sketch pattern owners and
 source binding retain authored extent, with shared initial pitch
 semantics and the existing result demand. Pinned production SCPF
 0baee90c: preserve existing spacing API; extent is a CBPF extension,
-production parity not claimed. Qualification pending.
+production parity not claimed. Ready 49555436410 and permanent
+49557430414 passed; DEV e3d8dfea, evidence 3e85eeaa,
+exact snapshot cc40e02a. [S176 review](history/reviews/step0176-linear-pattern-extent.md).
 
 # Step0175 — Shared material transition validation (Accepted)
 
