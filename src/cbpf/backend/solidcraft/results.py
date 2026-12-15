@@ -60,6 +60,15 @@ class ValidatedTransition:
     owner_check: str | None
 
 
+def requires_owner_observation(command: Command) -> bool:
+    """Identify bound operations requiring complete before/after ownership."""
+    return (
+        (isinstance(command, ExtrudeCommand) and bool(command.targets))
+        or isinstance(command, (SplitCommand, ScaleCommand))
+        or (isinstance(command, MoveCommand) and command.retained_split)
+    )
+
+
 def validate_transition(
     command: Command,
     response: dict[str, Any],
@@ -79,112 +88,56 @@ def validate_transition(
     fixed_owner_after: dict[str, Any] | None = None,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
-    if isinstance(command, ExtrudeCommand) and command.targets:
-        if (
-            target is not None
-            or tool is not None
+    if requires_owner_observation(command):
+        incompatible_scope = (
+            tool is not None
             or expected_name is not None
             or dependent is not None
             or named_feature
             or join_required
             or sheet_history
             or expected_new_bodies != 1
-        ):
-            raise _invalid("Invalid fixed participant cut scope.")
-        transition = _fixed_participant_cut(command, response, live, completed)
-        if fixed_owner_before is None or fixed_owner_after is None:
-            raise _invalid("Missing fixed participant ownership observations.")
-        if native_owner is not None and (
-            type(native_owner) is not int or native_owner <= 0
-        ):
-            raise _invalid("Invalid fixed participant component owner.")
-        _verify_fixed_owner_transition(
-            0 if native_owner is None else native_owner,
-            live,
-            completed,
-            transition,
-            fixed_owner_before,
-            fixed_owner_after,
         )
-        return transition
-    if isinstance(command, SplitCommand):
-        if (
-            target is None
-            or command.body_name != target
-            or tool is not None
-            or expected_name is not None
-            or dependent is not None
-            or named_feature
-            or join_required
-            or sheet_history
-            or expected_new_bodies != 1
-            or fixed_owner_before is None
-            or fixed_owner_after is None
-        ):
-            raise _invalid("Invalid material partition scope.")
+        transition = None
+        if isinstance(command, ExtrudeCommand):
+            if target is not None or incompatible_scope:
+                raise _invalid("Invalid fixed participant cut scope.")
+            transition = _fixed_participant_cut(command, response, live, completed)
+            if fixed_owner_before is None or fixed_owner_after is None:
+                raise _invalid("Missing fixed participant ownership observations.")
+            owner_error = "Invalid fixed participant component owner."
+        else:
+            assert isinstance(command, (SplitCommand, ScaleCommand, MoveCommand))
+            if isinstance(command, SplitCommand):
+                scope_error = "Invalid material partition scope."
+                owner_error = "Invalid partition component owner."
+            elif isinstance(command, ScaleCommand):
+                scope_error = "Invalid scale material scope."
+                owner_error = "Invalid scale component owner."
+            else:
+                scope_error = "Invalid retained Split Move scope."
+                owner_error = "Invalid retained Split Move component owner."
+            if (
+                target is None
+                or command.body_name != target
+                or incompatible_scope
+                or fixed_owner_before is None
+                or fixed_owner_after is None
+            ):
+                raise _invalid(scope_error)
         if native_owner is not None and (
             type(native_owner) is not int or native_owner <= 0
         ):
-            raise _invalid("Invalid partition component owner.")
-        transition = _split_transition(response, target, live, completed)
-        _verify_fixed_owner_transition(
-            0 if native_owner is None else native_owner,
-            live,
-            completed,
-            transition,
-            fixed_owner_before,
-            fixed_owner_after,
-        )
-        return transition
-    if isinstance(command, ScaleCommand):
-        if (
-            target is None
-            or command.body_name != target
-            or tool is not None
-            or expected_name is not None
-            or dependent is not None
-            or named_feature
-            or join_required
-            or sheet_history
-            or expected_new_bodies != 1
-            or fixed_owner_before is None
-            or fixed_owner_after is None
-        ):
-            raise _invalid("Invalid scale material scope.")
-        if native_owner is not None and (
-            type(native_owner) is not int or native_owner <= 0
-        ):
-            raise _invalid("Invalid scale component owner.")
-        transition = _scale_transition(command, response, target, live, completed)
-        _verify_fixed_owner_transition(
-            0 if native_owner is None else native_owner,
-            live,
-            completed,
-            transition,
-            fixed_owner_before,
-            fixed_owner_after,
-        )
-        return transition
-    if isinstance(command, MoveCommand) and command.retained_split:
-        if (
-            target is None
-            or command.body_name != target
-            or tool is not None
-            or expected_name is not None
-            or dependent is not None
-            or named_feature
-            or join_required
-            or sheet_history
-            or expected_new_bodies != 1
-            or fixed_owner_before is None
-            or fixed_owner_after is None
-        ):
-            raise _invalid("Invalid retained Split Move scope.")
-        if native_owner is not None and (
-            type(native_owner) is not int or native_owner <= 0
-        ):
-            raise _invalid("Invalid retained Split Move component owner.")
-        transition = _retained_move_transition(response, target, live, completed)
+            raise _invalid(owner_error)
+        if transition is None:
+            assert target is not None
+            if isinstance(command, SplitCommand):
+                transition = _split_transition(response, target, live, completed)
+            else:
+                assert isinstance(command, (ScaleCommand, MoveCommand))
+                transition = _managed_transform_transition(
+                    command, response, target, live, completed
+                )
         _verify_fixed_owner_transition(
             0 if native_owner is None else native_owner,
             live,
@@ -722,44 +675,42 @@ def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
     return names
 
 
-def _scale_transition(
-    command: ScaleCommand,
+def _managed_transform_transition(
+    command: ScaleCommand | MoveCommand,
     response: dict[str, Any],
     target: str,
     live: Set[str],
     completed: Set[str],
 ) -> ValidatedTransition:
-    """Preserve exactly the receiver and its managed transform identity."""
-    observed = normalize_response(response)
-    changed = set(observed.changed)
-    if (
-        target not in live
-        or live & completed
-        or observed.created
-        or observed.removed
-        or (changed != {target} and not (command.identity and not changed))
-        or set(observed.bodies) != live | completed
-    ):
-        raise _invalid("Invalid material scale effects.")
-    identity = feature_identity(response, "Missing managed scale feature identity.")
-    return ValidatedTransition((target,), (target,), identity, None)
-
-
-def _retained_move_transition(
-    response: dict[str, Any], target: str, live: Set[str], completed: Set[str]
-) -> ValidatedTransition:
-    """Preserve the retained material, inventory and managed Move identity."""
+    """Validate an exact receiver, unchanged inventory and managed feature."""
+    scale = isinstance(command, ScaleCommand)
     observed = normalize_response(response)
     if (
         target not in live
         or live & completed
         or observed.created
         or observed.removed
-        or observed.changed != (target,)
+        or (
+            observed.changed != (target,)
+            and not (
+                isinstance(command, ScaleCommand)
+                and command.identity
+                and not observed.changed
+            )
+        )
         or set(observed.bodies) != live | completed
     ):
-        raise _invalid("Invalid retained Split Move effects.")
-    identity = feature_identity(response, "Missing managed retained Move identity.")
+        raise _invalid(
+            "Invalid material scale effects."
+            if scale
+            else "Invalid retained Split Move effects."
+        )
+    identity = feature_identity(
+        response,
+        "Missing managed scale feature identity."
+        if scale
+        else "Missing managed retained Move identity.",
+    )
     return ValidatedTransition((target,), (target,), identity, None)
 
 
