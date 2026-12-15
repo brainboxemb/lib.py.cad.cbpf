@@ -52,3 +52,15 @@ capability is implemented by this research.
 Run existing shared ledger tests and the added controls. This does
 not prove a stable side selector in SolidCraft, frontend ownership,
 serialization of explicit side references or general concave replay.
+
+
+## Additional controls
+
+The first prototype passed 2,221 unit and seven architecture tests
+in run 49509969336. Keep the original tests. Add independent controls
+for two different producers with the same role labels, transfer order,
+reuse of a previously removed physical handle, and whole-aggregate
+transfer of multiple disjoint role members. The role identity is
+(producer, role), not the role alone or the physical body handle.
+This remains an isolated experiment; the adapter must still establish
+that saved replay can bind the complete set of a requested role.
