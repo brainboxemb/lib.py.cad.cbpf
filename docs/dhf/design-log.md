@@ -1,3 +1,13 @@
+# Step0170 — Terminal oriented Split retention (Candidate)
+
+[Change 0439](changes/0439-oriented-split-retention.md), #1044.
+S169 permanent and exact archive verified. Approved Keep modes, initial
+exclusive Box/relative Move scope; default BOTH unchanged and all
+results terminal. Exact two-piece partition then managed removal,
+validated owner inventory and final single ledger transition. No
+dynamic side references, arbitrary concave retention or runtime change.
+Candidate qualification pending.
+
 # Step0169 — Receiver-relative associative Scale pivots (Accepted)
 
 [Change 0438](changes/0438-associative-scale-pivots.md), #1048/#1071.

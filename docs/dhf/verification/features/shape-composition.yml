@@ -454,3 +454,21 @@ verifications:
     method: Compile equivalent file and memory sources with two associated pivots.
     criteria:
       - Preserve exact neutral selectors, inferred parameter roles and transformed authored origin.
+  - id: VER-SHAPE-SPLIT-RETENTION-INTENT
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: unit.frontend
+    method: Author explicit retention, default BOTH and invalid modes.
+    criteria:
+      - Preserve exact source, default serialization and atomic rejection.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-EFFECT
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: unit.backend
+    method: Validate retained and discarded members and exact removal effects.
+    criteria:
+      - Reject invalid membership, effects or feature identities.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-REPLAY
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: integration.backend.solidcraft
+    method: Measure both retained sides with editable angle, offset and moved stock.
+    criteria:
+      - Preserve independent oriented bounds and volumes, witness and feature identities through reopening.

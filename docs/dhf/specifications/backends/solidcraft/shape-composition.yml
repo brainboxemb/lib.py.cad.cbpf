@@ -135,3 +135,11 @@ specifications:
       Preserve exact feature, body and owner effects through saved
       parameter edits, including definition geometry before occurrence
       placement.
+  - id: BKS-SC-SHAPE-SPLIT-RETENTION
+    title: Execute bounded convex split retention
+    realizes: [SPEC-SHAPE-SPLIT-RETENTION]
+    statement: >-
+      Restrict non-BOTH retention to exclusive Box and relative Move.
+      Validate the complete two-piece partition and exact owner, then
+      remove the opposite observed side with a managed feature. Commit
+      only the retained result and preserve both feature identities.
