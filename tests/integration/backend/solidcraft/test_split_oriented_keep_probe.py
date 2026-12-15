@@ -288,7 +288,7 @@ def test_retain_convex_side_in_shared_definition(
                 [[0, 1, 0, 200], [-1, 0, 0, 20], [0, 0, 1, 0], [0, 0, 0, 1]],
             ),
         ):
-            moved = native_query(
+            placement = native_query(
                 backend,
                 "occurrence.move",
                 {
@@ -299,7 +299,7 @@ def test_retain_convex_side_in_shared_definition(
                     "space": "local",
                 },
             )
-            assert moved["occurrence"] == occurrence and moved["pending"] is False
+            assert placement["occurrence"] == occurrence and placement["pending"] is False
         verify(backend)
         backend.save(design)
     with native_session(
