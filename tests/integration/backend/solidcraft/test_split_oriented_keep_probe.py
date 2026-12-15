@@ -1328,7 +1328,7 @@ def test_ordered_noncommuting_side_transforms(
                 "solid.scale",
                 {"bodies": [body], "origin": [1, 0, 0], "factors": [factor, 1, 1]},
             )
-            for name, params in ((move, scale) if side == before else (scale, move)):
+            for name, params in (move, scale) if side == before else (scale, move):
                 reply = native_query(backend, name, params)
                 assert reply["changed_bodies"] == [body]
                 assert not reply["created_bodies"] and not reply["removed_bodies"]
