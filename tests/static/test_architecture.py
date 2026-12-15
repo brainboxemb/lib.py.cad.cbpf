@@ -6,6 +6,12 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "shared/geometry/scale_pivot.py": {
+            "dataclasses",
+            "typing",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.anchor",
+        },
         "frontend/parameters/edits.py": {
             "cbpf.frontend.authoring",
             "cbpf.frontend.parameters.expressions",
@@ -512,6 +518,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "__init__.py": {
+            "cbpf.shared.geometry.scale_pivot",
             "cbpf.frontend.bodies.shape",
             "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameters.compensation",
@@ -757,6 +764,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/commands/scale.py": {
+            "typing",
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
             "cbpf.shared.geometry.frame",
@@ -949,6 +957,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/bodies/__init__.py": set(),
         "frontend/bodies/shape.py": {
+            "cbpf.shared.geometry.scale_pivot",
             "cbpf.ir.component",
             "cbpf.frontend.construction_plane",
             "cbpf.shared.geometry.plane",
@@ -1492,6 +1501,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.shared.geometry.scale_pivot",
             "cbpf.ir.sketch_pattern",
             "cbpf.ir.construction_plane",
             "cbpf.ir.operations.history",
@@ -1732,6 +1742,8 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/topology.py": {
+            "math",
+            "cbpf.backend.solidcraft.commands.scale",
             "cbpf.shared.diagnostics",
             "cbpf.backend.solidcraft.commands.draft",
             "__future__",
@@ -1985,6 +1997,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/shape.py": {
+            "cbpf.shared.geometry.scale_pivot",
             "cbpf.backend.solidcraft.commands.scale",
             "cbpf.backend.solidcraft.commands.split",
             "cbpf.ir.configuration",

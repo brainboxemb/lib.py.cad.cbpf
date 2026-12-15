@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands import CombineCommand, Command
 from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetHemCommand,
@@ -144,6 +146,21 @@ class TopologyExecutor:
                     select_tool=index == request.join,
                 )
         return bool(join_requests)
+
+    def bind_scale_vertex(
+        self, command: ScaleCommand, target: str | None
+    ) -> ScaleCommand:
+        """Observe the three incident edges of the exact live receiver."""
+        if target is None or command.body_name != target or command.origin is None:
+            raise invalid_response("Missing exact Scale vertex receiver.")
+        edges = native_payload(
+            self._context.session.call(
+                "execute", {"command": "model.edges", "params": {"body": target}}
+            )
+        )
+        return replace(
+            command, vertex_edges=scale_vertex_edges(edges, target, command.origin)
+        )
 
     def bind_edges(
         self, step: PlannedCommand, command: EdgeModifierCommand, target: str | None
@@ -505,3 +522,47 @@ class TopologyExecutor:
             else shell_face_name(reference, self.shell_faces)
         )
         return select_face(reference, body, response, exact_name=name)
+
+
+def scale_vertex_edges(
+    response: dict[str, Any], target: str, point: tuple[float, float, float]
+) -> tuple[str, ...]:
+    """Bind a unique material vertex without falling back to XYZ selection."""
+    if (
+        response.get("body") != target
+        or not isinstance(response.get("edges"), list)
+        or not all(math.isfinite(value) for value in point)
+    ):
+        raise invalid_response("Invalid Scale vertex topology.")
+    names: set[str] = set()
+    incident = []
+    for edge in response["edges"]:
+        if not isinstance(edge, dict):
+            raise invalid_response("Invalid Scale vertex edge.")
+        name = edge.get("name")
+        if not isinstance(name, str) or not name or name in names:
+            raise invalid_response("Missing or repeated Scale vertex edge name.")
+        names.add(name)
+        matches = 0
+        for key in ("start", "end"):
+            endpoint = edge.get(key)
+            if (
+                not isinstance(endpoint, (list, tuple))
+                or len(endpoint) != 3
+                or not all(
+                    isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and math.isfinite(value)
+                    for value in endpoint
+                )
+            ):
+                raise invalid_response("Invalid Scale vertex edge endpoint.")
+            if math.dist(endpoint, point) <= 1e-5:
+                matches += 1
+        if matches > 1:
+            raise invalid_response("Ambiguous Scale vertex edge endpoints.")
+        if matches:
+            incident.append(name)
+    if len(incident) != 3:
+        raise invalid_response("Scale vertex requires exactly three incident edges.")
+    return tuple(incident)

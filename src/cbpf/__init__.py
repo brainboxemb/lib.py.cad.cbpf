@@ -78,6 +78,7 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
 from cbpf.shared.geometry.plane import ConstructionPlane
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
 TOP: Anchor = Anchor.TOP
@@ -170,6 +171,7 @@ __all__ = [
     "SlotOverall2D",
     "Text2D",
     "Reference",
+    "ScalePivot",
     "Sketch",
     "SketchChain",
     "OpenSketchChain",

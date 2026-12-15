@@ -160,3 +160,12 @@ specifications:
       The affine transform applies to the material rather than replacing
       the primitive dimensions. Other histories and consumers remain
       outside this bounded extension.
+  - id: SPEC-SHAPE-ASSOCIATIVE-SCALE
+    title: Scale about a receiver-relative point
+    statement: >-
+      Retain literal XYZ scaling and add a typed current bounds center
+      or original Box material vertex. Center selection accepts Box,
+      Sphere, Cylinder and ring Torus; vertex selection accepts all eight
+      original Box corners only. Preserve editable dimensions, factors,
+      ordered Scale, Move and Rotate, authored origin and exact ownership.
+      Reject unsupported sources and incomplete corner selectors.

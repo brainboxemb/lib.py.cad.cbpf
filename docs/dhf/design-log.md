@@ -1,3 +1,16 @@
+# Step0169 — Receiver-relative associative Scale pivots (Candidate)
+
+[Change 0438](changes/0438-associative-scale-pivots.md), #1048/#1071.
+Approved 2026-12-15. Extend Shape.scale(origin=...) with the immutable
+ScalePivot.center() and ScalePivot.vertex(Anchor...) selectors. Existing
+literal XYZ behavior is unchanged. Box, Sphere, Cylinder and ring Torus
+centers; original Box vertices only; stable ordered transforms and
+definition-local construction. Pinned production SCPF 0baee90c has no
+scale API: additive CBPF extension, no production or runtime change.
+Retain existing scalar ownership and reference guards. Frustum
+associated center, dynamic sets and post-placement direct editing remain
+deferred. Candidate qualification pending.
+
 # Step0168 — Scale of stable analytic primitives (Accepted)
 
 [Change 0437](changes/0437-primitive-scale.md), #1062.
