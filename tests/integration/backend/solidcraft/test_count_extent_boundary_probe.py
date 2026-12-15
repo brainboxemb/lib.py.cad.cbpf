@@ -668,7 +668,9 @@ def test_nonuniform_selected_profiles(mode, native_case, native_session, native_
             verify(backend, expected)
 
 
-@pytest.mark.parametrize("kind", ["body", "sketch", "cut"])
+@pytest.mark.parametrize(
+    "kind", ["body", "sketch", "cut", "sketch_select", "sketch_suppress"]
+)
 @pytest.mark.parametrize("list_first", [False, True])
 def test_mixed_rectangular_distances_replay(
     kind, list_first, native_case, native_session, native_query
@@ -680,6 +682,8 @@ def test_mixed_rectangular_distances_replay(
     output, command = native_case(f"mixed_grid_{kind}_{list_first}")
     path = output / "model.sc"
     query = native_query
+    is_sketch = kind in ("sketch", "sketch_select", "sketch_suppress")
+    is_plate = kind in ("cut", "sketch_select", "sketch_suppress")
     # Independent explicit positions in logical distance-axis coordinates.
     states = (
         ((0, -12, 12, -30), (0, -20, -40, -55)),
@@ -696,6 +700,30 @@ def test_mixed_rectangular_distances_replay(
     def xy(a, b):
         return (a, b) if list_first else (b, a)
 
+    def verify_plate(backend, expected):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Plate", "Witness"}
+        plate, witness = bodies["Plate"], bodies["Witness"]
+        assert plate.closed and witness.closed
+        assert plate.minimum == pytest.approx((-120, -120, -4))
+        assert plate.maximum == pytest.approx((120, 120, 4))
+        assert plate.volume_mm3 == pytest.approx(
+            240 * 240 * 8 - len(expected) * 8 * math.pi
+        )
+        assert witness.minimum == pytest.approx((-1, 199, -1))
+        assert witness.maximum == pytest.approx((1, 201, 1))
+        assert witness.volume_mm3 == pytest.approx(8)
+        faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
+        centers = {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in faces
+            if face.get("cylinder")
+            and face["cylinder"]["radius"] == pytest.approx(1)
+        }
+        assert centers == set(expected)
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == feature_name
+
     def verify(backend, index):
         gaps, reaches = states[index]
         slots = {
@@ -706,29 +734,9 @@ def test_mixed_rectangular_distances_replay(
             slots.pop((1, 2), None)
         expected = sorted(slots.values())
         if kind == "cut":
-            bodies = {body.name: body for body in backend.measure()}
-            assert set(bodies) == {"Plate", "Witness"}
-            plate, witness = bodies["Plate"], bodies["Witness"]
-            assert plate.closed and witness.closed
-            assert plate.minimum == pytest.approx((-120, -120, -4))
-            assert plate.maximum == pytest.approx((120, 120, 4))
-            assert plate.volume_mm3 == pytest.approx(
-                240 * 240 * 8 - len(expected) * 8 * math.pi
-            )
-            assert witness.minimum == pytest.approx((-1, 199, -1))
-            assert witness.maximum == pytest.approx((1, 201, 1))
-            assert witness.volume_mm3 == pytest.approx(8)
-            faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
-            centers = {
-                tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
-                for face in faces
-                if face.get("cylinder")
-                and face["cylinder"]["radius"] == pytest.approx(1)
-            }
-            assert centers == set(expected)
-            for identity, name in ((source, source_name), (feature, feature_name)):
-                row = query(backend, "timeline.inspect", {"feature": identity})
-                assert row["id"] == identity and row["name"] == name
+            verify_plate(backend, expected)
+            row = query(backend, "timeline.inspect", {"feature": source})
+            assert row["id"] == source and row["name"] == source_name
             return {}
         if kind == "body":
             bodies = backend.measure()
@@ -759,9 +767,27 @@ def test_mixed_rectangular_distances_replay(
         }
         assert positions[seed] == (0, 0)
         assert sorted(positions.values()) == expected
-        assert backend.measure() == ()
         identities = {position: identity for identity, position in positions.items()}
-        return {slot: identities[position] for slot, position in slots.items()}
+        indexed = {slot: identities[position] for slot, position in slots.items()}
+        construction = {curve["id"] for curve in circles if curve.get("construction")}
+        if kind == "sketch_select":
+            assert not construction
+            assert indexed[1, 2] == selected_id
+            verify_plate(backend, [slots[0, 0], slots[1, 2]])
+        elif kind == "sketch_suppress":
+            holes = set(expected)
+            if index < 6:
+                assert indexed[1, 2] == selected_id
+                assert construction == {selected_id}
+                holes.remove(slots[1, 2])
+            else:
+                assert not construction
+                if (1, 2) in indexed:
+                    assert indexed[1, 2] != selected_id
+            verify_plate(backend, holes)
+        else:
+            assert backend.measure() == ()
+        return indexed
 
     with native_session(output, command, role="build") as backend:
         for name, value, unit in (
@@ -775,16 +801,16 @@ def test_mixed_rectangular_distances_replay(
                 {"name": name, "expression": value, "unit": unit},
             )
         list_axis, extent_axis = (1, 2) if list_first else (2, 1)
-        list_count = "count" if kind == "sketch" else "count1"
-        extent_spacing = "spacing" if kind == "sketch" else "spacing1"
+        list_count = "count" if is_sketch else "count1"
+        extent_spacing = "spacing" if is_sketch else "spacing1"
         if list_axis == 2:
             list_count = "count2"
         if extent_axis == 2:
             extent_spacing = "spacing2"
-        first_dir = "dir" if kind == "sketch" else "dir1"
+        first_dir = "dir" if is_sketch else "dir1"
         options = {
-            first_dir: [1, 0] if kind == "sketch" else [1, 0, 0],
-            "dir2": [0, 1] if kind == "sketch" else [0, 1, 0],
+            first_dir: [1, 0] if is_sketch else [1, 0, 0],
+            "dir2": [0, 1] if is_sketch else [0, 1, 0],
             f"distance{list_axis}": "count_list",
             f"spacing_list{list_axis}": ["gap_mm", "1.5 * gap_mm"],
             list_count: "row_count",
@@ -797,18 +823,17 @@ def test_mixed_rectangular_distances_replay(
             "reversed": list_first,
             "reversed2": not list_first,
         }
-        if kind != "sketch":
-            if kind == "cut":
-                backend.execute(
-                    ModelIR(
-                        (
-                            ShapeIR(BoxIR(240, 240, 8), name="Plate"),
-                            ShapeIR(
-                                BoxIR(2, 2, 2), position=(0, 200, 0), name="Witness"
-                            ),
-                        )
+        if is_plate:
+            backend.execute(
+                ModelIR(
+                    (
+                        ShapeIR(BoxIR(240, 240, 8), name="Plate"),
+                        ShapeIR(BoxIR(2, 2, 2), position=(0, 200, 0), name="Witness"),
                     )
                 )
+            )
+        if not is_sketch:
+            if kind == "cut":
                 source = query(
                     backend,
                     "solid.cylinder",
@@ -843,19 +868,73 @@ def test_mixed_rectangular_distances_replay(
                 "name"
             ]
         else:
-            (sketch,) = backend.execute(
-                ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(2),)),))
-            ).created_sketches
-            (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
-            seed = curve["id"]
-            query(backend, "sketch.edit", {"sketch": sketch})
+            if is_plate:
+                sketch = query(
+                    backend,
+                    "sketch.create",
+                    {
+                        "name": "Mixed grid",
+                        "plane": {
+                            "origin": [0, 0, 4],
+                            "x_dir": [1, 0, 0],
+                            "y_dir": [0, 1, 0],
+                        },
+                    },
+                )["sketch"]
+                (seed,) = query(
+                    backend, "sketch.circle.center", {"center": [0, 0], "radius": 1}
+                )["curves"]
+            else:
+                (sketch,) = backend.execute(
+                    ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(2),)),))
+                ).created_sketches
+                (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})[
+                    "curves"
+                ]
+                seed = curve["id"]
+                query(backend, "sketch.edit", {"sketch": sketch})
             result = query(
                 backend,
                 "sketch.pattern.rectangular",
                 {"sketch": sketch, "entities": [seed], **options},
             )
             assert result["pattern"]
+            if is_plate:
+                state = query(backend, "sketch.inspect", {"sketch": sketch})
+                (selected_id,) = (
+                    curve["id"]
+                    for curve in state["curves"]
+                    if curve["type"] == "circle"
+                    and tuple(round(v, 6) for v in curve["center_at"]) == xy(-12, -40)
+                )
+                if kind == "sketch_suppress":
+                    query(
+                        backend,
+                        "sketch.construction",
+                        {"curves": [selected_id], "value": True},
+                    )
             query(backend, "sketch.finish", {})
+            if is_plate:
+                profiles = (
+                    [{"curves": [seed]}, {"curves": [selected_id]}]
+                    if kind == "sketch_select"
+                    else "all"
+                )
+                feature = query(
+                    backend,
+                    "solid.extrude",
+                    {
+                        "sketch": sketch,
+                        "profiles": profiles,
+                        "through_all": True,
+                        "direction": "negative",
+                        "operation": "cut",
+                        "targets": ["Plate"],
+                    },
+                )["feature"]
+                feature_name = query(backend, "timeline.inspect", {"feature": feature})[
+                    "name"
+                ]
         previous = verify(backend, 0)
         backend.save(path)
     with native_session(
@@ -873,6 +952,9 @@ def test_mixed_rectangular_distances_replay(
             ("span_mm", 55),
             ("row_count", 4),
         )
+        if kind == "sketch_select":
+            # Fixed selection does not promise survival of a deleted curve.
+            edits = edits[:5]
         for index, (parameter, value) in enumerate(edits, start=1):
             result = query(
                 backend, "parameters.change", {"name": parameter, "expression": value}
