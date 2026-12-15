@@ -9,6 +9,8 @@ description: |
 
   **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
 
+  A retained side of an exclusive Box partition may be moved with relative XYZ distances. Keep.BOTH remains terminal; other operations on a retained side are not supported.
+
   Displacements may contain parameter expressions. Primitive positioning and ordered moves and rotations preserve the local origin and its dependencies. The separate reference-based placement methods have more limited support for parameter-dependent positions.
 usage:
   - description: Move a box 6.5 mm upwards along Z.
@@ -47,3 +49,6 @@ examples:
   - name: Move a composite Boolean tool
     file: examples/moved_composite_tool/model.py
     expected_file: examples/moved_composite_tool/expected-ir.yml
+  - name: Move the retained side of a partition
+    file: examples/material_split_move/model.py
+    expected_file: examples/material_split_move/expected-ir.yml

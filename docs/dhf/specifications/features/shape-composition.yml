@@ -174,4 +174,12 @@ specifications:
     statement: >-
       Keep both sides by default or retain exactly the chosen oriented
       side of supported convex stock. Preserve source ownership, plane
-      expressions and unrelated material. The result remains terminal.
+      expressions and unrelated material. Keep.BOTH remains terminal.
+  - id: SPEC-SHAPE-SPLIT-MOVE
+    title: Move the explicitly retained side of a partition
+    statement: >-
+      Translate one explicitly retained half-space using ordered relative
+      XYZ displacements in its material owner. Preserve exact partition
+      intent, operation order, parameter expressions and independent
+      material. Zero displacement emits no feature. Refuse independent
+      reuse, scalar datums, other operations and complete partition Move.

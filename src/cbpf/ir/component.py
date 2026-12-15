@@ -18,11 +18,13 @@ from cbpf.ir.shape import (
     ShapeIR,
     SplitIR,
     has_scale_history,
+    split_history,
 )
 from cbpf.ir.sketch import ProfileIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
 from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
+from cbpf.shared.geometry.keep import Keep
 from cbpf.shared.geometry.vector import Vector
 
 
@@ -236,7 +238,7 @@ class OccurrenceDatum:
             raise _invalid_datum("Joint material result has no single body datum.")
         if has_scale_history(self.shape):
             raise _invalid_datum("Scale history has no supported occurrence datum.")
-        if isinstance(self.shape.geometry, SplitIR):
+        if split_history(self.shape) is not None:
             raise _invalid_datum("Split material result has no single body datum.")
 
     def _to_dict(self, indices: dict[int, int]) -> dict[str, object]:
@@ -634,7 +636,11 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
             mark(dependency, members)
 
     def visit(
-        node: ShapeIR, *, root: bool = False, scale_allowed: bool = False
+        node: ShapeIR,
+        *,
+        root: bool = False,
+        scale_allowed: bool = False,
+        split_allowed: bool = False,
     ) -> None:
         if isinstance(node.geometry, ScaleIR) and not scale_allowed:
             raise ForgeError(
@@ -642,7 +648,9 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
                 "Scale history requires a final contiguous transform chain.",
                 "model_definition",
             )
-        if isinstance(node.geometry, SplitIR) and not root:
+        if isinstance(node.geometry, SplitIR) and not (
+            root or (split_allowed and node.geometry.keep is not Keep.BOTH)
+        ):
             raise ForgeError(
                 "INVALID_SPLIT",
                 "Split material result is terminal.",
@@ -664,12 +672,13 @@ def _validate_exclusive_material_ownership(objects: tuple[OwnerObject, ...]) -> 
                 dependency,
                 scale_allowed=scale_allowed
                 and isinstance(node.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR)),
+                split_allowed=split_allowed and isinstance(node.geometry, BodyMoveIR),
             )
 
     def walk(roots: tuple[OwnerObject, ...]) -> None:
         for root in roots:
             if isinstance(root, ShapeIR):
-                visit(root, root=True, scale_allowed=True)
+                visit(root, root=True, scale_allowed=True, split_allowed=True)
             elif isinstance(root, ComponentIR):
                 walk(root.objects)
 

@@ -25,6 +25,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S168 | P3f — Scale of stable analytic primitives | Accepted; permanent evidence and exact archive verified |
 | S169 | P3f — Receiver-relative associative Scale pivots | Accepted; permanent evidence and exact archive verified |
 | S170 | P3e — Terminal oriented Split retention | Accepted; permanent evidence and exact archive verified |
+| S171 | P3e — Relative Move after oriented retention | Proposed bounded candidate (#1044) |
 | Subsequent steps | Side references and other composition | Research; allocate in dependency order |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)

@@ -165,6 +165,35 @@ def validate_transition(
             fixed_owner_after,
         )
         return transition
+    if isinstance(command, MoveCommand) and command.retained_split:
+        if (
+            target is None
+            or command.body_name != target
+            or tool is not None
+            or expected_name is not None
+            or dependent is not None
+            or named_feature
+            or join_required
+            or sheet_history
+            or expected_new_bodies != 1
+            or fixed_owner_before is None
+            or fixed_owner_after is None
+        ):
+            raise _invalid("Invalid retained Split Move scope.")
+        if native_owner is not None and (
+            type(native_owner) is not int or native_owner <= 0
+        ):
+            raise _invalid("Invalid retained Split Move component owner.")
+        transition = _retained_move_transition(response, target, live, completed)
+        _verify_fixed_owner_transition(
+            0 if native_owner is None else native_owner,
+            live,
+            completed,
+            transition,
+            fixed_owner_before,
+            fixed_owner_after,
+        )
+        return transition
     if fixed_owner_before is not None or fixed_owner_after is not None:
         raise _invalid("Unexpected fixed participant ownership observations.")
     if isinstance(command, PatternCommand) and command.complete_set:
@@ -711,6 +740,24 @@ def _scale_transition(
     ):
         raise _invalid("Invalid material scale effects.")
     identity = feature_identity(response, "Missing managed scale feature identity.")
+    return ValidatedTransition((target,), (target,), identity, None)
+
+
+def _retained_move_transition(
+    response: dict[str, Any], target: str, live: Set[str], completed: Set[str]
+) -> ValidatedTransition:
+    """Preserve the retained material, inventory and managed Move identity."""
+    observed = normalize_response(response)
+    if (
+        target not in live
+        or live & completed
+        or observed.created
+        or observed.removed
+        or observed.changed != (target,)
+        or set(observed.bodies) != live | completed
+    ):
+        raise _invalid("Invalid retained Split Move effects.")
+    identity = feature_identity(response, "Missing managed retained Move identity.")
     return ValidatedTransition((target,), (target,), identity, None)
 
 
