@@ -2504,3 +2504,33 @@ multiple disjoint logical result identities. An explicitly retained
 single side does not require that larger ledger extension. Maintain
 owner-local identity and separate historical feature references.
 No new product step or public contract is selected here.
+
+
+### Scaled Boolean no-contact boundaries (2026-12-15)
+
+The additional direct-engine scale-edit controls in #1075 distinguish
+material connectivity from observed body identity. In [49502751617](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49502751617)
+at d67a9584, the nonoverlapping Cut case passes, including recovery.
+The disconnected Join fails its explicit two-body oracle: the engine
+reports one closed Stock body with volume 2352 mm³ and bounds
+(-10,-6,0) to (31,6,11). Those are exactly the sum of the two disjoint
+volumes (1920 + 432 mm³) and the enclosing union bounds. This is not
+evidence of lost material. It is also not evidence that the two pieces
+are connected or independently selectable. A separate shell-count and
+point-membership control is required to distinguish these questions.
+
+In [49503010010](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49503010010)
+at c7a4e91c, the preserved empty-Intersect oracle executes before the
+disconnected-Join oracle. Cut again passes; Intersect explicitly reports
+an empty-intersection error on the factor edit rather than publishing
+the proposed empty result. The failed expectation is retained. The
+positive six-case suite remains independent evidence. Do not equate
+an empty material set with a successfully published empty operation,
+and do not silently change a Boolean's scalar or ownership contract
+to make either failure pass. These findings do not block S170.
+
+The pinned engine's inspection schema distinguishes body records from
+kernel shell counts (BodyFigures.kernel.shells). Classification of
+world-space points can provide an independent material-membership
+check inside each expected piece and outside the intervening gap.
+Neither a handle count nor total volume alone establishes connectivity.
