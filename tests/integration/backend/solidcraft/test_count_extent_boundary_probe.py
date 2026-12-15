@@ -313,3 +313,100 @@ def _list_offsets(count, gap, centered):
             for index in range(count)
         ]
     return [reach(index) for index in range(count)]
+
+
+@pytest.mark.parametrize("kind", ["body", "sketch"])
+@pytest.mark.parametrize("centered", [False, True])
+@pytest.mark.parametrize("copy_at_end", [False, True])
+def test_spacing_extent_replay(
+    kind, centered, copy_at_end, native_case, native_session, native_query
+):
+    """Given: A fixed pitch and editable extent without an authored count.
+    When: Cross exact divisors and partial end intervals, then reopen.
+    Then: Derive the physical stations without duplicate end copies.
+    """
+    output, command = native_case(
+        f"spacing_extent_{kind}_{centered}_{copy_at_end}"
+    )
+    path = output / "model.sc"
+    query = native_query
+
+    def verify(backend, positive):
+        expected = (
+            sorted([0, *positive, *(-x for x in positive)])
+            if centered
+            else [0, *positive]
+        )
+        if kind == "body":
+            bodies = backend.measure()
+            assert len(bodies) == len(expected)
+            assert all(
+                body.closed and body.volume_mm3 == pytest.approx(8)
+                for body in bodies
+            )
+            positions = {
+                body.name: (body.minimum[0] + body.maximum[0]) / 2
+                for body in bodies
+            }
+            assert positions["Seed"] == pytest.approx(0)
+            assert sorted(positions.values()) == pytest.approx(expected)
+            return
+        state = query(backend, "sketch.inspect", {"sketch": sketch})
+        circles = [curve for curve in state["curves"] if curve["type"] == "circle"]
+        assert len(circles) == len(expected)
+        positions = {curve["id"]: curve["center_at"][0] for curve in circles}
+        assert positions[seed] == pytest.approx(0)
+        assert sorted(positions.values()) == pytest.approx(expected, abs=1e-6)
+        assert not state["failing"]
+
+    def stations(extent):
+        limit = extent / 2 if centered else extent
+        result = [15 * n for n in range(1, int(limit // 15) + 1)]
+        if copy_at_end and not math.isclose(result[-1], limit):
+            result.append(limit)
+        return result
+
+    with native_session(output, command, role="build") as backend:
+        query(backend, "parameters.add", {
+            "name": "extent_mm", "expression": 80, "unit": "mm"
+        })
+        options = {
+            "distance1": "spacing_extent",
+            "extent1": "extent_mm",
+            "copy_at_end1": copy_at_end,
+            "alignment": "center" if centered else "right",
+        }
+        if kind == "body":
+            backend.execute(ModelIR((ShapeIR(BoxIR(2, 2, 2), name="Seed"),)))
+            query(backend, "solid.pattern.rectangular", {
+                "bodies": ["Seed"], "dir1": [1, 0, 0],
+                "spacing1": 15, **options,
+            })
+        else:
+            (sketch,) = backend.execute(
+                ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(2),)),))
+            ).created_sketches
+            (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+            seed = curve["id"]
+            query(backend, "sketch.edit", {"sketch": sketch})
+            query(backend, "sketch.pattern.rectangular", {
+                "sketch": sketch, "entities": [seed], "dir": [1, 0],
+                "spacing": 15, **options,
+            })
+            query(backend, "sketch.finish", {})
+        verify(backend, stations(80))
+        backend.save(path)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        verify(backend, stations(80))
+        for extent in (90, 45, 30, 80):
+            result = query(backend, "parameters.change", {
+                "name": "extent_mm", "expression": extent
+            })
+            assert result["errors"] == [], result
+            verify(backend, stations(extent))
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            verify(backend, stations(extent))
