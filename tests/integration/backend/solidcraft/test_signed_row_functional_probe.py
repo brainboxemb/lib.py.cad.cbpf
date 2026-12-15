@@ -281,9 +281,7 @@ def test_signed_omission_replay(
     When: Reverse the pitch, reopen, shrink the grid, and restore its size.
     Then: The same logical slot remains omitted, not the initial physical index.
     """
-    output, command = native_case(
-        f"signed_omission_{kind}_{layout}_{initial_sign}"
-    )
+    output, command = native_case(f"signed_omission_{kind}_{layout}_{initial_sign}")
     path = output / "model.sc"
     query = native_query
     grid = layout == "grid"
