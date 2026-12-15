@@ -1373,6 +1373,8 @@ class BodyPatternIR(SourceOperationIR):
             for pitch in self.spacing:
                 pattern_scalar(pitch, code="INVALID_SHAPE_PATTERN")
         except ForgeError as error:
+            if error.code != "INVALID_SHAPE_PATTERN":
+                raise
             raise ForgeError(
                 "INVALID_SHAPE_PATTERN",
                 "Invalid count, pitch or angle.",
