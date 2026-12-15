@@ -5,6 +5,7 @@ import math
 import pytest
 
 from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
 
@@ -1139,3 +1140,66 @@ def test_nonuniform_auto_suppression_boundary(
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             verify(backend, expected)
+
+@pytest.mark.parametrize("kind", ["body", "sketch"])
+@pytest.mark.parametrize("boundary", ["empty_list", "unused_zero", "span", "half_span"])
+def test_nonuniform_invalid_distance_boundary(
+    kind, boundary, native_case, native_session, native_query
+):
+    """Given: A valid seed and an invalid nonuniform distance definition.
+    When: Send the same authored quantities to either native pattern command.
+    Then: Observe rejection without altering the seed or creating a copy.
+    """
+    output, command = native_case(f"invalid_{kind}_{boundary}")
+    query = native_query
+    options = {
+        "empty_list": {"distance1": "count_list", "spacing_list1": []},
+        "unused_zero": {"distance1": "count_list", "spacing_list1": ["10 mm", "0 mm"]},
+        "span": {"distance1": "spacing_extent", "extent1": 10},
+        "half_span": {
+            "distance1": "spacing_extent",
+            "extent1": 30,
+            "alignment": "center",
+        },
+    }[boundary]
+    with native_session(output, command, role="build") as backend:
+        if kind == "body":
+            backend.execute(ModelIR((ShapeIR(BoxIR(2, 2, 2), name="Seed"),)))
+            cmd = "solid.pattern.rectangular"
+            args = {"bodies": ["Seed"], "dir1": [1, 0, 0]}
+            count_key, spacing_key = "count1", "spacing1"
+        else:
+            (sketch,) = backend.execute(
+                ModelIR((SketchIR("SeedSketch", Plane.XY, (Circle2DIR(2),)),))
+            ).created_sketches
+            (curve,) = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
+            seed = curve["id"]
+            query(backend, "sketch.edit", {"sketch": sketch})
+            cmd = "sketch.pattern.rectangular"
+            args = {"entities": [seed], "dir": [1, 0]}
+            count_key, spacing_key = "count", "spacing"
+        if boundary in ("empty_list", "unused_zero"):
+            args[count_key] = 1
+        else:
+            args[spacing_key] = 20
+        with pytest.raises(ForgeError) as failure:
+            query(backend, cmd, {**args, **options})
+        assert failure.value.code == "BACKEND_COMMAND_FAILED"
+        message = str(failure.value).lower()
+        assert "spacing" in message or "extent" in message
+        if kind == "body":
+            (body,) = backend.measure()
+            assert body.name == "Seed" and body.closed
+            assert body.volume_mm3 == pytest.approx(8)
+            assert body.minimum == pytest.approx((-1, -1, -1))
+            assert body.maximum == pytest.approx((1, 1, 1))
+        else:
+            state = query(backend, "sketch.inspect", {"sketch": sketch})
+            (circle,) = state["curves"]
+            assert circle["id"] == seed and circle["type"] == "circle"
+            assert circle["radius"] == pytest.approx(1)
+            assert circle["center_at"] == pytest.approx((0, 0))
+            assert not state["failing"]
+            query(backend, "sketch.finish", {})
+            assert backend.measure() == ()
+
