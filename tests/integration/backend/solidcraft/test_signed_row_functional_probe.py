@@ -64,9 +64,7 @@ def test_signed_row_saved_replay(
             assert len(bodies) == len(expected)
             for body in bodies:
                 assert body.closed and body.volume_mm3 == pytest.approx(24)
-                x, y = (
-                    (body.minimum[n] + body.maximum[n]) / 2 for n in (0, 1)
-                )
+                x, y = ((body.minimum[n] + body.maximum[n]) / 2 for n in (0, 1))
                 assert body.minimum == pytest.approx((x - 2, y - 1.5, -1))
                 assert body.maximum == pytest.approx((x + 2, y + 1.5, 1))
                 observed[body.name] = (x, y)
@@ -87,9 +85,10 @@ def test_signed_row_saved_replay(
                 and face["cylinder"]["radius"] == pytest.approx(2)
             }
             assert sorted(centers) == sorted(expected.values())
-            assert query(backend, "timeline.inspect", {"feature": source})[
-                "name"
-            ] == source_name
+            assert (
+                query(backend, "timeline.inspect", {"feature": source})["name"]
+                == source_name
+            )
         elif kind == "sketch":
             assert not bodies
             state = query(backend, "sketch.inspect", {"sketch": sketch})
@@ -154,9 +153,7 @@ def test_signed_row_saved_replay(
     with native_session(output, command, role="build") as backend:
         witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
         if kind == "body":
-            backend.execute(
-                ModelIR((witness, ShapeIR(BoxIR(4, 3, 2), name="Seed")))
-            )
+            backend.execute(ModelIR((witness, ShapeIR(BoxIR(4, 3, 2), name="Seed"))))
             selection = {"bodies": ["Seed"]}
         elif kind == "applied":
             backend.execute(
@@ -191,7 +188,9 @@ def test_signed_row_saved_replay(
                 (ShapeIR(BoxIR(4, 3, 2), anchor="bottom", name="Block"),),
             )
             result = backend.execute(
-                ModelIR((witness, part, PlacementIR(part, "at", (20, 5, 0), (0, 0, 90))))
+                ModelIR(
+                    (witness, part, PlacementIR(part, "at", (20, 5, 0), (0, 0, 90)))
+                )
             )
             (created,) = result.created_components
             component, seed = created.component, created.occurrence
@@ -203,7 +202,8 @@ def test_signed_row_saved_replay(
             ("second_mm", -12, "mm"),
         ):
             query(
-                backend, "parameters.add",
+                backend,
+                "parameters.add",
                 {"name": name, "expression": value, "unit": unit},
             )
         options = {
@@ -218,8 +218,11 @@ def test_signed_row_saved_replay(
                 backend,
                 "sketch.pattern.rectangular",
                 {
-                    **selection, **options,
-                    "count": "count_n", "spacing": "pitch_mm", "dir": [1, 0],
+                    **selection,
+                    **options,
+                    "count": "count_n",
+                    "spacing": "pitch_mm",
+                    "dir": [1, 0],
                 },
             )
             assert result["pattern"]
@@ -231,14 +234,16 @@ def test_signed_row_saved_replay(
                 backend,
                 "solid.pattern.rectangular",
                 {
-                    **selection, **options,
-                    "count1": "count_n", "spacing1": "pitch_mm",
+                    **selection,
+                    **options,
+                    "count1": "count_n",
+                    "spacing1": "pitch_mm",
                     "dir1": [1, 0, 0],
                 },
             )["feature"]
-            feature_name = query(
-                backend, "timeline.inspect", {"feature": feature}
-            )["name"]
+            feature_name = query(backend, "timeline.inspect", {"feature": feature})[
+                "name"
+            ]
         previous = verify(backend, stages[0][2], stages[0][3])
         backend.save(path)
 
