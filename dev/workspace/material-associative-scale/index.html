@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Scale around an original corner and then the current center – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/material_associative_scale/model.py
 from cbpf import Anchor, Box, ScalePivot stock = Box(20, 10, 4, anchor=Anchor.FRONT_BOTTOM_LEFT) scaled = stock.scale(0.5, origin=ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)) model = scaled.scale((2, 1, 1), origin=ScalePivot.center()) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 1, 1 ], &#34;origin&#34;: { &#34;type&#34;: &#34;center&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;factor&#34;: 0.5, &#34;origin&#34;: { &#34;anchor&#34;: &#34;back_top_right&#34;, &#34;type&#34;: &#34;vertex&#34; }, &#34;source&#34;: { &#34;anchor&#34;: &#34;front_bottom_left&#34;, &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 200 Min: [5,5,2]
-Max: [25,10,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 4 ], &#34;minimum&#34;: [ 5, 5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;43ebca9c-e288-4da0-ac05-99b6bc2fca5a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [25,10,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 4 ], &#34;minimum&#34;: [ 5, 5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;5c5f7900-f7cc-4b25-a644-adde805c6369&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -155,6 +155,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -640,6 +642,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               SlotOverall2D cut in plate
             
           
@@ -969,6 +973,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Partition a rectangular solid
+            
+          
             
           
             
@@ -1422,6 +1428,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Named polygon
             
           
@@ -1719,6 +1727,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Shorten two independent blocks
+            
+          
             
           
             
@@ -2096,6 +2106,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Mirror an asymmetric body
             
           
@@ -2375,6 +2387,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Fixed dimension used for pattern count and spacing
+            
+          
             
           
             
@@ -2854,6 +2868,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Ordered occurrence placement
             
           
@@ -3180,6 +3196,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Move the retained side of a partition
+            
+          
+            
           
             
           
@@ -3393,6 +3413,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Top attachment of an oriented cylinder
+            
+          
             
           
             
@@ -3779,6 +3801,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Configured child definition
+            
+          
             
           
             
@@ -4336,6 +4360,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Editable sheet blank
             
           
@@ -4406,6 +4432,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
           
             
           
@@ -5337,7 +5365,7 @@ model = scaled.scale((2, 1, 1), origin=ScalePivot.center())
       &#34;volume_mm3&#34;: 200
     }
   ],
-  &#34;execution_id&#34;: &#34;43ebca9c-e288-4da0-ac05-99b6bc2fca5a&#34;,
+  &#34;execution_id&#34;: &#34;5c5f7900-f7cc-4b25-a644-adde805c6369&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5347,8 +5375,8 @@ model = scaled.scale((2, 1, 1), origin=ScalePivot.center())
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0170 · passed
-  Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+  step0171 · passed
+  Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
   
   
 
@@ -5628,6 +5656,8 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
             
               
             
+              
+            
             
             
               
@@ -5810,6 +5840,8 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
                 
                   SPEC-SHAPE-ASSOCIATIVE-SCALE — Retain literal XYZ scaling and add a typed current bounds center or original Box material vertex. Center selection accepts Box, Sphere, Cylinder and ring Torus; vertex selection accepts all eight original Box corners only. Preserve editable dimensions, factors, ordered Scale, Move and Rotate, authored origin and exact ownership. Reject unsupported sources and incomplete corner selectors.
                   
+                
+              
                 
               
                 
@@ -6351,6 +6383,8 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
     
       
     
+      
+    
     
       
         
@@ -6536,6 +6570,8 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
             
             Full specification
           
+        
+      
         
       
         
@@ -6855,14 +6891,14 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
 
 	<meta itemprop="name" content="Scale around an original corner and then the current center">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/material_associative_scale/model.py
 from cbpf import Anchor, Box, ScalePivot stock = Box(20, 10, 4, anchor=Anchor.FRONT_BOTTOM_LEFT) scaled = stock.scale(0.5, origin=ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)) model = scaled.scale((2, 1, 1), origin=ScalePivot.center()) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 1, 1 ], &#34;origin&#34;: { &#34;type&#34;: &#34;center&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;factor&#34;: 0.5, &#34;origin&#34;: { &#34;anchor&#34;: &#34;back_top_right&#34;, &#34;type&#34;: &#34;vertex&#34; }, &#34;source&#34;: { &#34;anchor&#34;: &#34;front_bottom_left&#34;, &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 200 Min: [5,5,2]
-Max: [25,10,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 4 ], &#34;minimum&#34;: [ 5, 5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;43ebca9c-e288-4da0-ac05-99b6bc2fca5a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [25,10,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 4 ], &#34;minimum&#34;: [ 5, 5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;5c5f7900-f7cc-4b25-a644-adde805c6369&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -6877,18 +6913,18 @@ tests/integration/forge/test_public_scale.py::test_public_associative_scale_exam
 Linked specifications BKS-SC-SHAPE-ASSOCIATIVE-SCALE Use the managed center selector or exactly three distinct incident edges of the observed live Box receiver. Refuse ambiguous, missing or foreign topology rather than falling back to XYZ selection. Preserve the derived authored rotation origin as expressions and reject unsupported expression lengths before geometry execution. Preserve exact feature, body and owner effects through saved parameter edits, including definition geometry before occurrence placement.
 Realizes: SPEC-SHAPE-ASSOCIATIVE-SCALE SPEC-SHAPE-ASSOCIATIVE-SCALE Retain literal XYZ scaling and add a typed current bounds center or original Box material vertex. Center selection accepts Box, Sphere, Cylinder and ring Torus; vertex selection accepts all eight original Box corners only. Preserve editable dimensions, factors, ordered Scale, Move and Rotate, authored origin and exact ownership. Reject unsupported sources and incomplete corner selectors.
 Full specification">
-	<meta itemprop="wordCount" content="1363">
+	<meta itemprop="wordCount" content="1370">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Scale around an original corner and then the current center">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/material_associative_scale/model.py
 from cbpf import Anchor, Box, ScalePivot stock = Box(20, 10, 4, anchor=Anchor.FRONT_BOTTOM_LEFT) scaled = stock.scale(0.5, origin=ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)) model = scaled.scale((2, 1, 1), origin=ScalePivot.center()) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 1, 1 ], &#34;origin&#34;: { &#34;type&#34;: &#34;center&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;factor&#34;: 0.5, &#34;origin&#34;: { &#34;anchor&#34;: &#34;back_top_right&#34;, &#34;type&#34;: &#34;vertex&#34; }, &#34;source&#34;: { &#34;anchor&#34;: &#34;front_bottom_left&#34;, &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 200 Min: [5,5,2]
-Max: [25,10,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 4 ], &#34;minimum&#34;: [ 5, 5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;43ebca9c-e288-4da0-ac05-99b6bc2fca5a&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [25,10,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 10, 4 ], &#34;minimum&#34;: [ 5, 5, 2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 200 } ], &#34;execution_id&#34;: &#34;5c5f7900-f7cc-4b25-a644-adde805c6369&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -7692,6 +7728,8 @@ Full specification">
             
           
             
+          
+            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -7963,6 +8001,8 @@ Full specification">
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
             
           
             
@@ -8403,6 +8443,8 @@ Full specification">
           
             
               <option value="material-split">Partition a rectangular solid</option>
+            
+          
             
           
             
@@ -8856,6 +8898,8 @@ Full specification">
             
           
             
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -9153,6 +9197,8 @@ Full specification">
           
             
               <option value="joint-cut">Shorten two independent blocks</option>
+            
+          
             
           
             
@@ -9530,6 +9576,8 @@ Full specification">
             
           
             
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9809,6 +9857,8 @@ Full specification">
           
             
               <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
+            
+          
             
           
             
@@ -10288,6 +10338,8 @@ Full specification">
             
           
             
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10614,6 +10666,10 @@ Full specification">
             
           
             
+              <option value="material-split-move">Move the retained side of a partition</option>
+            
+          
+            
           
             
           
@@ -10827,6 +10883,8 @@ Full specification">
           
             
               <option value="attach-top">Top attachment of an oriented cylinder</option>
+            
+          
             
           
             
@@ -11362,6 +11420,8 @@ Full specification">
             
           
             
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11490,6 +11550,8 @@ Full specification">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -12154,6 +12216,8 @@ Full specification">
             
           
             
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -12194,7 +12258,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_associative_scale/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_associative_scale/preview.png" alt="Native preview of Scale around an original corner and then the current center" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_associative_scale/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_associative_scale/preview.png" alt="Native preview of Scale around an original corner and then the current center" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12654,7 +12718,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/examples/material_associative_scale/model.py"><code>examples/material_associative_scale/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/examples/material_associative_scale/model.py"><code>examples/material_associative_scale/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">ScalePivot</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">stock</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">FRONT_BOTTOM_LEFT</span><span class="p">)</span>
@@ -12771,18 +12835,18 @@ Full specification">
       "volume_mm3": 200
     }
   ],
-  "execution_id": "43ebca9c-e288-4da0-ac05-99b6bc2fca5a",
+  "execution_id": "5c5f7900-f7cc-4b25-a644-adde805c6369",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_associative_scale/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_associative_scale/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_associative_scale/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_associative_scale/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_associative_scale/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_associative_scale/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_associative_scale/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_associative_scale/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_associative_scale/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_associative_scale/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0170 · passed</p>
-  <p>Source revision: <code>678f8e04841fa7d738ea9b17aff100baaf5b76d3</code></p>
+  <p>step0171 · passed</p>
+  <p>Source revision: <code>39aca410eca1c0a2344843b397a70819c153edf3</code></p>
   
   
 </section>
@@ -13062,6 +13126,8 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
             
               
             
+              
+            
             
             
               
@@ -13244,6 +13310,8 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
                 
                   <p><a href="#example-spec-shape-associative-scale" data-forge-record-link>SPEC-SHAPE-ASSOCIATIVE-SCALE</a> — Retain literal XYZ scaling and add a typed current bounds center or original Box material vertex. Center selection accepts Box, Sphere, Cylinder and ring Torus; vertex selection accepts all eight original Box corners only. Preserve editable dimensions, factors, ordered Scale, Move and Rotate, authored origin and exact ownership. Reject unsupported sources and incomplete corner selectors.</p>
                   
+                
+              
                 
               
                 
@@ -13552,10 +13620,10 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-ASSOCIATIVE-SCALE-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/tests/integration/forge/test_public_scale.py#L148">Test source</a></p>
-                <code>tests/integration/forge/test_public_scale.py::test_public_associative_scale_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-ASSOCIATIVE-SCALE-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/tests/integration/forge/test_public_scale.py#L148">Test source</a></p>
+                <code>tests/integration/forge/test_public_scale.py::test_public_associative_scale_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/material_associative_scale/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/material_associative_scale/session.json">Wire trace</a>
 
 
               
@@ -13707,6 +13775,8 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
           <p>Use the managed center selector or exactly three distinct incident edges of the observed live Box receiver. Refuse ambiguous, missing or foreign topology rather than falling back to XYZ selection. Preserve the derived authored rotation origin as expressions and reject unsupported expression lengths before geometry execution. Preserve exact feature, body and owner effects through saved parameter edits, including definition geometry before occurrence placement.</p>
           <p>Realizes: <a href="#example-spec-shape-associative-scale" data-forge-record-link>SPEC-SHAPE-ASSOCIATIVE-SCALE</a> </p>
         </details>
+      
+    
       
     
       
@@ -13970,6 +14040,8 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
             
             <p><a href="/lib.py.cad.cbpf/dev/specifications/features/shape-composition/#spec-shape-associative-scale">Full specification</a></p>
           </details>
+        
+      
         
       
         
@@ -14394,7 +14466,7 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9cc9a0b95c0e2ea99a03de87158456afb756c88bf1b11dee1225382a07ed2ed1.js" integrity="sha256-nMmguVwOLqmaA96HFYRWr7dWyIvxsR3uEiU4KgftLtE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7ba3d7ec1f8af764611d89844e67652067b1efec7b9a9e338a94b62678aae23b.js" integrity="sha256-e6PX7B&#43;K92RhHYmETmdlIGex7&#43;x7mp4zipS2Jniq4js="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

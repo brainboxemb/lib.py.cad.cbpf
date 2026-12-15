@@ -10,14 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Material and independent appearance – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/presentation/model.py
 from cbpf import Box body = Box(20, 10, 5, name=&#34;Part&#34;).with_material( &#34;PETG prototype&#34;, density_g_cm3=1.27, color=&#34;#30343B&#34; ) body = body.with_appearance(&#34;#B80D0A&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Part&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Part true 1000 Min: [-10,-5,-2.5]
-Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;239bb5c5-a26c-42ea-83dd-108f162cc5fc&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;8d453da7-b2eb-4c8c-862b-ca24d7f5ee33&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference with_appearance Set the display color of a completed body.
 shape.with_appearance(color)
 Assign an opaque RGB color using a hexadecimal string such as &#34;#B80D0A&#34;. Apply the appearance after the modeling operations. An explicitly assigned appearance overrides the material&#39;s default color. The physical material, density and body geometry remain unchanged. Parameters color · str Opaque RGB hex color. Full API Reference
@@ -161,6 +161,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -646,6 +648,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               SlotOverall2D cut in plate
             
           
@@ -975,6 +979,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Partition a rectangular solid
+            
+          
             
           
             
@@ -1428,6 +1434,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Named polygon
             
           
@@ -1725,6 +1733,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Shorten two independent blocks
+            
+          
             
           
             
@@ -2102,6 +2112,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Mirror an asymmetric body
             
           
@@ -2381,6 +2393,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Fixed dimension used for pattern count and spacing
+            
+          
             
           
             
@@ -2860,6 +2874,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Ordered occurrence placement
             
           
@@ -3186,6 +3202,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Move the retained side of a partition
+            
+          
+            
           
             
           
@@ -3399,6 +3419,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Top attachment of an oriented cylinder
+            
+          
             
           
             
@@ -3785,6 +3807,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Configured child definition
+            
+          
             
           
             
@@ -4342,6 +4366,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Editable sheet blank
             
           
@@ -4412,6 +4438,8 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
       
         
+          
+            
           
             
           
@@ -5323,7 +5351,7 @@ body = body.with_appearance(&#34;#B80D0A&#34;)
     }
   ],
   &#34;density_g_cm3&#34;: 1.27,
-  &#34;execution_id&#34;: &#34;239bb5c5-a26c-42ea-83dd-108f162cc5fc&#34;,
+  &#34;execution_id&#34;: &#34;8d453da7-b2eb-4c8c-862b-ca24d7f5ee33&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5333,8 +5361,8 @@ body = body.with_appearance(&#34;#B80D0A&#34;)
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0170 · passed
-  Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+  step0171 · passed
+  Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
   
   
 
@@ -5623,6 +5651,8 @@ Apply the material after the modeling operations. An explicit body appearance ta
             
               
             
+              
+            
             
             
               
@@ -5775,6 +5805,8 @@ Apply the material after the modeling operations. An explicit body appearance ta
                 
               
             
+              
+                
               
                 
               
@@ -6349,6 +6381,8 @@ Apply the material after the modeling operations. An explicit body appearance ta
     
       
     
+      
+    
     
       
         
@@ -6508,6 +6542,8 @@ Apply the material after the modeling operations. An explicit body appearance ta
         
       
     
+      
+        
       
         
       
@@ -6860,14 +6896,14 @@ Apply the material after the modeling operations. An explicit body appearance ta
 
 	<meta itemprop="name" content="Material and independent appearance">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/presentation/model.py
 from cbpf import Box body = Box(20, 10, 5, name=&#34;Part&#34;).with_material( &#34;PETG prototype&#34;, density_g_cm3=1.27, color=&#34;#30343B&#34; ) body = body.with_appearance(&#34;#B80D0A&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Part&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Part true 1000 Min: [-10,-5,-2.5]
-Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;239bb5c5-a26c-42ea-83dd-108f162cc5fc&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;8d453da7-b2eb-4c8c-862b-ca24d7f5ee33&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference with_appearance Set the display color of a completed body.
 shape.with_appearance(color)
 Assign an opaque RGB color using a hexadecimal string such as &#34;#B80D0A&#34;. Apply the appearance after the modeling operations. An explicitly assigned appearance overrides the material&#39;s default color. The physical material, density and body geometry remain unchanged. Parameters color · str Opaque RGB hex color. Full API Reference
@@ -6888,18 +6924,18 @@ Realizes: SPEC-PRES-BODY SPEC-PRES-COPY SPEC-PRES-BODY Annotate a final body wit
 Full specification
 SPEC-PRES-COPY An independent body copy retains explicit source material and appearance unless explicitly overridden in the same category.
 Full specification">
-	<meta itemprop="wordCount" content="1194">
+	<meta itemprop="wordCount" content="1201">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Material and independent appearance">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/presentation/model.py
 from cbpf import Box body = Box(20, 10, 5, name=&#34;Part&#34;).with_material( &#34;PETG prototype&#34;, density_g_cm3=1.27, color=&#34;#30343B&#34; ) body = body.with_appearance(&#34;#B80D0A&#34;) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;geometry&#34;: { &#34;height&#34;: 5, &#34;length&#34;: 20, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 10 }, &#34;material&#34;: { &#34;color&#34;: &#34;#30343B&#34;, &#34;density_g_cm3&#34;: 1.27, &#34;name&#34;: &#34;PETG prototype&#34; }, &#34;name&#34;: &#34;Part&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Part true 1000 Min: [-10,-5,-2.5]
-Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;239bb5c5-a26c-42ea-83dd-108f162cc5fc&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [10,5,2.5] Complete published geometry report { &#34;appearance&#34;: &#34;#B80D0A&#34;, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 10, 5, 2.5 ], &#34;minimum&#34;: [ -10, -5, -2.5 ], &#34;name&#34;: &#34;Part&#34;, &#34;volume_mm3&#34;: 1000 } ], &#34;density_g_cm3&#34;: 1.27, &#34;execution_id&#34;: &#34;8d453da7-b2eb-4c8c-862b-ca24d7f5ee33&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference with_appearance Set the display color of a completed body.
 shape.with_appearance(color)
 Assign an opaque RGB color using a hexadecimal string such as &#34;#B80D0A&#34;. Apply the appearance after the modeling operations. An explicitly assigned appearance overrides the material&#39;s default color. The physical material, density and body geometry remain unchanged. Parameters color · str Opaque RGB hex color. Full API Reference
@@ -7709,6 +7745,8 @@ Full specification">
             
           
             
+          
+            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -7980,6 +8018,8 @@ Full specification">
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
             
           
             
@@ -8420,6 +8460,8 @@ Full specification">
           
             
               <option value="material-split">Partition a rectangular solid</option>
+            
+          
             
           
             
@@ -8873,6 +8915,8 @@ Full specification">
             
           
             
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -9170,6 +9214,8 @@ Full specification">
           
             
               <option value="joint-cut">Shorten two independent blocks</option>
+            
+          
             
           
             
@@ -9547,6 +9593,8 @@ Full specification">
             
           
             
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9826,6 +9874,8 @@ Full specification">
           
             
               <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
+            
+          
             
           
             
@@ -10305,6 +10355,8 @@ Full specification">
             
           
             
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10631,6 +10683,10 @@ Full specification">
             
           
             
+              <option value="material-split-move">Move the retained side of a partition</option>
+            
+          
+            
           
             
           
@@ -10844,6 +10900,8 @@ Full specification">
           
             
               <option value="attach-top">Top attachment of an oriented cylinder</option>
+            
+          
             
           
             
@@ -11379,6 +11437,8 @@ Full specification">
             
           
             
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11507,6 +11567,8 @@ Full specification">
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -12171,6 +12233,8 @@ Full specification">
             
           
             
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -12211,7 +12275,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/preview.png" alt="Native preview of Material and independent appearance" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/preview.png" alt="Native preview of Material and independent appearance" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12675,7 +12739,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/examples/presentation/model.py"><code>examples/presentation/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/examples/presentation/model.py"><code>examples/presentation/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Part&#34;</span><span class="p">)</span><span class="o">.</span><span class="n">with_material</span><span class="p">(</span>
@@ -12768,18 +12832,18 @@ Full specification">
     }
   ],
   "density_g_cm3": 1.27,
-  "execution_id": "239bb5c5-a26c-42ea-83dd-108f162cc5fc",
+  "execution_id": "8d453da7-b2eb-4c8c-862b-ca24d7f5ee33",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0170 · passed</p>
-  <p>Source revision: <code>678f8e04841fa7d738ea9b17aff100baaf5b76d3</code></p>
+  <p>step0171 · passed</p>
+  <p>Source revision: <code>39aca410eca1c0a2344843b397a70819c153edf3</code></p>
   
   
 </section>
@@ -13068,6 +13132,8 @@ Apply the material after the modeling operations. An explicit body appearance ta
             
               
             
+              
+            
             
             
               
@@ -13220,6 +13286,8 @@ Apply the material after the modeling operations. An explicit body appearance ta
                 
               
             
+              
+                
               
                 
               
@@ -13561,10 +13629,10 @@ Apply the material after the modeling operations. An explicit body appearance ta
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PRES-BODY-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/tests/integration/forge/test_presentation_native.py#L120">Test source</a></p>
-                <code>tests/integration/forge/test_presentation_native.py::test_public_presentation_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-PRES-BODY-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/tests/integration/forge/test_presentation_native.py#L120">Test source</a></p>
+                <code>tests/integration/forge/test_presentation_native.py::test_public_presentation_documented_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/presentation/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/presentation/session.json">Wire trace</a>
 
 
               
@@ -13670,6 +13738,8 @@ Apply the material after the modeling operations. An explicit body appearance ta
           <p>Assign physical material to the observed final body before the explicit display color. Keep geometry and independent mass unchanged by color.</p>
           <p>Realizes: <a href="#example-spec-pres-body" data-forge-record-link>SPEC-PRES-BODY</a> <a href="#example-spec-pres-copy" data-forge-record-link>SPEC-PRES-COPY</a> </p>
         </details>
+      
+    
       
     
       
@@ -13953,6 +14023,8 @@ Apply the material after the modeling operations. An explicit body appearance ta
         
       
     
+      
+        
       
         
       
@@ -14410,7 +14482,7 @@ Apply the material after the modeling operations. An explicit body appearance ta
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9cc9a0b95c0e2ea99a03de87158456afb756c88bf1b11dee1225382a07ed2ed1.js" integrity="sha256-nMmguVwOLqmaA96HFYRWr7dWyIvxsR3uEiU4KgftLtE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7ba3d7ec1f8af764611d89844e67652067b1efec7b9a9e338a94b62678aae23b.js" integrity="sha256-e6PX7B&#43;K92RhHYmETmdlIGex7&#43;x7mp4zipS2Jniq4js="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

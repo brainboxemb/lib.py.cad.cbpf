@@ -10,13 +10,13 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Editable compensated dimensions – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;180bad9d-c191-4adc-a6ea-97bf1372a270&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;01a27247-e322-41dd-9525-5f7256556f49&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference Compensation Define a reusable dimensional correction per affected side.
 Compensation(fixed=0, relative=0, minimum=None, maximum=None)
 Define a fixed or proportional correction for a manufactured dimension, for example to allow clearance between mating parts. The correction per side is fixed &#43; relative × nominal. Optional minimum and maximum values limit the result before it is applied to a dimension. All four settings must be finite numeric constants; negative values are allowed. If both bounds are supplied, the minimum must not exceed the maximum. For example, Compensation(fixed=0.1) gives a correction of 0.1 mm per side. Compensation(relative=0.005, minimum=0.15) gives 0.5% of the nominal size, but never less than 0.15 mm per side. Call the correction directly with a nominal dimension, or use grow and shrink to apply it. The correction does not change global printer settings or automatically modify geometry.
@@ -159,6 +159,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               Cylinder Z
+            
+          
             
           
             
@@ -644,6 +646,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               SlotOverall2D cut in plate
             
           
@@ -973,6 +977,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               Partition a rectangular solid
+            
+          
             
           
             
@@ -1426,6 +1432,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               Named polygon
             
           
@@ -1723,6 +1731,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               Shorten two independent blocks
+            
+          
             
           
             
@@ -2100,6 +2110,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               Mirror an asymmetric body
             
           
@@ -2379,6 +2391,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               Fixed dimension used for pattern count and spacing
+            
+          
             
           
             
@@ -2858,6 +2872,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               Ordered occurrence placement
             
           
@@ -3184,6 +3200,10 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+              Move the retained side of a partition
+            
+          
+            
           
             
           
@@ -3397,6 +3417,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               Top attachment of an oriented cylinder
+            
+          
             
           
             
@@ -3783,6 +3805,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               Configured child definition
+            
+          
             
           
             
@@ -4340,6 +4364,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               Editable sheet blank
             
           
@@ -4410,6 +4436,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
         
       
         
+          
+            
           
             
           
@@ -5464,7 +5492,7 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
       &#34;nominal_mm&#34;: 10
     }
   ],
-  &#34;execution_id&#34;: &#34;180bad9d-c191-4adc-a6ea-97bf1372a270&#34;,
+  &#34;execution_id&#34;: &#34;01a27247-e322-41dd-9525-5f7256556f49&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5474,8 +5502,8 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0170 · passed
-  Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+  step0171 · passed
+  Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
   
   
 
@@ -5608,6 +5636,8 @@ The result retains parameter dependencies. This function calculates a dimension;
                 BKS-SC-COMPENSATION — Lower existing arithmetic and min/max expressions through the existing native scalar translator. Verify native geometry across clamp thresholds and saved document edits without Python replay or replacement geometry.
 
                 
+              
+            
               
             
               
@@ -5938,6 +5968,8 @@ The result retains parameter dependencies. This function calculates a dimension;
                 
               
             
+              
+                
               
                 
               
@@ -6513,6 +6545,8 @@ The result retains parameter dependencies. This function calculates a dimension;
     
       
     
+      
+    
     
       
         
@@ -6666,6 +6700,8 @@ The result retains parameter dependencies. This function calculates a dimension;
         
       
     
+      
+        
       
         
       
@@ -7018,13 +7054,13 @@ The result retains parameter dependencies. This function calculates a dimension;
 
 	<meta itemprop="name" content="Editable compensated dimensions">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;180bad9d-c191-4adc-a6ea-97bf1372a270&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;01a27247-e322-41dd-9525-5f7256556f49&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference Compensation Define a reusable dimensional correction per affected side.
 Compensation(fixed=0, relative=0, minimum=None, maximum=None)
 Define a fixed or proportional correction for a manufactured dimension, for example to allow clearance between mating parts. The correction per side is fixed &#43; relative × nominal. Optional minimum and maximum values limit the result before it is applied to a dimension. All four settings must be finite numeric constants; negative values are allowed. If both bounds are supplied, the minimum must not exceed the maximum. For example, Compensation(fixed=0.1) gives a correction of 0.1 mm per side. Compensation(relative=0.005, minimum=0.15) gives 0.5% of the nominal size, but never less than 0.15 mm per side. Call the correction directly with a nominal dimension, or use grow and shrink to apply it. The correction does not change global printer settings or automatically modify geometry.
@@ -7044,17 +7080,17 @@ No parent requirement link in the projected specifications.
 Observed cases for this example TEST-COMPENSATION-SC-NATIVE · Test source
 tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits — passed · Report · Wire trace · Wire trace Find in Verification Matrix
 Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max expressions through the existing native scalar translator. Verify native geometry across clamp thresholds and saved document edits without Python replay or replacement geometry. Realizes: SPEC-COMPENSATION-DEPENDENCIES SPEC-COMPENSATION-DEPENDENCIES Retain symbolic nominal and explicit correction dependencies with canonical length arithmetic. Do not publish additional editable parameters or replace expressions with initial numeric values. Full specification">
-	<meta itemprop="wordCount" content="1727">
+	<meta itemprop="wordCount" content="1734">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Editable compensated dimensions">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/dimensional_compensation/model.py
 from cbpf import Box, Compensation, grow, shrink nominal_mm = 10 SLIDE = Compensation(relative=0.005, minimum=0.15, maximum=0.2) PRINT = Compensation(fixed=0.1) Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit nominal_mm 10 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;arguments&#34;: [ { &#34;arguments&#34;: [ { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.005 }, &#34;type&#34;: &#34;binary&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.15 } ], &#34;name&#34;: &#34;max&#34;, &#34;type&#34;: &#34;function&#34; }, { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 } ], &#34;name&#34;: &#34;min&#34;, &#34;type&#34;: &#34;function&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 0.2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;nominal_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 403.76000000000005 Min: [-5.15,-4.9,-2]
-Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;180bad9d-c191-4adc-a6ea-97bf1372a270&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0170 · passed
-Source revision: 678f8e04841fa7d738ea9b17aff100baaf5b76d3
+Max: [5.15,4.9,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 } ], &#34;edited&#34;: [ { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 17.675, 17.4, 2 ], &#34;minimum&#34;: [ -17.675, -17.4, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 4920.719999999999 }, &#34;nominal_mm&#34;: 35 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30.2, 29.9, 2 ], &#34;minimum&#34;: [ -30.2, -29.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 14447.679999999997 }, &#34;nominal_mm&#34;: 60 }, { &#34;body&#34;: { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5.15, 4.9, 2 ], &#34;minimum&#34;: [ -5.15, -4.9, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 403.76000000000005 }, &#34;nominal_mm&#34;: 10 } ], &#34;execution_id&#34;: &#34;01a27247-e322-41dd-9525-5f7256556f49&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0171 · passed
+Source revision: 39aca410eca1c0a2344843b397a70819c153edf3
 Related record Overview API Reference Compensation Define a reusable dimensional correction per affected side.
 Compensation(fixed=0, relative=0, minimum=None, maximum=None)
 Define a fixed or proportional correction for a manufactured dimension, for example to allow clearance between mating parts. The correction per side is fixed &#43; relative × nominal. Optional minimum and maximum values limit the result before it is applied to a dimension. All four settings must be finite numeric constants; negative values are allowed. If both bounds are supplied, the minimum must not exceed the maximum. For example, Compensation(fixed=0.1) gives a correction of 0.1 mm per side. Compensation(relative=0.005, minimum=0.15) gives 0.5% of the nominal size, but never less than 0.15 mm per side. Call the correction directly with a nominal dimension, or use grow and shrink to apply it. The correction does not change global printer settings or automatically modify geometry.
@@ -7863,6 +7899,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               <option value="moved-sphere">Moved sphere</option>
             
           
@@ -8134,6 +8172,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               <option value="ellipse2d">Ellipse2D</option>
+            
+          
             
           
             
@@ -8574,6 +8614,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               <option value="material-split">Partition a rectangular solid</option>
+            
+          
             
           
             
@@ -9027,6 +9069,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               <option value="polygon">Named polygon</option>
             
           
@@ -9324,6 +9368,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               <option value="joint-cut">Shorten two independent blocks</option>
+            
+          
             
           
             
@@ -9701,6 +9747,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               <option value="mirror-shape">Mirror an asymmetric body</option>
             
           
@@ -9980,6 +10028,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               <option value="dimensioned-constants">Fixed dimension used for pattern count and spacing</option>
+            
+          
             
           
             
@@ -10459,6 +10509,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               <option value="occurrence-placement">Ordered occurrence placement</option>
             
           
@@ -10785,6 +10837,10 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+              <option value="material-split-move">Move the retained side of a partition</option>
+            
+          
+            
           
             
           
@@ -10998,6 +11054,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
           
             
               <option value="attach-top">Top attachment of an oriented cylinder</option>
+            
+          
             
           
             
@@ -11533,6 +11591,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               <option value="optional-cut-set">Optional cut</option>
             
           
@@ -11661,6 +11721,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -12325,6 +12387,8 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
             
           
             
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -12365,7 +12429,7 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/preview.png" alt="Native preview of Editable compensated dimensions" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/preview.png" alt="Native preview of Editable compensated dimensions" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12833,7 +12897,7 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/examples/dimensional_compensation/model.py"><code>examples/dimensional_compensation/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/examples/dimensional_compensation/model.py"><code>examples/dimensional_compensation/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Compensation</span><span class="p">,</span> <span class="n">grow</span><span class="p">,</span> <span class="n">shrink</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">nominal_mm</span> <span class="o">=</span> <span class="mi">10</span>
@@ -13065,18 +13129,18 @@ Linked specifications BKS-SC-COMPENSATION Lower existing arithmetic and min/max 
       "nominal_mm": 10
     }
   ],
-  "execution_id": "180bad9d-c191-4adc-a6ea-97bf1372a270",
+  "execution_id": "01a27247-e322-41dd-9525-5f7256556f49",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0170 · passed</p>
-  <p>Source revision: <code>678f8e04841fa7d738ea9b17aff100baaf5b76d3</code></p>
+  <p>step0171 · passed</p>
+  <p>Source revision: <code>39aca410eca1c0a2344843b397a70819c153edf3</code></p>
   
   
 </section>
@@ -13209,6 +13273,8 @@ The result retains parameter dependencies. This function calculates a dimension;
                 <p><a href="#example-bks-sc-compensation" data-forge-record-link>BKS-SC-COMPENSATION</a> — Lower existing arithmetic and min/max expressions through the existing native scalar translator. Verify native geometry across clamp thresholds and saved document edits without Python replay or replacement geometry.
 </p>
                 
+              
+            
               
             
               
@@ -13576,6 +13642,8 @@ The result retains parameter dependencies. This function calculates a dimension;
               
                 
               
+                
+              
             
               
                 
@@ -13880,10 +13948,10 @@ The result retains parameter dependencies. This function calculates a dimension;
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-COMPENSATION-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/678f8e04841fa7d738ea9b17aff100baaf5b76d3/tests/integration/forge/test_compensation_native.py#L13">Test source</a></p>
-                <code>tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-COMPENSATION-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/39aca410eca1c0a2344843b397a70819c153edf3/tests/integration/forge/test_compensation_native.py#L13">Test source</a></p>
+                <code>tests/integration/forge/test_compensation_native.py::test_compensation_native_saved_edits</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/native-workers/worker-3/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/df7a33bf30de462f465f7e9e823ed88f8bf5a633/step0170/examples/dimensional_compensation/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dc7461003146e597b81df44a443fe7319ce7fb4/step0171/examples/dimensional_compensation/session.json">Wire trace</a>
 
 
               
@@ -13934,6 +14002,8 @@ The result retains parameter dependencies. This function calculates a dimension;
 </p>
           <p>Realizes: <a href="#example-spec-compensation-dependencies" data-forge-record-link>SPEC-COMPENSATION-DEPENDENCIES</a> </p>
         </details>
+      
+    
       
     
       
@@ -14267,6 +14337,8 @@ The result retains parameter dependencies. This function calculates a dimension;
         
       
     
+      
+        
       
         
       
@@ -14724,7 +14796,7 @@ The result retains parameter dependencies. This function calculates a dimension;
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.9cc9a0b95c0e2ea99a03de87158456afb756c88bf1b11dee1225382a07ed2ed1.js" integrity="sha256-nMmguVwOLqmaA96HFYRWr7dWyIvxsR3uEiU4KgftLtE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7ba3d7ec1f8af764611d89844e67652067b1efec7b9a9e338a94b62678aae23b.js" integrity="sha256-e6PX7B&#43;K92RhHYmETmdlIGex7&#43;x7mp4zipS2Jniq4js="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
