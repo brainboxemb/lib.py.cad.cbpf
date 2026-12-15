@@ -1,0 +1,1735 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4336,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4336,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"39a4489d61048f97051c5dbe5ab7ade2-496\",\n  \"revision\": 4083430119750500\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4337,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4337,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4338,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4338,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"39a4489d61048f97051c5dbe5ab7ade2-497\",\n  \"revision\": 4083430119750502\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4339,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4339,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4340,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4340,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4341,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4341,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4342,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4342,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4343,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4343,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4344,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4344,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          -2.0,\n          6.0\n        ],\n        \"min\": [\n          8.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 288.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          8.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 504.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          8.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (2)\",\n      \"volume_mm3\": 287.99999999999994\n    }\n  ],\n  \"body_count\": 4,\n  \"total\": {\n    \"volume_mm3\": 1088.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4345,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4345,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\",\n        \"Stock (2)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4346,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "section_mm",
+            "expression": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4346,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.0,\n  \"errors\": [],\n  \"expression\": \"3\",\n  \"name\": \"section_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 3.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4347,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4347,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          3.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 864.0000000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          3.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 216.00000000000003\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1088.0000000000002\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4348,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4348,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4349,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4349,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 38733,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4350,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4350,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4351,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4351,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          3.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 864.0000000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          3.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 216.00000000000003\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1088.0000000000002\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4352,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4352,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4353,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4353,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Stock\",\n    \"body_names\": [\n      \"Stock (1)\",\n      \"Stock (2)\"\n    ],\n    \"plane\": {\n      \"feature\": 4,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4354,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4354,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 9.0,\n  \"errors\": [],\n  \"expression\": \"9\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 9.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4355,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4355,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          3.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 1296.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          3.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 324.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1628.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4356,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4356,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4357,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4357,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 37050,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4358,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4358,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4359,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4359,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          3.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 1296.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          3.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 324.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1628.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4360,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4360,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4361,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4361,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Stock\",\n    \"body_names\": [\n      \"Stock (1)\",\n      \"Stock (2)\"\n    ],\n    \"plane\": {\n      \"feature\": 4,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4362,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "section_mm",
+            "expression": 12
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4362,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 12.0,\n  \"errors\": [],\n  \"expression\": \"12\",\n  \"name\": \"section_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 12.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4363,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4363,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          -2.0,\n          9.0\n        ],\n        \"min\": [\n          12.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 288.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 1044.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          12.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (2)\",\n      \"volume_mm3\": 288.00000000000006\n    }\n  ],\n  \"body_count\": 4,\n  \"total\": {\n    \"volume_mm3\": 1628.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4364,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4364,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\",\n        \"Stock (2)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4365,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4365,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 37573,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4366,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4366,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4367,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4367,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          -2.0,\n          9.0\n        ],\n        \"min\": [\n          12.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 288.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 1044.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          12.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (2)\",\n      \"volume_mm3\": 288.00000000000006\n    }\n  ],\n  \"body_count\": 4,\n  \"total\": {\n    \"volume_mm3\": 1628.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4368,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4368,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\",\n        \"Stock (2)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4369,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4369,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Stock\",\n    \"body_names\": [\n      \"Stock (1)\",\n      \"Stock (2)\"\n    ],\n    \"plane\": {\n      \"feature\": 4,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4370,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "section_mm",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4370,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"section_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4371,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4371,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          2.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 1404.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 216.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1628.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4372,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4372,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4373,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4373,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 37053,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4374,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4374,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4375,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4375,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          2.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 1404.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          6.0,\n          9.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 216.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1628.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4376,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4376,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4377,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4377,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Stock\",\n    \"body_names\": [\n      \"Stock (1)\",\n      \"Stock (2)\"\n    ],\n    \"plane\": {\n      \"feature\": 4,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4378,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4378,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"errors\": [],\n  \"expression\": \"6\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4379,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4379,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          2.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 936.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 144.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1088.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4380,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4380,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4381,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4381,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 38626,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4382,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4382,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4383,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4383,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          2.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 936.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 144.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1088.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4384,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4384,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4385,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4385,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Stock\",\n    \"body_names\": [\n      \"Stock (1)\",\n      \"Stock (2)\"\n    ],\n    \"plane\": {\n      \"feature\": 4,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4386,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "section_mm",
+            "expression": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4386,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"errors\": [],\n  \"expression\": \"8\",\n  \"name\": \"section_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4387,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4387,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          -2.0,\n          6.0\n        ],\n        \"min\": [\n          8.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 288.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          8.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 504.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          8.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (2)\",\n      \"volume_mm3\": 287.99999999999994\n    }\n  ],\n  \"body_count\": 4,\n  \"total\": {\n    \"volume_mm3\": 1088.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4388,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4388,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\",\n        \"Stock (2)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4389,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4389,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 39190,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4390,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4390,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-3/examples/split_concave_adapter/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4391,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4391,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          -2.0,\n          6.0\n        ],\n        \"min\": [\n          8.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 288.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          8.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          0.0,\n          -6.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 10,\n      \"name\": \"Stock (1)\",\n      \"volume_mm3\": 504.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.0,\n          6.0\n        ],\n        \"min\": [\n          8.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock (2)\",\n      \"volume_mm3\": 287.99999999999994\n    }\n  ],\n  \"body_count\": 4,\n  \"total\": {\n    \"volume_mm3\": 1088.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4392,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4392,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\",\n        \"Stock (1)\",\n        \"Stock (2)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1\"\n      ],\n      \"features\": [\n        \"Box1\",\n        \"Extrude1\",\n        \"Split1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": [\n        \"StockProfile\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4393,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4393,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Stock\",\n    \"body_names\": [\n      \"Stock (1)\",\n      \"Stock (2)\"\n    ],\n    \"plane\": {\n      \"feature\": 4,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
