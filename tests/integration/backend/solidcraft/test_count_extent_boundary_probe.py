@@ -180,22 +180,54 @@ def test_count_extent_original_only_replay(
 
 
 @pytest.mark.parametrize("centered", [False, True])
-@pytest.mark.parametrize("mode", ["count_extent", "count_list"])
+@pytest.mark.parametrize(
+    "mode, omit",
+    [
+        ("count_extent", False),
+        ("count_list", False),
+        ("count_extent", True),
+        ("count_list", True),
+        ("spacing_extent", True),
+    ],
+)
 def test_count_extent_applied_cut_replay(
-    centered, mode, native_case, native_session, native_query
+    centered, mode, omit, native_case, native_session, native_query
 ):
     """Given: A plate with one applied bore and editable count and extent.
     When: Repeat the exact observed cut through growth, shrink and reopening.
     Then: Preserve the receiver, source feature and independent hole positions.
     """
-    output, command = native_case(f"{mode}_applied_{centered}")
+    output, command = native_case(f"{mode}_applied_{centered}_{omit}")
     path = output / "model.sc"
     query = native_query
     width = 240 if mode == "count_extent" else 480
     plate = ShapeIR(BoxIR(width, 40, 8), name="Plate")
     witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
-    count, distance = 1, 60 if mode == "count_extent" else 10
-    parameter = "extent_mm" if mode == "count_extent" else "gap_mm"
+    count = 5 if omit else 1
+    distance = {"count_extent": 60, "count_list": 10, "spacing_extent": 80}[mode]
+    parameter = "gap_mm" if mode == "count_list" else "extent_mm"
+    omitted_slot = 6 if mode == "spacing_extent" else 2
+
+    def stations():
+        if mode == "count_extent":
+            offsets = _extent_offsets(count, distance, centered)
+        elif mode == "count_list":
+            offsets = _list_offsets(count, distance, centered)
+        else:
+            reach = distance / 2 if centered else distance
+            positive = list(range(15, int(reach) + 1, 15))
+            if positive[-1] != reach:
+                positive.append(reach)
+            offsets = [0]
+            for position in positive:
+                if centered:
+                    offsets.append(-position)
+                offsets.append(position)
+        return [
+            position
+            for slot, position in enumerate(offsets)
+            if not omit or slot != omitted_slot
+        ]
 
     def verify(backend):
         bodies = {body.name: body for body in backend.measure()}
@@ -204,7 +236,9 @@ def test_count_extent_applied_cut_replay(
         assert body.closed and sentinel.closed
         assert body.minimum == pytest.approx((-width / 2, -20, -4))
         assert body.maximum == pytest.approx((width / 2, 20, 4))
-        assert body.volume_mm3 == pytest.approx(width * 40 * 8 - count * 32 * math.pi)
+        assert body.volume_mm3 == pytest.approx(
+            width * 40 * 8 - len(stations()) * 32 * math.pi
+        )
         assert sentinel.volume_mm3 == pytest.approx(8)
         assert sentinel.minimum == pytest.approx((-1, 99, -1))
         assert sentinel.maximum == pytest.approx((1, 101, 1))
@@ -214,13 +248,10 @@ def test_count_extent_applied_cut_replay(
             for face in faces
             if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2)
         }
-        assert len(centers) == count
-        offsets = (
-            _extent_offsets(count, distance, centered)
-            if mode == "count_extent"
-            else _list_offsets(count, distance, centered)
+        assert len(centers) == len(stations())
+        assert sorted(x for x, _ in centers) == pytest.approx(
+            sorted(stations()), abs=1e-6
         )
-        assert sorted(x for x, _ in centers) == pytest.approx(sorted(offsets), abs=1e-6)
         assert all(y == 0 for _, y in centers)
         for identity, name in ((source, source_name), (feature, feature_name)):
             row = query(backend, "timeline.inspect", {"feature": identity})
@@ -256,20 +287,24 @@ def test_count_extent_applied_cut_replay(
             "alignment": "center" if centered else "right",
             "reversed": centered,
         }
-        if mode == "count_extent":
-            options["extent1"] = parameter
+        if mode == "spacing_extent":
+            options.update(extent1=parameter, spacing1=15, copy_at_end1=True)
+        elif mode == "count_extent":
+            options.update(extent1=parameter, count1="copies_count")
         else:
+            options["count1"] = "copies_count"
             options["spacing_list1"] = [
                 parameter,
                 f"2 * {parameter}",
                 f"3 * {parameter}",
             ]
+        if omit:
+            options["skip"] = [omitted_slot + 1]
         result = query(
             backend,
             "solid.pattern.rectangular",
             {
                 "features": [source_name],
-                "count1": "copies_count",
                 "dir1": [1, 0, 0],
                 **options,
             },
@@ -293,6 +328,10 @@ def test_count_extent_applied_cut_replay(
         ]
         if mode == "count_list":
             edits.extend([("copies_count", 8), ("copies_count", 5)])
+        if omit and mode != "spacing_extent":
+            edits.append(("copies_count", 5))
+        if mode == "spacing_extent":
+            edits = [(parameter, value) for value in (90, 95, 45, 80)]
         for name, value in edits:
             result = query(
                 backend, "parameters.change", {"name": name, "expression": value}
