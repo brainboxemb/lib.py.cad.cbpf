@@ -120,7 +120,10 @@ class ExtrudeIR:
             type(self.through_all) is not bool
             or type(self.to_next) is not bool
             or not _finite_scalar(self.start_offset)
-            or (self.from_object is not None and not isinstance(self.from_object, (Plane, ConstructionPlaneIR)))
+            or (
+                self.from_object is not None
+                and not isinstance(self.from_object, (Plane, ConstructionPlaneIR))
+            )
         ):
             raise _invalid()
         if self.has_extended_extent and not isinstance(self.source, SketchIR):
@@ -164,6 +167,10 @@ class ExtrudeIR:
             if len(self.distance) != 2 or self.direction is not None:
                 raise _invalid()
             lower, upper = self.distance
+            if (self.start_offset != 0 or self.from_object is not None) and any(
+                side is None or isinstance(side, ToObjectIR) for side in self.distance
+            ):
+                raise _invalid()
             for side, sign in ((lower, -1), (upper, 1)):
                 if side is None or isinstance(side, ToObjectIR):
                     continue

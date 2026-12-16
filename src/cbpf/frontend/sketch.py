@@ -249,7 +249,10 @@ class Sketch:
             or a deferred through-all tool for subtraction.
         """
         require_owned(self)
-        if (through_all or (isinstance(distance, tuple) and any(side is None for side in distance))) and name is not None:
+        if (
+            through_all
+            or (isinstance(distance, tuple) and any(side is None for side in distance))
+        ) and name is not None:
             raise ForgeError(
                 "INVALID_EXTRUDE",
                 "A through-all tool cannot have a name.",
@@ -277,7 +280,9 @@ class Sketch:
                     selection,
                     dimension_value(taper_deg),
                     start_offset=dimension_value(start_offset),
-                    from_object=reference_plane(from_object) if from_object is not None else None,
+                    from_object=(
+                        reference_plane(from_object) if from_object is not None else None
+                    ),
                     to_next=to_next,
                 ),
                 name=name,

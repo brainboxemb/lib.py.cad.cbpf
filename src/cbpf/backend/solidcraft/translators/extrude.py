@@ -180,8 +180,11 @@ def _interval_command(
     # primary cannot encode the direction of a secondary Through All.
     negative = (
         lower is None
-        or (upper is not None and isinstance(lower, ToObjectIR)
-            and not isinstance(upper, ToObjectIR))
+        or (
+            upper is not None
+            and isinstance(lower, ToObjectIR)
+            and not isinstance(upper, ToObjectIR)
+        )
         or (upper == 0 and not isinstance(lower, ToObjectIR))
     )
     primary, secondary = (lower, upper) if negative else (upper, lower)
