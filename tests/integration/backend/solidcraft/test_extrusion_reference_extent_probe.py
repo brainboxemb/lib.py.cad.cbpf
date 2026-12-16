@@ -10,6 +10,7 @@ from zipfile import ZipFile, is_zipfile
 import pytest
 
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.shared.diagnostics import ForgeError
 
 
 def _parameter(backend, query, name, value):
@@ -474,6 +475,19 @@ def test_face_pick_extent(mode, native_case, native_session, native_query):
         (face,) = [f for f in faces if f.get("plane_normal") == [0, 0, -sign]]
         assert face["exact"] and face["name"]
         face_name = face["name"]
+        selected = query(
+            backend,
+            "inspect.classify_points",
+            {"body": "Stop", "points": [face["point"]]},
+        )["results"][0]
+        assert selected["class"] == "on"
+        assert selected["face"] == face_name
+        other = query(
+            backend,
+            "inspect.classify_points",
+            {"body": "Witness", "points": [face["point"]]},
+        )["results"][0]
+        assert other["class"] == "outside"
         sketch = _circle(backend, query)
         params = {
             "sketch": sketch,
@@ -682,3 +696,86 @@ def test_attached_face_extent(mode, native_case, native_session, native_query):
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             check(backend, height)
+
+
+def test_face_pick_ambiguity_is_observable(native_case, native_session, native_query):
+    """Given: Two bodies sharing a planar face at one picked point.
+    When: Classify that point against both exact bodies independently.
+    Then: Both persistent face names are found; a raw point is not unique.
+    """
+    output, command = native_case("ambiguous_face_pick")
+    query = native_query
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        for name, z in (("Lower", 20), ("Upper", 22)):
+            query(
+                backend,
+                "solid.box",
+                {
+                    "length": 20,
+                    "width": 20,
+                    "height": 2,
+                    "corner": [-10, -10, z],
+                    "body_name": name,
+                },
+            )
+        faces = query(backend, "model.faces", {"body": "Lower"})["faces"]
+        (face,) = [item for item in faces if item.get("plane_normal") == [0, 0, 1]]
+        assert face["exact"] and face["name"]
+        point = face["point"]
+        expected_names = []
+        for body, normal in (("Lower", [0, 0, 1]), ("Upper", [0, 0, -1])):
+            observed = query(backend, "model.faces", {"body": body})["faces"]
+            (boundary,) = [
+                item for item in observed if item.get("plane_normal") == normal
+            ]
+            assert boundary["exact"] and boundary["name"]
+            classified = query(
+                backend,
+                "inspect.classify_points",
+                {"body": body, "points": [point]},
+            )["results"][0]
+            assert classified["class"] == "on"
+            assert classified["face"] == boundary["name"]
+            assert classified["normal"] == pytest.approx(normal)
+            expected_names.append(boundary["name"])
+        assert len(set(expected_names)) == 2
+
+
+@pytest.mark.parametrize("conflict", [None, "symmetric", "through_all"])
+def test_to_next_invalid_is_atomic(conflict, native_case, native_session, native_query):
+    """Given: A closed profile and an unrelated body beyond its lateral reach.
+    When: Request To Next without a hit or with a conflicting extent mode.
+    Then: The command refuses without introducing material or timeline entries.
+    """
+    output, command = native_case(f"to_next_invalid_{conflict}")
+    query = native_query
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        sketch = _circle(backend, query)
+        before = query(
+            backend, "document.inspect", {"bodies": "names", "timeline": "summary"}
+        )
+        params = {
+            "sketch": sketch,
+            "to_next": True,
+            "operation": "new",
+            "name": "InvalidExtent",
+            "body_name": "InvalidExtent",
+        }
+        if conflict == "symmetric":
+            params["direction"] = "symmetric"
+        elif conflict == "through_all":
+            params["through_all"] = True
+        diagnostic = "meets no body" if conflict is None else "does not go with"
+        with pytest.raises(ForgeError, match=diagnostic):
+            query(backend, "solid.extrude", params)
+        after = query(
+            backend, "document.inspect", {"bodies": "names", "timeline": "summary"}
+        )
+        assert after["timeline"] == before["timeline"]
+        assert after["bodies"] == before["bodies"]
+        assert after["params"] == before["params"]
+        (witness,) = backend.measure()
+        assert witness.name == "Witness"
+        assert witness.closed and witness.volume_mm3 == pytest.approx(8)
