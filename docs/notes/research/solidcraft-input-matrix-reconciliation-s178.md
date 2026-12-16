@@ -2,6 +2,51 @@
 
 2026-12-15. Maintainer direction in #947: restart the audit at the original functional input specification, not at the current implementation or the most recent architecture finding. This is the existing #947/#948 workstream, not a new numbered architecture program.
 
+## Active scope — architecture and object-model consistency (2026-12-16)
+
+Maintainer clarification: the objective is a consistent object-oriented
+implementation of equivalent modeling commands, not increased SolidCraft
+feature coverage. The original matrix remains the functional input for
+checking the CBPF object model and command semantics, not an instruction
+to implement every upstream variant.
+
+Use the accepted SolidCraft 0.61.0 baseline for the active architecture
+assessment. Preserve the [0.65.0 delta research](solidcraft-input-version-delta-061-065.md)
+as reference material; suspend its exhaustive test-content review and new
+feature discovery as active work. A runtime upgrade, additional distance
+modes, new occurrence capabilities or broader feature coverage require
+a separate roadmap decision. They are not acceptance prerequisites for
+R1–R5. Consult upstream sources and run focused experiments only where
+needed to establish the behavior of an equivalent existing command or
+to distinguish a genuine ownership or backend constraint.
+
+For each existing R1–R5 finding, review the actual CBPF call paths:
+public object method, neutral IR contract, shared owner, planner/lowering
+and execution. Compare the same semantic operation across applicable
+Shape, Sketch, Component and Occurrence objects. Compare argument roles,
+validation, return/result identity, ownership, parameter replay and
+composability. Record the concrete divergent decision sites, the
+justified domain differences, the existing owner to reuse, the code
+that can be removed or simplified, and an independent executable
+regression of the common contract. Do not equate OO consistency with
+identical method availability, generic inheritance, a universal
+dispatcher, or a new abstraction layer.
+
+Immediate priority is the already identified R4 inconsistency for
+ordinary signed count-spacing in S179: review the existing quantity
+and selection mapping owners and prove the same behavior in the
+already exposed domains. Then continue the existing R1/R2/R3/R5
+assessment of result substitutability, placement ownership and applied
+operation composition. Keep the approved step order and change-first
+policy; this clarification is not blanket approval of additional
+public functionality. Retain the measured sketch omission lifecycle
+and circular expression count-one limitations as explicit separate
+decisions, not reasons to extend the active correction.
+
+Progress is measured by closed, evidence-backed consistency defects
+and removal of unjustified domain-specific paths, not the number of
+commands, newly discovered features or upstream test functions.
+
 ## 1. Controlled input and observed process failure
 
 The [original issue #947](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/947) explicitly requires the SolidCraft command/test matrix as proactive implementation input. The original matrix is still available in [draft PR #948](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/948) at `160d7527d1385fab51b2b115b8295188035777cb`:
