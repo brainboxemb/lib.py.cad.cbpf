@@ -101,18 +101,38 @@ class PatternCommand(Command):
 
 
 def rectangular_row_fields(
-    count: float | str,
+    count: float | str | None,
     spacing: float | str | None,
     extent: float | str | None = None,
     *,
+    spacing_list: tuple[float | str, ...] | None = None,
+    copy_at_end: bool = False,
     sketch: bool = False,
 ) -> dict[str, object]:
-    """Serialize shared first-axis quantities without choosing the source binding."""
-    if (spacing is None) == (extent is None):
+    """Serialize shared authored quantities without choosing the source binding."""
+    count_key = "count" if sketch else "count1"
+    spacing_key = "spacing" if sketch else "spacing1"
+    if spacing_list is not None:
+        if count is None or spacing is not None or extent is not None or copy_at_end:
+            raise ValueError("Expected count and a spacing list.")
+        return {
+            count_key: count,
+            "distance1": "count_list",
+            "spacing_list1": list(spacing_list),
+        }
+    if count is None:
+        if spacing is None or extent is None:
+            raise ValueError("Expected spacing and extent when count is omitted.")
+        result: dict[str, object] = {
+            spacing_key: spacing,
+            "distance1": "spacing_extent",
+            "extent1": extent,
+        }
+        if copy_at_end:
+            result["copy_at_end1"] = True
+        return result
+    if copy_at_end or (spacing is None) == (extent is None):
         raise ValueError("Expected exactly one row distance.")
-    result: dict[str, object] = {"count" if sketch else "count1": count}
     if extent is None:
-        result["spacing" if sketch else "spacing1"] = spacing
-    else:
-        result.update(distance1="count_extent", extent1=extent)
-    return result
+        return {count_key: count, spacing_key: spacing}
+    return {count_key: count, "distance1": "count_extent", "extent1": extent}

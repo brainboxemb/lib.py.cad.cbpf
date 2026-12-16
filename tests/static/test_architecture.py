@@ -479,7 +479,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
             "cbpf.ir.sketch_pattern",
         },
-        "backend/solidcraft/pattern_alignment.py": set(),
+        "backend/solidcraft/pattern_alignment.py": {"cbpf.ir.pattern_quantities"},
         "backend/solidcraft/translators/sketch_pattern.py": {
             "cbpf.ir.pattern_quantities",
             "cbpf.backend.solidcraft.commands.pattern",

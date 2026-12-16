@@ -49,6 +49,33 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0181] - 2026-12-16
+
+### Public API and behavior
+
+- **Added:** Shape and Sketch linear patterns accept a positive cyclic
+  `spacing_list` with count, or positive spacing and extent without count.
+  Optional `copy_at_end=True` adds a final station at the extent when
+  necessary. Existing signed count-spacing and count-extent forms remain.
+  Authored expressions, alignment and reversal are retained.
+
+  ```python
+  from cbpf import Box
+
+  model = Box(5, 5, 5).linear_pattern(count=5, spacing_list=[10, 20, 30])
+  ```
+
+- **Changed:** Applied linear feature omission also supports count-extent
+  and the new distance forms, retaining the original logical slot
+  identities through saved edits. Sketch profile selection resolves
+  observed nonuniform stations without inferring a uniform pitch.
+
+### Known limitations
+
+- Independent two-direction modes and occurrence distance options remain
+  separate contracts. Sketch automatic suppression remains restricted
+  to ordinary count-spacing. No runtime or production SCPF change.
+
 ## [Step 0180] - 2026-12-16
 
 ### Internal architecture
