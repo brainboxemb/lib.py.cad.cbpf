@@ -58,8 +58,12 @@ without changing the product or milestone. Full draft 49746610182 and
 fresh Ready 49749672300 passed (918 SolidCraft cases, including all eight
 new cases). Merged DEV `588815c1124291a36c5565bcba1ba570a7e0d726`
 has the exact tested tree `4fd4195c3a67d89895c921307a7237a5778050fc`.
-Permanent follow-up run 49751609359 is pending formal finding closure.
-The S180 snapshot remains unchanged. No second architecture program or audit step.
+Permanent follow-up run 49751609359 passed fresh qualification (419.8 s;
+2485 unit, 504 source integration, 539 tooling, seven architecture and
+918 SolidCraft cases). Current evidence `56988a8720a5770040fd6c435d4da02e44bfa21f`
+under `current/step0180/manifest.json` identifies the exact merged source
+and all five passed gates. The immutable S180 snapshot remains unchanged.
+The bounded R1–R5 architecture audit is closed; no second audit step.
 
 ### Object-model audit closure
 
@@ -69,11 +73,11 @@ The following table is the active finding-level progress record.
 
 | Finding | Status | Accepted source and independent exit evidence | Remaining explicit bounds |
 | --- | --- | --- | --- |
-| R1 — Repeated continuation policy | S177 accepted; closing verification pending | At S180, frontend scalar guard, neutral material ownership and SolidCraft planning still consult `RestrictedMaterial.accepts(MaterialUse)` in `ir/operations/history.py`. S177 tests `test_frontend_consults_shared_continuation_policy`, `test_owner_and_planner_consult_shared_continuation_policy` and `test_existing_neutral_continuation_and_plan_agree`. Permanent 49589846781. | Ownership/exclusivity and command metadata checks remain separate. Existing Scale and retained Split continuation limits remain; no arbitrary Boolean operand admission. |
-| R2 — Asymmetric material result keys | S177 accepted; closing verification pending | `PlannedCommand.target/tool/fixed_targets` use `ResultKey`; `BodyExecution.operand/fixed_operands` resolve exact keys through the ledger. `test_exact_operand_keys_do_not_flatten_roles` and `test_exact_fixed_keys_share_scalar_resolution`. Permanent 49589846781. | The legacy list inspection route rejects roles. Role-valued tool/fixed combinations are not newly qualified; neutral role serialization remains bounded. |
-| R3 — Component/Occurrence placement | S178 accepted; closing verification pending | Both concrete classes inherit the same `_Placement` operations; `test_placement_methods_have_one_implementation`, `test_shared_placement_preserves_action_and_reference_identity`, and exact child/joint endpoint tests. Permanent 49599187217. | Definition configuration and feature lookup remain distinct. Managed linked/nested patterns are not supported by the measured backend path (#1033); other root pattern limits are current qualified scope. |
-| R4 — Common pattern quantity semantics | S179 accepted and archived; closing verification pending | `ir/pattern_quantities.py` owns count, pitch, grid indices, original location and physical reversal. Shared `rectangular_row_fields` preserves domain wire fields. Cross-domain quantity/seed tests and saved body/applied/occurrence edits passed permanent 49741309881. #1109 full draft 49746610182 adds the remaining signed Sketch replay/profile evidence. | Positive extent is the existing upstream requirement; positive path spacing and the 500 solid count ceiling are current CBPF scope, not established upstream limits. Sketch circular expression count one is refused by the measured backend; body and sketch literal count-one probes passed. Sketch omission does not persist across retirement of a curve slot. Occurrence extent and extra distance modes not added. |
-| R5 — Residual planner/reference duplication | S180 accepted and archived; closing verification pending | Shared `_requires_ordered_literal_move`, `_move_partition`, `_rigid_datum_operation` and `has_applied_feature_targets`. Sixteen new unit cases include both Move authoring paths, exact retained side, rigid datum coordinates and applied span target/tool checks. Permanent 49745636036. | Exact source eligibility, unsupported symbolic datum angles and separately validated consuming exceptions retained. No generalized topology or dispatcher rewrite. |
+| R1 — Repeated continuation policy | Closed — S177 | At S180, frontend scalar guard, neutral material ownership and SolidCraft planning still consult `RestrictedMaterial.accepts(MaterialUse)` in `ir/operations/history.py`. S177 tests `test_frontend_consults_shared_continuation_policy`, `test_owner_and_planner_consult_shared_continuation_policy` and `test_existing_neutral_continuation_and_plan_agree`. Permanent 49589846781. | Ownership/exclusivity and command metadata checks remain separate. Existing Scale and retained Split continuation limits remain; no arbitrary Boolean operand admission. |
+| R2 — Asymmetric material result keys | Closed — S177 | `PlannedCommand.target/tool/fixed_targets` use `ResultKey`; `BodyExecution.operand/fixed_operands` resolve exact keys through the ledger. `test_exact_operand_keys_do_not_flatten_roles` and `test_exact_fixed_keys_share_scalar_resolution`. Permanent 49589846781. | The legacy list inspection route rejects roles. Role-valued tool/fixed combinations are not newly qualified; neutral role serialization remains bounded. |
+| R3 — Component/Occurrence placement | Closed — S178 | Both concrete classes inherit the same `_Placement` operations; `test_placement_methods_have_one_implementation`, `test_shared_placement_preserves_action_and_reference_identity`, and exact child/joint endpoint tests. Permanent 49599187217. | Definition configuration and feature lookup remain distinct. Managed linked/nested patterns are not supported by the measured backend path (#1033); other root pattern limits are current qualified scope. |
+| R4 — Common pattern quantity semantics | Closed — S179 and #1109 | `ir/pattern_quantities.py` owns count, pitch, grid indices, original location and physical reversal. Shared `rectangular_row_fields` preserves domain wire fields. Cross-domain quantity/seed tests and saved body/applied/occurrence edits passed permanent 49741309881. #1109 full draft 49746610182 adds the remaining signed Sketch replay/profile evidence. | Positive extent is the existing upstream requirement; positive path spacing and the 500 solid count ceiling are current CBPF scope, not established upstream limits. Sketch circular expression count one is refused by the measured backend; body and sketch literal count-one probes passed. Sketch omission does not persist across retirement of a curve slot. Occurrence extent and extra distance modes not added. |
+| R5 — Residual planner/reference duplication | Closed — S180 | Shared `_requires_ordered_literal_move`, `_move_partition`, `_rigid_datum_operation` and `has_applied_feature_targets`. Sixteen new unit cases include both Move authoring paths, exact retained side, rigid datum coordinates and applied span target/tool checks. Permanent 49745636036. | Exact source eligibility, unsupported symbolic datum angles and separately validated consuming exceptions retained. No generalized topology or dispatcher rewrite. |
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the
@@ -81,15 +85,14 @@ binding in the existing implementation; see the
 S178 shared existing placement methods; see the
 [accepted S178 review](../dhf/history/reviews/step0178-shared-occurrence-placement.md).
 These are accepted internal corrections, not closure of all original
-functional input obligations. R1–R3 await the single closing verification.
+functional input obligations. R1–R3 are closed against their original findings.
 S179 shares neutral pattern quantities and corrects existing signed pitch
 and original omission consistency; see the
 [accepted S179 review](../dhf/history/reviews/step0179-shared-pattern-quantities.md).
 S180 shares the three bounded Move, rigid datum and applied span rules;
 see the [accepted S180 review](../dhf/history/reviews/step0180-shared-move-datum-applied-feature-rules.md).
-R4 and R5 also await formal closing verification. The scope remains
-equivalent existing commands, not feature coverage. No further numbered
-step is allocated. Independent
+R4 and R5 are closed within the recorded scope. This is not complete
+functional coverage. Independent
 branch implementation may start after the preceding step is merged;
 acceptance and publication must remain serialized. Apply the
 [audit closure rule](../dhf/architecture/development-policy.md#audit-closure-and-roadmap-transition)
@@ -114,8 +117,9 @@ matrix as the controlling functional specification. The 377-ID review
 is an inventory, not a coverage percentage. Existing R1–R5 shared owners
 and independent regression evidence are constraints on each feature change.
 
-The following order is a proposed execution queue, not approval of new
-public signatures or an allocation of step numbers. Resume previously
+The following order is the maintainer-accepted functional direction;
+only the previously approved one-direction contract is allocated first.
+Other rows do not approve new public signatures or step numbers. Resume previously
 approved bounded contracts after their scope, dependency and exact DEV
 base are reconciled. Record new behavior and concrete step acceptance
 criteria in the existing change-first process.
@@ -146,8 +150,9 @@ without reviving its superseded milestone number.
 
 Current design reconciliation is in the
 [linear distance continuation review](planning/p4-linear-distance-continuation-s180.md).
-No optional feature integration before permanent audit closeout; no
-automatic SolidCraft upgrade or MAIN promotion.
+Permanent audit closeout is verified. Start S181 on its own branch for
+the previously approved one-direction contract; no automatic SolidCraft
+upgrade or MAIN promotion.
 
 ## Accepted milestone history — numbered sequence (maintainer direction 2026-12-14)
 
@@ -179,7 +184,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S178 | Shared Component and Occurrence placement | Accepted internal correction; permanent 49599187217 and exact archive 323e95d6 verified; functional reassessment above |
 | S179 | Shared pattern quantities | Accepted; permanent 49741309881 and exact archive 929b8be7 verified |
 | S180 | Shared Move, datum and applied feature rules | Accepted; permanent 49745636036 and exact archive 394bbe8a verified |
-| Later | P4 — Additional distance modes and extrusion extents | Parked functional coverage; reassess after audit closure |
+| Next S181 | P4 — Remaining one-direction distance modes | Approved bounded continuation; change-first, separate candidate branch |
+| Later | P4 — Two-direction distance modes and extrusion extents | Separate functional contract reviews |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
