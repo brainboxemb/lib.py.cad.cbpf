@@ -9,7 +9,9 @@ import pytest
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-PUBLIC", id="TEST-EXTRUDE-PUBLIC-SOURCE"
 )
 @pytest.mark.parametrize("reference", [False, True])
-def test_public_extent_source_replay(reference, native_case, forge_session, native_query):
+def test_public_extent_source_replay(
+    reference, native_case, forge_session, native_query
+):
     """Given: Public Python source for independent signed or plane-reference endpoints.
     When: Compile and execute the source, then edit both parameters and reopen.
     Then: The named solid retains its analytic volume and bounds.
