@@ -67,8 +67,11 @@ def test_blind_drill_point_replay(
             hole = ThreadedHole(thread="M6", depth=depth, tip_angle_deg=angle)
         elif kind == "counterbore":
             hole = CounterboreHole(
-                d=bore, depth=depth, tip_angle_deg=angle,
-                counterbore_d=14, counterbore_depth=3,
+                d=bore,
+                depth=depth,
+                tip_angle_deg=angle,
+                counterbore_d=14,
+                counterbore_depth=3,
             )
         elif kind == "countersink":
             hole = CountersinkHole(
@@ -78,9 +81,8 @@ def test_blind_drill_point_replay(
             hole = Hole(d=bore, depth=depth, tip_angle_deg=angle)
         placed = hole.on(stock.top) if placement == "face" else hole.at(0, 0, 20)
         model = stock + placed
-        backend.execute(ModelIR((model.to_ir(), witness.to_ir())))
-        features = query(backend, "timeline.list", {})["features"]
-        feature = next(row["id"] for row in features if row.get("kind") == "Hole")
+        executed = backend.execute(ModelIR((witness.to_ir(), model.to_ir())))
+        feature = executed.created_features[-1]
         check(backend, 10, diameter, 118)
         backend.save(path)
     with native_session(output, command, role="verify") as backend:

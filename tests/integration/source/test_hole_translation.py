@@ -158,9 +158,9 @@ def test_drill_point_contract(constructor, options):
     """
     angle = Parameter("tip_deg", 118)
     plate = Box(40, 40, 40, name="Plate")
-    drilled = plate + constructor(
-        **options, depth=12, tip_angle_deg=angle
-    ).at(0, 0, 20)
+    drilled = plate + constructor(**options, depth=12, tip_angle_deg=angle).at(
+        0, 0, 20
+    )
     model = ModelIR((drilled.to_ir(),))
     assert model.parameters[0].name == "tip_deg"
     assert model.parameters[0].unit == "deg"
@@ -172,9 +172,9 @@ def test_drill_point_contract(constructor, options):
             constructor(**options, depth=12, tip_angle_deg=invalid)
     with pytest.raises(ForgeError):
         constructor(**options, through_all=True, tip_angle_deg=118)
-    plain = Box(40, 40, 40, name="Plain") + constructor(
-        **options, depth=12
-    ).at(0, 0, 20)
+    plain = Box(40, 40, 40, name="Plain") + constructor(**options, depth=12).at(
+        0, 0, 20
+    )
     assert "tip_angle_deg" not in plain.to_ir().geometry.to_dict()
     plain_plan = ShapeTranslator().translate(ModelIR((plain.to_ir(),)))
     assert "tip_angle" not in plain_plan[-1].bind(["Plain"]).to_dict()["params"]
