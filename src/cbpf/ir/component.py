@@ -196,7 +196,10 @@ class OccurrencePatternIR:
             self.count, code="INVALID_OCCURRENCE_PATTERN", dimension_name="count"
         )
         spacing = pattern_scalar(
-            self.spacing, code="INVALID_OCCURRENCE_PATTERN", dimension_name="spacing"
+            self.spacing,
+            code="INVALID_OCCURRENCE_PATTERN",
+            signed=True,
+            dimension_name="spacing",
         )
         if not isinstance(self.direction, tuple) or len(self.direction) != 3:
             raise _invalid_occurrence_pattern("Expected a finite XYZ direction.")

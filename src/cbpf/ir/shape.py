@@ -50,6 +50,7 @@ from cbpf.ir.pattern_quantities import (
     linear_pitch,
     pattern_counts,
     pattern_scalar,
+    physical_reversal,
     validate_grid_indices,
 )
 from cbpf.ir.presentation import MaterialIR, rgb_color
@@ -1376,7 +1377,11 @@ class BodyPatternIR(SourceOperationIR):
         try:
             counts = pattern_counts(self.counts, code="INVALID_SHAPE_PATTERN")
             for pitch in self.spacing:
-                pattern_scalar(pitch, code="INVALID_SHAPE_PATTERN")
+                pattern_scalar(
+                    pitch,
+                    code="INVALID_SHAPE_PATTERN",
+                    signed=self.kind in ("linear", "rectangular"),
+                )
         except ForgeError as error:
             if error.code != "INVALID_SHAPE_PATTERN":
                 raise
@@ -1527,13 +1532,19 @@ class BodyPatternIR(SourceOperationIR):
         if self.kind == "rectangular":
             return (
                 (self.alignment[0], self.alignment[1]),
-                (self.reversed[0], self.reversed[1]),
+                (
+                    physical_reversal(self.reversed[0], scalar_value(self.spacing[0])),
+                    physical_reversal(self.reversed[1], scalar_value(self.spacing[1])),
+                ),
             )
         if self.kind == "path":
             return ("start", "start"), (False, False)
-        reverse = self.reversed[0]
-        if self.kind == "circular" and scalar_value(self.angle) < 0:
-            reverse = not reverse
+        pitch = (
+            scalar_value(self.angle)
+            if self.kind == "circular"
+            else scalar_value(self.spacing[0]) if self.spacing else 1
+        )
+        reverse = physical_reversal(self.reversed[0], pitch)
         return (self.alignment[0], "start"), (reverse, False)
 
     def _validate_suppression(self, counts: list[int]) -> None:

@@ -460,7 +460,7 @@ class Component(_Placement):
 
         Args:
             count: Original-inclusive positive integer or expression.
-            spacing: Positive distance between consecutive occurrences.
+            spacing: Signed nonzero pitch between consecutive occurrences.
             direction: Direction in the parent coordinate frame.
 
         Returns:

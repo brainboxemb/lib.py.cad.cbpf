@@ -59,14 +59,18 @@ def test_pattern_plan_and_exact_wire_binding():
 
 
 @pytest.mark.parametrize("count", [1, 4])
-@pytest.mark.parametrize("extent_mode", [False, True])
-def test_shared_row_wire_retains_existing_command_fields(count, extent_mode):
+@pytest.mark.parametrize(
+    "extent_mode, distance_value", [(False, 90), (True, 90), (False, -90)]
+)
+def test_shared_row_wire_retains_existing_command_fields(
+    count, extent_mode, distance_value
+):
     """Given: A named count and pitch or extent in the existing domains.
     When: Lower the independent body, sketch and applicable occurrence rows.
     Then: Preserve the exact quantity fields, source binding and initial pitch.
     """
     quantity = ParameterIR("count_count", LiteralIR(count), "")
-    distance = ParameterIR("distance_mm", LiteralIR(90), "mm")
+    distance = ParameterIR("distance_mm", LiteralIR(distance_value), "mm")
     spacing = None if extent_mode else distance
     extent = distance if extent_mode else None
     seed = ShapeIR(BoxIR(6, 4, 4))
@@ -106,7 +110,11 @@ def test_shared_row_wire_retains_existing_command_fields(count, extent_mode):
         else:
             assert fields[pitch_key] == "distance_mm"
             assert "distance1" not in fields and "extent1" not in fields
-    pitch = (0 if count == 1 else 90 / (count - 1)) if extent_mode else 90
+    pitch = (
+        (0 if count == 1 else distance_value / (count - 1))
+        if extent_mode
+        else distance_value
+    )
     assert command.grid.pitch == (pitch, pitch)
     if not extent_mode:
         part = ComponentIR("Part", (seed,))

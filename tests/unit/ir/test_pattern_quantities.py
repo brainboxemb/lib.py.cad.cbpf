@@ -73,15 +73,20 @@ def test_invalid_pitch_is_rejected_in_each_domain(domain, pitch):
         _row(domain, 3, pitch)
 
 
-def test_sketch_legacy_signed_pitch_remains_distinct():
-    """Given: A negative literal pitch.
-    When: Construct a sketch, material or occurrence row.
-    Then: Retain the signed sketch pitch and refuse the other two.
+@pytest.mark.parametrize("domain", ["shape", "sketch", "occurrence"])
+@pytest.mark.parametrize("symbolic", [False, True])
+def test_signed_pitch_is_shared(domain, symbolic):
+    """Given: A negative literal or named pitch.
+    When: Construct any of the three equivalent rows.
+    Then: Preserve the signed value or exact expression.
     """
-    assert _row("sketch", 3, -15).spacing == -15
-    for domain in ("shape", "occurrence"):
-        with pytest.raises(ForgeError):
-            _row(domain, 3, -15)
+    pitch = ParameterIR("pitch_mm", LiteralIR(-15), "mm") if symbolic else -15
+    row = _row(domain, 3, pitch)
+    actual = row.spacing[0] if domain == "shape" else row.spacing
+    if symbolic:
+        assert actual is pitch
+    else:
+        assert actual == -15
 
 
 @pytest.mark.parametrize("domain", ["shape", "sketch"])
@@ -113,13 +118,14 @@ def test_expression_errors_keep_their_own_diagnostic(domain):
 
 
 @pytest.mark.parametrize("domain", ["shape", "sketch", "occurrence"])
-def test_symbolic_quantities_preserve_units_and_identity(domain):
+@pytest.mark.parametrize("sign", [1, -1])
+def test_symbolic_quantities_preserve_units_and_identity(domain, sign):
     """Given: One named count and pitch authored in centimeters.
     When: Author each existing row.
     Then: Preserve expression identities, serialized values and unit roles.
     """
     count = ParameterIR("count_count", LiteralIR(3), "")
-    pitch = ParameterIR("pitch_cm", LiteralIR(1.5), "cm")
+    pitch = ParameterIR("pitch_cm", LiteralIR(sign * 1.5), "cm")
     row = _row(domain, count, pitch)
     if domain == "shape":
         assert row.counts[0] is count and row.spacing[0] is pitch
@@ -139,7 +145,7 @@ def test_symbolic_quantities_preserve_units_and_identity(domain):
         assert data["spacing"] == pitch.to_dict()
     assert {p.name: (p.unit, p.evaluate()) for p in model.parameters} == {
         "count_count": ("", 3),
-        "pitch_cm": ("cm", 15),
+        "pitch_cm": ("cm", sign * 15),
     }
 
 

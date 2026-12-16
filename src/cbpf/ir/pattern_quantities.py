@@ -17,7 +17,7 @@ def pattern_scalar(
     """Validate an initial pitch or other nonzero scalar without freezing it.
 
     A named positive dimension retains the existing dimension diagnostic.
-    Signed sketch quantities validate their magnitude and preserve their sign.
+    Signed quantities validate their magnitude and preserve their sign.
     """
     initial = scalar_value(value)
     negative = (
@@ -132,4 +132,9 @@ def grid_origin_index(
     reversal or the symbolic command fields.
     """
     index = {"start": 0, "center": (count - 1) // 2, "end": count - 1}[alignment]
-    return count - 1 - index if reversed != (pitch < 0) else index
+    return count - 1 - index if physical_reversal(reversed, pitch) else index
+
+
+def physical_reversal(reversed: bool, pitch: float) -> bool:
+    """Combine the authored direction reversal with the initial pitch sign."""
+    return reversed != (pitch < 0)
