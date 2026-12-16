@@ -13,19 +13,43 @@ symmetric total thickness, literal signed interval, selected profiles,
 finite material operations and same-support through-all cut. Do not revisit
 material result ownership, taper, sketch topology or placement architecture.
 
-| Mode | Current CBPF | Proposed disposition |
-| --- | --- | --- |
-| Signed scalar / explicit direction / symmetric | Supported | Regression only |
-| Independent finite signed bounds | Literal only | Extend both bounds to expressions |
-| Through-all on same support | Supported | Regression only |
-| Finite / through-all on opposite sides | Missing | Direct fixed-target feasibility established; qualify both orientations |
-| To Next | Missing | Pinned upstream replay assertion exists; verify exact CBPF target and result demand before public exposure |
-| To Object | Missing | Inspect pinned schema, selected reference and saved-edit behavior; do not assume same as To Next |
-| Independent start reference | Partial existing attached sketch placement | Separate genuine start-offset/reference intent from already supported sketch placement; include only if directly supported by the same extent contract |
+| Mode | Current CBPF | Direct 0.61.0 evidence | Proposed scope |
+| --- | --- | --- | --- |
+| Signed scalar / explicit direction / symmetric | Supported | Accepted legacy cases | Regression only |
+| Independent finite signed bounds | Literal only | #1096: both orientations, zero-initial expression | Extend both entries to expressions |
+| Through-all on same support | Supported | Accepted legacy cases | Preserve existing spelling and behavior |
+| Mixed finite/unbounded and both unbounded | Missing | #1096/#1117: inside and exact attached stock, explicit receiver and untouched witnesses | Extend existing exact cut contract |
+| To Object: reusable plane | Missing | Both directions, both sides, independent offsets, name and ID | Use exact existing plane owner |
+| To Object: planar body face | Missing | Exact saved face-name and geometry replay | Conditional on proof of unique raw pick |
+| Start offset / From Object | Missing as independent extent input | Nine plane/offset/direction variants; exact planar face replay | Reuse supported plane references; face conditional |
+| To Next | Missing | Dynamic nearest switch; explicit target cut from inside and exact attached face | Standalone and exact receiver cut; no automatic join |
+| Symmetric clearance | Missing | Pinned upstream evidence of two independent wings | Separate material-result contract; not ordinary start offset |
 
-The final scope review should cover the remaining relevant UI modes, not
-allocate a milestone per field. Retain any unsupported mode as a specific
-evidence-backed boundary, rather than claim parity.
+The recommended S183 package covers the supported rows together. This
+is a public modeling proposal rather than a collection of backend-only
+mini milestones. The draft's new APIs are not approved yet. Preserve
+existing contracts, qualify actual public composition and record any
+unsupported combinations explicitly.
+
+**Review decisions:**
+
+1. Keep signed tuples; use existing Depth.THROUGH_ALL for an unbounded
+   tuple side, with the old through_all=True spelling unchanged.
+2. Use a small ToObject(reference, offset=0) side value for references;
+   use start_offset and from_object for the start and to_next for the
+   single-sided search. No new builder or generic reference hierarchy.
+3. Include exact reusable planes; admit a body face only if the existing
+   observed owner and exact point-pick proof can establish its identity.
+4. Retain explicit material ownership; do not allow To Next/To Object
+   join to consume unplanned bodies or symmetric clearance to create
+   an unplanned aggregate result.
+5. One coherent milestone after public source/IR/geometry acceptance;
+   no product implementation or number assignment from this draft alone.
+
+The detailed command mapping, source-owner analysis, test matrix and
+retained failed attempts follow below. The latest direct result is
+31/31 at 15d28b10, run 49778976910. The next four proposed boundary
+cases are separately pending; this is not a full CBPF qualification.
 
 ## Candidate public contract (for review, not approved)
 
