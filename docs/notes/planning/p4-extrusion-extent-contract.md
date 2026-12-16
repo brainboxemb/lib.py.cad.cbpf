@@ -418,6 +418,23 @@ do not infer unique topology from that result. Exclude ambiguous picks,
 mesh bodies without exact classification and unsupported occurrence
 scopes instead of choosing a nearest face arbitrarily.
 
+Pinned eval.rs:32288–32310 and 32338–32464 establish the actual
+capture behavior: extrusion To/From picks are resolved in the feature's
+component frame, not unconditionally world coordinates. Candidate
+bodies are searched for nearest eligible object face within
+max(body.size()*1e-3, 1e-3) mm; persistent name lookup can disambiguate
+some but not all equal-distance picks. An edge/vertex without a cap
+may retain no face name at all. The pinned naming.rs:1727–1752
+model.faces spot starts from the roomiest triangle's incentre, projected
+onto the analytic surface where appropriate, rather than a potentially
+out-of-face centroid. These concrete facts justify the existing spot
+plus exact classification, but classification alone is not proof against
+a competing face inside the larger pick tolerance. A conservative
+owner-local proof may use measured bounds to rule out other eligible
+bodies beyond that tolerance, with unique persistent names and the
+actual source spot verified. Do not claim arbitrary cross-occurrence
+support; component placement pinning adds a separate dependency.
+
 Initially retain the existing observed exact planar face point and
 normal, with proof that no other eligible face can intercept its pick.
 The measured saved design tests check the captured persistent name and
