@@ -374,9 +374,7 @@ def test_quarter_arc_path_replay(kind, native_case, native_session, native_query
             "inspect.classify_points",
             {"body": "Result", "points": [[midpoint[0], 0, -midpoint[1]]]},
         )["results"]
-        assert classes[0]["class"] == (
-            "outside" if kind == "hollow_pipe" else "inside"
-        )
+        assert classes[0]["class"] == ("outside" if kind == "hollow_pipe" else "inside")
         if kind == "sweep":
             assert definition["sketch"] == profile
             section = query(backend, "sketch.inspect", {"sketch": profile})
