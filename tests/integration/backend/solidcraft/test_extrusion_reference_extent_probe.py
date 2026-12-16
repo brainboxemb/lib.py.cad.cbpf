@@ -27,9 +27,9 @@ def _plane(backend, query, name, offset):
 
 
 def _circle(backend, query):
-    identity = query(
-        backend, "sketch.create", {"plane": "XY", "name": "Profile"}
-    )["sketch"]
+    identity = query(backend, "sketch.create", {"plane": "XY", "name": "Profile"})[
+        "sketch"
+    ]
     query(backend, "sketch.circle.center", {"center": [0, 0], "radius": 5})
     query(backend, "sketch.finish", {})
     return identity
@@ -42,9 +42,7 @@ def _witness(backend):
 
 
 def _edit(backend, query, name, value):
-    result = query(
-        backend, "parameters.change", {"name": name, "expression": value}
-    )
+    result = query(backend, "parameters.change", {"name": name, "expression": value})
     assert result["errors"] == []
 
 
@@ -67,7 +65,10 @@ def _check_extrusion(backend, query, feature, lower, upper):
 def test_to_object_plane_and_offset(
     direction, native_case, native_session, native_query
 ):
-    """A named moving plane and editable offset retain the same feature."""
+    """Given: A named plane and an independent editable offset.
+    When: Change both parameters and reopen the saved extrusion.
+    Then: The exact end bounds and original feature identity follow both.
+    """
     output, command = native_case(f"to_object_plane_{direction}")
     path = output / "model.sc"
     query = native_query
@@ -118,7 +119,10 @@ def test_to_object_plane_and_offset(
 def test_second_reference_extent(
     two_objects, native_case, native_session, native_query
 ):
-    """Independent primary and second side extents follow their own inputs."""
+    """Given: Independent primary and second-side extent definitions.
+    When: Edit their lengths, reference planes and offset and reopen.
+    Then: Each side follows its own inputs with the original feature identity.
+    """
     output, command = native_case(f"second_reference_{two_objects}")
     path = output / "model.sc"
     query = native_query
@@ -135,9 +139,7 @@ def test_second_reference_extent(
         if two_objects:
             _plane(backend, query, "Upper", "up_mm")
         sketch = _circle(backend, query)
-        primary = (
-            {"to": {"plane": "Upper"}} if two_objects else {"distance": "up_mm"}
-        )
+        primary = {"to": {"plane": "Upper"}} if two_objects else {"distance": "up_mm"}
         feature = query(
             backend,
             "solid.extrude",
@@ -173,7 +175,10 @@ def test_second_reference_extent(
 def test_start_reference_or_offset(
     from_object, native_case, native_session, native_query
 ):
-    """Start offset and optional reference retain independent length intent."""
+    """Given: An offset start and optionally a named start plane.
+    When: Edit the offset, length and optional plane and reopen.
+    Then: The same solid follows the independently authored start and length.
+    """
     output, command = native_case(f"start_extent_{from_object}")
     path = output / "model.sc"
     query = native_query
@@ -215,10 +220,11 @@ def test_start_reference_or_offset(
         _check_extrusion(backend, query, feature, base + 5, base + 22)
 
 
-def test_to_next_tracks_nearest_body(
-    native_case, native_session, native_query
-):
-    """A new extrusion tracks an earlier body's moving lower face."""
+def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
+    """Given: A new extrusion towards an earlier body.
+    When: Move the stopping body by a parameter edit and reopen.
+    Then: The exact extrusion bounds follow its lower face without consuming it.
+    """
     output, command = native_case("to_next_tracks_body")
     path = output / "model.sc"
     query = native_query
