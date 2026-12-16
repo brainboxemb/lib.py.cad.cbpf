@@ -136,4 +136,8 @@ def rectangular_row_fields(
         raise ValueError("Expected exactly one row distance.")
     if extent is None:
         return {count_key: count, spacing_key: spacing}
-    return {count_key: count, f"distance{axis}": "count_extent", f"extent{axis}": extent}
+    return {
+        count_key: count,
+        f"distance{axis}": "count_extent",
+        f"extent{axis}": extent,
+    }

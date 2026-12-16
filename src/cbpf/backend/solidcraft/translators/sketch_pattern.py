@@ -58,8 +58,12 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             params.update(
                 rectangular_row_fields(
                     count2,
-                    native_scalar(pattern.spacing2) if pattern.spacing2 is not None else None,
-                    native_scalar(pattern.extent2) if pattern.extent2 is not None else None,
+                    native_scalar(pattern.spacing2)
+                    if pattern.spacing2 is not None
+                    else None,
+                    native_scalar(pattern.extent2)
+                    if pattern.extent2 is not None
+                    else None,
                     spacing_list=(
                         tuple(native_scalar(gap) for gap in pattern.spacing_list2)
                         if pattern.spacing_list2 is not None

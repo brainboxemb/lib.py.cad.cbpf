@@ -85,7 +85,11 @@ class RectangularPatternIR:
             and self.spacing_list2 is None
             and self.copy_at_end2 is False
         ):
-            if self.extent is None and self.spacing_list is None and not self.copy_at_end:
+            if (
+                self.extent is None
+                and self.spacing_list is None
+                and not self.copy_at_end
+            ):
                 spacing = self.spacing
             elif self.count2 == 1 and not isinstance(self.count2, bool):
                 return (0,), self.initial_row[1] or 0
@@ -146,7 +150,9 @@ class RectangularPatternIR:
             if self.source.pattern:
                 raise _invalid("Suppression needs one original circle source.")
             original = (
-                grid_origin_index(count, self.alignment, self.reversed, pitch=pitch or 0),
+                grid_origin_index(
+                    count, self.alignment, self.reversed, pitch=pitch or 0
+                ),
                 grid_origin_index(
                     count2, self.alignment2, self.reversed2, pitch=pitch2 or 0
                 ),

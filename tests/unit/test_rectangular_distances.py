@@ -101,8 +101,12 @@ def test_independent_rectangular_modes(x, y):
         {"count": (2, 3), "spacing_list": ([10], (20,))},
         {"count": (2, 3), "spacing": (10, 20), "copy_at_end": (False, True)},
         {"count": (2, None), "spacing": (10, -20), "extent": (None, 80)},
-        {"count": (25, None), "spacing": (2, 10), "extent": (None, 195),
-         "copy_at_end": (False, True)},
+        {
+            "count": (25, None),
+            "spacing": (2, 10),
+            "extent": (None, 195),
+            "copy_at_end": (False, True),
+        },
         {"count": (2, 3, 4), "spacing": 10},
         {"count": (2, 3), "spacing": (10, 20), "copy_at_end": (False, 1)},
     ],
@@ -135,8 +139,12 @@ def test_rectangular_symbolic_and_shared_pitch():
     gap = Parameter("gap_mm", 10)
     reach = Parameter("reach_mm", 35)
     ny = Parameter("ny_count", 3)
-    kwargs = {"count": (None, ny), "spacing": gap, "extent": (reach, None),
-              "copy_at_end": (True, False)}
+    kwargs = {
+        "count": (None, ny),
+        "spacing": gap,
+        "extent": (reach, None),
+        "copy_at_end": (True, False),
+    }
     body = Box(4, 3, 2).rectangular_pattern(**kwargs).to_ir()
     with Sketch() as sketch:
         seed = Circle2D(d=4)
@@ -144,7 +152,9 @@ def test_rectangular_symbolic_and_shared_pitch():
     ir = sketch.to_ir()
     for model in (ModelIR((body,)), ModelIR((ir,))):
         assert {p.name: p.unit for p in model.parameters} == {
-            "gap_mm": "mm", "reach_mm": "mm", "ny_count": ""
+            "gap_mm": "mm",
+            "reach_mm": "mm",
+            "ny_count": "",
         }
     for command in (
         ShapeTranslator().translate_shape(body)[-1].command,

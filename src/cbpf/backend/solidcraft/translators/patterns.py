@@ -181,7 +181,9 @@ def emit_pattern(
                     native_scalar(geometry.spacing[1])
                     if geometry.spacing[1] is not None
                     else None,
-                    native_scalar(geometry.extent2) if geometry.extent2 is not None else None,
+                    native_scalar(geometry.extent2)
+                    if geometry.extent2 is not None
+                    else None,
                     spacing_list=(
                         tuple(native_scalar(gap) for gap in geometry.spacing_list2)
                         if geometry.spacing_list2 is not None

@@ -762,7 +762,11 @@ class Shape:
                 "INVALID_SHAPE_PATTERN", "Expected Plane.", "model_definition"
             )
         counts, pitches, extents, gaps, ends = rectangular_inputs(
-            count, spacing, extent, spacing_list, copy_at_end,
+            count,
+            spacing,
+            extent,
+            spacing_list,
+            copy_at_end,
             code="INVALID_SHAPE_PATTERN",
         )
         align = alignment if isinstance(alignment, tuple) else (alignment, alignment)

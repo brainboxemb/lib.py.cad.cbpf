@@ -412,7 +412,11 @@ class Sketch:
             Handle to the associative grid and its original source.
         """
         counts, pitches, extents, gaps, ends = rectangular_inputs(
-            count, spacing, extent, spacing_list, copy_at_end,
+            count,
+            spacing,
+            extent,
+            spacing_list,
+            copy_at_end,
             code="INVALID_SKETCH_CONTEXT",
         )
         align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
@@ -431,9 +435,7 @@ class Sketch:
             and gaps[1] is None
             and not ends[1]
         )
-        extended = (
-            any(value is not None for value in (*extents, *gaps)) or any(ends)
-        )
+        extended = any(value is not None for value in (*extents, *gaps)) or any(ends)
         operation = RectangularPatternIR(
             self._pattern_source(source),
             counts[0],

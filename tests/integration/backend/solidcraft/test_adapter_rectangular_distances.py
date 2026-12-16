@@ -174,19 +174,28 @@ def test_adapter_independent_rectangular_replay(
             assert plate.closed
             assert plate.minimum == pytest.approx((-120, -120, -4))
             assert plate.maximum == pytest.approx((120, 120, 4))
-            assert plate.volume_mm3 == pytest.approx(240 * 240 * 8 - len(expected) * 8 * math.pi)
+            assert plate.volume_mm3 == pytest.approx(
+                240 * 240 * 8 - len(expected) * 8 * math.pi
+            )
             faces = query(backend, "model.faces", {"body": "Plate"})["faces"]
             centers = {
                 tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
                 for face in faces
-                if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(1)
+                if face.get("cylinder")
+                and face["cylinder"]["radius"] == pytest.approx(1)
             }
             assert centers == expected
         else:
             assert len(bodies) == len(expected)
-            assert all(body.closed and body.volume_mm3 == pytest.approx(8) for body in bodies.values())
+            assert all(
+                body.closed and body.volume_mm3 == pytest.approx(8)
+                for body in bodies.values()
+            )
             positions = {
-                name: tuple(round((lo + hi) / 2, 6) for lo, hi in zip(body.minimum, body.maximum))
+                name: tuple(
+                    round((lo + hi) / 2, 6)
+                    for lo, hi in zip(body.minimum, body.maximum)
+                )
                 for name, body in bodies.items()
             }
             assert positions["Seed"] == (0, 0, 0)
@@ -197,7 +206,9 @@ def test_adapter_independent_rectangular_replay(
 
     with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
-        pattern_command = "sketch.pattern.rectangular" if is_sketch else "solid.pattern.rectangular"
+        pattern_command = (
+            "sketch.pattern.rectangular" if is_sketch else "solid.pattern.rectangular"
+        )
         (params,) = [
             c.to_dict()["params"]
             for c in backend.last_commands
@@ -205,7 +216,9 @@ def test_adapter_independent_rectangular_replay(
         ]
         list_axis, extent_axis = (1, 2) if list_first else (2, 1)
         list_key = "count" if is_sketch and list_axis == 1 else f"count{list_axis}"
-        extent_count_key = "count" if is_sketch and extent_axis == 1 else f"count{extent_axis}"
+        extent_count_key = (
+            "count" if is_sketch and extent_axis == 1 else f"count{extent_axis}"
+        )
         assert params[f"distance{list_axis}"] == "count_list"
         assert params[f"spacing_list{list_axis}"][0] == "gap_mm"
         assert params[list_key] == "row_count"
@@ -224,27 +237,39 @@ def test_adapter_independent_rectangular_replay(
             )
         if kind != "sketch":
             feature = executed.created_features[-1]
-            feature_name = query(backend, "timeline.inspect", {"feature": feature})["name"]
+            feature_name = query(backend, "timeline.inspect", {"feature": feature})[
+                "name"
+            ]
         if kind == "select":
             (extrude,) = [
                 c.to_dict()["params"]
                 for c in backend.last_commands
                 if c.to_dict()["command"] == "solid.extrude"
             ]
-            assert {p["curves"][0] for p in extrude["profiles"]} == {seed_id, selected_id}
+            assert {p["curves"][0] for p in extrude["profiles"]} == {
+                seed_id,
+                selected_id,
+            }
         previous = verify(backend, 0)
         backend.save(path)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         assert verify(backend, 0) == previous
         # The fixed selected curve is not promised to rebind after retirement.
         final = 6 if kind == "select" else len(states)
         for index in range(1, final):
             parameter, value, _, _ = states[index]
-            edited = query(backend, "parameters.change", {"name": parameter, "expression": value})
+            edited = query(
+                backend, "parameters.change", {"name": parameter, "expression": value}
+            )
             assert edited["errors"] == [], edited
             current = verify(backend, index)
-            assert all(current[slot] == previous[slot] for slot in current.keys() & previous.keys())
+            assert all(
+                current[slot] == previous[slot]
+                for slot in current.keys() & previous.keys()
+            )
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             assert verify(backend, index) == current
