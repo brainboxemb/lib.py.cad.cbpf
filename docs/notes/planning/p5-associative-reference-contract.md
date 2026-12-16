@@ -152,3 +152,89 @@ The current Plane and Axis enums are principal selectors. ConstructionPlane and 
 The offset-plane command supports a body-qualified face and observed index; construction GeoRef supports saved face/edge/vertex and sketch reference forms, and observed construction feature IDs. A fixed numeric point in a direct command is not a new public symbolic point API. The measured intersection and average cases demonstrate parameter-driven geometry through associated references instead.
 
 Research run 49784145935 stopped at formatting. Run 49784346102 passed six geometry cases and failed before the degenerate operation because the test used an unsupported timeline.list inspection command. Replaced that observation with document.inspect; the final nine-case run passed all geometry and atomic refusal assertions. No product implementation or general topology support is claimed.
+
+
+## 6. Implementation boundary for the first associated construction family
+
+The current plane executor is already owner-local, but its cache key
+(plane_owner, ConstructionPlaneIR) and plane_commands translator assume
+an authored standard frame. Do not copy that cache or route topology
+references through the explicit origin/rotation model. The nine direct
+cases justify reviewing a small reference-bearing definition family
+at the existing construction binding boundary. The public design
+should express the actual construction method, not choose one based
+on the initial coordinates.
+
+### Exact measured inputs and command mapping
+
+| Construction intent | Pinned command | Exact dependency |
+| --- | --- | --- |
+| Offset plane | construct.plane.offset | Standard/observed plane or exact body face, and authored signed offset |
+| Parallel plane through point | construct.plane.offset | Base plus point, mutually exclusive with offset |
+| Midplane | construct.plane.midplane | Two plane/face dependencies, not evaluated midpoint |
+| Three-plane intersection point | construct.point.three_planes | Three exact plane references |
+| Average point | construct.point.average | Explicit ordered collection of point references |
+| Positioned axis through two points | construct.axis.two_points | Two distinct exact points |
+| Plane through axis and point | construct.plane.axis_point | Positioned axis and point off that axis |
+
+These fields correspond to the actual research fixture
+test_associative_reference_probe.py at #1121. The two exact named-face
+midplane tests demonstrate that construct.plane.midplane accepts
+the saved face name together with a pick point. For face-offset the
+observed body/index input is a different command schema. Reuse
+TopologyResolver.resolve_face and its existing NativeFace evidence
+(body, index, point, normal, exact, name). No new face classifier,
+global registry, or world-coordinate fallback is needed. Refuse missing
+exact persistent names for the saved GeoRef case, and preserve the
+existing owner/occurrence restrictions.
+
+For a proposed receiving Sketch, normalize the associated plane to a
+neutral construction definition that retains exact authored source
+references. The planner must realize the earlier source result without
+consuming it. Bind its observed IDs via the existing execution context
+before sketch creation. A constructed point or axis used only as a
+dependency must not become a material result or a separate model body.
+The existing physical-feature naming and owner-local cache own emitted
+feature identities. Keep dependency order explicit and refuse a cycle
+or unresolved earlier result.
+
+ConstructionPlaneIR.basis(), normal() and reflect() currently provide
+exact explicit-frame mathematics, including symbolic rotation and
+reflection. An associated plane has no such neutral evaluated frame.
+For the first bounded delivery, a Sketch consumer may use the observed
+plane ID; other consumers (mirror reflection, explicit frame datums,
+and S183 ToObject parallel-plane validation) must not be widened
+automatically. Qualify those combinations with their actual observed
+frame and reference contract. This preserves current R1–R5 acceptance
+without a second architecture program.
+
+### Initial acceptance and non-scope
+
+- Two previously coincident but independently identified source faces:
+  retain the selected persistent name, independently edit both stock
+  heights, and measure the receiving extrusion and unrelated source.
+- Explicit offset and midplane references: verify one constructed feature
+  is reused by two consumers in the same definition; no duplicated
+  frame or copied coordinates.
+- Intersection/average and two-point-axis constructions: verify the
+  actual feature ID dependencies, independent source edits, solved
+  receiving frame and cold reopening. A fixed numeric point in a direct
+  probe is not evidence that arbitrary vertex or point-expression
+  selection is already available in public CBPF.
+- Reject wrong-owner, cyclic or absent source references, ambiguous
+  topology, degenerate plane/axis combinations and unsupported material
+  use. Preserve existing explicit plane and S183 reference-end behavior.
+
+The public projection slice remains the existing SketchProjectionIR
+contract from S152/S153 with #1115 receiving handles. Projected curves
+are target-local and nonmaterial. A projection source cannot be an
+unbounded extrusion tool or an unqualified new feature producer.
+Do not expand the exact source-family eligibility simply because a
+new extrusion mode is available. Additional edge/face projection,
+tangent/path construction, axis-through-cylinder and dynamic occurrence
+references remain recorded candidates until their exact source and
+consumer contract has been measured.
+
+No new public spelling is approved here. The next design review can
+select a coherent bounded set of constructor methods and public types
+without revisiting the existing explicit-plane implementation.
