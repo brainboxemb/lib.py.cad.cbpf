@@ -752,7 +752,7 @@ class BooleanIR(AuthoredOriginIR):
         right = self.right.geometry
         if (
             isinstance(right, ExtrudeIR)
-            and right.through_all
+            and right.is_unbounded
             and (
                 self.operation != "cut"
                 or not isinstance(right.source, SketchIR)
@@ -764,6 +764,12 @@ class BooleanIR(AuthoredOriginIR):
             raise ForgeError(
                 "INVALID_EXTRUDE",
                 "Through-all requires subtraction from its exact support body.",
+                "model_definition",
+            )
+        if isinstance(right, ExtrudeIR) and right.to_next and self.operation != "cut":
+            raise ForgeError(
+                "INVALID_EXTRUDE",
+                "To Next material operations require an exact cut receiver.",
                 "model_definition",
             )
 
@@ -2136,6 +2142,7 @@ class DraftIR(SourceOperationIR):
             not isinstance(geometry, ExtrudeIR)
             or self.source.position != (0, 0, 0)
             or geometry.through_all
+            or geometry.has_extended_extent
             or geometry.profiles is not None
             or geometry.direction is Direction.BOTH
             or isinstance(geometry.distance, tuple)
@@ -2359,7 +2366,11 @@ def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
         support = geometry.support_extent(normal)
         point = add_xyz(owner.position, scale_xyz(support, normal, snap=False))
         return point, basis
-    if not isinstance(geometry, ExtrudeIR) or geometry.through_all:
+    if (
+        not isinstance(geometry, ExtrudeIR)
+        or geometry.is_unbounded
+        or geometry.has_reference_extent
+    ):
         raise ForgeError(
             "UNSUPPORTED_REFERENCE", "Expected a finite extrusion.", "model_definition"
         )

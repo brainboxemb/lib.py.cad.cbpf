@@ -109,3 +109,30 @@ verifications:
     method: "Extrude compact and spaced lettering in two independent components."
     criteria:
       - "Each component owns two distinct closed bodies with equal total material volume; the space increases the measured inter-letter gap."
+  - id: VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN
+    verifies: [SPEC-EXTRUDE-INDEPENDENT-EXTENTS]
+    owner: unit.frontend
+    method: "Construct signed symbolic bounds, reference ends and starts, open sides and To Next through the public API; reject conflicting or unsafe combinations."
+    criteria:
+      - "Retain each authored expression and the selected plane rather than freezing initial distances."
+      - "Reject open sides without an exact support receiver, implicit To Next joins and conflicting extent modes."
+  - id: VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY
+    verifies: [SPEC-EXTRUDE-INDEPENDENT-EXTENTS, BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS]
+    owner: integration.backend
+    method: "Execute neutral extent intents, edit independent parameters, save and reopen the model, and compare analytic geometry and feature identity."
+    criteria:
+      - "Finite signed sides retain editable zero endpoints, expected volume and axial bounds."
+      - "Reference and start modes retain selected construction plane IDs, independent offsets and expected geometry."
+      - "An open cut preserves its exact receiver and unrelated witness body."
+  - id: VER-EXTRUDE-INDEPENDENT-EXTENTS-PUBLIC
+    verifies: [SPEC-EXTRUDE-INDEPENDENT-EXTENTS, BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS]
+    owner: integration.forge
+    method: "Compile documented public Python source for two finite bounds and a reusable plane termination; independently edit both parameters after reopening."
+    criteria:
+      - "The public source exposes both parameters, creates one named closed solid, and preserves analytic volume and bounds after each edit and reopening."
+  - id: VER-EXTRUDE-INDEPENDENT-EXTENTS-LOWERING
+    verifies: [BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS]
+    owner: unit.backend
+    method: "Translate neutral signed, open, reference and next extent intents and validate parallel plane eligibility."
+    criteria:
+      - "The independent wire fields preserve expressions and the primary open direction; nonparallel reference planes are refused."

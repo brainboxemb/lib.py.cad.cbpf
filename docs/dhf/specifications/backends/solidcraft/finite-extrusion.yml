@@ -21,3 +21,6 @@ specifications:
   - id: BKS-SC-EXTRUDE-TEXT
     realizes: [SPEC-EXTRUDE-TEXT]
     statement: "Select the observed material region boundaries of one editable SolidCraft text sketch, excluding enclosed letter openings. Create separate bodies in one extrusion and validate the exact observed body count and identities. Retain the single-body rule for ordinary creation and attached operations."
+  - id: BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS
+    realizes: [SPEC-EXTRUDE-INDEPENDENT-EXTENTS]
+    statement: "Lower each authored side independently, retaining scalar expressions even when initially zero. Use the single unbounded side as the primary Through All direction; bind exact observed construction plane IDs for reference ends and starts. Preserve exact selected material receiver and actual feature identity through parameter changes and reopening."
