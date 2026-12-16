@@ -48,8 +48,9 @@ unsupported combinations explicitly.
 
 The detailed command mapping, source-owner analysis, test matrix and
 retained failed attempts follow below. The latest direct result is
-31/31 at 15d28b10, run 49778976910. The next four proposed boundary
-cases are separately pending; this is not a full CBPF qualification.
+35/35 at f3a1ddb9, run 49779336939. Five additional combination and
+participant-boundary witnesses at a0c068d3 are pending. This is not a
+full CBPF qualification.
 
 ## Candidate public contract (for review, not approved)
 
@@ -382,8 +383,15 @@ slabs retain 800 mm³ each; the feature identity survives reopening.
 This closes the earlier direct attached-support feasibility question,
 not the public CBPF authoring/ownership acceptance.
 The preceding run 49778733478 failed only formatting, corrected in
-15d28b10. Revision f3a1ddb9 adds exact point classification, a shared-face
-ambiguity witness and atomic To Next refusals; these are pending.
+15d28b10. Revision f3a1ddb9 passed all 35 direct cases in run 49779336939.
+The four planar face cases also verify exact point classification by
+body and persistent face name. One new witness places two slabs with
+coincident shared planar faces: the same point independently classifies
+as on both bodies with different persistent names and opposite normals.
+Three new To Next witnesses refuse no-hit, symmetric conflict and
+through-all conflict; timeline, parameters and unrelated solid remain
+unchanged. This is a measured ambiguity and refusal boundary, not a
+claim that CBPF already implements the guard.
 No new construction-datum system, general multi-body extrusion, separate
 parameter registry or engine upgrade.
 
@@ -401,6 +409,8 @@ Pinned `crates/engine/src/cmd/inspect.rs:58–66` exposes
 optional persistent face name. It returns an exact trimmed classification
 and persistent face name when on a boundary. This is a candidate
 read-only preflight for the selected face and potential competing bodies.
+The 35-case run verifies exact classification on the selected face,
+outside the distant witness, and two distinct faces at a shared point.
 It is not yet a CBPF capability: review the actual pick tolerance and
 the owner-local/world transform before accepting it. At a shared edge,
 the command without a face qualifier returns the first containing face;
@@ -415,6 +425,19 @@ parameter-edit behavior. No production save/read cycle should be added
 solely to resolve this command; either a read-only exact proof suffices
 or keep Face outside the first public implementation, leaving measured
 construction-plane references available.
+
+### Reference cuts and material join boundary
+
+The next research revision a0c068d3 adds plane-reference/through-all
+cuts in both side orders and both-reference cuts, all on the same
+explicit receiver with independent stock and limit edits. It also
+compares a join ending at a construction plane with a join ending
+at the actual touching slab face. The hypothesized difference is
+that the plane retains the separate slab while the face consumes it
+in the join, even with an explicit Base target. Do not select either
+behavior until the exact results have been read. In particular do not
+categorically exclude a plane-reference join merely because a face or
+To Next join can consume an additional material participant.
 
 ### Extent ownership and lowering decisions
 
