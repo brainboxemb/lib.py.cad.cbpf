@@ -126,15 +126,205 @@ def test_extent_grid_collapsed_axes():
 
 def test_extent_suppression_boundary():
     """Given: A distance-defined row and a request for omission or zero count.
-    When: Author a currently unqualified suppression combination.
-    Then: Reject it explicitly; ordinary spacing remains available.
+    When: Author a feature omission or sketch automatic suppression.
+    Then: Map the qualified omission and preserve the automatic suppression limit.
     """
     stock = Box(240, 40, 8)
     tool = Cylinder(d=4, h=20)
     plate = stock - tool
+    pattern = plate.linear_pattern(tool, count=4, extent=90, suppress=[1])
+    command = ShapeTranslator().translate_shape(pattern.to_ir())[-1].command
+    assert command.params["skip"] == [2]
     with pytest.raises(ForgeError):
-        plate.linear_pattern(tool, count=4, extent=90, suppress=[1])
+        Box(4, 3, 2).linear_pattern(count=4, extent=90, suppress=[1])
     with Sketch() as sketch:
         seed = Circle2D(d=4)
         with pytest.raises(ForgeError):
             sketch.linear_pattern(seed, count=4, extent=90, auto_suppress=True)
+
+
+@pytest.mark.parametrize(
+    "arguments, alignment, reversed, stations",
+    [
+        (
+            {"count": 5, "spacing_list": [10, 20, 30]},
+            "start",
+            False,
+            (0, 10, 30, 60, 70),
+        ),
+        (
+            {"count": 5, "spacing_list": [10, 20, 30]},
+            "center",
+            True,
+            (0, -10, 10, -30, 30),
+        ),
+        ({"spacing": 30, "extent": 80}, "start", False, (0, 30, 60)),
+        (
+            {"spacing": 30, "extent": 80, "copy_at_end": True},
+            "end",
+            False,
+            (0, -30, -60, -80),
+        ),
+        (
+            {"spacing": 30, "extent": 80, "copy_at_end": True},
+            "center",
+            True,
+            (0, -30, 30, -40, 40),
+        ),
+        (
+            {"spacing": 10.1, "extent": 30.3 - 1e-10, "copy_at_end": True},
+            "start",
+            False,
+            (0, 10.1, 20.2, 30.3),
+        ),
+    ],
+)
+@pytest.mark.verifies("VER-PAT-LINEAR-DISTANCES-IR", id="TEST-PAT-LINEAR-DISTANCES-IR")
+def test_linear_distance_modes(arguments, alignment, reversed, stations):
+    """Given: A cyclic list or derived-count row in both domains.
+    When: Author it and translate the same distance choice.
+    Then: Preserve the authored inputs and exact initial observed positions.
+    """
+    kwargs = {**arguments, "alignment": alignment, "reversed": reversed}
+    body = Box(4, 3, 2).linear_pattern(**kwargs).to_ir()
+    with Sketch() as sketch:
+        seed = Circle2D(d=4)
+        sketch.linear_pattern(seed, **kwargs)
+    row = sketch.to_ir().patterns[0]
+    body_command = ShapeTranslator().translate_shape(body)[-1].command
+    sketch_command = translate_pattern(row)
+    assert body.geometry.initial_counts == (len(stations),)
+    assert row.initial_shape == (len(stations), 1)
+    assert row.initial_row[0] == pytest.approx(stations)
+    assert body_command.count == len(stations)
+    assert sketch_command.copies == len(stations) - 1
+    has_list = "spacing_list" in arguments
+    mode = "count_list" if has_list else "spacing_extent"
+    assert (
+        body_command.params["distance1"] == sketch_command.params["distance1"] == mode
+    )
+    for params, count_key, spacing_key in (
+        (body_command.params, "count1", "spacing1"),
+        (sketch_command.params, "count", "spacing"),
+    ):
+        if has_list:
+            assert params[count_key] == arguments["count"]
+            assert params["spacing_list1"] == arguments["spacing_list"]
+            assert spacing_key not in params
+        else:
+            assert count_key not in params
+            assert params[spacing_key] == arguments["spacing"]
+            assert params["extent1"] == arguments["extent"]
+            assert params.get("copy_at_end1", False) == arguments.get(
+                "copy_at_end", False
+            )
+    assert ("count" in row.to_dict()) == has_list
+    assert bool(body.geometry.to_dict()["counts"]) == has_list
+    grid = sketch_command.grid
+    assert grid is not None
+    curves = [
+        {"id": str(i), "type": "circle", "center_at": [offset, 0]}
+        for i, offset in enumerate(stations)
+    ]
+    identities = tuple(str(i) for i in range(len(stations)))
+    expected = {
+        (i, 0): str(slot)
+        for i, slot in enumerate(sorted(range(len(stations)), key=stations.__getitem__))
+    }
+    assert grid.resolve("0", identities, {"curves": curves[::-1]}) == expected
+    curves[-1]["center_at"][0] += 1
+    with pytest.raises(ForgeError):
+        grid.resolve("0", identities, {"curves": curves})
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        {"spacing": 30},
+        {"extent": 90},
+        {"count": 4, "spacing": 30, "extent": 90},
+        {"count": 4, "spacing_list": []},
+        {"count": 1, "spacing_list": [10, 0]},
+        {"count": 4, "spacing": 10, "spacing_list": [10]},
+        {"count": 4, "spacing_list": [10], "copy_at_end": True},
+        {"spacing": -10, "extent": 80},
+        {"spacing": 30, "extent": 20},
+        {"spacing": 30, "extent": 40, "alignment": "center"},
+        {"spacing": 1, "extent": 500},
+        {"spacing": 1, "extent": 499.5, "copy_at_end": True},
+        {"spacing": 10, "extent": 80, "copy_at_end": 1},
+    ],
+)
+@pytest.mark.verifies(
+    "VER-PAT-LINEAR-DISTANCES-IR", id="TEST-PAT-LINEAR-DISTANCES-INVALID"
+)
+def test_invalid_linear_distance_modes(arguments):
+    """Given: Ambiguous distances, invalid gaps or excessive derived quantity.
+    When: Author the row in either domain.
+    Then: Reject before creating a pattern.
+    """
+    with pytest.raises(ForgeError):
+        Box(4, 3, 2).linear_pattern(**arguments)
+    with Sketch() as sketch:
+        seed = Circle2D(d=4)
+        with pytest.raises(ForgeError):
+            sketch.linear_pattern(seed, **arguments)
+    assert not sketch.to_ir().patterns
+
+
+@pytest.mark.verifies(
+    "VER-PAT-LINEAR-DISTANCES-IR", id="TEST-PAT-LINEAR-DISTANCES-SYMBOLIC"
+)
+def test_linear_distance_parameters():
+    """Given: Authored length parameters in both new distance choices.
+    When: Serialize and lower.
+    Then: Retain the length roles and expressions without a synthetic count.
+    """
+    count = Parameter("copies_count", 5)
+    gap = Parameter("gap_mm", 10)
+    extent = Parameter("extent_mm", 80)
+    for kwargs, expected_units in (
+        (
+            {"count": count, "spacing_list": [gap, 20, 30]},
+            {"copies_count": "", "gap_mm": "mm"},
+        ),
+        (
+            {"spacing": gap, "extent": extent, "copy_at_end": True},
+            {"gap_mm": "mm", "extent_mm": "mm"},
+        ),
+    ):
+        body = Box(4, 3, 2).linear_pattern(**kwargs).to_ir()
+        with Sketch() as sketch:
+            seed = Circle2D(d=4)
+            sketch.linear_pattern(seed, **kwargs)
+        ir = sketch.to_ir()
+        for model in (ModelIR((body,)), ModelIR((ir,))):
+            assert {p.name: p.unit for p in model.parameters} == expected_units
+        commands = (
+            ShapeTranslator().translate_shape(body)[-1].command,
+            translate_pattern(ir.patterns[0]),
+        )
+        for command in commands:
+            if "count" in kwargs:
+                assert command.params["spacing_list1"] == ["gap_mm", 20, 30]
+            else:
+                assert command.params["extent1"] == "extent_mm"
+                assert "count" not in command.params and "count1" not in command.params
+
+
+def test_nonuniform_grid_refuses_ambiguous_station_binding():
+    """Given: Two initial station positions inside the observation tolerance.
+    When: Bind measured circle identities to a nonuniform row.
+    Then: Refuse ambiguity instead of selecting the first matching curve.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=4)
+        sketch.linear_pattern(seed, count=2, spacing_list=[0.0000005])
+    grid = translate_pattern(sketch.to_ir().patterns[0]).grid
+    assert grid is not None
+    curves = [
+        {"id": "seed", "type": "circle", "center_at": [0, 0]},
+        {"id": "copy", "type": "circle", "center_at": [0.0000005, 0]},
+    ]
+    with pytest.raises(ForgeError, match="one authored station"):
+        grid.resolve("seed", ("seed", "copy"), {"curves": curves})

@@ -52,4 +52,13 @@ specifications:
       including one. Retain both authored scalar expressions, exact source,
       fixed original position, alignment and reversal. The extent is the
       first-to-last station distance when there is more than one instance.
-      Reject conflicting or missing distance inputs and extent with omission.
+      Reject conflicting or missing distance inputs; applied feature omission uses initial physical positions.
+  - id: SPEC-SOLPAT-LINEAR-DISTANCES
+    statement: >-
+      A linear body or applied-feature row accepts count with a cyclic positive
+      spacing list, or spacing and extent without count, optionally adding the
+      exact end station. Preserve expressions and original placement; count
+      includes the original and all end copies, at most 500 initially.
+      Center uses half the extent on each side; reject pitch exceeding reach,
+      invalid or unused gaps and conflicting inputs. Existing feature omission
+      uses initial physical positions and retains the logical slots.
