@@ -202,11 +202,14 @@ practical extension, and identifies named revolved-edge selection
 (#968/#972), selected-face Draft (#999) and Sweep/Pipe/Coil (#1119)
 as valuable. Public sketch relations remain parked.
 
-Proposed sequence: S184 blind-hole drill points (one shared Hole-family
-contract, exact API/depth convention for review); S185 semantic
-revolved-edge selection; S186 Sweep/Pipe/Coil (one coherent measured
-geometry package, subject to API review). Step numbers beyond S183
-remain proposals pending bounded change approval.
+The maintainer approved the public drill-point API at 15:44 UTC.
+Allocate S184 to blind-hole drill points for the four existing Hole
+constructors, Change 0453, candidate #1126. Direct research #1125
+passed all four geometry cases; product qualification is independent.
+Next: S185 semantic revolved-edge selection and S186 Sweep/Pipe/Coil.
+Retain existing selector vocabulary and review exact scope; no new
+reference architecture or generic solver authoring. The next two
+numbers remain provisional until their bounded contracts are reviewed.
 
 Selected-face Draft is **already accepted** in S155 (cardinal faces),
 S156 (named contour flanks) and S157 (bounded applied repetition).
