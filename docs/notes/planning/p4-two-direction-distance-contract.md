@@ -76,6 +76,56 @@ The concrete type spelling and scalar copy_at_end convenience remain
 review choices. Recommendation: use the existing pair convention,
 not a new public Distance class or separate axis1/axis2 API.
 
+## Proposed signature and exact field mapping
+
+The shared distance-related keyword subset would be:
+
+```python
+count: tuple[Scalar | None, Scalar | None] | None = None
+spacing: Scalar | tuple[Scalar | None, Scalar | None] | None = None
+extent: tuple[Scalar | None, Scalar | None] | None = None
+spacing_list: tuple[list[Scalar] | None, list[Scalar] | None] | None = None
+copy_at_end: bool | tuple[bool, bool] = False
+```
+
+All existing receiver-specific arguments stay as they are. In particular
+do not reorder existing positional source arguments. The first-axis
+wire names differ between Sketch and solid; the second-axis names do not.
+
+| Axis mode | Authored input per axis | SolidCraft fields (axis 2) |
+| --- | --- | --- |
+| Quantity and Spacing | count, spacing | count2, spacing2 |
+| Quantity and Extent | count, extent | distance2=count_extent, count2, extent2 |
+| Quantity and List | count, spacing_list | distance2=count_list, count2, spacing_list2 |
+| Spacing and Extent | spacing, extent, optional endpoint | distance2=spacing_extent, spacing2, extent2, optional copy_at_end2 |
+
+For axis 1 use the S181 field names and rules; omit the count key for a
+derived-count direction and do not send a synthesized uniform spacing
+for a count-list or count-extent direction. Do not send a count-spacing
+mode marker for old requests that omit it.
+
+### Compact source-level cross-product
+
+Independent station fixtures below allow all 16 combinations to be
+tested at the unit level for both Shape and Sketch without using a
+geometry kernel. The X direction is start, the Y direction is end.
+The station sets are deliberately different in length and spacing.
+
+| Mode | X input | X stations (mm) | Y input | Y stations (mm) |
+| --- | --- | --- | --- | --- |
+| Count/spacing | 3, -10 | 0,-10,-20 | 2, 15 | 0,-15 |
+| Count/extent | 4, 30 | 0,10,20,30 | 3, 40 | 0,-20,-40 |
+| Count/list | 5, [10,20,30] | 0,10,30,60,70 | 4, [12,8] | 0,-12,-20,-32 |
+| Spacing/extent | 30,80,True | 0,30,60,80 | 20,55,False | 0,-20,-40 |
+
+Use the product of the two literal sets for initial shape and exact
+observed binding tests. Keep the existing uniform tolerance and
+nonuniform ambiguity guard. For the aggregate limit include exactly
+500 positions (25 × 20), and an over-limit case (25 × 21), with the
+21st station coming from the optional endpoint. The signed ordinary
+pitch case is a regression of S179, not a new sign rule for the
+other modes.
+
 ## Design on actual S181 owners
 
 | Existing owner | Proposed change |
