@@ -130,9 +130,7 @@ class RectangularPatternIR:
             if self.source.pattern:
                 raise _invalid("Suppression needs one original circle source.")
             original = (
-                grid_origin_index(
-                    count, self.alignment, self.reversed, pitch=pitch
-                ),
+                grid_origin_index(count, self.alignment, self.reversed, pitch=pitch),
                 grid_origin_index(
                     count2, self.alignment2, self.reversed2, pitch=pitch2
                 ),
