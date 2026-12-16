@@ -1022,3 +1022,104 @@ Exact draft S179 head `6a1073ec3166ae4057cd5212176f6b41b06f7af5`, not accepted D
 | [Draft unit tests](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a1073ec3166ae4057cd5212176f6b41b06f7af5/tests/unit/ir/test_pattern_quantities.py) | Replace the unaccepted signed-spacing divergence assertion only after approval with exact equivalent signed literal and parameter coverage. Keep all invalid/zero/fractional/count/extent and diagnostic evidence. Preserve the existing accepted S178 tests. Add public authoring, plan/wire and geometry replay witnesses in the original functional rows. |
 
 Initial physical-index selection, stable surviving logical identity, and recreation after retirement are distinct obligations. Research #1107 demonstrates the backend differences, but its direct commands bypass CBPF. The candidate must prove end-to-end equivalence in the already exposed cases and not claim that all 377 candidate commands, all composition consumers, all quantity modes or R1–R5 are closed. No code change to S179 made here.
+
+## 36. R4 — existing seed-omission contract is inconsistently validated
+
+This is a defect in the current CBPF object model, not an additional
+SolidCraft capability. Both [Shape](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/api/modeling/features/shape-rectangular-pattern.yml)
+and [Sketch](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/api/modeling/sketch/rectangular-pattern.yml)
+already document that the original seed cannot be suppressed. Their
+initial grid indices refer to ascending physical positions, not engine
+member IDs. Nevertheless the same invalid operation succeeds in one
+public authoring path and fails in the other.
+
+| Layer | Applied Shape rectangular pattern | Sketch rectangular pattern |
+| --- | --- | --- |
+| Public method | [Shape.rectangular_pattern](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a1073ec3166ae4057cd5212176f6b41b06f7af5/src/cbpf/frontend/bodies/shape.py#L726-L781) | [Sketch.rectangular_pattern](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a1073ec3166ae4057cd5212176f6b41b06f7af5/src/cbpf/frontend/sketch.py#L372-L421) |
+| Neutral original validation | [BodyPatternIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a1073ec3166ae4057cd5212176f6b41b06f7af5/src/cbpf/ir/shape.py#L1520-L1552) checks every alignment/reversal, via grid_origin_index | [RectangularPatternIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a1073ec3166ae4057cd5212176f6b41b06f7af5/src/cbpf/ir/sketch_pattern.py#L90-L101) only checks the odd-by-odd centered layout |
+| Actual suppression | [Pattern lowering](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a1073ec3166ae4057cd5212176f6b41b06f7af5/src/cbpf/backend/solidcraft/translators/patterns.py#L172-L182) converts physical index to original-inclusive command slot | [Sketch executor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/src/cbpf/backend/solidcraft/executors/sketch.py#L516-L535) inspects actual circle identities, rejects the seed there, then changes selected copies to construction |
+| Required distinction | Exact applied material effect and logical omitted slots | Exact sketch curves and construction status; observed binding must remain |
+
+### Executed source-only regression, before any repair
+
+Research #1107 at exact head `127d4d1f3d7e77bf95c0692f8d19b8f07aaf86fd`,
+[run 49735906766 / job 153212804433](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49735906766/job/153212804433).
+The [new frontend tests](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/127d4d1f3d7e77bf95c0692f8d19b8f07aaf86fd/tests/unit/frontend/test_pattern_seed_contract_probe.py#L1-L96)
+use independent explicit initial seed indices, not the implementation's
+helper. Static checks (lint, format, types, architecture, API/composition and
+test contracts) passed. Unit result: **2366 passed, 15 failed**. Every
+failure is one of the new sketch cases and reports DID NOT RAISE; there
+is no existing test regression in this run.
+
+| Existing public contract witness | Pass | Fail |
+| --- | ---: | ---: |
+| Applied Shape, positive pitch, eight layouts | 8 | 0 |
+| Sketch, positive pitch, same eight layouts | 1 | 7 |
+| Sketch, negative pitch, four layouts × literal/parameter | 0 | 8 |
+| Generated-member omission controls, both domains | 2 | 0 |
+| Total new cases | 11 | 15 |
+
+The seven positive failures establish an inconsistency independently of
+the proposed signed-spacing change. Negative Sketch spacing is already
+publicly supported; its eight failures are therefore not evidence of
+new feature scope. The one positive Sketch pass is the special odd
+centered branch. All eight equivalent Shape calls reject at model
+definition. The valid controls show that omission itself must remain
+available.
+
+### Proposed correction within existing R4 owners
+
+The draft S179 extracted quantity validation but did not change this
+decision. The common grid-index validation and original index helper
+remain under [sketch_pattern.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a1073ec3166ae4057cd5212176f6b41b06f7af5/src/cbpf/ir/sketch_pattern.py#L193-L213),
+imported by material Shape and profile selection. The same geometry
+rule is also encoded as slot ordering in
+[pattern_alignment.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6a1073ec3166ae4057cd5212176f6b41b06f7af5/src/cbpf/backend/solidcraft/pattern_alignment.py#L9-L32).
+There are two related but distinct responsibilities: neutral initial
+grid coordinates and SolidCraft-specific observed identity/wire binding.
+
+- Move the neutral in-range/unique index and original-position semantics
+  to the existing common pattern quantity owner. Reuse the same
+  original-position calculation for Shape and Sketch, including implicit
+  second-axis pitch, even centered count, and effective reversal
+  (authored reversal XOR negative initial pitch). Remove the sketch-only
+  odd-centered shortcut. Keep explicit source eligibility and
+  domain-specific diagnostic codes; do not make profile selection reject
+  selection of the original, which is valid for that operation.
+- Keep the backend grid observation and seed identity guard as defensive
+  validation of actual observed geometry, not an alternative public
+  authoring policy. Keep signed wire expressions and authored reversal.
+  Do not convert a sketch construction mask into a material slot mask.
+- Preserve the existing profile selection consumer:
+  [PatternProfileSelectionIR.selected_indices](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/src/cbpf/ir/profile_selection.py#L46-L76)
+  needs bounds and uniqueness, but not the omission-only seed prohibition.
+  It may select the seed as a normal material region. Separate neutral
+  index validity from the consuming operation's policy.
+- Retain the current domain-specific restrictions (circle-only sketch
+  omission, applied-feature-only shape omission and no occurrence omission).
+  Do not change retired sketch suppression behavior, count-one circular
+  rules or introduce any new public method.
+
+The acceptance witness is the existing 26-case research matrix passing
+on the corrected candidate, plus direct neutral IR and existing
+profile-selection tests, exact wire checks for the agreed signed spacing
+scope, and the already scoped saved-edit geometry checks. No change to
+the runtime or new abstraction is required. The source-level regression
+is retained on #1107; it is not acceptance evidence or an instruction
+to merge a failing research branch.
+
+## 37. R5 — confirm concrete shared owners without adding capability
+
+Reviewed the accepted S178 source at `8ed239904e191616b096f58589b0cef360beff5a`. These are follow-up
+design observations of existing behavior, not a new numbered step.
+
+| Existing source | Common rule and legitimate distinction |
+| --- | --- |
+| [ShapeIR.translated](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/src/cbpf/ir/shape.py#L456-L515) / [BodyMoveIR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/src/cbpf/ir/shape.py#L1039-L1100) | Both enumerate the same ordinary composite geometries that require an ordered Move instead of direct primitive placement. JointCut appears redundantly in the first list after an earlier refusal. Split has its own retained-side rule. One shared classification for ordinary literal Move is justified; keep symbolic primitive Move, zero-offset behavior and retained-side/terminal checks distinct. Direct symbolic BodyMoveIR currently bypasses the literal list and has no explicit JointCut refusal here; planner [terminal joint guard](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/src/cbpf/backend/solidcraft/translators/shape.py#L330-L343) rejects its use. This specific direct-IR boundary needs an executable comparison before any change, not support for moving terminal joints. |
+| [Extrusion datum eligibility and evaluation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/src/cbpf/ir/shape.py#L2234-L2275) | Both walk exactly Move/Rename/Rotate and joins; the actual evaluation also requires matching support normals, finite geometry and known angular orientation. Share only the transparent rigid-history classification; an eligible authored datum is not necessarily a resolved support frame. |
+| [Pattern planner](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/src/cbpf/backend/solidcraft/translators/patterns.py#L63-L98) / [Mirror planner](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ed239904e191616b096f58589b0cef360beff5a/src/cbpf/backend/solidcraft/translators/transforms.py#L113-L148) | Both resolve exact operation spans then test target presence and absence of detached tool. Keep the existing operation-specific, exact validated consuming exceptions (drafted join or drafted cut-row) and source-family eligibility separate. Existing plan.py and pattern_sources.py own these responsibilities; no new dispatcher or common geometry hierarchy. |
+
+Proceed only after the current R4 boundary is settled. Reuse existing
+neutral and planner tests rather than broadening the upstream feature
+inventory. The observations above do not establish new geometry
+capability or authorize new public contracts.
