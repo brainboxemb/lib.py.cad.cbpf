@@ -238,3 +238,96 @@ consumer contract has been measured.
 No new public spelling is approved here. The next design review can
 select a coherent bounded set of constructor methods and public types
 without revisiting the existing explicit-plane implementation.
+
+
+## 7. S183 reconciliation: projection eligibility and plane consumers
+
+Reviewed against accepted S183 ef0fb26c. Two concrete contract boundaries
+need explicit treatment before implementation.
+
+### Original curve projection is not an extrusion extent feature
+
+SketchProjectionIR.__post_init__ currently rejects legacy
+ExtrudeIR.through_all, but S183 adds open tuple sides and To Next as
+separate states. Checking only through_all does not describe the new
+unbounded-tool or dynamic-stop contract. The original source-eligibility
+rule was qualified before those new modes existed.
+
+The public projection package should preserve the measured direct finite
+extrusion scope: reject is_unbounded and the new reference-dependent or
+shifted-start modes unless independently qualified. Reuse the semantic
+ExtrudeIR predicates rather than inspect tuple fields in a second place.
+Check exact source sketch identity before constructing SketchProjectionIR;
+the relative address alone is insufficient because two otherwise equal
+sketches may each have a curve at entity index zero. Source shape must
+also be an earlier independently retained model result; a tool or a
+stale snapshot is not a valid projected source. This is a concrete
+preflight finding, not a claim that a failing public projection has
+already been reproduced.
+
+The S184 design's owner-local handle must be usable as an immutable
+address after the source Sketch has completed. Selection is performed
+during the original active authoring context (including ordinary
+coordinate-driven source); declaration of a relation requires its
+active owner. In S185 the receiving Sketch validates the earlier
+handle's exact source owner against the source extrusion's SketchIR
+and returns a different receiver-local projected handle. Do not reuse
+the source address as if it were a receiving entity index.
+
+Candidate flow, not current public code:
+
+~~~python
+with Sketch("Source") as source:
+    circle = Circle2D(d=10)
+    source_curve = source.curve(circle)
+source_body = source.extrude(5)
+
+with Sketch("Receiver") as receiver:
+    # Existing public relations contract from #1115 supplies the
+    # receiving seed, driving dimensions and point-on-curve authoring.
+    projected_curve = receiver.project(source_body, source_curve)
+~~~
+
+The example shows the ownership handoff only; it is not a complete
+solvable receiving sketch. Keep projection links as explicit nonmaterial
+dependencies and retain the accepted S152/S153 receiver eligibility.
+Use a complete solver example and measured replay in the actual API
+documentation, not this incomplete design fragment.
+
+### Construction plane capability versus explicit frame mathematics
+
+SketchExecutor.create currently replaces a ConstructionPlaneIR in
+SketchCreateCommand with ExecutionContext.plane_reference before
+executing the sketch. This is the concrete backend integration boundary
+for a reference-bearing plane definition. The translator and command
+must retain the definition until the context binds an observed
+construction feature ID. The planner must already have realized
+the referenced earlier material results nonconsumingly; do not realize
+a second body inside SketchExecutor.
+
+SketchIR.standard_basis and standard_origin currently depend on an
+explicit ConstructionPlaneIR base, rotations and origin. A selected
+midplane or axis-point plane must not inherit these functions with
+an invented initial frame. Keep the existing explicit-frame consumers
+unchanged and widen only the sketch/solid path that can use the
+observed plane identity. A construction plane used for S183 ToObject
+or From Object additionally needs a proven parallel-plane and direction
+contract: the neutral ToObjectIR presently accepts Plane or the
+explicit ConstructionPlaneIR and S183 uses their actual basis.
+The fact that an associated midplane can support a sketch does not
+establish its use as an extrusion extent. Keep the API restriction
+until a measured combination and validation contract are reviewed.
+
+### Focused acceptance additions
+
+| Boundary | Required regression |
+| --- | --- |
+| Source identity | Two equal original circles in different sketches; projecting the wrong owner's handle is rejected before binding. |
+| Source lifecycle | Correct handle survives source context exit and extrusion; receiver-local projection slot differs from original curve address. |
+| Extent eligibility | Legacy through-all, S183 open tuple, To Next and unqualified reference/offset ends are refused without changing qualified direct finite projection. |
+| Nonconsuming plane dependency | Two receiving sketches use the same associated plane; both follow the selected source and no source body is recreated or consumed. |
+| Explicit-frame consumer | Associated plane does not silently supply a frozen normal to S183 termination or mirror/pattern mathematics. Existing explicit-plane cases remain unchanged. |
+
+These are design and test obligations for the next coherent reference
+package. They do not authorize a new public signature or a product fix
+outside its approved implementation.
