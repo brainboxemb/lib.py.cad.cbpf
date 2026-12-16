@@ -3,8 +3,8 @@
 2026-12-16. Design preparation, not a new numbered step or an accepted
 implementation. Refs #947, #948, #1096, #1097, #1103, #1108 and #1109.
 Current DEV product baseline `588815c1124291a36c5565bcba1ba570a7e0d726`
-(S180 plus the merged closing verification). The permanent qualification
-of that follow-up is the current acceptance dependency.
+(S180 plus the merged closing verification). Permanent follow-up 49751609359 passed and its current manifest was
+verified at 56988a8720a5770040fd6c435d4da02e44bfa21f.
 
 ## Input and existing approval
 
@@ -21,8 +21,8 @@ The former S177 candidate #1097 was parked in favor of the architecture
 corrections; retain its exact head
 `e0b7c7a885f0601fd91d0b114ea064b8a4160052` and history.
 Its old milestone, source baseline and qualification settings must not
-be restored. This review prepares the existing contract for a new
-approved numbered allocation.
+be restored. The maintainer's continuation of the proposed functional roadmap
+allocates this previously approved contract to S181; do not extend it.
 
 | Form | Accepted now | Proposed continuation |
 | --- | --- | --- |
