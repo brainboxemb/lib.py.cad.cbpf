@@ -151,7 +151,8 @@ def local_owner_orientation(reference: Face) -> Frame:
         isinstance(owner.geometry, ExtrudeIR)
         and isinstance(owner.geometry.source, SketchIR)
         and owner.geometry.source.plane is Plane.XY
-        and not owner.geometry.through_all
+        and not owner.geometry.is_unbounded
+        and not owner.geometry.has_reference_extent
         and reference.selector in (Faces.TOP, Faces.BOTTOM)
     ):
         # The signed extent affects material placement, not the sketch basis.

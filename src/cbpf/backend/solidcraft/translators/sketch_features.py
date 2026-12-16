@@ -39,7 +39,7 @@ def plan_sketch_feature(
             expected_name=shape.name,
         )
     else:
-        if geometry.through_all or (
+        if geometry.is_unbounded or (
             isinstance(geometry.source, SketchIR)
             and isinstance(geometry.source.plane, Face)
         ):

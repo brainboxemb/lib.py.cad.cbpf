@@ -67,6 +67,7 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
     if (
         isinstance(tool, ExtrudeIR)
         and not tool.through_all
+        and not tool.has_extended_extent
         and isinstance(tool.source, SketchIR)
         and isinstance(tool.source.plane, Face)
         and tool.source.plane.owner is applied.left
