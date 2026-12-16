@@ -13,7 +13,6 @@ from cbpf import (
     Sketch,
     ToObject,
 )
-from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from cbpf.ir.extrude import ExtrudeIR, ToObjectIR
 from cbpf.ir.scalar import scalar_value
 
@@ -40,13 +39,10 @@ def test_symbolic_signed_interval(source, back):
     assert isinstance(intent, ExtrudeIR)
     assert intent.bounds() == (-back, 10)
     assert isinstance(intent.to_dict()["distance"], list)
-    command = ExtrudeTranslator().translate(intent).command
-    assert command.direction == "positive"
-    assert command.distance == "front_mm"
-    assert isinstance(command.distance2, str) and "back_mm" in command.distance2
-    assert (
-        command.bind_sketch(7, ()).to_dict()["params"]["distance2"] == command.distance2
-    )
+    assert isinstance(intent.distance, tuple)
+    assert scalar_value(intent.distance[0]) == -back
+    assert scalar_value(intent.distance[1]) == 10
+
 
 
 @pytest.mark.verifies(
@@ -69,11 +65,6 @@ def test_reusable_reference_and_offset_intent():
     assert isinstance(intent.distance[1], ToObjectIR)
     assert scalar_value(intent.distance[1].offset) == 3
     assert intent.has_reference_extent
-    plan = ExtrudeTranslator().translate(intent)
-    assert plan.to_plane is intent.distance[1].reference
-    assert plan.command.distance is None
-    assert plan.command.distance2 is None
-    assert plan.command.to_offset == "extra_mm"
     with pytest.raises(ForgeError):
         intent.bounds()
 
@@ -92,19 +83,15 @@ def test_start_offset_and_from_object():
     shifted = sketch.extrude(10, start_offset=offset).to_ir().geometry
     assert isinstance(shifted, ExtrudeIR)
     assert shifted.bounds() == (3, 13)
-    command = ExtrudeTranslator().translate(shifted).command
-    assert command.distance == 10
-    assert command.start_offset == "offset_mm"
+    assert scalar_value(shifted.start_offset) == 3
     reference = (
         sketch.extrude(10, start_offset=offset, from_object=Plane.XY.move(z=20))
         .to_ir()
         .geometry
     )
     assert isinstance(reference, ExtrudeIR)
-    plan = ExtrudeTranslator().translate(reference)
-    assert plan.from_plane is reference.from_object
-    assert plan.command.distance == 10
-    assert plan.command.start_offset == "offset_mm"
+    assert reference.from_object is not None
+    assert scalar_value(reference.start_offset) == 3
     with pytest.raises(ForgeError):
         reference.bounds()
 
@@ -131,13 +118,7 @@ def test_open_interval_exact_receiver(side):
     tool = sketch.extrude(bounds)
     intent = tool.to_ir().geometry
     assert isinstance(intent, ExtrudeIR) and intent.is_unbounded
-    plan = ExtrudeTranslator().translate(intent)
-    assert plan.command.through_all
-    assert plan.command.direction == ("positive" if side == "upper" else "negative")
-    assert plan.command.through_all2 == (side == "both")
-    if side != "both":
-        assert isinstance(plan.command.distance2, str)
-        assert "finite_mm" in plan.command.distance2
+    assert intent.distance is not None
     assert (stock - tool).to_ir().geometry.right is tool.to_ir()
     with pytest.raises(ForgeError, match="exact support"):
         other - tool
@@ -188,25 +169,7 @@ def test_to_next_is_one_sided_and_never_implicit_join():
     tool = sketch.extrude(to_next=True, dir=Direction.NEGATIVE)
     intent = tool.to_ir().geometry
     assert isinstance(intent, ExtrudeIR)
-    command = ExtrudeTranslator().translate(intent).command
-    assert command.to_next and command.direction == "negative"
-    assert command.distance is None
+    assert intent.to_next and intent.direction is Direction.NEGATIVE
+    assert intent.distance is None
     with pytest.raises(ForgeError, match="exact cut receiver"):
         Box(20, 20, 20) + tool
-
-
-@pytest.mark.verifies(
-    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-REFERENCE-PLANE-PARALLEL"
-)
-@pytest.mark.parametrize("reference", [Plane.XZ, Plane.XY.rotate(x=20)])
-def test_reference_plane_must_be_parallel(reference):
-    """Given: A standard XY sketch and a nonparallel reference plane.
-    When: Translate the extent and validate the selected plane.
-    Then: The incompatible reference plane is rejected.
-    """
-    with Sketch("Profile") as sketch:
-        Circle2D(d=10)
-    intent = sketch.extrude((0, ToObject(reference))).to_ir().geometry
-    plan = ExtrudeTranslator().translate(intent)
-    with pytest.raises(ForgeError, match="parallel"):
-        plan.validate_reference_planes()

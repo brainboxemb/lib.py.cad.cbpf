@@ -130,3 +130,9 @@ verifications:
     method: "Compile documented public Python source for two finite bounds and a reusable plane termination; independently edit both parameters after reopening."
     criteria:
       - "The public source exposes both parameters, creates one named closed solid, and preserves analytic volume and bounds after each edit and reopening."
+  - id: VER-EXTRUDE-INDEPENDENT-EXTENTS-LOWERING
+    verifies: [BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS]
+    owner: unit.backend
+    method: "Translate neutral signed, open, reference and next extent intents and validate parallel plane eligibility."
+    criteria:
+      - "The independent wire fields preserve expressions and the primary open direction; nonparallel reference planes are refused."
