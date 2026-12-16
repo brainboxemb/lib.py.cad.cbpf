@@ -20,6 +20,9 @@ from cbpf.ir.scalar import scalar_value
 
 @pytest.mark.parametrize("source", ["profile", "sketch"])
 @pytest.mark.parametrize("back", [0, 4])
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-SYMBOLIC-SIGNED-INTERVAL"
+)
 def test_symbolic_signed_interval(source, back):
     """Both public receivers preserve expressions, even an initially zero side."""
     lower = Parameter("back_mm", back)
@@ -43,6 +46,9 @@ def test_symbolic_signed_interval(source, back):
     )
 
 
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-REUSABLE-REFERENCE-AND-OFFSET-INTENT"
+)
 def test_reusable_reference_and_offset_intent():
     """Reference termination remains a plane dependency, not an initial length."""
     height = Parameter("height_mm", 20)
@@ -65,6 +71,9 @@ def test_reusable_reference_and_offset_intent():
         intent.bounds()
 
 
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-START-OFFSET-AND-FROM-OBJECT"
+)
 def test_start_offset_and_from_object():
     """A finite shifted interval differs from a reference-dependent start."""
     offset = Parameter("offset_mm", 3)
@@ -91,6 +100,9 @@ def test_start_offset_and_from_object():
 
 
 @pytest.mark.parametrize("side", ["lower", "upper", "both"])
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-OPEN-INTERVAL-EXACT-RECEIVER"
+)
 def test_open_interval_exact_receiver(side):
     """One unbounded side is primary and its exact support is mandatory."""
     stock = Box(40, 40, 20)
@@ -135,6 +147,9 @@ def test_open_interval_exact_receiver(side):
         {"distance": (0, ToObject(Plane.XY)), "start_offset": 1},
     ],
 )
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-INVALID-EXTENT-COMBINATIONS"
+)
 def test_invalid_extent_combinations(kwargs):
     """Conflicting modes and unsupported unbounded sources fail at definition."""
     with Sketch("Profile") as sketch:
@@ -143,6 +158,9 @@ def test_invalid_extent_combinations(kwargs):
         sketch.extrude(**kwargs)
 
 
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-TO-NEXT-IS-ONE-SIDED-AND-NEVER-IMPLICIT-JOIN"
+)
 def test_to_next_is_one_sided_and_never_implicit_join():
     with Sketch("Profile") as sketch:
         Circle2D(d=10)

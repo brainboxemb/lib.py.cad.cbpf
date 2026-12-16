@@ -41,6 +41,9 @@ def _verify_cylinder(backend, query, feature, lower, upper):
 
 
 @pytest.mark.parametrize("initial", [(0, 10), (4, 0), (4, 10)])
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-FINITE-SIDE-EDITS"
+)
 def test_finite_side_edits(initial, native_case, native_session, native_query):
     """Independent finite sides, including zero-initial sides, survive saved edits."""
     output, command = native_case(f"finite_sides_{initial[0]}_{initial[1]}")
@@ -81,6 +84,9 @@ def test_finite_side_edits(initial, native_case, native_session, native_query):
 
 
 @pytest.mark.parametrize("mode", ["positive", "negative", "both", "from", "offset"])
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-REFERENCE-AND-START-REPLAY"
+)
 def test_reference_and_start_replay(mode, native_case, native_session, native_query):
     """Bind the existing plane identity and retain independent reference/length edits."""
     output, command = native_case(f"extent_reference_{mode}")
@@ -151,6 +157,9 @@ def test_reference_and_start_replay(mode, native_case, native_session, native_qu
 
 
 @pytest.mark.parametrize("both", [False, True])
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-EXACT-SUPPORT-OPEN-INTERVAL"
+)
 def test_exact_support_open_interval(both, native_case, native_session, native_query):
     """An inward open bound cuts only its stock and survives a zero opposite side."""
     output, command = native_case(f"open_interval_{both}")
