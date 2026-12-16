@@ -87,7 +87,7 @@ class RectangularPatternIR:
         ):
             if self.extent is None and self.spacing_list is None and not self.copy_at_end:
                 spacing = self.spacing
-            elif self.count2 == 1:
+            elif self.count2 == 1 and not isinstance(self.count2, bool):
                 return (0,), self.initial_row[1] or 0
         return linear_row(
             self.count2,
