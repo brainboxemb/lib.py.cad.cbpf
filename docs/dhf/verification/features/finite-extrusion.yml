@@ -124,3 +124,9 @@ verifications:
       - "Finite signed sides retain editable zero endpoints, expected volume and axial bounds."
       - "Reference and start modes retain selected construction plane IDs, independent offsets and expected geometry."
       - "An open cut preserves its exact receiver and unrelated witness body."
+  - id: VER-EXTRUDE-INDEPENDENT-EXTENTS-PUBLIC
+    verifies: [SPEC-EXTRUDE-INDEPENDENT-EXTENTS, BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS]
+    owner: integration.forge
+    method: "Compile documented public Python source for two finite bounds and a reusable plane termination; independently edit both parameters after reopening."
+    criteria:
+      - "The public source exposes both parameters, creates one named closed solid, and preserves analytic volume and bounds after each edit and reopening."
