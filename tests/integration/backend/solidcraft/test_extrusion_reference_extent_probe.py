@@ -305,7 +305,18 @@ def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
             check(backend, height)
 
 
-@pytest.mark.parametrize("mode", ["positive", "negative", "both", "to_next"])
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "positive",
+        "negative",
+        "both",
+        "to_next",
+        "all_reference",
+        "reference_all",
+        "both_reference",
+    ],
+)
 def test_explicit_target_extent(mode, native_case, native_session, native_query):
     """Given: A sketch inside a stock with unrelated bodies along its axis.
     When: Apply a one/two-sided through-all or To Next cut to the stock.
@@ -327,6 +338,9 @@ def test_explicit_target_extent(mode, native_case, native_session, native_query)
             "negative": height / 2 + 10 + finite,
             "both": height,
             "to_next": height / 2 - 10,
+            "all_reference": height / 2 - 10 + finite,
+            "reference_all": height / 2 + 10 + finite,
+            "both_reference": 2 * finite,
         }[mode]
         assert stock.volume_mm3 == pytest.approx(1600 * height - math.pi * 25 * depth)
         for name, z in (("Above", 100), ("Below", -100)):
@@ -371,11 +385,16 @@ def test_explicit_target_extent(mode, native_case, native_session, native_query)
         )["sketch"]
         query(backend, "sketch.circle.center", {"center": [0, 0], "radius": 5})
         query(backend, "sketch.finish", {})
+        lower = _plane(backend, query, "LowerLimit", "10 mm - finite_mm")
+        upper = _plane(backend, query, "UpperLimit", "10 mm + finite_mm")
         extent = {
             "positive": {"through_all": True, "distance2": "finite_mm"},
             "negative": {"distance": "finite_mm", "through_all2": True},
             "both": {"through_all": True, "through_all2": True},
             "to_next": {"to_next": True},
+            "all_reference": {"through_all": True, "to2": {"plane": lower}},
+            "reference_all": {"to": {"plane": upper}, "through_all2": True},
+            "both_reference": {"to": {"plane": upper}, "to2": {"plane": lower}},
         }[mode]
         feature = query(
             backend,
@@ -401,6 +420,11 @@ def test_explicit_target_extent(mode, native_case, native_session, native_query)
             check(backend, 50, 8)
             _edit(backend, query, "finite_mm", 0)
             check(backend, 50, 0)
+        elif mode in ("all_reference", "reference_all", "both_reference"):
+            _edit(backend, query, "finite_mm", 8)
+            check(backend, 50, 8)
+            _edit(backend, query, "finite_mm", 3)
+            check(backend, 50, 3)
         else:
             _edit(backend, query, "stock_mm", 40)
             check(backend, 40, 5)
@@ -408,6 +432,8 @@ def test_explicit_target_extent(mode, native_case, native_session, native_query)
         query(backend, "doc.open", {"path": str(path)})
         if mode in ("positive", "negative"):
             check(backend, 50, 0)
+        elif mode in ("all_reference", "reference_all", "both_reference"):
+            check(backend, 50, 3)
         else:
             check(backend, 40, 5)
 
@@ -779,3 +805,107 @@ def test_to_next_invalid_is_atomic(conflict, native_case, native_session, native
         (witness,) = backend.measure()
         assert witness.name == "Witness"
         assert witness.closed and witness.volume_mm3 == pytest.approx(8)
+
+
+@pytest.mark.parametrize("reference", ["plane", "face"])
+def test_reference_join_participant_boundary(reference, native_case, native_session, native_query):
+    """Given: A base, an attached circle and an independent stopping slab.
+    When: Join the base to the same level by plane or by selected face.
+    Then: The plane keeps the slab independent; the face joins it to the base.
+    """
+    output, command = native_case(f"reference_join_{reference}")
+    path = output / "model.sc"
+    query = native_query
+
+    def check(backend, height):
+        bodies = {body.name: body for body in backend.measure()}
+        expected = (
+            {"Witness", "Base", "Lid"} if reference == "plane" else {"Witness", "Base"}
+        )
+        assert set(bodies) == expected
+        base = bodies["Base"]
+        assert base.closed
+        extra = 0 if reference == "plane" else 800
+        assert base.volume_mm3 == pytest.approx(
+            16000 + 25 * math.pi * (height - 10) + extra
+        )
+        assert base.minimum == pytest.approx((-20, -20, 0))
+        assert base.maximum == pytest.approx(
+            (20, 20, height if reference == "plane" else height + 2)
+        )
+        if reference == "plane":
+            lid = bodies["Lid"]
+            assert lid.closed and lid.volume_mm3 == pytest.approx(800)
+            assert lid.minimum == pytest.approx((-10, -10, height))
+            assert lid.maximum == pytest.approx((10, 10, height + 2))
+        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == "Boss"
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "reach_mm", 30)
+        for name, length, height, corner in (
+            ("Base", 40, 10, [-20, -20, 0]),
+            ("Lid", 20, 2, [-10, -10, "reach_mm"]),
+        ):
+            query(
+                backend,
+                "solid.box",
+                {
+                    "length": length,
+                    "width": length,
+                    "height": height,
+                    "corner": corner,
+                    "body_name": name,
+                },
+            )
+        faces = query(backend, "model.faces", {"body": "Base"})["faces"]
+        (top,) = [item for item in faces if item.get("plane_normal") == [0, 0, 1]]
+        sketch = query(
+            backend,
+            "sketch.create",
+            {
+                "plane": {
+                    "face": top["point"],
+                    "body": "Base",
+                    "index": top["index"],
+                },
+                "name": "BossProfile",
+                "project_edges": False,
+            },
+        )["sketch"]
+        query(backend, "sketch.circle.center", {"center": [0, 0], "radius": 5})
+        query(backend, "sketch.finish", {})
+        if reference == "plane":
+            target = {"plane": _plane(backend, query, "Limit", "reach_mm")}
+        else:
+            faces = query(backend, "model.faces", {"body": "Lid"})["faces"]
+            (face,) = [
+                item for item in faces if item.get("plane_normal") == [0, 0, -1]
+            ]
+            assert face["exact"] and face["name"]
+            target = face["point"]
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                "to": target,
+                "direction": "positive",
+                "operation": "join",
+                "targets": ["Base"],
+                "name": "Boss",
+            },
+        )["feature"]
+        check(backend, 30)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 30)
+        for height in (35, 25, 30):
+            _edit(backend, query, "reach_mm", height)
+            check(backend, height)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, height)
