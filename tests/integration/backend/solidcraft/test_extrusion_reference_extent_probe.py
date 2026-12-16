@@ -19,11 +19,11 @@ def _parameter(backend, query, name, value):
 
 
 def _plane(backend, query, name, offset):
-    query(
+    return query(
         backend,
         "construct.plane.offset",
         {"base": "XY", "offset": offset, "name": name},
-    )
+    )["feature"]
 
 
 def _circle(backend, query):
@@ -62,14 +62,15 @@ def _check_extrusion(backend, query, feature, lower, upper):
 
 
 @pytest.mark.parametrize("direction", ["positive", "negative"])
+@pytest.mark.parametrize("use_id", [False, True])
 def test_to_object_plane_and_offset(
-    direction, native_case, native_session, native_query
+    direction, use_id, native_case, native_session, native_query
 ):
     """Given: A named plane and an independent editable offset.
     When: Change both parameters and reopen the saved extrusion.
     Then: The exact end bounds and original feature identity follow both.
     """
-    output, command = native_case(f"to_object_plane_{direction}")
+    output, command = native_case(f"to_object_plane_{direction}_{use_id}")
     path = output / "model.sc"
     query = native_query
     sign = 1 if direction == "positive" else -1
@@ -82,14 +83,16 @@ def test_to_object_plane_and_offset(
         _witness(backend)
         _parameter(backend, query, "reach_mm", 20)
         _parameter(backend, query, "extra_mm", 3)
-        _plane(backend, query, "Stop", "reach_mm" if sign == 1 else "-reach_mm")
+        stop = _plane(
+            backend, query, "Stop", "reach_mm" if sign == 1 else "-reach_mm"
+        )
         sketch = _circle(backend, query)
         feature = query(
             backend,
             "solid.extrude",
             {
                 "sketch": sketch,
-                "to": {"plane": "Stop"},
+                "to": {"plane": stop if use_id else "Stop"},
                 "to_offset": "extra_mm",
                 "direction": direction,
                 "operation": "new",
@@ -116,14 +119,15 @@ def test_to_object_plane_and_offset(
 
 
 @pytest.mark.parametrize("two_objects", [False, True])
+@pytest.mark.parametrize("use_id", [False, True])
 def test_second_reference_extent(
-    two_objects, native_case, native_session, native_query
+    two_objects, use_id, native_case, native_session, native_query
 ):
     """Given: Independent primary and second-side extent definitions.
     When: Edit their lengths, reference planes and offset and reopen.
     Then: Each side follows its own inputs with the original feature identity.
     """
-    output, command = native_case(f"second_reference_{two_objects}")
+    output, command = native_case(f"second_reference_{two_objects}_{use_id}")
     path = output / "model.sc"
     query = native_query
 
@@ -135,18 +139,19 @@ def test_second_reference_extent(
         _parameter(backend, query, "up_mm", 10)
         _parameter(backend, query, "down_mm", 20)
         _parameter(backend, query, "extra_mm", 2)
-        _plane(backend, query, "Lower", "-down_mm")
+        lower = _plane(backend, query, "Lower", "-down_mm")
+        primary = {"distance": "up_mm"}
         if two_objects:
-            _plane(backend, query, "Upper", "up_mm")
+            upper = _plane(backend, query, "Upper", "up_mm")
+            primary = {"to": {"plane": upper if use_id else "Upper"}}
         sketch = _circle(backend, query)
-        primary = {"to": {"plane": "Upper"}} if two_objects else {"distance": "up_mm"}
         feature = query(
             backend,
             "solid.extrude",
             {
                 "sketch": sketch,
                 **primary,
-                "to2": {"plane": "Lower"},
+                "to2": {"plane": lower if use_id else "Lower"},
                 "to_offset2": "extra_mm",
                 "direction": "positive",
                 "operation": "new",
@@ -171,25 +176,25 @@ def test_second_reference_extent(
             check(backend, up, down, extra)
 
 
-@pytest.mark.parametrize("from_object", [False, True])
+@pytest.mark.parametrize("start_reference", [None, "name", "id"])
 def test_start_reference_or_offset(
-    from_object, native_case, native_session, native_query
+    start_reference, native_case, native_session, native_query
 ):
     """Given: An offset start and optionally a named start plane.
     When: Edit the offset, length and optional plane and reopen.
     Then: The same solid follows the independently authored start and length.
     """
-    output, command = native_case(f"start_extent_{from_object}")
+    output, command = native_case(f"start_extent_{start_reference}")
     path = output / "model.sc"
     query = native_query
-    base = 20 if from_object else 0
+    base = 20 if start_reference else 0
     with native_session(output, command, role="build") as backend:
         _witness(backend)
         _parameter(backend, query, "offset_mm", 3)
         _parameter(backend, query, "depth_mm", 10)
-        if from_object:
+        if start_reference:
             _parameter(backend, query, "start_mm", base)
-            _plane(backend, query, "Start", "start_mm")
+            start = _plane(backend, query, "Start", "start_mm")
         sketch = _circle(backend, query)
         params = {
             "sketch": sketch,
@@ -200,8 +205,8 @@ def test_start_reference_or_offset(
             "name": "Extrusion",
             "body_name": "Extrusion",
         }
-        if from_object:
-            params["from"] = {"plane": "Start"}
+        if start_reference:
+            params["from"] = {"plane": start if start_reference == "id" else "Start"}
         feature = query(backend, "solid.extrude", params)["feature"]
         _check_extrusion(backend, query, feature, base + 3, base + 13)
         backend.save(path)
@@ -211,7 +216,7 @@ def test_start_reference_or_offset(
         _edit(backend, query, "offset_mm", 5)
         _check_extrusion(backend, query, feature, base + 5, base + 15)
         _edit(backend, query, "depth_mm", 17)
-        if from_object:
+        if start_reference:
             _edit(backend, query, "start_mm", 30)
             base = 30
         _check_extrusion(backend, query, feature, base + 5, base + 22)
@@ -281,3 +286,110 @@ def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             check(backend, height)
+
+
+@pytest.mark.parametrize("mode", ["positive", "negative", "both", "to_next"])
+def test_explicit_target_extent(mode, native_case, native_session, native_query):
+    """Given: A sketch inside a stock with unrelated bodies along its axis.
+    When: Apply a one/two-sided through-all or To Next cut to the stock.
+    Then: The stock follows the extent while unrelated bodies remain intact.
+    """
+    output, command = native_case(f"target_extent_{mode}")
+    path = output / "model.sc"
+    query = native_query
+
+    def check(backend, height, finite):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Witness", "Stock", "Above", "Below"}
+        stock = bodies["Stock"]
+        assert stock.closed
+        assert stock.minimum == pytest.approx((-20, -20, -height / 2))
+        assert stock.maximum == pytest.approx((20, 20, height / 2))
+        depth = {
+            "positive": height / 2 - 10 + finite,
+            "negative": height / 2 + 10 + finite,
+            "both": height,
+            "to_next": height / 2 - 10,
+        }[mode]
+        assert stock.volume_mm3 == pytest.approx(1600 * height - math.pi * 25 * depth)
+        for name, z in (("Above", 100), ("Below", -100)):
+            witness = bodies[name]
+            assert witness.closed and witness.volume_mm3 == pytest.approx(800)
+            assert witness.minimum == pytest.approx((-10, -10, z - 1))
+            assert witness.maximum == pytest.approx((10, 10, z + 1))
+        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == "Bore"
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "stock_mm", 40)
+        _parameter(backend, query, "finite_mm", 5)
+        query(
+            backend,
+            "solid.box",
+            {
+                "length": 40,
+                "width": 40,
+                "height": "stock_mm",
+                "corner": [-20, -20, "-stock_mm / 2"],
+                "body_name": "Stock",
+            },
+        )
+        for name, z in (("Above", 99), ("Below", -101)):
+            query(
+                backend,
+                "solid.box",
+                {
+                    "length": 20,
+                    "width": 20,
+                    "height": 2,
+                    "corner": [-10, -10, z],
+                    "body_name": name,
+                },
+            )
+        plane = _plane(backend, query, "Inside", 10)
+        sketch = query(
+            backend, "sketch.create", {"plane": plane, "name": "BoreProfile"}
+        )["sketch"]
+        query(backend, "sketch.circle.center", {"center": [0, 0], "radius": 5})
+        query(backend, "sketch.finish", {})
+        extent = {
+            "positive": {"through_all": True, "distance2": "finite_mm"},
+            "negative": {"distance": "finite_mm", "through_all2": True},
+            "both": {"through_all": True, "through_all2": True},
+            "to_next": {"to_next": True},
+        }[mode]
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                **extent,
+                "direction": "positive",
+                "operation": "cut",
+                "targets": ["Stock"],
+                "name": "Bore",
+            },
+        )["feature"]
+        check(backend, 40, 5)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 40, 5)
+        _edit(backend, query, "stock_mm", 50)
+        check(backend, 50, 5)
+        if mode in ("positive", "negative"):
+            _edit(backend, query, "finite_mm", 8)
+            check(backend, 50, 8)
+            _edit(backend, query, "finite_mm", 0)
+            check(backend, 50, 0)
+        else:
+            _edit(backend, query, "stock_mm", 40)
+            check(backend, 40, 5)
+        backend.save(path)
+        query(backend, "doc.open", {"path": str(path)})
+        if mode in ("positive", "negative"):
+            check(backend, 50, 0)
+        else:
+            check(backend, 40, 5)
