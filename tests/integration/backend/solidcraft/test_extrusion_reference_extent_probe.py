@@ -3,7 +3,9 @@
 Research only: direct command witnesses, not public CBPF acceptance.
 """
 
+import json
 import math
+from zipfile import ZipFile, is_zipfile
 
 import pytest
 
@@ -427,9 +429,16 @@ def test_face_pick_extent(mode, native_case, native_session, native_query):
         assert bodies["Witness"].volume_mm3 == pytest.approx(8)
         row = query(backend, "timeline.inspect", {"feature": feature})
         assert row["id"] == feature and row["name"] == "Extrusion"
-        saved = row["definition"]["extent"][field]
-        assert saved["type"] == "face", saved
-        assert saved.get("name") == face_name, saved
+        # timeline.inspect deliberately omits face_names; inspect the saved
+        # feature rather than mistaking its point coordinate for a GeoRef.
+        backend.save(path)
+        if is_zipfile(path):
+            with ZipFile(path) as archive:
+                document = json.loads(archive.read("document.json"))
+        else:
+            document = json.loads(path.read_text())
+        (saved,) = [item for item in document["features"] if item["id"] == feature]
+        assert saved["face_names"] == [face_name], saved
 
     with native_session(output, command, role="build") as backend:
         _witness(backend)
