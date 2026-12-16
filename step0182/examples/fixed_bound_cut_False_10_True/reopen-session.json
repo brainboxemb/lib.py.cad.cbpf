@@ -1,0 +1,1192 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3240,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3240,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c32209b0cd2a0a2df18841b941611554-334\",\n  \"revision\": 3975414957302839\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3241,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3241,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3242,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3242,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c32209b0cd2a0a2df18841b941611554-335\",\n  \"revision\": 3975414957302841\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3243,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3243,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3244,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3244,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3245,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3245,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3246,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3246,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3247,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3247,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3248,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3248,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 250.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3249,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "cut_depth_mm",
+            "expression": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3249,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 5.0,\n  \"errors\": [],\n  \"expression\": \"5\",\n  \"name\": \"cut_depth_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 5.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3250,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3250,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"A\",\n      \"volume_mm3\": 125.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          15.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          10.0,\n          0.0,\n          5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"B\",\n      \"volume_mm3\": 125.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 500.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3251,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3251,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 29308,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3252,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3252,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3253,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3253,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"A\",\n      \"volume_mm3\": 125.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          15.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          10.0,\n          0.0,\n          5.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"B\",\n      \"volume_mm3\": 125.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 500.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3254,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3254,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"extent\": {\n      \"convention\": \"total_distance\",\n      \"direction\": \"positive\",\n      \"distance\": \"cut_depth_mm\"\n    },\n    \"operation\": \"cut\",\n    \"profiles\": {\n      \"type\": \"all\"\n    },\n    \"sketch\": 4,\n    \"targets\": [\n      \"B\",\n      \"A\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"cut_depth_mm\",\n      \"label\": \"Distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Extrude1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"extrude\",\n  \"type_name\": \"ExtrudeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3255,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "cut_depth_mm",
+            "expression": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3255,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10\",\n  \"name\": \"cut_depth_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3256,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3256,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 250.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3257,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3257,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 21552,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3258,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3258,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3259,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3259,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 250.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3260,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3260,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"extent\": {\n      \"convention\": \"total_distance\",\n      \"direction\": \"positive\",\n      \"distance\": \"cut_depth_mm\"\n    },\n    \"operation\": \"cut\",\n    \"profiles\": {\n      \"type\": \"all\"\n    },\n    \"sketch\": 4,\n    \"targets\": [\n      \"B\",\n      \"A\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"cut_depth_mm\",\n      \"label\": \"Distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Extrude1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"extrude\",\n  \"type_name\": \"ExtrudeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3261,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "cut_depth_mm",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3261,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"cut_depth_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3262,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3262,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          2.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"A\",\n      \"volume_mm3\": 200.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          15.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          10.0,\n          0.0,\n          2.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"B\",\n      \"volume_mm3\": 200.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 650.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3263,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3263,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 29245,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3264,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3264,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3265,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3265,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          5.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          0.0,\n          0.0,\n          2.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"A\",\n      \"volume_mm3\": 200.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          15.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          10.0,\n          0.0,\n          2.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"B\",\n      \"volume_mm3\": 200.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 650.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3266,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3266,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"extent\": {\n      \"convention\": \"total_distance\",\n      \"direction\": \"positive\",\n      \"distance\": \"cut_depth_mm\"\n    },\n    \"operation\": \"cut\",\n    \"profiles\": {\n      \"type\": \"all\"\n    },\n    \"sketch\": 4,\n    \"targets\": [\n      \"B\",\n      \"A\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"cut_depth_mm\",\n      \"label\": \"Distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Extrude1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"extrude\",\n  \"type_name\": \"ExtrudeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3267,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "cut_depth_mm",
+            "expression": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3267,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10\",\n  \"name\": \"cut_depth_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3268,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3268,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 250.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3269,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3269,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 21549,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3270,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3270,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3271,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3271,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 250.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3272,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3272,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"extent\": {\n      \"convention\": \"total_distance\",\n      \"direction\": \"positive\",\n      \"distance\": \"cut_depth_mm\"\n    },\n    \"operation\": \"cut\",\n    \"profiles\": {\n      \"type\": \"all\"\n    },\n    \"sketch\": 4,\n    \"targets\": [\n      \"B\",\n      \"A\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"cut_depth_mm\",\n      \"label\": \"Distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Extrude1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"extrude\",\n  \"type_name\": \"ExtrudeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3273,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "cut_depth_mm",
+            "expression": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3273,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10\",\n  \"name\": \"cut_depth_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3274,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3274,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 250.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3275,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3275,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 21549,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3276,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3276,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0182/native-workers/worker-1/examples/fixed_bound_cut_False_10_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3277,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3277,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          35.0,\n          5.0,\n          10.0\n        ],\n        \"min\": [\n          30.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 250.0\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 250.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3278,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3278,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"extent\": {\n      \"convention\": \"total_distance\",\n      \"direction\": \"positive\",\n      \"distance\": \"cut_depth_mm\"\n    },\n    \"operation\": \"cut\",\n    \"profiles\": {\n      \"type\": \"all\"\n    },\n    \"sketch\": 4,\n    \"targets\": [\n      \"B\",\n      \"A\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"cut_depth_mm\",\n      \"label\": \"Distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Extrude1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"extrude\",\n  \"type_name\": \"ExtrudeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
