@@ -320,7 +320,9 @@ def test_reference_join_keeps_stop_independent(
 @pytest.mark.verifies(
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-EXACT-RECEIVER-EXTENT-MODES"
 )
-@pytest.mark.parametrize("mode", ["outward_open", "mixed_reference", "next", "to_plane"])
+@pytest.mark.parametrize(
+    "mode", ["outward_open", "mixed_reference", "next", "to_plane"]
+)
 def test_exact_receiver_additional_modes(
     mode, native_case, native_session, native_query
 ):
