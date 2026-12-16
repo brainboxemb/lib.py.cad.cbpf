@@ -891,9 +891,7 @@ def test_reference_join_participant_boundary(
             target = {"plane": _plane(backend, query, "Limit", "reach_mm")}
         else:
             faces = query(backend, "model.faces", {"body": "Lid"})["faces"]
-            (face,) = [
-                item for item in faces if item.get("plane_normal") == [0, 0, -1]
-            ]
+            (face,) = [item for item in faces if item.get("plane_normal") == [0, 0, -1]]
             assert face["exact"] and face["name"]
             target = face["point"]
         feature = query(
