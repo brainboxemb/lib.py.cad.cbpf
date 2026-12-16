@@ -423,6 +423,7 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         tool.position != (0, 0, 0)
         or not isinstance(cut, ExtrudeIR)
         or cut.through_all
+        or cut.has_extended_extent
         or cut.taper_deg != 0
         or cut.profiles is not None
         or not isinstance(cut.source, SketchIR)
@@ -520,6 +521,7 @@ def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
         or tool.appearance is not None
         or not isinstance(cut, ExtrudeIR)
         or cut.through_all
+        or cut.has_extended_extent
         or cut.taper_deg != 0
         or cut.profiles is not None
         or not isinstance(cut.source, SketchIR)

@@ -7,6 +7,7 @@ from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
 from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.extrusion import extrusion_distance
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.sketch import _ACTIVE, _scope_error
 from cbpf.ir.extrude import ExtrudeIR
@@ -79,7 +80,7 @@ class Shape2D:
 
     def extrude(
         self,
-        distance: Scalar | tuple[float, float],
+        distance: Scalar | tuple[Scalar, Scalar],
         *,
         dir: Direction | None = None,
         name: str | None = None,
@@ -98,7 +99,7 @@ class Shape2D:
             A new solid preserving the authored extrusion intent.
         """
         require_owned(self)
-        extent = distance if isinstance(distance, tuple) else dimension_value(distance)
+        extent = extrusion_distance(distance)
         result = Shape(
             ShapeIR(
                 ExtrudeIR(

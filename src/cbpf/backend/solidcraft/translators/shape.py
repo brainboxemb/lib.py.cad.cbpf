@@ -1473,6 +1473,7 @@ def _stable_split_source(shape: ShapeIR) -> bool:
             and sketch.rotation is None
             and geometry.profiles is None
             and not geometry.through_all
+            and not geometry.has_extended_extent
             and geometry.distance is not None
             and not isinstance(geometry.distance, tuple)
             and geometry.direction in (None, Direction.POSITIVE)
