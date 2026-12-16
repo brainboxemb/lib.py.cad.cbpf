@@ -1,0 +1,22 @@
+id: geometry.to-object
+symbol: cbpf.ToObject
+group: Geometric values
+value_type: dataclass
+description: |
+  Select the end of one side of a Sketch extrusion. The reference is
+  a standard or reusable construction plane parallel to the sketch.
+  The optional signed offset is measured in that side's travel
+  direction: positive extends past the plane, negative stops short.
+  Use the value in the lower or upper position of the signed extent tuple.
+  The reference follows its authored parameters; it is not a frozen
+  initial distance. Body-face termination is not included.
+usage:
+  - description: End a cylinder at an editable reference plane.
+    code: |
+      from cbpf import Circle2D, Parameter, Plane, Sketch, ToObject
+
+      height_mm = Parameter("height_mm", 20)
+      upper = Plane.XY.move(z=height_mm)
+      with Sketch("Cylinder") as sketch:
+          Circle2D(d=10)
+      model = sketch.extrude((0, ToObject(upper, offset=2)))
