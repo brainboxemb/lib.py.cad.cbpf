@@ -261,3 +261,79 @@ section modes, rail fitting, height-derived turns, reversed/clockwise
 combinations or arbitrary path edges from the existing eight cases.
 The aim is one coherent functional delivery with verified distinctions,
 not a sequence of one-argument milestones.
+
+
+## 8. Qualified direct research expansion and quantity contract
+
+The later direct research revision d1ac5eed925cbb888c9442b8b16d2acffa866db5
+in #1122 passed all 15 selected SolidCraft cases in
+[run 49796040083](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49796040083).
+The exact qualify-read-only log reports 15 passed, 955 deselected
+(14.31 seconds for the selected backend cases; 55.0 seconds for focused
+qualification). The three quarter-arc cases described above and four
+additional Coil quantity cases are therefore measured, not pending.
+
+| Additional witness | Observed acceptance |
+| --- | --- |
+| Quarter-arc circular Sweep | Original arc radius 30 and stable guide/section identities; independent section radius 2 to 3; analytic swept volume and bounds |
+| Quarter-arc solid Pipe | Original arc and diameter 4 to 6; analytic volume and interior centerline |
+| Quarter-arc hollow Pipe | Same arc and diameter edit plus wall 0.5 to 1; analytic annular volume and excluded centerline |
+| Custom section Coil, height + pitch | Independently editable height and pitch; derived fractional turns, analytic screw-sweep volume and axial reach |
+| Built-in circular Coil, height + pitch | Same independent quantity behavior; diameter 40, section size 2 |
+| Custom section Coil, height + turns | Independently editable height and fractional turns; derived pitch, analytic volume and axial reach |
+| Built-in circular Coil, height + turns | Same quantity behavior with built-in section |
+
+All seven cases retain the exact feature and applicable source identities
+and verify the saved/reopened model. These cases do not prove a public
+arc builder or arbitrary path connectivity. The quarter-circle guide in
+the direct test is fixed original geometry, not an independently edited
+radius. Keep that distinction in the public acceptance criteria.
+
+### Candidate quantity combinations
+
+For the proposed Coil family, require exactly two of three positive
+finite scalar quantities. Retain the authored pair rather than convert
+the derived quantity into another authored expression.
+
+| Authored pair | Derived geometric quantity | Example |
+| --- | --- | --- |
+| pitch, turns | height = pitch * turns | 8 mm and 3 turns gives 24 mm axial centerline reach |
+| height, pitch | turns = height / pitch | 24 mm and 10 mm gives 2.4 turns |
+| height, turns | pitch = height / turns | 24 mm and 2.5 turns gives 9.6 mm pitch |
+
+Turns and scale are dimensionless; pitch, height, outside diameter and
+wall are lengths. Fractional turns are legitimate, not an integer
+pattern count. In particular do not reuse the existing pattern count
+validation for Coil. Reject three simultaneous inputs, missing pairs,
+nonpositive and nonfinite initial values. Do not silently drop height
+when all three inputs are supplied. The independent expression pair
+must remain editable in the saved SolidCraft model.
+
+The direct custom-section pitch/turns case and all four height-based
+cases passed. Built-in circular pitch/turns public coverage is still a
+required witness if offered; do not treat all shape and quantity
+combinations as already verified. Additional built-in section kinds
+and independent handedness/travel reversal remain unqualified.
+
+For the measured 1 mm² custom radial-axial section at centroid radius
+10.5 mm, volume is 2*pi*turns*10.5 mm³; axial bounds are
+-0.5 to height+0.5. For the built-in circular section of radius 1
+at helix radius 20, the volume expectation is
+2*pi*turns*pi*20 mm³ and the axial bounds are -1 to height+1.
+Overall solid height must not be presented as the authored helix height.
+
+### Implementation dependency reconciliation
+
+The S184 public open three-point arc proposal needs a bounded correction
+to its authoring-time reference resolver because SketchIR only accepts
+such a chain with complete related dimensions. Use the existing
+finished OpenChainIR and final validated SketchIR; do not bypass that
+restriction just to author a curved guide. A public curved Sweep/Pipe
+case should consume a supported explicitly related guide after #1115,
+or obtain approval for a separate coordinate-driven arc contract.
+The direct fixed-arc witness alone does not authorize either change.
+
+No source implementation, runtime, new milestone or MAIN change is
+made by this design update. The 15 direct cases support a broader
+coherent Sweep/Pipe/Coil package for review, not a claim that those
+public methods are currently available.
