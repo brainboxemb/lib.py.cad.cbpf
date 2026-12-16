@@ -183,8 +183,7 @@ def test_adapter_signed_spacing_saved_edits(
             bodies = backend.measure()
             assert len(bodies) == len(stations)
             assert all(
-                body.closed and body.volume_mm3 == pytest.approx(240)
-                for body in bodies
+                body.closed and body.volume_mm3 == pytest.approx(240) for body in bodies
             )
             assert sorted(tuple(body.minimum) for body in bodies) == sorted(
                 (x - 5, y - 3, -2) for x, y in stations.values()
@@ -192,18 +191,19 @@ def test_adapter_signed_spacing_saved_edits(
             seed = next(body for body in bodies if body.name == original)
             assert seed.minimum == pytest.approx((-5, -3, -2))
             assert seed.maximum == pytest.approx((5, 3, 2))
-        assert native_query(backend, "timeline.inspect", {"feature": identity})[
-            "name"
-        ] == feature_name
+        assert (
+            native_query(backend, "timeline.inspect", {"feature": identity})["name"]
+            == feature_name
+        )
 
     with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
         original = "Plate" if applied else "Seed"
         assert original in executed.created_bodies
         identity = executed.created_features[-1]
-        feature_name = native_query(
-            backend, "timeline.inspect", {"feature": identity}
-        )["name"]
+        feature_name = native_query(backend, "timeline.inspect", {"feature": identity})[
+            "name"
+        ]
         (wire,) = [
             c.to_dict()["params"]
             for c in backend.last_commands

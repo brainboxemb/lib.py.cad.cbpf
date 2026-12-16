@@ -1542,7 +1542,9 @@ class BodyPatternIR(SourceOperationIR):
         pitch = (
             scalar_value(self.angle)
             if self.kind == "circular"
-            else scalar_value(self.spacing[0]) if self.spacing else 1
+            else scalar_value(self.spacing[0])
+            if self.spacing
+            else 1
         )
         reverse = physical_reversal(self.reversed[0], pitch)
         return (self.alignment[0], "start"), (reverse, False)
