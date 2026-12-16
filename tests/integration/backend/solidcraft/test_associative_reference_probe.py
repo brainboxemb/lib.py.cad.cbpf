@@ -163,9 +163,7 @@ def test_midplane_two_editable_construction_planes(
 
 
 @pytest.mark.parametrize("mode", ["midplane", "through_vertex", "face_offset"])
-def test_plane_from_editable_stock(
-    mode, native_case, native_session, native_query
-):
+def test_plane_from_editable_stock(mode, native_case, native_session, native_query):
     """Given: One stock with an exact planar face or top vertex as a source.
     When: Edit the stock height and independent offset, then reopen.
     Then: The construction plane and downstream cylinder follow the source.
