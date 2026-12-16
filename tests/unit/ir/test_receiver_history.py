@@ -19,9 +19,11 @@ from cbpf.ir.operations.history import (
     resolve_applied,
     resolve_operation_refs,
 )
+from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.primitives3d.plastic import BossIR, PlasticIR
+from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import (
     AlignmentIR,
     AttachmentIR,
@@ -510,3 +512,45 @@ def test_shared_operation_refs_respect_policy_and_body_boundary():
     with pytest.raises(ForgeError):
         resolve_operation_refs(copied, (1,), eligible=is_pattern_source)
     assert resolve_operation_refs(bevel, (0,), eligible=is_pattern_source)[0] is bevel
+
+
+@pytest.mark.parametrize("kind", ["primitive", "attachment", "alignment", "cut"])
+def test_move_authoring_preserves_existing_placement_boundary(kind):
+    """Given: A placed primitive or an ordered material history.
+    When: Author literal and symbolic displacements through both paths.
+    Then: Preserve placement or exact ordered source, as appropriate.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    child = ShapeIR(BoxIR(2, 2, 8))
+    if kind == "primitive":
+        owner = base
+    elif kind == "cut":
+        owner = ShapeIR(BooleanIR(base, child, "cut"))
+    else:
+        target_ref = Reference(base, "top")
+        child_ref = Reference(child, "bottom")
+        geometry = (
+            AttachmentIR(target_ref, child_ref)
+            if kind == "attachment"
+            else AlignmentIR(target_ref, child_ref)
+        )
+        owner = ShapeIR(geometry)
+    literal = owner.translated(3, -2, 4)
+    if kind == "cut":
+        assert isinstance(literal.geometry, BodyMoveIR)
+        assert literal.geometry.source is owner
+        assert literal.geometry == BodyMoveIR(owner, (3, -2, 4))
+        assert owner.translated(0, 0, 0) is owner
+    else:
+        assert literal.geometry is owner.geometry
+        assert literal.position == (3, -2, 4)
+        with pytest.raises(ForgeError, match="Expected a composite body"):
+            BodyMoveIR(owner, (3, -2, 4))
+    offset = ParameterIR("offset_mm", LiteralIR(-5), "mm")
+    symbolic = owner.translated(offset, 0, 0)
+    assert isinstance(symbolic.geometry, BodyMoveIR)
+    assert symbolic.geometry.source is owner
+    assert symbolic.geometry.offset[0] is offset
+    assert symbolic.geometry == BodyMoveIR(owner, (offset, 0, 0))
+    with pytest.raises(ForgeError, match="Expected nonzero offset|Expected a composite body"):
+        BodyMoveIR(owner, (0, 0, 0))
