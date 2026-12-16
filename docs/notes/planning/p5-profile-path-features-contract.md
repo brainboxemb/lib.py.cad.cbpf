@@ -181,3 +181,83 @@ Each successful solid case retains actual feature and source identities through 
 The first focused run 49784559892 stopped on formatting. Revision 0220d15e corrected formatting and used the supported document.inspect read-only operation for atomic refusal. No geometry assertion was removed.
 
 The initial public design can therefore focus on these measured modes with existing Sketch and ordered path ownership. Curved/closed paths, rails, arbitrary topology, component placement, handedness combinations and further material compositions retain explicit open verification requirements. No new generic feature hierarchy is justified by these witnesses.
+
+
+## 7. Concrete path ownership and initial public contract for review
+
+Use the existing completed Sketch as path owner, consistent with
+Shape.path_pattern(path=...). It already carries the exact sole open
+chain or closed contour and participates in the authoring registry.
+The current public Sketch.chain(...).line_to(...).finish() and
+Sketch.line(...) author the measured straight guide. The three-point
+arc extension is part of the related-sketch candidate #1115; do not
+invent another path builder for Sweep or Pipe.
+
+Proposed initial public spelling:
+
+```python
+# Design for review; the Sweep and Pipe calls are not implemented.
+from cbpf import Circle2D, Parameter, Plane, Sketch
+
+length_mm = Parameter("length_mm", 20)
+radius_mm = Parameter("radius_mm", 5)
+
+with Sketch("Section", plane=Plane.XY) as profile:
+    Circle2D(r=radius_mm)
+
+with Sketch("Guide", plane=Plane.XZ) as guide:
+    guide.line(start=(0, 0), end=(0, length_mm))
+
+body = profile.sweep(path=guide, name="Swept")
+# In an independent model, use the same path-owner contract:
+# tube = guide.pipe(diameter=10, wall=2, name="Tube")
+```
+
+The public XZ local vertical direction is +Z. The direct SolidCraft
+research used negative local Y on its named XZ plane because that
+engine plane has the opposite vertical axis. Current SketchTranslator
+already emits the explicit CBPF XZ basis. Reuse this translation;
+do not reverse or negate the user-authored path again in Sweep/Pipe.
+
+| Intent | Candidate first delivery | Existing owner and restriction |
+| --- | --- | --- |
+| Sweep profile | Completed Sketch, one supported closed selected material region | Existing sketch/region selection; exact profile identity |
+| Path for Sweep/Pipe | Completed standalone Sketch, one connected ordered open chain | Existing chain lifecycle; no generated or ambiguous boundary |
+| Sweep shape controls | Perpendicular default, independent end scale; twist if separately proven | Unitless scale and degree expression retained; no implicit guide sampling |
+| Pipe section | Explicit outside diameter and optional wall | Positive diameter; 0 < wall < radius; omitted wall is solid |
+| Coil custom section | Completed radial-axial Sketch, positive independent pitch/turns | Existing section ownership; fractional turns allowed as measured |
+| Material composition | New body plus explicit receiver cut/join only where proven | Existing material-result ledger; no all-touched default |
+
+The new paths are not necessarily equivalent to the closed unrounded
+contour accepted by BodyPatternIR. Reuse the current sketch executor
+and observed curve order; only share a path selection helper where
+the actual source eligibility and result contract agree. Keep the
+existing path-pattern boundary unchanged.
+
+One source path and one material section remain nonconsuming
+dependencies of Sweep/Pipe. Register the result with the exact source
+owners, as path_pattern already does, and do not leave a separate
+unconsumed sketch root. In a backend plan, bind the observed path
+sketch and ordered curve IDs once. If a guide is shared by more than
+one qualified consumer in the same model, use the existing
+owner-scoped sketch-binding mechanism and verify actual shared
+identity, rather than duplicate its coordinates or silently create
+multiple independent guides. No universal reference manager.
+
+The measured straight pipe and sweep cases and custom coil establish
+an initial implementation candidate. Research #1122 was extended at
+3083468c with three curved-path cases: circular Sweep, solid Pipe and
+hollow Pipe on an original quarter-circle arc of radius 30. The
+independent geometric expectation is the circular or annular section
+area times pi*30/2; the center of the hollow section must remain
+outside material. The actual feature must retain its guide sketch and
+curve IDs through independent section edits and reopening. These
+additional cases are pending qualification, not an accepted extension.
+
+Before implementation, select the exact public method signatures,
+supported orientation/scale/twist controls, section and path forms,
+and Coil quantity combinations. Do not infer the built-in Coil
+section modes, rail fitting, height-derived turns, reversed/clockwise
+combinations or arbitrary path edges from the existing eight cases.
+The aim is one coherent functional delivery with verified distinctions,
+not a sequence of one-argument milestones.
