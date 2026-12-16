@@ -1061,6 +1061,7 @@ def test_layer_dependencies() -> None:
         "shared/geometry/axis.py": {"enum", "cbpf.shared.geometry.vector"},
         "shared/geometry/direction.py": {"enum"},
         "ir/profile_selection.py": {
+            "cbpf.ir.pattern_quantities",
             "math",
             "dataclasses",
             "cbpf.ir.scalar",
@@ -1521,7 +1522,6 @@ def test_layer_dependencies() -> None:
         "ir/shape.py": {
             "cbpf.ir.pattern_quantities",
             "cbpf.shared.geometry.scale_pivot",
-            "cbpf.ir.sketch_pattern",
             "cbpf.ir.construction_plane",
             "cbpf.ir.operations.history",
             "cbpf.ir.primitives3d.plastic",

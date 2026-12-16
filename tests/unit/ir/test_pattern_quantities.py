@@ -13,6 +13,7 @@ from cbpf.ir import (
     SketchIR,
 )
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import BinaryIR, LiteralIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
@@ -140,6 +141,38 @@ def test_symbolic_quantities_preserve_units_and_identity(domain):
         "count_count": ("", 3),
         "pitch_cm": ("cm", 15),
     }
+
+
+
+@pytest.mark.parametrize("pitch2, seed", [(None, (3, 2)), (8, (3, 0))])
+def test_signed_sketch_seed_is_not_an_omission_but_can_be_selected(pitch2, seed):
+    """Given: A mixed or inherited signed grid and its physical original.
+    When: Omit or select the original through the existing neutral operations.
+    Then: Reject omission and allow profile selection of the same original.
+    """
+    def row(suppress=()):
+        return RectangularPatternIR(
+            PatternSourceIR(0),
+            4,
+            -12,
+            3,
+            pitch2,
+            (1, 0),
+            None,
+            "start",
+            "start",
+            False,
+            False,
+            suppress=suppress,
+        )
+
+    with pytest.raises(ForgeError, match="original seed") as caught:
+        row((seed,))
+    assert caught.value.code == "INVALID_SKETCH_PATTERN"
+    assert caught.value.phase == "model_definition"
+    sketch = SketchIR("Grid", Plane.XY, (Circle2DIR(4),), (row(),))
+    selection = PatternProfileSelectionIR(0, (seed,))
+    assert selection.selected_indices(sketch) == (seed,)
 
 
 def _row(domain, count, spacing, *, count2=None):

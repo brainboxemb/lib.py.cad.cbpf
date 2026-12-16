@@ -45,7 +45,13 @@ from cbpf.ir.operations.history import (
     restricted_origin,
 )
 from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
-from cbpf.ir.pattern_quantities import linear_pitch, pattern_counts, pattern_scalar
+from cbpf.ir.pattern_quantities import (
+    grid_origin_index,
+    linear_pitch,
+    pattern_counts,
+    pattern_scalar,
+    validate_grid_indices,
+)
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.primitives3d.hole import (
@@ -75,7 +81,6 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
 )
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
-from cbpf.ir.sketch_pattern import grid_origin_index, validate_grid_indices
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
@@ -1540,10 +1545,7 @@ class BodyPatternIR(SourceOperationIR):
         shape = (int(counts[0]), int(counts[1]) if len(counts) == 2 else 1)
         indices = self.suppression_grid()
         alignment, reversed_axes = self.suppression_axes()
-        try:
-            validate_grid_indices(indices, shape)
-        except ForgeError as error:
-            raise self._invalid_suppression(str(error)) from error
+        validate_grid_indices(indices, shape, code="INVALID_SHAPE_PATTERN")
         original = tuple(
             grid_origin_index(n, align, reverse)
             for n, align, reverse in zip(shape, alignment, reversed_axes, strict=True)

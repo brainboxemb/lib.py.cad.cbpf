@@ -3,9 +3,10 @@
 import math
 from dataclasses import dataclass
 
+from cbpf.ir.pattern_quantities import validate_grid_indices
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch import Circle2DIR, SketchIR
-from cbpf.ir.sketch_pattern import RectangularPatternIR, validate_grid_indices
+from cbpf.ir.sketch_pattern import RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -60,7 +61,7 @@ class PatternProfileSelectionIR:
             int(scalar_value(operation.count)),
             int(scalar_value(operation.count2)),
         )
-        validate_grid_indices(self.indices, shape)
+        validate_grid_indices(self.indices, shape, code="INVALID_SKETCH_PATTERN")
         if not self.indices:
             raise _invalid("Expected nonempty grid selection.")
         active = {(i, j) for i in range(shape[0]) for j in range(shape[1])} - set(

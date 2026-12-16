@@ -102,3 +102,34 @@ def linear_pitch(
         return value
     instances = scalar_value(count)
     return 0 if instances == 1 else value / (instances - 1)
+
+
+def validate_grid_indices(
+    indices: tuple[tuple[int, int], ...], shape: tuple[int, int], *, code: str
+) -> None:
+    """Validate initial zero-based indices, independent of source identity."""
+    for index in indices:
+        if (
+            not isinstance(index, tuple)
+            or len(index) != 2
+            or any(type(value) is not int for value in index)
+            or not 0 <= index[0] < shape[0]
+            or not 0 <= index[1] < shape[1]
+        ):
+            raise ForgeError(
+                code, "Expected an in-range zero-based grid index.", "model_definition"
+            )
+    if len(set(indices)) != len(indices):
+        raise ForgeError(code, "Repeated grid index.", "model_definition")
+
+
+def grid_origin_index(
+    count: int, alignment: str, reversed: bool, *, pitch: float = 1
+) -> int:
+    """Locate the original in ascending physical grid-index order.
+
+    The initial pitch sign affects physical ordering, not the authored
+    reversal or the symbolic command fields.
+    """
+    index = {"start": 0, "center": (count - 1) // 2, "end": count - 1}[alignment]
+    return count - 1 - index if reversed != (pitch < 0) else index

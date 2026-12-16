@@ -5,10 +5,12 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.pattern_quantities import (
+    grid_origin_index,
     linear_pitch,
     pattern_count,
     pattern_counts,
     pattern_scalar,
+    validate_grid_indices,
 )
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
@@ -77,9 +79,16 @@ class RectangularPatternIR:
             or self.auto_suppress
         ):
             raise _invalid("Extent requires a linear row without suppression.")
-        linear_pitch(count, self.spacing, self.extent, code="INVALID_SKETCH_PATTERN")
-        if self.spacing2 is not None:
-            pattern_scalar(self.spacing2, code="INVALID_SKETCH_PATTERN", signed=True)
+        pitch = linear_pitch(
+            count, self.spacing, self.extent, code="INVALID_SKETCH_PATTERN"
+        )
+        pitch2 = (
+            pitch
+            if self.spacing2 is None
+            else pattern_scalar(
+                self.spacing2, code="INVALID_SKETCH_PATTERN", signed=True
+            )
+        )
         _direction(self.direction)
         if self.direction2 is not None:
             _direction(self.direction2)
@@ -89,16 +98,20 @@ class RectangularPatternIR:
                 raise _invalid("Pattern directions must not be parallel.")
         _alignment(self.alignment, self.reversed)
         _alignment(self.alignment2, self.reversed2)
-        validate_grid_indices(self.suppress, (count, count2))
-        if self.suppress and self.source.pattern:
-            raise _invalid("Suppression needs one original circle source.")
-        if (
-            self.suppress
-            and self.alignment == self.alignment2 == "center"
-            and count % 2 == count2 % 2 == 1
-            and (count // 2, count2 // 2) in self.suppress
-        ):
-            raise _invalid("The original seed cannot be suppressed.")
+        validate_grid_indices(
+            self.suppress, (count, count2), code="INVALID_SKETCH_PATTERN"
+        )
+        if self.suppress:
+            if self.source.pattern:
+                raise _invalid("Suppression needs one original circle source.")
+            original = (
+                grid_origin_index(count, self.alignment, self.reversed, pitch=pitch),
+                grid_origin_index(
+                    count2, self.alignment2, self.reversed2, pitch=pitch2
+                ),
+            )
+            if original in self.suppress:
+                raise _invalid("The original seed cannot be suppressed.")
 
     def to_dict(self) -> dict[str, object]:
         """Retain native-independent grid intent."""
@@ -188,29 +201,6 @@ class SketchMirrorIR:
 
 
 SketchOperationIR = RectangularPatternIR | CircularPatternIR | SketchMirrorIR
-
-
-def validate_grid_indices(
-    indices: tuple[tuple[int, int], ...], shape: tuple[int, int]
-) -> None:
-    """Validate initial zero-based indices without observing native identity."""
-    for index in indices:
-        if (
-            not isinstance(index, tuple)
-            or len(index) != 2
-            or any(type(value) is not int for value in index)
-            or not 0 <= index[0] < shape[0]
-            or not 0 <= index[1] < shape[1]
-        ):
-            raise _invalid("Expected an in-range zero-based grid index.")
-    if len(set(indices)) != len(indices):
-        raise _invalid("Repeated grid index.")
-
-
-def grid_origin_index(count: int, alignment: str, reversed: bool) -> int:
-    """Locate the original in ascending physical grid-index order."""
-    index = {"start": 0, "center": (count - 1) // 2, "end": count - 1}[alignment]
-    return count - 1 - index if reversed else index
 
 
 def _finite(value: object) -> bool:
