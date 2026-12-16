@@ -49,3 +49,9 @@ verifications:
     method: "Observe selected boundary identities across grid growth and deletion of a selected curve."
     criteria:
       - "Initial selected IDs match independently observed positions and remain fixed during growth; deleting one selected curve produces an explicit parameter-change or feature error rather than silent reselection."
+  - id: VER-PROFSEL-SIGNED-REPLAY
+    verifies: [SPEC-PROFSEL-GRID, SPEC-PROFSEL-EDIT, BKS-SC-PROFSEL-GRID]
+    owner: integration.backend.solidcraft
+    method: Select the original and a generated disk on a signed row or grid, then save, reopen and edit pitch signs.
+    criteria:
+      - The exact initially selected curve IDs, independent cut centers, closed plate volume and bounds agree after every saved edit.
