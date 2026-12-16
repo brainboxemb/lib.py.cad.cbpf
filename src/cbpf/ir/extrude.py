@@ -33,12 +33,14 @@ class ToObjectIR:
     offset: ScalarValue = 0
 
     def __post_init__(self) -> None:
+        """Validate the reference and independently authored offset."""
         if not isinstance(self.reference, (Plane, ConstructionPlaneIR)):
             raise _invalid()
         if not _finite_scalar(self.offset):
             raise _invalid()
 
     def to_dict(self) -> dict[str, object]:
+        """Serialize the reference without reducing it to a distance."""
         return {
             "type": "to_object",
             "reference": (

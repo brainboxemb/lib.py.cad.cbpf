@@ -18,7 +18,7 @@ class ToObject:
     reference: Plane | ConstructionPlane
     offset: Scalar = 0
 
-    def to_ir(self) -> ToObjectIR:
+    def _to_ir(self) -> ToObjectIR:
         """Retain the selected plane and independently authored offset."""
         return ToObjectIR(reference_plane(self.reference), dimension_value(self.offset))
 
@@ -56,5 +56,5 @@ def _side(value: ExtentSide) -> ExtentSideIR:
     if value is None:
         return None
     if isinstance(value, ToObject):
-        return value.to_ir()
+        return value._to_ir()
     return dimension_value(value)

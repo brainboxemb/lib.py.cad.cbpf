@@ -43,7 +43,7 @@ def _verify_cylinder(backend, query, feature, lower, upper):
 @pytest.mark.parametrize("initial", [(0, 10), (4, 0), (4, 10)])
 def test_finite_side_edits(initial, native_case, native_session, native_query):
     """Independent finite sides, including zero-initial sides, survive saved edits."""
-    output, command = native_case(f"finite_sides_{initial}")
+    output, command = native_case(f"finite_sides_{initial[0]}_{initial[1]}")
     path = output / "model.sc"
     query = native_query
     back, front = initial
