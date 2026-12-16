@@ -7,7 +7,7 @@ type: "docs"
 
 Step: **step0180**
 
-Source revision: `30c25f2f85e967483903d9564f75a2e85afe4b3c`
+Source revision: `588815c1124291a36c5565bcba1ba570a7e0d726`
 
 Qualification: **passed**
 
