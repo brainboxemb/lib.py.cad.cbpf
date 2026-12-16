@@ -315,3 +315,80 @@ def test_reference_join_keeps_stop_independent(
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             check(backend, height)
+
+
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-EXACT-RECEIVER-EXTENT-MODES"
+)
+@pytest.mark.parametrize("mode", ["outward_open", "mixed_reference", "next", "to_plane"])
+def test_exact_receiver_additional_modes(
+    mode, native_case, native_session, native_query
+):
+    """Given: A supported top face and two independent axial witness slabs.
+    When: Apply outward-open, mixed-reference, To Next or plane-limited cuts.
+    Then: Only the exact receiver changes, with independently editable depth.
+    """
+    output, command = native_case(f"receiver_extent_{mode}")
+    path = output / "model.sc"
+    query = native_query
+    height = _parameter("height_mm", 40)
+    depth = _parameter("depth_mm", 5)
+    stock = ShapeIR(BoxIR(40, 40, height), name="Stock")
+    above = ShapeIR(BoxIR(20, 20, 2), position=(0, 0, 81), name="Above")
+    below = ShapeIR(BoxIR(20, 20, 2), position=(0, 0, -81), name="Below")
+    source = _profile("Bore", Face(stock, Faces.TOP))
+    stop = ConstructionPlaneIR(
+        Plane.XY,
+        origin=(0, 0, add_scalar(scale_scalar(height, 0.5), scale_scalar(depth, -1))),
+    )
+    if mode == "outward_open":
+        intent = ExtrudeIR(source, (scale_scalar(depth, -1), None))
+    elif mode == "mixed_reference":
+        intent = ExtrudeIR(source, (ToObjectIR(stop), None))
+    elif mode == "next":
+        intent = ExtrudeIR(source, None, Direction.NEGATIVE, to_next=True)
+    else:
+        intent = ExtrudeIR(source, (ToObjectIR(stop), 0))
+    result = ShapeIR(BooleanIR(stock, ShapeIR(intent), "cut"))
+
+    def check(backend, height_value, depth_value):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Stock", "Above", "Below"}
+        body = bodies["Stock"]
+        assert body.closed
+        cut_depth = height_value if mode == "next" else depth_value
+        assert body.volume_mm3 == pytest.approx(
+            1600 * height_value - 25 * math.pi * cut_depth
+        )
+        assert body.minimum == pytest.approx((-20, -20, -height_value / 2))
+        assert body.maximum == pytest.approx((20, 20, height_value / 2))
+        for name, lower, upper in (("Above", 80, 82), ("Below", -82, -80)):
+            witness = bodies[name]
+            assert witness.closed
+            assert witness.minimum == pytest.approx((-10, -10, lower))
+            assert witness.maximum == pytest.approx((10, 10, upper))
+            assert witness.volume_mm3 == pytest.approx(800)
+        assert query(backend, "timeline.inspect", {"feature": feature})["id"] == feature
+
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(ModelIR((above, below, result)))
+        feature = executed.created_features[-1]
+        check(backend, 40, 5)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        height_value, depth_value = 40, 5
+        check(backend, height_value, depth_value)
+        edits = [("height_mm", 50), ("height_mm", 30), ("height_mm", 40)]
+        if mode != "next":
+            edits[1:1] = [("depth_mm", 8), ("depth_mm", 3)]
+        for key, value in edits:
+            _edit(backend, query, key, value)
+            if key == "height_mm":
+                height_value = value
+            else:
+                depth_value = value
+            check(backend, height_value, depth_value)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, height_value, depth_value)
