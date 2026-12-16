@@ -161,3 +161,23 @@ Do not claim all rail, arbitrary 3D path, edge selection, multi-profile,
 cross-component or aggregate material combinations from the initial
 witnesses. Keep their exact remaining contracts visible and avoid
 reopening R1–R5. No runtime, production SCPF or MAIN change.
+
+
+## Direct operation replay evidence (16 December 2026)
+
+Research #1122, revision 0220d15e, [run 49784737504](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49784737504), passed **8/8** focused direct-command cases. This establishes concrete initial owner-local scope, not public CBPF acceptance.
+
+| Operation | Measured independent edits and acceptance |
+| --- | --- |
+| Circular Sweep | Dimensioned straight path length and independent profile radius; retained sketch and curve IDs; cylinder volume and bounds |
+| Scaled rectangular Sweep | Path length and end scale (2 and 0.5); analytic volume A L (1+s+s²)/3 and maximum section bounds |
+| Solid Pipe | Editable straight path and diameter; closed material and classification of an interior center point |
+| Hollow Pipe | Independent length, outer diameter and wall; annular volume and open bore confirmed by center-point classification |
+| Custom-section Coil | Independent pitch and fractional turns, fixed original section identity; screw-sweep volume and axial reach |
+| Invalid Pipe wall | Zero, equal to radius, and greater than radius all refused atomically; timeline, bodies, parameters and original path unchanged |
+
+Each successful solid case retains actual feature and source identities through cold reopening after parameter edits. The path is an original constrained sketch line, not sampled coordinates. The Sweep and Pipe definition both retain the exact path sketch and ordered curve list. The Coil custom profile is a radial-axial section; the measured volume is 2π n A r_centroid, not circumference multiplied by a guessed section along the helix. The pinned schema and actual implementation distinguish Sweep's cross-sketch curve entries from Pipe's one-sketch path contract; do not broaden Pipe based on Sweep evidence.
+
+The first focused run 49784559892 stopped on formatting. Revision 0220d15e corrected formatting and used the supported document.inspect read-only operation for atomic refusal. No geometry assertion was removed.
+
+The initial public design can therefore focus on these measured modes with existing Sketch and ordered path ownership. Curved/closed paths, rails, arbitrary topology, component placement, handedness combinations and further material compositions retain explicit open verification requirements. No new generic feature hierarchy is justified by these witnesses.
