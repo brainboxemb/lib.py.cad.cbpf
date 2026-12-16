@@ -141,6 +141,7 @@ def test_face_hole_receiver_identity():
     with pytest.raises(ForgeError):
         Box(60, 40, 10) + hole
 
+
 @pytest.mark.parametrize(
     ("constructor", "options"),
     [
@@ -158,9 +159,7 @@ def test_drill_point_contract(constructor, options):
     """
     angle = Parameter("tip_deg", 118)
     plate = Box(40, 40, 40, name="Plate")
-    drilled = plate + constructor(**options, depth=12, tip_angle_deg=angle).at(
-        0, 0, 20
-    )
+    drilled = plate + constructor(**options, depth=12, tip_angle_deg=angle).at(0, 0, 20)
     model = ModelIR((drilled.to_ir(),))
     assert model.parameters[0].name == "tip_deg"
     assert model.parameters[0].unit == "deg"

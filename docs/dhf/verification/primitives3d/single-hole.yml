@@ -150,3 +150,9 @@ verifications:
     method: Drill four blind hole types using absolute and face-relative placement, then edit diameter, depth and angle and reopen.
     criteria:
       - Analytic cylinder, recess and cone removal agree, including a flat 180-degree tip. Exact target and independent witness retain their identities and bounds.
+  - id: VER-DRILL-POINT-PATTERN
+    verifies: [SPEC-DRILL-POINT, BKS-SC-DRILL-PATTERN]
+    owner: integration.forge
+    method: Repeat a pointed face-attached hole in a linear pattern and edit its saved angle.
+    criteria:
+      - Three exact hole axes and independent conical and cylindrical volume agree before and after the edit, flat transition and reopen.

@@ -185,7 +185,9 @@ class HoleIR(SourceOperationIR):
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None = None
     face: Face | None = None
     authored_source: object | None = field(default=None, compare=False, repr=False)
-    tip_angle_deg: ScalarValue | None = field(default=None, metadata={"unit_role": "deg"})
+    tip_angle_deg: ScalarValue | None = field(
+        default=None, metadata={"unit_role": "deg"}
+    )
 
     def lineage(self) -> Lineage:
         """Preserve the applied native operand's exact authored identity."""
