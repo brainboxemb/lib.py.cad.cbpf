@@ -151,6 +151,8 @@ Current design reconciliation is in the
 [linear distance continuation review](planning/p4-linear-distance-continuation-s180.md).
 S181 is accepted and archived; see the [S181 review](../dhf/history/reviews/step0181-linear-distance-modes.md). The maintainer's continuation of the presented design on 2026-12-16 authorizes the bounded two-direction distance contract in [the rectangular design](planning/p4-two-direction-distance-contract.md). Allocate S182 to this extension; retain the distinct measured Sketch construction and applied omission semantics. No extrusion, occurrence, runtime or MAIN expansion.
 
+S182 is accepted and archived. Permanent primary qualification 49772872640 passed all five gates; accepted DEV 8794bff5 and snapshot 4408399e have no changed files. See the [S182 completion review](../dhf/history/reviews/step0182-rectangular-distance-modes.md) for functional examples, measured behavior, exact acceptance evidence and execution interruptions. The next design candidates are extrusion extents (#1114) and public sketch relations (#1115), prepared independently without allocating additional milestones.
+
 ## Accepted milestone history — numbered sequence (maintainer direction 2026-12-14)
 
 The maintainer approved the numbered milestone sequence at 12:53 UTC.
@@ -182,7 +184,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S179 | Shared pattern quantities | Accepted; permanent 49741309881 and exact archive 929b8be7 verified |
 | S180 | Shared Move, datum and applied feature rules | Accepted; permanent 49745636036 and exact archive 394bbe8a verified |
 | S181 | P4 — Remaining one-direction distance modes | Accepted; permanent 49760495303 and exact archive bcbf6ba3 verified |
-| S182 | P4 — Independent rectangular distance modes | Candidate #1113; focused 49769278839 passed; full qualification pending |
+| S182 | P4 — Independent rectangular distance modes | Accepted; permanent 49772872640 and exact archive 4408399e verified; [completion review](../dhf/history/reviews/step0182-rectangular-distance-modes.md) |
 | Later | P4 — Independent extrusion extents | Separate functional contract review |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
