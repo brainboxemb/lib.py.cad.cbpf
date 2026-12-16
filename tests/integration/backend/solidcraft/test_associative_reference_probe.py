@@ -452,3 +452,89 @@ def test_axis_point_degenerate_refusal(native_case, native_session, native_query
         assert after["bodies"] == before["bodies"]
         assert after["params"] == before["params"]
         assert backend.measure() == ()
+
+
+@pytest.mark.parametrize("selection", ["Lower", "Upper"])
+def test_named_face_midplane_disambiguates_shared_point(
+    selection, native_case, native_session, native_query
+):
+    """Given: Two distinct named faces initially meeting at the same point.
+    When: Construct a midplane using the saved face reference and edit both.
+    Then: The receiving solid follows the intended face, not the nearest pick.
+    """
+    output, command = native_case(f"named_face_midplane_{selection}")
+    path = output / "model.sc"
+    query = native_query
+
+    def check(backend, lower_height, upper_z):
+        definition = _definition(backend, query, plane, "Mid")
+        assert definition["plane"]["b"]["name"] == face_name
+        height = lower_height if selection == "Lower" else upper_z
+        bodies = _check_consumer(
+            backend, query, sketch, feature, (0, 0, 1), [(0, 0, height / 2)]
+        )
+        assert set(bodies) == {"Lower", "Upper", "Extrusion"}
+        assert bodies["Lower"].volume_mm3 == pytest.approx(400 * lower_height)
+        assert bodies["Upper"].volume_mm3 == pytest.approx(800)
+        assert bodies["Lower"].maximum[2] == pytest.approx(lower_height)
+        assert bodies["Upper"].minimum[2] == pytest.approx(upper_z)
+
+    with native_session(output, command, role="build") as backend:
+        _parameter(backend, query, "lower_mm", 20)
+        _parameter(backend, query, "upper_mm", 20)
+        for name, height, corner in (
+            ("Lower", "lower_mm", [100, 0, 0]),
+            ("Upper", 2, [100, 0, "upper_mm"]),
+        ):
+            _feature(
+                backend,
+                query,
+                "solid.box",
+                length=20,
+                width=20,
+                height=height,
+                corner=corner,
+                body_name=name,
+            )
+        faces = {}
+        for name, normal in (("Lower", 1), ("Upper", -1)):
+            (face,) = [
+                item
+                for item in query(backend, "model.faces", {"body": name})["faces"]
+                if item.get("plane_normal") == [0, 0, normal]
+            ]
+            assert face["exact"] and face["name"]
+            picked = query(
+                backend,
+                "inspect.classify_points",
+                {"body": name, "points": [[110, 10, 20]]},
+            )["results"][0]
+            assert picked["class"] == "on" and picked["face"] == face["name"]
+            faces[name] = face["name"]
+        assert faces["Lower"] != faces["Upper"]
+        face_name = faces[selection]
+        plane = _feature(
+            backend,
+            query,
+            "construct.plane.midplane",
+            a="XY",
+            b={"type": "face", "at": [110, 10, 20], "name": face_name},
+            name="Mid",
+        )
+        sketch, feature = _circle_body(backend, query, plane)
+        check(backend, 20, 20)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 20, 20)
+        for key, value, low, high in (
+            ("lower_mm", 30, 30, 20),
+            ("upper_mm", 40, 30, 40),
+            ("lower_mm", 20, 20, 40),
+            ("upper_mm", 20, 20, 20),
+        ):
+            _edit(backend, query, key, value)
+            check(backend, low, high)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, low, high)
