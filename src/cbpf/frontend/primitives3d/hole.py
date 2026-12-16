@@ -18,6 +18,7 @@ from cbpf.ir.primitives3d.hole import (
     Depth,
     HoleIR,
     HoleThreadIR,
+    validate_tip_angle,
 )
 from cbpf.ir.scalar import add_scalar, scalar_value, scale_scalar
 from cbpf.ir.shape import Face, Reference, ShapeIR
@@ -35,6 +36,7 @@ class Hole:
     depth: ScalarValue | Depth
     direction: XYZ | None
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None
+    tip_angle_deg: ScalarValue | None
 
     def __init__(
         self,
@@ -43,6 +45,7 @@ class Hole:
         r: Scalar | None = None,
         depth: Scalar | None = None,
         through_all: bool | None = None,
+        tip_angle_deg: Scalar | None = None,
         direction: Axis | Vector | None = None,
     ) -> None:
         """Create a through-all or blind hole.
@@ -50,11 +53,20 @@ class Hole:
         Args:
             d: Positive diameter in mm; alternative to r.
             r: Positive radius in mm; alternative to d.
-            depth: Positive blind drill depth in mm.
+            depth: Positive blind depth to the cylindrical shoulder in mm.
+            tip_angle_deg: Optional included drill point angle for a blind hole.
             through_all: True for through-all; omit both extent arguments for through-all.
             direction: Optional drilling direction; otherwise resolve at execution.
         """
-        _initialize(self, round_dimension(r, d), depth, through_all, direction, None)
+        _initialize(
+            self,
+            round_dimension(r, d),
+            depth,
+            through_all,
+            direction,
+            None,
+            tip_angle_deg,
+        )
 
     def at(self, x: Scalar, y: Scalar, z: Scalar) -> PlacedHole:
         """Set the actual entry point in owner coordinates.
@@ -139,6 +151,7 @@ class CounterboreHole(Hole):
         counterbore_depth: Scalar,
         depth: Scalar | None = None,
         through_all: bool | None = None,
+        tip_angle_deg: Scalar | None = None,
         direction: Axis | Vector | None = None,
     ) -> None:
         """Create a counterbored hole with independent drill and recess depths."""
@@ -152,6 +165,7 @@ class CounterboreHole(Hole):
                 round_dimension(counterbore_r, counterbore_d),
                 dimension_value(counterbore_depth),
             ),
+            tip_angle_deg,
         )
 
 
@@ -169,6 +183,7 @@ class CountersinkHole(Hole):
         countersink_angle: Scalar = 90,
         depth: Scalar | None = None,
         through_all: bool | None = None,
+        tip_angle_deg: Scalar | None = None,
         direction: Axis | Vector | None = None,
     ) -> None:
         """Create a countersunk hole; the angle is included degrees."""
@@ -182,6 +197,7 @@ class CountersinkHole(Hole):
                 round_dimension(countersink_r, countersink_d),
                 dimension_value(countersink_angle),
             ),
+            tip_angle_deg,
         )
 
 
@@ -197,6 +213,7 @@ class ThreadedHole(Hole):
         r: Scalar | None = None,
         depth: Scalar | None = None,
         through_all: bool | None = None,
+        tip_angle_deg: Scalar | None = None,
         direction: Axis | Vector | None = None,
         hand: Literal["right", "left"] = "right",
         thread_depth: Scalar | None = None,
@@ -219,6 +236,7 @@ class ThreadedHole(Hole):
                 if isinstance(ease_out, str) or ease_out is None
                 else dimension_value(ease_out),
             ),
+            tip_angle_deg,
         )
 
 
@@ -321,6 +339,7 @@ class PlacedHole:
             self.hole.options,
             self.face,
             self._identity,
+            tip_angle_deg=self.hole.tip_angle_deg,
         )
 
     def _accepts_relation(self, relation: Relation) -> bool:
@@ -436,6 +455,7 @@ def _initialize(
     through_all: bool | None,
     direction: Axis | Vector | None,
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None,
+    tip_angle_deg: Scalar | None,
 ) -> None:
     if d is None and not isinstance(options, HoleThreadIR):
         raise ForgeError(
@@ -470,3 +490,11 @@ def _initialize(
         hole, "direction", None if direction is None else direction.unit_vector()
     )
     object.__setattr__(hole, "options", options)
+    object.__setattr__(
+        hole,
+        "tip_angle_deg",
+        validate_tip_angle(
+            None if tip_angle_deg is None else dimension_value(tip_angle_deg),
+            hole.depth,
+        ),
+    )
