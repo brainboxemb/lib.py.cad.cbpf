@@ -26,7 +26,13 @@ exact accepted evidence references, remaining gaps and the source-level
 signed-spacing counterexample. The subsequent [audit #1106](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1106)
 completed initial review of the 377 candidate commands and identified
 the existing consistency corrections; [research #1107](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1107)
-retains the independent measured counterexamples. This is not a claim
+retains the independent measured counterexamples. Preserve the detailed
+[audit revision](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/71216210cf6db52f4c117e7ad00c58a73ecfb252/docs/notes/research)
+and the executed research revisions `32af0ce5399ba1179528819e5e01f48f4f78b44a`
+(run 49643257105) and `127d4d1f3d7e77bf95c0692f8d19b8f07aaf86fd`
+(run 49735906766). Retain failed evidence; do not integrate the research
+branch's deliberately failing tests. The 0.65.0 delta is parked as research,
+not an implementation or qualification baseline. This is not a claim
 of complete upstream feature coverage.
 
 The maintainer clarified that the inventory phase is complete. Execute
