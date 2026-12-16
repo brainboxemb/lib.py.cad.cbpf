@@ -136,6 +136,7 @@ def emit_pattern(
         "reversed": geometry.reversed[0],
     }
     if geometry.kind == "path":
+        assert geometry.counts[0] is not None and geometry.spacing[0] is not None
         params = {
             "count": native_scalar(geometry.counts[0], ""),
             "spacing": native_scalar(geometry.spacing[0]),
@@ -143,6 +144,7 @@ def emit_pattern(
         }
         kind = "path"
     elif geometry.kind == "circular":
+        assert geometry.counts[0] is not None
         params.update(
             count=native_scalar(geometry.counts[0], ""),
             angle=native_scalar(geometry.angle, "deg"),
@@ -152,8 +154,12 @@ def emit_pattern(
     else:
         params.update(
             rectangular_row_fields(
-                native_scalar(geometry.counts[0], "") if geometry.counts else None,
-                native_scalar(geometry.spacing[0]) if geometry.spacing else None,
+                native_scalar(geometry.counts[0], "")
+                if geometry.counts and geometry.counts[0] is not None
+                else None,
+                native_scalar(geometry.spacing[0])
+                if geometry.spacing and geometry.spacing[0] is not None
+                else None,
                 native_scalar(geometry.extent) if geometry.extent is not None else None,
                 spacing_list=(
                     tuple(native_scalar(gap) for gap in geometry.spacing_list)
@@ -168,8 +174,24 @@ def emit_pattern(
         if geometry.kind == "rectangular":
             assert geometry.direction2 is not None
             params.update(
-                count2=native_scalar(geometry.counts[1], ""),
-                spacing2=native_scalar(geometry.spacing[1]),
+                rectangular_row_fields(
+                    native_scalar(geometry.counts[1], "")
+                    if geometry.counts[1] is not None
+                    else None,
+                    native_scalar(geometry.spacing[1])
+                    if geometry.spacing[1] is not None
+                    else None,
+                    native_scalar(geometry.extent2) if geometry.extent2 is not None else None,
+                    spacing_list=(
+                        tuple(native_scalar(gap) for gap in geometry.spacing_list2)
+                        if geometry.spacing_list2 is not None
+                        else None
+                    ),
+                    copy_at_end=geometry.copy_at_end2,
+                    axis=2,
+                )
+            )
+            params.update(
                 dir2=list(geometry.direction2),
                 alignment2=native_alignment(geometry.alignment[1]),
                 reversed2=geometry.reversed[1],

@@ -14,9 +14,10 @@ class GridBinding:
     shape: tuple[int, int]
     direction: tuple[float, float]
     direction2: tuple[float, float] | None
-    pitch: tuple[float | None, float]
+    pitch: tuple[float | None, float | None]
     suppress: tuple[tuple[int, int], ...] = ()
     offsets: tuple[float, ...] | None = None
+    offsets2: tuple[float, ...] | None = None
 
     def resolve(
         self, source: str, instances: tuple[str, ...], observed: dict[str, Any]
@@ -54,8 +55,11 @@ class GridBinding:
                 if self.offsets is not None
                 else _grid_coordinate(offset, self.pitch[0], self.shape[0])
             )
-            v = _grid_coordinate(
-                (ax * dy - ay * dx) / det, self.pitch[1], self.shape[1]
+            offset2 = (ax * dy - ay * dx) / det
+            v = (
+                _station_coordinate(offset2, self.offsets2)
+                if self.offsets2 is not None
+                else _grid_coordinate(offset2, self.pitch[1], self.shape[1])
             )
             i, j = round(u), round(v)
             if (

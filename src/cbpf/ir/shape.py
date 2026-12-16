@@ -1251,8 +1251,8 @@ class BodyPatternIR(SourceOperationIR):
 
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
-    counts: tuple[ScalarValue, ...] = field(metadata={"unit_role": ""})
-    spacing: tuple[ScalarValue, ...]
+    counts: tuple[ScalarValue | None, ...] = field(metadata={"unit_role": ""})
+    spacing: tuple[ScalarValue | None, ...]
     direction: XYZ
     direction2: XYZ | None = None
     angle: ScalarValue = field(default=360, metadata={"unit_role": "deg"})
@@ -1268,22 +1268,34 @@ class BodyPatternIR(SourceOperationIR):
     spacing_list: tuple[ScalarValue, ...] | None = None
     copy_at_end: bool = False
 
+    extent2: ScalarValue | None = None
+    spacing_list2: tuple[ScalarValue, ...] | None = None
+    copy_at_end2: bool = False
+
+    def initial_row(self, axis: int) -> tuple[tuple[float, ...], float | None]:
+        """Evaluate one authored linear direction without freezing expressions."""
+        return linear_row(
+            self.counts[axis] if len(self.counts) > axis else None,
+            self.spacing[axis] if len(self.spacing) > axis else None,
+            self.extent if axis == 0 else self.extent2,
+            self.spacing_list if axis == 0 else self.spacing_list2,
+            self.copy_at_end if axis == 0 else self.copy_at_end2,
+            self.alignment[axis],
+            self.reversed[axis],
+            code="INVALID_SHAPE_PATTERN",
+        )
+
     @property
     def initial_counts(self) -> tuple[int, ...]:
         """Evaluate initial quantity without changing authored expressions."""
-        if self.kind == "linear":
-            stations, _ = linear_row(
-                self.counts[0] if self.counts else None,
-                self.spacing[0] if self.spacing else None,
-                self.extent,
-                self.spacing_list,
-                self.copy_at_end,
-                self.alignment[0],
-                self.reversed[0],
-                code="INVALID_SHAPE_PATTERN",
+        if self.kind in ("linear", "rectangular"):
+            counts = tuple(
+                len(self.initial_row(axis)[0]) for axis in range(len(self.alignment))
             )
-            return (len(stations),)
-        return tuple(int(scalar_value(value)) for value in self.counts)
+            return tuple(pattern_counts(counts, code="INVALID_SHAPE_PATTERN"))
+        return tuple(
+            int(scalar_value(value)) for value in self.counts if value is not None
+        )
 
     @property
     def has_feature_source(self) -> bool:
@@ -1313,16 +1325,30 @@ class BodyPatternIR(SourceOperationIR):
                 and (len(self.counts) > 1 or len(self.spacing) > 1)
             )
             or (
-                self.kind != "linear"
+                self.kind == "rectangular"
+                and (len(self.counts) != 2 or len(self.spacing) != 2)
+            )
+            or (
+                self.kind in ("circular", "path")
                 and (
                     len(self.counts) != axes
                     or len(self.spacing) != (0 if self.kind == "circular" else axes)
+                    or any(v is None for v in (*self.counts, *self.spacing))
                     or self.extent is not None
                     or self.spacing_list is not None
                     or self.copy_at_end
                 )
             )
+            or (
+                self.kind != "rectangular"
+                and (
+                    self.extent2 is not None
+                    or self.spacing_list2 is not None
+                    or self.copy_at_end2
+                )
+            )
             or type(self.copy_at_end) is not bool
+            or type(self.copy_at_end2) is not bool
             or len(self.alignment) != axes
             or len(self.reversed) != axes
             or any(a not in ("start", "center", "end") for a in self.alignment)
@@ -1340,16 +1366,16 @@ class BodyPatternIR(SourceOperationIR):
                 "model_definition",
             )
         try:
-            if self.kind == "linear":
+            if self.kind in ("linear", "rectangular"):
                 counts = list(self.initial_counts)
             else:
-                counts = pattern_counts(self.counts, code="INVALID_SHAPE_PATTERN")
+                counts = pattern_counts(
+                    tuple(v for v in self.counts if v is not None),
+                    code="INVALID_SHAPE_PATTERN",
+                )
                 for pitch in self.spacing:
-                    pattern_scalar(
-                        pitch,
-                        code="INVALID_SHAPE_PATTERN",
-                        signed=self.kind == "rectangular",
-                    )
+                    assert pitch is not None
+                    pattern_scalar(pitch, code="INVALID_SHAPE_PATTERN")
         except ForgeError as error:
             if error.code != "INVALID_SHAPE_PATTERN":
                 raise
@@ -1457,8 +1483,8 @@ class BodyPatternIR(SourceOperationIR):
             "type": "body_pattern",
             "source": self.source.to_dict(),
             "kind": self.kind,
-            "counts": [dimension_dict(v) for v in self.counts],
-            "spacing": [dimension_dict(v) for v in self.spacing],
+            "counts": [None if v is None else dimension_dict(v) for v in self.counts],
+            "spacing": [None if v is None else dimension_dict(v) for v in self.spacing],
             "direction": list(self.direction),
             "direction2": None if self.direction2 is None else list(self.direction2),
             "angle": dimension_dict(self.angle),
@@ -1485,6 +1511,12 @@ class BodyPatternIR(SourceOperationIR):
             result["spacing_list"] = [dimension_dict(v) for v in self.spacing_list]
         if self.copy_at_end:
             result["copy_at_end"] = True
+        if self.extent2 is not None:
+            result["extent2"] = dimension_dict(self.extent2)
+        if self.spacing_list2 is not None:
+            result["spacing_list2"] = [dimension_dict(v) for v in self.spacing_list2]
+        if self.copy_at_end2:
+            result["copy_at_end2"] = True
         return result
 
     def suppression_grid(self) -> tuple[tuple[int, int], ...]:
@@ -1503,8 +1535,8 @@ class BodyPatternIR(SourceOperationIR):
             return (
                 (self.alignment[0], self.alignment[1]),
                 (
-                    physical_reversal(self.reversed[0], scalar_value(self.spacing[0])),
-                    physical_reversal(self.reversed[1], scalar_value(self.spacing[1])),
+                    physical_reversal(self.reversed[0], self.initial_row(0)[1] or 0),
+                    physical_reversal(self.reversed[1], self.initial_row(1)[1] or 0),
                 ),
             )
         if self.kind == "path":
@@ -1512,9 +1544,7 @@ class BodyPatternIR(SourceOperationIR):
         pitch = (
             scalar_value(self.angle)
             if self.kind == "circular"
-            else scalar_value(self.spacing[0])
-            if self.spacing
-            else 1
+            else (self.initial_row(0)[1] or 0)
         )
         reverse = physical_reversal(self.reversed[0], pitch)
         return (self.alignment[0], "start"), (reverse, False)
