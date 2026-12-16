@@ -154,3 +154,39 @@ Do not accept S179 until this review has an agreed contract and independent test
 5. Before Ready, verify the functional delta against the matrix in addition to shared code, exact-head test evidence and current owner/identity checks. After acceptance, update the same row disposition and immutable evidence links. Existing CI composition checks and test totals remain necessary but not sufficient.
 
 No product source, public contract, CI gate, accepted snapshot, or production Forge runtime changed in this audit. Preserve #948 as original research evidence; do not squash the long historical research branch into DEV blindly.
+
+
+## 7. Closing verification — existing signed Sketch replay
+
+The first-pass inventory and identified architecture corrections are complete.
+Use [audit #1106](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1106)
+sections 30–37 as the detailed input; do not restart the command inventory.
+S179 has passed permanent qualification and archive. S180 is merged at
+`30c25f2f85e967483903d9564f75a2e85afe4b3c`; permanent acceptance and archive must be verified before
+integrating any test-only follow-up.
+
+One bounded acceptance-evidence gap remains in R4: the existing Sketch
+negative literal row test and the direct SolidCraft symbolic signed
+research witnesses establish creation and backend capability, but the
+CBPF adapter's signed expression, initial physical omission/profile
+binding and surviving curve identities across saved sign edits have not
+been measured together. This is verification of existing public behavior,
+not a new functionality request.
+
+Ordered work: extend the existing adapter pattern test owner with start,
+even center/reversed and two-axis signed grid cases, with and without
+initial omission. Assert independent physical stations, original and
+surviving logical curve IDs, exact authored sign expressions/reversal,
+construction flags and reopen. Keep omitted slots active during the
+suppressed count-edit sequence: retired/recreated sketch curves are
+explicitly outside the persistent suppression contract. Also exercise
+initial selection of the original and a generated profile on a signed
+row/grid with fixed count through a sign edit. Use existing neutral IR,
+adapter fixtures and geometry queries. Run the existing focused
+qualification, preserve failures and diagnose any actual defect; do not
+alter product scope or weaken an assertion to close the audit.
+
+No numbered step, runtime change, new public API or extra pipeline.
+Test-only integration requires full current-source qualification and
+must not replace S180's immutable snapshot or accepted evidence. Record
+one finding-level review against the original R1–R5 after exact acceptance.
