@@ -23,10 +23,16 @@ def rectangular_inputs(
     """Normalize pairs without introducing generated parameters or distances."""
     pitches = spacing if isinstance(spacing, tuple) else (spacing, spacing)
     ends = copy_at_end if isinstance(copy_at_end, tuple) else (copy_at_end, copy_at_end)
-    for value in (count, pitches, extent, spacing_list, ends):
+    for name, value in (
+        ("count", count),
+        ("spacing", pitches),
+        ("extent", extent),
+        ("spacing_list", spacing_list),
+        ("copy_at_end", ends),
+    ):
         if value is not None and (not isinstance(value, tuple) or len(value) != 2):
             raise ForgeError(
-                code, "Expected two values per direction pair.", "model_definition"
+                code, f"Expected two values for {name}.", "model_definition"
             )
     counts = (None, None) if count is None else count
     extents = (None, None) if extent is None else extent

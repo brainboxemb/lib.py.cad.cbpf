@@ -201,3 +201,56 @@ def test_mixed_grid_original_and_omission():
             sketch.rectangular_pattern(seed, suppress=[(2, 3)], **kwargs)
     grid = translate_pattern(sketch.to_ir().patterns[0]).grid
     assert grid is not None and grid.suppress == ((1, 1),)
+
+
+@pytest.mark.verifies(
+    "VER-PAT-RECTANGULAR-DISTANCES-IR", id="TEST-PAT-RECTANGULAR-DISTANCES-LIMIT"
+)
+def test_exact_rectangular_product_limit():
+    """Given: Two derived directions with exactly 500 initial positions.
+    When: Omit the count tuple and include the exact endpoints.
+    Then: Retain both derived counts without emitting authored count fields.
+    """
+    kwargs = {
+        "spacing": (2, 10),
+        "extent": (47, 189),
+        "copy_at_end": True,
+    }
+    body = Box(1, 1, 1).rectangular_pattern(**kwargs).to_ir()
+    with Sketch() as sketch:
+        seed = Circle2D(d=1)
+        sketch.rectangular_pattern(seed, **kwargs)
+    row = sketch.to_ir().patterns[0]
+    assert body.geometry.initial_counts == row.initial_shape == (25, 20)
+    for command in (
+        ShapeTranslator().translate_shape(body)[-1].command,
+        translate_pattern(row),
+    ):
+        assert "count" not in command.params
+        assert "count1" not in command.params
+        assert "count2" not in command.params
+        assert command.params["copy_at_end1"] is True
+        assert command.params["copy_at_end2"] is True
+
+
+def test_second_axis_refuses_ambiguous_station_binding():
+    """Given: Two second-axis stations within the observation tolerance.
+    When: Match the measured circle centers.
+    Then: Refuse an ambiguous identity rather than pick the first match.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=1)
+        sketch.rectangular_pattern(
+            seed,
+            count=(1, 2),
+            spacing=(10, None),
+            spacing_list=(None, [0.0000005]),
+        )
+    grid = translate_pattern(sketch.to_ir().patterns[0]).grid
+    assert grid is not None
+    curves = [
+        {"id": "seed", "type": "circle", "center_at": [0, 0]},
+        {"id": "copy", "type": "circle", "center_at": [0, 0.0000005]},
+    ]
+    with pytest.raises(ForgeError, match="one authored station"):
+        grid.resolve("seed", ("seed", "copy"), {"curves": curves})
