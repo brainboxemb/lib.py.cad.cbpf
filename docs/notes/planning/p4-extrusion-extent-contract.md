@@ -249,7 +249,7 @@ the actual representation cannot carry the existing selected dependency.
 | (-back_mm, 0) and (0, front_mm) | Fixed zero omittable; parameter-driven zero remains authored |
 | Mixed Depth.THROUGH_ALL tuple | Both orientations; same exact cut receiver, unbounded side cannot be standalone or joined |
 | Both unbounded sides | Same receiver cut; exact unaffected witness; no dynamic participant admission |
-| Named plane reference and start offset | All measured named/ID references passed; reuse existing plane binding; qualify public authoring and negative/symmetric start cases as selected |
+| Named plane reference and start offset | All nine measured start variants passed; reuse existing plane binding; qualify public authoring and exact dependent bounds |
 | To Next | Direct standalone and fixed-target cut witnesses passed; no automatic join admission |
 
 ### Concrete plane-reference contract for review
@@ -271,9 +271,9 @@ sketch.extrude(to_next=True, dir=Direction.POSITIVE)
 ```
 
 An offset is measured in the selected side's travel direction for To
-Object; a negative offset stops short. For the tested positive start
-direction, start_offset is measured from the selected start plane along
-the sketch normal. Do not equate To Object offset with a world-Z
+Object; a negative offset stops short. Across the nine measured start variants,
+start_offset is measured from the selected start plane along the sketch
+normal, including negative and symmetric extrusion travel. Do not equate To Object offset with a world-Z
 translation. Initially qualify parallel reusable planes; slanted first
 side and curved face termination are separate evidence-based eligibility
 questions. The second side's level restriction is an actual upstream
@@ -344,9 +344,22 @@ planar pick and retains it across the height cycle 20,35,25,20.
 This does not prove all coincident pick geometries or arbitrary
 occurrences. Keep the candidate face extent bounded to unambiguous
 exact selected face observations and qualify CBPF source binding.
-The next revision a4938d27 adds direction coverage for signed start
-offsets (positive, negative, symmetric) and cuts from an exact attached
-receiver face; no results are assumed before qualification.
+Expanded revision 15d28b10 passed all 31 cases in run 49778976910.
+Nine start witnesses cover all three directions with no start reference,
+a named plane and an exact plane ID. Independent signed offsets 3, 5,
+-4, lengths 10, 17 and a moving reference verify that offset shifts the
+start along the sketch normal, not along extrusion travel. For symmetric
+finite extrusion the shifted start remains the center of total thickness.
+Four new cases use the exact attached top face of Stock, an explicit
+cut receiver and independent height edits 40→50→30→40: first-side
+through-all, second-side through-all, both unbounded sides and To Next
+inward. The plate loses exactly pi*25*height and both unrelated axial
+slabs retain 800 mm³ each; the feature identity survives reopening.
+This closes the earlier direct attached-support feasibility question,
+not the public CBPF authoring/ownership acceptance.
+The preceding run 49778733478 failed only formatting, corrected in
+15d28b10. Revision f3a1ddb9 adds exact point classification, a shared-face
+ambiguity witness and atomic To Next refusals; these are pending.
 No new construction-datum system, general multi-body extrusion, separate
 parameter registry or engine upgrade.
 
