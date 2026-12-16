@@ -372,7 +372,9 @@ def test_adapter_signed_sketch_saved_edits(
 
 @pytest.mark.parametrize("grid", [False, True])
 @pytest.mark.verifies("VER-PROFSEL-SIGNED-REPLAY", id="TEST-PROFSEL-SIGNED-REPLAY")
-def test_adapter_signed_selected_profiles(grid, native_case, native_session, native_query):
+def test_adapter_signed_selected_profiles(
+    grid, native_case, native_session, native_query
+):
     """Given: A signed sketch grid with the original and a generated disk selected.
     When: Save, reopen and independently change the authored pitch signs.
     Then: The exact initially selected IDs cut at the independently expected centers.
@@ -441,7 +443,9 @@ def test_adapter_signed_selected_profiles(grid, native_case, native_session, nat
         backend.execute(model)
         commands = [c.to_dict() for c in backend.last_commands]
         (row,) = [
-            c["params"] for c in commands if c["command"] == "sketch.pattern.rectangular"
+            c["params"]
+            for c in commands
+            if c["command"] == "sketch.pattern.rectangular"
         ]
         (extrusion,) = [
             c["params"] for c in commands if c["command"] == "solid.extrude"
