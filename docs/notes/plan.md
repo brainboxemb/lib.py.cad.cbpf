@@ -54,9 +54,12 @@ permanent 49745636036, exact snapshot
 `394bbe8a18ffc9afa9f3d2b629b65e8eb5b18efe`.
 Both permanent manifests and matching source/archive trees were verified.
 Closing verification #1109 adds eight signed Sketch replay/profile cases
-without changing the product or milestone. Full draft 49746610182
-passed; Ready and permanent follow-up acceptance are required before
-formal finding closure. No second architecture program or audit step.
+without changing the product or milestone. Full draft 49746610182 and
+fresh Ready 49749672300 passed (918 SolidCraft cases, including all eight
+new cases). Merged DEV `588815c1124291a36c5565bcba1ba570a7e0d726`
+has the exact tested tree `4fd4195c3a67d89895c921307a7237a5778050fc`.
+Permanent follow-up run 49751609359 is pending formal finding closure.
+The S180 snapshot remains unchanged. No second architecture program or audit step.
 
 ### Object-model audit closure
 
@@ -101,6 +104,50 @@ distance options, extrusion extents and advanced feature coverage retain
 their research/backlog status. A new capability is a witness only when
 the current architecture contract cannot be proven with existing
 functionality. Do not expand an already approved correction silently.
+
+## Functional roadmap transition — 2026-12-16
+
+The maintainer accepted the direction to return to functional prioritization
+after the architecture corrections. Do not start another general audit
+or architecture program. Keep #947/#948 and the original 0.61.0 input
+matrix as the controlling functional specification. The 377-ID review
+is an inventory, not a coverage percentage. Existing R1–R5 shared owners
+and independent regression evidence are constraints on each feature change.
+
+The following order is a proposed execution queue, not approval of new
+public signatures or an allocation of step numbers. Resume previously
+approved bounded contracts after their scope, dependency and exact DEV
+base are reconciled. Record new behavior and concrete step acceptance
+criteria in the existing change-first process.
+
+| Order | Work package | Reason and boundary |
+| --- | --- | --- |
+| 1 | P4 — remaining one-direction distance choices | Previously approved Shape/Sketch contract (#1097), already designed and directly measured on SolidCraft 0.61.0 (#1096, 60 cases). Reconcile the parked candidate with the S179/S180 shared owners before implementation. Preserve signed count-spacing and seed validation; no rectangular two-axis or occurrence API expansion in this slice. |
+| 2 | P4 — independent two-axis distance modes | Direct mixed-grid and saved-edit evidence in #1096; requires a separately reviewed public contract after the one-axis implementation. Reuse its station and binding semantics; do not infer uniform pitch for a nonuniform grid. |
+| 3 | P4 — independent extrusion extents | #1096 measured independent symbolic finite sides, mixed finite/through-all on an explicit target and zero-initial finite expressions. Review public spelling and exact target scope separately; no dynamic participant or To Next claim. |
+| 4 | P2/P5 — public sketch constraints, associative references and feature coverage | Internal S147–S153 is accepted; public related-sketch authoring is not complete. Prioritize existing measured or consumer-needed contracts; use #948 designs, connected fillet and sheet/projection evidence without revisiting internal P2. |
+| 5 | P3 remaining functional compositions and P5/P6 domains | Retain #1030/#1032/#1033 and measured scaled Boolean operands as explicit functional/backend questions; select according to consumer need and actual SolidCraft capability. Remaining modeling domains require scope review. No unconditional implementation promise. |
+
+For the first proposed slice, keep these existing approved call forms:
+
+| Existing or proposed form | Initial physical stations, mm |
+| --- | --- |
+| `linear_pattern(count=4, spacing=30)` | 0, 30, 60, 90 |
+| `linear_pattern(count=4, extent=90)` | 0, 30, 60, 90 |
+| `linear_pattern(count=5, spacing_list=[10, 20, 30])` | 0, 10, 30, 60, 70 |
+| `linear_pattern(spacing=30, extent=80)` | 0, 30, 60 |
+| `linear_pattern(spacing=30, extent=80, copy_at_end=True)` | 0, 30, 60, 80 |
+
+Use the same applicable Shape and Sketch distance meanings. The proposed
+additional modes are not accepted behavior yet. The earlier conditional
+approval applies to those one-direction forms, not to additional public
+options. Preserve research #1096 and the former S177 candidate #1097
+without reviving its superseded milestone number.
+
+Current design reconciliation is in the
+[linear distance continuation review](planning/p4-linear-distance-continuation-s180.md).
+No optional feature integration before permanent audit closeout; no
+automatic SolidCraft upgrade or MAIN promotion.
 
 ## Accepted milestone history — numbered sequence (maintainer direction 2026-12-14)
 
