@@ -277,8 +277,8 @@ the sketch normal. Do not equate To Object offset with a world-Z
 translation. Initially qualify parallel reusable planes; slanted first
 side and curved face termination are separate evidence-based eligibility
 questions. The second side's level restriction is an actual upstream
-boundary. The small ToObject value carries an exact selected plane and
-one length offset. Keep the owner-local reference intent and no raw
+boundary. The small ToObject value carries an exact selected plane or reviewed
+exact planar face and one length offset. Keep the owner-local reference intent and no raw
 XYZ picks. Do not add a generic reference superclass.
 
 The existing ExecutionContext.plane_reference in
@@ -313,6 +313,10 @@ the following together:
   backend planner. Preserve the legacy through_all=True behavior.
 - To Object on existing reusable construction planes with independent
   side offsets, using the existing owner-local observed plane IDs.
+  The direct planar face-name replay also passed; consider the exact
+  Face form when the existing owner resolver can prove a unique pick.
+  Do not lower it as a new independent construction plane or a frozen
+  point, and refuse a pick ambiguous across observed bodies.
 - Ordinary start offset and From Object on the same supported plane
   family. Keep symmetric clearance separate: it may create two bodies.
 - To Next as one-sided standalone creation or exact bound cut, with
@@ -329,9 +333,20 @@ timeline.inspect; pinned format/v85/extrude-reference-points-name-no-face.rs
 explains that picked face names are saved separately in To, From, To2
 order. The corrected probe at f0530495 reads the saved feature's exact
 face_names field in document.json (or plain JSON), preserving all
-geometry, participant, identity, edit and cold reopen assertions. Its
-run 49778300224 is pending at this checkpoint. The four face cases and
-nearest-body switch are not yet qualified.
+geometry, participant, identity, edit and cold reopen assertions. Run 49778300224 passed all 21 cases at f0530495 (including all four
+exact face-name persistence cases and dynamic nearest-body switch).
+The first sixteen assertions remain unchanged. The switch case moves
+Near from z=20 to z=50, past Far at z=40, then to z=10 and back;
+the independent new extrusion ends at z=20,40,10,20 respectively,
+with both slabs untouched and stable feature identity after each reopen.
+Face replay proves the exact saved face name for the unique observed
+planar pick and retains it across the height cycle 20,35,25,20.
+This does not prove all coincident pick geometries or arbitrary
+occurrences. Keep the candidate face extent bounded to unambiguous
+exact selected face observations and qualify CBPF source binding.
+The next revision a4938d27 adds direction coverage for signed start
+offsets (positive, negative, symmetric) and cuts from an exact attached
+receiver face; no results are assumed before qualification.
 No new construction-datum system, general multi-body extrusion, separate
 parameter registry or engine upgrade.
 
