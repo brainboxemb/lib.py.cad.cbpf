@@ -139,3 +139,37 @@ def test_extent_contract_across_hole_family(constructor, options):
     ):
         with pytest.raises(ForgeError):
             constructor(**options, **invalid)
+
+
+@pytest.mark.parametrize(
+    ("constructor", "options"),
+    [
+        (Hole, {"d": 6}),
+        (CounterboreHole, {"d": 6, "counterbore_d": 12, "counterbore_depth": 2}),
+        (CountersinkHole, {"d": 6, "countersink_d": 12}),
+        (ThreadedHole, {"thread": "M6"}),
+    ],
+)
+@pytest.mark.verifies("VER-DRILL-TIP-INPUT", id="TEST-DRILL-TIP-INPUT")
+def test_drill_point_contract(constructor, options):
+    """Given: Each hole family with a blind depth.
+    When: Author an optional included point angle.
+    Then: Preserve the angle and reject invalid or through-all requests.
+    """
+    assert constructor(**options, depth=10).tip_angle_deg is None
+    for angle in (118, 135, 180):
+        assert constructor(
+            **options, depth=10, tip_angle_deg=angle
+        ).tip_angle_deg == angle
+    for angle in (True, 0, 0.115, -1, 181, float("inf"), float("nan")):
+        with pytest.raises(ForgeError):
+            constructor(**options, depth=10, tip_angle_deg=angle)
+    with pytest.raises(ForgeError):
+        constructor(**options, tip_angle_deg=118)
+    plate = Box(60, 40, 30)
+    point = Parameter("point_deg", 118)
+    hole = constructor(**options, depth=10, tip_angle_deg=point)
+    drilled = plate + hole.on(plate.top)
+    model = ModelIR((drilled.to_ir(),))
+    assert [parameter.name for parameter in model.parameters] == ["point_deg"]
+    assert scalar_value(drilled.to_ir().geometry.tip_angle_deg) == 118
