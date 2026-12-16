@@ -13,6 +13,7 @@ from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.coordinates import Point, point2d
 from cbpf.frontend.parameters import Scalar, dimension_value
+from cbpf.frontend.pattern_inputs import rectangular_inputs
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
@@ -385,8 +386,11 @@ class Sketch:
         self,
         source: Shape2D | SketchPattern,
         *,
-        count: tuple[Scalar, Scalar],
-        spacing: Scalar | tuple[Scalar, Scalar],
+        count: tuple[Scalar | None, Scalar | None] | None = None,
+        spacing: Scalar | tuple[Scalar | None, Scalar | None] | None = None,
+        extent: tuple[Scalar | None, Scalar | None] | None = None,
+        spacing_list: tuple[list[Scalar] | None, list[Scalar] | None] | None = None,
+        copy_at_end: bool | tuple[bool, bool] = False,
         alignment: str | tuple[str, str] = "start",
         reversed: bool | tuple[bool, bool] = False,
         suppress: list[tuple[int, int]] | None = None,
@@ -395,8 +399,11 @@ class Sketch:
 
         Args:
             source: Earlier geometry in this Sketch.
-            count: Original-inclusive counts along local X and Y.
+            count: Original-inclusive counts along X and Y; None for a derived count.
             spacing: Shared pitch or (X pitch, Y pitch) in mm.
+            extent: Independent total spans in mm.
+            spacing_list: Independent cyclic gap lists in mm.
+            copy_at_end: Include exact endpoints for spacing/extent directions.
             alignment: Shared alignment or (X alignment, Y alignment).
             reversed: Shared reversal or (X reversal, Y reversal).
             suppress: Initial generated circle positions to omit, by (i, j).
@@ -404,31 +411,50 @@ class Sketch:
         Returns:
             Handle to the associative grid and its original source.
         """
-        if not isinstance(count, tuple) or len(count) != 2:
-            raise _scope_error("Expected count=(nx, ny); use linear_pattern for a row.")
-        pitch = spacing if isinstance(spacing, tuple) else (spacing, None)
+        counts, pitches, extents, gaps, ends = rectangular_inputs(
+            count,
+            spacing,
+            extent,
+            spacing_list,
+            copy_at_end,
+            code="INVALID_SKETCH_CONTEXT",
+        )
         align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
         reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
-        if (
-            len(pitch) != 2
-            or len(align) != 2
-            or len(reverse) != 2
-            or (isinstance(spacing, tuple) and spacing[1] is None)
-        ):
+        if len(align) != 2 or len(reverse) != 2:
             raise _scope_error("Expected two values for each rectangular pattern pair.")
+        # Retain the legacy shared-pitch command, but never inherit a derived
+        # first-axis distance or discard an explicitly provided second pitch.
+        inherit = (
+            spacing is not None
+            and not isinstance(spacing, tuple)
+            and extents[0] is None
+            and gaps[0] is None
+            and not ends[0]
+            and extents[1] is None
+            and gaps[1] is None
+            and not ends[1]
+        )
+        extended = any(value is not None for value in (*extents, *gaps)) or any(ends)
         operation = RectangularPatternIR(
             self._pattern_source(source),
-            dimension_value(count[0]),
-            dimension_value(pitch[0]),
-            dimension_value(count[1]),
-            None if pitch[1] is None else dimension_value(pitch[1]),
+            counts[0],
+            pitches[0],
+            counts[1],
+            None if inherit else pitches[1],
             (1, 0),
-            None,
+            (0, 1) if extended else None,
             align[0],
             align[1],
             reverse[0],
             reverse[1],
             () if suppress is None else tuple(suppress),
+            extent=extents[0],
+            spacing_list=gaps[0],
+            copy_at_end=ends[0],
+            extent2=extents[1],
+            spacing_list2=gaps[1],
+            copy_at_end2=ends[1],
         )
         return self._add_pattern(operation)
 

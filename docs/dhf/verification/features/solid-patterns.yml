@@ -486,3 +486,18 @@ verifications:
     criteria:
       - Selected curve identities and closed plate volume agree with independently expected bore locations.
       - The selected logical slot survives edits without silently following a newly created endpoint.
+  - id: VER-PAT-RECTANGULAR-DISTANCES-IR
+    verifies: [SPEC-SOLPAT-RECTANGULAR-DISTANCES, SPEC-SKPAT-RECTANGULAR-DISTANCES, BKS-SC-SOLPAT-RECTANGULAR-DISTANCES, BKS-SC-SKPAT-RECTANGULAR-DISTANCES]
+    owner: unit.legacy
+    method: Author all four-by-four distance choices and inspect exact commands and observed grid binding.
+    criteria:
+      - Independent literal stations and cardinalities agree; each command contains only the authored fields for each direction.
+      - Invalid combinations, excess initial product and original omission are refused; scalar pitch broadcast remains compatible.
+      - Both nonuniform axes map to exact observed identities and reject ambiguous or off-grid positions.
+  - id: VER-PAT-RECTANGULAR-DISTANCES-REPLAY
+    verifies: [BKS-SC-SOLPAT-RECTANGULAR-DISTANCES, BKS-SC-SKPAT-RECTANGULAR-DISTANCES]
+    owner: integration.backend.solidcraft
+    method: Measure both orders of mixed distance choices through saved edits.
+    criteria:
+      - Exact independent stations, body counts, bounds, volumes and unaffected witnesses agree through resize and reopening.
+      - Applied omissions retain logical pairs; fixed sketch profiles bind observed identities and explicit construction omission follows surviving curves.

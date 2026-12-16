@@ -4,9 +4,9 @@ form: method
 receiver: sketch
 summary: Repeat sketch geometry in a rectangular grid.
 description: |
-  Create a grid of copies of earlier geometry in the same sketch. Count=(nx, ny) gives the number of instances along the sketch's local X and Y directions. Both include the original position, may contain parameter expressions and must initially be positive integers. The total must not exceed 500.
+  Create a grid of copies of earlier geometry along the sketch's local X and Y directions.
 
-  **Spacing.** A scalar spacing sets the same pitch in both directions. Use spacing=(dx, dy) for different pitches. Pitches are signed nonzero distances in millimeters. A negative pitch reverses travel along that axis independently of reversal.
+  **Distance choices.** Each direction independently accepts count and signed nonzero spacing, count and positive extent, count and a cyclic list of positive gaps, or positive spacing and extent without count. Use None in a pair for an input that does not apply to that axis. A scalar spacing broadcasts to both axes. With spacing and extent, copy_at_end adds the exact endpoint if the pitch does not divide the span. Centered directions use half the span on each side for spacing and extent, and restart cyclic gaps at the original on both sides. Negative spacing reverses travel independently of reversal in the count and spacing form. All distances are in millimeters and may be expressions. Each count includes the original and the initial product must not exceed 500.
 
   **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can each be supplied once for both axes or as an X/Y pair.
 
@@ -38,10 +38,24 @@ usage:
           )
       
       model = plate - sketch.extrude(through_all=True)
+  - description: Use different distance choices in two directions.
+    code: |
+      from cbpf import Circle2D, Sketch
+
+      with Sketch("Grid") as sketch:
+          seed = Circle2D(d=4)
+          sketch.rectangular_pattern(
+              seed, count=(5, None), spacing=(None, 30),
+              spacing_list=([10, 20, 30], None),
+              extent=(None, 80), copy_at_end=(False, True),
+          )
 parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
-  - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Counts along local X and Y including the original.}
-  - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared pitch or X/Y pitches in mm.}
+  - {name: count, type: "tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: "Original-inclusive counts; None for a derived-count direction."}
+  - {name: spacing, type: "Scalar | tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: Shared pitch or independent pitches in mm.}
+  - {name: extent, type: "tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: Independent total spans in mm.}
+  - {name: spacing_list, type: "tuple[list[Scalar] | None, list[Scalar] | None] | None", kind: keyword-only, default: null, description: Independent cyclic gap lists in mm.}
+  - {name: copy_at_end, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Add exact endpoints to spacing and extent directions.}
   - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: Shared or X/Y original alignment.}
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Shared or X/Y reversal.}
   - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial generated circle positions to suppress.}

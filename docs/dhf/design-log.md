@@ -1,11 +1,20 @@
-# Step0181 — Complete linear distance modes (Candidate)
+# Step0182 — Independent rectangular distance modes (Candidate)
+
+[Change 0451](changes/0451-independent-rectangular-distance-modes.md), #947/#1113.
+Independent axis choices using the accepted S181 quantity semantics.
+Focused 49769278839 passed 2560 unit, seven architecture, active API
+and all ten selected measured SolidCraft cases. All module checks passed.
+Full qualification on the allocated step is pending. No runtime change.
+
+# Step0181 — Complete linear distance modes (Accepted)
 
 [Change 0450](changes/0450-complete-linear-distance-modes.md), #947/#1111.
 Previously approved P4 one-direction distance modes; keep the accepted
 S179 neutral quantity and wire owners, exact source and observed identities.
 Focused 49757824757 passed 2530 unit, seven architecture and 17 selected
-SolidCraft cases, including all nine new replay/profile cases. Full
-qualification on the allocated step is pending. No runtime upgrade.
+SolidCraft cases, including all nine new replay/profile cases. Full Draft 49758229555, Ready 49759986436 and permanent 49760495303
+passed. Exact snapshot bcbf6ba3 verified. [Review](history/reviews/step0181-linear-distance-modes.md).
+No runtime upgrade.
 
 # Step0180 — Shared Move, datum and applied feature rules (Candidate)
 

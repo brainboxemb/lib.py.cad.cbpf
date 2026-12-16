@@ -142,17 +142,14 @@ For the first proposed slice, keep these existing approved call forms:
 | `linear_pattern(spacing=30, extent=80)` | 0, 30, 60 |
 | `linear_pattern(spacing=30, extent=80, copy_at_end=True)` | 0, 30, 60, 80 |
 
-Use the same applicable Shape and Sketch distance meanings. The proposed
-additional modes are not accepted behavior yet. The earlier conditional
+Use the same applicable Shape and Sketch distance meanings. S181 has accepted the one-direction modes. The earlier conditional
 approval applies to those one-direction forms, not to additional public
 options. Preserve research #1096 and the former S177 candidate #1097
 without reviving its superseded milestone number.
 
 Current design reconciliation is in the
 [linear distance continuation review](planning/p4-linear-distance-continuation-s180.md).
-Permanent audit closeout is verified. Start S181 on its own branch for
-the previously approved one-direction contract; no automatic SolidCraft
-upgrade or MAIN promotion.
+S181 is accepted and archived; see the [S181 review](../dhf/history/reviews/step0181-linear-distance-modes.md). The maintainer's continuation of the presented design on 2026-12-16 authorizes the bounded two-direction distance contract in [the rectangular design](planning/p4-two-direction-distance-contract.md). Allocate S182 to this extension; retain the distinct measured Sketch construction and applied omission semantics. No extrusion, occurrence, runtime or MAIN expansion.
 
 ## Accepted milestone history — numbered sequence (maintainer direction 2026-12-14)
 
@@ -184,8 +181,9 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S178 | Shared Component and Occurrence placement | Accepted internal correction; permanent 49599187217 and exact archive 323e95d6 verified; functional reassessment above |
 | S179 | Shared pattern quantities | Accepted; permanent 49741309881 and exact archive 929b8be7 verified |
 | S180 | Shared Move, datum and applied feature rules | Accepted; permanent 49745636036 and exact archive 394bbe8a verified |
-| S181 | P4 — Remaining one-direction distance modes | Candidate #1111; focused 49757824757 passed 2530 unit, seven architecture and 17 SolidCraft cases; full qualification pending |
-| Later | P4 — Two-direction distance modes and extrusion extents | Separate functional contract reviews |
+| S181 | P4 — Remaining one-direction distance modes | Accepted; permanent 49760495303 and exact archive bcbf6ba3 verified |
+| S182 | P4 — Independent rectangular distance modes | Candidate #1113; focused 49769278839 passed; full qualification pending |
+| Later | P4 — Independent extrusion extents | Separate functional contract review |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
