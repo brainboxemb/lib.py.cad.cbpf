@@ -30,3 +30,9 @@ specifications:
       Emit the same authored distance choice and preserve actual source
       curve binding. Match initial nonuniform observed circle positions to
       the expected stations without inventing a pitch or a count expression.
+  - id: BKS-SC-SKPAT-RECTANGULAR-DISTANCES
+    realizes: [SPEC-SKPAT-RECTANGULAR-DISTANCES, SPEC-SKPAT-SUPPRESSION]
+    statement: >-
+      Emit independent distance choices using the existing sketch pattern
+      command. Match observed circle centers on each authored direction to
+      its own initial stations for selection and explicit omission.

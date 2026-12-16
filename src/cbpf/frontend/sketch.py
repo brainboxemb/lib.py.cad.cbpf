@@ -424,6 +424,9 @@ class Sketch:
         inherit = (
             spacing is not None
             and not isinstance(spacing, tuple)
+            and extents[0] is None
+            and gaps[0] is None
+            and not ends[0]
             and extents[1] is None
             and gaps[1] is None
             and not ends[1]

@@ -62,3 +62,10 @@ specifications:
       Center uses half the extent on each side; reject pitch exceeding reach,
       invalid or unused gaps and conflicting inputs. Existing feature omission
       uses initial physical positions and retains the logical slots.
+  - id: SPEC-SOLPAT-RECTANGULAR-DISTANCES
+    statement: >-
+      A rectangular pattern accepts any of the four linear distance choices
+      independently for each direction. Keep original-inclusive quantities,
+      a total initial limit of 500, expressions, alignment and reversal.
+      Refuse conflicting or missing direction inputs before mutation.
+      Applied omission retains the logical pair across count and distance edits.
