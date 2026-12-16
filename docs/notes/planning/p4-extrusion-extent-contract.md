@@ -33,8 +33,9 @@ unsupported combinations explicitly.
 
 **Review decisions:**
 
-1. Keep signed tuples; use existing Depth.THROUGH_ALL for an unbounded
-   tuple side, with the old through_all=True spelling unchanged.
+1. Keep signed tuples; use None for an unbounded tuple side, with the
+   old through_all=True spelling unchanged. Do not re-export the retired
+   public Depth enum.
 2. Use a small ToObject(reference, offset=0) side value for references;
    use start_offset and from_object for the start and to_next for the
    single-sided search. No new builder or generic reference hierarchy.
@@ -58,9 +59,14 @@ results, not full CBPF qualification.
 
 The primary design choice is to preserve the existing signed interval
 syntax and the existing explicit through-all keyword, rather than invent
-a general extrusion builder. Use the existing Depth.THROUGH_ALL value
-for an explicitly unbounded tuple side. Do not extend the Depth enum:
-HoleIR currently interprets every Depth member as through-all.
+a general extrusion builder. Use None for an explicitly unbounded tuple
+side. This is a review candidate, not an available API. S56 deliberately
+removed Depth.THROUGH_ALL from the public API when hole constructors
+adopted through_all=True (CHANGELOG.md, Step 0056). Depth is now internal
+to the hole contract, not exported by cbpf. The earlier draft incorrectly
+treated it as an existing public value. Preserve that accepted API
+decision; do not make Extrude depend on the hole-specific enum or
+introduce a duplicate sentinel merely to spell an open interval.
 
 ```python
 # Existing source, unchanged.
@@ -71,22 +77,28 @@ sketch.extrude(through_all=True)
 
 # Candidate extensions, not implemented.
 sketch.extrude((-back_mm, front_mm))
-sketch.extrude((Depth.THROUGH_ALL, front_mm))
-sketch.extrude((-back_mm, Depth.THROUGH_ALL))
-sketch.extrude((Depth.THROUGH_ALL, Depth.THROUGH_ALL))
+sketch.extrude((None, front_mm))
+sketch.extrude((-back_mm, None))
+sketch.extrude((None, None))
 ```
 
 A finite tuple entry is a signed coordinate relative to the sketch start;
 the lower entry must initially be <=0, the upper >=0, and a wholly
-finite interval must have positive thickness. A Depth value has meaning
-only in its tuple side. Unbounded tools require an exact eligible cut
-receiver and cannot be named or realized as an independent infinite
-body. Preserve through_all=True as the existing negative support-normal
-cut, including its current eligibility. A numeric zero with no authored
-expression may be omitted on the wire; an expression currently evaluating
-to zero must retain its dependency. Do not change the existing
-Direction.BOTH total-thickness convention or admit a second direction
-argument with a signed tuple.
+finite interval must have positive thickness. Inside a two-entry tuple,
+None explicitly means that side has no finite end. Outside a tuple,
+distance=None remains valid only with a reviewed explicit extent mode
+(the existing through_all=True or a new to_next=True). A finite zero is
+a real zero-length side, not an unbounded side. Reject any tuple with
+through_all=True or to_next=True to prevent competing extent definitions.
+Unbounded tools require an exact eligible cut receiver and cannot be
+named or realized as an independent infinite body. Preserve
+through_all=True as the existing negative support-normal cut, including
+its current eligibility; (None, 0) would be the equivalent new signed
+pair, (0, None) the opposite direction, and (None, None) both sides.
+A numeric zero with no authored expression may be omitted on the wire;
+an expression currently evaluating to zero must retain its dependency.
+Do not change the existing Direction.BOTH total-thickness convention or
+admit a second direction argument with a signed tuple.
 
 Shape2D.extrude and Sketch.extrude should use the same finite scalar and
 tuple normalization. Shape2D has no attached receiver and must not accept
@@ -307,7 +319,7 @@ the actual representation cannot carry the existing selected dependency.
 | (0, 10), (-10, 0), (-4, 10) | Old literal payload and geometry unchanged |
 | (-back_mm, front_mm) | Independent length roles, serialized expressions, both sides edit/reopen |
 | (-back_mm, 0) and (0, front_mm) | Fixed zero omittable; parameter-driven zero remains authored |
-| Mixed Depth.THROUGH_ALL tuple | Both orientations; same exact cut receiver, unbounded side cannot be standalone or joined |
+| Mixed finite / None tuple | Both orientations; same exact cut receiver, unbounded side cannot be standalone or joined |
 | Both unbounded sides | Same receiver cut; exact unaffected witness; no dynamic participant admission |
 | Named plane reference and start offset | All nine measured start variants passed; reuse existing plane binding; qualify public authoring and exact dependent bounds |
 | To Next | Direct standalone and fixed-target cut witnesses passed; no automatic join admission |
