@@ -1,0 +1,200 @@
+"""Independent extrusion extents through the neutral SolidCraft adapter."""
+
+import math
+
+import pytest
+
+from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir.construction_plane import ConstructionPlaneIR
+from cbpf.ir.extrude import ExtrudeIR, ToObjectIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR, scale_scalar
+from cbpf.ir.shape import BooleanIR, Face
+from cbpf.shared.geometry import Direction, Faces, Plane
+
+
+def _parameter(name, value):
+    return ParameterIR(name, LiteralIR(value), "mm")
+
+
+def _edit(backend, query, name, value):
+    result = query(backend, "parameters.change", {"name": name, "expression": value})
+    assert result["errors"] == []
+
+
+def _profile(name="Profile", plane=Plane.XY):
+    return SketchIR(name, plane, (Circle2DIR(10),))
+
+
+def _verify_cylinder(backend, query, feature, lower, upper):
+    bodies = {body.name: body for body in backend.measure()}
+    assert set(bodies) == {"Witness", "Cylinder"}
+    body, witness = bodies["Cylinder"], bodies["Witness"]
+    assert body.closed and witness.closed
+    assert body.minimum == pytest.approx((-5, -5, lower), abs=1e-6)
+    assert body.maximum == pytest.approx((5, 5, upper), abs=1e-6)
+    assert body.volume_mm3 == pytest.approx(25 * math.pi * (upper - lower))
+    assert witness.minimum == pytest.approx((99, -1, -1))
+    assert witness.maximum == pytest.approx((101, 1, 1))
+    assert witness.volume_mm3 == pytest.approx(8)
+    assert query(backend, "timeline.inspect", {"feature": feature})["id"] == feature
+
+
+@pytest.mark.parametrize("initial", [(0, 10), (4, 0), (4, 10)])
+def test_finite_side_edits(initial, native_case, native_session, native_query):
+    """Independent finite sides, including zero-initial sides, survive saved edits."""
+    output, command = native_case(f"finite_sides_{initial}")
+    path = output / "model.sc"
+    query = native_query
+    back, front = initial
+    lower = _parameter("back_mm", back)
+    upper = _parameter("front_mm", front)
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
+    cylinder = ShapeIR(
+        ExtrudeIR(_profile(), (scale_scalar(lower, -1), upper)), name="Cylinder"
+    )
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(ModelIR((witness, cylinder)))
+        feature = executed.created_features[-1]
+        _verify_cylinder(backend, query, feature, -back, front)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        _verify_cylinder(backend, query, feature, -back, front)
+        for key, value in (
+            ("back_mm", 8),
+            ("front_mm", 17),
+            ("back_mm", 0),
+            ("back_mm", 4),
+            ("front_mm", 0),
+            ("front_mm", 10),
+        ):
+            _edit(backend, query, key, value)
+            if key == "back_mm":
+                back = value
+            else:
+                front = value
+            _verify_cylinder(backend, query, feature, -back, front)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            _verify_cylinder(backend, query, feature, -back, front)
+
+
+@pytest.mark.parametrize("mode", ["positive", "negative", "both", "from", "offset"])
+def test_reference_and_start_replay(mode, native_case, native_session, native_query):
+    """Bind the existing plane identity and retain independent reference/length edits."""
+    output, command = native_case(f"extent_reference_{mode}")
+    path = output / "model.sc"
+    query = native_query
+    reach = _parameter("reach_mm", 20)
+    extra = _parameter("extra_mm", 3)
+    distance = _parameter("length_mm", 10)
+    upper = ConstructionPlaneIR(Plane.XY, origin=(0, 0, reach))
+    lower = ConstructionPlaneIR(Plane.XY, origin=(0, 0, scale_scalar(reach, -1)))
+    source = _profile()
+    if mode == "positive":
+        intent = ExtrudeIR(source, (0, ToObjectIR(upper, extra)))
+    elif mode == "negative":
+        intent = ExtrudeIR(source, (ToObjectIR(lower, extra), 0))
+    elif mode == "both":
+        intent = ExtrudeIR(source, (ToObjectIR(lower, extra), ToObjectIR(upper)))
+    elif mode == "from":
+        intent = ExtrudeIR(source, distance, start_offset=extra, from_object=upper)
+    else:
+        intent = ExtrudeIR(source, distance, Direction.BOTH, start_offset=extra)
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
+    cylinder = ShapeIR(intent, name="Cylinder")
+
+    def check(backend, reach, extra, distance):
+        lo, hi = {
+            "positive": (0, reach + extra),
+            "negative": (-reach - extra, 0),
+            "both": (-reach - extra, reach),
+            "from": (reach + extra, reach + extra + distance),
+            "offset": (extra - distance / 2, extra + distance / 2),
+        }[mode]
+        _verify_cylinder(backend, query, feature, lo, hi)
+
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(ModelIR((witness, cylinder)))
+        feature = executed.created_features[-1]
+        commands = [item.to_dict() for item in backend.last_commands]
+        extrusion = next(
+            item["params"] for item in commands if item["command"] == "solid.extrude"
+        )
+        for field in ("to", "to2", "from"):
+            if field in extrusion:
+                assert type(extrusion[field]["plane"]) is int
+        check(backend, 20, 3, 10)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        reach_value, extra_value, length_value = 20, 3, 10
+        check(backend, reach_value, extra_value, length_value)
+        edits = [("extra_mm", -2), ("extra_mm", 5)]
+        if mode != "offset":
+            edits.insert(0, ("reach_mm", 30))
+        if mode in {"from", "offset"}:
+            edits.append(("length_mm", 17))
+        for key, value in edits:
+            _edit(backend, query, key, value)
+            if key == "reach_mm":
+                reach_value = value
+            elif key == "extra_mm":
+                extra_value = value
+            else:
+                length_value = value
+            check(backend, reach_value, extra_value, length_value)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, reach_value, extra_value, length_value)
+
+
+@pytest.mark.parametrize("both", [False, True])
+def test_exact_support_open_interval(both, native_case, native_session, native_query):
+    """An inward open bound cuts only its stock and survives a zero opposite side."""
+    output, command = native_case(f"open_interval_{both}")
+    path = output / "model.sc"
+    query = native_query
+    height = _parameter("height_mm", 40)
+    finite = _parameter("outward_mm", 0)
+    stock = ShapeIR(BoxIR(40, 40, height), name="Stock")
+    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
+    tool = ShapeIR(
+        ExtrudeIR(
+            _profile("Bore", Face(stock, Faces.TOP)),
+            (None, None if both else finite),
+        )
+    )
+    result = ShapeIR(BooleanIR(stock, tool, "cut"))
+
+    def check(backend, height):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Stock", "Witness"}
+        body, sentinel = bodies["Stock"], bodies["Witness"]
+        assert body.closed and sentinel.closed
+        assert body.volume_mm3 == pytest.approx((1600 - 25 * math.pi) * height)
+        assert body.minimum == pytest.approx((-20, -20, -height / 2))
+        assert body.maximum == pytest.approx((20, 20, height / 2))
+        assert sentinel.volume_mm3 == pytest.approx(8)
+        assert query(backend, "timeline.inspect", {"feature": feature})["id"] == feature
+
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(ModelIR((witness, result)))
+        feature = executed.created_features[-1]
+        check(backend, 40)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 40)
+        if not both:
+            _edit(backend, query, "outward_mm", 5)
+            check(backend, 40)
+            _edit(backend, query, "outward_mm", 0)
+            check(backend, 40)
+        for height_value in (50, 30, 40):
+            _edit(backend, query, "height_mm", height_value)
+            check(backend, height_value)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, height_value)
