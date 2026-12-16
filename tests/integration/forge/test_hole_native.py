@@ -5,7 +5,17 @@ import math
 
 import pytest
 
-from cbpf import Box, Faces, Hole, Parameter, Vector, feature
+from cbpf import (
+    Box,
+    CounterboreHole,
+    CountersinkHole,
+    Faces,
+    Hole,
+    Parameter,
+    ThreadedHole,
+    Vector,
+    feature,
+)
 from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
@@ -166,3 +176,102 @@ def test_rotated_face_hole_and_independent_target(native_case):
         assert bodies["Plate"].volume_mm3 == pytest.approx(24000 - math.pi * 9 * 10)
         assert bodies["Neighbor"].volume_mm3 == pytest.approx(24000)
         assert all(body.closed for body in bodies.values())
+
+
+@pytest.mark.parametrize("kind", ["simple", "counterbore", "countersink", "threaded"])
+@pytest.mark.verifies("VER-DRILL-TIP-REPLAY", id="TEST-DRILL-TIP-REPLAY")
+def test_public_drill_point_replay(kind, native_case, native_query):
+    """Given: A public blind hole with an editable drill point.
+    When: Change angle and shoulder depth in the saved design.
+    Then: Independent removed volume and cone classification agree.
+    """
+    output, command = native_case(f"public_drill_point_{kind}")
+    path = output / "model.sc"
+    stock = Box(40, 40, 40, name="Stock")
+    witness = Box(2, 2, 2, name="Witness").move(x=100)
+    depth = Parameter("depth_mm", 10)
+    angle = Parameter("point_deg", 118)
+    bore = Parameter("diameter_mm", 6)
+    if kind == "counterbore":
+        hole = CounterboreHole(
+            d=bore,
+            depth=depth,
+            tip_angle_deg=angle,
+            counterbore_d=14,
+            counterbore_depth=3,
+        )
+    elif kind == "countersink":
+        hole = CountersinkHole(
+            d=bore, depth=depth, tip_angle_deg=angle, countersink_d=14
+        )
+    elif kind == "threaded":
+        hole = ThreadedHole(thread="M6", depth=depth, tip_angle_deg=angle)
+    else:
+        hole = Hole(d=bore, depth=depth, tip_angle_deg=angle)
+    model = stock + hole.on(stock.top)
+
+    def check(forge, backend, diameter, length, point):
+        r = diameter / 2
+        tip = 0 if point == 180 else r / math.tan(math.radians(point / 2))
+        removed = math.pi * r**2 * (length + tip / 3)
+        if kind == "counterbore":
+            removed += math.pi * (49 - r**2) * 3
+        elif kind == "countersink":
+            recess = 7 - r
+            removed += math.pi * recess * (49 + 7 * r - 2 * r**2) / 3
+        bodies = {body.name: body for body in forge.measure()}
+        assert set(bodies) == {"Stock", "Witness"}
+        assert all(body.closed for body in bodies.values())
+        assert bodies["Stock"].volume_mm3 == pytest.approx(64000 - removed, abs=1e-4)
+        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
+        shoulder = 20 - length
+        points = [[0, 0, shoulder + 0.1], [0, 0, shoulder - tip - 0.1]]
+        classes = ["outside", "inside"]
+        if tip:
+            points.extend(
+                [[0, 0, shoulder - tip / 2], [r * 0.8, 0, shoulder - tip / 2]]
+            )
+            classes.extend(["outside", "inside"])
+        result = native_query(
+            backend, "inspect.classify_points", {"body": "Stock", "points": points}
+        )
+        assert [item["class"] for item in result["results"]] == classes
+
+    diameter = 5 if kind == "threaded" else 6
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR((model.to_ir(), witness.to_ir())))
+        check(forge, backend, diameter, 10, 118)
+        forge.save(path)
+
+    fresh = Forge()
+    reopened = SolidCraftBackend(command, workspace=output)
+    fresh.configure_backend(reopened)
+    with fresh:
+        native_query(reopened, "doc.open", {"path": str(path)})
+        check(fresh, reopened, diameter, 10, 118)
+        for key, value, length, point in (
+            ("depth_mm", 14, 14, 118),
+            ("point_deg", 135, 14, 135),
+            ("point_deg", 180, 14, 180),
+            ("point_deg", 118, 14, 118),
+            ("depth_mm", 10, 10, 118),
+        ):
+            result = native_query(
+                reopened, "parameters.change", {"name": key, "expression": value}
+            )
+            assert result["errors"] == []
+            check(fresh, reopened, diameter, length, point)
+            fresh.save(path)
+            native_query(reopened, "doc.open", {"path": str(path)})
+            check(fresh, reopened, diameter, length, point)
+        if kind != "threaded":
+            result = native_query(
+                reopened,
+                "parameters.change",
+                {"name": "diameter_mm", "expression": 8},
+            )
+            assert result["errors"] == []
+            check(fresh, reopened, 8, 10, 118)
