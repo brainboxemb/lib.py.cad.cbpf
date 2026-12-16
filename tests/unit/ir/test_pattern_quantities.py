@@ -143,8 +143,19 @@ def test_symbolic_quantities_preserve_units_and_identity(domain):
     }
 
 
-@pytest.mark.parametrize("pitch2, seed", [(None, (3, 2)), (8, (3, 0))])
-def test_signed_sketch_seed_is_not_an_omission_but_can_be_selected(pitch2, seed):
+@pytest.mark.parametrize(
+    "counts, pitch, pitch2, reverse2, seed, omitted",
+    [
+        ((4, 3), -12, None, False, (3, 2), (0, 0)),
+        ((4, 3), -12, 8, False, (3, 0), (0, 2)),
+        ((4, 3), 12, -8, False, (0, 2), (3, 0)),
+        ((4, 3), -12, 8, True, (3, 2), (0, 0)),
+        ((1, 3), -12, 8, False, (0, 0), (0, 2)),
+    ],
+)
+def test_signed_sketch_seed_is_not_an_omission_but_can_be_selected(
+    counts, pitch, pitch2, reverse2, seed, omitted
+):
     """Given: A mixed or inherited signed grid and its physical original.
     When: Omit or select the original through the existing neutral operations.
     Then: Reject omission and allow profile selection of the same original.
@@ -153,16 +164,16 @@ def test_signed_sketch_seed_is_not_an_omission_but_can_be_selected(pitch2, seed)
     def row(suppress=()):
         return RectangularPatternIR(
             PatternSourceIR(0),
-            4,
-            -12,
-            3,
+            counts[0],
+            pitch,
+            counts[1],
             pitch2,
             (1, 0),
             None,
             "start",
             "start",
             False,
-            False,
+            reverse2,
             suppress=suppress,
         )
 
@@ -170,9 +181,12 @@ def test_signed_sketch_seed_is_not_an_omission_but_can_be_selected(pitch2, seed)
         row((seed,))
     assert caught.value.code == "INVALID_SKETCH_PATTERN"
     assert caught.value.phase == "model_definition"
-    sketch = SketchIR("Grid", Plane.XY, (Circle2DIR(4),), (row(),))
+    sketch = SketchIR("Grid", Plane.XY, (Circle2DIR(4),), (row((omitted,)),))
     selection = PatternProfileSelectionIR(0, (seed,))
     assert selection.selected_indices(sketch) == (seed,)
+    with pytest.raises(ForgeError, match="suppressed grid position") as caught:
+        PatternProfileSelectionIR(0, (omitted,)).selected_indices(sketch)
+    assert caught.value.code == "INVALID_PROFILE_SELECTION"
 
 
 def _row(domain, count, spacing, *, count2=None):
