@@ -27,24 +27,79 @@ The final scope review should cover the remaining relevant UI modes, not
 allocate a milestone per field. Retain any unsupported mode as a specific
 evidence-backed boundary, rather than claim parity.
 
-## Candidate public contract (not approved)
+## Candidate public contract (for review, not approved)
 
-Preserve the existing signed tuple convention. Prefer widening its two
-entries to Scalar, rather than adding a second finite-distance syntax:
+The primary design choice is to preserve the existing signed interval
+syntax and the existing explicit through-all keyword, rather than invent
+a general extrusion builder. Use the existing Depth.THROUGH_ALL value
+for an explicitly unbounded tuple side. Do not extend the Depth enum:
+HoleIR currently interprets every Depth member as through-all.
 
 ```python
+# Existing source, unchanged.
+sketch.extrude(10)
+sketch.extrude(10, dir=Direction.BOTH)
+sketch.extrude((-2, 8))
+sketch.extrude(through_all=True)
+
+# Candidate extensions, not implemented.
 sketch.extrude((-back_mm, front_mm))
+sketch.extrude((Depth.THROUGH_ALL, front_mm))
+sketch.extrude((-back_mm, Depth.THROUGH_ALL))
+sketch.extrude((Depth.THROUGH_ALL, Depth.THROUGH_ALL))
 ```
 
-For mixed finite/unbounded and reference modes, review a side-local
-representation using the same ordered (lower, upper) convention. One
-candidate is an explicit typed ThroughAll extent value in the appropriate
-tuple entry, rather than an undocumented None or numeric infinity. The
-actual public spelling, direction semantics of reference extents and whether
-a dedicated extent value is needed must be reviewed together. Preserve
-through_all=True unchanged; no implicit change from its current negative
-support-normal direction. Do not allow through-all to create an independent
-infinite body. Do not silently broaden material participants.
+A finite tuple entry is a signed coordinate relative to the sketch start;
+the lower entry must initially be <=0, the upper >=0, and a wholly
+finite interval must have positive thickness. A Depth value has meaning
+only in its tuple side. Unbounded tools require an exact eligible cut
+receiver and cannot be named or realized as an independent infinite
+body. Preserve through_all=True as the existing negative support-normal
+cut, including its current eligibility. A numeric zero with no authored
+expression may be omitted on the wire; an expression currently evaluating
+to zero must retain its dependency. Do not change the existing
+Direction.BOTH total-thickness convention or admit a second direction
+argument with a signed tuple.
+
+Shape2D.extrude and Sketch.extrude should use the same finite scalar and
+tuple normalization. Shape2D has no attached receiver and must not accept
+an unbounded tool unless a separately reviewed consumption contract
+supports it. Keep the existing scalar/tuple wire format for old inputs.
+
+### Reference and start modes
+
+Pinned schema now confirms to / to2 independently accept a selected
+point on geometry, named plane or construction point. The second side
+only ends on a level parallel to the sketch; a slanted or curved face
+is refused. The command accepts to_offset / to_offset2 as independent
+length expressions. To Next is a separate one-sided mode and is not
+compatible with symmetric or through-all extent. The command also
+accepts start_offset and from, and symmetric_offset has a distinct
+two-body result contract.
+
+Prefer direct keywords for genuinely single-sided start/extent choices
+rather than a class hierarchy. A candidate for review is
+`sketch.extrude(to_next=True, dir=Direction.POSITIVE)` and
+`sketch.extrude(distance, start_offset=offset_mm)`.
+For To Object on independently selected sides, review the smallest
+explicit reference value carrying a source and optional offset, in the
+same signed-side tuple convention; avoid arbitrary raw XYZ picks or
+invented target identity. Do not commit the reference spelling before
+the actual source-binding path and direct feasibility are checked.
+
+A named parameter-driven construction plane is a useful first reference
+witness because it avoids ambiguous point-pick identity. Exact body
+face/vertex and construction-point variants must retain actual source
+identity rather than resolve the first geometrically matching face.
+To Next is dynamic geometric search, not To Object with a fixed source.
+For a Join, the pinned upstream test at lines 684–705 demonstrates
+consumption of the nearest lid despite an explicit Base target. Do not
+admit that mode through the current single-receiver contract without a
+separate measured result/ownership decision.
+
+Separate symmetric clearance offset from ordinary signed start offset:
+the former can create two independent bodies and must not be accepted
+as a scalar result merely because the same Extrude command is used.
 
 ## Evidence and concrete owners
 
@@ -133,3 +188,69 @@ program. No numbering after the current P4 package is assigned here.
   feature framework.
 - Existing material/occurrence blockers #1030/#1032/#1033 remain separately
   recorded; do not reopen R1–R5 or promise unsupported combinations.
+
+## Pinned schema and concrete implementation review (2026-12-16)
+
+The actual 0.61.0 schema is
+[features.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/features.rs)
+(ExtrudeParams) with reference shapes in
+[types.rs](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/schema/types.rs).
+Use that revision, not the current upstream default branch.
+
+| UI/extent intent | Command fields | Exact additional restriction |
+| --- | --- | --- |
+| Two finite sides | distance, distance2, direction | Each expression is authored; the second runs opposite to the first |
+| Either side Through All | through_all / through_all2 | Exact material receiver; no standalone infinite body |
+| Either side To Object | to / to2, to_offset / to_offset2 | to2 supports levels, not slanted or curved faces; do not generalize first-side behavior |
+| To Next | to_next | One-sided; no symmetric or conflicting extent; dynamic nearest material |
+| Offset start | start_offset | Signed length relative to start plane; verify both orientations |
+| From Object | from, optional start_offset | Named plane/point or point selection; follow actual reference |
+| Symmetric clearance | symmetric_offset, start_offset | Potential two-body material result, distinct from ordinary symmetric total thickness |
+
+Pinned tests extrude_convention_tests.rs:249–359 cover both through-all
+sides, second-side To Object/offset, two-object joins and typed curved
+or slanted second-side refusal. Lines 477–596 cover symmetric clearance,
+two independent wings and invalid mixed settings. Lines 613–735 cover
+To Next behavior, replay, nearest-lid consumption and per-region
+termination. These upstream assertions are not CBPF acceptance.
+
+Research draft [#1117](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1117)
+adds seven isolated direct-command cases for named To Object planes and
+offsets in both directions, finite/To Object and both-object sides,
+start offset and From Object, and To Next with a moving slab. Their
+oracles use exact bounds, analytic volume, unchanged unrelated witness,
+feature ID, independent parameter edits and cold reopening. Execution
+results remain pending at this checkpoint. The branch must not merge.
+
+### Required consumer review before implementation
+
+| Current consumer | Consequence |
+| --- | --- |
+| frontend/primitives2d/shape.py and frontend/sketch.py | Both currently pass literal tuple entries through without dimension conversion. Share conversion; do not duplicate numeric semantics. |
+| ir/parameter_units.py | Existing tuple/dataclass walker already visits each ScalarIR with default length role. No new parameter system is necessary. |
+| ir/extrude.py | Current tuple validates fixed numeric values only and serializes a raw list. Extend finite tuple values with dimension_dict per side. Retain authored_interval for finite distance-only bounds. |
+| translators/extrude.py | Current non-ScalarIR branch calls bounds(), freezing numeric values and omitting zero. Preserve existing scalar/symmetric path; for a signed tuple, lower upper and -lower as authored expressions. Maintain literal one-side compatibility. |
+| commands/extrude.py | distance2 is currently float only; widen to expression string. Preserve bind/bind_targets invariants and exact command target membership. |
+| translators/sketch_features.py | Standalone realization currently refuses through-all and actual Face support. Extend the guard to any unbounded side, not just the legacy flag. |
+| translators/booleans.py | Exact face/cardinal source and unshifted Boolean receiver rules are already implemented. Mixed unbounded cuts must use that binding, not realize a temporary infinite tool; never allow join or arbitrary implicit participants. |
+| ir/shape.py, ir/sheet_metal.py, backend/solidcraft/named_edges.py and pattern_sources.py | Existing finite datum, full-depth sheet cut, named-edge and pattern eligibility use through_all or numeric bounds. Review all before widening; dependent/reference extent must not accidentally pass a finite-distance guard. |
+
+Prefer one neutral semantic query for unbounded sides and a clear finite
+distance-only bound contract where actual consumers need it. Do not
+introduce a new operation hierarchy or a duplicate result ledger.
+Reference/start modes may need a distinct local intent record only if
+the actual representation cannot carry the existing selected dependency.
+
+### Initial acceptance matrix
+
+| Form | Scope to qualify |
+| --- | --- |
+| (0, 10), (-10, 0), (-4, 10) | Old literal payload and geometry unchanged |
+| (-back_mm, front_mm) | Independent length roles, serialized expressions, both sides edit/reopen |
+| (-back_mm, 0) and (0, front_mm) | Fixed zero omittable; parameter-driven zero remains authored |
+| Mixed Depth.THROUGH_ALL tuple | Both orientations; same exact cut receiver, unbounded side cannot be standalone or joined |
+| Both unbounded sides | Same receiver cut; exact unaffected witness; no dynamic participant admission |
+| Named plane reference and start offset | Select only after #1117 results and exact reference binding review |
+| To Next | Prefer standalone new-body candidate first; no automatic join admission |
+
+No product code or numbered step allocation is authorized by this design.
