@@ -49,6 +49,20 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0180] - 2026-12-16
+
+### Internal architecture
+
+- **Changed:** Share the existing ordered Move source and rigid datum
+  history rules. Keep literal placement, exact retained material roles,
+  symbolic offsets and reference resolution behavior.
+- **Fixed:** Direct symbolic Move authoring refuses terminal joint
+  results consistently with ordinary Shape authoring.
+- **Changed:** Applied Pattern and Mirror planning share the existing
+  target/tool binding check while retaining their separate validated
+  consuming exceptions. No new modeling mode, public signature or
+  runtime requirement.
+
 ## [Step 0179] - 2026-12-15
 
 ### Public API and behavior

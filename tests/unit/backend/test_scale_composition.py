@@ -228,3 +228,25 @@ def test_owner_and_planner_consult_shared_continuation_policy(monkeypatch):
     monkeypatch.setattr(translator, "validate_pattern_tool_uses", lambda model: None)
     with pytest.raises(ForgeError, match="ordered Scale, Move and Rotate"):
         translator.plan_model(model)
+
+
+@pytest.mark.parametrize("symbolic", [False, True])
+def test_split_move_authoring_preserves_exact_retained_side(symbolic):
+    """Given: A split with individually retained material roles.
+    When: Move the selected role instead of the aggregate result.
+    Then: Preserve role identity and refuse the complete partition.
+    """
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    partition = ShapeIR(SplitIR(stock, Plane.YZ))
+    role = ShapeIR(SplitSideIR(partition, Keep.POSITIVE))
+    dx = ParameterIR("shift_mm", LiteralIR(4), "mm") if symbolic else 4
+    moved = role.translated(dx, 0, 0)
+    assert isinstance(moved.geometry, BodyMoveIR)
+    assert moved.geometry.source is role
+    assert moved.geometry == BodyMoveIR(role, (dx, 0, 0))
+    assert role.translated(0, 0, 0) is role
+    with pytest.raises(ForgeError) as convenience:
+        partition.translated(dx, 0, 0)
+    with pytest.raises(ForgeError) as direct:
+        BodyMoveIR(partition, (dx, 0, 0))
+    assert convenience.value.code == direct.value.code == "INVALID_SPLIT"
