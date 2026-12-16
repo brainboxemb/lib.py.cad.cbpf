@@ -243,6 +243,8 @@ class ExtrudeIR:
 
     def authored_interval(self) -> tuple[ScalarValue, ScalarValue]:
         """Retain the signed authored extrusion interval."""
+        if self.from_object is not None:
+            raise _invalid()
         lower, upper = self.travel_interval()
         return (
             add_scalar(lower, self.start_offset),
@@ -252,12 +254,14 @@ class ExtrudeIR:
     def travel_interval(self) -> tuple[ScalarValue, ScalarValue]:
         """Retain finite endpoints relative to the selected start."""
         distance = self.distance
-        if self.is_unbounded or self.has_reference_extent or distance is None:
+        if self.is_unbounded or self.to_next or distance is None:
             raise _invalid()
         if isinstance(distance, tuple):
             lower, upper = distance
-            assert isinstance(lower, (int, float, ScalarIR))
-            assert isinstance(upper, (int, float, ScalarIR))
+            if not isinstance(lower, (int, float, ScalarIR)) or not isinstance(
+                upper, (int, float, ScalarIR)
+            ):
+                raise _invalid()
             return lower, upper
         if self.direction is Direction.BOTH:
             return scale_scalar(distance, -0.5), scale_scalar(distance, 0.5)

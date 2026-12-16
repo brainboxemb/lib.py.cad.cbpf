@@ -11,13 +11,14 @@ from cbpf.backend.solidcraft.translators.datum import (
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.text import require_text_sketch
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.dimensions import literal_dimension
-from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.extrude import ExtentSideIR, ExtrudeIR, ToObjectIR
 from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
 )
-from cbpf.ir.scalar import ScalarIR, add_scalar
+from cbpf.ir.scalar import ScalarIR, add_scalar, scale_scalar
 from cbpf.ir.shape import Reference
 from cbpf.ir.sketch import (
     Boolean2DIR,
@@ -45,6 +46,9 @@ class ExtrudePlan:
     selected: tuple[int, ...] = ()
     pattern_selection: PatternProfileSelectionIR | None = None
     datum: CardinalDatumPlan | None = None
+    to_plane: Plane | ConstructionPlaneIR | None = None
+    to_plane2: Plane | ConstructionPlaneIR | None = None
+    from_plane: Plane | ConstructionPlaneIR | None = None
 
     @property
     def independent_text(self) -> bool:
@@ -74,13 +78,23 @@ class ExtrudeTranslator:
             allow_independent=isinstance(source, SketchIR),
             unsupported_extent=(
                 intent.through_all
+                or intent.has_extended_extent
                 or intent.profiles is not None
                 or intent.direction is Direction.BOTH
                 or isinstance(intent.distance, tuple)
             ),
         )
+        to_plane = to_plane2 = None
         if intent.through_all:
             command = ExtrudeCommand(None, "negative", through_all=True)
+        elif intent.to_next:
+            command = ExtrudeCommand(
+                None,
+                "negative" if intent.direction is Direction.NEGATIVE else "positive",
+                to_next=True,
+            )
+        elif isinstance(intent.distance, tuple):
+            command, to_plane, to_plane2 = _interval_command(intent.distance)
         elif isinstance(intent.distance, ScalarIR):
             direction = (
                 "symmetric"
@@ -91,7 +105,8 @@ class ExtrudeTranslator:
             )
             command = ExtrudeCommand(native_scalar(intent.distance), direction)
         else:
-            lower, upper = intent.bounds()
+            lower, upper = intent.travel_interval()
+            assert not isinstance(lower, ScalarIR) and not isinstance(upper, ScalarIR)
             if intent.direction is Direction.BOTH:
                 command = ExtrudeCommand(upper - lower, "symmetric")
             elif lower == 0:
@@ -100,6 +115,8 @@ class ExtrudeTranslator:
                 command = ExtrudeCommand(-lower, "negative")
             else:
                 command = ExtrudeCommand(upper, "positive", -lower)
+        if intent.start_offset != 0:
+            command = replace(command, start_offset=native_scalar(intent.start_offset))
         if intent.taper_deg != 0:
             command = replace(command, taper=native_scalar(intent.taper_deg, "deg"))
         pattern_selection = None
@@ -111,11 +128,20 @@ class ExtrudeTranslator:
             command = replace(command, all_profiles=True)
         datum = None
         if isinstance(sketch.plane, Reference):
-            if intent.through_all:
+            if intent.is_unbounded:
                 datum = plan_cardinal_datum(sketch.plane)
             elif sketch.plane.is_extrusion_datum:
                 datum = plan_extrusion_datum(sketch.plane)
-        return ExtrudePlan(sketch, command, selected, pattern_selection, datum)
+        return ExtrudePlan(
+            sketch,
+            command,
+            selected,
+            pattern_selection,
+            datum,
+            to_plane,
+            to_plane2,
+            intent.from_object,
+        )
 
     def _material(
         self, source: ProfileIR
@@ -139,6 +165,49 @@ class ExtrudeTranslator:
                 selected = (outer, inner)
             return (left, right), selected
         return (_entity(source),), ()
+
+
+def _interval_command(
+    bounds: tuple[ExtentSideIR, ExtentSideIR],
+) -> tuple[
+    ExtrudeCommand,
+    Plane | ConstructionPlaneIR | None,
+    Plane | ConstructionPlaneIR | None,
+]:
+    """Select the primary extent without losing a zero-initial expression."""
+    lower, upper = bounds
+    # Prefer the unbounded or reference side as primary. A finite zero
+    # primary cannot encode the direction of a secondary Through All.
+    negative = (
+        lower is None
+        or (upper is not None and isinstance(lower, ToObjectIR)
+            and not isinstance(upper, ToObjectIR))
+        or (upper == 0 and not isinstance(lower, ToObjectIR))
+    )
+    primary, secondary = (lower, upper) if negative else (upper, lower)
+    first_sign = -1 if negative else 1
+
+    def length(side: ExtentSideIR, sign: int) -> float | str | None:
+        if side is None or isinstance(side, ToObjectIR):
+            return None
+        return native_scalar(scale_scalar(side, sign))
+
+    first_ref = primary if isinstance(primary, ToObjectIR) else None
+    second_ref = secondary if isinstance(secondary, ToObjectIR) else None
+    command = ExtrudeCommand(
+        length(primary, first_sign),
+        "negative" if negative else "positive",
+        length(secondary, -first_sign) if secondary != 0 else None,
+        through_all=primary is None,
+        through_all2=secondary is None,
+        to_offset=native_scalar(first_ref.offset) if first_ref is not None else 0,
+        to_offset2=native_scalar(second_ref.offset) if second_ref is not None else 0,
+    )
+    return (
+        command,
+        first_ref.reference if first_ref is not None else None,
+        second_ref.reference if second_ref is not None else None,
+    )
 
 
 def _entity(source: ProfileIR) -> Entity:

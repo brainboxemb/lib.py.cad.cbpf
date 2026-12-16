@@ -63,6 +63,7 @@ from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import Face
+from cbpf.shared.geometry.plane import Plane
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep
 
@@ -82,6 +83,13 @@ class SolidExecutor:
         self._sketches = sketches
         self._sheets = SheetMetalExecutor(context, sketches)
         self.topology = TopologyExecutor(context)
+
+    def _extent_plane(self, plane: Plane | ConstructionPlaneIR | None) -> int | str | None:
+        if plane is None:
+            return None
+        if isinstance(plane, Plane):
+            return plane.value
+        return self._context.plane_reference(plane)
 
     def execute(
         self,
@@ -236,7 +244,17 @@ class SolidExecutor:
                     expected_new_bodies = len(selected)
                 source_sketch = sketch_id
                 if command.through_all and normal_sign < 0:
-                    command = replace(command, direction="positive")
+                    command = replace(
+                        command,
+                        direction="positive" if command.direction == "negative" else "negative",
+                    )
+                reference = step.extrusion
+                command = replace(
+                    command,
+                    to_plane=self._extent_plane(reference.to_plane),
+                    to_plane2=self._extent_plane(reference.to_plane2),
+                    from_plane=self._extent_plane(reference.from_plane),
+                )
                 sketches.append(sketch_id)
                 command = command.bind_sketch(
                     sketch_id,
