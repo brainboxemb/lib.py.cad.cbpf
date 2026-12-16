@@ -433,7 +433,9 @@ def test_axis_point_degenerate_refusal(native_case, native_session, native_query
     output, command = native_case("axis_point_degenerate")
     query = native_query
     with native_session(output, command, role="build") as backend:
-        before = query(backend, "timeline.list", {})
+        before = query(
+            backend, "document.inspect", {"bodies": "names", "timeline": "summary"}
+        )
         with pytest.raises(ForgeError, match="point is on the axis"):
             _feature(
                 backend,
@@ -443,5 +445,10 @@ def test_axis_point_degenerate_refusal(native_case, native_session, native_query
                 point={"point": [0, 0, 50]},
                 name="Degenerate",
             )
-        assert query(backend, "timeline.list", {}) == before
+        after = query(
+            backend, "document.inspect", {"bodies": "names", "timeline": "summary"}
+        )
+        assert after["timeline"] == before["timeline"]
+        assert after["bodies"] == before["bodies"]
+        assert after["params"] == before["params"]
         assert backend.measure() == ()
