@@ -8,7 +8,7 @@ from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR, ToObjectIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.scalar import LiteralIR, scale_scalar
+from cbpf.ir.scalar import LiteralIR, add_scalar, scale_scalar
 from cbpf.ir.shape import BooleanIR, Face
 from cbpf.shared.geometry import Direction, Faces, Plane
 
@@ -207,3 +207,100 @@ def test_exact_support_open_interval(both, native_case, native_session, native_q
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             check(backend, height_value)
+
+
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-TO-NEXT-REPLAY"
+)
+def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
+    """The stopping body may change as earlier independent solids move."""
+    output, command = native_case("to_next_replay")
+    path = output / "model.sc"
+    query = native_query
+    near = _parameter("near_mm", 20)
+    slab = ShapeIR(BoxIR(20, 20, 2), name="Near").translated(
+        0, 0, add_scalar(near, 1)
+    )
+    far = ShapeIR(BoxIR(20, 20, 2), position=(0, 0, 41), name="Far")
+    cylinder = ShapeIR(ExtrudeIR(_profile(), None, to_next=True), name="Cylinder")
+
+    def check(backend, distance):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Near", "Far", "Cylinder"}
+        for name in ("Near", "Far"):
+            assert bodies[name].closed
+            assert bodies[name].volume_mm3 == pytest.approx(800)
+        assert bodies["Near"].minimum[2] == pytest.approx(distance)
+        assert bodies["Far"].minimum[2] == pytest.approx(40)
+        body = bodies["Cylinder"]
+        upper = min(distance, 40)
+        assert body.closed
+        assert body.minimum == pytest.approx((-5, -5, 0))
+        assert body.maximum == pytest.approx((5, 5, upper))
+        assert body.volume_mm3 == pytest.approx(25 * math.pi * upper)
+        assert query(backend, "timeline.inspect", {"feature": feature})["id"] == feature
+
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(ModelIR((slab, far, cylinder)))
+        feature = executed.created_features[-1]
+        check(backend, 20)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 20)
+        for distance in (50, 10, 20):
+            _edit(backend, query, "near_mm", distance)
+            check(backend, distance)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, distance)
+
+
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-REFERENCE-JOIN-REPLAY"
+)
+def test_reference_join_keeps_stop_independent(
+    native_case, native_session, native_query
+):
+    """An explicit join receiver does not absorb the stopping slab."""
+    output, command = native_case("reference_join_replay")
+    path = output / "model.sc"
+    query = native_query
+    reach = _parameter("reach_mm", 30)
+    stock = ShapeIR(BoxIR(40, 40, 10), position=(0, 0, 5), name="Stock")
+    stop = ShapeIR(BoxIR(20, 20, 2), name="Stop").translated(
+        0, 0, add_scalar(reach, 1)
+    )
+    plane = ConstructionPlaneIR(Plane.XY, origin=(0, 0, reach))
+    tool = ShapeIR(
+        ExtrudeIR(_profile("Boss", Face(stock, Faces.TOP)), (0, ToObjectIR(plane)))
+    )
+    result = ShapeIR(BooleanIR(stock, tool, "join"))
+
+    def check(backend, height):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Stock", "Stop"}
+        body, lid = bodies["Stock"], bodies["Stop"]
+        assert body.closed and lid.closed
+        assert body.minimum == pytest.approx((-20, -20, 0))
+        assert body.maximum == pytest.approx((20, 20, height))
+        assert body.volume_mm3 == pytest.approx(16000 + 25 * math.pi * (height - 10))
+        assert lid.minimum == pytest.approx((-10, -10, height))
+        assert lid.maximum == pytest.approx((10, 10, height + 2))
+        assert lid.volume_mm3 == pytest.approx(800)
+        assert query(backend, "timeline.inspect", {"feature": feature})["id"] == feature
+
+    with native_session(output, command, role="build") as backend:
+        executed = backend.execute(ModelIR((stop, result)))
+        feature = executed.created_features[-1]
+        check(backend, 30)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 30)
+        for height in (40, 20, 30):
+            _edit(backend, query, "reach_mm", height)
+            check(backend, height)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, height)

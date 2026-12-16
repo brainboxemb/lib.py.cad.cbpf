@@ -47,7 +47,8 @@ def test_symbolic_signed_interval(source, back):
 
 
 @pytest.mark.verifies(
-    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-REUSABLE-REFERENCE-AND-OFFSET-INTENT"
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN",
+    id="TEST-REUSABLE-REFERENCE-AND-OFFSET-INTENT",
 )
 def test_reusable_reference_and_offset_intent():
     """Reference termination remains a plane dependency, not an initial length."""
@@ -159,7 +160,8 @@ def test_invalid_extent_combinations(kwargs):
 
 
 @pytest.mark.verifies(
-    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-TO-NEXT-IS-ONE-SIDED-AND-NEVER-IMPLICIT-JOIN"
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN",
+    id="TEST-TO-NEXT-IS-ONE-SIDED-AND-NEVER-IMPLICIT-JOIN",
 )
 def test_to_next_is_one_sided_and_never_implicit_join():
     with Sketch("Profile") as sketch:
