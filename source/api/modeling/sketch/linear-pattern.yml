@@ -4,13 +4,15 @@ form: method
 receiver: sketch
 summary: Repeat sketch geometry along a straight row.
 description: |
-  Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Specify either spacing (nonzero pitch between adjacent instances) or extent (positive total first-to-last distance), in millimeters. Both count and distance may contain parameter expressions. Negative spacing reverses travel independently of reversal. Count one keeps only the original and the editable pattern.
+  Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original.
+
+  **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form.
 
   **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions.
 
   **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-  **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is currently supported with spacing, not extent. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
+  **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
 
   The returned pattern includes the original geometry and its copies.
 usage:
@@ -54,11 +56,27 @@ usage:
       with Sketch("Row") as sketch:
           seed = Circle2D(d=4)
           sketch.linear_pattern(seed, count=4, extent=90)
+  - description: Repeat circles with a cyclic list of gaps.
+    code: |
+      from cbpf import Circle2D, Sketch
+
+      with Sketch("Row") as sketch:
+          seed = Circle2D(d=4)
+          sketch.linear_pattern(seed, count=5, spacing_list=[10, 20, 30])
+  - description: Fit a circle row in 80 mm with a copy at the exact end.
+    code: |
+      from cbpf import Circle2D, Sketch
+
+      with Sketch("Row") as sketch:
+          seed = Circle2D(d=4)
+          sketch.linear_pattern(seed, spacing=30, extent=80, copy_at_end=True)
 parameters:
   - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
-  - {name: count, type: Scalar, kind: keyword-only, description: Number of instances including the original.}
-  - {name: spacing, type: "Scalar | None", kind: keyword-only, default: null, description: Pitch in mm; mutually exclusive with extent.}
-  - {name: extent, type: "Scalar | None", kind: keyword-only, default: null, description: Positive first-to-last distance in mm; mutually exclusive with spacing.}
+  - {name: count, type: "Scalar | None", kind: keyword-only, default: null, description: "Number including the original; omit only with spacing and extent."}
+  - {name: spacing, type: "Scalar | None", kind: keyword-only, default: null, description: "Signed nonzero pitch with count; positive pitch with extent, in mm."}
+  - {name: extent, type: "Scalar | None", kind: keyword-only, default: null, description: Positive total first-to-last distance in mm.}
+  - {name: spacing_list, type: "list[Scalar] | None", kind: keyword-only, default: null, description: Positive cyclic gaps in mm with count.}
+  - {name: copy_at_end, type: bool, kind: keyword-only, default: false, description: Add the exact end position with spacing and extent.}
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Local in-plane direction.}
   - {name: alignment, type: str, kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: bool, kind: keyword-only, default: false, description: Reverse the row direction.}

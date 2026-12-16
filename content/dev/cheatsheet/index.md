@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0180**
+Step: **step0181**
 
-Source revision: `588815c1124291a36c5565bcba1ba570a7e0d726`
+Source revision: `b1b94d80b6e1274c4bda8dd71e7106bc915c394d`
 
 Qualification: **passed**
 
@@ -108,7 +108,7 @@ Qualification: **passed**
 | [Sketch.circular_pattern](../api/sketch/#sketch-circular-pattern) | Method | `sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='start', reversed=False)` | Repeat sketch geometry around a center. |
 | [SketchPattern.exclude](../api/sketch/#sketch-exclude) | Method | `grid.exclude(indices)` | Select the initial grid regions except those specified. |
 | [Sketch.line](../api/sketch/#sketch-line) | Method | `sketch.line(*, start, end)` | Define a single open line in a sketch. |
-| [Sketch.linear_pattern](../api/sketch/#sketch-linear-pattern) | Method | `sketch.linear_pattern(source, *, count, spacing=None, extent=None, direction=Axis.X, alignment='start', reversed=False, auto_suppress=False)` | Repeat sketch geometry along a straight row. |
+| [Sketch.linear_pattern](../api/sketch/#sketch-linear-pattern) | Method | `sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment='start', reversed=False, auto_suppress=False)` | Repeat sketch geometry along a straight row. |
 | [Sketch.mirror](../api/sketch/#sketch-mirror) | Method | `sketch.mirror(source, axis)` | Create linked reflected copies of sketch geometry. |
 | [Sketch.rectangular_pattern](../api/sketch/#sketch-rectangular-pattern) | Method | `sketch.rectangular_pattern(source, *, count, spacing, alignment='start', reversed=False, suppress=None)` | Repeat sketch geometry in a rectangular grid. |
 | [SketchPattern.select](../api/sketch/#sketch-select) | Method | `grid.select(indices)` | Select specified regions from the initial grid. |
@@ -208,7 +208,7 @@ Qualification: **passed**
 | [Shape.fillet](../api/features/#features-fillet) | Method | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a constant radius. |
 | [Sketch.revolve](../api/features/#features-revolve) | Method | `sketch.revolve(*, axis, angle=360, sym=False, name=None)` | Revolve one closed sketch profile around a coplanar axis. |
 | [Shape.circular_pattern](../api/features/#features-shape-circular-pattern) | Method | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature around an axis. |
-| [Shape.linear_pattern](../api/features/#features-shape-linear-pattern) | Method | `shape.linear_pattern(source=None, *, count, spacing=None, extent=None, direction=Axis.X, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature along a straight line. |
+| [Shape.linear_pattern](../api/features/#features-shape-linear-pattern) | Method | `shape.linear_pattern(source=None, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature along a straight line. |
 | [Shape.path_pattern](../api/features/#features-shape-path-pattern) | Method | `shape.path_pattern(source=None, *, path, count, spacing, feature=None, suppress=None)` | Repeat a body or applied feature along a closed sketch path. |
 | [Shape.rectangular_pattern](../api/features/#features-shape-rectangular-pattern) | Method | `shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature in a rectangular grid. |
 | [Shape.shell](../api/features/#features-shell) | Method | `shape.shell(thickness, *, open=Faces.TOP)` | Hollow a solid with a constant inward wall thickness. |

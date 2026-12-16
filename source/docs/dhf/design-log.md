@@ -1,3 +1,12 @@
+# Step0181 — Complete linear distance modes (Candidate)
+
+[Change 0450](changes/0450-complete-linear-distance-modes.md), #947/#1111.
+Previously approved P4 one-direction distance modes; keep the accepted
+S179 neutral quantity and wire owners, exact source and observed identities.
+Focused 49757824757 passed 2530 unit, seven architecture and 17 selected
+SolidCraft cases, including all nine new replay/profile cases. Full
+qualification on the allocated step is pending. No runtime upgrade.
+
 # Step0180 — Shared Move, datum and applied feature rules (Candidate)
 
 [Change 0449](changes/0449-shared-move-datum-applied-feature-rules.md), #947.
