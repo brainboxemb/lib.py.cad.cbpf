@@ -50,3 +50,14 @@ extrusion or runtime scope.
    accepted S181 evidence. Synchronize #1112 documentation first.
 
 No new public class, hierarchy, separate executor or source family.
+
+## Candidate evidence
+
+S181 retrospective #1112 merged at a57fca50 and was synchronized into
+the candidate before focused qualification. Run 49769278839 at exact
+head dbe3752eebbb90c85ad40958bdd3ee60db855242 passed lint, format, typing,
+seven architecture cases, active API, 2560 unit cases, all ten selected
+SolidCraft replay cases and the four module checks. Earlier inventory,
+format and count-diagnostic failures were repaired without removing
+assertions or weakening gates. Allocate step0182 to full qualification;
+this focused evidence does not establish acceptance.

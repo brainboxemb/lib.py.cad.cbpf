@@ -182,7 +182,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S179 | Shared pattern quantities | Accepted; permanent 49741309881 and exact archive 929b8be7 verified |
 | S180 | Shared Move, datum and applied feature rules | Accepted; permanent 49745636036 and exact archive 394bbe8a verified |
 | S181 | P4 — Remaining one-direction distance modes | Accepted; permanent 49760495303 and exact archive bcbf6ba3 verified |
-| Later | P4 — Two-direction distance modes and extrusion extents | Separate functional contract reviews |
+| S182 | P4 — Independent rectangular distance modes | Candidate #1113; focused 49769278839 passed; full qualification pending |
+| Later | P4 — Independent extrusion extents | Separate functional contract review |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
