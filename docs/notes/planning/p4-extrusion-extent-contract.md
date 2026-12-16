@@ -19,8 +19,8 @@ material result ownership, taper, sketch topology or placement architecture.
 | Independent finite signed bounds | Literal only | #1096: both orientations, zero-initial expression | Extend both entries to expressions |
 | Through-all on same support | Supported | Accepted legacy cases | Preserve existing spelling and behavior |
 | Mixed finite/unbounded and both unbounded | Missing | #1096/#1117: inside and exact attached stock, explicit receiver and untouched witnesses | Extend existing exact cut contract |
-| To Object: reusable plane | Missing | Both directions, both sides, independent offsets, name and ID | Use exact existing plane owner |
-| To Object: planar body face | Missing | Exact saved face-name and geometry replay | Conditional on proof of unique raw pick |
+| To Object: reusable plane | Missing | Both directions, both sides, independent offsets, name and ID; exact receiver Cut and Join | Use exact existing plane owner |
+| To Object: planar body face | Missing | Exact saved face-name and geometry replay, including explicit receiver Join | Conditional on proof of unique raw pick |
 | Start offset / From Object | Missing as independent extent input | Nine plane/offset/direction variants; exact planar face replay | Reuse supported plane references; face conditional |
 | To Next | Missing | Dynamic nearest switch; explicit target cut from inside and exact attached face | Standalone and exact receiver cut; no automatic join |
 | Symmetric clearance | Missing | Pinned upstream evidence of two independent wings | Separate material-result contract; not ordinary start offset |
@@ -47,11 +47,12 @@ unsupported combinations explicitly.
    no product implementation or number assignment from this draft alone.
 
 The detailed command mapping, source-owner analysis, test matrix and
-retained failed attempts follow below. The latest direct result is
-35/35 at f3a1ddb9, run 49779336939, followed by 39/40 at 58d22f17,
-run 49779976265. The latter falsified the predicted implicit face join.
-A revised exact-participant test at 202c04ad is awaiting qualification.
-These are direct research results, not full CBPF qualification.
+retained failed attempts follow below. The latest complete direct result
+is **40/40** at 202c04ad, [run 49780613140](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49780613140).
+The preceding 39/40 run 49779976265 falsified the predicted implicit
+face join. The revised exact-participant test passed its complete
+geometry, identity, edit and reopen checks. These are direct research
+results, not full CBPF qualification.
 
 ## Candidate public contract (for review, not approved)
 
@@ -381,6 +382,10 @@ the following together:
 - To Next as one-sided standalone creation or exact bound cut, with
   an explicit declaration-order and recomputation contract. No implicit
   consumption of a nearest lid by Join.
+- Explicit single-receiver To Object Cut and Join where the actual
+  end-reference family preserves the exact material participant. The
+  40-case run proves separate stopping-slab retention for the measured
+  plane and exact planar face Join; it does not prove arbitrary topology.
 
 Body-face To Object/From Object selection and dynamic nearest-body
 replacement are separately investigated in #1117. Run 49777655578 at
@@ -491,14 +496,16 @@ identity and replay assertions were not reached. Preserve this failed
 hypothesis as evidence; do not treat it as a product defect or a
 complete face-join qualification.
 
-Revision 202c04ad tests the revised explicit-target contract with
-analytic Base volume, exact Lid volume and bounds, stable feature ID,
-saved face name, independent limit edits and reopen. The earlier failed
-run is retained; no case is removed. Pending that result, consider
-plane-reference joins on the exact receiver only as a review candidate.
-Face joins remain conditional on exact pick identity and verified
-participant preservation. The separate To Next counterexample remains
-a reason not to admit an automatic join.
+Revision 202c04ad passed **40/40** in run 49780613140. The revised
+face case proves analytic Base volume, separate Lid volume and bounds,
+stable feature ID, saved face name, independent limit edits and reopen.
+Both plane and face To Object joins kept the explicit Base receiver and
+left Lid independent. The earlier failed run is retained; no case was
+removed. The bounded explicit-target To Object join is therefore a
+review candidate, with face eligibility conditional on exact pick
+identity. Do not equate it with automatic To Next joins: the pinned
+upstream To Next example consumes the stopping lid even with an explicit
+Base target. Do not extend that material-participant behavior by analogy.
 
 Run 49779765449 was refused by the formatting gate, before geometry.
 The corrected 58d22f17 passed static gates; its single failure is the
