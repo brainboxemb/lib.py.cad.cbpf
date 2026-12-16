@@ -186,6 +186,39 @@ before selecting an API. No SolidCraft upgrade.
 | To Object | Verify selected object identity and recomputation after its edit, both orientations as supported; invalid/missing reference rejection |
 | Negative cases | reversed/nonspanning or both zero bounds, conflicting direction, incompatible mode or operand, invalid references, no mutation on definition refusal |
 
+### Acceptance placement and compatibility lock
+
+Extend the existing frontend extrusion tests
+`tests/unit/frontend/test_extrude.py` rather than create a separate
+public extent model. Its existing tests cover five finite modes,
+distinct tuple-versus-symmetric intent, exact Sketch/Profile source,
+and seven invalid combinations with the established Expected nonzero
+diagnostic. Retain all of them. Add public tests for both authoring
+entry points, especially one initially zero expression, wrong units,
+bool and nonfinite values, nonspanning signed bounds and an incompatible
+direction. Check old literal IR and command payloads byte-for-byte where
+their serialization contract is unchanged.
+
+Place new neutral command/plan tests with the existing adapter
+extrusion tests. Assert independently authored expressions in distance
+and distance2, correct direction, selected reference IDs and offsets,
+omitted versus explicit zero fields, and exact target binding. A
+reference mode must not be accepted by an existing finite-only datum
+or lettering consumer simply because a numeric measurement exists.
+Check wrong root/order/owner, unsupported face role, unbounded new
+body, invalid cut receiver and invalid mixed keywords before mutation
+where the public authoring information suffices.
+
+Extend the existing public geometry corpus
+`tests/integration/forge/test_extrude_native.py` with representative
+saved expression edits, not a duplicate of every direct-command probe.
+The neutral backend integrations should cover the wire and observed
+identity path; public Forge integrations should establish ordinary
+model authoring and exact composition. Keep the research branch
+#1117 outside the accepted test inventory. Reuse its analytic oracles,
+not its direct command construction as a substitute for testing the
+public path. Maintain complete DEV gates for the approved milestone.
+
 ## Forward design queue — functional differences only
 
 Use the completed audit #1106, not a new inventory or architecture
