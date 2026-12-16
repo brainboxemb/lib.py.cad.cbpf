@@ -1135,6 +1135,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
         },
         "backend/solidcraft/translators/extrude.py": {
+            "cbpf.shared.geometry.frame",
             "cbpf.backend.solidcraft.translators.datum",
             "cbpf.ir.shape",
             "cbpf.ir.profile_selection",

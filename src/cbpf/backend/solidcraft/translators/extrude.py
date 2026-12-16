@@ -32,7 +32,8 @@ from cbpf.ir.sketch import (
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.direction import Direction
-from cbpf.shared.geometry.plane import Plane
+from cbpf.shared.geometry.frame import XYZ, dot
+from cbpf.shared.geometry.plane import Plane, standard_frame
 
 Entity = SketchEntityIR
 
@@ -49,6 +50,32 @@ class ExtrudePlan:
     to_plane: Plane | ConstructionPlaneIR | None = None
     to_plane2: Plane | ConstructionPlaneIR | None = None
     from_plane: Plane | ConstructionPlaneIR | None = None
+
+    def validate_reference_planes(self, support_normal: XYZ | None = None) -> None:
+        """Require a parallel, stable plane for each reference extent."""
+        references = (self.to_plane, self.to_plane2, self.from_plane)
+        if all(reference is None for reference in references):
+            return
+        if isinstance(self.sketch.plane, ConstructionPlaneIR) and any(
+            isinstance(value, ScalarIR) for value in self.sketch.plane.normal()
+        ):
+            raise _unsupported_reference_plane()
+        if support_normal is None:
+            if self.datum is not None:
+                support_normal = self.datum.frame.z
+            else:
+                support_normal = self.sketch.standard_basis().z
+        for reference in references:
+            if reference is None:
+                continue
+            if isinstance(reference, Plane):
+                normal = standard_frame(reference).z
+            else:
+                if any(isinstance(value, ScalarIR) for value in reference.normal()):
+                    raise _unsupported_reference_plane()
+                normal = reference.basis().z
+            if not math.isclose(abs(dot(normal, support_normal)), 1, abs_tol=1e-7):
+                raise _unsupported_reference_plane()
 
     @property
     def independent_text(self) -> bool:
@@ -275,6 +302,14 @@ def _literal_contains(outer: Entity, inner: Entity) -> bool:
     return (
         math.hypot(dx, dy) + literal_dimension(inner.diameter) / 2
         < literal_dimension(outer.diameter) / 2
+    )
+
+
+def _unsupported_reference_plane() -> ForgeError:
+    return ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Reference extents require a stable plane parallel to the sketch.",
+        "backend_translation",
     )
 
 

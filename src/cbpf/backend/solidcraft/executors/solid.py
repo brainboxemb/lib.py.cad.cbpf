@@ -212,6 +212,9 @@ class SolidExecutor:
                     datum.validate_support(datum_face)
                     if datum.attach_face:
                         face = datum_face
+                step.extrusion.validate_reference_planes(
+                    face.normal if face is not None else None
+                )
                 sketch_id, curves, normal_sign, selected = self._sketches.create(
                     sketch,
                     face,

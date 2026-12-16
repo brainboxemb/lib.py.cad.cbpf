@@ -172,3 +172,16 @@ def test_to_next_is_one_sided_and_never_implicit_join():
     assert command.distance is None
     with pytest.raises(ForgeError, match="exact cut receiver"):
         Box(20, 20, 20) + tool
+
+
+@pytest.mark.verifies(
+    "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-REFERENCE-PLANE-PARALLEL"
+)
+@pytest.mark.parametrize("reference", [Plane.XZ, Plane.XY.rotate(x=20)])
+def test_reference_plane_must_be_parallel(reference):
+    with Sketch("Profile") as sketch:
+        Circle2D(d=10)
+    intent = sketch.extrude((0, ToObject(reference))).to_ir().geometry
+    plan = ExtrudeTranslator().translate(intent)
+    with pytest.raises(ForgeError, match="parallel"):
+        plan.validate_reference_planes()
