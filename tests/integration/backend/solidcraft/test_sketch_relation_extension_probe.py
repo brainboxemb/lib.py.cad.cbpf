@@ -517,9 +517,9 @@ def test_collinear_original_contours(native_case, native_session, native_query):
         moving = _contour(
             backend, query, [(29, 4.7), (39, 5.1), (40, 14.4), (28.7, 14)]
         )
-        relation_id = _relation(
-            backend, query, "collinear", fixed[0], moving[0]
-        )["constraint"]
+        relation_id = _relation(backend, query, "collinear", fixed[0], moving[0])[
+            "constraint"
+        ]
         for index, mode in ((1, "vertical"), (2, "horizontal"), (3, "vertical")):
             _align(backend, query, moving[index], mode)
         _dimension(backend, query, [moving[0]], "length", "width_mm")
