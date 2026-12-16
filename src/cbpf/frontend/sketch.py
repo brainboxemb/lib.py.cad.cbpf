@@ -12,6 +12,7 @@ from cbpf.frontend.axis_line import AxisLine
 from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.coordinates import Point, point2d
+from cbpf.frontend.extrusion import ExtentSide, extrusion_distance, reference_plane
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.pattern_inputs import rectangular_inputs
 from cbpf.ir.construction_plane import ConstructionPlaneIR
@@ -216,19 +217,25 @@ class Sketch:
 
     def extrude(
         self,
-        distance: Scalar | tuple[float, float] | None = None,
+        distance: Scalar | tuple[ExtentSide, ExtentSide] | None = None,
         *,
         through_all: bool = False,
         dir: Direction | None = None,
         name: str | None = None,
         profiles: list[tuple[float, float]] | SketchProfileSelection | None = None,
         taper_deg: Scalar = 0,
+        start_offset: Scalar = 0,
+        from_object: Plane | ConstructionPlane | None = None,
+        to_next: bool = False,
     ) -> Shape:
         """Extrude a completed sketch into solid geometry.
 
         Args:
             distance: Signed length or independent signed extent bounds in mm.
             through_all: Deferred through extent for a same-source subtraction.
+            start_offset: Signed distance along the sketch normal from the start.
+            from_object: Reusable plane defining the start.
+            to_next: Stop at the next body in the chosen direction.
             dir: Optional explicit direction; BOTH means total thickness.
             name: Optional authored body name.
             profiles: Exact closed regions containing local XY points, or an
@@ -242,17 +249,13 @@ class Sketch:
             or a deferred through-all tool for subtraction.
         """
         require_owned(self)
-        if through_all and name is not None:
+        if (through_all or (isinstance(distance, tuple) and any(side is None for side in distance))) and name is not None:
             raise ForgeError(
                 "INVALID_EXTRUDE",
                 "A through-all tool cannot have a name.",
                 "model_definition",
             )
-        extent = (
-            distance
-            if distance is None or isinstance(distance, tuple)
-            else dimension_value(distance)
-        )
+        extent = extrusion_distance(distance)
         selection: ProfileSelectionIR | None = None
         if isinstance(profiles, SketchProfileSelection):
             if profiles._owner is not self:
@@ -273,6 +276,9 @@ class Sketch:
                     through_all,
                     selection,
                     dimension_value(taper_deg),
+                    start_offset=dimension_value(start_offset),
+                    from_object=reference_plane(from_object) if from_object is not None else None,
+                    to_next=to_next,
                 ),
                 name=name,
             )
