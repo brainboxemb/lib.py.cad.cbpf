@@ -316,6 +316,22 @@ def resolve_feature_spans(
     return spans, indices
 
 
+def has_applied_feature_targets(
+    context: PlanContext,
+    indices: tuple[int, ...],
+    *,
+    consuming_index: int | None = None,
+) -> bool:
+    """Require a bound target and no tool except the validated consuming source."""
+    for index in indices:
+        step = context.step(index)
+        if step.target is None or (
+            step.tool is not None and index != consuming_index
+        ):
+            return False
+    return True
+
+
 def planning_error(message: str) -> ForgeError:
     """Preserve the existing owner/copy planning diagnostic."""
     return ForgeError("INVALID_BODY_COPY", message, "backend_translation")

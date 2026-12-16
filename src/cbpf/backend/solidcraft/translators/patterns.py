@@ -21,6 +21,7 @@ from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
+    has_applied_feature_targets,
     planning_error,
     resolve_feature_spans,
 )
@@ -75,8 +76,9 @@ def plan_pattern(
             if (
                 feature_indices[0] != source
                 and not is_applied_repeat(geometry.feature_source())
-            ) or seed.target is None:
+            ):
                 raise _unqualified_pattern()
+            consuming_index = None
             if is_drafted_join_pattern(geometry):
                 if (
                     not isinstance(seed.command, CombineCommand)
@@ -84,14 +86,13 @@ def plan_pattern(
                     or seed.tool is None
                 ):
                     raise _unqualified_pattern()
-            elif seed.tool is not None:
+                consuming_index = feature_indices[0]
+            if not has_applied_feature_targets(
+                context, feature_indices, consuming_index=consuming_index
+            ):
                 raise _unqualified_pattern()
         if geometry.operation_refs is not None:
-            if any(
-                context.step(index).tool is not None
-                or context.step(index).target is None
-                for index in feature_indices
-            ):
+            if not has_applied_feature_targets(context, feature_indices):
                 raise _unqualified_pattern()
         elif len(feature_indices) > 1 and geometry.kind != "rectangular":
             raise planning_error("Composed cut patterns require a rectangular pattern.")

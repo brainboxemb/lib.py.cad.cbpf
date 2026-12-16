@@ -18,6 +18,7 @@ from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
+    has_applied_feature_targets,
     planning_error,
     resolve_feature_spans,
 )
@@ -130,10 +131,8 @@ def plan_transform(
             ):
                 raise _unsupported_feature_mirror()
             consuming_cut = cut_index
-        if any(
-            (context.step(index).tool is not None and index != consuming_cut)
-            or context.step(index).target is None
-            for index in indices
+        if not has_applied_feature_targets(
+            context, indices, consuming_index=consuming_cut
         ):
             raise _unsupported_feature_mirror()
         return context.emit(
