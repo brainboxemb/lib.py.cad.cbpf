@@ -1,0 +1,152 @@
+# P4 — Independent rectangular pattern distance choices
+
+Design for review, 2026-12-16. Refs #947/#948, #1096, #1111 and
+Change 0450. No step number or new public approval is inferred.
+S181 is the implementation dependency; design based on candidate
+190f3eb0 and the independently measured SolidCraft 0.61.0 research.
+R1–R5 remain closed. Do not start a new architecture audit.
+
+## UI mapping and scope
+
+SolidCraft's rectangular pattern dialog has independent controls for
+each direction: Quantity and Spacing, Quantity and Extent,
+Quantity and List, Spacing and Extent (with optional Copy at the end).
+The first four distance choices already have a single-direction
+CBPF implementation in S181. The proposed extension makes these same
+choices independently available in existing Shape.rectangular_pattern
+and Sketch.rectangular_pattern. Keep Shape's existing principal plane
+and Sketch's existing local X/Y convention. No public direction object,
+new pattern operation, component or occurrence distance options,
+To Object/Offset from, live direction references or source-family
+expansion in this package. To Object is a distinct UI mode and remains
+a functional backlog item, not an omitted field of the four modes.
+
+Pinned upstream documentation: feature-patterns.md, sketch-patterns.md
+and docs/book/command-guides/solid.pattern.rectangular.md at
+4779e45a4dc7e81bded1b43a708281fc55cd3988.
+Existing measured cases: #1096, runs 49567395847, 49568234659,
+49570921184 (mixed orders, edits, fixed profiles, omission, construction
+retirement); 49571586659 (final 60 direct cases). The source fixture
+test_mixed_rectangular_distances_replay gives explicit independent
+station expectations in both axis orders.
+
+## Proposed public API
+
+Keep the existing keyword names and use a pair for independent axis
+values. In this proposal count and spacing become optional. Count,
+extent and spacing_list use pairs; each entry may be None when that
+axis uses a different distance mode. Spacing retains its scalar
+broadcast and pair form. Alignment and reversed retain their existing
+scalar/pair syntax. copy_at_end defaults to False; propose a pair
+for independent end choices, and keep a scalar boolean as a shared
+setting only if the requested setting is valid for both axes.
+Do not silently discard a provided setting on either axis.
+
+```python
+# Existing source, unchanged.
+body.rectangular_pattern(count=(4, 3), spacing=30)
+body.rectangular_pattern(count=(4, 3), spacing=(30, 20))
+
+# Same two Quantity and Extent controls as SolidCraft.
+body.rectangular_pattern(count=(4, 3), extent=(90, 40))
+
+# Different distance modes per direction.
+body.rectangular_pattern(
+    count=(5, None),
+    spacing=(None, 30),
+    spacing_list=([10, 20, 30], None),
+    extent=(None, 80),
+    copy_at_end=(False, True),
+)
+```
+
+Sketch uses the same distance keywords, adding its existing source
+argument. For the last example X positions are 0,10,30,60,70 and Y
+positions are 0,30,60,80: 20 positions including the original. A
+missing count tuple is equivalent to (None,None); a missing spacing
+tuple provides no pitch on either axis. A scalar spacing is an
+intentional broadcast, not a fallback for an axis using a list or
+count/extent. Thus spacing=30 with extent=(90,40) and count=(4,3)
+is rejected as conflicting on both axes. Derived count is never
+an authored parameter. Use an explicit None entry to omit a field
+on one axis. Validate tuple arity, list type, booleans and mode
+exclusivity before any owner mutation.
+
+The concrete type spelling and scalar copy_at_end convenience remain
+review choices. Recommendation: use the existing pair convention,
+not a new public Distance class or separate axis1/axis2 API.
+
+## Design on actual S181 owners
+
+| Existing owner | Proposed change |
+| --- | --- |
+| frontend/bodies/shape.py and frontend/sketch.py | Normalize the same per-axis arguments in one backend-independent helper, retaining existing dimension conversion, source/owner guards and legacy broadcast. |
+| ir/pattern_quantities.py | Call linear_row separately for each direction, and pattern_counts on both computed cardinalities. Preserve signed count-spacing and positive list/derived distances. No separate 2D quantity arithmetic. |
+| BodyPatternIR | Preserve positional constructor compatibility and existing linear/path/circular payloads. For rectangular mode retain two count/spacing entries (including explicit None), with independent extent/list/end fields. Both initial axis rows supply initial_counts and physical index order; path/circular remain separate. |
+| RectangularPatternIR | Extend existing second-axis fields rather than introduce another grid operation. Distinguish legacy spacing2=None (inherit scalar first pitch) from an explicitly selected second-axis extent/list mode. Legacy scalar broadcast may retain omitted wire spacing2; derived or nonuniform first pitch must never become an implicit second pitch. Keep count2=1 collapsed-axis behavior and original linear auto_suppression boundary. |
+| commands/pattern.py | Extend rectangular_row_fields with a direction index; preserve Sketch first count/spacing spelling and use count2/spacing2 for the second axis. Emit only fields of each authored mode. |
+| translators/patterns.py and sketch_pattern.py | Lower both existing rows through the same command-field helper. Keep exact source, result demand, feature-span and material ledger paths. Derived cardinalities are initial validation/observation evidence, not emitted count expressions. |
+| pattern_alignment.py | Retain shared axis_multipliers and physical reversal. Convert initial physical indices to logical pair addresses with original-inclusive ordering, then use existing skip command. |
+| sketch_grid.py | Extend existing GridBinding to accept explicit stations independently on both directions. Continue projecting measured centers onto authored vectors; match nonuniform stations with the existing unambiguous tolerance check. Uniform grid checks remain compatible. |
+| profile_selection.py / automatic_patterns.py | Fixed selected observed curve IDs use initial_shape. Do not widen exclusive one-row automatic suppression. |
+
+Proposed implementation must inspect all actual consumers of counts,
+spacing and initial_shape before choosing the smallest internal
+representation. Preserve previous neutral and wire payloads for all
+accepted forms, with unitless count and length roles for every gap
+and extent. No new parameter registry or executor. Keep root Component
+and Occurrence contracts unchanged and covered by regression tests.
+
+## Original and omissions
+
+Initial physical indices ascend along each authored direction.
+Logical slots begin at the original on each axis. With positive
+nonuniform gaps the multiplier order determines physical ordering;
+ordinary signed pitch additionally flips order. A centered row of
+even count gives its extra copy on the authored side, or the opposite
+side with reversal. The original seed cannot be omitted, but it can
+be selected as an extrusion profile.
+
+Applied feature omission uses a logical pair (not a permanent
+flattened index); its saved address may be dormant during shrink and
+active again on growth. Sketch construction suppression is instead
+attached to the observed circle ID. A retired/recreated circle does
+not inherit that construction flag. #1096 measured both mechanisms.
+Propose supporting explicit rectangular Sketch omission for the new
+distance modes in the same existing circle-source scope, not automatic
+suppression. This is a separate public behavior decision and must be
+explicitly approved. If deferred, retain the refusal rather than
+promise persistence the backend does not provide.
+
+## Independent exit checks
+
+| Test family | Required oracle |
+| --- | --- |
+| Four-by-four mode combinations | Per-axis literal stations and product count; exact authored command fields for each axis and no synthetic count. Parameterize both source domains. |
+| Compatibility | Existing scalar broadcast, count pairs, linear distance modes, signed and centered reversed legacy grids, occurrence payloads, and current examples retain the same source/wire behavior. |
+| Boundary | Invalid pair arity, malformed or unused zero gap, nonfinite distance, mixed conflicting fields, negative derived pitch, endpoint flag with wrong mode, pitch beyond half span, initial aggregate limit 500 including end copies. Check refusal before owner change. |
+| Grid mapping | Both axes nonuniform, reversed and centered; shuffled observed IDs, exact original position, duplicate/ambiguous station and off-grid coordinate refusal, collapsed axis without division. |
+| Saved whole-body and applied feature replay | Both mixed axis orders with independent edits, growth, collapse and restoration; literal station sets, original body identity, closed volume and bounds, unrelated witness unchanged. Verify omitted pair through resize rather than compare regenerated flattened indices. |
+| Saved Sketch/profile replay | Surviving curve IDs and exact selected profile identity, independent edits and reopening, including original selection and no dynamic endpoint selection promise. |
+| Explicit Sketch omission if approved | Construction flag persists on surviving selected circle, not after retirement; original omission refused initially. |
+| Qualification | Focused source/adapter tests, all existing gates, full Draft and exact Ready, owner-controlled integration and immutable archive. |
+
+Use the already measured fixture states for body, cut, sketch,
+sketch_select and (if approved) sketch_suppress. Integration tests
+consume neutral IR and literal independent oracles. Do not calculate
+expected geometry through the production station implementation.
+Reuse the existing S181 regression owners where practical. The
+complete four-by-four mode cross product belongs at the cheap source
+layer; select representative geometry replay cases rather than
+multiply every combination across expensive backend sessions.
+
+## Decision before implementation
+
+Approve the pair spelling (including omitted axes and endpoint
+flag semantics), and whether explicit Sketch circle omission should
+extend to the additional rectangular modes. The default recommendation
+is functional equivalence of the existing Shape/Sketch controls within
+their distinct measured identity semantics. S181 must first reach
+accepted DEV; subsequent integration and permanent publication remain
+serialized. No product source, gate, runtime or accepted evidence
+changes in this design.
