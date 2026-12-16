@@ -1,4 +1,6 @@
 schema: 1
-branch: issue/947-s181-linear-distance-modes
+branch: issue/947-s182-rectangular-distance-modes
 steps: [step0181]
-layers: [static, unit, docs, integration, backend]
+layers: [static, unit, backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_rectangular_distances.py
