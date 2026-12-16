@@ -4,7 +4,15 @@ import math
 from dataclasses import dataclass, field
 
 from cbpf.ir.dimensions import dimension_dict
-from cbpf.ir.scalar import ScalarIR, scalar_value
+from cbpf.ir.pattern_quantities import (
+    grid_origin_index,
+    linear_pitch,
+    pattern_count,
+    pattern_counts,
+    pattern_scalar,
+    validate_grid_indices,
+)
+from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -60,8 +68,9 @@ class RectangularPatternIR:
             or self.suppress
         ):
             raise _invalid("Automatic suppression requires one original linear row.")
-        if _count(self.count) * _count(self.count2) > 500:
-            raise _invalid("A grid may contain at most 500 instances.")
+        count, count2 = pattern_counts(
+            (self.count, self.count2), code="INVALID_SKETCH_PATTERN"
+        )
         if self.extent is not None and (
             self.count2 != 1
             or self.spacing2 is not None
@@ -70,11 +79,16 @@ class RectangularPatternIR:
             or self.auto_suppress
         ):
             raise _invalid("Extent requires a linear row without suppression.")
-        linear_pitch(
-            self.count, self.spacing, self.extent, code="INVALID_SKETCH_PATTERN"
+        pitch = linear_pitch(
+            count, self.spacing, self.extent, code="INVALID_SKETCH_PATTERN"
         )
-        if self.spacing2 is not None:
-            _nonzero(self.spacing2)
+        pitch2 = (
+            pitch
+            if self.spacing2 is None
+            else pattern_scalar(
+                self.spacing2, code="INVALID_SKETCH_PATTERN", signed=True
+            )
+        )
         _direction(self.direction)
         if self.direction2 is not None:
             _direction(self.direction2)
@@ -84,16 +98,20 @@ class RectangularPatternIR:
                 raise _invalid("Pattern directions must not be parallel.")
         _alignment(self.alignment, self.reversed)
         _alignment(self.alignment2, self.reversed2)
-        validate_grid_indices(self.suppress, (_count(self.count), _count(self.count2)))
-        if self.suppress and self.source.pattern:
-            raise _invalid("Suppression needs one original circle source.")
-        if (
-            self.suppress
-            and self.alignment == self.alignment2 == "center"
-            and _count(self.count) % 2 == _count(self.count2) % 2 == 1
-            and (_count(self.count) // 2, _count(self.count2) // 2) in self.suppress
-        ):
-            raise _invalid("The original seed cannot be suppressed.")
+        validate_grid_indices(
+            self.suppress, (count, count2), code="INVALID_SKETCH_PATTERN"
+        )
+        if self.suppress:
+            if self.source.pattern:
+                raise _invalid("Suppression needs one original circle source.")
+            original = (
+                grid_origin_index(count, self.alignment, self.reversed, pitch=pitch),
+                grid_origin_index(
+                    count2, self.alignment2, self.reversed2, pitch=pitch2
+                ),
+            )
+            if original in self.suppress:
+                raise _invalid("The original seed cannot be suppressed.")
 
     def to_dict(self) -> dict[str, object]:
         """Retain native-independent grid intent."""
@@ -135,9 +153,10 @@ class CircularPatternIR:
 
     def __post_init__(self) -> None:
         """Validate angular extent and original-inclusive count."""
-        if _count(self.count) < 2:
+        if pattern_count(self.count, code="INVALID_SKETCH_PATTERN") < 2:
             raise _invalid("Circular patterns require at least two instances.")
-        if abs(_nonzero(self.angle)) > 360:
+        angle = pattern_scalar(self.angle, code="INVALID_SKETCH_PATTERN", signed=True)
+        if abs(angle) > 360:
             raise _invalid("Circular angle must not exceed 360 degrees.")
         if (
             not isinstance(self.center, tuple)
@@ -182,73 +201,6 @@ class SketchMirrorIR:
 
 
 SketchOperationIR = RectangularPatternIR | CircularPatternIR | SketchMirrorIR
-
-
-def linear_pitch(
-    count: float | ScalarIR,
-    spacing: float | ScalarIR | None,
-    extent: float | ScalarIR | None,
-    *,
-    code: str,
-) -> float:
-    """Validate a distance choice and evaluate the initial physical pitch.
-
-    A count-one extent has no gap; return zero for numeric position checks,
-    never as an authored or runtime spacing expression.
-    """
-    if (spacing is None) == (extent is None):
-        raise ForgeError(
-            code, "Specify exactly one of spacing or extent.", "model_definition"
-        )
-    distance = spacing if extent is None else extent
-    if isinstance(distance, bool) or not isinstance(distance, (int, float, ScalarIR)):
-        raise ForgeError(code, "Expected a scalar distance.", "model_definition")
-    value = float(scalar_value(distance))
-    if not math.isfinite(value) or value == 0 or (extent is not None and value < 0):
-        raise ForgeError(code, "Invalid pattern distance.", "model_definition")
-    if extent is None:
-        return value
-    instances = scalar_value(count)
-    return 0 if instances == 1 else value / (instances - 1)
-
-
-def validate_grid_indices(
-    indices: tuple[tuple[int, int], ...], shape: tuple[int, int]
-) -> None:
-    """Validate initial zero-based indices without observing native identity."""
-    for index in indices:
-        if (
-            not isinstance(index, tuple)
-            or len(index) != 2
-            or any(type(value) is not int for value in index)
-            or not 0 <= index[0] < shape[0]
-            or not 0 <= index[1] < shape[1]
-        ):
-            raise _invalid("Expected an in-range zero-based grid index.")
-    if len(set(indices)) != len(indices):
-        raise _invalid("Repeated grid index.")
-
-
-def grid_origin_index(count: int, alignment: str, reversed: bool) -> int:
-    """Locate the original in ascending physical grid-index order."""
-    index = {"start": 0, "center": (count - 1) // 2, "end": count - 1}[alignment]
-    return count - 1 - index if reversed else index
-
-
-def _count(value: float | ScalarIR) -> int:
-    result = _nonzero(value)
-    if not 1 <= result <= 500 or not result.is_integer():
-        raise _invalid("Pattern count must be an integer from 1 to 500.")
-    return int(result)
-
-
-def _nonzero(value: float | ScalarIR) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float, ScalarIR)):
-        raise _invalid("Expected a scalar.")
-    result = float(scalar_value(value))
-    if not math.isfinite(result) or result == 0:
-        raise _invalid("Expected a finite nonzero scalar.")
-    return result
 
 
 def _finite(value: object) -> bool:

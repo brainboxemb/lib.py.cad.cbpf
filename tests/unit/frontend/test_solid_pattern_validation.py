@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf import Box, Cylinder, ForgeError, Hole, Polygon2D, Sketch, feature
+from cbpf import Box, Circle2D, Cylinder, ForgeError, Hole, Polygon2D, Sketch, feature
 
 
 @pytest.mark.verifies("VER-SOLPAT-FOREIGN-FEATURE", id="TEST-SOLPAT-FOREIGN-FEATURE")
@@ -180,3 +180,21 @@ def test_row_omission_rejects_seed_and_invalid_indices(
     assert result.geometry.to_dict()["suppress"] == [valid]
     ordinary = pattern(hole, count=4, **args).to_ir()
     assert "suppress" not in ordinary.geometry.to_dict()
+
+
+def test_signed_row_spacing_does_not_change_extent_or_path_roles():
+    """Given: A body, completed path and a sketch seed.
+    When: Use a negative total extent or negative path spacing.
+    Then: Reject these distinct distance roles, not signed count-spacing.
+    """
+    body = Box(10, 6, 4)
+    with Sketch("Path") as path:
+        Polygon2D([(0, 0), (40, 0), (40, 40), (0, 40)])
+    with pytest.raises(ForgeError):
+        body.path_pattern(path=path, count=4, spacing=-12)
+    with pytest.raises(ForgeError):
+        body.linear_pattern(count=4, extent=-12)
+    with Sketch() as sketch:
+        circle = Circle2D(d=6)
+        with pytest.raises(ForgeError):
+            sketch.linear_pattern(circle, count=4, extent=-12)

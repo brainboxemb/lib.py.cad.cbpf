@@ -47,7 +47,6 @@ def test_terminal_pattern_preserves_source_and_parameters():
         (501, 15, Axis.X),
         (float("inf"), 15, Axis.X),
         (3, 0, Axis.X),
-        (3, -15, Axis.X),
         (3, True, Axis.X),
         (3, 15, Vector(0, 0, 0)),
         (3, 15, "X"),
@@ -104,3 +103,24 @@ def test_source_actions_after_pattern_are_atomic(operation):
             else:
                 part.copy()
         assert tuple(roots.values()) == (part, row)
+
+
+@pytest.mark.parametrize("symbolic", [False, True])
+def test_negative_pitch_retains_occurrence_identity(symbolic):
+    """Given: A root component and a negative literal or named pitch.
+    When: Author the existing linear pattern.
+    Then: Keep its exact source, authored direction and signed quantity.
+    """
+    with collect_roots() as roots:
+        with Component("Part") as part:
+            Box(6, 4, 4)
+        pitch = Parameter("pitch_mm", -15, unit="mm") if symbolic else -15
+        row = part.linear_pattern(count=3, spacing=pitch)
+        assert tuple(roots.values()) == (part, row)
+        intent = row.to_ir()
+        assert intent.source is part.to_ir()
+        assert intent.direction == (1, 0, 0)
+        if symbolic:
+            assert intent.spacing is pitch.ir
+        else:
+            assert intent.spacing == -15

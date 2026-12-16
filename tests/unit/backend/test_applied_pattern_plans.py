@@ -425,3 +425,63 @@ def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(
     assert isinstance(complete, FeatureMirrorCommand)
     assert command.empty_source is expected
     assert not complete.empty_source
+
+
+@pytest.mark.parametrize(
+    "kind, pitches, align, reverse, indices, slots",
+    [
+        ("linear", (-12,), ("start",), (False,), (0,), [4]),
+        ("linear", (-12,), ("center",), (True,), (0,), [3]),
+        (
+            "rectangular",
+            (-12, 8),
+            ("start", "start"),
+            (False, False),
+            ((0, 1),),
+            [8],
+        ),
+        (
+            "rectangular",
+            (12, -8),
+            ("start", "start"),
+            (False, True),
+            ((3, 1),),
+            [8],
+        ),
+    ],
+)
+@pytest.mark.parametrize("symbolic", [False, True])
+def test_signed_pattern_omission_preserves_authored_wire(
+    kind, pitches, align, reverse, indices, slots, symbolic
+):
+    """Given: Initial physical omissions and independently known logical slots.
+    When: Translate signed pitches with authored alignment and reversal.
+    Then: Preserve the signed values, reversal flags and exact omitted slots.
+    """
+    base = ShapeIR(BoxIR(120, 100, 8))
+    tool = ShapeIR(CylinderIR(2, 20))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    distances = tuple(
+        ParameterIR(f"pitch{i}_mm", LiteralIR(p), "mm") if symbolic else p
+        for i, p in enumerate(pitches)
+    )
+    grid = kind == "rectangular"
+    pattern = BodyPatternIR(
+        cut,
+        kind,
+        (4, 2) if grid else (4,),
+        distances,
+        (1, 0, 0),
+        (0, 1, 0) if grid else None,
+        alignment=align,
+        reversed=reverse,
+        source_step=0,
+        suppress=indices,
+    )
+    command = ShapeTranslator().translate_shape(ShapeIR(pattern))[-1].command
+    assert command.params["skip"] == slots
+    assert command.params["reversed"] is reverse[0]
+    assert command.params["spacing1"] == ("pitch0_mm" if symbolic else pitches[0])
+    if grid:
+        assert command.params["reversed2"] is reverse[1]
+        assert command.params["spacing2"] == ("pitch1_mm" if symbolic else pitches[1])

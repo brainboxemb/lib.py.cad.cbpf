@@ -5,12 +5,45 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active priority — object-model consistency (2026-12-15)
+## Active priority — functional input and object-model consistency (2026-12-15)
 
 The maintainer confirmed the architecture-first priority after the renewed
 S176 audit (#1098) and the reassignment of S177. This section supersedes
 earlier automatic progression into P4 feature coverage. Historical
 accepted steps and existing qualification evidence remain unchanged.
+
+### Implementation phase — completed input review (2026-12-16)
+
+The maintainer clarified that consistent functionality, not shared code
+alone, is the objective. Resume the original #947/#948 input specification:
+the [SolidCraft capability matrix](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/160d7527d1385fab51b2b115b8295188035777cb/docs/notes/research/solidcraft-capability-matrix-s140.md),
+[command comparison](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/160d7527d1385fab51b2b115b8295188035777cb/docs/notes/research/solidcraft-command-comparison-s140.md)
+and [detailed composition matrix](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/160d7527d1385fab51b2b115b8295188035777cb/docs/notes/research/solidcraft-composition-coverage-s140.md)
+are controlling design inputs, not merely historical discovery links.
+The [S178 reconciliation](research/solidcraft-input-matrix-reconciliation-s178.md)
+covers the 41 original scenarios and 30 detailed composition rows with
+exact accepted evidence references, remaining gaps and the source-level
+signed-spacing counterexample. The subsequent [audit #1106](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1106)
+completed initial review of the 377 candidate commands and identified
+the existing consistency corrections; [research #1107](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1107)
+retains the independent measured counterexamples. This is not a claim
+of complete upstream feature coverage.
+
+The maintainer clarified that the inventory phase is complete. Execute
+the known corrections rather than restart the audit: finish R4/S179,
+then the bounded R5 Move, rigid datum and applied-operation planning
+corrections, then one closing verification against the original findings.
+Trace only the relevant existing command contracts and their independent
+acceptance evidence in each implementation. Keep the original matrix as
+the test input; distinguish semantic/ownership constraints and measured
+backend limits from arbitrary historical restrictions. Do not schedule
+optional coverage or a SolidCraft upgrade. Preserve accepted S177/S178
+source and evidence.
+
+**S179 #1103 remains a candidate** with common signed nonzero count-spacing
+and initial seed validation implemented; complete exact qualification
+and controlled integration before moving to R5. The previous Ready
+assessment remains withdrawn. No second architecture program or audit step.
 
 ### Object-model audit closure
 
@@ -20,17 +53,21 @@ The following table is the active finding-level progress record.
 
 | Finding | Status | Required evidence before closure |
 | --- | --- | --- |
-| R1 — Repeated continuation policy | Closed for current scope; S177 accepted | One shared semantic rule for equivalent existing demands; remove duplicated history restrictions where they do not prove distinct invariants; preserve boundary validation and diagnostic behavior. |
-| R2 — Asymmetric material result keys | Closed for current scope; S177 accepted | Existing exact result references use a consistent binding contract at applicable operand boundaries; no substitution of aggregate/first body for a role; preserve existing eligibility and ownership. |
-| R3 — Component/Occurrence placement | Open; S178 candidate | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
-| R4 — Common pattern quantity semantics | Open | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
+| R1 — Repeated continuation policy | S177 internal correction accepted; closing verification pending | One shared semantic rule for equivalent existing demands; remove duplicated history restrictions where they do not prove distinct invariants; preserve boundary validation and diagnostic behavior. |
+| R2 — Asymmetric material result keys | S177 internal correction accepted; closing verification pending | Existing exact result references use a consistent binding contract at applicable operand boundaries; no substitution of aggregate/first body for a role; preserve existing eligibility and ownership. |
+| R3 — Component/Occurrence placement | S178 internal correction accepted; closing verification pending | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
+| R4 — Common pattern quantity semantics | Open; S179 correction implemented; full qualification pending | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
 | R5 — Residual planner/reference duplication | Open; conditional scope | Resolve or explicitly bound each concrete duplicated rule identified by the audit; no speculative generalized topology or dispatcher rewrite. |
 
-S177 resolved the repeated continuation decision and asymmetric exact
-material binding for the existing supported operations. See the
-[accepted S177 review](../dhf/history/reviews/step0177-shared-operation-result-contracts.md)
-for source, tests and remaining qualified scope boundaries. R3–R5
-remain open. The next bounded correction is R3, shared placement.
+S177 resolved repeated continuation and asymmetric exact material
+binding in the existing implementation; see the
+[accepted S177 review](../dhf/history/reviews/step0177-shared-operation-result-contracts.md).
+S178 shared existing placement methods; see the
+[accepted S178 review](../dhf/history/reviews/step0178-shared-occurrence-placement.md).
+These are accepted internal corrections, not closure of all original
+functional input obligations. R1–R3 await the single closing verification.
+R4/R5 remain open; the S179 candidate is the current implementation.
+The scope remains equivalent existing commands, not feature coverage.
 Allocate later steps within the approved audit scope. Independent
 branch implementation may start after the preceding step is merged;
 acceptance and publication must remain serialized. Apply the
@@ -73,8 +110,9 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S174 | P3 — Shared material authoring and ownership | Accepted; permanent and exact archive verified (49542554711); shared commit and neutral accounting |
 | S175 | P3 — Shared material transition validation | Accepted; permanent and exact archive verified (49549216079); shared managed effects |
 | S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
-| S177 | Shared Operation and Result Contracts | Accepted; R1/R2 current-scope closure, permanent qualification and exact archive verified (49589846781) |
-| S178 | Shared Component and Occurrence placement | R3 candidate; S177 archive verified, qualification pending |
+| S177 | Shared Operation and Result Contracts | Accepted internal correction; permanent qualification and exact archive verified (49589846781); functional reassessment above |
+| S178 | Shared Component and Occurrence placement | Accepted internal correction; permanent 49599187217 and exact archive 323e95d6 verified; functional reassessment above |
+| S179 | Shared pattern quantities | Candidate #1103; shared signed pitch and seed validation; full qualification pending |
 | Later | P4 — Additional distance modes and extrusion extents | Parked functional coverage; reassess after audit closure |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
