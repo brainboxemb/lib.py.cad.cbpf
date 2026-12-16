@@ -3,7 +3,7 @@
   "name": "ThreadedHole",
   "form": "constructor",
   "summary": "Create a drilled hole with an internal thread.",
-  "description": "Define a tapped hole using a thread designation such as M6. The standard drill diameter is selected from the thread designation when neither d nor r is supplied. To specify a different drill diameter, supply exactly one of d and r.\n\n**Thread.** The default thread is right-handed. Specify thread_depth to set a separate positive thread length; for a blind hole it must not exceed the drill depth. By default the thread is represented as a cosmetic thread rather than a physical helical groove. Set modeled=True to request the groove. The ease_out option controls its runout and requires modeled=True; specify a positive length or the supported standard or short option.\n\n**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.\n\n**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.",
+  "description": "Define a tapped hole using a thread designation such as M6. The standard drill diameter is selected from the thread designation when neither d nor r is supplied. To specify a different drill diameter, supply exactly one of d and r.\n\n**Thread.** The default thread is right-handed. Specify thread_depth to set a separate positive thread length; for a blind hole it must not exceed the drill depth. By default the thread is represented as a cosmetic thread rather than a physical helical groove. Set modeled=True to request the groove. The ease_out option controls its runout and requires modeled=True; specify a positive length or the supported standard or short option.\n\n**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.\n\n**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.\n\n**Drill point.** For a blind hole, tip_angle_deg adds a conical point below the cylindrical depth. Omit it for the existing flat bottom; 180 degrees is also flat. A through-all hole cannot specify a drill point.",
   "usage": [
     {
       "description": "Create the hole in a 10 mm thick plate.",
@@ -43,6 +43,13 @@
       "type": "bool | None",
       "kind": "keyword-only",
       "description": "True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.",
+      "default": null
+    },
+    {
+      "name": "tip_angle_deg",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Included drill-point angle in degrees for a blind hole; above 0.115 and at most 180. Omit for a flat bottom. Depth measures to the cylindrical shoulder.",
       "default": null
     },
     {
