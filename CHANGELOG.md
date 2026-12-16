@@ -51,6 +51,15 @@ and API of the step in which they appear.
 
 ## [Step 0179] - 2026-12-15
 
+### Public API and behavior
+
+- **Fixed:** `Sketch.rectangular_pattern(..., suppress=...)` rejects
+  the original circle's initial physical grid index during model
+  definition for all supported alignments, reversal and signed pitches,
+  rather than deferring some invalid requests to execution. Suppression
+  of generated circles and profile selection of the original are
+  unchanged. No valid model-source migration is required.
+
 ### Internal architecture
 
 - **Changed:** Shape, Sketch and root Component patterns share the

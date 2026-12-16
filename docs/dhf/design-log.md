@@ -3,8 +3,14 @@
 [Change 0448](changes/0448-shared-pattern-quantities.md), #947.
 R4 architecture correction: shared neutral quantity validation and
 existing SolidCraft row fields without unifying result identities or
-extending the qualified pattern modes. S178 permanent acceptance and
-exact archive are verified before full Ready qualification.
+extending the qualified pattern modes. The existing original-seed
+omission prohibition is now checked consistently during model definition
+by Shape and Sketch using the neutral grid-index owner. Retain the
+observed sketch identity guard and allow profile selection of the seed.
+S178 permanent acceptance and exact archive are verified. The prior
+Ready assessment is withdrawn; signed Shape/Component spacing remains
+a separate unresolved contract decision. No R1–R5 finding is closed
+by this candidate alone.
 
 # Step0178 — Shared Component and Occurrence placement (Accepted)
 

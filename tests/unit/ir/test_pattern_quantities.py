@@ -143,13 +143,13 @@ def test_symbolic_quantities_preserve_units_and_identity(domain):
     }
 
 
-
 @pytest.mark.parametrize("pitch2, seed", [(None, (3, 2)), (8, (3, 0))])
 def test_signed_sketch_seed_is_not_an_omission_but_can_be_selected(pitch2, seed):
     """Given: A mixed or inherited signed grid and its physical original.
     When: Omit or select the original through the existing neutral operations.
     Then: Reject omission and allow profile selection of the same original.
     """
+
     def row(suppress=()):
         return RectangularPatternIR(
             PatternSourceIR(0),
