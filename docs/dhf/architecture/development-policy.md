@@ -301,6 +301,25 @@ polling, unnecessary design/test complexity, independent decisions and next-step
 improvements. Distinguish unavailable measurements from observed facts. This
 is normal step completion reporting, not a separate milestone or CI gate.
 
+Maintainer clarification 2026-12-16: completion reviews must remain useful
+and readable as engineering reports, not shrink into lists of commit
+identifiers and passing gates. Start with the functional result and its
+value to a model author. Explain representative before/after source,
+observable geometry or behavior, compatibility, actual implementation
+changes and reuse, and the scope of independent verification. Use clear
+headings, compact tables and worked examples; put exact evidence links
+beside the claims they support. Keep the depth proportional to the
+delivered work, without padding or copying the design specification.
+
+Maintain an explicit interruption register for the work batch. Identify
+every observed unnecessary stop, its cause, what useful work remained
+and what should have been done instead. Separate required dependency
+waits, maintainer interventions and genuine execution limits from
+avoidable stops. Never invent active-work or idle durations. During CI,
+keep the next functional designs moving forward on independent branches
+within the approved preparation scope; do not treat a qualification
+transition as a reason to end the batch.
+
 ## Parallel development workstreams
 
 Maintainer-approved 2026-12-04; see [test infrastructure program](../../notes/planning/test-infrastructure-program.md) and #374. The modeling and test-infrastructure chats are separate continuing workstreams on the same authoritative dev branch. A continuation request resumes the assigned workstream; do not switch tracks or assume responsibility for the other chat's PRs.
