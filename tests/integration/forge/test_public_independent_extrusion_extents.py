@@ -10,7 +10,10 @@ import pytest
 )
 @pytest.mark.parametrize("reference", [False, True])
 def test_public_extent_source_replay(reference, native_case, forge_session, native_query):
-    """Compile the public source and preserve both independently edited inputs."""
+    """Given: Public Python source for independent signed or plane-reference endpoints.
+    When: Compile and execute the source, then edit both parameters and reopen.
+    Then: The named solid retains its analytic volume and bounds.
+    """
     source = """
 from cbpf import Circle2D, Parameter, Plane, Sketch, ToObject
 

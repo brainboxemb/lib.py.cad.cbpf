@@ -24,7 +24,10 @@ from cbpf.ir.scalar import scalar_value
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-SYMBOLIC-SIGNED-INTERVAL"
 )
 def test_symbolic_signed_interval(source, back):
-    """Both public receivers preserve expressions, even an initially zero side."""
+    """Given: A planar profile or sketch and two independently editable lengths.
+    When: Author signed bounds, including an initially zero side, and translate.
+    Then: Both expressions and expected signed bounds are retained.
+    """
     lower = Parameter("back_mm", back)
     upper = Parameter("front_mm", 10)
     if source == "profile":
@@ -51,7 +54,10 @@ def test_symbolic_signed_interval(source, back):
     id="TEST-REUSABLE-REFERENCE-AND-OFFSET-INTENT",
 )
 def test_reusable_reference_and_offset_intent():
-    """Reference termination remains a plane dependency, not an initial length."""
+    """Given: An editable plane and independent signed offset.
+    When: Author a reference endpoint and translate its intent.
+    Then: The selected plane and offset remain dependencies rather than fixed distances.
+    """
     height = Parameter("height_mm", 20)
     extra = Parameter("extra_mm", 3)
     stop = Plane.XY.move(z=height)
@@ -76,7 +82,10 @@ def test_reusable_reference_and_offset_intent():
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-START-OFFSET-AND-FROM-OBJECT"
 )
 def test_start_offset_and_from_object():
-    """A finite shifted interval differs from a reference-dependent start."""
+    """Given: An editable start offset and a reusable plane.
+    When: Author a finite shifted extrusion and a reference-start extrusion.
+    Then: Travel and reference-dependent bounds remain distinct.
+    """
     offset = Parameter("offset_mm", 3)
     with Sketch("Profile") as sketch:
         Circle2D(d=10)
@@ -105,7 +114,10 @@ def test_start_offset_and_from_object():
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-OPEN-INTERVAL-EXACT-RECEIVER"
 )
 def test_open_interval_exact_receiver(side):
-    """One unbounded side is primary and its exact support is mandatory."""
+    """Given: An exact support body and independent alternative receiver.
+    When: Author one or two open sides and attempt valid and invalid Boolean use.
+    Then: The open side is primary and only exact subtraction is accepted.
+    """
     stock = Box(40, 40, 20)
     other = Box(40, 40, 20)
     finite = Parameter("finite_mm", 0)
@@ -152,7 +164,10 @@ def test_open_interval_exact_receiver(side):
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN", id="TEST-INVALID-EXTENT-COMBINATIONS"
 )
 def test_invalid_extent_combinations(kwargs):
-    """Conflicting modes and unsupported unbounded sources fail at definition."""
+    """Given: An ordinary planar sketch and incompatible extent arguments.
+    When: Attempt to author each invalid combination.
+    Then: The public API rejects it at model definition.
+    """
     with Sketch("Profile") as sketch:
         Circle2D(d=10)
     with pytest.raises(ForgeError):
@@ -164,6 +179,10 @@ def test_invalid_extent_combinations(kwargs):
     id="TEST-TO-NEXT-IS-ONE-SIDED-AND-NEVER-IMPLICIT-JOIN",
 )
 def test_to_next_is_one_sided_and_never_implicit_join():
+    """Given: A one-sided To Next intent.
+    When: Translate it and attempt an implicit material join.
+    Then: The command retains its direction and the join is refused.
+    """
     with Sketch("Profile") as sketch:
         Circle2D(d=10)
     tool = sketch.extrude(to_next=True, dir=Direction.NEGATIVE)
@@ -181,6 +200,10 @@ def test_to_next_is_one_sided_and_never_implicit_join():
 )
 @pytest.mark.parametrize("reference", [Plane.XZ, Plane.XY.rotate(x=20)])
 def test_reference_plane_must_be_parallel(reference):
+    """Given: A standard XY sketch and a nonparallel reference plane.
+    When: Translate the extent and validate the selected plane.
+    Then: The incompatible reference plane is rejected.
+    """
     with Sketch("Profile") as sketch:
         Circle2D(d=10)
     intent = sketch.extrude((0, ToObject(reference))).to_ir().geometry

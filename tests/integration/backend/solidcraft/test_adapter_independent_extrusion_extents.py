@@ -45,7 +45,10 @@ def _verify_cylinder(backend, query, feature, lower, upper):
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-FINITE-SIDE-EDITS"
 )
 def test_finite_side_edits(initial, native_case, native_session, native_query):
-    """Independent finite sides, including zero-initial sides, survive saved edits."""
+    """Given: A cylinder with independently authored signed endpoints, including initial zero.
+    When: Edit both endpoints independently and reopen every saved result.
+    Then: The exact feature and independent witness retain expected bounds and volume.
+    """
     output, command = native_case(f"finite_sides_{initial[0]}_{initial[1]}")
     path = output / "model.sc"
     query = native_query
@@ -88,7 +91,10 @@ def test_finite_side_edits(initial, native_case, native_session, native_query):
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-REFERENCE-AND-START-REPLAY"
 )
 def test_reference_and_start_replay(mode, native_case, native_session, native_query):
-    """Bind the existing plane identity and retain independent reference/length edits."""
+    """Given: A cylinder with a reference termination or independent start offset.
+    When: Edit the reference plane, offset or finite length and reopen.
+    Then: The exact feature preserves its selected plane and analytic geometry.
+    """
     output, command = native_case(f"extent_reference_{mode}")
     path = output / "model.sc"
     query = native_query
@@ -161,7 +167,10 @@ def test_reference_and_start_replay(mode, native_case, native_session, native_qu
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-EXACT-SUPPORT-OPEN-INTERVAL"
 )
 def test_exact_support_open_interval(both, native_case, native_session, native_query):
-    """An inward open bound cuts only its stock and survives a zero opposite side."""
+    """Given: An attached bore with an inward open side and a finite or open opposite side.
+    When: Edit the receiver height and any finite endpoint, including zero, and reopen.
+    Then: Only the exact receiver is cut; the independent witness is unchanged.
+    """
     output, command = native_case(f"open_interval_{both}")
     path = output / "model.sc"
     query = native_query
@@ -213,7 +222,10 @@ def test_exact_support_open_interval(both, native_case, native_session, native_q
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-REPLAY", id="TEST-TO-NEXT-REPLAY"
 )
 def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
-    """The stopping body may change as earlier independent solids move."""
+    """Given: A cylinder directed toward two earlier independent slabs.
+    When: Move the near slab beyond and back before the far slab; reopen after edits.
+    Then: The cylinder follows the nearest stop without consuming either slab.
+    """
     output, command = native_case("to_next_replay")
     path = output / "model.sc"
     query = native_query
@@ -260,7 +272,10 @@ def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
 def test_reference_join_keeps_stop_independent(
     native_case, native_session, native_query
 ):
-    """An explicit join receiver does not absorb the stopping slab."""
+    """Given: A named receiver and a separate slab at the reference plane.
+    When: Join the cylinder to the receiver and independently edit the stopping plane.
+    Then: The receiver grows to the plane while the stop stays independent.
+    """
     output, command = native_case("reference_join_replay")
     path = output / "model.sc"
     query = native_query
