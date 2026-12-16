@@ -319,10 +319,19 @@ the following together:
   an explicit declaration-order and recomputation contract. No implicit
   consumption of a nearest lid by Join.
 
-At the current checkpoint, exact body-face To Object/From Object
-selection and dynamic nearest-body replacement are in the next
-isolated research revision cc99b6e1. Do not promise those cases before
-reading their results and reviewing the exact observed-reference binding.
+Body-face To Object/From Object selection and dynamic nearest-body
+replacement are separately investigated in #1117. Run 49777655578 at
+cc99b6e1 repeated all sixteen passing cases, then stopped at the first
+face case: its initial measured geometry was correct but the test
+incorrectly expected a GeoRef object in the editable extent.to field.
+Pinned edit.rs:1774,1878–1932 explicitly excludes face_names from
+timeline.inspect; pinned format/v85/extrude-reference-points-name-no-face.rs
+explains that picked face names are saved separately in To, From, To2
+order. The corrected probe at f0530495 reads the saved feature's exact
+face_names field in document.json (or plain JSON), preserving all
+geometry, participant, identity, edit and cold reopen assertions. Its
+run 49778300224 is pending at this checkpoint. The four face cases and
+nearest-body switch are not yet qualified.
 No new construction-datum system, general multi-body extrusion, separate
 parameter registry or engine upgrade.
 
