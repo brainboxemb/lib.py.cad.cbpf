@@ -64,6 +64,7 @@ def test_public_api_source_contract() -> None:
         "Plane",
         "Reference",
         "ScalePivot",
+        "ToObject",
         "Vector",
     }
     assert "profile.extrude(distance, *, dir=None, name=None, taper_deg=0)" in reference
