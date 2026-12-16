@@ -391,3 +391,150 @@ def test_explicit_target_extent(mode, native_case, native_session, native_query)
             check(backend, 50, 0)
         else:
             check(backend, 40, 5)
+
+
+@pytest.mark.parametrize("mode", ["positive", "negative", "second", "from"])
+def test_face_pick_extent(mode, native_case, native_session, native_query):
+    """Given: A moving slab with one exact planar face as the selected limit.
+    When: Use its observed pick point, change the slab parameter and reopen.
+    Then: The saved face identity and independent solid bounds follow that face.
+    """
+    output, command = native_case(f"face_extent_{mode}")
+    path = output / "model.sc"
+    query = native_query
+    sign = 1 if mode == "positive" else -1
+    field = "from" if mode == "from" else "to2" if mode == "second" else "to"
+
+    def check(backend, height):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Witness", "Stop", "Extrusion"}
+        stop = bodies["Stop"]
+        assert stop.closed and stop.volume_mm3 == pytest.approx(800)
+        z = height if sign > 0 else -height - 2
+        assert stop.minimum == pytest.approx((-10, -10, z))
+        assert stop.maximum == pytest.approx((10, 10, z + 2))
+        lower, upper = {
+            "positive": (0, height),
+            "negative": (-height, 0),
+            "second": (-height, 10),
+            "from": (-height, -height + 10),
+        }[mode]
+        extrusion = bodies["Extrusion"]
+        assert extrusion.closed
+        assert extrusion.minimum == pytest.approx((-5, -5, lower))
+        assert extrusion.maximum == pytest.approx((5, 5, upper))
+        assert extrusion.volume_mm3 == pytest.approx(math.pi * 25 * (upper - lower))
+        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == "Extrusion"
+        saved = row["definition"]["extent"][field]
+        assert saved["type"] == "face", saved
+        assert saved.get("name") == face_name, saved
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "height_mm", 20)
+        query(
+            backend,
+            "solid.box",
+            {
+                "length": 20,
+                "width": 20,
+                "height": 2,
+                "corner": [-10, -10, "height_mm" if sign > 0 else "-height_mm - 2 mm"],
+                "body_name": "Stop",
+            },
+        )
+        faces = query(backend, "model.faces", {"body": "Stop"})["faces"]
+        (face,) = [f for f in faces if f.get("plane_normal") == [0, 0, -sign]]
+        assert face["exact"] and face["name"]
+        face_name = face["name"]
+        sketch = _circle(backend, query)
+        params = {
+            "sketch": sketch,
+            field: face["point"],
+            "direction": "negative" if mode == "negative" else "positive",
+            "operation": "new",
+            "name": "Extrusion",
+            "body_name": "Extrusion",
+        }
+        if mode in ("second", "from"):
+            params["distance"] = 10
+        feature = query(backend, "solid.extrude", params)["feature"]
+        check(backend, 20)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 20)
+        for height in (35, 25, 20):
+            _edit(backend, query, "height_mm", height)
+            check(backend, height)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, height)
+
+
+def test_to_next_switches_nearest_body(native_case, native_session, native_query):
+    """Given: Two independent slabs ahead of a new extrusion.
+    When: Move the nearest slab beyond the farther slab, then back.
+    Then: To Next stops at the current nearest face without consuming either.
+    """
+    output, command = native_case("to_next_switch_nearest")
+    path = output / "model.sc"
+    query = native_query
+
+    def check(backend, near, expected):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Witness", "Near", "Far", "Extrusion"}
+        for name, height in (("Near", near), ("Far", 40)):
+            slab = bodies[name]
+            assert slab.closed and slab.volume_mm3 == pytest.approx(800)
+            assert slab.minimum == pytest.approx((-10, -10, height))
+            assert slab.maximum == pytest.approx((10, 10, height + 2))
+        extrusion = bodies["Extrusion"]
+        assert extrusion.closed
+        assert extrusion.minimum == pytest.approx((-5, -5, 0))
+        assert extrusion.maximum == pytest.approx((5, 5, expected))
+        assert extrusion.volume_mm3 == pytest.approx(25 * math.pi * expected)
+        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == "Extrusion"
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "near_mm", 20)
+        for name, height in (("Near", "near_mm"), ("Far", 40)):
+            query(
+                backend,
+                "solid.box",
+                {
+                    "length": 20,
+                    "width": 20,
+                    "height": 2,
+                    "corner": [-10, -10, height],
+                    "body_name": name,
+                },
+            )
+        sketch = _circle(backend, query)
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                "to_next": True,
+                "operation": "new",
+                "name": "Extrusion",
+                "body_name": "Extrusion",
+            },
+        )["feature"]
+        check(backend, 20, 20)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 20, 20)
+        for near, expected in ((50, 40), (10, 10), (20, 20)):
+            _edit(backend, query, "near_mm", near)
+            check(backend, near, expected)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, near, expected)
