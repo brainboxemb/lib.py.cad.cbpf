@@ -2018,6 +2018,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "backend/solidcraft/translators/booleans.py": {
+            "cbpf.ir.construction_plane",
             "cbpf.backend.solidcraft.translators.patterns",
             "cbpf.ir.sheet_metal",
             "collections.abc",
