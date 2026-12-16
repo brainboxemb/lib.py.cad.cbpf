@@ -69,8 +69,13 @@ def test_invalid_pitch_is_rejected_in_each_domain(domain, pitch):
     When: Construct a row in any domain.
     Then: Reject rather than lower it to a command.
     """
-    with pytest.raises(ForgeError):
+    with pytest.raises(ForgeError) as caught:
         _row(domain, 3, pitch)
+    if domain == "occurrence":
+        assert caught.value.code == "INVALID_DIMENSION"
+        assert caught.value.details["dimension"] == "spacing"
+        if type(pitch) is not bool:
+            assert "finite and nonzero" in str(caught.value)
 
 
 @pytest.mark.parametrize("domain", ["shape", "sketch", "occurrence"])

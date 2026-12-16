@@ -204,6 +204,7 @@ def test_original_is_refused_at_authoring(domain, count, alignment, reverse, see
     assert caught.value.phase == "model_definition"
 
 
+@pytest.mark.parametrize("domain", ["applied", "sketch"])
 @pytest.mark.parametrize("symbolic", [False, True])
 @pytest.mark.parametrize(
     "alignment, reverse, seed",
@@ -214,26 +215,34 @@ def test_original_is_refused_at_authoring(domain, count, alignment, reverse, see
         ("center", True, (1, 1)),
     ],
 )
-def test_signed_sketch_original_is_refused_at_authoring(
-    symbolic, alignment, reverse, seed
+def test_signed_original_is_refused_at_authoring(
+    domain, symbolic, alignment, reverse, seed
 ):
     """Given: A signed literal or expression and the initial original position.
-    When: Suppress that position in an already supported sketch grid.
-    Then: Reject at the same boundary as for a positive pitch.
+    When: Suppress that position in an existing applied or sketch grid.
+    Then: Reject both domains at the same boundary as for positive pitch.
     """
     pitch = Parameter("pitch_mm", -12) if symbolic else -12
+    kwargs = {
+        "count": (4, 3),
+        "spacing": pitch,
+        "alignment": alignment,
+        "reversed": reverse,
+        "suppress": [seed],
+    }
     with pytest.raises(ForgeError, match="original seed") as caught:
-        with Sketch() as sketch:
-            circle = Circle2D(d=6)
-            sketch.rectangular_pattern(
-                circle,
-                count=(4, 3),
-                spacing=pitch,
-                alignment=alignment,
-                reversed=reverse,
-                suppress=[seed],
-            )
+        if domain == "applied":
+            base = Box(120, 100, 8)
+            hole = Hole(d=6).on(base.top)
+            (base + hole).rectangular_pattern(hole, **kwargs)
+        else:
+            with Sketch() as sketch:
+                circle = Circle2D(d=6)
+                sketch.rectangular_pattern(circle, **kwargs)
     assert caught.value.phase == "model_definition"
+    assert caught.value.code == (
+        "INVALID_SHAPE_PATTERN" if domain == "applied" else "INVALID_SKETCH_PATTERN"
+    )
 
 
 @pytest.mark.parametrize("domain", ["applied", "sketch"])

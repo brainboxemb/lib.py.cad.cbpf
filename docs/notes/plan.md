@@ -12,7 +12,7 @@ S176 audit (#1098) and the reassignment of S177. This section supersedes
 earlier automatic progression into P4 feature coverage. Historical
 accepted steps and existing qualification evidence remain unchanged.
 
-### Functional input reconciliation — active before further product acceptance
+### Implementation phase — completed input review (2026-12-16)
 
 The maintainer clarified that consistent functionality, not shared code
 alone, is the objective. Resume the original #947/#948 input specification:
@@ -23,26 +23,27 @@ are controlling design inputs, not merely historical discovery links.
 The [S178 reconciliation](research/solidcraft-input-matrix-reconciliation-s178.md)
 covers the 41 original scenarios and 30 detailed composition rows with
 exact accepted evidence references, remaining gaps and the source-level
-signed-spacing counterexample. Full assertion-level command/scope review
-and agreed functional contracts remain open.
+signed-spacing counterexample. The subsequent [audit #1106](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1106)
+completed initial review of the 377 candidate commands and identified
+the existing consistency corrections; [research #1107](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1107)
+retains the independent measured counterexamples. This is not a claim
+of complete upstream feature coverage.
 
-Before allocating or accepting another step, trace the relevant original
-matrix IDs to upstream behavior, desired public contract, actual current
-frontend/IR/adapter behavior and independent acceptance evidence. Classify
-every divergent rule as a genuine semantic/ownership distinction,
-demonstrated upstream limitation, unimplemented capability, unverified
-case or explicitly approved scope exclusion. Historical restrictions,
-a common validator or successful regression totals are not justification.
-Make necessary changes and deferred functionality visible for roadmap
-decisions. Do not equate the 26 executable composition cases with full
-functional matrix coverage. Keep the matrix in the existing #947/#948
-workstream; no second architecture program or new numbered audit step.
+The maintainer clarified that the inventory phase is complete. Execute
+the known corrections rather than restart the audit: finish R4/S179,
+then the bounded R5 Move, rigid datum and applied-operation planning
+corrections, then one closing verification against the original findings.
+Trace only the relevant existing command contracts and their independent
+acceptance evidence in each implementation. Keep the original matrix as
+the test input; distinguish semantic/ownership constraints and measured
+backend limits from arbitrary historical restrictions. Do not schedule
+optional coverage or a SolidCraft upgrade. Preserve accepted S177/S178
+source and evidence.
 
-**S179 #1103 is draft again**; its preceding Ready assessment is withdrawn.
-No further product acceptance or optional coverage until the renewed
-input-spec review establishes the next bounded functional correction.
-Preserve already accepted source and evidence; reassess functional
-substitutability without rewriting S177/S178 snapshots.
+**S179 #1103 remains a candidate** with common signed nonzero count-spacing
+and initial seed validation implemented; complete exact qualification
+and controlled integration before moving to R5. The previous Ready
+assessment remains withdrawn. No second architecture program or audit step.
 
 ### Object-model audit closure
 
@@ -52,10 +53,10 @@ The following table is the active finding-level progress record.
 
 | Finding | Status | Required evidence before closure |
 | --- | --- | --- |
-| R1 — Repeated continuation policy | S177 internal correction accepted; functional reassessment open | One shared semantic rule for equivalent existing demands; remove duplicated history restrictions where they do not prove distinct invariants; preserve boundary validation and diagnostic behavior. |
-| R2 — Asymmetric material result keys | S177 internal correction accepted; functional reassessment open | Existing exact result references use a consistent binding contract at applicable operand boundaries; no substitution of aggregate/first body for a role; preserve existing eligibility and ownership. |
-| R3 — Component/Occurrence placement | S178 internal correction accepted; functional reassessment open | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
-| R4 — Common pattern quantity semantics | Open; S179 draft, contract review required | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
+| R1 — Repeated continuation policy | S177 internal correction accepted; closing verification pending | One shared semantic rule for equivalent existing demands; remove duplicated history restrictions where they do not prove distinct invariants; preserve boundary validation and diagnostic behavior. |
+| R2 — Asymmetric material result keys | S177 internal correction accepted; closing verification pending | Existing exact result references use a consistent binding contract at applicable operand boundaries; no substitution of aggregate/first body for a role; preserve existing eligibility and ownership. |
+| R3 — Component/Occurrence placement | S178 internal correction accepted; closing verification pending | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
+| R4 — Common pattern quantity semantics | Open; S179 correction implemented; full qualification pending | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
 | R5 — Residual planner/reference duplication | Open; conditional scope | Resolve or explicitly bound each concrete duplicated rule identified by the audit; no speculative generalized topology or dispatcher rewrite. |
 
 S177 resolved repeated continuation and asymmetric exact material
@@ -64,9 +65,9 @@ binding in the existing implementation; see the
 S178 shared existing placement methods; see the
 [accepted S178 review](../dhf/history/reviews/step0178-shared-occurrence-placement.md).
 These are accepted internal corrections, not closure of all original
-functional input obligations. R1–R3 functional assessment is reopened;
-R4/R5 remain open. S179 is a candidate only; the renewed input review
-must determine whether its scope is sufficient.
+functional input obligations. R1–R3 await the single closing verification.
+R4/R5 remain open; the S179 candidate is the current implementation.
+The scope remains equivalent existing commands, not feature coverage.
 Allocate later steps within the approved audit scope. Independent
 branch implementation may start after the preceding step is merged;
 acceptance and publication must remain serialized. Apply the
@@ -111,7 +112,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
 | S177 | Shared Operation and Result Contracts | Accepted internal correction; permanent qualification and exact archive verified (49589846781); functional reassessment above |
 | S178 | Shared Component and Occurrence placement | Accepted internal correction; permanent 49599187217 and exact archive 323e95d6 verified; functional reassessment above |
-| S179 | Shared pattern quantities | Draft #1103; prior Ready assessment withdrawn pending functional input review |
+| S179 | Shared pattern quantities | Candidate #1103; shared signed pitch and seed validation; full qualification pending |
 | Later | P4 — Additional distance modes and extrusion extents | Parked functional coverage; reassess after audit closure |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)

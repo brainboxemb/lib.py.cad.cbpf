@@ -4,7 +4,7 @@ import math
 
 from cbpf.ir.dimensions import positive_dimension
 from cbpf.ir.scalar import ScalarIR, scalar_value
-from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.diagnostics import ForgeError, invalid_dimension
 
 
 def pattern_scalar(
@@ -32,6 +32,12 @@ def pattern_scalar(
         )
     except ForgeError as error:
         if dimension_name is not None:
+            if (
+                signed
+                and isinstance(initial, (int, float))
+                and not isinstance(initial, bool)
+            ):
+                raise invalid_dimension(dimension_name, "finite and nonzero") from error
             raise
         if isinstance(initial, bool) or not isinstance(initial, (int, float)):
             message = "Expected a scalar."

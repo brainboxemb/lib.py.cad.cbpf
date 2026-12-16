@@ -209,7 +209,10 @@ def test_adapter_signed_spacing_saved_edits(
             for c in backend.last_commands
             if c.to_dict()["command"] == "solid.pattern.rectangular"
         ]
+        assert wire["count1"] == "copies_count"
         assert wire["spacing1"] == "pitch_mm"
+        assert ("features" in wire) is applied
+        assert ("bodies" in wire) is not applied
         assert wire["reversed"] is centered
         if grid:
             assert wire["spacing2"] == -12

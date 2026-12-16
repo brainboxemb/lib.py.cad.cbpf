@@ -8,9 +8,10 @@ omission prohibition is now checked consistently during model definition
 by Shape and Sketch using the neutral grid-index owner. Retain the
 observed sketch identity guard and allow profile selection of the seed.
 S178 permanent acceptance and exact archive are verified. The prior
-Ready assessment is withdrawn; signed Shape/Component spacing remains
-a separate unresolved contract decision. No R1–R5 finding is closed
-by this candidate alone.
+Ready assessment is withdrawn; signed count-spacing is now consistent
+across the existing Shape, Sketch and root Component operations. Keep
+path spacing, positive extent and circular count boundaries unchanged.
+No R1–R5 finding is closed by this candidate alone.
 
 # Step0178 — Shared Component and Occurrence placement (Accepted)
 
