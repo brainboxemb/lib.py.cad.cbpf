@@ -1,4 +1,6 @@
 schema: 1
-branch: issue/947-s182-rectangular-distance-modes
+branch: issue/947-extrusion-reference-extent-probes
 steps: [step0182]
-layers: [static, unit, docs, integration, backend]
+layers: [static, backend]
+library_tests:
+  - integration/backend/solidcraft/test_extrusion_reference_extent_probe.py
