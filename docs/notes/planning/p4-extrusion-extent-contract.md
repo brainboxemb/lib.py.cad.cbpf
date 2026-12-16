@@ -350,6 +350,35 @@ receiver face; no results are assumed before qualification.
 No new construction-datum system, general multi-body extrusion, separate
 parameter registry or engine upgrade.
 
+### Exact planar face selection: proof before lowering
+
+The pinned extrusion object-target wire accepts a raw picked point for
+a face; it does not accept a body-qualified FaceRef object. The stored
+feature has the point and a separate persistent face name. Consequently
+a CBPF Face must first resolve through its exact existing owner/result
+and observed face selection. Do not equate its observed coordinates
+with its identity.
+
+Pinned `crates/engine/src/cmd/inspect.rs:58–66` exposes
+`inspect.classify_points` with an exact body, world-space points and
+optional persistent face name. It returns an exact trimmed classification
+and persistent face name when on a boundary. This is a candidate
+read-only preflight for the selected face and potential competing bodies.
+It is not yet a CBPF capability: review the actual pick tolerance and
+the owner-local/world transform before accepting it. At a shared edge,
+the command without a face qualifier returns the first containing face;
+do not infer unique topology from that result. Exclude ambiguous picks,
+mesh bodies without exact classification and unsupported occurrence
+scopes instead of choosing a nearest face arbitrarily.
+
+Initially retain the existing observed exact planar face point and
+normal, with proof that no other eligible face can intercept its pick.
+The measured saved design tests check the captured persistent name and
+parameter-edit behavior. No production save/read cycle should be added
+solely to resolve this command; either a read-only exact proof suffices
+or keep Face outside the first public implementation, leaving measured
+construction-plane references available.
+
 ### Extent ownership and lowering decisions
 
 Maintain the old signed tuple representation and legacy fields. New
