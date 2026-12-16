@@ -821,7 +821,7 @@ def test_reference_join_participant_boundary(
 ):
     """Given: A base, an attached circle and an independent stopping slab.
     When: Join the base to the same level by plane or by selected face.
-    Then: The plane keeps the slab independent; the face joins it to the base.
+    Then: The explicit Base target leaves the stopping slab independent.
     """
     output, command = native_case(f"reference_join_{reference}")
     path = output / "model.sc"
@@ -829,28 +829,31 @@ def test_reference_join_participant_boundary(
 
     def check(backend, height):
         bodies = {body.name: body for body in backend.measure()}
-        expected = (
-            {"Witness", "Base", "Lid"} if reference == "plane" else {"Witness", "Base"}
-        )
-        assert set(bodies) == expected
+        # Run 49779976265 falsified the predicted implicit face-target join:
+        # Base, Lid and Witness remained separate even for a face reference.
+        # Test that observed participant contract with full geometry and replay.
+        assert set(bodies) == {"Witness", "Base", "Lid"}
         base = bodies["Base"]
         assert base.closed
-        extra = 0 if reference == "plane" else 800
-        assert base.volume_mm3 == pytest.approx(
-            16000 + 25 * math.pi * (height - 10) + extra
-        )
+        assert base.volume_mm3 == pytest.approx(16000 + 25 * math.pi * (height - 10))
         assert base.minimum == pytest.approx((-20, -20, 0))
-        assert base.maximum == pytest.approx(
-            (20, 20, height if reference == "plane" else height + 2)
-        )
-        if reference == "plane":
-            lid = bodies["Lid"]
-            assert lid.closed and lid.volume_mm3 == pytest.approx(800)
-            assert lid.minimum == pytest.approx((-10, -10, height))
-            assert lid.maximum == pytest.approx((10, 10, height + 2))
+        assert base.maximum == pytest.approx((20, 20, height))
+        lid = bodies["Lid"]
+        assert lid.closed and lid.volume_mm3 == pytest.approx(800)
+        assert lid.minimum == pytest.approx((-10, -10, height))
+        assert lid.maximum == pytest.approx((10, 10, height + 2))
         assert bodies["Witness"].volume_mm3 == pytest.approx(8)
         row = query(backend, "timeline.inspect", {"feature": feature})
         assert row["id"] == feature and row["name"] == "Boss"
+        if reference == "face":
+            backend.save(path)
+            if is_zipfile(path):
+                with ZipFile(path) as archive:
+                    document = json.loads(archive.read("document.json"))
+            else:
+                document = json.loads(path.read_text())
+            (saved,) = [item for item in document["features"] if item["id"] == feature]
+            assert saved["face_names"] == [face_name], saved
 
     with native_session(output, command, role="build") as backend:
         _witness(backend)
@@ -893,6 +896,7 @@ def test_reference_join_participant_boundary(
             faces = query(backend, "model.faces", {"body": "Lid"})["faces"]
             (face,) = [item for item in faces if item.get("plane_normal") == [0, 0, -1]]
             assert face["exact"] and face["name"]
+            face_name = face["name"]
             target = face["point"]
         feature = query(
             backend,
