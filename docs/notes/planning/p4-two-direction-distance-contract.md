@@ -140,6 +140,72 @@ complete four-by-four mode cross product belongs at the cheap source
 layer; select representative geometry replay cases rather than
 multiply every combination across expensive backend sessions.
 
+## Concrete replay oracle from the existing experiments
+
+Use the measured list-first and extent-first variants without deriving
+the expected geometry from CBPF. The list axis starts centered and
+reversed with count 4 and cyclic gaps 12,18 mm; the extent axis starts
+at the end with pitch 20 and extent 55 mm including the exact end.
+The authored original-first positions are independent literals:
+
+| Edit | List axis (mm) | Extent axis (mm) | Total |
+| --- | --- | --- | ---: |
+| Initial | 0,-12,12,-30 | 0,-20,-40,-55 | 16 |
+| Gap 12 → 16 | 0,-16,16,-40 | 0,-20,-40,-55 | 16 |
+| Count 4 → 5 | 0,-16,16,-40,40 | 0,-20,-40,-55 | 20 |
+| Extent 55 → 60 | 0,-16,16,-40,40 | 0,-20,-40,-60 | 20 |
+| Extent 60 → 75 | 0,-16,16,-40,40 | 0,-20,-40,-60,-75 | 25 |
+| Count 5 → 3 | 0,-16,16 | 0,-20,-40,-60,-75 | 15 |
+| Count 3 → 1 | 0 | 0,-20,-40,-60,-75 | 5 |
+| Extent 75 → 55 | 0 | 0,-20,-40,-55 | 4 |
+| Count 1 → 4 | 0,-16,16,-40 | 0,-20,-40,-55 | 16 |
+
+The Cartesian product of the two literal rows is the geometry oracle.
+Swap axes for extent-first, not the physical positions within an axis.
+Use a 240 × 240 × 8 mm plate with radius 1 mm through bores; expected
+closed volume is 460800 − 8π × measured expected hole count in mm³.
+A separate 2 × 2 × 2 mm witness at Y=200 remains 8 mm³.
+
+For initial list-first physical ordering, X=(-30,-12,0,12) and
+Y=(-55,-40,-20,0). The original has physical indices (2,3).
+The initial logical slot pair (1,2), position (-12,-40), has physical
+indices (1,1). Its creation wire skip is 7, not 6 or the original's
+index. Swap axes for the other case: the original is (3,2), the
+physical omission remains (1,1), and the creation wire skip is 10.
+After a count or extent edit, verify the same logical address rather
+than resend a recalculated skip. When list count collapses to one,
+the omitted slot is dormant, then reappears as an omitted feature
+placement on restoration.
+
+For fixed profile selection, use a separate fixture with edits only
+while the selected circle survives, and select the original plus
+the exact same logical pair. Do not promise that a retired selected
+curve is rebound. If explicit Sketch construction omission is
+approved, use the full collapse/restore sequence to prove the
+distinct behavior: the original ID persists, the retired circle's
+new ID does not inherit the flag, and the bore returns after
+regrowth. These are geometry and identity assertions, not a
+second implementation of the production station calculation.
+
+## Compatibility details requiring explicit tests
+
+- Existing Sketch scalar spacing is stored with an omitted second pitch
+  and inherited first pitch. Existing explicit spacing=(x,None) was
+  rejected; the new pair spelling allows None only when the corresponding
+  axis has an explicit different mode. Do not reinterpret it as broadcast.
+- The direct neutral linear Sketch constructor uses count2=1 and
+  spacing2=None even for a nonuniform first row; the collapsed axis
+  must not be forced to synthesize a first-axis pitch.
+- SolidCraft direct mixed-grid fixtures send dir2 explicitly and omit
+  the derived direction's count key. Preserve this distinction even
+  if its initial count happens to be one. The second direction in the
+  existing Sketch API is perpendicular to the first, not an arbitrary
+  vector extension of the public interface.
+- Count and pitch metadata must preserve existing parameter-unit roles,
+  including an untyped parameter appearing only in the second count
+  or a second-axis gap list. Legacy source serialization must not gain
+  empty second-mode fields when they are unused.
+
 ## Decision before implementation
 
 Approve the pair spelling (including omitted axes and endpoint
