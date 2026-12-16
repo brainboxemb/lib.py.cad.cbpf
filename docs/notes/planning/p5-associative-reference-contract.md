@@ -137,3 +137,18 @@ link repair/freeze, interactive selection CRUD or all downstream
 operation compatibility from the above witnesses. Keep #1030, #1032
 and #1033 as explicit existing result/occurrence boundaries. Do not
 reopen R1–R5. No runtime, production SCPF or MAIN changes.
+
+
+## Direct consumer replay evidence (16 December 2026)
+
+Research #1121, revision 8242b51a, [run 49784863653](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49784863653), passed all nine focused cases. Independent stock height and plane offsets, three-plane intersection and point average, positioned axis and point-derived plane, and subsequent source renames were verified through actual sketch and solid consumers, analytic cylinder volumes/bounds and cold reopening. The degenerate axis/point request leaves the timeline, bodies and parameters unchanged.
+
+A particularly relevant identity witness uses two distinct faces initially sharing the exact same pick point. Each face has an independently observed persistent name; the construction command accepts a saved GeoRef with type face, at and name. The two midplanes follow their respective independently edited faces (both cases passed), not the initially coincident XYZ point. Pinned construct.rs fills missing names but retains supplied names; the saved-face resolver requests reselection when the named face cannot be located, rather than reverting to an arbitrary raw pick. This is stronger than the raw point accepted by Extrude To Object and must not be generalized to that separate command or to arbitrary occurrence references.
+
+### Existing plane and axis contracts
+
+The current Plane and Axis enums are principal selectors. ConstructionPlane and ConstructionPlaneIR represent a standard basis and authored translation/rotation, and their basis/normal/reflect computations depend on that explicit frame. An associated plane defined by selected geometry is not interchangeable with an evaluated explicit frame. Introduce only the reference-bearing intent required for supported consumers, extending the existing owner-local plane binding rather than creating a parallel registry. Preserve feature IDs, reference roles and dependencies through serialization. Do not silently supply a frozen normal to finite datum, reflection or pattern consumers that require explicit-frame mathematics; verify each consumer's actual supported contract before widening it. Similarly, a positioned axis is not simply another Axis enum direction.
+
+The offset-plane command supports a body-qualified face and observed index; construction GeoRef supports saved face/edge/vertex and sketch reference forms, and observed construction feature IDs. A fixed numeric point in a direct command is not a new public symbolic point API. The measured intersection and average cases demonstrate parameter-driven geometry through associated references instead.
+
+Research run 49784145935 stopped at formatting. Run 49784346102 passed six geometry cases and failed before the degenerate operation because the test used an unsupported timeline.list inspection command. Replaced that observation with document.inspect; the final nine-case run passed all geometry and atomic refusal assertions. No product implementation or general topology support is claimed.
