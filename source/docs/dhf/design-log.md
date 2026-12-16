@@ -1,10 +1,27 @@
-# Step0178 — Shared Component and Occurrence placement (Candidate)
+# Step0179 — Shared pattern quantities (Candidate)
+
+[Change 0448](changes/0448-shared-pattern-quantities.md), #947.
+R4 architecture correction: shared neutral quantity validation and
+existing SolidCraft row fields without unifying result identities or
+extending the qualified pattern modes. The existing original-seed
+omission prohibition is now checked consistently during model definition
+by Shape and Sketch using the neutral grid-index owner. Retain the
+observed sketch identity guard and allow profile selection of the seed.
+S178 permanent acceptance and exact archive are verified. The prior
+Ready assessment is withdrawn; signed count-spacing is now consistent
+across the existing Shape, Sketch and root Component operations. Keep
+path spacing, positive extent and circular count boundaries unchanged.
+No R1–R5 finding is closed by this candidate alone.
+
+# Step0178 — Shared Component and Occurrence placement (Accepted)
 
 [Change 0447](changes/0447-shared-occurrence-placement.md), #947.
 Architecture correction against audit #1098 R3. Independent branch
 development during S177 permanent qualification is explicitly approved;
 acceptance and publication remain serialized. Preserve public operations,
 exact placement identity and existing backend behavior.
+Accepted DEV ab27b3f2; permanent 49599187217 and exact archive
+323e95d6 verified. [Review](history/reviews/step0178-shared-occurrence-placement.md).
 
 # Step0177 — Shared operation and result contracts (Candidate)
 

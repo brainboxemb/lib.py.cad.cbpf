@@ -4,7 +4,7 @@ specifications:
   - id: SPEC-SOLPAT-BODY
     statement: Omitting the feature source copies the entire body as distinct bodies forming a material set, including the original in the count. The set is not a single-body operand even when it has only one current member.
   - id: SPEC-SOLPAT-PLACEMENT
-    statement: Preserve the original and arrange linear, rectangular and circular copies with authored direction or plane, alignment and reversal. Circular copies use the authored axis through the owner origin.
+    statement: Preserve the original and arrange linear, rectangular and circular copies with authored direction or plane, alignment and reversal. Linear and rectangular count-spacing pitches are finite, signed and nonzero; negative pitch reverses physical travel independently of authored reversal. Circular copies use the authored axis through the owner origin.
   - id: SPEC-SOLPAT-PATH
     statement: A path pattern uses a completed principal-plane sketch with one unrounded closed Polygon2D or Path2D contour in authored order. Copies keep identical orientation.
   - id: SPEC-SOLPAT-SOURCE
