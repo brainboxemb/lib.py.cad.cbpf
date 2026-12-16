@@ -312,3 +312,29 @@ Research #1120 revision be007dce, [run 49783448280](https://github.com/brainboxe
 Two additional cases demonstrate why a signed coordinate cannot be implemented by merely permitting a negative value in SketchCoordinateDimensionIR. Pinned SolidCraft's horizontal distance relation interprets a negative input as a request to flip the current seed side; it stores the positive magnitude as an expression (here -(coordinate_mm)). A negative input applied to a negative seed puts the endpoint on the positive side, while the same input on a positive seed puts it on the negative side. Both retain the resulting side across independent negative parameter edits and reopening. The existing CBPF coordinate relation is an authored positive coordinate with an exact position check. Preserve that contract; review explicit sided distance or a signed absolute-coordinate implementation separately rather than silently mapping one meaning to the other. See pinned sketch.rs:5534,5813 and model.rs flip_for_negative_dimension.
 
 The first expanded run 49783120310 stopped at formatting before geometry. Correction be007dce changes only formatting; no acceptance assertion removed.
+
+
+## Pinned production contract comparison
+
+The existing accepted S95 inventory pins production SCPF at
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5. Its actual
+[sketch frontend](https://github.com/brainboxemb/lib.py.cad.scpf/blob/538faa7e999b5b40c111d1a7c105bbceb15c7ce5/cadlib/src/scpf/frontend/sketch.py)
+provides segment(profile, index), horizontal(segment), vertical(segment)
+and length(segment, value) (lines 498–578), with owner-checked segment
+handles and an explicit sketch authoring context. It also exposes a
+separate move_points operation and fluent profile/chain builders.
+
+Preserve the equivalent owner-local relation and driving-length behavior,
+but do not transplant the production profile/chain or point-mutation
+implementation. CBPF already has declarative Path2D, original-member
+addresses, explicit solver seed records and accepted typed solver
+binding. Public exposure of those records is the bounded change. The
+additional measured relations in #1120 are extensions beyond the listed
+production segment methods. Keep compatibility of current CBPF
+coordinate-driven examples and explicit new solver intent; no migration
+of existing models is proposed. Production move_points and full fluent
+builder compatibility remain distinct, not silently declared equivalent.
+
+The pinned source comparison is not approval of any proposed new public
+spelling. Once that contract is approved, implement the existing
+frontend-to-IR ownership route; do not rebuild the S147–S153 solver.
