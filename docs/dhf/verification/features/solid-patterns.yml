@@ -170,11 +170,12 @@ verifications:
   - id: VER-SOLPAT-COUNT-ONE-EDIT
     verifies: [SPEC-SOLPAT-COUNT-ONE, BKS-SC-SOLPAT-COUNT-ONE]
     owner: integration.backend.solidcraft
-    method: Execute linear and rectangular patterns of a body or direct applied cut at count one, save, reopen and edit the count.
+    method: Execute linear and rectangular patterns of a body or direct applied cut at count one and with initially negative pitch; save, reopen and edit count and pitch sign.
     criteria:
       - One SolidCraft pattern uses the named count expression and the exact body or cut source.
       - Independent bounds, centers, closed volumes and original identity agree for 1 to 2 to 1.
       - The SolidCraft pattern feature keeps its name after saved edits and reopen.
+      - Negative initial pitch and sign edits preserve the authored reversal, original identity, measured positions and logical feature omission when count is reduced and restored.
   - id: VER-SOLPAT-MODIFIER-PLAN
     verifies: [SPEC-SOLPAT-SOURCE, BKS-SC-SOLPAT-FEATURE]
     owner: unit.backend

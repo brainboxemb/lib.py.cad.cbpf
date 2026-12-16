@@ -460,6 +460,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch_pattern.py": {
+            "cbpf.ir.pattern_quantities",
             "math",
             "dataclasses",
             "cbpf.ir.dimensions",
@@ -480,6 +481,8 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/pattern_alignment.py": set(),
         "backend/solidcraft/translators/sketch_pattern.py": {
+            "cbpf.ir.pattern_quantities",
+            "cbpf.backend.solidcraft.commands.pattern",
             "cbpf.backend.solidcraft.pattern_alignment",
             "cbpf.backend.solidcraft.sketch_grid",
             "cbpf.backend.solidcraft.commands.sketch_pattern",
@@ -748,6 +751,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "cbpf.ir.pattern_quantities",
             "cbpf.shared.geometry.keep",
             "cbpf.ir.operations.history",
             "math",
@@ -1057,6 +1061,7 @@ def test_layer_dependencies() -> None:
         "shared/geometry/axis.py": {"enum", "cbpf.shared.geometry.vector"},
         "shared/geometry/direction.py": {"enum"},
         "ir/profile_selection.py": {
+            "cbpf.ir.pattern_quantities",
             "math",
             "dataclasses",
             "cbpf.ir.scalar",
@@ -1165,6 +1170,12 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
         },
         "ir/dimensions.py": {"math", "cbpf.shared.diagnostics", "cbpf.ir.scalar"},
+        "ir/pattern_quantities.py": {
+            "math",
+            "cbpf.ir.dimensions",
+            "cbpf.ir.scalar",
+            "cbpf.shared.diagnostics",
+        },
         "ir/primitives3d/cone.py": {
             "math",
             "dataclasses",
@@ -1509,8 +1520,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.ir.pattern_quantities",
             "cbpf.shared.geometry.scale_pivot",
-            "cbpf.ir.sketch_pattern",
             "cbpf.ir.construction_plane",
             "cbpf.ir.operations.history",
             "cbpf.ir.primitives3d.plastic",

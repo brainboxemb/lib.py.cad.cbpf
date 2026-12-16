@@ -45,6 +45,14 @@ from cbpf.ir.operations.history import (
     restricted_origin,
 )
 from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
+from cbpf.ir.pattern_quantities import (
+    grid_origin_index,
+    linear_pitch,
+    pattern_counts,
+    pattern_scalar,
+    physical_reversal,
+    validate_grid_indices,
+)
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.primitives3d.hole import (
@@ -74,11 +82,6 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
 )
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
-from cbpf.ir.sketch_pattern import (
-    grid_origin_index,
-    linear_pitch,
-    validate_grid_indices,
-)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane, Vector
 from cbpf.shared.geometry.faces import CARDINAL_FACES
@@ -1371,29 +1374,31 @@ class BodyPatternIR(SourceOperationIR):
                 "Expected numeric quantities.",
                 "model_definition",
             )
-        counts = [float(scalar_value(v)) for v in self.counts]
+        try:
+            counts = pattern_counts(self.counts, code="INVALID_SHAPE_PATTERN")
+            for pitch in self.spacing:
+                pattern_scalar(
+                    pitch,
+                    code="INVALID_SHAPE_PATTERN",
+                    signed=self.kind in ("linear", "rectangular"),
+                )
+        except ForgeError as error:
+            if error.code != "INVALID_SHAPE_PATTERN":
+                raise
+            raise ForgeError(
+                "INVALID_SHAPE_PATTERN",
+                "Invalid count, pitch or angle.",
+                "model_definition",
+            ) from error
         minimum = 1 if self.kind in ("linear", "rectangular") else 2
-        if (
-            any(not math.isfinite(v) or not v.is_integer() or v < 1 for v in counts)
-            or not minimum <= math.prod(counts) <= 500
-            or any(
-                not math.isfinite(scalar_value(v)) or scalar_value(v) <= 0
-                for v in self.spacing
-            )
-            or not 0 < abs(scalar_value(self.angle)) <= 360
-        ):
+        if counts[0] < minimum or not 0 < abs(scalar_value(self.angle)) <= 360:
             raise ForgeError(
                 "INVALID_SHAPE_PATTERN",
                 "Invalid count, pitch or angle.",
                 "model_definition",
             )
-        if self.kind == "linear":
-            linear_pitch(
-                self.counts[0],
-                self.spacing[0] if self.spacing else None,
-                self.extent,
-                code="INVALID_SHAPE_PATTERN",
-            )
+        if self.extent is not None:
+            linear_pitch(counts[0], None, self.extent, code="INVALID_SHAPE_PATTERN")
         if self.kind == "path":
             path = self.path
             if (
@@ -1527,16 +1532,24 @@ class BodyPatternIR(SourceOperationIR):
         if self.kind == "rectangular":
             return (
                 (self.alignment[0], self.alignment[1]),
-                (self.reversed[0], self.reversed[1]),
+                (
+                    physical_reversal(self.reversed[0], scalar_value(self.spacing[0])),
+                    physical_reversal(self.reversed[1], scalar_value(self.spacing[1])),
+                ),
             )
         if self.kind == "path":
             return ("start", "start"), (False, False)
-        reverse = self.reversed[0]
-        if self.kind == "circular" and scalar_value(self.angle) < 0:
-            reverse = not reverse
+        pitch = (
+            scalar_value(self.angle)
+            if self.kind == "circular"
+            else scalar_value(self.spacing[0])
+            if self.spacing
+            else 1
+        )
+        reverse = physical_reversal(self.reversed[0], pitch)
         return (self.alignment[0], "start"), (reverse, False)
 
-    def _validate_suppression(self, counts: list[float]) -> None:
+    def _validate_suppression(self, counts: list[int]) -> None:
         """Validate initial positions independently of SolidCraft slot numbers."""
         if not self.has_feature_source:
             raise self._invalid_suppression(
@@ -1545,10 +1558,7 @@ class BodyPatternIR(SourceOperationIR):
         shape = (int(counts[0]), int(counts[1]) if len(counts) == 2 else 1)
         indices = self.suppression_grid()
         alignment, reversed_axes = self.suppression_axes()
-        try:
-            validate_grid_indices(indices, shape)
-        except ForgeError as error:
-            raise self._invalid_suppression(str(error)) from error
+        validate_grid_indices(indices, shape, code="INVALID_SHAPE_PATTERN")
         original = tuple(
             grid_origin_index(n, align, reverse)
             for n, align, reverse in zip(shape, alignment, reversed_axes, strict=True)

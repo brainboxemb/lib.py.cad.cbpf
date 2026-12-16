@@ -13,15 +13,17 @@ from cbpf.ir.scalar import LiteralIR
 )
 @pytest.mark.parametrize("axis", [0, 1, 2, 3, 4])
 @pytest.mark.parametrize("sign", [1, -1])
-@pytest.mark.parametrize("initial_count", [1, 2])
+@pytest.mark.parametrize("initial_count,pitch_sign", [(1, 1), (2, 1), (2, -1)])
 def test_root_occurrence_row_in_parent_axes(
-    axis, sign, initial_count, native_case, native_session, native_query
+    axis, sign, initial_count, pitch_sign, native_case, native_session, native_query
 ):
     """Given: A rotated first root placement, linked sibling and other definition.
     When: Repeat in a signed parent direction and edit saved dimensions and pose.
     Then: Retain the exact source, unrelated placements and measured geometry.
     """
-    output, command = native_case(f"root_occurrence_{axis}_{sign}_{initial_count}")
+    output, command = native_case(
+        f"root_occurrence_{axis}_{sign}_{initial_count}_{pitch_sign}"
+    )
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(4), "mm")
     offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
@@ -42,7 +44,7 @@ def test_root_occurrence_row_in_parent_axes(
     )
     direction = tuple(sign * value for value in directions[axis])
     count = ParameterIR("count_n", LiteralIR(initial_count), "")
-    pitch = ParameterIR("pitch_mm", LiteralIR(15), "mm")
+    pitch = ParameterIR("pitch_mm", LiteralIR(15 * pitch_sign), "mm")
     model = ModelIR(
         (
             sentinel,
@@ -59,7 +61,7 @@ def test_root_occurrence_row_in_parent_axes(
         "height_mm": 4,
         "offset_mm": 20,
         "count_n": initial_count,
-        "pitch_mm": 15,
+        "pitch_mm": 15 * pitch_sign,
     }
     component = seed = sibling_id = other_component = other_id = feature = (
         feature_name
@@ -183,6 +185,8 @@ def test_root_occurrence_row_in_parent_axes(
         for key, value in (
             ("offset_mm", 35),
             ("count_n", 4),
+            ("pitch_mm", 18),
+            ("pitch_mm", -18),
             ("pitch_mm", 18),
             ("height_mm", 6),
             ("count_n", 1),
