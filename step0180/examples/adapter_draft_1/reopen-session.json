@@ -1,0 +1,2319 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.61.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"cc778fea8fe2f7474a4798ce79cddef3-1\",\n  \"revision\": 4016583030534329\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"cc778fea8fe2f7474a4798ce79cddef3-2\",\n  \"revision\": 4016583030534331\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 4,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          6.174977327051848,\n          3.0\n        ],\n        \"min\": [\n          -3.552713678800501e-15,\n          -6.174977327051849,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 1272.0217660302262\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 1397.0217660302262\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2.0,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2.0,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  18.0,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  18.0,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 14.0,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          2.0,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        -6.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 14.0,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765814,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          2.0,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        6.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 14.699909308207392,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -5.300090691792608,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 14.699909308207392,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765814,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        5.300090691792608,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.399818616414784,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          18.0,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        18.0,\n        -4.600181383585216,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.399818616414784,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765814,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          18.0,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        18.0,\n        4.600181383585216,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 14.0,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          2,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        -6.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 14.0,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765814,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          2,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        6.0,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 212.00362767170435,\n      \"centroid\": [\n        9.449766248582604,\n        -1.4746861040443006e-15,\n        3.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        4.485851572957283,\n        1.2795293709485973,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.45838050520169,\n      \"centroid\": [\n        9.999999999999998,\n        5.300090691792607,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.08715574274765821,\n        0.9961946980917455,\n        5.898657551098466e-17\n      ],\n      \"point\": [\n        17.448447806057104,\n        4.648435947898071,\n        -0.4387012911928717\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 74.09972792462219,\n      \"centroid\": [\n        -1.1842378929335002e-15,\n        -9.58900600124873e-16,\n        -1.9178012002497463e-16\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        -5.921189464667501e-16\n      ],\n      \"point\": [\n        0.0,\n        3.86515440391579,\n        -0.690177076863943\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.45838050520169,\n      \"centroid\": [\n        10.0,\n        -5.300090691792609,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.08715574274765817,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"point\": [\n        2.5515521939428947,\n        -5.951745435687146,\n        -0.4387012911928717\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 53.102448678400414,\n      \"centroid\": [\n        19.999999999999996,\n        -8.0283612538845e-16,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        20.0,\n        2.346253916712091,\n        0.9210498601787233\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 212.00362767170432,\n      \"centroid\": [\n        9.449766248582604,\n        -8.043742385696183e-16,\n        -2.9999999999999996\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        4.485851572957285,\n        -1.2795293709486,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "width_mm",
+            "expression": "8 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"errors\": [],\n  \"expression\": \"8 mm\",\n  \"name\": \"width_mm\",\n  \"recomputed\": 3,\n  \"restored\": 1,\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          4.174977327051848,\n          3.0\n        ],\n        \"min\": [\n          0.0,\n          -4.17497732705185,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 792.021766030226\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 917.021766030226\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2.0,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2.0,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  18.0,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  18.0,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.0,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765818,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          2.0,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        -4.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.000000000000004,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765818,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          2.0,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        3.9999999999999964,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.699909308207392,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765818,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -3.300090691792608,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.699909308207392,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765818,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        3.300090691792608,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 17.399818616414784,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765818,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          18.0,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        18.0,\n        -2.600181383585216,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 17.399818616414784,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765818,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          18.0,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        18.0,\n        2.600181383585216,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.0,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765818,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          2,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        -4.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.000000000000004,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765818,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          2,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        3.9999999999999964,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 132.00362767170435,\n      \"centroid\": [\n        9.116300412152206,\n        3.229650949565876e-16,\n        3.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        3.374586734971369,\n        -0.4922621355819968,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.45838050520167,\n      \"centroid\": [\n        10.0,\n        3.300090691792608,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.08715574274765812,\n        0.9961946980917455,\n        7.373321938873083e-17\n      ],\n      \"point\": [\n        17.448447806057104,\n        2.6484359478980717,\n        0.4387012911928717\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 50.09972792462219,\n      \"centroid\": [\n        0.0,\n        -8.509540053740227e-16,\n        7.091283378116856e-17\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        -0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        2.141053946555802,\n        0.9660766195039546\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.45838050520172,\n      \"centroid\": [\n        10.0,\n        -3.300090691792608,\n        -1.1797315102196932e-16\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.08715574274765829,\n        -0.9961946980917455,\n        2.3594630204393865e-16\n      ],\n      \"point\": [\n        2.5515521939428947,\n        -3.951745435687145,\n        -0.4387012911928717\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 29.102448678400417,\n      \"centroid\": [\n        20.0,\n        7.934947044281676e-16,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        -7.324566502413855e-16,\n        5.921189464667501e-16\n      ],\n      \"point\": [\n        20.0,\n        -0.8576695965084802,\n        1.4324655399751125\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 132.00362767170435,\n      \"centroid\": [\n        9.116300412152208,\n        -8.612402532175669e-16,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        3.374586734971368,\n        -0.49226213558199844,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 31368,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 4,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          4.174977327051848,\n          3.0\n        ],\n        \"min\": [\n          0.0,\n          -4.17497732705185,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 792.021766030226\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 917.021766030226\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  2.0,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2.0,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  18.0,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  18.0,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  2,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.0,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765818,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          2.0,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        -4.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.000000000000004,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765818,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          2.0,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        3.9999999999999964,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.699909308207392,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765818,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -3.300090691792608,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.699909308207392,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765818,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        3.300090691792608,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 17.399818616414784,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765818,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          18.0,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        18.0,\n        -2.600181383585216,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 17.399818616414784,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765818,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          18.0,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        18.0,\n        2.600181383585216,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.0,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765818,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          2,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        -4.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.000000000000004,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765818,\n        0.9961946980917455,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          2,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        2.0,\n        3.9999999999999964,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 132.00362767170435,\n      \"centroid\": [\n        9.116300412152206,\n        3.229650949565876e-16,\n        3.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        3.374586734971369,\n        -0.4922621355819968,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.45838050520167,\n      \"centroid\": [\n        10.0,\n        3.300090691792608,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.08715574274765812,\n        0.9961946980917455,\n        7.373321938873083e-17\n      ],\n      \"point\": [\n        17.448447806057104,\n        2.6484359478980717,\n        0.4387012911928717\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 50.09972792462219,\n      \"centroid\": [\n        0.0,\n        -8.509540053740227e-16,\n        7.091283378116856e-17\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        -0.0,\n        0.0\n      ],\n      \"point\": [\n        0.0,\n        2.141053946555802,\n        0.9660766195039546\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 120.45838050520172,\n      \"centroid\": [\n        10.0,\n        -3.300090691792608,\n        -1.1797315102196932e-16\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.08715574274765829,\n        -0.9961946980917455,\n        2.3594630204393865e-16\n      ],\n      \"point\": [\n        2.5515521939428947,\n        -3.951745435687145,\n        -0.4387012911928717\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 29.102448678400417,\n      \"centroid\": [\n        20.0,\n        7.934947044281676e-16,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        -7.324566502413855e-16,\n        5.921189464667501e-16\n      ],\n      \"point\": [\n        20.0,\n        -0.8576695965084802,\n        1.4324655399751125\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 132.00362767170435,\n      \"centroid\": [\n        9.116300412152208,\n        -8.612402532175669e-16,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        3.374586734971368,\n        -0.49226213558199844,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "length_mm",
+            "expression": "12 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 12.0,\n  \"errors\": [],\n  \"expression\": \"12 mm\",\n  \"name\": \"length_mm\",\n  \"recomputed\": 3,\n  \"restored\": 1,\n  \"value\": 12.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          16.0,\n          3.8250226729481533,\n          3.0\n        ],\n        \"min\": [\n          3.9999999999999982,\n          -3.825022672948153,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 475.2130596181356\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 600.2130596181356\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  5.199999999999999,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  5.199999999999999,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.279963723282954,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        -3.720036276717046,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.279963723282957,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765822,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        3.7200362767170425,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.699909308207392,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -3.300090691792608,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.69990930820739,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765822,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        3.3000906917926116,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 17.11985489313183,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        -2.88014510686817,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 17.119854893131826,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765822,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        2.8801451068681736,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 79.20217660302258,\n      \"centroid\": [\n        9.681868148374793,\n        7.17700211014639e-16,\n        3.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        6.749241541162886,\n        0.8247520075843112,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312102,\n      \"centroid\": [\n        9.999999999999996,\n        3.300090691792608,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.08715574274765803,\n        0.9961946980917454,\n        -2.7035513775867973e-16\n      ],\n      \"point\": [\n        13.714522266849796,\n        2.9751121030286347,\n        -0.7057921132002286\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 45.90027207537781,\n      \"centroid\": [\n        3.9999999999999996,\n        -3.8700355337395423e-16,\n        2.3220213202437255e-16\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        -2.322021320243725e-16,\n        -2.9605947323337496e-16\n      ],\n      \"point\": [\n        4.0,\n        1.861151967236513,\n        1.036129294288361\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312102,\n      \"centroid\": [\n        10.0,\n        -3.300090691792609,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.08715574274765814,\n        -0.9961946980917457,\n        1.4746643877746166e-16\n      ],\n      \"point\": [\n        6.285477733150199,\n        -3.6250692805565827,\n        -0.7057921132002288\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 33.301904527644766,\n      \"centroid\": [\n        16.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        3.2004599098991185e-16,\n        -9.47526475029268e-32\n      ],\n      \"point\": [\n        16.0,\n        -1.0867475905938668,\n        -1.311588879956802\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 79.20217660302258,\n      \"centroid\": [\n        9.681868148374795,\n        -1.2559753692756184e-15,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        6.749241541162886,\n        0.8247520075843088,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 28324,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 4,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          16.0,\n          3.8250226729481533,\n          3.0\n        ],\n        \"min\": [\n          3.9999999999999982,\n          -3.825022672948153,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 475.2130596181356\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 600.2130596181356\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  5.199999999999999,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  5.199999999999999,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.279963723282954,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        -3.720036276717046,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.279963723282957,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765822,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        3.7200362767170425,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.699909308207392,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -3.300090691792608,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.69990930820739,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765822,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        3.3000906917926116,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 17.11985489313183,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765815,\n        -0.9961946980917455,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        -2.88014510686817,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 17.119854893131826,\n      \"face\": 1,\n      \"normal\": [\n        0.08715574274765822,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        2.8801451068681736,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 79.20217660302258,\n      \"centroid\": [\n        9.681868148374793,\n        7.17700211014639e-16,\n        3.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        6.749241541162886,\n        0.8247520075843112,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312102,\n      \"centroid\": [\n        9.999999999999996,\n        3.300090691792608,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.08715574274765803,\n        0.9961946980917454,\n        -2.7035513775867973e-16\n      ],\n      \"point\": [\n        13.714522266849796,\n        2.9751121030286347,\n        -0.7057921132002286\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 45.90027207537781,\n      \"centroid\": [\n        3.9999999999999996,\n        -3.8700355337395423e-16,\n        2.3220213202437255e-16\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        -2.322021320243725e-16,\n        -2.9605947323337496e-16\n      ],\n      \"point\": [\n        4.0,\n        1.861151967236513,\n        1.036129294288361\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312102,\n      \"centroid\": [\n        10.0,\n        -3.300090691792609,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.08715574274765814,\n        -0.9961946980917457,\n        1.4746643877746166e-16\n      ],\n      \"point\": [\n        6.285477733150199,\n        -3.6250692805565827,\n        -0.7057921132002288\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 33.301904527644766,\n      \"centroid\": [\n        16.0,\n        0.0,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        3.2004599098991185e-16,\n        -9.47526475029268e-32\n      ],\n      \"point\": [\n        16.0,\n        -1.0867475905938668,\n        -1.311588879956802\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 79.20217660302258,\n      \"centroid\": [\n        9.681868148374795,\n        -1.2559753692756184e-15,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        6.749241541162886,\n        0.8247520075843088,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "neutral_mm",
+            "expression": "6 mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"errors\": [],\n  \"expression\": \"6 mm\",\n  \"name\": \"neutral_mm\",\n  \"recomputed\": 2,\n  \"restored\": 1,\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          16.0,\n          4.174977327051848,\n          3.000000000000001\n        ],\n        \"min\": [\n          4.0,\n          -4.174977327051848,\n          -3.000000000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 525.6065298090678\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 650.6065298090678\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  5.199999999999999,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  5.199999999999999,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  6,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  6,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.930009069179262,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        -4.0699909308207385,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.930009069179262,\n      \"face\": 1,\n      \"normal\": [\n        0.0871557427476582,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        4.0699909308207385,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.349954654103698,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -3.6500453458963023,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.349954654103698,\n      \"face\": 1,\n      \"normal\": [\n        0.0871557427476582,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        3.6500453458963023,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.76990023902813,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        -3.2300997609718713,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.76990023902813,\n      \"face\": 1,\n      \"normal\": [\n        0.0871557427476582,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        3.2300997609718713,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.0,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          6,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        6.0,\n        -4.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.0,\n      \"face\": 1,\n      \"normal\": [\n        0.0871557427476582,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          6,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        6.0,\n        4.0,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 87.60108830151131,\n      \"centroid\": [\n        9.712369611108686,\n        8.111117676009989e-17,\n        3.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        -1.0636925067175284e-16,\n        -5.318462533587642e-17,\n        1.0\n      ],\n      \"point\": [\n        6.909236798322036,\n        -1.0001024774194618,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312103,\n      \"centroid\": [\n        10.0,\n        3.6500453458963045,\n        -9.831095918497447e-17\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.08715574274765815,\n        0.9961946980917454,\n        9.585987220319121e-17\n      ],\n      \"point\": [\n        13.714522266849798,\n        3.3250667571323307,\n        0.705792113200228\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 50.09972792462219,\n      \"centroid\": [\n        4.0,\n        0.0,\n        -3.545641689058428e-16\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        4.0,\n        2.141053946555803,\n        -0.966076619503955\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312103,\n      \"centroid\": [\n        9.999999999999998,\n        -3.650045345896303,\n        -1.9662191836994886e-16\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"point\": [\n        13.714522266849801,\n        -3.3250667571323307,\n        -0.7057921132002289\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 37.501360376889124,\n      \"centroid\": [\n        16.0,\n        9.473559473831577e-17,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        5.684135684298946e-16,\n        0.0\n      ],\n      \"point\": [\n        16.0,\n        -1.332012643388903,\n        -1.2068992786481432\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 87.60108830151128,\n      \"centroid\": [\n        9.712369611108684,\n        0.0,\n        -3.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        9.306103581525643e-18,\n        1.0636925067175283e-16,\n        -1.0\n      ],\n      \"point\": [\n        6.909236798322034,\n        1.0001024774194622,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 28666,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 4,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          16.0,\n          4.174977327051848,\n          3.000000000000001\n        ],\n        \"min\": [\n          4.0,\n          -4.174977327051848,\n          -3.000000000000001\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 525.6065298090678\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 650.6065298090678\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  5.199999999999999,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  5.199999999999999,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  6,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  6,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.930009069179262,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        -4.0699909308207385,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.930009069179262,\n      \"face\": 1,\n      \"normal\": [\n        0.0871557427476582,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        4.0699909308207385,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.349954654103698,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -3.6500453458963023,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.349954654103698,\n      \"face\": 1,\n      \"normal\": [\n        0.0871557427476582,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        3.6500453458963023,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.76990023902813,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        -3.2300997609718713,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.76990023902813,\n      \"face\": 1,\n      \"normal\": [\n        0.0871557427476582,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        3.2300997609718713,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.0,\n      \"face\": 3,\n      \"normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          6,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        6.0,\n        -4.0,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.0,\n      \"face\": 1,\n      \"normal\": [\n        0.0871557427476582,\n        0.9961946980917457,\n        -0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          6,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        6.0,\n        4.0,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 87.60108830151131,\n      \"centroid\": [\n        9.712369611108686,\n        8.111117676009989e-17,\n        3.0\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        -1.0636925067175284e-16,\n        -5.318462533587642e-17,\n        1.0\n      ],\n      \"point\": [\n        6.909236798322036,\n        -1.0001024774194618,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312103,\n      \"centroid\": [\n        10.0,\n        3.6500453458963045,\n        -9.831095918497447e-17\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        0.08715574274765815,\n        0.9961946980917454,\n        9.585987220319121e-17\n      ],\n      \"point\": [\n        13.714522266849798,\n        3.3250667571323307,\n        0.705792113200228\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 50.09972792462219,\n      \"centroid\": [\n        4.0,\n        0.0,\n        -3.545641689058428e-16\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        4.0,\n        2.141053946555803,\n        -0.966076619503955\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312103,\n      \"centroid\": [\n        9.999999999999998,\n        -3.650045345896303,\n        -1.9662191836994886e-16\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"point\": [\n        13.714522266849801,\n        -3.3250667571323307,\n        -0.7057921132002289\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 37.501360376889124,\n      \"centroid\": [\n        16.0,\n        9.473559473831577e-17,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        5.684135684298946e-16,\n        0.0\n      ],\n      \"point\": [\n        16.0,\n        -1.332012643388903,\n        -1.2068992786481432\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 87.60108830151128,\n      \"centroid\": [\n        9.712369611108684,\n        0.0,\n        -3.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        9.306103581525643e-18,\n        1.0636925067175283e-16,\n        -1.0\n      ],\n      \"point\": [\n        6.909236798322034,\n        1.0001024774194622,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "draft_deg",
+            "expression": "-5 deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": -5.0,\n  \"errors\": [],\n  \"expression\": \"-5 deg\",\n  \"name\": \"draft_deg\",\n  \"recomputed\": 1,\n  \"restored\": 1,\n  \"value\": -5.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          16.0,\n          4.874886635259241,\n          3.0\n        ],\n        \"min\": [\n          3.9999999999999964,\n          -4.874886635259241,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 626.3934701909324\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 751.3934701909324\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  5.199999999999999,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  5.199999999999999,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  6,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  6,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 42,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.069990930820744,\n      \"face\": 3,\n      \"normal\": [\n        -0.08715574274765825,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        -3.930009069179256,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.06999093082074,\n      \"face\": 1,\n      \"normal\": [\n        -0.08715574274765825,\n        0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        3.9300090691792597,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.650045345896304,\n      \"face\": 3,\n      \"normal\": [\n        -0.08715574274765825,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -4.349954654103696,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.650045345896302,\n      \"face\": 1,\n      \"normal\": [\n        -0.08715574274765825,\n        0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        4.349954654103698,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.23009976097187,\n      \"face\": 3,\n      \"normal\": [\n        -0.08715574274765825,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        -4.76990023902813,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.230099760971866,\n      \"face\": 1,\n      \"normal\": [\n        -0.08715574274765825,\n        0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        4.769900239028134,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.000000000000004,\n      \"face\": 3,\n      \"normal\": [\n        -0.08715574274765825,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          6,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        6.0,\n        -3.9999999999999964,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.999999999999998,\n      \"face\": 1,\n      \"normal\": [\n        -0.08715574274765825,\n        0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          6,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        6.0,\n        4.000000000000002,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 43,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 104.39891169848875,\n      \"centroid\": [\n        10.24135055323408,\n        -5.444828680300399e-16,\n        3.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        12.804880858747829,\n        -1.3880259544815958,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312103,\n      \"centroid\": [\n        9.999999999999996,\n        4.349954654103696,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        -0.08715574274765836,\n        0.9961946980917454,\n        1.2288869898121806e-16\n      ],\n      \"point\": [\n        13.714522266849796,\n        4.674933242867673,\n        -0.7057921132002286\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 45.900272075377835,\n      \"centroid\": [\n        3.9999999999999996,\n        -1.006209238772281e-15,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        -4.644042640487451e-16,\n        -5.921189464667501e-16\n      ],\n      \"point\": [\n        4.0,\n        1.8611519672365122,\n        1.0361292942883615\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312103,\n      \"centroid\": [\n        10.0,\n        -4.349954654103698,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        -0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"point\": [\n        6.285477733150199,\n        -4.024976065339723,\n        -0.7057921132002288\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 58.49863962311089,\n      \"centroid\": [\n        16.0,\n        -1.2146312125169286e-16,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        1.8219468187753927e-16,\n        0.0\n      ],\n      \"point\": [\n        16.0,\n        -2.7240300232117196,\n        -0.8491433879524791\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 104.3989116984887,\n      \"centroid\": [\n        10.241350553234081,\n        -5.444828680300399e-16,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        12.804880858747829,\n        -1.3880259544815958,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 44,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 29836,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 45,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 45,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 4,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-2/examples/adapter_draft_1/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 46,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 46,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          16.0,\n          4.874886635259241,\n          3.0\n        ],\n        \"min\": [\n          3.9999999999999964,\n          -4.874886635259241,\n          -3.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Slide\",\n      \"volume_mm3\": 626.3934701909324\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          12.5,\n          32.5,\n          2.5\n        ],\n        \"min\": [\n          7.5,\n          27.5,\n          -2.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Other\",\n      \"volume_mm3\": 125.0\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 751.3934701909324\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 47,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Slide"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  5.199999999999999,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  5.199999999999999,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  10,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  14.8,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  6,
+                  -20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  6,
+                  20,
+                  0
+                ],
+                "dir": [
+                  0,
+                  -1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 47,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.069990930820744,\n      \"face\": 3,\n      \"normal\": [\n        -0.08715574274765825,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        -3.930009069179256,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.06999093082074,\n      \"face\": 1,\n      \"normal\": [\n        -0.08715574274765825,\n        0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          5.199999999999999,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        5.199999999999999,\n        3.9300090691792597,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.650045345896304,\n      \"face\": 3,\n      \"normal\": [\n        -0.08715574274765825,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          10,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        -4.349954654103696,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.650045345896302,\n      \"face\": 1,\n      \"normal\": [\n        -0.08715574274765825,\n        0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          10,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        10.0,\n        4.349954654103698,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.23009976097187,\n      \"face\": 3,\n      \"normal\": [\n        -0.08715574274765825,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        -4.76990023902813,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.230099760971866,\n      \"face\": 1,\n      \"normal\": [\n        -0.08715574274765825,\n        0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          14.8,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        14.8,\n        4.769900239028134,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 16.000000000000004,\n      \"face\": 3,\n      \"normal\": [\n        -0.08715574274765825,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          1,\n          0\n        ],\n        \"origin\": [\n          6,\n          -20,\n          0\n        ]\n      },\n      \"point\": [\n        6.0,\n        -3.9999999999999964,\n        0.0\n      ]\n    },\n    {\n      \"body\": \"Slide\",\n      \"depth\": 15.999999999999998,\n      \"face\": 1,\n      \"normal\": [\n        -0.08715574274765825,\n        0.9961946980917457,\n        0.0\n      ],\n      \"pixel\": {\n        \"dir\": [\n          0,\n          -1,\n          0\n        ],\n        \"origin\": [\n          6,\n          20,\n          0\n        ]\n      },\n      \"point\": [\n        6.0,\n        4.000000000000002,\n        0.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 48,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Slide"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 48,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Slide\",\n  \"faces\": [\n    {\n      \"area\": 104.39891169848875,\n      \"centroid\": [\n        10.24135055323408,\n        -5.444828680300399e-16,\n        3.0000000000000004\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F1:+z\",\n      \"plane_normal\": [\n        -0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        12.804880858747829,\n        -1.3880259544815958,\n        3.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312103,\n      \"centroid\": [\n        9.999999999999996,\n        4.349954654103696,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F1:+y\",\n      \"plane_normal\": [\n        -0.08715574274765836,\n        0.9961946980917454,\n        1.2288869898121806e-16\n      ],\n      \"point\": [\n        13.714522266849796,\n        4.674933242867673,\n        -0.7057921132002286\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 45.900272075377835,\n      \"centroid\": [\n        3.9999999999999996,\n        -1.006209238772281e-15,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F1:-x\",\n      \"plane_normal\": [\n        -1.0,\n        -4.644042640487451e-16,\n        -5.921189464667501e-16\n      ],\n      \"point\": [\n        4.0,\n        1.8611519672365122,\n        1.0361292942883615\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 72.27502830312103,\n      \"centroid\": [\n        10.0,\n        -4.349954654103698,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F1:-y\",\n      \"plane_normal\": [\n        -0.08715574274765817,\n        -0.9961946980917457,\n        0.0\n      ],\n      \"point\": [\n        6.285477733150199,\n        -4.024976065339723,\n        -0.7057921132002288\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 58.49863962311089,\n      \"centroid\": [\n        16.0,\n        -1.2146312125169286e-16,\n        0.0\n      ],\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F1:+x\",\n      \"plane_normal\": [\n        1.0,\n        1.8219468187753927e-16,\n        0.0\n      ],\n      \"point\": [\n        16.0,\n        -2.7240300232117196,\n        -0.8491433879524791\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 104.3989116984887,\n      \"centroid\": [\n        10.241350553234081,\n        -5.444828680300399e-16,\n        -3.0\n      ],\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F1:-z\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        12.804880858747829,\n        -1.3880259544815958,\n        -3.0\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
