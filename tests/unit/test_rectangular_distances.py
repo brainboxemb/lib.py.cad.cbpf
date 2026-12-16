@@ -3,8 +3,8 @@
 import pytest
 
 from cbpf import Box, Circle2D, Cylinder, ForgeError, Parameter, Sketch
-from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.model import ModelIR
 
 
