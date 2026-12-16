@@ -184,7 +184,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S178 | Shared Component and Occurrence placement | Accepted internal correction; permanent 49599187217 and exact archive 323e95d6 verified; functional reassessment above |
 | S179 | Shared pattern quantities | Accepted; permanent 49741309881 and exact archive 929b8be7 verified |
 | S180 | Shared Move, datum and applied feature rules | Accepted; permanent 49745636036 and exact archive 394bbe8a verified |
-| Next S181 | P4 — Remaining one-direction distance modes | Approved bounded continuation; change-first, separate candidate branch |
+| S181 | P4 — Remaining one-direction distance modes | Candidate #1111; focused 49757824757 passed 2530 unit, seven architecture and 17 SolidCraft cases; full qualification pending |
 | Later | P4 — Two-direction distance modes and extrusion extents | Separate functional contract reviews |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)

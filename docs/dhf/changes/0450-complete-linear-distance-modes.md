@@ -59,3 +59,15 @@ family, extrusion, runtime or MAIN scope.
 
 The old candidate is reference material only; its superseded step
 number and stale product source must not be copied wholesale.
+
+## Candidate evidence — 2026-12-16
+
+The candidate is synchronized to DEV `8a6262a76544b4d65796af94ddf12d5df6d4f601`.
+Focused run 49757824757 at `bdb41abb22fee45df7eb4b519d51ed0469bbc7e3`
+passed all static checks, 2530 unit tests and 17 selected SolidCraft cases.
+The nine new backend cases cover distance replay, applied omission and
+fixed observed profile selection. Initial formatter and explicit dependency
+inventory failures were corrected; the gate was not bypassed. The only
+new declared layer dependency is pattern alignment to the existing neutral
+pattern quantity owner. Allocate step0181 and run all five layers on the
+exact final candidate before Ready; focused evidence is not acceptance.
