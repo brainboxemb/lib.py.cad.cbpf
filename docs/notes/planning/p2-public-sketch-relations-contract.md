@@ -2,7 +2,11 @@
 
 Design for review, 2026-12-16. Refs #947/#948, #957, #959,
 accepted Changes 0413–0419. Source base: merged S182
-8794bff5c0668596fc57432edad0c0ee6ffb0927.
+8794bff5c0668596fc57432edad0c0ee6ffb0927; review/roadmap baseline
+022d1739a6edaaaced767c5e31decb1e0e726f33 (S182 closeout).
+The first documentation qualification, run 49777413449, was refused because
+its PR checkout parents differed from the event base/head after DEV advanced.
+This update requests a fresh qualification; no gate is bypassed.
 Independent of the extrusion extent design. No milestone number, new
 public API approval or claim of additional solver support is inferred.
 
