@@ -91,9 +91,7 @@ class RectangularPatternIR:
         ):
             raise _invalid("Automatic suppression requires one original linear row.")
         if (
-            self.extent is not None
-            or self.spacing_list is not None
-            or self.copy_at_end
+            self.extent is not None or self.spacing_list is not None or self.copy_at_end
         ) and (
             self.count2 != 1
             or self.spacing2 is not None
@@ -130,7 +128,9 @@ class RectangularPatternIR:
             if self.source.pattern:
                 raise _invalid("Suppression needs one original circle source.")
             original = (
-                grid_origin_index(count, self.alignment, self.reversed, pitch=pitch or 0),
+                grid_origin_index(
+                    count, self.alignment, self.reversed, pitch=pitch or 0
+                ),
                 grid_origin_index(
                     count2, self.alignment2, self.reversed2, pitch=pitch2
                 ),

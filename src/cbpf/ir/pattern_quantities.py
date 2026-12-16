@@ -145,7 +145,6 @@ def linear_row(
             raise invalid("Expected a positive scalar distance.")
         return pattern_scalar(value, code=code)
 
-
     if type(copy_at_end) is not bool:
         raise invalid("Copy at end must be boolean.")
     if alignment not in ("start", "center", "end") or type(reversed) is not bool:
