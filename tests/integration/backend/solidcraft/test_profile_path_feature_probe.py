@@ -441,3 +441,84 @@ def test_quarter_arc_path_replay(kind, native_case, native_session, native_query
         backend.save(design)
         query(backend, "doc.open", {"path": str(design)})
         check(backend, changed, wall)
+
+
+@pytest.mark.parametrize("section_kind", ["custom", "builtin"])
+@pytest.mark.parametrize("pair", ["height_pitch", "height_turns"])
+def test_coil_height_quantity_pairs(
+    section_kind, pair, native_case, native_session, native_query
+):
+    """Given: A built-in or radial-axial custom section with two helix quantities.
+    When: Edit height and pitch or turns independently, then cold reopen.
+    Then: The derived third quantity changes the actual axial reach and volume.
+    """
+    output, command = native_case(f"coil_{section_kind}_{pair}")
+    design = output / "model.sc"
+    query = native_query
+
+    def check(backend, height, other):
+        definition = _definition(backend, query, result)
+        turns = height / other if pair == "height_pitch" else other
+        area, centroid, reach = (
+            (1, 10.5, 0.5) if section_kind == "custom" else (math.pi, 20, 1)
+        )
+        (body,) = backend.measure()
+        assert body.name == "Result" and body.closed
+        assert body.volume_mm3 == pytest.approx(
+            2 * math.pi * turns * area * centroid, rel=1e-3
+        )
+        assert body.minimum[2] == pytest.approx(-reach, abs=1e-5)
+        assert body.maximum[2] == pytest.approx(height + reach, abs=1e-5)
+        if section_kind == "custom":
+            assert definition["sketch"] == section
+            row = query(backend, "sketch.inspect", {"sketch": section})
+            assert [item["id"] for item in row["curves"]] == curves
+
+    with native_session(output, command, role="build") as backend:
+        _parameter(backend, query, "height_mm", 24)
+        if pair == "height_pitch":
+            key, initial, changed = "pitch_mm", 8, 10
+            _parameter(backend, query, key, initial)
+            options = {"pitch": key}
+        else:
+            key, initial, changed = "turns_count", 3, 2.5
+            _parameter(backend, query, key, initial, "")
+            options = {"revolutions": key}
+        if section_kind == "custom":
+            section = _sketch(backend, query, "YZ", "Section")
+            curves = query(
+                backend,
+                "sketch.rectangle.two_point",
+                {"p0": [10, -0.5], "p1": [11, 0.5]},
+            )["curves"]
+            query(backend, "sketch.finish", {})
+            options["sketch"] = section
+        else:
+            options.update(diameter=40, section_size=2)
+        result = query(
+            backend,
+            "solid.coil",
+            {
+                "height": "height_mm",
+                "operation": "new",
+                "name": "Result",
+                "body_name": "Result",
+                **options,
+            },
+        )["feature"]
+        check(backend, 24, initial)
+        backend.save(design)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(design)})
+        check(backend, 24, initial)
+        for parameter, value, height, other in (
+            ("height_mm", 30, 30, initial),
+            (key, changed, 30, changed),
+            ("height_mm", 24, 24, changed),
+            (key, initial, 24, initial),
+        ):
+            _edit(backend, query, parameter, value)
+            check(backend, height, other)
+            backend.save(design)
+            query(backend, "doc.open", {"path": str(design)})
+            check(backend, height, other)
