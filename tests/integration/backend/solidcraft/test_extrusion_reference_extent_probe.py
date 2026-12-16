@@ -177,17 +177,27 @@ def test_second_reference_extent(
 
 
 @pytest.mark.parametrize("start_reference", [None, "name", "id"])
+@pytest.mark.parametrize("direction", ["positive", "negative", "symmetric"])
 def test_start_reference_or_offset(
-    start_reference, native_case, native_session, native_query
+    start_reference, direction, native_case, native_session, native_query
 ):
     """Given: An offset start and optionally a named start plane.
     When: Edit the offset, length and optional plane and reopen.
     Then: The same solid follows the independently authored start and length.
     """
-    output, command = native_case(f"start_extent_{start_reference}")
+    output, command = native_case(f"start_extent_{start_reference}_{direction}")
     path = output / "model.sc"
     query = native_query
     base = 20 if start_reference else 0
+    def check(backend, offset, depth):
+        center = base + offset
+        lower, upper = {
+            "positive": (center, center + depth),
+            "negative": (center - depth, center),
+            "symmetric": (center - depth / 2, center + depth / 2),
+        }[direction]
+        _check_extrusion(backend, query, feature, lower, upper)
+
     with native_session(output, command, role="build") as backend:
         _witness(backend)
         _parameter(backend, query, "offset_mm", 3)
@@ -200,7 +210,7 @@ def test_start_reference_or_offset(
             "sketch": sketch,
             "distance": "depth_mm",
             "start_offset": "offset_mm",
-            "direction": "positive",
+            "direction": direction,
             "operation": "new",
             "name": "Extrusion",
             "body_name": "Extrusion",
@@ -208,21 +218,26 @@ def test_start_reference_or_offset(
         if start_reference:
             params["from"] = {"plane": start if start_reference == "id" else "Start"}
         feature = query(backend, "solid.extrude", params)["feature"]
-        _check_extrusion(backend, query, feature, base + 3, base + 13)
+        check(backend, 3, 10)
         backend.save(path)
     with native_session(output, command, role="verify") as backend:
         query(backend, "doc.open", {"path": str(path)})
-        _check_extrusion(backend, query, feature, base + 3, base + 13)
+        check(backend, 3, 10)
         _edit(backend, query, "offset_mm", 5)
-        _check_extrusion(backend, query, feature, base + 5, base + 15)
+        check(backend, 5, 10)
         _edit(backend, query, "depth_mm", 17)
         if start_reference:
             _edit(backend, query, "start_mm", 30)
             base = 30
-        _check_extrusion(backend, query, feature, base + 5, base + 22)
+        check(backend, 5, 17)
         backend.save(path)
         query(backend, "doc.open", {"path": str(path)})
-        _check_extrusion(backend, query, feature, base + 5, base + 22)
+        check(backend, 5, 17)
+        _edit(backend, query, "offset_mm", -4)
+        check(backend, -4, 17)
+        backend.save(path)
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, -4, 17)
 
 
 def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
@@ -547,3 +562,122 @@ def test_to_next_switches_nearest_body(native_case, native_session, native_query
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             check(backend, near, expected)
+
+
+@pytest.mark.parametrize("mode", ["first", "second", "both", "to_next"])
+def test_attached_face_extent(mode, native_case, native_session, native_query):
+    """Given: A profile attached to the exact top face of its receiver.
+    When: Cut using each bounded unbounded-side mode and edit the stock.
+    Then: The complete receiver depth is removed, with unrelated stock intact.
+    """
+    output, command = native_case(f"attached_extent_{mode}")
+    path = output / "model.sc"
+    query = native_query
+
+    def check(backend, height):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Witness", "Stock", "Above", "Below"}
+        stock = bodies["Stock"]
+        assert stock.closed
+        assert stock.minimum == pytest.approx((-20, -20, 0))
+        assert stock.maximum == pytest.approx((20, 20, height))
+        assert stock.volume_mm3 == pytest.approx((1600 - 25 * math.pi) * height)
+        for name, bottom in (("Above", 100), ("Below", -102)):
+            body = bodies[name]
+            assert body.closed and body.volume_mm3 == pytest.approx(800)
+            assert body.minimum == pytest.approx((-10, -10, bottom))
+            assert body.maximum == pytest.approx((10, 10, bottom + 2))
+        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == "Bore"
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "stock_mm", 40)
+        _parameter(backend, query, "outward_mm", 5)
+        query(
+            backend,
+            "solid.box",
+            {
+                "length": 40,
+                "width": 40,
+                "height": "stock_mm",
+                "corner": [-20, -20, 0],
+                "body_name": "Stock",
+            },
+        )
+        for name, z in (("Above", 100), ("Below", -102)):
+            query(
+                backend,
+                "solid.box",
+                {
+                    "length": 20,
+                    "width": 20,
+                    "height": 2,
+                    "corner": [-10, -10, z],
+                    "body_name": name,
+                },
+            )
+        faces = query(backend, "model.faces", {"body": "Stock"})["faces"]
+        (face,) = [item for item in faces if item.get("plane_normal") == [0, 0, 1]]
+        assert face["exact"] and face["name"]
+        attached = query(
+            backend,
+            "sketch.create",
+            {
+                "plane": {
+                    "face": face["point"],
+                    "body": "Stock",
+                    "index": face["index"],
+                },
+                "name": "BoreProfile",
+                "project_edges": False,
+            },
+        )
+        assert attached["attachment"] == "exact_face", attached
+        sketch = attached["sketch"]
+        query(backend, "sketch.circle.center", {"center": [0, 0], "radius": 5})
+        query(backend, "sketch.finish", {})
+        extent = {
+            "first": {
+                "direction": "negative",
+                "through_all": True,
+                "distance2": "outward_mm",
+            },
+            "second": {
+                "direction": "positive",
+                "distance": "outward_mm",
+                "through_all2": True,
+            },
+            "both": {
+                "direction": "negative",
+                "through_all": True,
+                "through_all2": True,
+            },
+            "to_next": {"direction": "negative", "to_next": True},
+        }[mode]
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                **extent,
+                "operation": "cut",
+                "targets": ["Stock"],
+                "name": "Bore",
+            },
+        )["feature"]
+        check(backend, 40)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 40)
+        for height in (50, 30, 40):
+            _edit(backend, query, "stock_mm", height)
+            check(backend, height)
+            if mode in ("first", "second"):
+                _edit(backend, query, "outward_mm", height / 10)
+                check(backend, height)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, height)
