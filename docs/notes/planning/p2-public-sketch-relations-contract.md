@@ -449,3 +449,92 @@ for solver behavior. The new public tests prove the authoring path
 rather than repeat every internal case. This package can be one
 functional milestone after S183; the exact public spelling and
 additional role contract still require approval.
+
+
+## S183 base reconciliation and implementation preflight
+
+Reviewed against accepted DEV ef0fb26c, after S183 permanent
+qualification and archive. The sketch reference, seed and constraint
+owners remain applicable. S183 extends Sketch.extrude but does not
+replace the Sketch authoring lifecycle. Preserve its new extent
+arguments and parameter reachability in the related-sketch regression.
+
+### Resolve a real authoring dependency before implementation
+
+The earlier proposal to create an unregistered SketchIR for every
+selector is insufficient for the accepted related open three-point arc
+case. SketchIR.__post_init__ explicitly rejects an OpenChainIR containing
+ArcThroughSegmentIR when dimensions is None. Passing a partially built
+SketchDimensionsIR is not a solution either: its validation requires
+complete seed declarations and a nonempty anchor/dimension or constraint
+contract. A selector must be usable before the author can declare those
+dimensions.
+
+Keep both final validation rules. Extract the structural address
+resolution already performed in ir/sketch_reference.py into shared
+helpers operating on the existing original entity tuple and optional
+finished OpenChainIR. The existing sketch_reference,
+resolve_sketch_reference and endpoint_reference entry points delegate to
+these helpers with their SketchIR entities/open_chain. The frontend
+passes the current authored sources after checking the exact active
+owner. This is a bounded reuse correction, not a second sketch model,
+temporary fake constraint, public IR handle or validation bypass.
+Revalidate all relative addresses and typed relationships once the final
+SketchIR is constructed. Do not register an intermediate sketch.
+
+The chain builder already freezes an OpenChainIR before registering a
+Sketch. Its segment collection must admit the existing
+ArcThroughSegmentIR(name, through) in addition to the current line and
+fixed-end tangent arc variants. The existing OpenChainIR validates
+connectivity, unique names and three-point geometry at finish; preserve
+its restrictions and the final requirement for related seeds. The
+proposed arc_through_to(end, through=...) should use the existing
+point2d conversion and generated arc name; no new arc representation.
+A symbolic seed remains rejected by the existing seed validator, even
+if it has an initially numeric value.
+
+### Exact role and validation details
+
+- Shape2D.to_ir() accesses the completed owner, so selectors inside
+  the active sketch cannot call it. Resolve _owner and _index against
+  the current _entities slot, as _pattern_source already does.
+- OpenSketchChain must match both its _owner and the current finished
+  _chain._intent by identity. Its None entity address is distinct
+  from an origin datum because SketchReferenceIR.kind identifies the
+  reference domain.
+- Dimension declarations instantiate the existing typed records with
+  dimension_value (length/coordinate) or the established angular
+  conversion and preserve unit_role metadata. Constructor checks
+  validate arity and numeric domains; final SketchDimensionsIR.validate
+  owns cross-declaration and source-role conflicts.
+- Finalization must validate before assigning self._intent or calling
+  register(self). Preserve the finally-based restoration of _ACTIVE
+  even if construction fails. Do not publish a fake successfully
+  completed sketch for an incomplete solver declaration.
+- The current neutral 'round' role includes both Circle2DIR and
+  ArcThroughSegmentIR. The measured new disconnected line/round
+  tangency and perpendicular cases establish the circle subtype, not
+  arbitrary arc combinations. Distinguish the subtype within the
+  existing role validation; do not broaden the whole round category
+  by accident. Connected line/arc and arc/arc continue to use exact
+  shared endpoint identity.
+- Midpoint's point-first contract must reject either endpoint of the
+  same line by normalized endpoint address; origin is not an authored
+  point in the proposed midpoint contract. Do not reject a distinct
+  point merely because its seed coordinates coincide.
+
+### Additional targeted acceptance witnesses
+
+| Defect prevented | Regression |
+| --- | --- |
+| Circular dependency between selection and final dimensions | Build a numeric three-point open arc, finish the chain, select its curve and endpoint before declaring dimensions, then freeze and generate a contour flange using the existing S151 oracle. |
+| Accidental use of incomplete Shape2D.to_ir | Select a moved owned circle in the active context; the address stays unchanged and the final seed uses the moved position. |
+| Lost shared endpoint at contour closure | Last curve end and first curve start normalize to the same address; same coordinates in different entities do not. |
+| Excessive round-role widening | Measured disconnected line/circle passes; unsupported disconnected line/arc and round/round cases remain refused. |
+| S183 regression | Compile an explicitly related public circle with independent finite signed extrusion bounds and verify both scalar dependencies remain reachable; use the existing public extrusion replay structure for one combined measured case if needed. |
+| Failed authoring leaks a model root | Complete an open three-point chain without related declarations; finalization raises, context resets and the next valid sketch can be authored. |
+
+These are preflight design corrections, not new accepted behavior.
+The existing public vocabulary and bounded additional relations remain
+subject to approval. No product source, milestone allocation, runtime,
+gate or MAIN change is made.
