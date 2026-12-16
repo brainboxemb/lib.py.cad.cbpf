@@ -144,3 +144,96 @@ run cheap source/IR tests and representative saved geometry witnesses;
 complete the ordinary full acceptance and immutable snapshot as one
 functional milestone. No new architecture audit, no runtime or MAIN
 change, no modifications to accepted snapshots.
+
+## Public contract refinement — review candidate
+
+The current Shape2D handle retains an owning Sketch and a stable entity
+index. Movement inside the owning active Sketch updates the existing
+entity slot rather than returning an independent value. Therefore a
+relation reference should retain the exact Sketch owner plus authored
+local address. Resolve the current original member again at finalization
+so a permissible seed translation does not invalidate its identity, while
+a changed/rounded/removed unsupported member is refused. Do not retain
+a raw engine curve ID or a second copy of the initial coordinates.
+
+Use the current sketch_reference and endpoint_reference functions against
+an unregistered snapshot of the active author's current source entities
+for early validation. Freeze one actual SketchIR with the completed
+SketchDimensionsIR at successful context exit. Do not register temporary
+sketch snapshots or emit backend commands from authoring methods.
+
+The pinned production Forge sketch.py (bd9f4a4, lines 498–578) exposes
+segment(profile, index), horizontal, vertical and length. It establishes
+the owner-local selection meaning, not a requirement to duplicate every
+convenience method. Review the following compact candidate vocabulary:
+
+| Intent | Candidate public form |
+| --- | --- |
+| Explicit solver seed mode | sketch.solve_geometry(*sources) |
+| Original straight/arc segment or whole round curve | sketch.curve(source, member=None) |
+| Named or indexed original vertex | sketch.vertex(source, member) |
+| Original round/arc center | sketch.center(source, member=None) |
+| Shared start/end of one curve | sketch.endpoint(curve, end=True/False) |
+| Local origin for coincidence | sketch.origin |
+| Fixed seed point | sketch.anchor(point) |
+| Driving typed size/angle/sweep/coordinate | sketch.dimension(target, kind, value, axis=None) |
+| Geometric relation | sketch.constraint(kind, *operands) |
+| Open three-point arc | chain.arc_through_to(end, through=...) |
+
+The public spelling remains for approval. One curve selector supports
+both existing segment and whole-round-curve semantics; only add
+segment or orientation/length conveniences if explicitly desired.
+Do not expose an axis handle as a currently supported constraint operand
+when the neutral relation validation does not admit it.
+
+A representative closed source can use the existing Path2D named start
+and segment constructors. The following candidate matches the measured
+S149 rectangle test's geometry and dependencies:
+
+```python
+# Proposed public source, not a currently executable CBPF model.
+from cbpf import Close, LineTo, Parameter, Path2D, Sketch, Start
+
+width_mm = Parameter("width_mm", 10)
+height_mm = Parameter("height_mm", 15)
+
+with Sketch("RelatedRectangle") as sketch:
+    profile = Path2D([
+        Start(0, 0, name="a"),
+        LineTo(10, 0.2, name="bottom"),
+        LineTo(10.3, 15, name="right"),
+        LineTo(-0.2, 14.8, name="top"),
+        Close(name="left"),
+    ])
+    sketch.solve_geometry(profile)
+    bottom = sketch.curve(profile, "bottom")
+    right = sketch.curve(profile, "right")
+    top = sketch.curve(profile, "top")
+    left = sketch.curve(profile, "left")
+    sketch.anchor(sketch.vertex(profile, "a"))
+    sketch.constraint("horizontal", bottom)
+    sketch.constraint("vertical", right)
+    sketch.constraint("horizontal", top)
+    sketch.constraint("vertical", left)
+    sketch.dimension(bottom, "length", width_mm)
+    sketch.dimension(right, "length", height_mm)
+model = sketch.extrude(5)
+```
+
+The deliberately skewed numeric coordinates seed the solver; the two
+driving parameters define the final dimensions. The expected initial
+volume is 750 mm³. Changing width to 12 and height to 17 yields
+1020 mm³, with four exact connected sides and an unchanged anchored
+vertex. This demonstrates new public modeling behavior without
+reimplementing the already accepted rectangle solver witness.
+
+The explicit seed declaration should not change existing coordinate-
+driven source or patterns. A symbolic input used as a seed is refused,
+not evaluated and frozen. Check incomplete declarations, duplicate seed
+sources, foreign owner handles, anchor/constraint conflicts and wrong
+curve/point roles at the earliest reliable layer. Ensure finalization
+failure restores the active authoring context and does not register a
+half-completed sketch.
+
+No product implementation or new numbered milestone is authorized by
+this design.
