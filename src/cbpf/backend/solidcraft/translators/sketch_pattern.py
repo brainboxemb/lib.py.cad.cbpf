@@ -5,7 +5,6 @@ from cbpf.backend.solidcraft.commands.sketch_pattern import SketchPatternCommand
 from cbpf.backend.solidcraft.pattern_alignment import native_alignment
 from cbpf.backend.solidcraft.sketch_grid import GridBinding
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
-from cbpf.ir.pattern_quantities import linear_pitch
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
@@ -17,7 +16,7 @@ from cbpf.ir.sketch_pattern import (
 def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
     """Lower counts, distances and angles in their typed native units."""
     if isinstance(pattern, RectangularPatternIR):
-        count = native_scalar(pattern.count, "")
+        count = None if pattern.count is None else native_scalar(pattern.count, "")
         if pattern.auto_suppress and isinstance(count, str):
             # Keep zero legal without masking negative or fractional counts.
             count = f"if({count}, {count}, 1)"
@@ -34,6 +33,12 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
                 count,
                 native_scalar(pattern.spacing) if pattern.spacing is not None else None,
                 native_scalar(pattern.extent) if pattern.extent is not None else None,
+                spacing_list=(
+                    tuple(native_scalar(gap) for gap in pattern.spacing_list)
+                    if pattern.spacing_list is not None
+                    else None
+                ),
+                copy_at_end=pattern.copy_at_end,
                 sketch=True,
             )
         )
@@ -41,22 +46,20 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             params["dir2"] = list(pattern.direction2)
         if pattern.spacing2 is not None:
             params["spacing2"] = native_scalar(pattern.spacing2)
-        shape = (int(scalar_value(pattern.count)), int(scalar_value(pattern.count2)))
-        pitch = linear_pitch(
-            pattern.count,
-            pattern.spacing,
-            pattern.extent,
-            code="INVALID_SKETCH_PATTERN",
-        )
+        stations, pitch = pattern.initial_row
+        shape = pattern.initial_shape
         grid = GridBinding(
             shape,
             pattern.direction,
             pattern.direction2,
             (
                 pitch,
-                pitch if pattern.spacing2 is None else scalar_value(pattern.spacing2),
+                (pitch or 0)
+                if pattern.spacing2 is None
+                else scalar_value(pattern.spacing2),
             ),
             pattern.suppress,
+            offsets=tuple(sorted(stations)) if pitch is None else None,
         )
         return SketchPatternCommand(
             "sketch.pattern.rectangular",
