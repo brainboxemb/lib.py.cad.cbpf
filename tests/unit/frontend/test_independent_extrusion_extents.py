@@ -44,7 +44,6 @@ def test_symbolic_signed_interval(source, back):
     assert scalar_value(intent.distance[1]) == 10
 
 
-
 @pytest.mark.verifies(
     "VER-EXTRUDE-INDEPENDENT-EXTENTS-PLAN",
     id="TEST-REUSABLE-REFERENCE-AND-OFFSET-INTENT",

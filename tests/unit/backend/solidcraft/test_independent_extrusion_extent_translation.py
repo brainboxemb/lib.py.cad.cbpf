@@ -69,7 +69,9 @@ def test_reference_start_and_next_lowering():
     assert plan.from_plane is upper
     assert plan.command.distance == 10
     assert plan.command.start_offset == "offset_mm"
-    plan = translator.translate(ExtrudeIR(source, None, Direction.NEGATIVE, to_next=True))
+    plan = translator.translate(
+        ExtrudeIR(source, None, Direction.NEGATIVE, to_next=True)
+    )
     assert plan.command.to_next and plan.command.direction == "negative"
     assert plan.command.distance is None
 
