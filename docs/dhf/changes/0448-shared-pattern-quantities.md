@@ -93,3 +93,39 @@ Bounded implementation and impact:
 
 Do not mark S179 Ready or merge until the remaining signed-spacing
 contract decision and full exact qualification are resolved.
+
+## Final R4 implementation — signed count-spacing consistency
+
+Maintainer continuation on 2026-12-16: finish S179 and then the known R5
+corrections, without restarting the completed audit. Interpret the
+prior explicit direction that the measured negative-spacing restriction
+must not be retained in S179 as approval of this bounded correction.
+This supersedes the earlier pending decision for signed count-spacing
+only. No new method or distance mode is introduced.
+
+All existing linear and rectangular count-spacing operations accept
+finite nonzero signed initial spacing. The sign reverses physical
+travel independently of the authored reversal flag. A sign edit moves
+the same logical slots; it does not recompute the initial omission
+mask. Research #1107 at 32af0ce5, run 49643257105, directly measured
+the pinned SolidCraft 0.61.0 behavior for all four domains.
+
+Reuse pattern_scalar for the existing rectangular pitches in
+BodyPatternIR and OccurrencePatternIR. Do not change path travel
+spacing or positive total extent. Share effective physical reversal
+with the existing grid origin and solid skip mapping; preserve the
+signed scalar expression and the authored reversal on the wire.
+The sketch still binds observed curves; the component still binds its
+exact occurrence. Preserve all supported source families, ownership,
+cardinality and parameter units. No fallback placement expansion.
+
+Update the existing quantity, wire, omission and saved-edit tests
+with independent expected signed positions, including mixed axis signs
+and unchanged original identity. Existing valid cases and invalid
+zero, nonfinite and count assertions remain. Revise only the previous
+draft tests that assert negative pitch is invalid; retain their original
+evidence in research history. Update the three affected API descriptions,
+existing sketch direction explanations and controlled specifications.
+No change to the retired sketch lifecycle, circular count-one boundary,
+path or extent behavior. Complete focused and full exact qualification
+before controlled DEV integration. R5 remains separate.
