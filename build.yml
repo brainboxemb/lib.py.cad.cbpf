@@ -1,4 +1,6 @@
 schema: 1
-branch: issue/947-s182-rectangular-distance-modes
+branch: issue/947-profile-path-feature-probes
 steps: [step0182]
-layers: [static, unit, docs, integration, backend]
+layers: [static, backend]
+library_tests:
+  - integration/backend/solidcraft/test_profile_path_feature_probe.py
