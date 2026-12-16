@@ -219,8 +219,7 @@ adds seven isolated direct-command cases for named To Object planes and
 offsets in both directions, finite/To Object and both-object sides,
 start offset and From Object, and To Next with a moving slab. Their
 oracles use exact bounds, analytic volume, unchanged unrelated witness,
-feature ID, independent parameter edits and cold reopening. Execution
-results remain pending at this checkpoint. The branch must not merge.
+feature ID, independent parameter edits and cold reopening. Focused qualification [49776204897](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49776204897) passed all seven cases at 55216f5d, including independent positive/negative To Object offsets, both-object extents, finite/To Object, From Object/start offset and To Next. Static, architecture and affected module gates passed. The first run failed format and Given/When/Then test-contract checks before geometry; both were corrected without changing the geometric assertions. The branch must not merge.
 
 ### Required consumer review before implementation
 
@@ -252,5 +251,54 @@ the actual representation cannot carry the existing selected dependency.
 | Both unbounded sides | Same receiver cut; exact unaffected witness; no dynamic participant admission |
 | Named plane reference and start offset | Select only after #1117 results and exact reference binding review |
 | To Next | Prefer standalone new-body candidate first; no automatic join admission |
+
+### Concrete plane-reference contract for review
+
+Use the existing public ConstructionPlane and Plane values. One small
+explicit side value is justified for an independently offset To Object
+reference; it is not a new feature hierarchy. Candidate spelling:
+
+```python
+lower = Plane.XY.move(z=-back_mm)
+upper = Plane.XY.move(z=front_mm)
+
+# Candidate API, not implemented.
+sketch.extrude((ToObject(lower), ToObject(upper, offset=extra_mm)))
+sketch.extrude((0, ToObject(upper)))
+sketch.extrude((ToObject(lower, offset=-2), front_mm))
+sketch.extrude(10, start_offset=3, from_object=lower)
+sketch.extrude(to_next=True, dir=Direction.POSITIVE)
+```
+
+An offset is measured in the selected side's travel direction for To
+Object; a negative offset stops short. For the tested positive start
+direction, start_offset is measured from the selected start plane along
+the sketch normal. Do not equate To Object offset with a world-Z
+translation. Initially qualify parallel reusable planes; slanted first
+side and curved face termination are separate evidence-based eligibility
+questions. The second side's level restriction is an actual upstream
+boundary. The small ToObject value carries an exact selected plane and
+one length offset. Keep the owner-local reference intent and no raw
+XYZ picks. Do not add a generic reference superclass.
+
+The existing ExecutionContext.plane_reference in
+backend/solidcraft/executors/context.py constructs and caches each
+ConstructionPlaneIR within its active owner, returns the exact feature
+ID and preserves its authored scalar expressions. Reuse it for the
+end/start reference during extrusion execution; no duplicate plane
+cache. The pinned PlaneParam schema accepts a construction feature ID,
+so bind {"plane": observed_id} rather than a display name. The expanded
+research at 7bb30365 checks exact feature-ID addressing as well as names;
+results remain pending. A reference plane that is used by both start
+and end or another sketch must keep the same existing cache key.
+
+The current ShapeTranslator plans independent solid roots in declaration
+order. To Next depends on earlier visible material; this is a real
+dependency contract, not an ordinary independent scalar extent.
+Qualify one-sided standalone creation and a fixed-receiver cut only
+where the saved result and exact participating bodies are verified.
+An automatic Join that can consume an unplanned nearby body is outside
+the initial scalar result contract. Do not simulate To Next by measuring
+an initial distance and storing it as a constant.
 
 No product code or numbered step allocation is authorized by this design.
