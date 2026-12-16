@@ -921,3 +921,239 @@ def test_reference_join_participant_boundary(
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             check(backend, height)
+
+
+@pytest.mark.parametrize("direction", ["positive", "negative"])
+def test_symbolic_primary_zero(direction, native_case, native_session, native_query):
+    """Given: A zero-initial first extent and a nonzero opposite expression.
+    When: Independently edit both sides, including another zero-side state.
+    Then: The authored fields, bounds and feature remain valid after reopening.
+    """
+    output, command = native_case(f"symbolic_primary_zero_{direction}")
+    path = output / "model.sc"
+    query = native_query
+    sign = 1 if direction == "positive" else -1
+
+    def check(backend, first, second):
+        a, b = sign * first, -sign * second
+        _check_extrusion(backend, query, feature, min(a, b), max(a, b))
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        expressions = {entry["expression"] for entry in row["inputs"]}
+        assert {"first_mm", "second_mm"} <= expressions
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "first_mm", 0)
+        _parameter(backend, query, "second_mm", 4)
+        sketch = _circle(backend, query)
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                "distance": "first_mm",
+                "distance2": "second_mm",
+                "direction": direction,
+                "operation": "new",
+                "name": "Extrusion",
+                "body_name": "Extrusion",
+            },
+        )["feature"]
+        check(backend, 0, 4)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 0, 4)
+        for key, value, first, second in (
+            ("first_mm", 10, 10, 4),
+            ("second_mm", 0, 10, 0),
+            ("first_mm", 17, 17, 0),
+            ("second_mm", 4, 17, 4),
+            ("first_mm", 0, 0, 4),
+        ):
+            _edit(backend, query, key, value)
+            check(backend, first, second)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, first, second)
+
+
+@pytest.mark.parametrize("direction", ["positive", "negative"])
+def test_signed_finite_end_crossing(
+    direction, native_case, native_session, native_query
+):
+    """Given: Two finite parameterized sides spanning the sketch.
+    When: One entered distance changes sign while the other stays nonzero.
+    Then: The solid spans the two actual endpoints, with the original identity.
+    """
+    output, command = native_case(f"signed_end_crossing_{direction}")
+    path = output / "model.sc"
+    query = native_query
+    sign = 1 if direction == "positive" else -1
+
+    def check(backend, first, second):
+        a, b = sign * first, -sign * second
+        _check_extrusion(backend, query, feature, min(a, b), max(a, b))
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "first_mm", 10)
+        _parameter(backend, query, "second_mm", 4)
+        sketch = _circle(backend, query)
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                "distance": "first_mm",
+                "distance2": "second_mm",
+                "direction": direction,
+                "operation": "new",
+                "name": "Extrusion",
+                "body_name": "Extrusion",
+            },
+        )["feature"]
+        check(backend, 10, 4)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 10, 4)
+        for key, value, first, second in (
+            ("first_mm", -8, -8, 4),
+            ("first_mm", 10, 10, 4),
+            ("second_mm", -6, 10, -6),
+            ("second_mm", 4, 10, 4),
+        ):
+            _edit(backend, query, key, value)
+            check(backend, first, second)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, first, second)
+
+
+@pytest.mark.parametrize("direction", ["positive", "negative"])
+@pytest.mark.parametrize("initial_finite", [0, 5])
+def test_primary_reference_and_finite_side(
+    direction, initial_finite, native_case, native_session, native_query
+):
+    """Given: A primary moving reference plane and a finite opposite side.
+    When: Edit both independent values, including an initially zero finite side.
+    Then: The original extrusion follows both values in either orientation.
+    """
+    output, command = native_case(f"primary_reference_{direction}_{initial_finite}")
+    path = output / "model.sc"
+    query = native_query
+    sign = 1 if direction == "positive" else -1
+
+    def check(backend, reach, finite):
+        a, b = sign * reach, -sign * finite
+        _check_extrusion(backend, query, feature, min(a, b), max(a, b))
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "reach_mm", 20)
+        _parameter(backend, query, "finite_mm", initial_finite)
+        stop = _plane(backend, query, "Limit", "reach_mm" if sign == 1 else "-reach_mm")
+        sketch = _circle(backend, query)
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                "to": {"plane": stop},
+                "distance2": "finite_mm",
+                "direction": direction,
+                "operation": "new",
+                "name": "Extrusion",
+                "body_name": "Extrusion",
+            },
+        )["feature"]
+        check(backend, 20, initial_finite)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 20, initial_finite)
+        for key, value, reach, finite in (
+            ("reach_mm", 30, 30, initial_finite),
+            ("finite_mm", 8, 30, 8),
+            ("reach_mm", 20, 20, 8),
+            ("finite_mm", initial_finite, 20, initial_finite),
+        ):
+            _edit(backend, query, key, value)
+            check(backend, reach, finite)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, reach, finite)
+
+
+@pytest.mark.parametrize("direction", ["positive", "negative"])
+def test_second_through_all_zero_first(
+    direction, native_case, native_session, native_query
+):
+    """Given: A stock and zero-initial finite primary with second Through All.
+    When: The primary changes from zero to a positive length and back.
+    Then: Measured material exposes the zero-primary directional boundary.
+    """
+    output, command = native_case(f"second_all_zero_first_{direction}")
+    path = output / "model.sc"
+    query = native_query
+
+    def check(backend, first):
+        bodies = {body.name: body for body in backend.measure()}
+        assert set(bodies) == {"Witness", "Stock"}
+        stock = bodies["Stock"]
+        assert stock.closed
+        assert stock.minimum == pytest.approx((-20, -20, -20))
+        assert stock.maximum == pytest.approx((20, 20, 20))
+        # Pinned extent_sides chooses the opposite reach by first < 0.
+        # Both zero-primary directions therefore use the negative reach.
+        depth = 10 + first if direction == "negative" and first > 0 else 30 + first
+        assert stock.volume_mm3 == pytest.approx(64000 - math.pi * 25 * depth)
+        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature and row["name"] == "Bore"
+
+    with native_session(output, command, role="build") as backend:
+        _witness(backend)
+        _parameter(backend, query, "first_mm", 0)
+        query(
+            backend,
+            "solid.box",
+            {
+                "length": 40,
+                "width": 40,
+                "height": 40,
+                "corner": [-20, -20, -20],
+                "body_name": "Stock",
+            },
+        )
+        plane = _plane(backend, query, "Inside", 10)
+        sketch = query(
+            backend, "sketch.create", {"plane": plane, "name": "BoreProfile"}
+        )["sketch"]
+        query(backend, "sketch.circle.center", {"center": [0, 0], "radius": 5})
+        query(backend, "sketch.finish", {})
+        feature = query(
+            backend,
+            "solid.extrude",
+            {
+                "sketch": sketch,
+                "distance": "first_mm",
+                "through_all2": True,
+                "direction": direction,
+                "operation": "cut",
+                "targets": ["Stock"],
+                "name": "Bore",
+            },
+        )["feature"]
+        check(backend, 0)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend, 0)
+        for first in (5, 8, 0):
+            _edit(backend, query, "first_mm", first)
+            check(backend, first)
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            check(backend, first)
