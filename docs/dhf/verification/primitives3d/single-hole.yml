@@ -138,3 +138,15 @@ verifications:
     method: "Drill a rotated plate's right face beside an independent neighbor."
     criteria:
       - "Only the plate loses the analytic hole volume, the neighbor retains its full volume and all bodies are closed."
+  - id: VER-DRILL-POINT-WIRE
+    verifies: [SPEC-DRILL-POINT, BKS-SC-DRILL-POINT]
+    owner: integration.source
+    method: Lower all four public hole constructors with an editable angle; reject invalid angles and through-all.
+    criteria:
+      - Degree parameter and tip_angle expression persist; omitted angle leaves the previous IR and wire fields unchanged.
+  - id: VER-DRILL-POINT-REPLAY
+    verifies: [SPEC-DRILL-POINT, BKS-SC-DRILL-POINT]
+    owner: integration.forge
+    method: Drill four blind hole types using absolute and face-relative placement, then edit diameter, depth and angle and reopen.
+    criteria:
+      - Analytic cylinder, recess and cone removal agree, including a flat 180-degree tip. Exact target and independent witness retain their identities and bounds.

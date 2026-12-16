@@ -49,6 +49,26 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0184] - 2026-12-16
+
+### Public API and behavior
+
+- **Added:** All four Hole constructors accept `tip_angle_deg` for blind
+  drilling. The depth measures the cylindrical bore; the drill point
+  extends beyond it by radius / tan(half angle). Omission preserves
+  the flat bottom. An included angle of 180 degrees is also flat.
+  Through-all holes do not accept a point angle.
+
+  ```python
+  from cbpf import Box, Hole
+
+  stock = Box(40, 40, 40)
+  model = stock + Hole(d=10, depth=20, tip_angle_deg=118).on(stock.top)
+  ```
+
+  The point adds approximately 3.004 mm to the 20 mm bore depth.
+  The angle can be an editable parameter.
+
 ## [Step 0183] - 2026-12-16
 
 ### Public API and behavior
