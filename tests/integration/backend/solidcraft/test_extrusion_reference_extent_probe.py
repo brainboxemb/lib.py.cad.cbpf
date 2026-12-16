@@ -83,9 +83,7 @@ def test_to_object_plane_and_offset(
         _witness(backend)
         _parameter(backend, query, "reach_mm", 20)
         _parameter(backend, query, "extra_mm", 3)
-        stop = _plane(
-            backend, query, "Stop", "reach_mm" if sign == 1 else "-reach_mm"
-        )
+        stop = _plane(backend, query, "Stop", "reach_mm" if sign == 1 else "-reach_mm")
         sketch = _circle(backend, query)
         feature = query(
             backend,
