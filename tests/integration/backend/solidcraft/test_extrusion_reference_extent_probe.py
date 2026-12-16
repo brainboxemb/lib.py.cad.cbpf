@@ -189,6 +189,7 @@ def test_start_reference_or_offset(
     path = output / "model.sc"
     query = native_query
     base = 20 if start_reference else 0
+
     def check(backend, offset, depth):
         center = base + offset
         lower, upper = {
