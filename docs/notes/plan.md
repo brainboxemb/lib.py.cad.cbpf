@@ -195,6 +195,25 @@ select the next substantive functional package. S184 remains unallocated
 until its actual value and scope are reviewed. No runtime, MAIN, existing
 snapshot, or production source change in this roadmap correction.
 
+### Maintainer-selected next functional packages — 15:31 UTC
+
+The maintainer selects blind-hole drill points (#967) as the first
+practical extension, and identifies named revolved-edge selection
+(#968/#972), selected-face Draft (#999) and Sweep/Pipe/Coil (#1119)
+as valuable. Public sketch relations remain parked.
+
+Proposed sequence: S184 blind-hole drill points (one shared Hole-family
+contract, exact API/depth convention for review); S185 semantic
+revolved-edge selection; S186 Sweep/Pipe/Coil (one coherent measured
+geometry package, subject to API review). Step numbers beyond S183
+remain proposals pending bounded change approval.
+
+Selected-face Draft is **already accepted** in S155 (cardinal faces),
+S156 (named contour flanks) and S157 (bounded applied repetition).
+Do not reimplement it merely because #999 remains open. Check the
+existing public API and current consumer needs for any genuine remaining
+gap before proposing another step. Preserve accepted Draft scope.
+
 ## Accepted milestone history — numbered sequence (maintainer direction 2026-12-14)
 
 The maintainer approved the numbered milestone sequence at 12:53 UTC.
