@@ -21,7 +21,9 @@ description: |
   (lower, upper) with lower <= 0 <= upper and lower < upper.
   For example, extrude((-2, 8)) extends from Z=-2 to Z=8.
   Do not combine a tuple with dir. The scalar distance may contain
-  parameter expressions; tuple bounds must be fixed numbers.
+  parameter expressions, including independently editable tuple bounds.
+  A zero-initial expression remains editable; at least one initial side
+  must extend beyond the sketch plane.
 
   **Plane and profile selection.** Independent profiles use Plane.XY.
   Use Sketch.extrude for a sketch on another plane or when selecting
@@ -45,7 +47,7 @@ usage:
       model = Rectangle2D(60, 40).extrude(40)
 parameters:
   - name: distance
-    type: "Scalar | tuple[float, float]"
+    type: "Scalar | tuple[Scalar, Scalar]"
     unit: mm
     description: Signed scalar distance or ordered signed extent bounds.
   - name: dir

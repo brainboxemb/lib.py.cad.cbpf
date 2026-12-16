@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0182**
+Step: **step0183**
 
-Source revision: `8794bff5c0668596fc57432edad0c0ee6ffb0927`
+Source revision: `ef0fb26cf60e90532a8254bed9aca30e68edb06c`
 
 Qualification: **passed**
 
@@ -204,7 +204,7 @@ Qualification: **passed**
 | [Shape.chamfer](../api/features/#features-chamfer) | Method | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with equal or unequal setbacks. |
 | [Shape.draft](../api/features/#features-draft) | Method | `shape.draft(angle_deg, *, faces, neutral_plane, pull=None)` | Tilt selected planar faces around a neutral plane. |
 | [Shape2D.extrude](../api/features/#features-extrude) | Method | `profile.extrude(distance, *, dir=None, name=None, taper_deg=0)` | Extrude a planar profile to create a solid. |
-| [Sketch.extrude](../api/features/#features-extrude-sketch) | Method | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)` | Extrude a sketch to create a solid or a cutting tool. |
+| [Sketch.extrude](../api/features/#features-extrude-sketch) | Method | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0, start_offset=0, from_object=None, to_next=False)` | Extrude a sketch to create a solid or a cutting tool. |
 | [Shape.fillet](../api/features/#features-fillet) | Method | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a constant radius. |
 | [Sketch.revolve](../api/features/#features-revolve) | Method | `sketch.revolve(*, axis, angle=360, sym=False, name=None)` | Revolve one closed sketch profile around a coplanar axis. |
 | [Shape.circular_pattern](../api/features/#features-shape-circular-pattern) | Method | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature around an axis. |
@@ -333,6 +333,7 @@ Qualification: **passed**
 | [Plane](../api/geometry/plane/#geometry-plane) | `Plane.XY` |
 | [Reference](../api/geometry/reference/#geometry-reference) | `Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)` |
 | [ScalePivot](../api/geometry/scalepivot/#geometry-scalepivot) | `ScalePivot(kind: Literal['center', 'vertex'], anchor: Anchor | None)` |
+| [ToObject](../api/geometry/toobject/#geometry-toobject) | `ToObject(reference: Plane | ConstructionPlane, offset: Scalar)` |
 | [Vector](../api/geometry/vector/#geometry-vector) | `Vector(x: float, y: float, z: float)` |
 
 ## Examples
