@@ -131,9 +131,7 @@ def test_drill_point_pattern(native_case, native_session, native_query):
     stock = Box(80, 40, 20, name="Stock")
     point = Parameter("point_deg", 118)
     with feature("drill") as drill:
-        drilled = stock + Hole(d=6, depth=8, tip_angle_deg=point).on(
-            stock.top, x=-20
-        )
+        drilled = stock + Hole(d=6, depth=8, tip_angle_deg=point).on(stock.top, x=-20)
     model = drilled.linear_pattern(feature=drill, count=3, spacing=20)
 
     def check(backend, angle):
