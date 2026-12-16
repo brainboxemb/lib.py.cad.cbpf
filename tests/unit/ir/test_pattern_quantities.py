@@ -13,6 +13,7 @@ from cbpf.ir import (
     SketchIR,
 )
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.pattern_quantities import linear_row
 from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import BinaryIR, LiteralIR
 from cbpf.ir.sketch_pattern import (
@@ -229,3 +230,84 @@ def _row(domain, count, spacing, *, count2=None):
         )
     part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
     return OccurrencePatternIR(part, count, spacing, (1, 0, 0))
+
+
+@pytest.mark.parametrize(
+    "count,spacing,extent,gaps,end,alignment,reverse,stations,pitch",
+    [
+        (4, 30, None, None, False, "start", False, (0, 30, 60, 90), 30),
+        (4, -30, None, None, False, "center", True, (0, 30, -30, 60), -30),
+        (4, None, 90, None, False, "start", False, (0, 30, 60, 90), 30),
+        (1, None, 90, None, False, "end", True, (0,), 0),
+        (5, None, None, (10, 20, 30), False, "start", False, (0, 10, 30, 60, 70), None),
+        (5, None, None, (10, 20, 30), False, "center", True, (0, -10, 10, -30, 30), None),
+        (None, 30, 80, None, False, "start", False, (0, 30, 60), None),
+        (None, 30, 80, None, True, "end", False, (0, -30, -60, -80), None),
+        (None, 30, 80, None, True, "center", True, (0, -30, 30, -40, 40), None),
+        (None, 10.1, 30.3 - 1e-10, None, True, "start", False, (0, 10.1, 20.2, 30.3), None),
+    ],
+)
+def test_initial_linear_row_stations(
+    count, spacing, extent, gaps, end, alignment, reverse, stations, pitch
+):
+    """Given: Each distance choice and a literal independent station oracle.
+    When: Evaluate the initial original-first row.
+    Then: Preserve logical order and return pitch only for uniform modes.
+    """
+    offsets, actual_pitch = linear_row(
+        count, spacing, extent, gaps, end, alignment, reverse, code="INVALID_ROW"
+    )
+    assert offsets == pytest.approx(stations)
+    assert actual_pitch == pitch
+
+
+@pytest.mark.parametrize(
+    "count,spacing,extent,gaps,end,alignment",
+    [
+        (None, 30, None, None, False, "start"),
+        (None, None, 90, None, False, "start"),
+        (4, 30, 90, None, False, "start"),
+        (4, None, None, (), False, "start"),
+        (1, None, None, (10, 0), False, "start"),
+        (4, 10, None, (10,), False, "start"),
+        (4, None, None, (10,), True, "start"),
+        (None, -10, 80, None, False, "start"),
+        (None, 30, 20, None, False, "start"),
+        (None, 30, 40, None, False, "center"),
+        (None, 1, 500, None, False, "start"),
+        (None, 1, 499.5, None, True, "start"),
+        (None, 10, 80, None, 1, "start"),
+    ],
+)
+def test_invalid_initial_linear_row(count, spacing, extent, gaps, end, alignment):
+    """Given: Invalid distances, a conflicting mode or excessive cardinality.
+    When: Evaluate the initial row.
+    Then: Refuse the definition with the consuming domain diagnostic.
+    """
+    with pytest.raises(ForgeError) as caught:
+        linear_row(
+            count, spacing, extent, gaps, end, alignment, False, code="INVALID_ROW"
+        )
+    assert caught.value.code == "INVALID_ROW"
+    assert caught.value.phase == "model_definition"
+
+
+def test_initial_linear_row_symbolic_distances():
+    """Given: Symbolic count, gap and extent with independent initial values.
+    When: Evaluate cyclic and derived stations.
+    Then: Use physical lengths without replacing the authored parameters.
+    """
+    count = ParameterIR("count_count", LiteralIR(5), "")
+    gap = ParameterIR("gap_cm", LiteralIR(1), "cm")
+    extent = ParameterIR("extent_mm", LiteralIR(25), "mm")
+    cyclic, _ = linear_row(
+        count, None, None, (gap, 20, 30), False, "start", False, code="INVALID_ROW"
+    )
+    derived, _ = linear_row(
+        None, gap, extent, None, True, "start", False, code="INVALID_ROW"
+    )
+    assert cyclic == (0, 10, 30, 60, 70)
+    assert derived == (0, 10, 20, 25)
+    assert count.evaluate() == 5
+    assert gap.evaluate() == 10
+    assert extent.evaluate() == 25
