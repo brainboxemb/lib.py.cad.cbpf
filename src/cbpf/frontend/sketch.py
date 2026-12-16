@@ -281,7 +281,9 @@ class Sketch:
                     dimension_value(taper_deg),
                     start_offset=dimension_value(start_offset),
                     from_object=(
-                        reference_plane(from_object) if from_object is not None else None
+                        reference_plane(from_object)
+                        if from_object is not None
+                        else None
                     ),
                     to_next=to_next,
                 ),

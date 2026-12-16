@@ -39,8 +39,7 @@ def test_symbolic_signed_interval(source, back):
     assert command.distance == "front_mm"
     assert isinstance(command.distance2, str) and "back_mm" in command.distance2
     assert (
-        command.bind_sketch(7, ()).to_dict()["params"]["distance2"]
-        == command.distance2
+        command.bind_sketch(7, ()).to_dict()["params"]["distance2"] == command.distance2
     )
 
 
@@ -77,9 +76,11 @@ def test_start_offset_and_from_object():
     command = ExtrudeTranslator().translate(shifted).command
     assert command.distance == 10
     assert command.start_offset == "offset_mm"
-    reference = sketch.extrude(
-        10, start_offset=offset, from_object=Plane.XY.move(z=20)
-    ).to_ir().geometry
+    reference = (
+        sketch.extrude(10, start_offset=offset, from_object=Plane.XY.move(z=20))
+        .to_ir()
+        .geometry
+    )
     assert isinstance(reference, ExtrudeIR)
     plan = ExtrudeTranslator().translate(reference)
     assert plan.from_plane is reference.from_object

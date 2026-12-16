@@ -84,7 +84,8 @@ class ExtrudeTranslator:
                 or isinstance(intent.distance, tuple)
             ),
         )
-        to_plane = to_plane2 = None
+        to_plane: Plane | ConstructionPlaneIR | None = None
+        to_plane2: Plane | ConstructionPlaneIR | None = None
         if intent.through_all:
             command = ExtrudeCommand(None, "negative", through_all=True)
         elif intent.to_next:

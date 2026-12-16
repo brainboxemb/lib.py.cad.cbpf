@@ -225,9 +225,13 @@ class ExtrudeIR:
     @property
     def has_reference_extent(self) -> bool:
         """Whether actual bounds depend on geometry rather than scalar lengths."""
-        return self.to_next or self.from_object is not None or (
-            isinstance(self.distance, tuple)
-            and any(isinstance(side, ToObjectIR) for side in self.distance)
+        return (
+            self.to_next
+            or self.from_object is not None
+            or (
+                isinstance(self.distance, tuple)
+                and any(isinstance(side, ToObjectIR) for side in self.distance)
+            )
         )
 
     @property

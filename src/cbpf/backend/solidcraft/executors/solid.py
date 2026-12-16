@@ -83,15 +83,6 @@ class SolidExecutor:
         self._sheets = SheetMetalExecutor(context, sketches)
         self.topology = TopologyExecutor(context)
 
-    def _extent_plane(
-        self, plane: Plane | ConstructionPlaneIR | None
-    ) -> int | str | None:
-        if plane is None:
-            return None
-        if isinstance(plane, Plane):
-            return plane.value
-        return self._context.plane_reference(plane)
-
     def execute(
         self,
         model: ModelIR,
@@ -248,7 +239,9 @@ class SolidExecutor:
                     command = replace(
                         command,
                         direction=(
-                            "positive" if command.direction == "negative" else "negative"
+                            "positive"
+                            if command.direction == "negative"
+                            else "negative"
                         ),
                     )
                 reference = step.extrusion
@@ -562,6 +555,15 @@ class SolidExecutor:
                     details={"response": suppressed},
                 )
         return bodies, tuple(sketches), tuple(features)
+
+    def _extent_plane(
+        self, plane: Plane | ConstructionPlaneIR | None
+    ) -> int | str | None:
+        if plane is None:
+            return None
+        if isinstance(plane, Plane):
+            return plane.value
+        return self._context.plane_reference(plane)
 
     def _bind_plastic_floor(
         self, reference: Face, body: str, command: PlasticCommand
