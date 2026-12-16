@@ -265,9 +265,7 @@ def test_custom_coil_independent_pitch_and_turns(
         assert [item["id"] for item in row["curves"]] == curves
         (body,) = backend.measure()
         assert body.name == "Result" and body.closed
-        assert body.volume_mm3 == pytest.approx(
-            2 * math.pi * turns * 10.5, rel=1e-3
-        )
+        assert body.volume_mm3 == pytest.approx(2 * math.pi * turns * 10.5, rel=1e-3)
         assert body.minimum[2] == pytest.approx(-0.5, abs=1e-5)
         assert body.maximum[2] == pytest.approx(turns * pitch + 0.5, abs=1e-5)
 
@@ -322,7 +320,9 @@ def test_pipe_invalid_wall_atomic(wall, native_case, native_session, native_quer
     with native_session(output, command, role="build") as backend:
         _parameter(backend, query, "length_mm", 20)
         guide, line = _path(backend, query)
-        before = query(backend, "timeline.list", {})
+        before = query(
+            backend, "document.inspect", {"bodies": "names", "timeline": "summary"}
+        )
         with pytest.raises(ForgeError):
             query(
                 backend,
@@ -335,6 +335,11 @@ def test_pipe_invalid_wall_atomic(wall, native_case, native_session, native_quer
                     "operation": "new",
                 },
             )
-        assert query(backend, "timeline.list", {}) == before
+        after = query(
+            backend, "document.inspect", {"bodies": "names", "timeline": "summary"}
+        )
+        assert after["timeline"] == before["timeline"]
+        assert after["bodies"] == before["bodies"]
+        assert after["params"] == before["params"]
         assert backend.measure() == ()
         _check_path(backend, query, guide, line, 20)
