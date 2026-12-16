@@ -1,4 +1,6 @@
 schema: 1
-branch: issue/947-s180-shared-reference-planner-rules
+branch: issue/947-s180-closing-verification
 steps: [step0180]
 layers: [static, unit, docs, integration, backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_pattern.py
