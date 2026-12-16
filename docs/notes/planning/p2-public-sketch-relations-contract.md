@@ -241,3 +241,65 @@ half-completed sketch.
 
 No product implementation or new numbered milestone is authorized by
 this design.
+
+
+## Additional relationship feasibility (direct SolidCraft evidence)
+
+[Research #1120](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1120)
+at 19d82d48 passed **9/9** direct cases in
+[run 49782174518](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49782174518).
+The first run 49782057747 stopped at formatting; the correction did
+not change geometric assertions. All successful cases inspect the
+actual solved DOF and stable constraint/curve identities; cylinder
+cases also verify independent analytic volume and bounds after parameter
+edits and cold reopen.
+
+| Additional relation | Measured result | Public/neutral consequence |
+| --- | --- | --- |
+| Perpendicular line–circle | Both operand orders; fixed guide, independently moved center and radius, center lies on the guide's supporting line | Expand current line–line role only for measured line–round source combinations; two round curves remain refused |
+| Disconnected tangent | Both orders; fixed guide and moving circle; center's perpendicular distance equals editable radius | Do not impose the existing connected-joint requirement on a genuinely disconnected tangency; retain exact connected-arc behavior |
+| Collinear | Both line orders; fixed guide, dependent start and length independently editable | Distinct relation from parallel; bind the existing pair command and verify actual line indices |
+| Point-to-line midpoint | Both orders; center follows half the editable guide length and own radius is independent | One original point/line pair, one stable midpoint relation; distinguish from point-on-curve |
+| Self midpoint | Own endpoint refused; curve, point and constraint inventories and DOF unchanged | Reject collapsing own-member operand early |
+
+The guides in these direct probes are construction lines, not new
+public CBPF seed geometry. Current related SketchIR accepts circles,
+unrounded closed ContourIR or a sole open chain. Do not silently add
+mixed construction-chain authoring as a prerequisite to the public
+solver slice. Qualify additional relationship roles with actual
+supported source combinations, or review the required construction
+geometry intent explicitly. A direct solver command passing is not
+evidence that a particular public profile or topology combination
+can be authored.
+
+### Concrete reuse and remaining distinctions
+
+Current `SketchPairConstraintCommand` already emits an exact pair
+and refusal policy; `bind_constraints` already binds original member
+or projected curve IDs through the existing sketch owner. The new
+perpendicular, collinear, disconnected tangent and single
+point-to-line midpoint candidates can use that path if their neutral
+roles and observed result schema match. Extend the existing
+`verify_arc_constraints` exact operand verification to the relevant
+additional pair kinds rather than introduce a second verifier. A
+midpoint uses the actual observed point and line indices (p/l);
+perpendicular, tangent and collinear use the actual pair (a/b).
+Do not reinterpret a curve reference as a point or normalize operands
+by evaluated seed coordinates.
+
+Two-line midpoint is different: pinned sketch.rs:4772–4845 can create
+a shared helper point and two Midpoint constraints. The current
+`verify_constraint` only admits one new relation; this operation
+requires an explicit observed multi-result contract. Symmetry has an
+additional axis/center role. The current frozenset duplicate key is
+appropriate for symmetric pair declarations, not for ignoring which
+third operand is the symmetry axis. Review those exact roles before
+widening. General construction geometry, driven measurements, and
+solver parameter sign semantics are not automatically approved by the
+nine cases.
+
+The design branches #1114 and #1115 were synchronized with DEV
+022d1739 without force-pushing, changing the proposals' diffs or
+bypassing CI. The earlier stale base/head refusals are retained;
+documentation run 49781307065 passed on the synchronized #1115
+head e32a3eed.
