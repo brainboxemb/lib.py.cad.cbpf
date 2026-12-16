@@ -265,27 +265,29 @@ stale snapshot is not a valid projected source. This is a concrete
 preflight finding, not a claim that a failing public projection has
 already been reproduced.
 
-The S184 design's owner-local handle must be usable as an immutable
-address after the source Sketch has completed. Selection is performed
-during the original active authoring context (including ordinary
-coordinate-driven source); declaration of a relation requires its
-active owner. In S185 the receiving Sketch validates the earlier
-handle's exact source owner against the source extrusion's SketchIR
-and returns a different receiver-local projected handle. Do not reuse
-the source address as if it were a receiving entity index.
+The revised S184 public contract (#1115, 5d939cda) uses existing
+authored geometry references rather than separate Sketch selectors.
+A circle is already an unambiguous original curve; a contour uses
+its existing segments mapping. Selection itself never activates
+related-sketch mode. In S185 the receiving Sketch validates the
+exact original source identity against the source extrusion's
+completed SketchIR. A circle handle resolves through its owning
+Sketch; a SegmentReference resolves by its exact immutable contour
+source/index/name. Neither is rebound by equal coordinates or names.
+The receiver returns a distinct receiver-local projected curve handle,
+which can participate in sketch.point_on_curve. Do not reuse the
+source address as a receiving entity index.
 
 Candidate flow, not current public code:
 
 ~~~python
 with Sketch("Source") as source:
     circle = Circle2D(d=10)
-    source_curve = source.curve(circle)
 source_body = source.extrude(5)
 
 with Sketch("Receiver") as receiver:
-    # Existing public relations contract from #1115 supplies the
-    # receiving seed, driving dimensions and point-on-curve authoring.
-    projected_curve = receiver.project(source_body, source_curve)
+    # Complete receiving seed and driving relationships omitted here.
+    projected_curve = receiver.project(source_body, circle)
 ~~~
 
 The example shows the ownership handoff only; it is not a complete
