@@ -1,3 +1,13 @@
+# Step0183 — Independent extrusion extents (Candidate)
+
+[Change 0452](changes/0452-independent-extrusion-extents.md), #947/#1114.
+Maintainer approved the public extent API on 2026-12-16 11:40 UTC.
+Extend the existing extrusion operation and shared construction-plane
+identity path; preserve earlier scalar and through-all contracts.
+Direct research #1117 (49782702350) established 50/50 cases; product
+qualification remains pending. Face-based termination remains deferred
+unless unique exact picks are proven. No runtime or MAIN change.
+
 # Step0182 — Independent rectangular distance modes (Candidate)
 
 [Change 0451](changes/0451-independent-rectangular-distance-modes.md), #947/#1113.

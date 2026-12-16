@@ -3,6 +3,7 @@
 import math
 from dataclasses import dataclass, field
 
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.profile_selection import (
@@ -21,6 +22,37 @@ from cbpf.ir.sketch import (
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.direction import Direction
 from cbpf.shared.geometry.frame import XYZ, Frame, dot
+from cbpf.shared.geometry.plane import Plane
+
+
+@dataclass(frozen=True)
+class ToObjectIR:
+    """An associative plane termination and its signed travel offset."""
+
+    reference: Plane | ConstructionPlaneIR
+    offset: ScalarValue = 0
+
+    def __post_init__(self) -> None:
+        """Validate the reference and independently authored offset."""
+        if not isinstance(self.reference, (Plane, ConstructionPlaneIR)):
+            raise _invalid()
+        if not _finite_scalar(self.offset):
+            raise _invalid()
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the reference without reducing it to a distance."""
+        return {
+            "type": "to_object",
+            "reference": (
+                self.reference.value
+                if isinstance(self.reference, Plane)
+                else self.reference.to_dict()
+            ),
+            "offset": dimension_dict(self.offset),
+        }
+
+
+ExtentSideIR = ScalarValue | ToObjectIR | None
 
 
 @dataclass(frozen=True)
@@ -28,11 +60,14 @@ class ExtrudeIR:
     """One solid extrusion from an immutable sketch or planar expression."""
 
     source: SketchIR | ProfileIR
-    distance: float | ScalarIR | tuple[float, float] | None
+    distance: ScalarValue | tuple[ExtentSideIR, ExtentSideIR] | None
     direction: Direction | None = None
     through_all: bool = False
     profiles: ProfileSelectionIR | None = None
     taper_deg: float | ScalarIR = field(default=0, metadata={"unit_role": "deg"})
+    start_offset: ScalarValue = 0
+    from_object: Plane | ConstructionPlaneIR | None = None
+    to_next: bool = False
 
     def __post_init__(self) -> None:
         """Validate source and preserve scalar, symmetric or interval intent."""
@@ -74,6 +109,7 @@ class ExtrudeIR:
             if (
                 not isinstance(profile, (Rectangle2DIR, Circle2DIR))
                 or self.profiles is not None
+                or self.has_extended_extent
                 or self.through_all
                 or self.direction is Direction.BOTH
                 or isinstance(self.distance, tuple)
@@ -82,14 +118,28 @@ class ExtrudeIR:
                 )
             ):
                 raise _invalid_taper()
-        if type(self.through_all) is not bool:
+        if (
+            type(self.through_all) is not bool
+            or type(self.to_next) is not bool
+            or not _finite_scalar(self.start_offset)
+            or (
+                self.from_object is not None
+                and not isinstance(self.from_object, (Plane, ConstructionPlaneIR))
+            )
+        ):
             raise _invalid()
+        if self.has_extended_extent and not isinstance(self.source, SketchIR):
+            if self.is_unbounded or self.has_reference_extent or self.start_offset != 0:
+                raise _invalid()
         if self.through_all:
             from cbpf.ir.shape import Face, Reference
 
             if (
                 self.distance is not None
                 or self.direction is not None
+                or self.to_next
+                or self.start_offset != 0
+                or self.from_object is not None
                 or not isinstance(self.source, SketchIR)
                 or not isinstance(self.source.plane, (Face, Reference))
                 or (
@@ -106,16 +156,48 @@ class ExtrudeIR:
             return
         if self.direction is not None and not isinstance(self.direction, Direction):
             raise _invalid()
-        if isinstance(self.distance, tuple):
+        if self.to_next:
             if (
-                len(self.distance) != 2
-                or self.direction is not None
-                or not all(_finite(value) for value in self.distance)
+                self.distance is not None
+                or self.direction is Direction.BOTH
+                or self.start_offset != 0
+                or self.from_object is not None
             ):
                 raise _invalid()
-            lower, upper = self.distance
-            if not lower <= 0 <= upper or lower >= upper:
+            return
+        if isinstance(self.distance, tuple):
+            if len(self.distance) != 2 or self.direction is not None:
                 raise _invalid()
+            lower, upper = self.distance
+            if (self.start_offset != 0 or self.from_object is not None) and any(
+                side is None or isinstance(side, ToObjectIR) for side in self.distance
+            ):
+                raise _invalid()
+            for side, sign in ((lower, -1), (upper, 1)):
+                if side is None or isinstance(side, ToObjectIR):
+                    continue
+                if not _finite_scalar(side) or sign * scalar_value(side) < 0:
+                    raise _invalid()
+            if (
+                isinstance(lower, (int, float, ScalarIR))
+                and isinstance(upper, (int, float, ScalarIR))
+                and scalar_value(lower) >= scalar_value(upper)
+            ):
+                raise _invalid()
+            if self.is_unbounded:
+                from cbpf.ir.shape import Face, Reference
+
+                if (
+                    not isinstance(self.source, SketchIR)
+                    or not isinstance(self.source.plane, (Face, Reference))
+                    or (
+                        isinstance(self.source.plane, Reference)
+                        and self.source.plane.name in {"origin", "center"}
+                    )
+                    or self.start_offset != 0
+                    or self.from_object is not None
+                ):
+                    raise _invalid()
         elif isinstance(self.distance, ScalarIR):
             value = self.distance.evaluate()
             if (
@@ -132,6 +214,41 @@ class ExtrudeIR:
         ):
             raise _invalid()
 
+    @property
+    def is_unbounded(self) -> bool:
+        """Whether this tool needs an exact subtraction receiver."""
+        return self.through_all or (
+            isinstance(self.distance, tuple)
+            and any(side is None for side in self.distance)
+        )
+
+    @property
+    def has_reference_extent(self) -> bool:
+        """Whether actual bounds depend on geometry rather than scalar lengths."""
+        return (
+            self.to_next
+            or self.from_object is not None
+            or (
+                isinstance(self.distance, tuple)
+                and any(isinstance(side, ToObjectIR) for side in self.distance)
+            )
+        )
+
+    @property
+    def has_extended_extent(self) -> bool:
+        """Identify new modes requiring explicitly qualified consumers."""
+        return (
+            self.has_reference_extent
+            or self.start_offset != 0
+            or (
+                isinstance(self.distance, tuple)
+                and any(
+                    side is None or isinstance(side, (ScalarIR, ToObjectIR))
+                    for side in self.distance
+                )
+            )
+        )
+
     def bounds(self) -> tuple[float, float]:
         """Resolve signed extent along the sketch normal for numeric inspection."""
         lower, upper = self.authored_interval()
@@ -139,11 +256,26 @@ class ExtrudeIR:
 
     def authored_interval(self) -> tuple[ScalarValue, ScalarValue]:
         """Retain the signed authored extrusion interval."""
+        if self.from_object is not None:
+            raise _invalid()
+        lower, upper = self.travel_interval()
+        return (
+            add_scalar(lower, self.start_offset),
+            add_scalar(upper, self.start_offset),
+        )
+
+    def travel_interval(self) -> tuple[ScalarValue, ScalarValue]:
+        """Retain finite endpoints relative to the selected start."""
         distance = self.distance
-        if self.through_all or distance is None:
+        if self.is_unbounded or self.to_next or distance is None:
             raise _invalid()
         if isinstance(distance, tuple):
-            return distance
+            lower, upper = distance
+            if not isinstance(lower, (int, float, ScalarIR)) or not isinstance(
+                upper, (int, float, ScalarIR)
+            ):
+                raise _invalid()
+            return lower, upper
         if self.direction is Direction.BOTH:
             return scale_scalar(distance, -0.5), scale_scalar(distance, 0.5)
         if self.direction is Direction.NEGATIVE:
@@ -188,7 +320,7 @@ class ExtrudeIR:
             "type": "extrude",
             "source": self.source.to_dict(),
             "distance": (
-                list(self.distance)
+                [_side_dict(side) for side in self.distance]
                 if isinstance(self.distance, tuple)
                 else dimension_dict(self.distance)
                 if isinstance(self.distance, ScalarIR)
@@ -198,11 +330,31 @@ class ExtrudeIR:
         }
         if self.through_all:
             result["through_all"] = True
+        if self.start_offset != 0:
+            result["start_offset"] = dimension_dict(self.start_offset)
+        if self.from_object is not None:
+            result["from_object"] = (
+                self.from_object.value
+                if isinstance(self.from_object, Plane)
+                else self.from_object.to_dict()
+            )
+        if self.to_next:
+            result["to_next"] = True
         if self.profiles is not None:
             result["profiles"] = self.profiles.to_dict()
         if self.taper_deg != 0:
             result["taper_deg"] = dimension_dict(self.taper_deg)
         return result
+
+
+def _side_dict(side: ExtentSideIR) -> object:
+    if isinstance(side, ToObjectIR):
+        return side.to_dict()
+    return None if side is None else dimension_dict(side)
+
+
+def _finite_scalar(value: object) -> bool:
+    return _finite(value.evaluate() if isinstance(value, ScalarIR) else value)
 
 
 def _finite(value: object) -> bool:

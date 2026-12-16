@@ -13,6 +13,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     planning_error,
 )
 from cbpf.backend.solidcraft.translators.revolve import translate_revolve
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR
@@ -167,7 +168,7 @@ def plan_boolean(
         and isinstance(right_geometry.source, SketchIR)
         and isinstance(right_geometry.source.plane, (Face, Reference))
         and (
-            right_geometry.through_all
+            right_geometry.is_unbounded
             or isinstance(right_geometry.source.plane, Face)
             or right_geometry.source.plane.is_extrusion_datum
         )
@@ -176,7 +177,7 @@ def plan_boolean(
         historical_cap = (
             isinstance(plane, Reference)
             and plane.is_extrusion_datum
-            and not right_geometry.through_all
+            and not right_geometry.is_unbounded
             and _has_material_owner(geometry.left, plane.owner)
         )
         if (
@@ -197,6 +198,32 @@ def plan_boolean(
             right_geometry, geometry.operation, left, shape.name, context, translate
         )
     if (
+        isinstance(right_geometry, ExtrudeIR)
+        and right_geometry.has_reference_extent
+        and not right_geometry.is_unbounded
+        and isinstance(right_geometry.source, SketchIR)
+        and isinstance(right_geometry.source.plane, (Plane, ConstructionPlaneIR))
+        and geometry.operation in {"join", "cut"}
+    ):
+        if (
+            position != (0, 0, 0)
+            or geometry.right.position != (0, 0, 0)
+            or geometry.right.name is not None
+            or geometry.right.feature_name is not None
+            or geometry.right.operation_name is not None
+            or geometry.right.material is not None
+            or geometry.right.appearance is not None
+            or context.is_copy_dependency(geometry.right)
+            or (right_geometry.to_next and geometry.operation != "cut")
+        ):
+            raise planning_error(
+                "Reference extent requires an exact unshifted receiver."
+            )
+        left = context.realize(geometry.left, position)
+        return _emit_face_extrusion(
+            right_geometry, geometry.operation, left, shape.name, context, translate
+        )
+    if (
         geometry.operation == "cut"
         and isinstance(right_geometry, ExtrudeIR)
         and isinstance(right_geometry.source, SketchIR)
@@ -209,7 +236,7 @@ def plan_boolean(
             not right_geometry.source.patterns
             or (is_direct_sheet_cut(geometry) and valid_sheet_history(geometry.left))
         )
-        and not right_geometry.through_all
+        and not right_geometry.is_unbounded
         and position == (0, 0, 0)
         and geometry.right.position == (0, 0, 0)
         and geometry.right.name is None
@@ -267,6 +294,7 @@ def plan_joint_cut(
         or context.is_copy_dependency(tool)
         or not isinstance(intent, ExtrudeIR)
         or intent.through_all
+        or intent.has_extended_extent
         or intent.direction not in (None, Direction.POSITIVE)
         or isinstance(intent.distance, tuple)
         or intent.bounds()[0] != 0
@@ -418,6 +446,7 @@ def _attached_pattern_seed(
         or pattern.direction != (1, 0, 0)
         or pattern.direction2 != (0, 1, 0)
         or extrusion.through_all
+        or extrusion.has_extended_extent
         or extrusion.distance is None
         or isinstance(extrusion.distance, tuple)
         or extrusion.direction not in (None, Direction.POSITIVE)
