@@ -48,9 +48,10 @@ unsupported combinations explicitly.
 
 The detailed command mapping, source-owner analysis, test matrix and
 retained failed attempts follow below. The latest direct result is
-35/35 at f3a1ddb9, run 49779336939. Five additional combination and
-participant-boundary witnesses at a0c068d3 are pending. This is not a
-full CBPF qualification.
+35/35 at f3a1ddb9, run 49779336939, followed by 39/40 at 58d22f17,
+run 49779976265. The latter falsified the predicted implicit face join.
+A revised exact-participant test at 202c04ad is awaiting qualification.
+These are direct research results, not full CBPF qualification.
 
 ## Candidate public contract (for review, not approved)
 
@@ -478,16 +479,30 @@ construction-plane references available.
 
 ### Reference cuts and material join boundary
 
-The next research revision a0c068d3 adds plane-reference/through-all
-cuts in both side orders and both-reference cuts, all on the same
-explicit receiver with independent stock and limit edits. It also
-compares a join ending at a construction plane with a join ending
-at the actual touching slab face. The hypothesized difference is
-that the plane retains the separate slab while the face consumes it
-in the join, even with an explicit Base target. Do not select either
-behavior until the exact results have been read. In particular do not
-categorically exclude a plane-reference join merely because a face or
-To Next join can consume an additional material participant.
+Revision 58d22f17, run 49779976265, executed 40 cases: 39 passed and
+one failed. The three plane-reference/through-all and both-reference
+cuts passed exact receiver volume, independent edits and reopen.
+The construction-plane join passed the same checks and preserved Lid.
+The face join counterexample is important: the predicted implicit
+consumption of Lid did not occur with the explicit Base target. The
+first inventory assertion found Base, Lid and Witness, not just Base
+and Witness. Consequently the remaining face-case volume, exact
+identity and replay assertions were not reached. Preserve this failed
+hypothesis as evidence; do not treat it as a product defect or a
+complete face-join qualification.
+
+Revision 202c04ad tests the revised explicit-target contract with
+analytic Base volume, exact Lid volume and bounds, stable feature ID,
+saved face name, independent limit edits and reopen. The earlier failed
+run is retained; no case is removed. Pending that result, consider
+plane-reference joins on the exact receiver only as a review candidate.
+Face joins remain conditional on exact pick identity and verified
+participant preservation. The separate To Next counterexample remains
+a reason not to admit an automatic join.
+
+Run 49779765449 was refused by the formatting gate, before geometry.
+The corrected 58d22f17 passed static gates; its single failure is the
+participant hypothesis above.
 
 ### Extent ownership and lowering decisions
 
