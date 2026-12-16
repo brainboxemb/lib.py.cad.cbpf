@@ -7,7 +7,7 @@ description: |
 
   **Ordinary Boolean tool.** Repeat an unnamed, unannotated and unshared cylinder without a source argument, then use the pattern as the right operand of a join or cut. Literal placement and parameter-dependent relative moves are supported with start alignment, no reversal and no omissions. Symbolic placement requires the default XY directions. A positive one-sided extrusion of a literal rectangle or concentric annulus on the exact receiver face may likewise be joined using the default XY grid; attached cutting patterns and other profile types are excluded. Other ordinary body sets are not Boolean operands. See circular_pattern for the supported complete-set repeat.
 
-  **Grid.** Count is a pair of positive integers for the two named axes of plane, with at most 500 total instances including the original. A count of one on an axis introduces no additional copies along that axis. Use one positive pitch in millimeters for both axes or supply a pair of pitches.
+  **Grid.** Count is a pair of positive integers for the two named axes of plane, with at most 500 total instances including the original. A count of one on an axis introduces no additional copies along that axis. Use one signed nonzero pitch in millimeters for both axes or supply a pair of pitches. A negative pitch reverses travel along that axis independently of reversal.
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can be set independently for the two axes.
 
@@ -19,7 +19,7 @@ description: |
 
   **Applied modifiers and groups.** An immediate fillet or chamfer result can be repeated on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command. The additive restrictions above also apply to groups.
 
-  **Omitting instances.** Use suppress with a list of zero-based (i, j) indices in the initial grid, increasing along the authored axes even when reversed. The original seed cannot be omitted. Exclusions retain their logical offsets from the original across saved count edits; an inactive excluded slot remains omitted when restored. The indices are not a dynamic complement of a changing grid.
+  **Omitting instances.** Use suppress with a list of zero-based (i, j) indices in the initial grid, increasing along the authored axes regardless of pitch sign or reversal. The original seed cannot be omitted. Exclusions retain their logical offsets from the original across saved count edits; an inactive excluded slot remains omitted when restored. The indices are not a dynamic complement of a changing grid.
 
   **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 

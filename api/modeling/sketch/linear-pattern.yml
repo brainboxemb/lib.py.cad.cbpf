@@ -4,7 +4,7 @@ form: method
 receiver: sketch
 summary: Repeat sketch geometry along a straight row.
 description: |
-  Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Specify either spacing (nonzero pitch between adjacent instances) or extent (positive total first-to-last distance), in millimeters. Both count and distance may contain parameter expressions. Count one keeps only the original and the editable pattern.
+  Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Specify either spacing (nonzero pitch between adjacent instances) or extent (positive total first-to-last distance), in millimeters. Both count and distance may contain parameter expressions. Negative spacing reverses travel independently of reversal. Count one keeps only the original and the editable pattern.
 
   **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions.
 

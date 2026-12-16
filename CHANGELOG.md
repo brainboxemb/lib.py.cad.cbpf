@@ -64,9 +64,11 @@ and API of the step in which they appear.
 
 - **Changed:** Shape, Sketch and root Component patterns share the
   existing original-inclusive count and spacing validation and first-axis
-  SolidCraft quantity fields. Existing signed sketch spacing, positive
-  material and occurrence spacing, count/extent support, symbolic
-  expressions, source ownership and result identity remain unchanged.
+  SolidCraft quantity fields. Existing linear and rectangular count-spacing
+  operations use the same signed nonzero pitch contract, including
+  Shape and root Component. Negative spacing reverses physical travel
+  without changing the authored reversal or exact source. Count/extent,
+  path spacing, symbolic expressions and result identities are preserved.
   No model-source migration or new pattern mode.
 
 ## [Step 0178] - 2026-12-15
