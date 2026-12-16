@@ -325,9 +325,7 @@ def has_applied_feature_targets(
     """Require a bound target and no tool except the validated consuming source."""
     for index in indices:
         step = context.step(index)
-        if step.target is None or (
-            step.tool is not None and index != consuming_index
-        ):
+        if step.target is None or (step.tool is not None and index != consuming_index):
             return False
     return True
 

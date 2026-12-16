@@ -73,9 +73,8 @@ def plan_pattern(
             if len(feature_indices) != 1:
                 raise _unqualified_pattern()
             seed = context.step(feature_indices[0])
-            if (
-                feature_indices[0] != source
-                and not is_applied_repeat(geometry.feature_source())
+            if feature_indices[0] != source and not is_applied_repeat(
+                geometry.feature_source()
             ):
                 raise _unqualified_pattern()
             consuming_index = None

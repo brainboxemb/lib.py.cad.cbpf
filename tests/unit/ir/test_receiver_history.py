@@ -552,5 +552,7 @@ def test_move_authoring_preserves_existing_placement_boundary(kind):
     assert symbolic.geometry.source is owner
     assert symbolic.geometry.offset[0] is offset
     assert symbolic.geometry == BodyMoveIR(owner, (offset, 0, 0))
-    with pytest.raises(ForgeError, match="Expected nonzero offset|Expected a composite body"):
+    with pytest.raises(
+        ForgeError, match="Expected nonzero offset|Expected a composite body"
+    ):
         BodyMoveIR(owner, (0, 0, 0))
