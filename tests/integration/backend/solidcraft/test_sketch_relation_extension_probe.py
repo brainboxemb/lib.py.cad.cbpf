@@ -19,16 +19,12 @@ def _parameter(backend, query, name, value):
 
 
 def _edit(backend, query, name, value):
-    changed = query(
-        backend, "parameters.change", {"name": name, "expression": value}
-    )
+    changed = query(backend, "parameters.change", {"name": name, "expression": value})
     assert changed["errors"] == []
 
 
 def _sketch(backend, query):
-    return query(backend, "sketch.create", {"plane": "XY", "name": "Profile"})[
-        "sketch"
-    ]
+    return query(backend, "sketch.create", {"plane": "XY", "name": "Profile"})["sketch"]
 
 
 def _line(backend, query, start, end):
@@ -53,9 +49,7 @@ def _circle(backend, query, center, radius):
 
 
 def _fix(backend, query, *points):
-    query(
-        backend, "sketch.constraint.fix", {"entities": list(points), "fixed": True}
-    )
+    query(backend, "sketch.constraint.fix", {"entities": list(points), "fixed": True})
 
 
 def _relation(backend, query, kind, a, b):
@@ -194,7 +188,9 @@ def test_line_round_relations(kind, reverse, native_case, native_session, native
         a, b = (circle, guide) if reverse else (guide, circle)
         relation_id = _relation(backend, query, kind, a, b)["constraint"]
         _dimension(backend, query, [circle], "radius", "radius_mm")
-        _dimension(backend, query, ["origin", f"{circle}.center"], "horizontal", "cx_mm")
+        _dimension(
+            backend, query, ["origin", f"{circle}.center"], "horizontal", "cx_mm"
+        )
         feature = _extrude(backend, query, sketch)
         check(backend, 20, 5)
         backend.save(path)
