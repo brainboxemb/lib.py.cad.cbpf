@@ -40,11 +40,17 @@ backend limits from arbitrary historical restrictions. Do not schedule
 optional coverage or a SolidCraft upgrade. Preserve accepted S177/S178
 source and evidence.
 
-**S179 #1103 is merged to DEV** at `0d7f720ce1418671b4924a380e41612ee7a07965`.
-Full qualification 49739878889 and Ready reuse 49740993292 passed.
-S180 (Change 0449) implements the remaining R5 rules independently
-while S179 permanent acceptance and exact archive are reconciled.
-No second architecture program or audit step.
+**S179 and S180 are accepted and archived.** S179 #1103 merged at
+`0d7f720ce1418671b4924a380e41612ee7a07965`, permanent 49741309881,
+exact snapshot `929b8be7a2007e39577f297f9f964409166e1a10`.
+S180 #1108 merged at `30c25f2f85e967483903d9564f75a2e85afe4b3c`,
+permanent 49745636036, exact snapshot
+`394bbe8a18ffc9afa9f3d2b629b65e8eb5b18efe`.
+Both permanent manifests and matching source/archive trees were verified.
+Closing verification #1109 adds eight signed Sketch replay/profile cases
+without changing the product or milestone. Full draft 49746610182
+passed; Ready and permanent follow-up acceptance are required before
+formal finding closure. No second architecture program or audit step.
 
 ### Object-model audit closure
 
@@ -57,8 +63,8 @@ The following table is the active finding-level progress record.
 | R1 — Repeated continuation policy | S177 internal correction accepted; closing verification pending | One shared semantic rule for equivalent existing demands; remove duplicated history restrictions where they do not prove distinct invariants; preserve boundary validation and diagnostic behavior. |
 | R2 — Asymmetric material result keys | S177 internal correction accepted; closing verification pending | Existing exact result references use a consistent binding contract at applicable operand boundaries; no substitution of aggregate/first body for a role; preserve existing eligibility and ownership. |
 | R3 — Component/Occurrence placement | S178 internal correction accepted; closing verification pending | Shared implementation for existing equivalent placement methods, signatures and identity behavior; retain actual definition/placement and backend distinctions. |
-| R4 — Common pattern quantity semantics | S179 merged; permanent evidence and closing verification pending | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
-| R5 — Residual planner/reference duplication | Open; S180 implementation and qualification | Resolve or explicitly bound each concrete duplicated rule identified by the audit; no speculative generalized topology or dispatcher rewrite. |
+| R4 — Common pattern quantity semantics | S179 accepted and archived; closing verification pending | Existing count/spacing semantics and parameter roles are shared across applicable Shape, Sketch and root Component patterns; preserve distinct result bindings and measured scope limits. |
+| R5 — Residual planner/reference duplication | S180 accepted and archived; closing verification pending | Resolve or explicitly bound each concrete duplicated rule identified by the audit; no speculative generalized topology or dispatcher rewrite. |
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the
@@ -67,9 +73,14 @@ S178 shared existing placement methods; see the
 [accepted S178 review](../dhf/history/reviews/step0178-shared-occurrence-placement.md).
 These are accepted internal corrections, not closure of all original
 functional input obligations. R1–R3 await the single closing verification.
-R4 awaits permanent evidence and closing verification; R5 is the current S180 implementation.
-The scope remains equivalent existing commands, not feature coverage.
-Allocate later steps within the approved audit scope. Independent
+S179 shares neutral pattern quantities and corrects existing signed pitch
+and original omission consistency; see the
+[accepted S179 review](../dhf/history/reviews/step0179-shared-pattern-quantities.md).
+S180 shares the three bounded Move, rigid datum and applied span rules;
+see the [accepted S180 review](../dhf/history/reviews/step0180-shared-move-datum-applied-feature-rules.md).
+R4 and R5 also await formal closing verification. The scope remains
+equivalent existing commands, not feature coverage. No further numbered
+step is allocated. Independent
 branch implementation may start after the preceding step is merged;
 acceptance and publication must remain serialized. Apply the
 [audit closure rule](../dhf/architecture/development-policy.md#audit-closure-and-roadmap-transition)
@@ -113,8 +124,8 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S176 | P4 — Linear pattern count and extent | Accepted; permanent and exact archive verified (49557430414) |
 | S177 | Shared Operation and Result Contracts | Accepted internal correction; permanent qualification and exact archive verified (49589846781); functional reassessment above |
 | S178 | Shared Component and Occurrence placement | Accepted internal correction; permanent 49599187217 and exact archive 323e95d6 verified; functional reassessment above |
-| S179 | Shared pattern quantities | Merged #1103 at 0d7f720c; Ready 49740993292; permanent evidence pending reconciliation |
-| S180 | Shared Move, datum and applied feature rules | Candidate; R5 bounded corrections |
+| S179 | Shared pattern quantities | Accepted; permanent 49741309881 and exact archive 929b8be7 verified |
+| S180 | Shared Move, datum and applied feature rules | Accepted; permanent 49745636036 and exact archive 394bbe8a verified |
 | Later | P4 — Additional distance modes and extrusion extents | Parked functional coverage; reassess after audit closure |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
