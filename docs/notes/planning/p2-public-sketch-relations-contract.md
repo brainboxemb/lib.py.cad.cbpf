@@ -303,3 +303,12 @@ The design branches #1114 and #1115 were synchronized with DEV
 bypassing CI. The earlier stale base/head refusals are retained;
 documentation run 49781307065 passed on the synchronized #1115
 head e32a3eed.
+
+
+### Additional original-seed replay and coordinate boundary
+
+Research #1120 revision be007dce, [run 49783448280](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49783448280), passed **15/15 cumulative direct cases**, including six further witnesses. Perpendicular and disconnected tangent were reproduced between an original closed contour line and a separate circle, with explicit circle-profile extrusion, independent center and radius edits, unchanged contour and stable constraint/curve/feature IDs. A single original open chain follows its earlier line midpoint after independent width/height changes. Two disjoint original closed contours retain collinearity while the moving rectangle's start, width and height independently change; its selected material profile has analytic volume and bounds. These cases remove the need to introduce mixed construction-guide authoring solely to expose these four relation types. Public seed eligibility and result selection must still be verified through existing CBPF owners.
+
+Two additional cases demonstrate why a signed coordinate cannot be implemented by merely permitting a negative value in SketchCoordinateDimensionIR. Pinned SolidCraft's horizontal distance relation interprets a negative input as a request to flip the current seed side; it stores the positive magnitude as an expression (here -(coordinate_mm)). A negative input applied to a negative seed puts the endpoint on the positive side, while the same input on a positive seed puts it on the negative side. Both retain the resulting side across independent negative parameter edits and reopening. The existing CBPF coordinate relation is an authored positive coordinate with an exact position check. Preserve that contract; review explicit sided distance or a signed absolute-coordinate implementation separately rather than silently mapping one meaning to the other. See pinned sketch.rs:5534,5813 and model.rs flip_for_negative_dimension.
+
+The first expanded run 49783120310 stopped at formatting before geometry. Correction be007dce changes only formatting; no acceptance assertion removed.
