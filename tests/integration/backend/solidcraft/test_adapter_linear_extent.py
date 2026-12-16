@@ -397,7 +397,9 @@ def _stations(count, extent, centered):
         ("cut", "count_extent"),
     ],
 )
-@pytest.mark.verifies("VER-PAT-LINEAR-DISTANCES-REPLAY", id="TEST-PAT-LINEAR-DISTANCES-REPLAY")
+@pytest.mark.verifies(
+    "VER-PAT-LINEAR-DISTANCES-REPLAY", id="TEST-PAT-LINEAR-DISTANCES-REPLAY"
+)
 def test_adapter_linear_distance_replay(
     kind, mode, native_case, native_session, native_query
 ):
@@ -457,7 +459,11 @@ def test_adapter_linear_distance_replay(
                 150 if centered else 110,
                 (0, -30, 30, -60, 60, -75, 75) if centered else (0, 30, 60, 90, 110),
             ),
-            ("extent_mm", 60 if centered else 30, (0, -30, 30) if centered else (0, 30)),
+            (
+                "extent_mm",
+                60 if centered else 30,
+                (0, -30, 30) if centered else (0, 30),
+            ),
             ("extent_mm", 80, initial),
         )
         omitted = 3
@@ -535,9 +541,16 @@ def test_adapter_linear_distance_replay(
                 **options,
             )
             (sketch,) = backend.execute(
-                ModelIR((
-                    SketchIR("SeedSketch", Plane.XY, (Circle2DIR(4),), patterns=(pattern,)),
-                ))
+                ModelIR(
+                    (
+                        SketchIR(
+                            "SeedSketch",
+                            Plane.XY,
+                            (Circle2DIR(4),),
+                            patterns=(pattern,),
+                        ),
+                    )
+                )
             ).created_sketches
             curves = query(backend, "sketch.inspect", {"sketch": sketch})["curves"]
             (seed_id,) = (
@@ -562,7 +575,11 @@ def test_adapter_linear_distance_replay(
             feature_name = query(backend, "timeline.inspect", {"feature": feature})[
                 "name"
             ]
-        cmd = "sketch.pattern.rectangular" if kind == "sketch" else "solid.pattern.rectangular"
+        cmd = (
+            "sketch.pattern.rectangular"
+            if kind == "sketch"
+            else "solid.pattern.rectangular"
+        )
         (params,) = [
             c.to_dict()["params"]
             for c in backend.last_commands
@@ -581,7 +598,9 @@ def test_adapter_linear_distance_replay(
             assert "count1" not in params and "count" not in params
         if kind == "cut":
             (source_name,) = params["features"]
-            source_id = query(backend, "timeline.inspect", {"feature": source_name})["id"]
+            source_id = query(backend, "timeline.inspect", {"feature": source_name})[
+                "id"
+            ]
             assert source_id != feature
             assert params["skip"] == [omitted + 1]
         previous = verify(backend, initial)
@@ -597,7 +616,9 @@ def test_adapter_linear_distance_replay(
             )
             assert edited["errors"] == [], edited
             current = verify(backend, stations)
-            assert all(current[i] == previous[i] for i in current.keys() & previous.keys())
+            assert all(
+                current[i] == previous[i] for i in current.keys() & previous.keys()
+            )
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             assert verify(backend, stations) == current
@@ -625,8 +646,12 @@ def test_adapter_nonuniform_selected_profiles(
         options = {"spacing_list": (gap, scale_scalar(gap, 2), 30)}
         indices = ((0, 0), (2, 0))
         initial = 30
-        edits = (("gap_mm", 15, 45), ("copies_count", 3, 45),
-                 ("copies_count", 5, 45), ("gap_mm", 10, 30))
+        edits = (
+            ("gap_mm", 15, 45),
+            ("copies_count", 3, 45),
+            ("copies_count", 5, 45),
+            ("gap_mm", 10, 30),
+        )
     else:
         count = None
         spacing = 30
@@ -634,18 +659,29 @@ def test_adapter_nonuniform_selected_profiles(
         options = {"extent": extent, "copy_at_end": True}
         indices = ((0, 0), (3, 0))
         initial = 80
-        edits = (("extent_mm", 90, 90), ("extent_mm", 110, 90),
-                 ("extent_mm", 80, 80))
+        edits = (("extent_mm", 90, 90), ("extent_mm", 110, 90), ("extent_mm", 80, 80))
     row = RectangularPatternIR(
-        PatternSourceIR(0), count, spacing, 1, None, (1, 0), None,
-        "start", "start", False, False, **options,
+        PatternSourceIR(0),
+        count,
+        spacing,
+        1,
+        None,
+        (1, 0),
+        None,
+        "start",
+        "start",
+        False,
+        False,
+        **options,
     )
     sketch = SketchIR(
         "Selected row", Face(stock, Faces.TOP), (Circle2DIR(4),), patterns=(row,)
     )
     cut = ShapeIR(
         ExtrudeIR(
-            sketch, None, through_all=True,
+            sketch,
+            None,
+            through_all=True,
             profiles=PatternProfileSelectionIR(0, indices),
         )
     )

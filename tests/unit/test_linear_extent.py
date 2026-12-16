@@ -146,12 +146,37 @@ def test_extent_suppression_boundary():
 @pytest.mark.parametrize(
     "arguments, alignment, reversed, stations",
     [
-        ({"count": 5, "spacing_list": [10, 20, 30]}, "start", False, (0, 10, 30, 60, 70)),
-        ({"count": 5, "spacing_list": [10, 20, 30]}, "center", True, (0, -10, 10, -30, 30)),
+        (
+            {"count": 5, "spacing_list": [10, 20, 30]},
+            "start",
+            False,
+            (0, 10, 30, 60, 70),
+        ),
+        (
+            {"count": 5, "spacing_list": [10, 20, 30]},
+            "center",
+            True,
+            (0, -10, 10, -30, 30),
+        ),
         ({"spacing": 30, "extent": 80}, "start", False, (0, 30, 60)),
-        ({"spacing": 30, "extent": 80, "copy_at_end": True}, "end", False, (0, -30, -60, -80)),
-        ({"spacing": 30, "extent": 80, "copy_at_end": True}, "center", True, (0, -30, 30, -40, 40)),
-        ({"spacing": 10.1, "extent": 30.3 - 1e-10, "copy_at_end": True}, "start", False, (0, 10.1, 20.2, 30.3)),
+        (
+            {"spacing": 30, "extent": 80, "copy_at_end": True},
+            "end",
+            False,
+            (0, -30, -60, -80),
+        ),
+        (
+            {"spacing": 30, "extent": 80, "copy_at_end": True},
+            "center",
+            True,
+            (0, -30, 30, -40, 40),
+        ),
+        (
+            {"spacing": 10.1, "extent": 30.3 - 1e-10, "copy_at_end": True},
+            "start",
+            False,
+            (0, 10.1, 20.2, 30.3),
+        ),
     ],
 )
 @pytest.mark.verifies("VER-PAT-LINEAR-DISTANCES-IR", id="TEST-PAT-LINEAR-DISTANCES-IR")
@@ -175,7 +200,9 @@ def test_linear_distance_modes(arguments, alignment, reversed, stations):
     assert sketch_command.copies == len(stations) - 1
     has_list = "spacing_list" in arguments
     mode = "count_list" if has_list else "spacing_extent"
-    assert body_command.params["distance1"] == sketch_command.params["distance1"] == mode
+    assert (
+        body_command.params["distance1"] == sketch_command.params["distance1"] == mode
+    )
     for params, count_key, spacing_key in (
         (body_command.params, "count1", "spacing1"),
         (sketch_command.params, "count", "spacing"),
@@ -188,7 +215,9 @@ def test_linear_distance_modes(arguments, alignment, reversed, stations):
             assert count_key not in params
             assert params[spacing_key] == arguments["spacing"]
             assert params["extent1"] == arguments["extent"]
-            assert params.get("copy_at_end1", False) == arguments.get("copy_at_end", False)
+            assert params.get("copy_at_end1", False) == arguments.get(
+                "copy_at_end", False
+            )
     assert ("count" in row.to_dict()) == has_list
     assert bool(body.geometry.to_dict()["counts"]) == has_list
     grid = sketch_command.grid
@@ -226,7 +255,9 @@ def test_linear_distance_modes(arguments, alignment, reversed, stations):
         {"spacing": 10, "extent": 80, "copy_at_end": 1},
     ],
 )
-@pytest.mark.verifies("VER-PAT-LINEAR-DISTANCES-IR", id="TEST-PAT-LINEAR-DISTANCES-INVALID")
+@pytest.mark.verifies(
+    "VER-PAT-LINEAR-DISTANCES-IR", id="TEST-PAT-LINEAR-DISTANCES-INVALID"
+)
 def test_invalid_linear_distance_modes(arguments):
     """Given: Ambiguous distances, invalid gaps or excessive derived quantity.
     When: Author the row in either domain.
@@ -241,7 +272,9 @@ def test_invalid_linear_distance_modes(arguments):
     assert not sketch.to_ir().patterns
 
 
-@pytest.mark.verifies("VER-PAT-LINEAR-DISTANCES-IR", id="TEST-PAT-LINEAR-DISTANCES-SYMBOLIC")
+@pytest.mark.verifies(
+    "VER-PAT-LINEAR-DISTANCES-IR", id="TEST-PAT-LINEAR-DISTANCES-SYMBOLIC"
+)
 def test_linear_distance_parameters():
     """Given: Authored length parameters in both new distance choices.
     When: Serialize and lower.
@@ -277,3 +310,21 @@ def test_linear_distance_parameters():
             else:
                 assert command.params["extent1"] == "extent_mm"
                 assert "count" not in command.params and "count1" not in command.params
+
+
+def test_nonuniform_grid_refuses_ambiguous_station_binding():
+    """Given: Two initial station positions inside the observation tolerance.
+    When: Bind measured circle identities to a nonuniform row.
+    Then: Refuse ambiguity instead of selecting the first matching curve.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=4)
+        sketch.linear_pattern(seed, count=2, spacing_list=[0.0000005])
+    grid = translate_pattern(sketch.to_ir().patterns[0]).grid
+    assert grid is not None
+    curves = [
+        {"id": "seed", "type": "circle", "center_at": [0, 0]},
+        {"id": "copy", "type": "circle", "center_at": [0.0000005, 0]},
+    ]
+    with pytest.raises(ForgeError, match="one authored station"):
+        grid.resolve("seed", ("seed", "copy"), {"curves": curves})

@@ -182,7 +182,7 @@ def linear_row(
         raise invalid("Copy at end requires spacing and extent without count.")
     multipliers = axis_multipliers(instances, alignment, reversed)
     if spacing_list is None:
-        pitch = linear_pitch(count, spacing, extent, code=code)
+        pitch = linear_pitch(instances, spacing, extent, code=code)
         return tuple(i * pitch for i in multipliers), pitch
     if spacing is not None or extent is not None:
         raise invalid("A spacing list replaces spacing and extent.")

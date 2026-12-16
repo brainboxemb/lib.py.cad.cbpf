@@ -8,6 +8,7 @@ from cbpf.ir.pattern_quantities import (
     grid_origin_index,
     linear_row,
     pattern_count,
+    pattern_counts,
     pattern_scalar,
     validate_grid_indices,
 )
@@ -74,9 +75,10 @@ class RectangularPatternIR:
     @property
     def initial_shape(self) -> tuple[int, int]:
         """Return the initial original-inclusive grid shape."""
-        return len(self.initial_row[0]), pattern_count(
-            self.count2, code="INVALID_SKETCH_PATTERN"
+        first, second = pattern_counts(
+            (len(self.initial_row[0]), self.count2), code="INVALID_SKETCH_PATTERN"
         )
+        return first, second
 
     def __post_init__(self) -> None:
         """Validate count, pitch, and sketch-local direction contracts."""
@@ -103,10 +105,9 @@ class RectangularPatternIR:
         _alignment(self.alignment, self.reversed)
         _alignment(self.alignment2, self.reversed2)
         stations, pitch = self.initial_row
-        count = len(stations)
-        count2 = pattern_count(self.count2, code="INVALID_SKETCH_PATTERN")
-        if count * count2 > 500:
-            raise _invalid("A grid may contain at most 500 instances.")
+        count, count2 = pattern_counts(
+            (len(stations), self.count2), code="INVALID_SKETCH_PATTERN"
+        )
         pitch2 = (
             (pitch or 0)
             if self.spacing2 is None
@@ -125,11 +126,12 @@ class RectangularPatternIR:
             self.suppress, (count, count2), code="INVALID_SKETCH_PATTERN"
         )
         if self.suppress:
+            assert pitch is not None
             if self.source.pattern:
                 raise _invalid("Suppression needs one original circle source.")
             original = (
                 grid_origin_index(
-                    count, self.alignment, self.reversed, pitch=pitch or 0
+                    count, self.alignment, self.reversed, pitch=pitch
                 ),
                 grid_origin_index(
                     count2, self.alignment2, self.reversed2, pitch=pitch2
