@@ -1,0 +1,861 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 852,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 852,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"674434bdc67bfdc7dee21b6fa7f7c91f-26\",\n  \"revision\": 1259793834679158\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 853,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 853,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 854,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 854,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"674434bdc67bfdc7dee21b6fa7f7c91f-27\",\n  \"revision\": 1259793834679160\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 855,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 855,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 856,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 856,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 857,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 857,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 858,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 858,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 859,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "side_mm",
+            "expression": 6.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 859,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"name\": \"side_mm\",\n  \"unit\": \"mm\",\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 860,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "nx_count",
+            "expression": 2.0,
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 860,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"name\": \"nx_count\",\n  \"unit\": \"\",\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 861,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "ny_count",
+            "expression": 2.0,
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 861,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"name\": \"ny_count\",\n  \"unit\": \"\",\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 862,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "pitch_x_mm",
+            "expression": 14.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 862,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 14.0,\n  \"name\": \"pitch_x_mm\",\n  \"unit\": \"mm\",\n  \"value\": 14.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 863,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "pitch_y_mm",
+            "expression": 16.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 863,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 16.0,\n  \"name\": \"pitch_y_mm\",\n  \"unit\": \"mm\",\n  \"value\": 16.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 864,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "outer_count",
+            "expression": 3.0,
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 864,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.0,\n  \"name\": \"outer_count\",\n  \"unit\": \"\",\n  \"value\": 3.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 865,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "sweep_deg",
+            "expression": 360.0,
+            "unit": "deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 865,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 360.0,\n  \"name\": \"sweep_deg\",\n  \"unit\": \"deg\",\n  \"value\": 360.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 866,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 4.0,
+            "width": 4.0,
+            "height": 4.0,
+            "operation": "new",
+            "corner": [
+              -2.0,
+              248.0,
+              0.0
+            ],
+            "body_name": "Sentinel"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 866,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sentinel\"\n  ],\n  \"feature\": 1,\n  \"ms\": 3.326715,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 867,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": "side_mm",
+            "width": "side_mm",
+            "height": "side_mm",
+            "operation": "new",
+            "center": [
+              120.0,
+              5.0,
+              3.0
+            ],
+            "body_name": "Seed"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 867,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Seed\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Seed\"\n  ],\n  \"feature\": 2,\n  \"ms\": 2.766294,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 868,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "alignment": "right",
+            "reversed": false,
+            "count1": "nx_count",
+            "spacing1": "pitch_x_mm",
+            "dir1": [
+              1,
+              0,
+              0
+            ],
+            "count2": "ny_count",
+            "spacing2": "pitch_y_mm",
+            "dir2": [
+              0,
+              1,
+              0
+            ],
+            "alignment2": "right",
+            "reversed2": false,
+            "bodies": [
+              "Seed"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 868,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Seed\",\n    \"Seed (2)\",\n    \"Seed (3)\",\n    \"Seed (4)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Seed (2)\",\n    \"Seed (3)\",\n    \"Seed (4)\"\n  ],\n  \"feature\": 3,\n  \"ms\": 0.337109,\n  \"name\": \"RectangularPattern1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 869,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 869,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"ny_count\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"pitch_x_mm\",\n      \"spacing2\": \"pitch_y_mm\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"pitch_x_mm\",\n      \"label\": \"Spacing\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"ny_count\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"pitch_y_mm\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 870,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.pattern.circular",
+          "params": {
+            "alignment": "right",
+            "reversed": false,
+            "count": "outer_count",
+            "angle": "sweep_deg",
+            "axis": {
+              "dir": [
+                0,
+                0,
+                1
+              ]
+            },
+            "features": [
+              "RectangularPattern1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 870,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Seed\",\n    \"Seed (2)\",\n    \"Seed (3)\",\n    \"Seed (4)\",\n    \"Seed (5)\",\n    \"Seed (2) (2)\",\n    \"Seed (3) (2)\",\n    \"Seed (4) (2)\",\n    \"Seed (6)\",\n    \"Seed (2) (3)\",\n    \"Seed (3) (3)\",\n    \"Seed (4) (3)\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Seed (5)\",\n    \"Seed (2) (2)\",\n    \"Seed (3) (2)\",\n    \"Seed (4) (2)\",\n    \"Seed (6)\",\n    \"Seed (2) (3)\",\n    \"Seed (3) (3)\",\n    \"Seed (4) (3)\"\n  ],\n  \"feature\": 4,\n  \"ms\": 0.211842,\n  \"name\": \"CircularPattern1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 871,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 871,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          252.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          248.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          123.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          117.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          123.0,\n          24.0,\n          6.0\n        ],\n        \"min\": [\n          117.0,\n          18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          137.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          131.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          137.0,\n          24.0,\n          6.0\n        ],\n        \"min\": [\n          131.0,\n          18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -60.23205080756885,\n          105.52112466548596,\n          6.0\n        ],\n        \"min\": [\n          -68.42820323027549,\n          97.32497224277932,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (5)\",\n      \"volume_mm3\": 216.00000000000043\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -74.08845726811987,\n          97.52112466548596,\n          6.0\n        ],\n        \"min\": [\n          -82.2846096908265,\n          89.32497224277932,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 216.0000000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -67.23205080756884,\n          117.6454803184681,\n          6.0\n        ],\n        \"min\": [\n          -75.42820323027549,\n          109.44932789576147,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (2)\",\n      \"volume_mm3\": 216.00000000000045\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -81.08845726811987,\n          109.6454803184681,\n          6.0\n        ],\n        \"min\": [\n          -89.2846096908265,\n          101.44932789576147,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4) (2)\",\n      \"volume_mm3\": 216.00000000000006\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -51.57179676972454,\n          -102.3249722427793,\n          6.0\n        ],\n        \"min\": [\n          -59.76794919243118,\n          -110.52112466548591,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (6)\",\n      \"volume_mm3\": 215.99999999999955\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -37.71539030917353,\n          -110.3249722427793,\n          6.0\n        ],\n        \"min\": [\n          -45.91154273188017,\n          -118.52112466548593,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (3)\",\n      \"volume_mm3\": 216.00000000000023\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -58.57179676972455,\n          -114.44932789576143,\n          6.0\n        ],\n        \"min\": [\n          -66.76794919243119,\n          -122.64548031846805,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (3)\",\n      \"volume_mm3\": 215.9999999999993\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -44.715390309173536,\n          -122.44932789576144,\n          6.0\n        ],\n        \"min\": [\n          -52.911542731880175,\n          -130.64548031846806,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4) (3)\",\n      \"volume_mm3\": 215.99999999999943\n    }\n  ],\n  \"body_count\": 13,\n  \"total\": {\n    \"volume_mm3\": 2655.9999999999995\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 872,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 872,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"ny_count\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"pitch_x_mm\",\n      \"spacing2\": \"pitch_y_mm\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"pitch_x_mm\",\n      \"label\": \"Spacing\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"ny_count\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"pitch_y_mm\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 873,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 873,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"body_names\": [\n      \"Seed (5)\",\n      \"Seed (2) (2)\",\n      \"Seed (3) (2)\",\n      \"Seed (4) (2)\",\n      \"Seed (6)\",\n      \"Seed (2) (3)\",\n      \"Seed (3) (3)\",\n      \"Seed (4) (3)\"\n    ],\n    \"features\": [\n      3\n    ],\n    \"pattern\": {\n      \"angle\": \"sweep_deg\",\n      \"axis\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"count\": \"outer_count\",\n      \"origin\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"type\": \"circular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"outer_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d11\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"sweep_deg\",\n      \"label\": \"Total angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"CircularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"CircularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 874,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 874,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          252.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          248.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          123.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          117.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          123.0,\n          24.0,\n          6.0\n        ],\n        \"min\": [\n          117.0,\n          18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          137.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          131.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          137.0,\n          24.0,\n          6.0\n        ],\n        \"min\": [\n          131.0,\n          18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -60.23205080756885,\n          105.52112466548596,\n          6.0\n        ],\n        \"min\": [\n          -68.42820323027549,\n          97.32497224277932,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (5)\",\n      \"volume_mm3\": 216.00000000000043\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -74.08845726811987,\n          97.52112466548596,\n          6.0\n        ],\n        \"min\": [\n          -82.2846096908265,\n          89.32497224277932,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 216.0000000000001\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -67.23205080756884,\n          117.6454803184681,\n          6.0\n        ],\n        \"min\": [\n          -75.42820323027549,\n          109.44932789576147,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (2)\",\n      \"volume_mm3\": 216.00000000000045\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -81.08845726811987,\n          109.6454803184681,\n          6.0\n        ],\n        \"min\": [\n          -89.2846096908265,\n          101.44932789576147,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4) (2)\",\n      \"volume_mm3\": 216.00000000000006\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -51.57179676972454,\n          -102.3249722427793,\n          6.0\n        ],\n        \"min\": [\n          -59.76794919243118,\n          -110.52112466548591,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (6)\",\n      \"volume_mm3\": 215.99999999999955\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -37.71539030917353,\n          -110.3249722427793,\n          6.0\n        ],\n        \"min\": [\n          -45.91154273188017,\n          -118.52112466548593,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (3)\",\n      \"volume_mm3\": 216.00000000000023\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -58.57179676972455,\n          -114.44932789576143,\n          6.0\n        ],\n        \"min\": [\n          -66.76794919243119,\n          -122.64548031846805,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (3)\",\n      \"volume_mm3\": 215.9999999999993\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -44.715390309173536,\n          -122.44932789576144,\n          6.0\n        ],\n        \"min\": [\n          -52.911542731880175,\n          -130.64548031846806,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4) (3)\",\n      \"volume_mm3\": 215.99999999999943\n    }\n  ],\n  \"body_count\": 13,\n  \"total\": {\n    \"volume_mm3\": 2655.9999999999995\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 875,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 875,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"ny_count\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"pitch_x_mm\",\n      \"spacing2\": \"pitch_y_mm\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d7\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"pitch_x_mm\",\n      \"label\": \"Spacing\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"ny_count\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d9\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"pitch_y_mm\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 876,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 876,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"body_names\": [\n      \"Seed (5)\",\n      \"Seed (2) (2)\",\n      \"Seed (3) (2)\",\n      \"Seed (4) (2)\",\n      \"Seed (6)\",\n      \"Seed (2) (3)\",\n      \"Seed (3) (3)\",\n      \"Seed (4) (3)\"\n    ],\n    \"features\": [\n      3\n    ],\n    \"pattern\": {\n      \"angle\": \"sweep_deg\",\n      \"axis\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"count\": \"outer_count\",\n      \"origin\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"type\": \"circular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"outer_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d11\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"sweep_deg\",\n      \"label\": \"Total angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"CircularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"CircularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 877,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-3/examples/complete_set_symbolic_outer/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 877,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 22175,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0180/native-workers/worker-3/examples/complete_set_symbolic_outer/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

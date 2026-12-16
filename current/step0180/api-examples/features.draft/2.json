@@ -1,0 +1,116 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "draft",
+        "source": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Section",
+              "plane": "YZ",
+              "entities": [
+                {
+                  "type": "contour",
+                  "vertices": [
+                    {
+                      "point": [
+                        -6,
+                        0
+                      ],
+                      "name": "bottom"
+                    },
+                    {
+                      "point": [
+                        6,
+                        0
+                      ],
+                      "name": "right_flank"
+                    },
+                    {
+                      "point": [
+                        3,
+                        6
+                      ],
+                      "name": "top"
+                    },
+                    {
+                      "point": [
+                        -3,
+                        6
+                      ],
+                      "name": "left_flank"
+                    }
+                  ],
+                  "segments": [
+                    {
+                      "type": "line",
+                      "name": "bottom"
+                    },
+                    {
+                      "type": "line",
+                      "name": "right_flank"
+                    },
+                    {
+                      "type": "line",
+                      "name": "top"
+                    },
+                    {
+                      "type": "line",
+                      "name": "left_flank"
+                    }
+                  ],
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "offset": 24.0
+            },
+            "distance": 12,
+            "direction": "negative"
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "Slide"
+        },
+        "angle_deg": -5.0,
+        "faces": [
+          {
+            "segment": "left_flank"
+          },
+          {
+            "segment": "right_flank"
+          }
+        ],
+        "neutral_plane": {
+          "type": "construction_plane",
+          "base": "YZ",
+          "origin": [
+            24.0,
+            0.0,
+            0.0
+          ],
+          "rotations": []
+        },
+        "pull": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Slide"
+    }
+  ]
+}
