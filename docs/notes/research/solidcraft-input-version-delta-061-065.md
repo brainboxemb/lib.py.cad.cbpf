@@ -670,3 +670,132 @@ The separate [functional reconciliation](solidcraft-input-matrix-reconciliation-
 | Solid source ceiling is 10,000, sketch ceiling 500; CBPF public limit 500. | [Solid maximum constant](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/doc/src/eval.rs#L23510-L23513) remains 10,000. No expanded-count qualification or API amendment authorized. |
 
 Upgrading alone must not be presented as a resolution of the original functional inconsistencies. Keep direct command evidence, accepted CBPF contract and target source inference separate.
+
+## Pattern test-content delta — exact ordinary test inventory
+
+The original 0.61.0 and target 0.65.0 sources were read at the two pinned
+revisions above. In these three files, every literal `#[test]` marker was
+matched to its following named function and complete body (including the
+two indented Combine tests). Count unique function names, then compare
+exact function text, ignoring relocation. This is a bounded test-source
+inventory, not an execution or a complete upstream assertion diff.
+Changes to helpers, fixtures, macros or callers can affect unchanged
+function bodies and remain a separate check.
+
+| Source file | Original | Target | Added | Removed | Changed retained | Unchanged retained |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `crates/engine/src/cmd/patterns_tests.rs` | 254 | 319 | 67 | 2 | 5 | 247 |
+| `crates/engine/src/cmd/sketch_pattern_tests.rs` | 38 | 39 | 1 | 0 | 0 | 38 |
+| `crates/engine/src/refresh_pattern_tests.rs` | 7 | 7 | 0 | 0 | 0 | 7 |
+| **Total** | 299 | 365 | 68 | 2 | 5 | 292 |
+
+### Behavior-level witnesses and implications
+
+| Target test or source | Independent assertion or contract | Existing audit consequence |
+| --- | --- | --- |
+| [Path schema](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/schema/features.rs#L2044-L2053), [field](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/schema/features.rs#L2133-L2135), [format v92](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/doc/src/format/v92/path-pattern-straight-spacing.rs) | The target explicitly distinguishes `along_path` (default) and `straight`. Neither the 0.61.0 features schema nor its companion features_more schema has this field. The format note documents stored `straight_spacing: true` and the earlier release ignoring it. The radius-20, spacing-10 and open-end assertions above therefore exercise a new distance role. | P4 / R4: do not overload existing signed travel or change the default. A future upgrade and capability decision must distinguish arc length from chord and preserve saved behavior. |
+| [Sketch count-one spacing](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/sketch_pattern_tests.rs#L1222-L1266) | A rectangular row initially spaced by the named parameter `pitch` loses its generated dimension at count one, then restores its parameter expression on return to four; editing pitch to 12 yields x = 12, 24, 36. A driven spacing of 12 also survives parameter count 4→1→4, retaining its driven status and restoring the same three stations. | R4: count-one is a valid original-only state; distinguish authored distance, generated dimension identity and measured driven spacing. This is separate from the observed loss of a retired curve's construction flag and from circular expression count-one. Do not infer either is fixed. |
+| [Joined new body + cut](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L3879-L3934) | Circular repetition of a post and slot, named or implicit target, root or moved component: joined body retains all four cut face groups (23 faces), correct independent analytic volume and closed valid solids; separate bodies with named target retain their own slot (8 faces on original post). | R1/R2/R5: distinguish each copied body's material effect from the original receiver, and joined versus separated outputs. A generic repeated-cut whitelist is not sufficient. |
+| [Multi-body extrusion + named face offset](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5742-L5763) | Two original 40×40×10 boxes; offset only one named body by 3. After a second row placement, there are exactly four bodies; sorted volumes 16000, 16000, 17200, 17200 mm³. | R2/R5: repeated multi-result producer and per-member modifier binding. No aggregate or first-result substitution; qualify distinct member identity as well as volume. |
+| [Combine exact placement](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L10805-L10837) | Two linked placements of a component, each with two bodies. Choose either placement's target and tool; join gives 18000 mm³, cut 6000 mm³, untouched placement retains 8000 and 12000 mm³. Keep-tools case retains the selected tool too. Assert world x minima and volumes together. | R1/R2/R3: exact material operands and exact physical placement identity are separate from definition identity. Do not implement as first occurrence or global name fallback. |
+| [Later placement seed and recursive row](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11094-L11166), [format v92](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/doc/src/format/v92/pattern-seed-placements.rs) | A later root placement is the saved seed; its copy is 104 mm along x. Driving the joint by 50 moves the plate, second placement and copy by 50 but leaves first placement fixed; reopen preserves the seed and position. Recursive row produces two further copies, each with the second seed's one degree of freedom, and follows the second seed rather than the grounded first. Older models without `seeds` keep first-placement behavior. | R3/R5: distinguish definition-based repetition, exact occurrence-based repetition and a pattern of a pattern. S178 shared placement methods are not evidence of this later-placement composition. Joint solving remains separate from static placement scope. |
+ 
+All of these are source assertions at the target revision. Only the
+earlier 0.61.0 research runs have executed against the pinned CBPF runtime.
+The remaining new/changed test bodies below are queued for detailed
+behavior and CBPF assertion comparison. The following exact locators
+prevent a changed test from being missed just because its command ID
+already existed.
+
+### Exact changed-test queue
+
+#### `crates/engine/src/cmd/patterns_tests.rs`
+
+| Test function | Delta | Locator |
+| --- | --- | --- |
+| `a_mirror_of_bodies_leaves_out_a_body_whose_feature_is_suppressed` | Added | [Target L50](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L50) |
+| `a_joined_mirror_refuses_a_suppressed_source_and_a_deleted_one_is_built_again` | Added | [Target L99](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L99) |
+| `a_mirror_meets_its_body_about_a_plane_beside_a_parameter_in_the_designs_unit` | Added | [Target L240](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L240) |
+| `a_skipped_member_of_a_profile_split_by_a_line_names_the_remedy` | Added | [Target L627](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L627) |
+| `a_pattern_along_the_edges_of_a_moved_and_turned_part_follows_them_where_they_are_shown` | Added | [Target L886](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L886) |
+| `a_sweep_from_the_root_along_a_moved_parts_edges_takes_its_profile_from_that_part_where_it_is_shown` | Added | [Target L937](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L937) |
+| `a_pipe_and_a_sweep_along_a_moved_parts_edges_saved_by_0_62_are_made_again_on_open` | Added | [Target L968](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L968) |
+| `deleting_a_patterned_component_takes_its_pattern_and_later_patterns_still_place` | Added | [Target L1564](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L1564) |
+| `a_saved_pattern_of_a_gone_component_does_not_stop_later_patterns` | Added | [Target L1583](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L1583) |
+| `an_old_pattern_of_three_with_a_gone_component_keeps_the_other_copies` | Added | [Target L1648](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L1648) |
+| `an_old_pattern_of_two_with_a_gone_component_keeps_the_other_copy` | Added | [Target L1655](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L1655) |
+| `an_old_pattern_of_four_with_a_gone_component_keeps_the_other_copies` | Added | [Target L1661](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L1661) |
+| `deleting_one_of_two_patterned_components_keeps_the_pattern_of_the_other` | Added | [Target L1668](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L1668) |
+| `path_pattern_straight_spacing_spaces_the_copies_by_the_chord` | Added | [Target L2482](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L2482) |
+| `path_pattern_straight_spacing_refuses_copies_past_an_open_path_end` | Added | [Target L2510](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L2510) |
+| `path_pattern_straight_spacing_turns_in_the_path_plane_and_refuses_what_it_cannot_space` | Added | [Target L2535](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L2535) |
+| `a_joined_pattern_of_a_new_body_and_a_later_cut_keeps_the_original_cut` | Added | [Target L3879](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L3879) |
+| `a_joined_pattern_cuts_a_new_body_copy_only_where_it_fills_the_original_cut` | Added | [Target L3944](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L3944) |
+| `a_joined_pattern_of_overlapping_new_bodies_cuts_each_copy_by_its_own_named_cut` | Added | [Target L3982](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L3982) |
+| `a_joined_pattern_of_a_new_body_and_two_named_cuts_keeps_both_original_cuts` | Added | [Target L4008](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L4008) |
+| `a_joined_pattern_of_a_new_body_and_a_later_cut_leaves_a_key_in_the_cut` | Added | [Target L4038](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L4038) |
+| `pattern_and_mirror_of_named_body_offset_face_and_draft_edit_each_copied_body` | Added | [Target L5546](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5546) |
+| `pattern_of_named_body_delete_face_edits_each_copied_body` | Added | [Target L5576](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5576) |
+| `pattern_of_chained_fillet_and_named_body_face_edit_finds_staged_copy` | Added | [Target L5624](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5624) |
+| `pattern_of_boss_and_named_body_offset_face_without_copying_base_keeps_base` | Added | [Target L5667](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5667) |
+| `pattern_of_moved_component_named_body_offset_face_and_draft` | Added | [Target L5687](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5687) |
+| `pattern_of_multi_body_extrude_and_named_body_offset_face_edits_only_matching_copy` | Added | [Target L5742](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5742) |
+| `pattern_with_skipped_instance_and_named_body_offset_face` | Added | [Target L5768](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5768) |
+| `pattern_of_named_body_fillet_and_chamfer_on_touching_bodies_blends_only_named_copy` | Added | [Target L5790](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5790) |
+| `pattern_of_cylinder_and_named_body_thread_threads_each_copy` | Added | [Target L5820](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5820) |
+| `pattern_of_multi_body_extrude_excluding_named_member_keeps_original_body_fallback` | Added | [Target L5868](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5868) |
+| `pattern_of_move_copy_and_named_body_offset_face_does_not_double_offset` | Added | [Target L5901](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5901) |
+| `pattern_from_root_of_one_cylinder_and_plural_thread_groups_by_component` | Added | [Target L5920](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L5920) |
+| `pattern_and_mirror_of_a_delete_face_delete_and_heal_the_copied_faces` | Added | [Target L6195](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6195) |
+| `pattern_of_a_delete_face_follows_its_faces_after_an_edit` | Added | [Target L6218](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6218) |
+| `mirror_and_circular_pattern_of_a_delete_face_and_a_stitch_sew_the_copied_surfaces_in` | Added | [Target L6286](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6286) |
+| `pattern_of_a_box_with_a_stitched_cap_sews_the_copy_into_the_copied_box` | Added | [Target L6316](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6316) |
+| `copies_of_a_stitch_sew_into_its_result_not_a_later_body_of_a_sewn_name` | Added | [Target L6346](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6346) |
+| `pattern_markers_of_a_stitch_that_named_its_result_mark_that_result` | Added | [Target L6393](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6393) |
+| `mirror_and_pattern_of_a_surface_loft_or_a_boundary_surface_copy_its_sheet` | Added | [Target L6489](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6489) |
+| `a_stitch_onto_a_copied_sheet_sews_into_that_copy` | Added | [Target L6530](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6530) |
+| `mirror_of_a_surface_whose_sheet_is_gone_still_makes_the_copy` | Added | [Target L6553](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6553) |
+| `pattern_markers_of_a_surface_loft_or_a_boundary_surface_mark_each_sheet` | Added | [Target L6570](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6570) |
+| `mirror_and_pattern_still_refuse_the_other_surface_features` | Added | [Target L6584](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6584) |
+| `a_tapped_hole_that_removes_nothing_says_so_and_threads_the_bore_there_is` | Added | [Target L6685](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6685) |
+| `a_multi_spot_tapped_hole_threads_a_short_wall_with_a_warning` | Added | [Target L6709](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6709) |
+| `a_body_pattern_redefined_to_components_stays_in_the_timeline` | Added | [Target L8652](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L8652) |
+| `feature_pattern_copies_are_named_after_the_body_they_copy` | Added | [Target L9718](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L9718) |
+| `feature_pattern_copies_of_an_unnamed_body_stay_counted` | Added | [Target L9737](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L9737) |
+| `renaming_a_feature_pattern_copy_keeps_the_seed_numbering` | Added | [Target L9748](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L9748) |
+| `feature_pattern_copies_name_the_body_each_tool_built_after_a_removal` | Added | [Target L9766](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L9766) |
+| `feature_pattern_copies_skip_taken_names_and_leave_other_naming_alone` | Added | [Target L9785](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L9785) |
+| `combine_takes_both_bodies_from_the_placement_named` | Added | [Target L10805](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L10805) |
+| `rectangular_pattern_of_a_joined_boss_chamfers_every_copy_in_either_pick_order` | Added | [Target L10841](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L10841) |
+| `a_pattern_given_components_and_occurrences_is_refused_not_copied_from_the_first_placement` | Added | [Target L10947](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L10947) |
+| `rectangular_feature_pattern_preserves_parameter_driven_extrusion_length` | Added | [Target L10987](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L10987) |
+| `sixteen_external_grip_flutes_complete_with_the_expected_volume` | Added | [Target L11016](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11016) |
+| `a_pattern_of_a_later_placement_is_a_feature_whose_copy_follows_it` | Added | [Target L11094](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11094) |
+| `a_pattern_of_a_pattern_of_a_later_placement_follows_that_placement_in_the_joint_solve` | Added | [Target L11131](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11131) |
+| `a_pattern_saved_without_seeds_opens_and_places_its_copies_as_before` | Added | [Target L11169](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11169) |
+| `deleting_the_placement_a_pattern_copies_takes_it_out_of_the_pattern` | Added | [Target L11194](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11194) |
+| `combining_the_placement_a_pattern_copies_takes_it_out_of_the_pattern` | Added | [Target L11236](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11236) |
+| `deleting_the_last_placement_of_a_patterned_part_deletes_the_part` | Added | [Target L11283](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11283) |
+| `deleting_a_seed_with_its_copy_picked_too_deletes_both_and_reports_the_copies_joints` | Added | [Target L11312](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11312) |
+| `redefining_a_seeded_pattern_to_drop_another_part_keeps_its_seed_and_follows_it` | Added | [Target L11357](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11357) |
+| `copies_of_a_sheet_in_a_moved_component_land_where_it_is_shown` | Added | [Target L11421](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11421) |
+| `copies_of_a_closed_surface_loft_stay_surface_bodies` | Added | [Target L11493](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L11493) |
+| `a_tapped_hole_that_removes_nothing_says_when_its_thread_is_skipped` | Removed by name; replacement review required | [Original L5162](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L5162) |
+| `a_multi_spot_tapped_hole_counts_the_spots_whose_thread_is_skipped` | Removed by name; replacement review required | [Original L5184](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L5184) |
+| `a_root_pattern_recuts_the_source_component_after_its_plate_grows` | Changed body | [Original L256](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L256) / [Target L361](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L361) |
+| `an_inactive_pattern_does_not_drive_an_active_joints_reported_value` | Changed body | [Original L1362](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L1362) / [Target L1770](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L1770) |
+| `copies_of_a_tapped_hole_are_threaded` | Changed body | [Original L5107](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L5107) / [Target L6630](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L6630) |
+| `a_body_pattern_redefined_to_picked_placements_says_why_it_is_refused` | Changed body | [Original L7123](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L7123) / [Target L8687](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L8687) |
+| `a_pattern_of_a_first_placement_is_a_feature_whose_copy_follows_its_seed` | Changed body | [Original L9138](https://github.com/tangency-labs/solidcraft/blob/4779e45a4dc7e81bded1b43a708281fc55cd3988/crates/engine/src/cmd/patterns_tests.rs#L9138) / [Target L10869](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/patterns_tests.rs#L10869) |
+
+#### `crates/engine/src/cmd/sketch_pattern_tests.rs`
+
+| Test function | Delta | Locator |
+| --- | --- | --- |
+| `a_count_of_one_keeps_the_spacings_expression_and_a_driven_spacing` | Added | [Target L1222](https://github.com/tangency-labs/solidcraft/blob/21255f2de0b0f88dd3c46a7cec46fe42fcbf8677/crates/engine/src/cmd/sketch_pattern_tests.rs#L1222) |
+
+The queue is not an accepted scope exclusion or a new roadmap. Continue with
+the exact changed test bodies and shared helper/fixture impact, then
+reconcile the current CBPF source and independent acceptance evidence.
+No new CAD run, runtime upgrade, product contract change or milestone
+allocation is claimed here.
