@@ -596,3 +596,39 @@ the observed feature ID returned by that owner. The new reference
 fields remain neutral until this binding step.
 
 No product code or numbered step allocation is authorized by this design.
+
+
+## Pinned production contract comparison
+
+The accepted S95 inventory pins production SCPF at
+538faa7e999b5b40c111d1a7c105bbceb15c7ce5. The actual
+[Sketch.extrude implementation](https://github.com/brainboxemb/lib.py.cad.scpf/blob/538faa7e999b5b40c111d1a7c105bbceb15c7ce5/cadlib/src/scpf/frontend/sketch.py)
+uses signed scalar distance, sym, profiles, exact_regions and the
+production Depth.THROUGH_ALL sentinel; standalone extrusion requires
+finite nonzero distance. It converts a negative scalar to positive
+magnitude and explicit negative direction. Through-all is attached only,
+and sym cannot be combined with it.
+
+Current CBPF DEV at 022d1739 already has signed scalar and literal signed
+tuple extent, explicit dir (BOTH means total thickness), name, taper_deg
+and owner-checked profile selection. Shape2D.extrude and Sketch.extrude
+both construct ExtrudeIR, but currently pass literal tuples unchanged
+while normalizing scalar lengths with dimension_value. Sketch additionally
+provides through_all and profile selection. These accepted API differences
+must remain; restoring production Depth or sym aliases is not necessary.
+
+| Contract | Proposed disposition |
+| --- | --- |
+| Signed scalar / symmetric total thickness | Preserve accepted CBPF calling convention and direction |
+| Through-all attached cut | Preserve current through_all=True eligibility and deferred exact receiver |
+| Independent signed tuple | Extend the existing shared intent, with symbolic finite endpoints; proposed None for open endpoint |
+| Reference end and start modes | New public CBPF contract, not routine restoration of the pinned production API |
+| Profile selection and taper | Preserve current behavior and explicit restrictions; no implied widening of taper compatibility |
+| Shape2D versus Sketch | Reuse scalar/bound normalization; do not broaden unattached infinite tools or invent profile ownership for Shape2D |
+| Migration | No proposed migration for existing accepted CBPF models; this is not byte-compatible production SCPF API parity |
+
+The newly proposed public modes therefore require the bounded contract
+decision. The production comparison is against the existing accepted S95
+pin, not a claim about a newer production release. The evidence and
+command-field mapping in this proposal separately use the exact pinned
+SolidCraft 0.61 runtime.
