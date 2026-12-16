@@ -385,8 +385,16 @@ def test_explicit_target_extent(mode, native_case, native_session, native_query)
         )["sketch"]
         query(backend, "sketch.circle.center", {"center": [0, 0], "radius": 5})
         query(backend, "sketch.finish", {})
-        lower = _plane(backend, query, "LowerLimit", "10 mm - finite_mm")
-        upper = _plane(backend, query, "UpperLimit", "10 mm + finite_mm")
+        lower = (
+            _plane(backend, query, "LowerLimit", "10 mm - finite_mm")
+            if mode in ("all_reference", "both_reference")
+            else None
+        )
+        upper = (
+            _plane(backend, query, "UpperLimit", "10 mm + finite_mm")
+            if mode in ("reference_all", "both_reference")
+            else None
+        )
         extent = {
             "positive": {"through_all": True, "distance2": "finite_mm"},
             "negative": {"distance": "finite_mm", "through_all2": True},
@@ -808,7 +816,9 @@ def test_to_next_invalid_is_atomic(conflict, native_case, native_session, native
 
 
 @pytest.mark.parametrize("reference", ["plane", "face"])
-def test_reference_join_participant_boundary(reference, native_case, native_session, native_query):
+def test_reference_join_participant_boundary(
+    reference, native_case, native_session, native_query
+):
     """Given: A base, an attached circle and an independent stopping slab.
     When: Join the base to the same level by plane or by selected face.
     Then: The plane keeps the slab independent; the face joins it to the base.
