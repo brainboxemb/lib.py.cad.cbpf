@@ -375,3 +375,19 @@ def test_component_local_joint_cut_plan_retains_neutral_dependencies():
     assert roots == (2,)
     assert plan[2].fixed_targets == (0, 1)
     assert plan[2].result_role == "terminal_joint"
+
+
+@pytest.mark.parametrize("symbolic", [False, True])
+def test_joint_result_move_is_refused_by_both_authoring_paths(symbolic):
+    """Given: A terminal joint result, without one movable body identity.
+    When: Author a literal or symbolic ordered Move.
+    Then: Both neutral paths reject the same unsupported continuation.
+    """
+    left, right, tool = _operands()
+    root = ShapeIR(JointCutIR((left, right), tool))
+    dx = ParameterIR("shift_mm", LiteralIR(3), "mm") if symbolic else 3
+    with pytest.raises(ForgeError, match="single body datum") as convenience:
+        root.translated(dx, 0, 0)
+    with pytest.raises(ForgeError, match="single body datum") as direct:
+        BodyMoveIR(root, (dx, 0, 0))
+    assert convenience.value.code == direct.value.code == "UNSUPPORTED_REFERENCE"

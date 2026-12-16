@@ -1,3 +1,11 @@
+# Step0180 — Shared Move, datum and applied feature rules (Candidate)
+
+[Change 0449](changes/0449-shared-move-datum-applied-feature-rules.md), #947.
+R5 architecture correction: shared neutral Move and rigid datum rules
+and one applied target/tool binding check. Preserve all supported source
+families, exact operands and existing command fields. S179 is merged;
+reconcile its permanent evidence and exact archive before Ready.
+
 # Step0179 — Shared pattern quantities (Candidate)
 
 [Change 0448](changes/0448-shared-pattern-quantities.md), #947.

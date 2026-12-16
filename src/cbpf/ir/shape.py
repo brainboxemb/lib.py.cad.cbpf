@@ -466,48 +466,14 @@ class ShapeIR:
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
-        partition = split_history(self)
+        partition = _move_partition(self)
+        offset = scalar_coordinates(x, y, z)
         if partition is not None:
-            if partition.keep is Keep.BOTH:
-                raise _split_result_reference()
-            offset = scalar_coordinates(x, y, z)
             if offset == (0, 0, 0):
                 return self
             return ShapeIR(BodyMoveIR(self, offset))
-        if isinstance(self.geometry, JointCutIR):
-            raise _joint_result_reference()
-        offset = scalar_coordinates(x, y, z)
-        if any(isinstance(value, ScalarIR) for value in offset):
-            return ShapeIR(BodyMoveIR(self, offset), name=self.name)
-        if isinstance(
-            self.geometry,
-            (
-                BooleanIR,
-                JointCutIR,
-                ScaleIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                FeatureMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                ShellIR,
-                DraftIR,
-                HoleIR,
-                PlasticIR,
-                BodyRotateIR,
-                ExtrudeIR,
-                RevolveIR,
-                LoftIR,
-                SheetBaseIR,
-                SheetContourFlangeIR,
-                SheetFoldIR,
-                SheetEdgeFlangeIR,
-                SheetHemIR,
-                SheetPathFlangeIR,
-                SheetPerforateIR,
-            ),
+        if any(isinstance(value, ScalarIR) for value in offset) or (
+            _requires_ordered_literal_move(self)
         ):
             if offset == (0, 0, 0):
                 return self
@@ -1055,43 +1021,15 @@ class BodyMoveIR(SourceOperationIR):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected XYZ offset.", "model_definition"
             )
-        if isinstance(self.source, ShapeIR):
-            partition = split_history(self.source)
-            if partition is not None and partition.keep is Keep.BOTH:
-                raise _split_result_reference()
-        if not isinstance(self.source, ShapeIR) or (
-            not any(isinstance(value, ScalarIR) for value in self.offset)
-            and not isinstance(
-                self.source.geometry,
-                (
-                    BooleanIR,
-                    SplitIR,
-                    SplitSideIR,
-                    ScaleIR,
-                    BodyMoveIR,
-                    BodyMirrorIR,
-                    FeatureMirrorIR,
-                    BodyCopyIR,
-                    BodyRenameIR,
-                    BodyPatternIR,
-                    EdgeModifierIR,
-                    ShellIR,
-                    DraftIR,
-                    HoleIR,
-                    PlasticIR,
-                    BodyRotateIR,
-                    ExtrudeIR,
-                    RevolveIR,
-                    LoftIR,
-                    SheetBaseIR,
-                    SheetContourFlangeIR,
-                    SheetFoldIR,
-                    SheetEdgeFlangeIR,
-                    SheetHemIR,
-                    SheetPathFlangeIR,
-                    SheetPerforateIR,
-                ),
+        if not isinstance(self.source, ShapeIR):
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
+        partition = _move_partition(self.source)
+        if (
+            partition is None
+            and not any(isinstance(value, ScalarIR) for value in self.offset)
+            and not _requires_ordered_literal_move(self.source)
         ):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
@@ -2241,11 +2179,65 @@ def _primitive_cardinal_datum(
     )
 
 
+def _requires_ordered_literal_move(shape: ShapeIR) -> bool:
+    """Classify the existing histories that require an ordered Move."""
+    return isinstance(
+        shape.geometry,
+        (
+            BooleanIR,
+            ScaleIR,
+            BodyMoveIR,
+            BodyMirrorIR,
+            FeatureMirrorIR,
+            BodyCopyIR,
+            BodyRenameIR,
+            BodyPatternIR,
+            EdgeModifierIR,
+            ShellIR,
+            DraftIR,
+            HoleIR,
+            PlasticIR,
+            BodyRotateIR,
+            ExtrudeIR,
+            RevolveIR,
+            LoftIR,
+            SheetBaseIR,
+            SheetContourFlangeIR,
+            SheetFoldIR,
+            SheetEdgeFlangeIR,
+            SheetHemIR,
+            SheetPathFlangeIR,
+            SheetPerforateIR,
+        ),
+    )
+
+
+def _move_partition(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
+    """Validate the material source shared by both Move authoring paths."""
+    partition = split_history(shape)
+    if partition is not None and partition.keep is Keep.BOTH:
+        raise _split_result_reference()
+    if isinstance(shape.geometry, JointCutIR):
+        raise _joint_result_reference()
+    return partition
+
+
+def _rigid_datum_operation(
+    owner: ShapeIR,
+) -> BodyMoveIR | BodyRenameIR | BodyRotateIR | None:
+    """Identify the rigid histories that preserve authored datum resolution."""
+    geometry = owner.geometry
+    if isinstance(geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
+        return geometry
+    return None
+
+
 def _has_extrusion_datum(owner: ShapeIR) -> bool:
     """Find an authored extrusion or loft datum anywhere in a join history."""
     geometry = owner.geometry
-    if isinstance(geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
-        return _has_extrusion_datum(geometry.source)
+    rigid = _rigid_datum_operation(owner)
+    if rigid is not None:
+        return _has_extrusion_datum(rigid.source)
     if isinstance(geometry, BooleanIR):
         return geometry.operation == "join" and (
             _has_extrusion_datum(geometry.left) or _has_extrusion_datum(geometry.right)
@@ -2256,22 +2248,23 @@ def _has_extrusion_datum(owner: ShapeIR) -> bool:
 def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
     """Resolve the authored frame through supported rigid body history."""
     geometry = owner.geometry
-    if isinstance(geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
-        origin, basis = _extrusion_datum(geometry.source, normal)
-        if isinstance(geometry, BodyMoveIR):
-            origin = add_xyz(origin, geometry.offset)
-        elif isinstance(geometry, BodyRotateIR):
-            if any(isinstance(angle, ScalarIR) for angle in geometry.angles):
+    rigid = _rigid_datum_operation(owner)
+    if rigid is not None:
+        origin, basis = _extrusion_datum(rigid.source, normal)
+        if isinstance(rigid, BodyMoveIR):
+            origin = add_xyz(origin, rigid.offset)
+        elif isinstance(rigid, BodyRotateIR):
+            if any(isinstance(angle, ScalarIR) for angle in rigid.angles):
                 raise ForgeError(
                     "UNSUPPORTED_REFERENCE",
                     "Symbolic angular datum orientation is not qualified.",
                     "model_definition",
                 )
-            x, y, z = geometry.angles
+            x, y, z = rigid.angles
             matrix = rotation_matrix(
                 (literal_dimension(x), literal_dimension(y), literal_dimension(z))
             )
-            pivot = geometry.source.origin_coordinates()
+            pivot = rigid.source.origin_coordinates()
             relative = add_xyz(origin, negate_xyz(pivot))
             origin = add_xyz(pivot, rotate_xyz(matrix, relative, snap=False))
             basis = Frame(

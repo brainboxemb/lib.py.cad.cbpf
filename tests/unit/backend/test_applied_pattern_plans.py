@@ -1,11 +1,19 @@
 """Exact native feature spans are shared by named and direct pattern selectors."""
 
+from unittest.mock import Mock
+
 import pytest
 
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
+from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.translators.plan import (
+    PlanContext,
+    PlannedCommand,
+    has_applied_feature_targets,
+)
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
@@ -485,3 +493,33 @@ def test_signed_pattern_omission_preserves_authored_wire(
     if grid:
         assert command.params["reversed2"] is reverse[1]
         assert command.params["spacing2"] == ("pitch1_mm" if symbolic else pitches[1])
+
+
+@pytest.mark.parametrize(
+    "target, tool, consuming_index, expected",
+    [
+        (0, None, None, True),
+        (None, None, None, False),
+        (0, 2, None, False),
+        (0, 2, 1, True),
+        (0, 2, 3, False),
+        (None, 2, 1, False),
+    ],
+)
+def test_applied_span_requires_exact_bound_target(
+    target, tool, consuming_index, expected
+):
+    """Given: A resolved span and a separately validated consuming index.
+    When: Check target and tool binding for the selected feature commands.
+    Then: Require an existing target; allow only the exact consuming tool.
+    """
+    context = Mock(spec=PlanContext)
+    steps = {
+        1: PlannedCommand(CombineCommand("cut"), target, tool),
+        3: PlannedCommand(MoveCommand((2, 0, 0), None), 1),
+    }
+    context.step.side_effect = steps.__getitem__
+    assert (
+        has_applied_feature_targets(context, (1, 3), consuming_index=consuming_index)
+        is expected
+    )
