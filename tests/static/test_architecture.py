@@ -6,6 +6,16 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/extrusion.py": {
+            "dataclasses",
+            "cbpf.frontend.construction_plane",
+            "cbpf.frontend.parameters",
+            "cbpf.ir.construction_plane",
+            "cbpf.ir.coordinates",
+            "cbpf.ir.extrude",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.plane",
+        },
         "shared/geometry/keep.py": {"enum"},
         "shared/geometry/scale_pivot.py": {
             "dataclasses",
@@ -548,6 +558,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry",
             "cbpf.ir.shape",
+            "cbpf.frontend.extrusion",
         },
         "__main__.py": {
             "logging",
@@ -834,6 +845,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.primitives2d.open_chain",
             "cbpf.frontend.coordinates",
             "cbpf.ir.primitives2d.profile",
+            "cbpf.frontend.extrusion",
         },
         "frontend/primitives2d/__init__.py": {
             "cbpf.frontend.primitives2d.text",
@@ -866,6 +878,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry.direction",
+            "cbpf.frontend.extrusion",
         },
         "frontend/primitives2d/contour.py": {
             "copy",
@@ -1088,6 +1101,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
             "cbpf.ir.coordinates",
             "cbpf.shared.geometry.frame",
+            "cbpf.ir.construction_plane",
+            "cbpf.shared.geometry.plane",
         },
         "backend/solidcraft/commands/draft.py": {
             "dataclasses",
@@ -1135,6 +1150,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.extrude",
             "cbpf.ir.sketch",
             "cbpf.backend.solidcraft.translators.primitives2d.text",
+            "cbpf.ir.construction_plane",
         },
         "shared/geometry/plane.py": {
             "__future__",
