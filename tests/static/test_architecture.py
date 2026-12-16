@@ -26,6 +26,11 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
         },
+        "frontend/pattern_inputs.py": {
+            "cbpf.frontend.parameters",
+            "cbpf.ir.scalar",
+            "cbpf.shared.diagnostics",
+        },
         "frontend/coordinates.py": {
             "math",
             "cbpf.frontend.parameters",
@@ -799,6 +804,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "cbpf.frontend.pattern_inputs",
             "cbpf.frontend.construction_plane",
             "cbpf.ir.construction_plane",
             "cbpf.frontend.axis_line",
@@ -968,6 +974,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/bodies/__init__.py": set(),
         "frontend/bodies/shape.py": {
+            "cbpf.frontend.pattern_inputs",
             "cbpf.shared.geometry.scale_pivot",
             "cbpf.ir.component",
             "cbpf.frontend.construction_plane",

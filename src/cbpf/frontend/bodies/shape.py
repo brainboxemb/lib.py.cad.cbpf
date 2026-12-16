@@ -30,6 +30,7 @@ from cbpf.frontend.named_references import (
 from cbpf.frontend.operations import Application, Operand
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.edits import parameter_edit
+from cbpf.frontend.pattern_inputs import rectangular_inputs
 from cbpf.frontend.provenance import contours
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.component import validate_owner
@@ -744,8 +745,11 @@ class Shape:
         | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
         | None = None,
         *,
-        count: tuple[Scalar, Scalar],
-        spacing: Scalar | tuple[Scalar, Scalar],
+        count: tuple[Scalar | None, Scalar | None] | None = None,
+        spacing: Scalar | tuple[Scalar | None, Scalar | None] | None = None,
+        extent: tuple[Scalar | None, Scalar | None] | None = None,
+        spacing_list: tuple[list[Scalar] | None, list[Scalar] | None] | None = None,
+        copy_at_end: bool | tuple[bool, bool] = False,
         plane: Plane = Plane.XY,
         alignment: str | tuple[str, str] = "start",
         reversed: bool | tuple[bool, bool] = False,
@@ -753,17 +757,18 @@ class Shape:
         suppress: list[tuple[int, int]] | None = None,
     ) -> Shape:
         """Repeat the body or an applied operation on two local plane axes."""
-        if (
-            not isinstance(count, tuple)
-            or len(count) != 2
-            or not isinstance(plane, Plane)
-        ):
+        if not isinstance(plane, Plane):
             raise ForgeError(
-                "INVALID_SHAPE_PATTERN",
-                "Expected count pair and Plane.",
-                "model_definition",
+                "INVALID_SHAPE_PATTERN", "Expected Plane.", "model_definition"
             )
-        pitch = spacing if isinstance(spacing, tuple) else (spacing, spacing)
+        counts, pitches, extents, gaps, ends = rectangular_inputs(
+            count,
+            spacing,
+            extent,
+            spacing_list,
+            copy_at_end,
+            code="INVALID_SHAPE_PATTERN",
+        )
         align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
         reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
         axes = {
@@ -779,8 +784,8 @@ class Shape:
             BodyPatternIR(
                 self._intent,
                 "rectangular",
-                tuple(dimension_value(v) for v in count),
-                tuple(dimension_value(v) for v in pitch),
+                counts,
+                pitches,
                 first.unit_vector(),
                 second.unit_vector(),
                 alignment=align,
@@ -790,6 +795,12 @@ class Shape:
                 operation_ref=operation_ref,
                 operation_refs=operation_refs,
                 suppress=() if suppress is None else tuple(suppress),
+                extent=extents[0],
+                spacing_list=gaps[0],
+                copy_at_end=ends[0],
+                extent2=extents[1],
+                spacing_list2=gaps[1],
+                copy_at_end2=ends[1],
             )
         )
 

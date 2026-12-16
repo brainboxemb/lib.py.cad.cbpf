@@ -44,7 +44,7 @@ class RectangularPatternIR:
     source: PatternSourceIR
     count: float | ScalarIR | None = field(metadata={"unit_role": ""})
     spacing: float | ScalarIR | None
-    count2: float | ScalarIR = field(metadata={"unit_role": ""})
+    count2: float | ScalarIR | None = field(metadata={"unit_role": ""})
     spacing2: float | ScalarIR | None
     direction: tuple[float, float]
     direction2: tuple[float, float] | None
@@ -57,6 +57,9 @@ class RectangularPatternIR:
     extent: float | ScalarIR | None = None
     spacing_list: tuple[float | ScalarIR, ...] | None = None
     copy_at_end: bool = False
+    extent2: float | ScalarIR | None = None
+    spacing_list2: tuple[float | ScalarIR, ...] | None = None
+    copy_at_end2: bool = False
 
     @property
     def initial_row(self) -> tuple[tuple[float, ...], float | None]:
@@ -73,10 +76,40 @@ class RectangularPatternIR:
         )
 
     @property
+    def initial_row2(self) -> tuple[tuple[float, ...], float | None]:
+        """Evaluate the second direction, including the legacy inherited pitch."""
+        spacing = self.spacing2
+        if (
+            spacing is None
+            and self.extent2 is None
+            and self.spacing_list2 is None
+            and self.copy_at_end2 is False
+        ):
+            if (
+                self.extent is None
+                and self.spacing_list is None
+                and not self.copy_at_end
+            ):
+                spacing = self.spacing
+            elif self.count2 == 1 and not isinstance(self.count2, bool):
+                return (0,), self.initial_row[1] or 0
+        return linear_row(
+            self.count2,
+            spacing,
+            self.extent2,
+            self.spacing_list2,
+            self.copy_at_end2,
+            self.alignment2,
+            self.reversed2,
+            code="INVALID_SKETCH_PATTERN",
+        )
+
+    @property
     def initial_shape(self) -> tuple[int, int]:
         """Return the initial original-inclusive grid shape."""
         first, second = pattern_counts(
-            (len(self.initial_row[0]), self.count2), code="INVALID_SKETCH_PATTERN"
+            (len(self.initial_row[0]), len(self.initial_row2[0])),
+            code="INVALID_SKETCH_PATTERN",
         )
         return first, second
 
@@ -90,31 +123,19 @@ class RectangularPatternIR:
             or self.spacing2 is not None
             or self.direction2 is not None
             or self.suppress
+            or self.extent is not None
+            or self.spacing_list is not None
+            or self.copy_at_end
+            or self.extent2 is not None
+            or self.spacing_list2 is not None
+            or self.copy_at_end2
         ):
             raise _invalid("Automatic suppression requires one original linear row.")
-        if (
-            self.extent is not None or self.spacing_list is not None or self.copy_at_end
-        ) and (
-            self.count2 != 1
-            or self.spacing2 is not None
-            or self.direction2 is not None
-            or self.suppress
-            or self.auto_suppress
-        ):
-            raise _invalid("Distance modes require a linear row without suppression.")
         _alignment(self.alignment, self.reversed)
         _alignment(self.alignment2, self.reversed2)
-        stations, pitch = self.initial_row
-        count, count2 = pattern_counts(
-            (len(stations), self.count2), code="INVALID_SKETCH_PATTERN"
-        )
-        pitch2 = (
-            (pitch or 0)
-            if self.spacing2 is None
-            else pattern_scalar(
-                self.spacing2, code="INVALID_SKETCH_PATTERN", signed=True
-            )
-        )
+        _, pitch = self.initial_row
+        _, pitch2 = self.initial_row2
+        count, count2 = self.initial_shape
         _direction(self.direction)
         if self.direction2 is not None:
             _direction(self.direction2)
@@ -126,13 +147,14 @@ class RectangularPatternIR:
             self.suppress, (count, count2), code="INVALID_SKETCH_PATTERN"
         )
         if self.suppress:
-            assert pitch is not None
             if self.source.pattern:
                 raise _invalid("Suppression needs one original circle source.")
             original = (
-                grid_origin_index(count, self.alignment, self.reversed, pitch=pitch),
                 grid_origin_index(
-                    count2, self.alignment2, self.reversed2, pitch=pitch2
+                    count, self.alignment, self.reversed, pitch=pitch or 0
+                ),
+                grid_origin_index(
+                    count2, self.alignment2, self.reversed2, pitch=pitch2 or 0
                 ),
             )
             if original in self.suppress:
@@ -144,7 +166,6 @@ class RectangularPatternIR:
             "type": "rectangular_pattern",
             "source": self.source.to_dict(),
             "spacing": None if self.spacing is None else dimension_dict(self.spacing),
-            "count2": dimension_dict(self.count2),
             "spacing2": (
                 None if self.spacing2 is None else dimension_dict(self.spacing2)
             ),
@@ -157,6 +178,14 @@ class RectangularPatternIR:
         }
         if self.count is not None:
             result["count"] = dimension_dict(self.count)
+        if self.count2 is not None:
+            result["count2"] = dimension_dict(self.count2)
+        if self.extent2 is not None:
+            result["extent2"] = dimension_dict(self.extent2)
+        if self.spacing_list2 is not None:
+            result["spacing_list2"] = [dimension_dict(v) for v in self.spacing_list2]
+        if self.copy_at_end2:
+            result["copy_at_end2"] = True
         if self.spacing_list is not None:
             result["spacing_list"] = [dimension_dict(v) for v in self.spacing_list]
         if self.copy_at_end:

@@ -4,7 +4,7 @@ specifications:
   - id: SPEC-SKPAT-SOURCE
     statement: Use earlier geometry in the same open Sketch. Linear, rectangular and circular pattern handles include the original; a mirror handle identifies reflected copies only.
   - id: SPEC-SKPAT-COUNTS
-    statement: Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+    statement: Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
   - id: SPEC-SKPAT-ALIGNMENT
     statement: Keep the original fixed while distributing copies along local directions using start, center or end alignment and optional reversal. Even centered counts have one extra copy on the authored direction side; reversal changes that side.
   - id: SPEC-SKPAT-CIRCULAR
@@ -38,3 +38,9 @@ specifications:
       semantics as the solid row. Preserve original-inclusive quantity,
       expression dependencies and fixed initial profile selection. Automatic
       suppression remains restricted to count and scalar spacing.
+  - id: SPEC-SKPAT-RECTANGULAR-DISTANCES
+    statement: >-
+      A rectangular sketch pattern uses the same independent distance choices
+      and initial total quantity limit as a solid grid. Explicit circle omission
+      binds initial observed identities; surviving circles retain construction
+      status and recreated circles do not. Automatic suppression is unchanged.

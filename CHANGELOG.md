@@ -49,6 +49,38 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0182] - 2026-12-16
+
+### Public API and behavior
+
+- **Added:** Shape and Sketch rectangular patterns support independent
+  distance modes per axis. Each axis uses count-spacing, count-extent,
+  count-spacing-list or spacing-extent, optionally including the end
+  station. Existing scalar spacing broadcast remains compatible.
+
+  ```python
+  from cbpf import Box
+
+  model = Box(5, 5, 5).rectangular_pattern(
+      count=(5, None),
+      spacing=(None, 30),
+      spacing_list=([10, 20, 30], None),
+      extent=(None, 80),
+      copy_at_end=(False, True),
+  )
+  ```
+
+- **Changed:** Applied feature omission and explicit Sketch circle
+  suppression support independent two-axis modes. Solid omission retains
+  logical slots through parameter edits; Sketch construction status stays
+  with surviving curve identities, not retired and recreated curves.
+
+### Known limitations
+
+- Existing initial product limit and automatic suppression restrictions
+  remain. No occurrence distance, extrusion extent, runtime or MAIN
+  expansion.
+
 ## [Step 0181] - 2026-12-16
 
 ### Public API and behavior

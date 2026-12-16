@@ -21,7 +21,6 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             # Keep zero legal without masking negative or fractional counts.
             count = f"if({count}, {count}, 1)"
         params: dict[str, object] = {
-            "count2": native_scalar(pattern.count2, ""),
             "dir": list(pattern.direction),
             "alignment": native_alignment(pattern.alignment),
             "alignment2": native_alignment(pattern.alignment2),
@@ -44,22 +43,48 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
         )
         if pattern.direction2 is not None:
             params["dir2"] = list(pattern.direction2)
-        if pattern.spacing2 is not None:
-            params["spacing2"] = native_scalar(pattern.spacing2)
+        count2 = (
+            native_scalar(pattern.count2, "") if pattern.count2 is not None else None
+        )
+        if (
+            pattern.spacing2 is None
+            and pattern.extent2 is None
+            and pattern.spacing_list2 is None
+            and not pattern.copy_at_end2
+        ):
+            assert count2 is not None
+            params["count2"] = count2
+        else:
+            params.update(
+                rectangular_row_fields(
+                    count2,
+                    native_scalar(pattern.spacing2)
+                    if pattern.spacing2 is not None
+                    else None,
+                    native_scalar(pattern.extent2)
+                    if pattern.extent2 is not None
+                    else None,
+                    spacing_list=(
+                        tuple(native_scalar(gap) for gap in pattern.spacing_list2)
+                        if pattern.spacing_list2 is not None
+                        else None
+                    ),
+                    copy_at_end=pattern.copy_at_end2,
+                    sketch=True,
+                    axis=2,
+                )
+            )
         stations, pitch = pattern.initial_row
+        stations2, pitch2 = pattern.initial_row2
         shape = pattern.initial_shape
         grid = GridBinding(
             shape,
             pattern.direction,
             pattern.direction2,
-            (
-                pitch,
-                (pitch or 0)
-                if pattern.spacing2 is None
-                else scalar_value(pattern.spacing2),
-            ),
+            (pitch, pitch2),
             pattern.suppress,
             offsets=tuple(sorted(stations)) if pitch is None else None,
+            offsets2=tuple(sorted(stations2)) if pitch2 is None else None,
         )
         return SketchPatternCommand(
             "sketch.pattern.rectangular",
