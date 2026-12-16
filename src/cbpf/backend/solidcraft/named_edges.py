@@ -354,6 +354,7 @@ def _material_contour(
     if (
         not isinstance(geometry, ExtrudeIR)
         or geometry.through_all
+        or geometry.has_extended_extent
         or geometry.profiles is not None
         or source.position != (0, 0, 0)
         or position != (0, 0, 0)

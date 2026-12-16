@@ -49,6 +49,53 @@ and API of the step in which they appear.
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
 
+## [Step 0183] - 2026-12-16
+
+### Public API and behavior
+
+- **Added:** `Shape2D.extrude()` and `Sketch.extrude()` accept
+  independently editable signed interval endpoints. Existing scalar,
+  symmetric and literal interval calls remain valid. A zero-initial
+  parameter remains editable.
+
+  ```python
+  from cbpf import Circle2D, Parameter, Sketch
+
+  back_mm = Parameter("back_mm", 4)
+  front_mm = Parameter("front_mm", 10)
+  with Sketch("Profile") as sketch:
+      Circle2D(d=10)
+  model = sketch.extrude((-back_mm, front_mm))
+  ```
+
+- **Added:** `Sketch.extrude()` accepts an open side (`None` in the
+  interval) on an exact support cut. The existing `through_all=True`
+  spelling is unchanged. For plane-dependent limits, use
+  `ToObject(plane, offset=0)` as either interval endpoint. The
+  `start_offset` and `from_object` keywords control the start of
+  a finite extrusion. `to_next=True` selects the next body in one
+  direction for a new solid or explicit receiver cut.
+
+  ```python
+  from cbpf import Circle2D, Parameter, Plane, Sketch, ToObject
+
+  height_mm = Parameter("height_mm", 20)
+  upper = Plane.XY.move(z=height_mm)
+  with Sketch("Profile") as sketch:
+      Circle2D(d=10)
+  model = sketch.extrude((0, ToObject(upper, offset=2)))
+  ```
+
+  No migration of existing model source is required.
+
+### Known limitations
+
+- Reference starts and ends use supported parallel reusable planes;
+  arbitrary body-face end selection and occurrence references are not
+  included. Open ends remain exact support cuts, and To Next does not
+  implicitly join material. New modes do not extend taper, independent
+  lettering, sheet-specific or fixed-participant cut eligibility.
+
 ## [Step 0182] - 2026-12-16
 
 ### Public API and behavior
