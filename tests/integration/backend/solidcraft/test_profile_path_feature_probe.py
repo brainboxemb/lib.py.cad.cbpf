@@ -343,3 +343,103 @@ def test_pipe_invalid_wall_atomic(wall, native_case, native_session, native_quer
         assert after["params"] == before["params"]
         assert backend.measure() == ()
         _check_path(backend, query, guide, line, 20)
+
+
+@pytest.mark.parametrize("kind", ["sweep", "pipe", "hollow_pipe"])
+def test_quarter_arc_path_replay(kind, native_case, native_session, native_query):
+    """Given: A quarter-circle path of radius 30 and an editable round section.
+    When: Sweep or pipe the exact original arc and edit its section size.
+    Then: The curved solid retains its analytic volume, bore and path identity.
+    """
+    output, command = native_case(f"quarter_arc_{kind}")
+    design = output / "model.sc"
+    query = native_query
+    radius = 30
+    midpoint = (radius - radius / math.sqrt(2), -radius / math.sqrt(2))
+
+    def check(backend, size, wall):
+        definition = _definition(backend, query, result)
+        assert definition["path_sketch"] == guide
+        assert definition["path"] == [arc]
+        row = query(backend, "sketch.inspect", {"sketch": guide})
+        (curve,) = row["curves"]
+        assert curve["id"] == arc
+        assert curve["radius"] == pytest.approx(radius)
+        outer = size if kind == "sweep" else size / 2
+        inner = outer - wall if kind == "hollow_pipe" else 0
+        volume = math.pi * (outer**2 - inner**2) * math.pi * radius / 2
+        _body(backend, volume, (-outer, -outer, 0), (radius, outer, radius + outer))
+        classes = query(
+            backend,
+            "inspect.classify_points",
+            {"body": "Result", "points": [[midpoint[0], 0, -midpoint[1]]]},
+        )["results"]
+        assert classes[0]["class"] == (
+            "outside" if kind == "hollow_pipe" else "inside"
+        )
+        if kind == "sweep":
+            assert definition["sketch"] == profile
+            section = query(backend, "sketch.inspect", {"sketch": profile})
+            assert section["curves"][0]["id"] == circle
+
+    with native_session(output, command, role="build") as backend:
+        size = 2 if kind == "sweep" else 4
+        _parameter(backend, query, "size_mm", size)
+        options = {}
+        if kind == "sweep":
+            profile = _sketch(backend, query, "XY", "Section")
+            (circle,) = query(
+                backend, "sketch.circle.center", {"center": [0, 0], "radius": 2}
+            )["curves"]
+            query(
+                backend,
+                "sketch.constraint.fix",
+                {"entities": [f"{circle}.center"], "fixed": True},
+            )
+            _dimension(backend, query, [circle], "radius", "size_mm")
+            query(backend, "sketch.finish", {})
+            options["sketch"] = profile
+        else:
+            options["diameter"] = "size_mm"
+            if kind == "hollow_pipe":
+                _parameter(backend, query, "wall_mm", 0.5)
+                options["wall"] = "wall_mm"
+        guide = _sketch(backend, query, "XZ", "Guide")
+        (arc,) = query(
+            backend,
+            "sketch.arc.three_point",
+            {
+                "start": [0, 0],
+                "through": list(midpoint),
+                "end": [radius, -radius],
+                "connect": False,
+            },
+        )["curves"]
+        query(backend, "sketch.finish", {})
+        result = query(
+            backend,
+            "solid.sweep" if kind == "sweep" else "solid.pipe",
+            {
+                "path_sketch": guide,
+                "path": [arc],
+                "operation": "new",
+                "name": "Result",
+                "body_name": "Result",
+                **options,
+            },
+        )["feature"]
+        check(backend, size, 0.5)
+        backend.save(design)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(design)})
+        check(backend, size, 0.5)
+        changed = 3 if kind == "sweep" else 6
+        _edit(backend, query, "size_mm", changed)
+        check(backend, changed, 0.5)
+        if kind == "hollow_pipe":
+            _edit(backend, query, "wall_mm", 1)
+        wall = 1 if kind == "hollow_pipe" else 0.5
+        check(backend, changed, wall)
+        backend.save(design)
+        query(backend, "doc.open", {"path": str(design)})
+        check(backend, changed, wall)
