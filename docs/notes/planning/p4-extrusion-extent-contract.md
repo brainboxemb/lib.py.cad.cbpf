@@ -249,8 +249,8 @@ the actual representation cannot carry the existing selected dependency.
 | (-back_mm, 0) and (0, front_mm) | Fixed zero omittable; parameter-driven zero remains authored |
 | Mixed Depth.THROUGH_ALL tuple | Both orientations; same exact cut receiver, unbounded side cannot be standalone or joined |
 | Both unbounded sides | Same receiver cut; exact unaffected witness; no dynamic participant admission |
-| Named plane reference and start offset | Select only after #1117 results and exact reference binding review |
-| To Next | Prefer standalone new-body candidate first; no automatic join admission |
+| Named plane reference and start offset | All measured named/ID references passed; reuse existing plane binding; qualify public authoring and negative/symmetric start cases as selected |
+| To Next | Direct standalone and fixed-target cut witnesses passed; no automatic join admission |
 
 ### Concrete plane-reference contract for review
 
@@ -287,9 +287,7 @@ ConstructionPlaneIR within its active owner, returns the exact feature
 ID and preserves its authored scalar expressions. Reuse it for the
 end/start reference during extrusion execution; no duplicate plane
 cache. The pinned PlaneParam schema accepts a construction feature ID,
-so bind {"plane": observed_id} rather than a display name. The expanded
-research at 7bb30365 checks exact feature-ID addressing as well as names;
-results remain pending. A reference plane that is used by both start
+so bind {"plane": observed_id} rather than a display name. The expanded research at 2b182138 passed all 16 cases in run 49777037323, including exact feature-ID addressing on both end sides and From Object, both through-all fields and fixed-target To Next cuts. The initial expanded attempt at 7bb30365 failed formatting only; assertions were preserved. A reference plane that is used by both start
 and end or another sketch must keep the same existing cache key.
 
 The current ShapeTranslator plans independent solid roots in declaration
@@ -300,5 +298,72 @@ where the saved result and exact participating bodies are verified.
 An automatic Join that can consume an unplanned nearby body is outside
 the initial scalar result contract. Do not simulate To Next by measuring
 an initial distance and storing it as a constant.
+
+### S183 recommended bounded implementation scope
+
+The direct reference and fixed-target cases are now sufficient to
+prepare a coherent extrusion extent package rather than a sequence of
+one-field milestones. Subject to review of the public syntax, implement
+the following together:
+
+- Finite symbolic signed intervals for Shape2D and Sketch, including
+  zero-initial authored opposite lengths and retained expression units.
+- Mixed and both-side through-all using the existing exact support cut
+  contract. Validate unbounded tool usage in BooleanIR, not solely the
+  backend planner. Preserve the legacy through_all=True behavior.
+- To Object on existing reusable construction planes with independent
+  side offsets, using the existing owner-local observed plane IDs.
+- Ordinary start offset and From Object on the same supported plane
+  family. Keep symmetric clearance separate: it may create two bodies.
+- To Next as one-sided standalone creation or exact bound cut, with
+  an explicit declaration-order and recomputation contract. No implicit
+  consumption of a nearest lid by Join.
+
+At the current checkpoint, exact body-face To Object/From Object
+selection and dynamic nearest-body replacement are in the next
+isolated research revision cc99b6e1. Do not promise those cases before
+reading their results and reviewing the exact observed-reference binding.
+No new construction-datum system, general multi-body extrusion, separate
+parameter registry or engine upgrade.
+
+### Extent ownership and lowering decisions
+
+Maintain the old signed tuple representation and legacy fields. New
+reference values need only carry the source plane and offset. A finite
+distance tuple retains each authored expression; a reference extent
+must never be normalized to an evaluated initial length.
+
+For a tuple with positive and negative sides, prefer the existing
+positive primary direction and encode the opposite side using distance2,
+through_all2 or to2. If the opposite side is a fixed zero, preserve
+existing one-sided wire behavior. For a symbolic zero, preserve the
+expression and side even when it initially contributes no geometry.
+Use explicit mode fields rather than a magic numeric infinity.
+
+Separate the authored side lengths from actual finite sketch-relative
+bounds. Existing authored_interval()/bounds() consumers (cardinal
+datums, named edges, sheet full-depth tests) require the latter.
+When ordinary start_offset is a supported finite expression, account
+for it in the actual finite interval rather than silently reuse the
+old origin. The command lowering must retain the original distance
+and start_offset fields independently. For a genuinely reference-
+dependent end or start, do not claim a finite authored scalar bound
+or allow it to pass an existing finite-only consumer merely because
+its initial geometry can be measured.
+
+BooleanIR currently enforces exact source and receiver identity only
+for right.through_all. Extend that semantic check to every unbounded
+side. Standalone realization, name assignment and joint-cut eligibility
+must use the same classification. Keep exact finite-only checks for
+lettering, taper, named-edge and sheet-specific cases until each new
+combination has evidence. Reference-based standalone extrusion must
+retain its source dependency without introducing an implicit material
+participant.
+
+Use the existing plan_sketch_feature and receiver-bound
+_emit_face_extrusion route. Bind construction references through
+ExecutionContext.plane_reference before executing the extrusion; use
+the observed feature ID returned by that owner. The new reference
+fields remain neutral until this binding step.
 
 No product code or numbered step allocation is authorized by this design.
