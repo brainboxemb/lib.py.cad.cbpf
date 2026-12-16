@@ -59,7 +59,13 @@ class Hole:
             direction: Optional drilling direction; otherwise resolve at execution.
         """
         _initialize(
-            self, round_dimension(r, d), depth, through_all, direction, None, tip_angle_deg
+            self,
+            round_dimension(r, d),
+            depth,
+            through_all,
+            direction,
+            None,
+            tip_angle_deg,
         )
 
     def at(self, x: Scalar, y: Scalar, z: Scalar) -> PlacedHole:
