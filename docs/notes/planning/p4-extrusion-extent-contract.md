@@ -49,7 +49,7 @@ unsupported combinations explicitly.
 
 The detailed command mapping, source-owner analysis, test matrix and
 retained failed attempts follow below. The latest complete direct result
-is **40/40** at 202c04ad, [run 49780613140](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49780613140).
+is **50/50** at 3f8dfd85, [run 49782702350](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49782702350). The preceding 40/40 run 49780613140 established exact reference joins.
 The preceding 39/40 run 49779976265 falsified the predicted implicit
 face join. The revised exact-participant test passed its complete
 geometry, identity, edit and reopen checks. These are direct research
@@ -530,12 +530,44 @@ reference values need only carry the source plane and offset. A finite
 distance tuple retains each authored expression; a reference extent
 must never be normalized to an evaluated initial length.
 
-For a tuple with positive and negative sides, prefer the existing
-positive primary direction and encode the opposite side using distance2,
-through_all2 or to2. If the opposite side is a fixed zero, preserve
-existing one-sided wire behavior. For a symbolic zero, preserve the
-expression and side even when it initially contributes no geometry.
-Use explicit mode fields rather than a magic numeric infinity.
+For two finite tuple entries, retain the established positive-primary
+convention for nonzero bounds and preserve the literal one-sided wire
+behavior. A symbolic zero must remain an authored expression. For one
+unbounded side and one finite side, always lower the unbounded side as
+the primary through_all field in its explicit direction and the finite
+side as distance2 (omitting only a genuinely fixed zero). Do not use a
+secondary through_all2 field with a finite primary that could become
+zero. For two unbounded sides use both explicit mode fields. Use no
+magic numeric infinity.
+
+This decision follows the ten additional measured witnesses in #1117,
+revision 3f8dfd85, run 49782702350 (50/50). Both initially zero primary
+finite orientations and subsequent independent edits/reopen passed.
+Finite signed distance edits crossing zero produced the span between
+the actual endpoints, including two endpoints on the same side of the
+sketch. This is measured solid behavior, not a guarantee of preserved
+face roles or every finite-datum consumer through a topology change.
+Primary To Object with a finite secondary (zero/nonzero initially) passed
+in both directions with independent edits. This does not establish
+reference sign crossings or coincident termination.
+
+The secondary Through All counterexample is decisive: asymmetric Stock
+z=-20..20 and sketch z=10, finite primary initially 0, explicit negative
+direction. The second through-all cuts 30 mm toward negative Z, not the
+10 mm positive-side reach. At primary magnitude 5 it cuts the expected
+positive reach plus the negative finite depth (15 mm); restoring zero
+returns to the negative reach. Both zero-primary orientations were
+measured. Pinned eval.rs:21864–21897 selects the second reach by first<0,
+which cannot distinguish directions at zero. Retain the witness rather
+than claim that through_all2 is universally safe. The primary unbounded
+mapping avoids the observed failure without a new architecture. Add a
+public zero-initial and zero-after-edit regression for each direction.
+
+Pinned ExtrudeParams also exposes to_body_apart: true is the current
+default for a new To Object Join; false is legacy behavior. Consider
+explicit true for an exact single-target To Object Join and verify it
+with the real command. Never send that option to unrelated modes or
+assume To Next has the same participant contract.
 
 Separate the authored side lengths from actual finite sketch-relative
 bounds. Existing authored_interval()/bounds() consumers (cardinal
