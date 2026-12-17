@@ -143,3 +143,19 @@ unknown OperationIR and confirms that ShapeIR accepts the common
 contract, not a concrete union. Unsupported adapter lowering and
 geometric orientation remain fail-closed. The existing analytic
 primitive and attached datum behavior is not replaced.
+
+Focused run 50025086747: seven of eight CAD cases passed, including
+the original four annulus selectors, rigid transformed ring replay,
+named Extrude after applied pattern and the complete Standard Star
+Knob dimension replay. Luxury nominal construction, all four literal
+reference rebuilds and nominal reopen succeeded, but a saved edit
+reported the prior `grip_top_fillet` missing reference
+`F2:side:a1|F2:side:l4#[F4:side:c1]#2`. Do not claim that lower
+semantic selection repairs this interrupted upper perimeter.
+The revised witness independently rebuilds both lower selection
+routes at each size and runs an original coordinate-picked saved
+replay as a control. Only the matching prior-feature missing-reference
+diagnostic is accepted as an explicit capability boundary; an error
+in either lower modifier remains a failure. Standard additionally
+replays the S184 conical point from explicit flat 180 to 118 degrees
+and checks its independent volume delta.

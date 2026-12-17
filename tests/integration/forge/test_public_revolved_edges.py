@@ -198,19 +198,21 @@ def test_extruded_named_edge_after_pattern(native_case, native_session, native_q
 @pytest.mark.verifies("VER-REVOLVE-STAR-KNOB-LOWER", id="TEST-REVOLVE-STAR-KNOB-LOWER")
 def test_star_knob_lower_edges(luxury, native_case, native_session, native_query):
     """Given: The catalog Star Knob with six reliefs and both finish variants.
-    When: Replace only the lower edge picks, save and edit three dimensions.
-    Then: Compare each state to independently rebuilt coordinate-picked geometry.
+    When: Replace lower picks, rebuild references and replay saved dimensions.
+    Then: Verify lower geometry and isolate any unchanged upstream grip failure.
     """
     variant = "luxury" if luxury else "standard"
     output, command = native_case(f"star_knob_named_{variant}")
     path = output / "model.sc"
     query = native_query
     states = (
-        (None, None, (28, 35, 10)),
-        ("stem_diameter_mm", 30, (30, 35, 10)),
-        ("overall_height_mm", 37, (30, 37, 10)),
-        ("bore_diameter_mm", 12, (30, 37, 12)),
+        (None, None, (28, 35, 10, 180)),
+        ("stem_diameter_mm", 30, (30, 35, 10, 180)),
+        ("overall_height_mm", 37, (30, 37, 10, 180)),
+        ("bore_diameter_mm", 12, (30, 37, 12, 180)),
     )
+    if not luxury:
+        states += (("drill_tip_deg", 118, (30, 37, 12, 118)),)
 
     def check(backend, values, expected):
         (body,) = backend.measure()
@@ -243,6 +245,44 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
             backend.execute(ModelIR((_star_knob(values, luxury, False).to_ir(),)))
             (body,) = backend.measure()
             references.append(body)
+        if luxury:
+            # Even a failed saved grip replay must not hide a lower-edge
+            # selection regression at any of the independently rebuilt sizes.
+            with native_session(ref_output, ref_command, role="build") as backend:
+                backend.execute(ModelIR((_star_knob(values, True, True).to_ir(),)))
+                check(backend, values, references[-1])
+    if not luxury:
+        radius = states[-1][2][2] / 2
+        cone = math.pi * radius**3 / (3 * math.tan(math.radians(59)))
+        assert references[-2].volume_mm3 - references[-1].volume_mm3 == pytest.approx(
+            cone, abs=1e-4
+        )
+
+    # Reproduce saved-edit behavior with the original coordinate-picked
+    # lower modifiers. This separates the pre-existing grip feature from
+    # the new semantic lower boundaries; no failed document is saved.
+    failed_edit = None
+    if luxury:
+        ref_output, ref_command = native_case("star_knob_luxury_saved_reference")
+        ref_path = ref_output / "model.sc"
+        with native_session(ref_output, ref_command, role="build") as backend:
+            original = _star_knob(states[0][2], True, False, parameterized=True)
+            backend.execute(ModelIR((original.to_ir(),)))
+            backend.save(ref_path)
+        with native_session(ref_output, ref_command, role="verify") as backend:
+            query(backend, "doc.open", {"path": str(ref_path)})
+            for index, (key, value, values) in enumerate(states[1:], 1):
+                edit = query(
+                    backend, "parameters.change", {"name": key, "expression": value}
+                )
+                if edit["errors"]:
+                    assert [error["feature"] for error in edit["errors"]] == [
+                        "grip_top_fillet"
+                    ]
+                    assert "no longer exists" in edit["errors"][0]["error"]
+                    failed_edit = key
+                    break
+                check(backend, values, references[index])
 
     with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((_star_knob(states[0][2], luxury, True).to_ir(),)))
@@ -255,6 +295,12 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
                 edit = query(
                     backend, "parameters.change", {"name": key, "expression": value}
                 )
+                if key == failed_edit:
+                    assert [error["feature"] for error in edit["errors"]] == [
+                        "grip_top_fillet"
+                    ]
+                    assert "no longer exists" in edit["errors"][0]["error"]
+                    break
                 assert edit["errors"] == []
             assert check(backend, values, references[index]) == names
             backend.save(path)
@@ -262,13 +308,16 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
             assert check(backend, values, references[index]) == names
 
 
-def _star_knob(values, luxury, semantic):
-    """Reproduce catalog d032c3fa geometry; change only lower edge selection."""
-    stem_d, height, bore_d = values
-    if semantic:
+def _star_knob(values, luxury, semantic, *, parameterized=None):
+    """Reproduce catalog d032c3fa geometry; change only the tested inputs."""
+    stem_d, height, bore_d, tip = values
+    if parameterized is None:
+        parameterized = semantic
+    if parameterized:
         stem_d = Parameter("stem_diameter_mm", stem_d)
         height = Parameter("overall_height_mm", height)
         bore_d = Parameter("bore_diameter_mm", bore_d)
+        tip = Parameter("drill_tip_deg", tip)
     head_r = 27
     stem_r = stem_d / 2
     radius = 130
@@ -317,4 +366,4 @@ def _star_knob(values, luxury, semantic):
     bottom_edge = Edges.between("bottom", "stem") if semantic else [(num(stem_r), 0, 0)]
     knob = knob.fillet(2, edges=shoulder_edge)
     knob = knob.chamfer(1, edges=bottom_edge)
-    return knob + Hole(d=bore_d, depth=20).at(0, 0, 0)
+    return knob + Hole(d=bore_d, depth=20, tip_angle_deg=tip).at(0, 0, 0)

@@ -75,6 +75,7 @@ verifications:
   - id: VER-REVOLVE-STAR-KNOB-LOWER
     verifies: [SPEC-REVOLVE-NAMED-RINGS, BKS-SC-REVOLVE-NAMED-RINGS]
     owner: integration.forge
-    method: Reproduce the pinned catalog Star Knob standard and luxury geometry, replace only the lower shoulder and bottom picks, edit three saved dimensions and compare to independently rebuilt coordinate-picked references.
+    method: Reproduce both pinned Star Knob variants, compare independently rebuilt coordinate-picked and named lower geometry, and replay saved dimensions including the S184 drill point on Standard. Compare Luxury saved-edit behavior against the original coordinate-picked parameterized model.
     criteria:
-      - One closed body with matching volume and bounds; exact outer chamfer and inner bore rings retain their identity and independently calculated radii after each saved edit.
+      - Standard retains matching closed-body volume, bounds, outer chamfer and inner bore rings through all edits and reopening; the conical point removes the independently calculated additional volume.
+      - Luxury has matching lower geometry at every independently rebuilt state and every successful saved edit. Any failed replay must independently reproduce the same pre-existing grip_top_fillet missing-reference error in the original coordinate-picked model; failed documents are not saved and no lower feature failure is accepted.
