@@ -31,7 +31,7 @@ from cbpf.ir.profile_selection import (
 )
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR, add_scalar
-from cbpf.ir.shape import Face, Reference, ShapeIR
+from cbpf.ir.shape import Face, Reference
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
 from cbpf.ir.sketch import SketchEntityIR, SketchIR
 from cbpf.ir.sketch_pattern import (
@@ -622,15 +622,12 @@ class OpenSketchChain:
             dimension_value(bend_radius),
             dimension_value(k_factor),
         )
-        result = Shape(
-            ShapeIR(
-                SheetContourFlangeIR(
-                    sketch, rule, dimension_value(distance), flip, reverse
-                )
-            )
+        return create_solid(
+            SheetContourFlangeIR(
+                sketch, rule, dimension_value(distance), flip, reverse
+            ),
+            self._owner,
         )
-        register(result, self._owner)
-        return result
 
 
 @dataclass(frozen=True, eq=False)

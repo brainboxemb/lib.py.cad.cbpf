@@ -627,7 +627,6 @@ def test_layer_dependencies() -> None:
         },
         "frontend/operations/__init__.py": {"cbpf.frontend.operations.application"},
         "frontend/operations/creation.py": {
-            "cbpf.frontend.authoring",
             "cbpf.frontend.bodies.shape",
             "cbpf.ir.operations.history",
             "cbpf.ir.shape",

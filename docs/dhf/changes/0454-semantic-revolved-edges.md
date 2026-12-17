@@ -264,3 +264,14 @@ identity and ownership, and existing full qualification. Move internal
 modules only after updating their callers, source policy and API exports.
 Further findings in the inventory are not accepted or deferred by this
 slice.
+
+The product implementation groups loft.py, extrusion.py and the
+application contract under frontend/operations. Both extrusion
+facades call the same constructor; Loft, Revolve, sheet base and
+contour flange reuse create_solid. It delegates to the existing
+atomic material commit rather than retaining a second registration
+transaction. The new four-family regression injects a registration
+failure and checks exact roots, participants and original producer
+operands on retry. Internal module paths change; the documented
+cbpf public API and IR serialization are retained. The source
+inventory is still partial at method-level review.

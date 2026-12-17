@@ -1035,6 +1035,55 @@ module dependency checks alone cannot close it. Do not equate fewer
 type checks with correct responsibility ownership: explicit geometry
 dispatch remains valid where the command or datum genuinely differs.
 
+### 7.2 Frontend solid creation and operation ownership
+
+Extrusion construction previously existed in both Sketch and Shape2D.
+The frontend extent module converted inputs, but neither caller used a
+common operation constructor. Loft and the material application
+protocol also occupied unrelated root-level modules.
+
+The candidate groups these owners under frontend/operations/.
+The prepared OperationIR remains the operation object; there is no
+second mutable frontend operation graph. Public Sketch.extrude(),
+Shape2D.extrude(), Sketch.revolve() and Loft() retain their signatures.
+Sketch sheet creation and contour flange also use the existing material
+commit path. The operation-specific code resolves authored inputs;
+creation.py wraps the original operation in ShapeIR and delegates to
+the already existing atomic material application commit. That commit
+owns root consumption, exact owner identity and feature capture.
+A new frontend factory does not bypass this transaction.
+
+```mermaid
+sequenceDiagram
+    participant F as Public Sketch or Shape2D
+    participant E as operations.extrusion
+    participant O as ExtrudeIR
+    participant C as operations.creation
+    participant A as existing material commit
+    F->>F: Check exact authored owner and public selection
+    F->>E: Prepared source and normalized extent
+    E->>O: Construct and validate operation
+    E->>C: Original operation and participant
+    C->>A: ShapeIR and exact consumed roots
+    A->>A: Prepare capture and register atomically
+    A-->>F: Shape with original producer
+```
+
+| Module | Responsibility |
+| --- | --- |
+| operations/application.py | Existing Operand protocol and prepared Application contract |
+| operations/creation.py | Adapt a prepared operation to the existing material commit |
+| operations/extrusion.py | Shared creation of ExtrudeIR and public extent/reference conversion |
+| operations/loft.py | Existing public Loft factory and exact ordered section validation |
+
+The root exports retain Loft and ToObject. The existing
+cbpf.frontend.operations imports retain the original protocol and
+application identities through the package initializer. The new
+source inventory in the [R6 review](../../notes/planning/s185-source-ownership-inventory.md)
+records the baseline tree and explicitly distinguishes inspected
+modules from path-only inventory. Remaining reference organization,
+placement, sketch, component and backend work is open.
+
 ## 8. Source organization improvement program
 
 The current architecture separates the major layers, but physical module

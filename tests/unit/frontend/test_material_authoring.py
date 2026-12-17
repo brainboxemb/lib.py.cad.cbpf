@@ -5,7 +5,20 @@ from functools import partial
 import pytest
 
 import cbpf.frontend.bodies.shape as authoring
-from cbpf import Box, ForgeError, Keep, Parameter, Plane, cut, feature
+import cbpf.frontend.operations.creation as creation
+from cbpf import (
+    Axis,
+    Box,
+    Circle2D,
+    ForgeError,
+    Keep,
+    Loft,
+    Parameter,
+    Plane,
+    Sketch,
+    cut,
+    feature,
+)
 from cbpf.frontend.authoring import collect_component, collect_roots, register
 from cbpf.ir.operations.history import MaterialUse, RestrictedMaterial
 from cbpf.ir.shape import SplitSideIR
@@ -196,3 +209,63 @@ def test_frontend_consults_shared_continuation_policy(monkeypatch):
         assert caught.value.code == "INVALID_SCALE"
         assert (RestrictedMaterial.SCALED, MaterialUse.MOVE) in calls
         assert tuple(roots.values()) == before
+
+
+@pytest.mark.parametrize("operation", ["profile", "sketch", "revolve", "loft"])
+def test_profile_creation_reuses_atomic_material_commit(operation, monkeypatch):
+    """Given: Completed planar operands and an unrelated current body.
+    When: Solid creation fails during registration and is retried.
+    Then: Use the existing material commit and preserve exact source identity.
+    """
+    with collect_roots() as roots:
+        witness = Box(1, 2, 3)
+        height = Parameter("height_mm", 10)
+        if operation == "profile":
+            first = Circle2D(r=2)
+            action = lambda: first.extrude(height, name="Result")
+            participants = (first,)
+        else:
+            with Sketch("First") as first:
+                Circle2D(r=2).move(x=5)
+            if operation == "loft":
+                with Sketch("Second", offset=height) as second:
+                    Circle2D(r=3).move(x=5)
+                action = lambda: Loft([first, second], name="Result")
+                participants = (first, second)
+            elif operation == "revolve":
+                action = lambda: first.revolve(axis=Axis.Y, name="Result")
+                participants = (first,)
+            else:
+                action = lambda: first.extrude(height, name="Result")
+                participants = (first,)
+        before = tuple(roots.values())
+        sources = tuple(participant.to_ir() for participant in participants)
+        calls = []
+        commit = creation._commit_application
+
+        def observe(steps, *operands):
+            calls.append((steps, operands))
+            return commit(steps, *operands)
+
+        def fail(result, *operands, intent=None):
+            register(result, *operands, intent=intent)
+            raise RuntimeError("registration failed")
+
+        monkeypatch.setattr(creation, "_commit_application", observe)
+        with monkeypatch.context() as patch:
+            patch.setattr(authoring, "register", fail)
+            with pytest.raises(RuntimeError, match="registration failed"):
+                action()
+        assert tuple(roots.values()) == before
+        assert len(calls) == 1
+
+        result = action()
+        assert len(calls) == 2
+        steps, operands = calls[-1]
+        assert tuple(map(id, operands)) == tuple(map(id, participants))
+        assert result.to_ir() is steps[0]
+        producer = result.to_ir().producer
+        assert tuple(map(id, producer.operands().by_role("profile"))) == tuple(
+            map(id, sources)
+        )
+        assert tuple(roots.values()) == (witness, result)
