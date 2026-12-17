@@ -1,0 +1,287 @@
+# S185 — Source ownership inventory
+
+Exact inspected source: `b6a9b811e4464b18ee81b1c7fb37347bd023be1a`. Working annex of Change 0454 and existing R6 audit finding. Scope: the entire product package, 248 Python modules. Every path is inventoried against the immutable Git tree. Only rows marked inspected have been read for their declared classes, entry points and imports in this inventory pass. A listed path is not a reviewed or closed architecture finding.
+
+## First inspected modules
+
+| Source module | Lines | Declared top-level classes | Declared top-level functions |
+| --- | ---: | --- | --- |
+| `frontend/sketch.py` | 693 | `Sketch`, `SketchChain`, `OpenSketchChain`, `SketchPattern`, `SketchProfileSelection` | `active_sketch`, `_pattern_direction`, `_scope_error` |
+| `frontend/primitives2d/shape.py` | 125 | `Shape2D` | — |
+| `frontend/extrusion.py` | 60 | `ToObject` | `reference_plane`, `extrusion_distance`, `_side` |
+| `frontend/loft.py` | 35 | — | `Loft` |
+| `frontend/operations.py` | 28 | `Operand(Protocol)`, `Application` | — |
+
+Class/function extraction is a lexical top-level inventory, not semantic analysis. Imported aliases and nested classes are not declared classes. Method-level review is still required. The exact module list below is the coverage denominator, not a progress claim.
+
+## Responsibility gaps
+
+| ID | Actual owners and defect | Correction / exit evidence |
+| --- | --- | --- |
+| R6.a | frontend/sketch.py and frontend/primitives2d/shape.py both construct ExtrudeIR, wrap ShapeIR and register the result; frontend/extrusion.py handles only input conversion; frontend/loft.py is a root-level creation function. | One solid creation path and common extrusion construction, operation modules in an operation package; preserve each public facade, ownership, argument restrictions and symbolic values. |
+| R6.b | frontend/extrusion.py reference_plane converts construction plane references while plane_intent is already a shared converter. | Keep extrusion-specific diagnostics and reference constraints; use the existing plane conversion rather than introduce a second reference object or new public API. |
+| R6.c | ir/shape.py PrimitiveIR enumerates five concrete classes despite PrimitiveGeometryIR (previous source review). | Review every consumer and use common capability where appropriate; retain concrete engine support checks and geometry-specific calculations. |
+| R6.d | ir/sketch.py validates a concrete operation union and inspects RectangularPatternIR suppression at the owner (previous source review). | Explicit sketch-operation behavior and local source resolution; preserve sketch-local indices and independent profile semantics. |
+| R6.e | ir/component.py validate_owner and owner_dict enumerate operation families (previous source review). | Review owner chronology, roles, placement and serialization; preserve separate definition/occurrence identities and paired partition accounting. |
+| R6.f | Remaining source modules not semantically reviewed in this inventory pass. | Inspect all modules from inventory, record actual responsibilities and source anchors; no broad closure or speculative framework. |
+
+## Source inventory (exact tree)
+
+| Module | Review state | Blob |
+| --- | --- | --- |
+| `__init__.py` | Tree inventory only | `65d6e3e95587` |
+| `__main__.py` | Tree inventory only | `3dcc19e8afdb` |
+| `backend/__init__.py` | Tree inventory only | `79c8220381fb` |
+| `backend/core/__init__.py` | Tree inventory only | `98ffedaae887` |
+| `backend/core/assembly.py` | Tree inventory only | `fa7ef675d771` |
+| `backend/core/contracts.py` | Tree inventory only | `5cb6cf81bee3` |
+| `backend/core/execution.py` | Tree inventory only | `8c249953b308` |
+| `backend/core/mcp_session.py` | Tree inventory only | `007e92dd484f` |
+| `backend/core/references.py` | Tree inventory only | `c3ec517cd9fe` |
+| `backend/core/stub_connector.py` | Tree inventory only | `f18b422092b9` |
+| `backend/core/transport.py` | Tree inventory only | `1bc3172741d6` |
+| `backend/execution.py` | Tree inventory only | `9b9141f81f8e` |
+| `backend/mcp_session.py` | Tree inventory only | `7ece82f708d7` |
+| `backend/mitcad/__init__.py` | Tree inventory only | `7399826e4d6c` |
+| `backend/mitcad/backend.py` | Tree inventory only | `162e9b9ff8e1` |
+| `backend/mitcad/connector.py` | Tree inventory only | `3b1186a8c15e` |
+| `backend/mitcad/plan.py` | Tree inventory only | `613803a6a67d` |
+| `backend/mitcad/session.py` | Tree inventory only | `14be4598e646` |
+| `backend/mitcad/topology.py` | Tree inventory only | `4f13249868ec` |
+| `backend/references.py` | Tree inventory only | `e8caf29cae6f` |
+| `backend/solidcraft/__init__.py` | Tree inventory only | `39fe2841d225` |
+| `backend/solidcraft/assembly_ownership.py` | Tree inventory only | `01499dc45b88` |
+| `backend/solidcraft/backend.py` | Tree inventory only | `60a61d0627bb` |
+| `backend/solidcraft/commands/__init__.py` | Tree inventory only | `7e5c64a89ba4` |
+| `backend/solidcraft/commands/align.py` | Tree inventory only | `abe5abd9e609` |
+| `backend/solidcraft/commands/box.py` | Tree inventory only | `e88d9f7c2349` |
+| `backend/solidcraft/commands/combine.py` | Tree inventory only | `9465557503f1` |
+| `backend/solidcraft/commands/command.py` | Tree inventory only | `c0dec63b567a` |
+| `backend/solidcraft/commands/component.py` | Tree inventory only | `45fbe6e240d9` |
+| `backend/solidcraft/commands/cone.py` | Tree inventory only | `94034465999d` |
+| `backend/solidcraft/commands/construction_plane.py` | Tree inventory only | `d766cd062fc5` |
+| `backend/solidcraft/commands/cylinder.py` | Tree inventory only | `296d0bdb0710` |
+| `backend/solidcraft/commands/draft.py` | Tree inventory only | `7e41313e9e8f` |
+| `backend/solidcraft/commands/edge_modifier.py` | Tree inventory only | `3d696b7212a8` |
+| `backend/solidcraft/commands/extrude.py` | Tree inventory only | `221eb8fc9dbb` |
+| `backend/solidcraft/commands/hole.py` | Tree inventory only | `fa934f9a443b` |
+| `backend/solidcraft/commands/joint.py` | Tree inventory only | `8df0f19aec9f` |
+| `backend/solidcraft/commands/loft.py` | Tree inventory only | `91de9a05e92c` |
+| `backend/solidcraft/commands/mirror.py` | Tree inventory only | `4ee16286774a` |
+| `backend/solidcraft/commands/move.py` | Tree inventory only | `acb96e002170` |
+| `backend/solidcraft/commands/naming.py` | Tree inventory only | `d7fe8d7a655a` |
+| `backend/solidcraft/commands/parameters.py` | Tree inventory only | `9ecf3c213281` |
+| `backend/solidcraft/commands/pattern.py` | Tree inventory only | `41b4ed0a947a` |
+| `backend/solidcraft/commands/plastic.py` | Tree inventory only | `4d3d873afb25` |
+| `backend/solidcraft/commands/revolve.py` | Tree inventory only | `611e3a967f1a` |
+| `backend/solidcraft/commands/rotate.py` | Tree inventory only | `572f8b870bc3` |
+| `backend/solidcraft/commands/scale.py` | Tree inventory only | `e867347e9454` |
+| `backend/solidcraft/commands/sheet_metal.py` | Tree inventory only | `6fd063ca5cec` |
+| `backend/solidcraft/commands/shell.py` | Tree inventory only | `2d2bd70aa588` |
+| `backend/solidcraft/commands/sketch.py` | Tree inventory only | `b2410ceb182b` |
+| `backend/solidcraft/commands/sketch_pattern.py` | Tree inventory only | `1034ea6cc460` |
+| `backend/solidcraft/commands/sphere.py` | Tree inventory only | `14b34a6e461d` |
+| `backend/solidcraft/commands/split.py` | Tree inventory only | `deec75e6045a` |
+| `backend/solidcraft/commands/torus.py` | Tree inventory only | `fb2a92d9556f` |
+| `backend/solidcraft/configuration.py` | Tree inventory only | `103a27b9fd03` |
+| `backend/solidcraft/connector.py` | Tree inventory only | `d9816bcbfa1f` |
+| `backend/solidcraft/drawing.py` | Tree inventory only | `2fd02a1dfe31` |
+| `backend/solidcraft/edges.py` | Tree inventory only | `8210f538982b` |
+| `backend/solidcraft/embedded_connector.py` | Tree inventory only | `9372872afb0c` |
+| `backend/solidcraft/executors/__init__.py` | Tree inventory only | `f774a02cbdb5` |
+| `backend/solidcraft/executors/assembly.py` | Tree inventory only | `56112bffd979` |
+| `backend/solidcraft/executors/context.py` | Tree inventory only | `7179e955bc6c` |
+| `backend/solidcraft/executors/parameters.py` | Tree inventory only | `c0c56de99263` |
+| `backend/solidcraft/executors/sheet_metal.py` | Tree inventory only | `53348fa2b95f` |
+| `backend/solidcraft/executors/sketch.py` | Tree inventory only | `d065538cf75a` |
+| `backend/solidcraft/executors/solid.py` | Tree inventory only | `fba2e297a5d9` |
+| `backend/solidcraft/executors/topology.py` | Tree inventory only | `78b6fedaa452` |
+| `backend/solidcraft/faces.py` | Tree inventory only | `6bfe8ac67906` |
+| `backend/solidcraft/hole_entry.py` | Tree inventory only | `27114c6c5792` |
+| `backend/solidcraft/joints.py` | Tree inventory only | `cb04f3719113` |
+| `backend/solidcraft/named_edges.py` | Tree inventory only | `cc54bb847155` |
+| `backend/solidcraft/pattern_alignment.py` | Tree inventory only | `16fb17a97206` |
+| `backend/solidcraft/pattern_sources.py` | Tree inventory only | `79d6aa27130f` |
+| `backend/solidcraft/presentation.py` | Tree inventory only | `25ce9f7c2794` |
+| `backend/solidcraft/results.py` | Tree inventory only | `d7e2c22f8a98` |
+| `backend/solidcraft/session.py` | Tree inventory only | `4c4cac6e8817` |
+| `backend/solidcraft/shell_faces.py` | Tree inventory only | `d6a4fa007143` |
+| `backend/solidcraft/sketch_dimensions.py` | Tree inventory only | `39e08b0d0440` |
+| `backend/solidcraft/sketch_grid.py` | Tree inventory only | `57c08025153a` |
+| `backend/solidcraft/sketch_projection.py` | Tree inventory only | `7423d2571932` |
+| `backend/solidcraft/stub_connector.py` | Tree inventory only | `47286b8a872c` |
+| `backend/solidcraft/text.py` | Tree inventory only | `0e8cfd74f3fc` |
+| `backend/solidcraft/translators/__init__.py` | Tree inventory only | `a79e43d6cf97` |
+| `backend/solidcraft/translators/booleans.py` | Tree inventory only | `40e6a01a99f5` |
+| `backend/solidcraft/translators/construction_plane.py` | Tree inventory only | `06b482613ad5` |
+| `backend/solidcraft/translators/datum.py` | Tree inventory only | `a036e1305a24` |
+| `backend/solidcraft/translators/extrude.py` | Tree inventory only | `e76148e48377` |
+| `backend/solidcraft/translators/loft.py` | Tree inventory only | `8d9c173bbb7c` |
+| `backend/solidcraft/translators/modifiers.py` | Tree inventory only | `a28e5c03f452` |
+| `backend/solidcraft/translators/parameters.py` | Tree inventory only | `4de3adfe209a` |
+| `backend/solidcraft/translators/patterns.py` | Tree inventory only | `ebfc5561706b` |
+| `backend/solidcraft/translators/plan.py` | Tree inventory only | `da9e2114555a` |
+| `backend/solidcraft/translators/plastic.py` | Tree inventory only | `594802d5a3e2` |
+| `backend/solidcraft/translators/primitives2d/__init__.py` | Tree inventory only | `c8d275b03eba` |
+| `backend/solidcraft/translators/primitives2d/circle.py` | Tree inventory only | `265b6f5fcdcd` |
+| `backend/solidcraft/translators/primitives2d/contour.py` | Tree inventory only | `1343696982d2` |
+| `backend/solidcraft/translators/primitives2d/ellipse.py` | Tree inventory only | `94a357336d8f` |
+| `backend/solidcraft/translators/primitives2d/primitive.py` | Tree inventory only | `3b0583bb03bd` |
+| `backend/solidcraft/translators/primitives2d/rectangle.py` | Tree inventory only | `9928b7c4e39f` |
+| `backend/solidcraft/translators/primitives2d/regular_polygon.py` | Tree inventory only | `9d9d827a5279` |
+| `backend/solidcraft/translators/primitives2d/rounded_rectangle.py` | Tree inventory only | `8c45826447bb` |
+| `backend/solidcraft/translators/primitives2d/slot.py` | Tree inventory only | `834aee376c79` |
+| `backend/solidcraft/translators/primitives2d/text.py` | Tree inventory only | `06145091d5f7` |
+| `backend/solidcraft/translators/primitives3d/__init__.py` | Tree inventory only | `dbaca48415b9` |
+| `backend/solidcraft/translators/primitives3d/box.py` | Tree inventory only | `6d0dec1df4b4` |
+| `backend/solidcraft/translators/primitives3d/cone.py` | Tree inventory only | `ce7418ed9032` |
+| `backend/solidcraft/translators/primitives3d/cylinder.py` | Tree inventory only | `184626e9e0a8` |
+| `backend/solidcraft/translators/primitives3d/primitive.py` | Tree inventory only | `e3a98e8c7700` |
+| `backend/solidcraft/translators/primitives3d/sphere.py` | Tree inventory only | `9a12bef8ee1f` |
+| `backend/solidcraft/translators/primitives3d/torus.py` | Tree inventory only | `528fd9f3cc94` |
+| `backend/solidcraft/translators/revolve.py` | Tree inventory only | `ece8cdfca4df` |
+| `backend/solidcraft/translators/shape.py` | Tree inventory only | `b3f93793a2a0` |
+| `backend/solidcraft/translators/sheet_metal.py` | Tree inventory only | `747b50f6b369` |
+| `backend/solidcraft/translators/sketch.py` | Tree inventory only | `95e4cdca36e9` |
+| `backend/solidcraft/translators/sketch_features.py` | Tree inventory only | `44d1fbf2db07` |
+| `backend/solidcraft/translators/sketch_pattern.py` | Tree inventory only | `4174fc14456b` |
+| `backend/solidcraft/translators/transforms.py` | Tree inventory only | `2819c6c64463` |
+| `backend/stub_connector.py` | Tree inventory only | `f79e954fc233` |
+| `backend/transport.py` | Tree inventory only | `345517a17e46` |
+| `compilation/__init__.py` | Tree inventory only | `1e23fdde5221` |
+| `compilation/compiler.py` | Tree inventory only | `c3e4d087b566` |
+| `compilation/loader.py` | Tree inventory only | `860f2ab3bff1` |
+| `compilation/parser.py` | Tree inventory only | `29fc6ad887b4` |
+| `compilation/preprocessor.py` | Tree inventory only | `7e8755efe908` |
+| `compilation/root_parameter_binding.py` | Tree inventory only | `656f312352c7` |
+| `forge.py` | Tree inventory only | `97b29511cc3e` |
+| `frontend/__init__.py` | Tree inventory only | `78928d811c08` |
+| `frontend/authoring.py` | Tree inventory only | `cf420a069bf6` |
+| `frontend/axis_line.py` | Tree inventory only | `af08a9c1dbb3` |
+| `frontend/bodies/__init__.py` | Tree inventory only | `3f8a419d565e` |
+| `frontend/bodies/shape.py` | Tree inventory only | `41bc64212c0c` |
+| `frontend/components/__init__.py` | Tree inventory only | `289c1109af38` |
+| `frontend/components/component.py` | Tree inventory only | `aa6b1a00db46` |
+| `frontend/components/parameters.py` | Tree inventory only | `4a2f8ddcafb6` |
+| `frontend/components/properties.py` | Tree inventory only | `7ec748f3cb64` |
+| `frontend/configuration.py` | Tree inventory only | `6c5997618c68` |
+| `frontend/construction_plane.py` | Tree inventory only | `ac7dc5337799` |
+| `frontend/coordinates.py` | Tree inventory only | `df63b86b8e95` |
+| `frontend/extrusion.py` | Source read / declarations inventoried | `474b47f38b48` |
+| `frontend/features/__init__.py` | Tree inventory only | `53814b0f1133` |
+| `frontend/features/feature.py` | Tree inventory only | `c33e86f90aff` |
+| `frontend/loft.py` | Source read / declarations inventoried | `83f3dca3dd7b` |
+| `frontend/named_references.py` | Tree inventory only | `2b2af2ffe233` |
+| `frontend/operations.py` | Source read / declarations inventoried | `f44b23e9ceaa` |
+| `frontend/parameters/__init__.py` | Tree inventory only | `45993a2034d0` |
+| `frontend/parameters/cadmath.py` | Tree inventory only | `4848e7d7e015` |
+| `frontend/parameters/compensation.py` | Tree inventory only | `826dd61e6542` |
+| `frontend/parameters/edits.py` | Tree inventory only | `46e42feb8582` |
+| `frontend/parameters/expressions.py` | Tree inventory only | `475606f8bd29` |
+| `frontend/pattern_inputs.py` | Tree inventory only | `3ed72a0a7642` |
+| `frontend/presentation.py` | Tree inventory only | `0c5cc272a755` |
+| `frontend/primitives2d/__init__.py` | Tree inventory only | `7a827ef3de80` |
+| `frontend/primitives2d/circle.py` | Tree inventory only | `3ea38f63c4fd` |
+| `frontend/primitives2d/contour.py` | Tree inventory only | `47001c91847c` |
+| `frontend/primitives2d/ellipse.py` | Tree inventory only | `f2eb0e12d813` |
+| `frontend/primitives2d/path.py` | Tree inventory only | `5cf896102fbc` |
+| `frontend/primitives2d/path_elements.py` | Tree inventory only | `084c9c7ffe1f` |
+| `frontend/primitives2d/polygon.py` | Tree inventory only | `0b199d81555c` |
+| `frontend/primitives2d/rectangle.py` | Tree inventory only | `91c1f01b9e83` |
+| `frontend/primitives2d/regular_polygon.py` | Tree inventory only | `577ab90a58c5` |
+| `frontend/primitives2d/rounded_rectangle.py` | Tree inventory only | `a5ed9c8a522a` |
+| `frontend/primitives2d/shape.py` | Source read / declarations inventoried | `09f03fa4577b` |
+| `frontend/primitives2d/slot.py` | Tree inventory only | `5aa9534cffb6` |
+| `frontend/primitives2d/text.py` | Tree inventory only | `8dcc69dfff7c` |
+| `frontend/primitives3d/__init__.py` | Tree inventory only | `c9e072de07d4` |
+| `frontend/primitives3d/box.py` | Tree inventory only | `cdd953f65e16` |
+| `frontend/primitives3d/cone.py` | Tree inventory only | `ee178a98ab3a` |
+| `frontend/primitives3d/cylinder.py` | Tree inventory only | `12ea32e132d6` |
+| `frontend/primitives3d/hole.py` | Tree inventory only | `7031b3347384` |
+| `frontend/primitives3d/plastic.py` | Tree inventory only | `82d5bc9ec145` |
+| `frontend/primitives3d/sphere.py` | Tree inventory only | `4e480f32c430` |
+| `frontend/primitives3d/tapered_box.py` | Tree inventory only | `2b2fde7858ee` |
+| `frontend/primitives3d/torus.py` | Tree inventory only | `6f5818ba2dec` |
+| `frontend/primitives3d/tube.py` | Tree inventory only | `3e4f8021eea8` |
+| `frontend/provenance.py` | Tree inventory only | `b81b58174081` |
+| `frontend/sketch.py` | Source read / declarations inventoried | `6dc6a392030a` |
+| `frontend/transformations/__init__.py` | Tree inventory only | `e95a6e4f8d45` |
+| `frontend/transformations/rotation.py` | Tree inventory only | `d932267ed23f` |
+| `ir/__init__.py` | Tree inventory only | `f4bbd003dd11` |
+| `ir/assembly_placement.py` | Tree inventory only | `fed793ef3f0e` |
+| `ir/automatic_patterns.py` | Tree inventory only | `d98c088d0ce2` |
+| `ir/component.py` | Tree inventory only | `48c0ecf10c59` |
+| `ir/configuration.py` | Tree inventory only | `888bfd65b2aa` |
+| `ir/construction_plane.py` | Tree inventory only | `ead13d2a4adb` |
+| `ir/coordinates.py` | Tree inventory only | `dc911137c1fa` |
+| `ir/dimensions.py` | Tree inventory only | `b8e505a3cf58` |
+| `ir/drawing.py` | Tree inventory only | `df5b29c35236` |
+| `ir/exploded_view.py` | Tree inventory only | `b995e5b315cf` |
+| `ir/extrude.py` | Tree inventory only | `f34d01f17c4c` |
+| `ir/loft.py` | Tree inventory only | `d7dbaa065ed7` |
+| `ir/model.py` | Tree inventory only | `1597f6bbcf83` |
+| `ir/operations/__init__.py` | Tree inventory only | `c8c306b5c4b1` |
+| `ir/operations/history.py` | Tree inventory only | `60dfa67d7983` |
+| `ir/operations/origin.py` | Tree inventory only | `84c730eb65db` |
+| `ir/operations/profile.py` | Tree inventory only | `dbae1398aad8` |
+| `ir/parameter.py` | Tree inventory only | `e363043a985b` |
+| `ir/parameter_edits.py` | Tree inventory only | `93170d79cb49` |
+| `ir/parameter_units.py` | Tree inventory only | `d22a8d611b66` |
+| `ir/pattern_quantities.py` | Tree inventory only | `4abe65510acd` |
+| `ir/pose.py` | Tree inventory only | `6fb319bf71d6` |
+| `ir/presentation.py` | Tree inventory only | `5b942681ed60` |
+| `ir/primitives2d/__init__.py` | Tree inventory only | `107aa5c2fe25` |
+| `ir/primitives2d/circle.py` | Tree inventory only | `411974d1b7f2` |
+| `ir/primitives2d/contour.py` | Tree inventory only | `6dfc64be0f2d` |
+| `ir/primitives2d/ellipse.py` | Tree inventory only | `02e78fc09f3d` |
+| `ir/primitives2d/open_chain.py` | Tree inventory only | `c9c6f18f4d1a` |
+| `ir/primitives2d/profile.py` | Tree inventory only | `74e9c749192b` |
+| `ir/primitives2d/rectangle.py` | Tree inventory only | `e6a3f01ef0fa` |
+| `ir/primitives2d/regular_polygon.py` | Tree inventory only | `8343d22d8449` |
+| `ir/primitives2d/rounded_rectangle.py` | Tree inventory only | `d5cfcd5ea98c` |
+| `ir/primitives2d/slot.py` | Tree inventory only | `c66a03740f79` |
+| `ir/primitives2d/text.py` | Tree inventory only | `b747a000d1b2` |
+| `ir/primitives3d/__init__.py` | Tree inventory only | `e6e784f72c4b` |
+| `ir/primitives3d/box.py` | Tree inventory only | `dbbf4eb87734` |
+| `ir/primitives3d/cone.py` | Tree inventory only | `18ca250754ba` |
+| `ir/primitives3d/cylinder.py` | Tree inventory only | `5dc66b7deee1` |
+| `ir/primitives3d/hole.py` | Tree inventory only | `3197e5a54692` |
+| `ir/primitives3d/plastic.py` | Tree inventory only | `7e3f925ee3e8` |
+| `ir/primitives3d/primitive.py` | Tree inventory only | `dae1068b583b` |
+| `ir/primitives3d/sphere.py` | Tree inventory only | `7f3a242608f9` |
+| `ir/primitives3d/torus.py` | Tree inventory only | `42f868d64bf1` |
+| `ir/profile_selection.py` | Tree inventory only | `66a878d2b809` |
+| `ir/revolve.py` | Tree inventory only | `4ae26686c017` |
+| `ir/scalar.py` | Tree inventory only | `8a42a1704f3f` |
+| `ir/shape.py` | Tree inventory only | `7d694a5b9977` |
+| `ir/sheet_metal.py` | Tree inventory only | `b46205b3e0c2` |
+| `ir/sketch.py` | Tree inventory only | `4f518248d484` |
+| `ir/sketch_dimensions.py` | Tree inventory only | `09fcd797fa8d` |
+| `ir/sketch_pattern.py` | Tree inventory only | `90d62e8775cf` |
+| `ir/sketch_reference.py` | Tree inventory only | `6137d4f9950b` |
+| `run_log.py` | Tree inventory only | `b94baec5bd80` |
+| `shared/__init__.py` | Tree inventory only | `e47a1ccbe7d0` |
+| `shared/diagnostics.py` | Tree inventory only | `156e91488e81` |
+| `shared/geometry/__init__.py` | Tree inventory only | `39ffebb68ce6` |
+| `shared/geometry/anchor.py` | Tree inventory only | `501311a72eac` |
+| `shared/geometry/anchor_frame.py` | Tree inventory only | `c22f61c1d74f` |
+| `shared/geometry/axis.py` | Tree inventory only | `14087159ff38` |
+| `shared/geometry/contour_reference.py` | Tree inventory only | `d844dfd97a07` |
+| `shared/geometry/direction.py` | Tree inventory only | `f2dd1de5fbfd` |
+| `shared/geometry/edges.py` | Tree inventory only | `04e9da1f53e1` |
+| `shared/geometry/faces.py` | Tree inventory only | `68c2e687a98d` |
+| `shared/geometry/frame.py` | Tree inventory only | `82c2ea55c761` |
+| `shared/geometry/keep.py` | Tree inventory only | `69a5037c55ea` |
+| `shared/geometry/plane.py` | Tree inventory only | `23a709284c0f` |
+| `shared/geometry/rotation.py` | Tree inventory only | `2a15a352e0e2` |
+| `shared/geometry/scale_pivot.py` | Tree inventory only | `813f8acfc1ed` |
+| `shared/geometry/vector.py` | Tree inventory only | `cbc53aa4fb28` |
+| `shared/logging.py` | Tree inventory only | `f6e72e02e1ec` |
+
+## Inspected dependency edges
+
+- `frontend/sketch.py`: `cbpf.frontend.authoring`, `cbpf.frontend.axis_line`, `cbpf.frontend.bodies.shape`, `cbpf.frontend.construction_plane`, `cbpf.frontend.coordinates`, `cbpf.frontend.extrusion`, `cbpf.frontend.parameters`, `cbpf.frontend.pattern_inputs`, `cbpf.frontend.primitives2d.shape`, `cbpf.ir.construction_plane`, `cbpf.ir.extrude`, `cbpf.ir.primitives2d.contour`, `cbpf.ir.primitives2d.open_chain`, `cbpf.ir.primitives2d.profile`, `cbpf.ir.profile_selection`, `cbpf.ir.revolve`, `cbpf.ir.scalar`, `cbpf.ir.shape`, `cbpf.ir.sheet_metal`, `cbpf.ir.sketch`, `cbpf.ir.sketch_pattern`, `cbpf.shared.diagnostics`, `cbpf.shared.geometry.axis`, `cbpf.shared.geometry.direction`, `cbpf.shared.geometry.plane`, `cbpf.shared.geometry.vector`.
+- `frontend/primitives2d/shape.py`: `cbpf.frontend.authoring`, `cbpf.frontend.bodies.shape`, `cbpf.frontend.extrusion`, `cbpf.frontend.parameters`, `cbpf.frontend.sketch`, `cbpf.ir.extrude`, `cbpf.ir.shape`, `cbpf.ir.sketch`, `cbpf.shared.diagnostics`, `cbpf.shared.geometry.direction`.
+- `frontend/extrusion.py`: `cbpf.frontend.construction_plane`, `cbpf.frontend.parameters`, `cbpf.ir.construction_plane`, `cbpf.ir.coordinates`, `cbpf.ir.extrude`, `cbpf.shared.diagnostics`, `cbpf.shared.geometry.plane`.
+- `frontend/loft.py`: `cbpf.frontend.authoring`, `cbpf.frontend.bodies.shape`, `cbpf.frontend.sketch`, `cbpf.ir.loft`, `cbpf.ir.shape`, `cbpf.shared.diagnostics`.
+- `frontend/operations.py`: `cbpf.ir.operations.history`, `cbpf.ir.shape`.

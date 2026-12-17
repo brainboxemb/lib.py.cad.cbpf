@@ -241,3 +241,26 @@ lint; full API evidence validation consequently reported missing
 observations. The import is removed without weakening tests. The
 preceding runs 50113401755 and 50114542474 were superseded, not
 functional failures. The next qualification must cover the new head.
+
+## Source ownership inventory and frontend creation correction
+
+The maintainer identified root-level loft and extrusion modules as
+additional evidence of incomplete architecture reconciliation. The
+[working source inventory](../../notes/planning/s185-source-ownership-inventory.md)
+anchors the complete product-module denominator and distinguishes source
+inspection from path inventory. The existing R6 finding remains open.
+
+The first bounded correction groups the existing frontend operation
+owners and centralizes creation of a Shape from a prepared OperationIR
+and exact authored participants. Both Sketch.extrude and Shape2D.extrude
+must use the same extrusion constructor, preserving their distinct
+public signatures and validation. Loft and Revolve use the same result
+registration path. No new public operation class, redundant IR or
+serialized fields are needed: the existing concrete IR operations are
+the authored operation objects. Keep the public ToObject object and
+symbolic extents; retain exact errors and owner-registration order.
+Tests must verify equal authored extent intent, original operand
+identity and ownership, and existing full qualification. Move internal
+modules only after updating their callers, source policy and API exports.
+Further findings in the inventory are not accepted or deferred by this
+slice.
