@@ -103,15 +103,12 @@ def test_revolved_named_rims(selection, native_case, native_session, native_quer
 
         def at_inner_ring(point):
             if rigid:
-                return (
-                    point[1] == pytest.approx(7, abs=1e-6)
-                    and math.hypot(point[0] - 3, point[2] - 11)
-                    == pytest.approx(bore_r, abs=1e-6)
-                )
-            return (
-                point[0] == pytest.approx(0, abs=1e-6)
-                and math.hypot(point[1], point[2]) == pytest.approx(bore_r, abs=1e-6)
-            )
+                return point[1] == pytest.approx(7, abs=1e-6) and math.hypot(
+                    point[0] - 3, point[2] - 11
+                ) == pytest.approx(bore_r, abs=1e-6)
+            return point[0] == pytest.approx(0, abs=1e-6) and math.hypot(
+                point[1], point[2]
+            ) == pytest.approx(bore_r, abs=1e-6)
 
         edges = query(backend, "model.edges", {"body": "Turned"})["edges"]
         inner = [
@@ -301,9 +298,7 @@ def _star_knob(values, luxury, semantic):
         y = (head_r**2 + 39**2 - 17**2) / (2 * 39)
         x = math.sqrt(head_r**2 - y**2)
         z = num(shoulder + 8)
-        rounded = knob.fillet(
-            2, edges=[(-x, y, z), (x, y, z)], name="grip_side_fillet"
-        )
+        rounded = knob.fillet(2, edges=[(-x, y, z), (x, y, z)], name="grip_side_fillet")
         knob = rounded.circular_pattern(source=rounded, count=6, angle=360, axis=Axis.Z)
         angle = math.radians(60)
         knob = knob.fillet(
@@ -319,9 +314,7 @@ def _star_knob(values, luxury, semantic):
         if semantic
         else [(num(stem_r), 0, num(shoulder))]
     )
-    bottom_edge = (
-        Edges.between("bottom", "stem") if semantic else [(num(stem_r), 0, 0)]
-    )
+    bottom_edge = Edges.between("bottom", "stem") if semantic else [(num(stem_r), 0, 0)]
     knob = knob.fillet(2, edges=shoulder_edge)
     knob = knob.chamfer(1, edges=bottom_edge)
     return knob + Hole(d=bore_d, depth=20).at(0, 0, 0)
