@@ -185,7 +185,9 @@ class OccurrenceIR(OccurrenceOperationIR):
                 "An occurrence must refer to an earlier root in the same owner.",
                 "model_definition",
             )
-        if source in owner.joint_members or _contains_joint(definition_of(self).objects):
+        if source in owner.joint_members or _contains_joint(
+            definition_of(self).objects
+        ):
             raise invalid_joint(
                 "Copying attached occurrences or joint assemblies is deferred."
             )
@@ -600,41 +602,6 @@ def label_of(obj: ComponentIR | OccurrenceIR) -> str | None:
     return obj.occurrence_name if isinstance(obj, ComponentIR) else obj.name
 
 
-@dataclass
-class _OwnerChronology:
-    """Transient local identity and action state for validating one owner."""
-
-    objects: tuple[OwnerObject, ...]
-    identities: set[int]
-    seen: set[int] = field(default_factory=set)
-    labels: set[str] = field(default_factory=set)
-    joint_names: set[str] = field(default_factory=set)
-    joint_members: set[int] = field(default_factory=set)
-    placed: set[int] = field(default_factory=set)
-    patterned: set[int] = field(default_factory=set)
-
-    def register_occurrence(self, obj: ComponentIR | OccurrenceIR) -> None:
-        """Register one exact local occurrence and a unique optional label."""
-        key = id(obj)
-        if key in self.identities:
-            raise ForgeError(
-                "INVALID_OCCURRENCE_SOURCE",
-                "An authored occurrence cannot belong to multiple roots.",
-                "model_definition",
-            )
-        self.identities.add(key)
-        self.seen.add(key)
-        label = label_of(obj)
-        if label is not None:
-            if label in self.labels:
-                raise ForgeError(
-                    "DUPLICATE_OCCURRENCE_NAME",
-                    f"Duplicate sibling occurrence name: {label}.",
-                    "model_definition",
-                )
-            self.labels.add(label)
-
-
 def validate_owner(
     objects: tuple[OwnerObject, ...], used: set[int] | None = None
 ) -> None:
@@ -794,6 +761,41 @@ def material_ownership(
             "model_definition",
         )
     return paths, nodes, set(role_uses)
+
+
+@dataclass
+class _OwnerChronology:
+    """Transient local identity and action state for validating one owner."""
+
+    objects: tuple[OwnerObject, ...]
+    identities: set[int]
+    seen: set[int] = field(default_factory=set)
+    labels: set[str] = field(default_factory=set)
+    joint_names: set[str] = field(default_factory=set)
+    joint_members: set[int] = field(default_factory=set)
+    placed: set[int] = field(default_factory=set)
+    patterned: set[int] = field(default_factory=set)
+
+    def register_occurrence(self, obj: ComponentIR | OccurrenceIR) -> None:
+        """Register one exact local occurrence and a unique optional label."""
+        key = id(obj)
+        if key in self.identities:
+            raise ForgeError(
+                "INVALID_OCCURRENCE_SOURCE",
+                "An authored occurrence cannot belong to multiple roots.",
+                "model_definition",
+            )
+        self.identities.add(key)
+        self.seen.add(key)
+        label = label_of(obj)
+        if label is not None:
+            if label in self.labels:
+                raise ForgeError(
+                    "DUPLICATE_OCCURRENCE_NAME",
+                    f"Duplicate sibling occurrence name: {label}.",
+                    "model_definition",
+                )
+            self.labels.add(label)
 
 
 def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, object]:

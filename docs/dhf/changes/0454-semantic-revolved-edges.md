@@ -368,3 +368,35 @@ pattern and joint regressions, nested ownership and serialization;
 test operation participants and exact local indices, a synthetic
 neutral operation with explicit planner refusal, and existing chronology
 failures. No new public modeling operation is included.
+
+### Candidate source checkpoint
+
+Full read-only qualification 50123163344 at c4b8bb59 passed:
+2,608 unit, 508 source integration, 539 tooling, seven architecture
+and 972 primary CAD cases. The new sketch operation abstraction
+therefore has exact-head evidence at that revision.
+
+The next candidate replaces the concrete PrimitiveIR union with the
+existing PrimitiveGeometryIR contract and delegates attachment
+orientation to BoxIR, CylinderIR and SphereIR. The generic default
+retains the unsupported-attachment diagnostic code but uses
+family-neutral message text. No unregistered primitive is translated
+by SolidCraft. The five new tests cover synthetic neutral placement,
+three unsupported engine contexts and unsupported attachment.
+
+The occurrence correction uses a shared AuthoredOperationIR abstract
+participant contract and existing OperandCollection across solid,
+sketch and occurrence operations. OccurrenceOperationIR owns
+owner-relative validation and serialization; the same original
+OccurrenceIR, OccurrencePatternIR, PlacementIR and JointIR fields
+remain. ComponentIR.operations is derived from its existing objects.
+The chronology state remains transient and recursive owner identity
+and material role accounting are unchanged. The new four tests cover
+ordered actions, joint endpoints, cross-domain operands and explicit
+planner refusal of an unsupported neutral action. Assembly planning
+still has concrete command scheduling semantics; this is not closure
+of the backend planning or reference-ownership findings.
+
+Local Git access was checked again and failed because github.com
+could not be resolved. Ruff and mypy are not installed locally.
+The new source is pending CI qualification.

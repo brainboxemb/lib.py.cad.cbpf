@@ -84,8 +84,11 @@ The [S185 source ownership inventory](planning/s185-source-ownership-inventory.m
 records the exact baseline module list, actual inspected declarations
 and the additional ownership gaps under R6. The earlier full Draft
 run 50115843669 passed at b6a9b811 but does not close these findings.
-The frontend solid creation correction remains candidate pending its
-own evidence. Do not infer completion of the complete module review.
+The frontend solid creation and sketch operation corrections passed
+full Draft runs 50120147704 and 50123163344 respectively. The subsequent
+analytic primitive and occurrence owner corrections remain candidate
+pending exact-head verification. The source declaration inventory is
+complete; method-level responsibility review remains open.
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the

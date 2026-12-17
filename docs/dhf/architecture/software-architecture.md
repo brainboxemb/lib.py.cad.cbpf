@@ -239,6 +239,10 @@ class ShapeIR {
     producer : OperationIR
     operations : OperationCollection
 }
+class AuthoredOperationIR {
+    <<abstract>>
+    operands() OperandCollection
+}
 class OperationIR {
     to_dict()
     lineage()
@@ -251,7 +255,13 @@ class OperationIR {
     allows_join_operand_reference()
     provides_named_feature_faces()
 }
-class PrimitiveGeometryIR
+class PrimitiveGeometryIR {
+    half_extents()
+    local_cardinal_half_extents()
+    orientation_frame()
+    reoriented(frame)
+    anchor_offset(anchor)
+}
 class AuthoredOriginIR {
     origin_coordinates()
 }
@@ -301,7 +311,8 @@ ShapeIR --> "0..1" SplitSideIR : selected output role
 ShapeIR ..> OperationCollection : derived view
 OperationCollection --> "1" ShapeIR : result
 OperationCollection ..> OperationIR : exact original instances
-OperationIR ..> OperandCollection : derived view
+AuthoredOperationIR <|-- OperationIR
+AuthoredOperationIR ..> OperandCollection : derived view
 OperandCollection *-- "0..*" OperandReference
 OperationIR ..> Lineage : returns when applied
 Lineage --> "1" ShapeIR : receiver
@@ -348,9 +359,11 @@ Component and occurrence ownership remains distinct.
 The overview above shows the shared structure. The following two class
 diagrams enumerate the currently implemented solid producers. They
 are separated to keep the diagrams readable; both use the same
-OperationIR base. The concrete primitive union is retained only for
-the existing analytic/attachment capability and backend lowering,
-not for the material result's construction or history.
+OperationIR base. PrimitiveIR is now a compatibility alias for
+PrimitiveGeometryIR. ShapeIR consumes the analytic contract rather
+than enumerating concrete types. The primitives own their attachment
+orientation behavior; SolidCraft retains explicit translator
+registration and rejects unregistered geometry.
 
 ```mermaid
 classDiagram
@@ -971,19 +984,30 @@ eligibility; they do not prove CAD support for additional operations.
 
 The solid domain now exposes original operation objects through one
 receiver-history view. The sketch and assembly domains already have
-different identity models; they must not inherit solid material
-semantics merely to obtain a common method name.
+different identity models. They now share AuthoredOperationIR and its
+OperandCollection contract, but only solid OperationIR has material
+receiver lineage. Sketch-local addresses and occurrence dependencies
+remain different typed operands.
 
 ```mermaid
 classDiagram
+class AuthoredOperationIR {
+    <<abstract>>
+    operands() OperandCollection
+}
+class OperationIR
+class OperandCollection
 class SketchIR {
     entities
     patterns
     projections
     dimensions
+    operations
+    operation_source()
 }
 class SketchOperationIR {
     source : PatternSourceIR
+    operands()
     validate_source()
     allows_copy_as_source()
     to_dict()
@@ -1000,6 +1024,24 @@ class ShapeIR
 class OperationCollection
 class ComponentIR {
     objects
+    operations
+}
+class OccurrenceOperationIR {
+    <<abstract>>
+    operands()
+    validate_in_owner()
+    to_owner_dict()
+}
+class _OwnerChronology {
+    objects
+    identities
+    seen
+    labels
+    joint_names
+    joint_members
+    placed
+    patterned
+    register_occurrence()
 }
 class OccurrenceIR {
     source
@@ -1013,6 +1055,10 @@ class OccurrencePatternIR {
 }
 class PlacementIR
 class JointIR
+AuthoredOperationIR <|-- OperationIR
+AuthoredOperationIR <|-- SketchOperationIR
+AuthoredOperationIR <|-- OccurrenceOperationIR
+AuthoredOperationIR ..> OperandCollection : derived view
 SketchIR --> "0..*" SketchOperationIR : exact ordered operations
 SketchOperationIR --> "1" PatternSourceIR : local source
 SketchOperationIR <|-- RectangularPatternIR
@@ -1021,10 +1067,13 @@ SketchOperationIR <|-- SketchMirrorIR
 ShapeIR ..> OperationCollection : receiver history
 ComponentIR --> "0..*" ShapeIR : owned solid roots
 ComponentIR --> "0..*" ComponentIR : nested definitions
-ComponentIR --> "0..*" OccurrenceIR : linked occurrences
-ComponentIR --> "0..*" OccurrencePatternIR : occurrence repetition
-ComponentIR --> "0..*" PlacementIR : placement intents
-ComponentIR --> "0..*" JointIR : joint intents
+ComponentIR --> "0..*" OccurrenceOperationIR : ordered actions
+OccurrenceOperationIR <|-- OccurrenceIR
+OccurrenceOperationIR <|-- OccurrencePatternIR
+OccurrenceOperationIR <|-- PlacementIR
+OccurrenceOperationIR <|-- JointIR
+OccurrenceOperationIR ..> _OwnerChronology : validates local participants
+ComponentIR ..> _OwnerChronology : transient validation
 OccurrenceIR --> "0..1" ComponentIR : direct source
 OccurrenceIR --> "0..1" OccurrenceIR : linked source
 OccurrencePatternIR ..> OccurrenceIR : may repeat occurrence
@@ -1035,7 +1084,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 | --- | --- | --- |
 | Sketch | Owner-local entity index; exact ordered SketchOperationIR instances; source address resolution and operation-specific source eligibility | Concrete entity union, profile and dimension/projection ownership remain under review. |
 | Shape | Exact immutable result snapshots, OperationIR producer and role-aware operands | Complete frame/placement, result-role and legacy numeric selector review. |
-| Component | Owner-local roots, completed definitions, linked occurrences and placement/joint intents | Inspect owner root type lists and occurrence/placement dependency traversal; preserve definition versus occurrence identity. |
+| Component | Ordered occurrence operations, exact operands and owner-indexed serialization; shared chronology and separate definition identity | Review assembly planning and realization dependencies, reference and relative placement ownership. |
 
 The component material-ownership walk now uses the same declared
 material restriction as the shape history. Its special SplitSideIR
@@ -1057,6 +1106,38 @@ circle-only omitted-grid rule and refuses a subsequent copy of an
 omitted grid. The SolidCraft translator explicitly refuses a neutral
 subtype without a supported command mapping. The existing public API
 and serialized sketch pattern sequence are unchanged.
+
+The occurrence owner no longer contains one validation and serialization
+branch for each operation family. The actions validate their own
+participants against the transient local chronology. Definition
+registration and recursive uniqueness remain owner responsibilities.
+The authored objects retain their original fields and serialized indices;
+unknown neutral actions fail explicitly in assembly planning.
+
+### Object instance example across domains
+
+```mermaid
+flowchart LR
+    Part["part : ComponentIR"] --> Stock["stock : ShapeIR"]
+    Stock --> Cut["cut : BooleanIR"]
+    Cut --> Receiver["receiver : ShapeIR"]
+    Cut --> Tool["tool : ShapeIR"]
+    Assy["assembly : ComponentIR"] --> Part
+    Assy --> Copy["copy : OccurrenceIR"]
+    Assy --> Move["move : PlacementIR"]
+    Copy -->|source| Part
+    Move -->|target| Copy
+    Sketch["sketch : SketchIR"] --> Mirror["mirror : SketchMirrorIR"]
+    Mirror --> Address["source : PatternSourceIR"]
+    Address -.->|resolved in sketch| Seed["seed : Circle2DIR"]
+    Sketch --> Seed
+```
+
+All three operations expose their operands through the same abstract
+contract. Only the cut has a material receiver; the linked copy does
+not consume its definition, and the sketch address is resolved inside
+its exact owner. The diagrams describe the candidate code, not a new
+public modeling API.
 
 ### 7.2 Frontend solid creation and operation ownership
 
