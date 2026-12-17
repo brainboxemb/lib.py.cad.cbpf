@@ -213,14 +213,192 @@ before committing authoring state; unrelated or invalid operands must
 not partly update the roots. A Hole or plastic operation can represent
 placement intent without becoming an independent solid.
 
-```text
-root ShapeIR -----> cut result -----> fillet result
-                       ^                    ^
-                       |                    |
-                    cutter             edge intent
+### 3.0 Shape and Operation domain model (S185 candidate)
+
+The following detailed design describes the implementation candidate
+of Change 0454, not accepted DEV until exact full qualification and
+archive. The prior [S185 object-model review](../../notes/planning/s185-object-model-review.md)
+records the defect and earlier architecture evidence. The actual
+source owners are [history.py](../../../src/cbpf/ir/operations/history.py),
+[origin.py](../../../src/cbpf/ir/operations/origin.py),
+[ShapeIR](../../../src/cbpf/ir/shape.py), and
+[frontend Shape](../../../src/cbpf/frontend/bodies/shape.py).
+
+```mermaid
+classDiagram
+direction TB
+class Shape {
+    _intent : ShapeIR
+    fillet()
+    chamfer()
+    circular_pattern()
+}
+class ShapeIR {
+    geometry
+    position
+    producer : OperationIR
+    operations : OperationCollection
+}
+class OperationIR {
+    lineage()
+    operands() OperandCollection
+    auxiliary_operands()
+    material_dependencies()
+}
+class PrimitiveGeometryIR
+class AuthoredOriginIR {
+    origin_coordinates()
+}
+class SourceOperationIR {
+    source : ShapeIR
+    lineage()
+}
+class ExtrudeIR
+class RevolveIR
+class LoftIR
+class SheetBaseIR
+class BooleanIR
+class EdgeModifierIR
+class HoleIR
+class BodyPatternIR
+class JointCutIR
+class SplitIR
+class SplitSideIR
+class OperationCollection {
+    result : ShapeIR
+    snapshots()
+    ordered()
+    source_path()
+}
+class OperandCollection {
+    items : tuple
+    by_role()
+}
+class OperandReference {
+    role : str
+    value : object
+}
+class Lineage {
+    receiver
+    tools
+    relation
+    continuity
+    source_continuity
+}
+
+Shape --> "1" ShapeIR : immutable intent
+ShapeIR --> "1" OperationIR : producer
+ShapeIR ..> OperationCollection : derived view
+OperationCollection --> "1" ShapeIR : result
+OperationCollection ..> OperationIR : exact original instances
+OperationIR ..> OperandCollection : derived view
+OperandCollection *-- "0..*" OperandReference
+OperationIR ..> Lineage : returns when applied
+Lineage --> "1" ShapeIR : receiver
+Lineage --> "0..*" ShapeIR : tools
+OperationIR <|-- PrimitiveGeometryIR
+OperationIR <|-- AuthoredOriginIR
+OperationIR <|-- ExtrudeIR
+OperationIR <|-- RevolveIR
+OperationIR <|-- LoftIR
+OperationIR <|-- SheetBaseIR
+OperationIR <|-- JointCutIR
+OperationIR <|-- SplitIR
+AuthoredOriginIR <|-- SourceOperationIR
+AuthoredOriginIR <|-- BooleanIR
+SourceOperationIR <|-- EdgeModifierIR
+SourceOperationIR <|-- HoleIR
+SourceOperationIR <|-- BodyPatternIR
+SourceOperationIR --> "1" ShapeIR : source
+SplitSideIR --> "1" ShapeIR : exact split producer
 ```
 
-This diagram is authored dependency, not a list of realized SolidCraft
+The class diagram is deliberately not a family of public wrappers.
+An ordinary primitive and a composite solid both use ShapeIR. A
+composite result is distinguished by its operation and operands, not
+a parallel CompositeShape implementation. SplitSideIR describes a
+selected output role, not another producing operation. Its producer
+property refers to the same SplitIR as its sibling role. Whole-body
+patterns and joint cuts are material sets, not implicit Boolean joins.
+Component and occurrence ownership remains distinct.
+
+| Class / relationship | Invariant |
+| --- | --- |
+| ShapeIR.geometry | Typed neutral operation intent, or explicit selected partition role. The current concrete union and construction guards still exist. |
+| ShapeIR.producer | Original operation object; resolves a selected partition role to its actual producer. No new operation is allocated on lookup. |
+| OperationIR | Common base for actual solid producers. Creation defaults to no receiver; applied operations expose existing Lineage. Concrete fields and validation remain in their owners. |
+| OperandCollection | Ordered, immutable tuple of references to original typed objects. Material receiver, tools, support, profile sections, guides, axes, selection and earlier operation roles are distinct. Not a second dependency graph. |
+| OperationCollection | Read-only view over an exact ShapeIR. One cycle-safe _walk owns traversal. ordered() returns actual operation objects oldest first; snapshots() returns exact ShapeIR objects newest first. |
+| Legacy receiver_history | Delegates to snapshots(include_creation=False), preserving original offsets and applied-feature matching. |
+| Source continuity | RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival. |
+| Application | Existing Operand/Application prepares exact ordered receiver snapshots. Validation uses lineage receiver identity and SAME continuity, then commits through existing atomic registration. |
+
+### Concrete object instance
+
+```mermaid
+flowchart TB
+    R3["final : ShapeIR"] --> C["chamfer : EdgeModifierIR"]
+    C -->|receiver| R2["repeated : ShapeIR"]
+    R2 --> P["repeat : BodyPatternIR"]
+    P -->|receiver| R1["drilled : ShapeIR"]
+    P -. selected operation .-> H["drill : HoleIR"]
+    R1 --> H
+    H -->|receiver| R0["blank : ShapeIR"]
+    R0 --> E["extrude or revolve : OperationIR"]
+    E -->|profile| S["section : SketchIR"]
+    R3 -. derived .-> O["operations : OperationCollection"]
+    O -. original instances .-> E
+    O -. original instances .-> H
+    O -. original instances .-> P
+    O -. original instances .-> C
+```
+
+The collection never modifies an earlier snapshot. An independently
+created cutting tool belongs to the material dependency graph, not the
+receiver's private applied history. An independent copy starts a new
+receiver history; its original definition can still be found when
+definition discovery is explicitly requested. Material results and
+observed CAD identities are kept separate from these authored objects.
+
+### Named-source resolution and execution
+
+```mermaid
+sequenceDiagram
+    participant F as Shape / frontend
+    participant C as OperationCollection
+    participant O as OperationIR
+    participant P as PlanContext
+    participant T as TopologyExecutor
+    F->>C: source_path(profile, definition discovery)
+    C->>O: lineage and operands by role
+    O-->>C: exact original source
+    C-->>F: authored contour owner
+    Note over F: validate exact reference and normalize selector
+    P->>C: source_path(profile, evaluated receiver scope)
+    C-->>P: exact authored origin and receiver path
+    P->>P: authored_source_path via planned target identity
+    P->>T: demanded source boundary and actual command index
+    T->>T: observe exact geometry and adjacency
+    T->>T: rebind surviving exact edge on current result
+```
+
+The candidate removes independent frontend and named-edge material
+origin traversals. The planner records the exact authored result in
+PlannedCommand (inspection-only metadata, not a serialized command or
+another global cache). It maps the already resolved source to the
+actual target ancestry instead of recognizing concrete Extrude or
+Revolve command families. Only qualified rigid transforms are applied
+to the observed source geometry. The adapter still owns geometric
+mapping, selection eligibility and command realization. The current
+NamedPick representation and single-sketch observation path remain
+bounded; Loft's multiple source roles are represented neutrally but
+its evaluated named boundaries are not implemented. Scale, feature
+mirror and other unmeasured topology mappings remain explicitly
+unsupported. Sheet and named-operation binding still have specific
+consumers; these must be reviewed before claiming full generic
+topology closure.
+
+This is authored dependency, not a list of realized SolidCraft
 features. These identities must remain distinct:
 
 | Identity | Owner | Meaning |
@@ -233,8 +411,8 @@ features. These identities must remain distinct:
 | Observed body and feature | Adapter execution | Identities returned by the CAD runtime and validated in the owning scope |
 | Geometric reference | IR / adapter topology | Authored reference intent resolved to actual current geometry when necessary |
 
-[Lineage and receiver history](../../../src/cbpf/ir/operations/history.py)
-are the existing neutral relationship model. Material dependencies include
+[Lineage and operation collections](../../../src/cbpf/ir/operations/history.py)
+are the neutral relationship model. Material dependencies include
 receiver and tools. Receiver history traverses only the receiver and
 stops at explicit continuity boundaries such as an independent copy or
 whole-body repetition. It does not search the private history of a tool

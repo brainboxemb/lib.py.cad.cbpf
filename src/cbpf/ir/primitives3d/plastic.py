@@ -115,7 +115,7 @@ class PlasticIR(SourceOperationIR):
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Expose the authored feature definition and optional support."""
-        result = (OperandReference("feature", self.feature),)
+        result: tuple[OperandReference, ...] = (OperandReference("feature", self.feature),)
         if self.face is not None:
             result += (OperandReference("support_face", self.face),)
         return result

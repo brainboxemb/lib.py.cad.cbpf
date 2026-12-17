@@ -227,6 +227,7 @@ class OperationCollection:
         self, role: str, *, include_definition: bool = False
     ) -> tuple[ShapeIR, ...]:
         """Locate an authored source role along its declared receiver links."""
+
         def follows(link: Lineage) -> bool:
             return link.source_continuity is SourceContinuity.RETAIN or (
                 include_definition

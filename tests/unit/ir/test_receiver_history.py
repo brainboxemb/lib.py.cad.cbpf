@@ -5,6 +5,7 @@ import pytest
 from cbpf.ir.configuration import local_features
 from cbpf.ir.operations.history import (
     Continuity,
+    OperationIR,
     Relation,
     at_history_offset,
     can_name,
@@ -34,12 +35,15 @@ from cbpf.ir.shape import (
     BodyRenameIR,
     BooleanIR,
     EdgeModifierIR,
+    JointCutIR,
     Reference,
     ShapeIR,
     ShellIR,
+    SplitIR,
+    SplitSideIR,
 )
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Edges, Faces, Plane
+from cbpf.shared.geometry import Edges, Faces, Keep, Plane
 
 
 def test_receiver_spine_excludes_tool_history():
@@ -556,3 +560,72 @@ def test_move_authoring_preserves_existing_placement_boundary(kind):
         ForgeError, match="Expected nonzero offset|Expected a composite body"
     ):
         BodyMoveIR(owner, (0, 0, 0))
+
+
+@pytest.mark.verifies("VER-SHAPE-OPERATION-OBJECTS", id="TEST-SHAPE-OPERATION-OBJECTS")
+def test_shape_owns_original_operations_and_operands():
+    """Given: A composed shape and independently constructed tool.
+    When: Inspect the operation collection and exact participants.
+    Then: Retain the original objects, ordered receiver history and tool boundary.
+    """
+    base = ShapeIR(BoxIR(30, 20, 6))
+    tool = ShapeIR(BoxIR(3, 3, 10))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    drill = ShapeIR(HoleIR(cut, 2, 4, (5, 0, 3), (0, 0, -1)))
+    pattern = ShapeIR(
+        BodyPatternIR(drill, "linear", (2,), (5,), (1, 0, 0), operation_ref=0)
+    )
+    bevel = ShapeIR(EdgeModifierIR(pattern, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    moved = ShapeIR(BodyMoveIR(bevel, (2, 0, 0)))
+    expected = (base, cut, drill, pattern, bevel, moved)
+    operations = moved.operations.ordered()
+    assert len(operations) == len(expected)
+    assert all(
+        operation is node.geometry
+        for operation, node in zip(operations, expected, strict=True)
+    )
+    assert all(isinstance(operation, OperationIR) for operation in operations)
+    assert tuple(map(id, moved.operations.snapshots())) == tuple(
+        map(id, reversed(expected))
+    )
+    assert tuple(map(id, receiver_history(moved))) == tuple(
+        map(id, reversed(expected[1:]))
+    )
+    assert base.producer.operands().items == ()
+    assert cut.producer.operands().by_role("receiver")[0] is base
+    assert cut.producer.operands().by_role("tool")[0] is tool
+    assert drill.producer.operands().by_role("receiver")[0] is cut
+    assert pattern.producer.operands().by_role("operation")[0] is drill
+    assert bevel.producer.operands().by_role("selection")[0] is bevel.geometry.edges
+    assert all(operation is not tool.producer for operation in operations)
+    copied = ShapeIR(BodyCopyIR(moved))
+    assert copied.operations.ordered() == (copied.producer,)
+    assert copied.producer.operands().by_role("receiver")[0] is moved
+    assert len(base.operations.ordered()) == 1
+    assert "operations" not in moved.to_dict()
+
+
+@pytest.mark.verifies("VER-SHAPE-OPERATION-ROLES", id="TEST-SHAPE-OPERATION-ROLES")
+def test_operation_roles_do_not_duplicate_partition_producer():
+    """Given: A joint cut and both selected roles of a separate partition.
+    When: Inspect operand and producer identities.
+    Then: Keep target order and one shared partition operation, not two copies.
+    """
+    first = ShapeIR(BoxIR(20, 20, 4))
+    second = ShapeIR(BoxIR(20, 20, 4))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    joint = ShapeIR(JointCutIR((first, second), tool))
+    operands = joint.producer.operands()
+    assert tuple(map(id, operands.by_role("target"))) == (id(first), id(second))
+    assert operands.by_role("tool")[0] is tool
+    assert operands.by_role("receiver") == ()
+    assert tuple(map(id, material_dependencies(joint))) == (
+        id(first), id(second), id(tool)
+    )
+    split = ShapeIR(SplitIR(first, Plane.YZ))
+    positive = ShapeIR(SplitSideIR(split, Keep.POSITIVE))
+    negative = ShapeIR(SplitSideIR(split, Keep.NEGATIVE))
+    assert positive.producer is negative.producer is split.geometry
+    assert positive.operations.ordered() == (split.geometry,)
+    assert negative.operations.ordered() == (split.geometry,)
+    assert material_dependencies(positive)[0] is split

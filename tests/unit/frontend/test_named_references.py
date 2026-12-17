@@ -4,7 +4,8 @@ from collections.abc import Mapping
 
 import pytest
 
-from cbpf import Box, Edges, ForgeError, Polygon2D, Sketch
+from cbpf import Axis, Box, Edges, ForgeError, Hole, Loft, Polygon2D, Sketch, feature
+from cbpf.ir.operations.history import OperationIR
 
 
 def test_named_collections():
@@ -125,3 +126,64 @@ def test_invalid_and_ambiguous_named_selectors():
         Polygon2D([("a", (40, 0)), ("b", (60, 0)), ("c", (40, 20))])
     with pytest.raises(ForgeError, match="same name"):
         _ = sketch.extrude(10).vertices
+
+
+@pytest.mark.parametrize("kind", ["extrude", "revolve", "loft"])
+@pytest.mark.verifies("VER-SHAPE-PROFILE-ORIGIN", id="TEST-SHAPE-PROFILE-ORIGIN")
+def test_generic_profile_origin_and_ordered_sources(kind):
+    """Given: Distinct profile-producing operations and a receiver modification.
+    When: Resolve the original source through the common operation collection.
+    Then: Preserve exact profiles, ordering, source identity and copy boundaries.
+    """
+    with Sketch("First") as first:
+        Polygon2D([("a", (0, 2)), ("b", (10, 2)), ("c", (10, 5)), ("d", (0, 5))])
+    if kind == "extrude":
+        body = first.extrude(10)
+        sources = (first.to_ir(),)
+    elif kind == "revolve":
+        body = first.revolve(axis=Axis.X)
+        sources = (first.to_ir(),)
+    else:
+        with Sketch("Second", offset=12) as second:
+            Polygon2D(
+                [("e", (0, 2)), ("f", (8, 2)), ("g", (8, 5)), ("h", (0, 5))]
+            )
+        body = Loft([first, second])
+        sources = (first.to_ir(), second.to_ir())
+    root = body.to_ir()
+    assert isinstance(root.producer, OperationIR)
+    assert tuple(map(id, root.producer.operands().by_role("profile"))) == tuple(
+        map(id, sources)
+    )
+    assert root.operations.source_path("profile") == (root,)
+    with feature("drill") as drill:
+        drilled = body + Hole(d=2, depth=2).at(5, 3, 0)
+    repeated = drilled.linear_pattern(feature=drill, count=2, spacing=2)
+    result = repeated.chamfer(0.5, edges=Edges.from_vertices("b"))
+    expected = (result.to_ir(), repeated.to_ir(), drilled.to_ir(), root)
+    assert tuple(map(id, result.to_ir().operations.source_path("profile"))) == tuple(
+        map(id, expected)
+    )
+    assert result.vertices["b"].source is body.vertices["b"].source
+    copied = result.copy()
+    assert copied.to_ir().operations.source_path("profile") == ()
+    path = copied.to_ir().operations.source_path("profile", include_definition=True)
+    assert path[0] is copied.to_ir() and path[-1] is root
+
+
+@pytest.mark.verifies("VER-SHAPE-PROFILE-AMBIGUITY", id="TEST-SHAPE-PROFILE-AMBIGUITY")
+def test_loft_does_not_merge_equal_names_from_distinct_sections():
+    """Given: Two distinct Loft sections using identical local vertex names.
+    When: Inspect the role collection and attempt a bare named selector.
+    Then: Keep exact section objects; reject the ambiguous bare name.
+    """
+    with Sketch("First") as first:
+        Polygon2D([("a", (0, 0)), ("b", (10, 0)), ("c", (0, 10))])
+    with Sketch("Second", offset=12) as second:
+        Polygon2D([("a", (0, 0)), ("b", (8, 0)), ("c", (0, 8))])
+    body = Loft([first, second])
+    profiles = body.to_ir().producer.operands().by_role("profile")
+    assert profiles[0] is first.to_ir()
+    assert profiles[1] is second.to_ir()
+    with pytest.raises(ForgeError, match="same name"):
+        body.chamfer(1, edges=Edges.from_vertices("a"))
