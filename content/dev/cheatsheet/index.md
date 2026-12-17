@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0183**
+Step: **step0184**
 
-Source revision: `ef0fb26cf60e90532a8254bed9aca30e68edb06c`
+Source revision: `f902da01715c276e981725f3d9adebfd24440119`
 
 Qualification: **passed**
 
@@ -67,15 +67,15 @@ Qualification: **passed**
 | --- | --- | --- | --- |
 | [Box](../api/primitives3d/#primitives3d-box) | Constructor | `Box(length, width, height, *, anchor=Anchor.CENTER, name=None)` | Create a rectangular solid with a selectable origin. |
 | [Cone](../api/primitives3d/#primitives3d-cone) | Constructor | `Cone(*, d=None, r=None, h, top_d=None, top_r=None, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create a cone or truncated cone with a selectable origin. |
-| [CounterboreHole](../api/primitives3d/#primitives3d-counterbore-hole) | Constructor | `CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)` | Create a drilled hole with a larger cylindrical head recess. |
-| [CountersinkHole](../api/primitives3d/#primitives3d-countersink-hole) | Constructor | `CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None)` | Create a drilled hole with a conical head recess. |
+| [CounterboreHole](../api/primitives3d/#primitives3d-counterbore-hole) | Constructor | `CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None, tip_angle_deg=None)` | Create a drilled hole with a larger cylindrical head recess. |
+| [CountersinkHole](../api/primitives3d/#primitives3d-countersink-hole) | Constructor | `CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None, tip_angle_deg=None)` | Create a drilled hole with a conical head recess. |
 | [Cylinder](../api/primitives3d/#primitives3d-cylinder) | Constructor | `Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create a circular cylinder with a selectable axis and origin. |
-| [Hole](../api/primitives3d/#primitives3d-hole) | Constructor | `Hole(*, d=None, r=None, depth=None, through_all=None, direction=None)` | Create a drilled through-hole or blind hole. |
+| [Hole](../api/primitives3d/#primitives3d-hole) | Constructor | `Hole(*, d=None, r=None, depth=None, through_all=None, direction=None, tip_angle_deg=None)` | Create a drilled through-hole or blind hole. |
 | [OvalTube](../api/primitives3d/#primitives3d-oval-tube) | Function | `OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` | Create an elliptical tube with constant wall thickness. |
 | [RectTube](../api/primitives3d/#primitives3d-rect-tube) | Function | `RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` | Create a rectangular tube with both ends open. |
 | [Sphere](../api/primitives3d/#primitives3d-sphere) | Constructor | `Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)` | Create a sphere with a selectable origin. |
 | [TaperedBox](../api/primitives3d/#primitives3d-tapered-box) | Function | `TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)` | Create a rectangular solid with a straight base and inward-sloping upper sides. |
-| [ThreadedHole](../api/primitives3d/#primitives3d-threaded-hole) | Constructor | `ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, hand='right', thread_depth=None, modeled=False, ease_out=None)` | Create a drilled hole with an internal thread. |
+| [ThreadedHole](../api/primitives3d/#primitives3d-threaded-hole) | Constructor | `ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, tip_angle_deg=None, hand='right', thread_depth=None, modeled=False, ease_out=None)` | Create a drilled hole with an internal thread. |
 | [Torus](../api/primitives3d/#primitives3d-torus) | Constructor | `Torus(*, major, minor, anchor=Anchor.CENTER, name=None)` | Create a ring-shaped solid with a circular cross-section. |
 | [Tube](../api/primitives3d/#primitives3d-tube) | Function | `Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER)` | Create a circular tube with both ends open. |
 
