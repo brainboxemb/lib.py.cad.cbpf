@@ -197,22 +197,6 @@ class OperationCollection:
 
     result: ShapeIR
 
-    def _walk(
-        self, follow: Callable[[Lineage], bool]
-    ) -> Iterator[tuple[ShapeIR, Lineage | None]]:
-        """Own one identity-safe walk with an explicit continuation policy."""
-        seen: set[int] = set()
-        current = self.result
-        while True:
-            if id(current) in seen:
-                raise _invalid("Cyclic receiver history.")
-            seen.add(id(current))
-            lineage = lineage_of(current)
-            yield current, lineage
-            if lineage is None or not follow(lineage):
-                return
-            current = lineage.receiver
-
     def snapshots(self, *, include_creation: bool = True) -> Iterator[ShapeIR]:
         """Yield exact result snapshots newest first, stopping at boundaries."""
         for node, lineage in self._walk(
@@ -243,6 +227,21 @@ class OperationCollection:
                 return tuple(path)
         return ()
 
+    def _walk(
+        self, follow: Callable[[Lineage], bool]
+    ) -> Iterator[tuple[ShapeIR, Lineage | None]]:
+        """Own one identity-safe walk with an explicit continuation policy."""
+        seen: set[int] = set()
+        current = self.result
+        while True:
+            if id(current) in seen:
+                raise _invalid("Cyclic receiver history.")
+            seen.add(id(current))
+            lineage = lineage_of(current)
+            yield current, lineage
+            if lineage is None or not follow(lineage):
+                return
+            current = lineage.receiver
 
 def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:
     """Retain legacy operation offsets, excluding the creation snapshot."""
