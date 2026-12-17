@@ -78,6 +78,7 @@ The following table is the active finding-level progress record.
 | R3 — Component/Occurrence placement | Closed — S178 | Both concrete classes inherit the same `_Placement` operations; `test_placement_methods_have_one_implementation`, `test_shared_placement_preserves_action_and_reference_identity`, and exact child/joint endpoint tests. Permanent 49599187217. | Definition configuration and feature lookup remain distinct. Managed linked/nested patterns are not supported by the measured backend path (#1033); other root pattern limits are current qualified scope. |
 | R4 — Common pattern quantity semantics | Closed — S179 and #1109 | `ir/pattern_quantities.py` owns count, pitch, grid indices, original location and physical reversal. Shared `rectangular_row_fields` preserves domain wire fields. Cross-domain quantity/seed tests and saved body/applied/occurrence edits passed permanent 49741309881. #1109 full draft 49746610182 adds the remaining signed Sketch replay/profile evidence. | Positive extent is the existing upstream requirement; positive path spacing and the 500 solid count ceiling are current CBPF scope, not established upstream limits. Sketch circular expression count one is refused by the measured backend; body and sketch literal count-one probes passed. Sketch omission does not persist across retirement of a curve slot. Occurrence extent and extra distance modes not added. |
 | R5 — Residual planner/reference duplication | Closed — S180 | Shared `_requires_ordered_literal_move`, `_move_partition`, `_rigid_datum_operation` and `has_applied_feature_targets`. Sixteen new unit cases include both Move authoring paths, exact retained side, rigid datum coordinates and applied span target/tool checks. Permanent 49745636036. | Exact source eligibility, unsupported symbolic datum angles and separately validated consuming exceptions retained. No generalized topology or dispatcher rewrite. |
+| R6 — Common solid producer and source identity (missed in original audit) | Candidate — S185 / #1128 | Change 0454 removes the concrete ShapeIR operation union, introduces the shared OperationIR/OperationCollection and replaces separate frontend, named-edge, named-operation and sheet origin walks with exact authored identity. Focused 50024361610 passed 2,595 unit, 508 source, seven architecture and five CAD cases. | Full exact-head acceptance and archive open. Loft ordered operands are represented, but multi-section physical mapping, partial/interrupted rings, unrestricted body-copy/mirror/scale binding and unqualified generated topology remain distinct capabilities. Luxury upper grip saved replay requires its own evidence; do not claim closure from lower rings. |
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the
@@ -206,10 +207,12 @@ The maintainer approved the public drill-point API at 15:44 UTC.
 S184 blind-hole drill points (Change 0453, #1126) is accepted on DEV
 f902da01, permanent 50003789148, archive eda3921b verified, Extended
 50004938551 passed. [Completion review](../dhf/history/reviews/step0184-blind-hole-drill-points.md).
-S185 semantic revolved-edge selection is in implementation, Change
-0454 / #1128; direct witness #1127 passed. S186 Sweep/Pipe/Coil remains
-next, with existing path ownership and no new solver-authoring API.
-Retain the existing architecture and exact selector vocabulary.
+S185 semantic revolved-edge selection and the newly identified R6
+common producer/source-identity correction are in implementation,
+Change 0454 / #1128. S186 Sweep/Pipe/Coil remains the next approved
+functional package, but must reuse the implemented operation contracts
+and cannot be accepted ahead of R6 closure. No new solver-authoring API
+or speculative selector syntax.
 
 Selected-face Draft is **already accepted** in S155 (cardinal faces),
 S156 (named contour flanks) and S157 (bounded applied repetition).

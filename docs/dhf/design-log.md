@@ -1,9 +1,17 @@
 # Step0185 — Semantic revolved edges (Candidate)
 
 [Change 0454](changes/0454-semantic-revolved-edges.md), #968/#972.
-Direct outer-rim research passed 50003879932. Reuse existing named
-contour selection and exact topology observation for full turns.
-Public qualification pending. No new selector or runtime.
+Direct outer-rim research passed 50003879932. The maintainer's
+architecture correction adds the common OperationIR/OperationCollection,
+role operands and exact authored origin binding in existing owners.
+ShapeIR accepts the common producer rather than enumerating all solid
+operations. Typed linear and circular boundary mapping shares the
+observer. Candidate a93ff4b4 passed 2,595 unit, 508 source, seven
+architecture tests and five selected CAD witnesses (50024361610).
+Run 50025086747 added successful rigid ring and Standard Star Knob
+replay; Luxury exposed an existing interrupted grip reference error.
+Independent control replay and full acceptance remain open. No new
+public selector or runtime.
 
 # Step0184 — Blind-hole drill points (Candidate)
 

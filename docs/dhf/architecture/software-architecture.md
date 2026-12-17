@@ -288,7 +288,8 @@ class Lineage {
 }
 
 Shape --> "1" ShapeIR : immutable intent
-ShapeIR --> "1" OperationIR : producer
+ShapeIR --> "1" OperationIR : resolved producer
+ShapeIR --> "0..1" SplitSideIR : selected output role
 ShapeIR ..> OperationCollection : derived view
 OperationCollection --> "1" ShapeIR : result
 OperationCollection ..> OperationIR : exact original instances
@@ -333,6 +334,119 @@ Component and occurrence ownership remains distinct.
 | Legacy receiver_history | Delegates to snapshots(include_creation=False), preserving original offsets and applied-feature matching. |
 | Source continuity | RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival. |
 | Application | Existing Operand/Application prepares exact ordered receiver snapshots. Validation uses lineage receiver identity and SAME continuity, then commits through existing atomic registration. |
+
+### Operation families and application contract
+
+The overview above shows the shared structure. The following two class
+diagrams enumerate the currently implemented solid producers. They
+are separated to keep the diagrams readable; both use the same
+OperationIR base. The concrete primitive union is retained only for
+the existing analytic/attachment capability and backend lowering,
+not for the material result's construction or history.
+
+```mermaid
+classDiagram
+direction LR
+OperationIR <|-- PrimitiveGeometryIR
+PrimitiveGeometryIR <|-- BoxIR
+PrimitiveGeometryIR <|-- CylinderIR
+PrimitiveGeometryIR <|-- ConeIR
+PrimitiveGeometryIR <|-- SphereIR
+PrimitiveGeometryIR <|-- TorusIR
+OperationIR <|-- ExtrudeIR
+OperationIR <|-- RevolveIR
+OperationIR <|-- LoftIR
+OperationIR <|-- SheetBaseIR
+OperationIR <|-- SheetContourFlangeIR
+OperationIR <|-- JointCutIR
+OperationIR <|-- SplitIR
+OperationIR <|-- AttachmentIR
+OperationIR <|-- AlignmentIR
+ExtrudeIR --> "1" SketchIR : sketch or profile
+RevolveIR --> "1" SketchIR : section
+LoftIR --> "2" SketchIR : ordered sections
+SheetBaseIR --> "1" SheetRuleIR : rule
+SheetBaseIR --> "1" SketchIR : blank
+SheetContourFlangeIR --> "1" SketchIR : guide
+SheetContourFlangeIR --> "1" SheetRuleIR : rule
+JointCutIR --> "2..*" ShapeIR : targets
+JointCutIR --> "1" ShapeIR : tool
+SplitIR --> "1" ShapeIR : stock
+```
+
+ExtrudeIR accepts either one SketchIR or one planar ProfileIR; the
+diagram shows its sketch alternative. Loft currently accepts exactly
+two ordered sections; their identity and order remain explicit.
+The typed operands are existing objects, not generic parameter
+dictionaries. Scalar dimensions, options and their unit metadata
+remain fields of the actual operation.
+
+```mermaid
+classDiagram
+direction LR
+OperationIR <|-- AuthoredOriginIR
+AuthoredOriginIR <|-- BooleanIR
+AuthoredOriginIR <|-- ScaleIR
+AuthoredOriginIR <|-- SourceOperationIR
+SourceOperationIR <|-- BodyMoveIR
+SourceOperationIR <|-- BodyRotateIR
+SourceOperationIR <|-- BodyRenameIR
+SourceOperationIR <|-- BodyCopyIR
+SourceOperationIR <|-- BodyMirrorIR
+SourceOperationIR <|-- FeatureMirrorIR
+SourceOperationIR <|-- BodyPatternIR
+SourceOperationIR <|-- EdgeModifierIR
+SourceOperationIR <|-- ShellIR
+SourceOperationIR <|-- DraftIR
+SourceOperationIR <|-- HoleIR
+SourceOperationIR <|-- PlasticIR
+SourceOperationIR <|-- SheetFoldIR
+SourceOperationIR <|-- SheetEdgeFlangeIR
+SourceOperationIR <|-- SheetHemIR
+SourceOperationIR <|-- SheetPathFlangeIR
+SourceOperationIR <|-- SheetPerforateIR
+BooleanIR --> "1" ShapeIR : left receiver
+BooleanIR --> "1" ShapeIR : right tool
+SourceOperationIR --> "1" ShapeIR : source
+ScaleIR --> "1" ShapeIR : source
+```
+
+The existing frontend Operand protocol and Application are the
+transaction boundary, not a second operation hierarchy.
+
+```mermaid
+classDiagram
+class Operand {
+    <<interface>>
+    _accepts_relation(relation)
+    _apply_to(receiver, relation) Application
+    _source_key()
+}
+class Application {
+    steps : tuple
+    consumed : tuple
+}
+class Shape
+class PlacedHole
+class PlacedPlasticFeature
+class ShapeIR
+class OperationIR
+Operand <|.. Shape
+Operand <|.. PlacedHole
+Operand <|.. PlacedPlasticFeature
+Operand ..> Application : prepares
+Application --> "1..*" ShapeIR : exact prepared steps
+Application --> "0..*" Operand : consumed roots
+ShapeIR --> "1" OperationIR : resolved producer
+```
+
+Application's consumed objects are original authoring roots, typed
+as objects because not every consumed root has the same frontend
+class. The existing authoring owner validates them before registration.
+Each prepared step must retain the exact preceding receiver and SAME
+continuity. A failed preparation must not partly consume roots or
+capture a named feature. The owner-local Shape/Component boundary
+and material-result roles remain separate from this protocol.
 
 ### Concrete object instance
 
@@ -456,8 +570,8 @@ skins reuse ProfilePick. Loft's multiple source roles are represented
 neutrally but its evaluated named boundaries are not implemented.
 The single-sketch observation path remains bounded. Scale, feature
 mirror and other unmeasured topology mappings remain explicitly
-unsupported. Named sheet selection and named operation binding now use the same
-exact authored origin mapping. SheetBaseIR remains the qualified
+unsupported. Named sheet selection and named operation binding now
+use the same exact authored origin mapping. SheetBaseIR remains the qualified
 physical skin producer; an applied named operation must still have a
 qualified observed feature lowering. Neither consumer reconstructs
 its source from command-family recognition. This does not imply full
@@ -500,8 +614,9 @@ offset. Exact fillet/chamfer results are eligible in neutral pattern intent;
 other MODIFIER relations are not admitted. The same policy
 governs source selection and offset encoding/decoding. Naming for
 configuration, cut suppression and geometric references retain their own
-rules. SolidCraft still rejects modifier repetition until separately
-qualified. See the [solid patterns specification](../specifications/features/solid-patterns.yml).
+rules. SolidCraft supports the separately specified immediate modifier
+repeat and bounded grouped spans; neutral selection is broader than
+those qualified cases. See the [solid patterns specification](../specifications/features/solid-patterns.yml).
 
 ### 3.1 Applied-source selection
 
@@ -528,9 +643,9 @@ flowchart TD
 ```
 
 The distinct material-only default used by suppression is not replaced
-by pattern eligibility. Neutral intent identifies a modifier result, but the
-SolidCraft planner still rejects its repetition. This is a deliberate
-limit, not a fully implemented feature-pattern extension.
+by pattern eligibility. Immediate modifier repeats and bounded grouped
+spans have their own measured backend requirements; do not infer
+arbitrary modifier combinations from neutral eligibility.
 
 ## 4. Geometry and references
 
@@ -593,6 +708,65 @@ SolidCraftBackend
   |-- AssemblyExecutor -------> SolidExecutor
 
 All executors --> ExecutionContext --> SolidCraft session
+```
+
+The following class diagram connects the authored graph to planning
+and owner-local execution. The authored_result association is not a
+new result key; it is only the exact ShapeIR used to produce a plan
+step. ResultKey identifies current material in the execution ledger.
+
+```mermaid
+classDiagram
+class ShapeTranslator {
+    plan_model()
+}
+class PlanContext {
+    <<interface>>
+    step(index)
+    realize(shape, position)
+    feature_indices(shape)
+}
+class PlannedCommand {
+    command
+    target : ResultKey
+    tool : ResultKey
+    authored_result : ShapeIR
+    named_source
+    named_picks
+    operation_sources
+}
+class ResultRef {
+    producer : int
+    role : str
+}
+class ShapeIR
+class SolidExecutor {
+    execute(model)
+}
+class BodyExecution {
+    live
+    operand(index)
+    operands(index)
+}
+class TopologyExecutor {
+    begin(plan)
+    _required
+    _named_observed
+    _operation_faces
+}
+class NamedPick
+class ObservedPick
+ShapeTranslator ..> PlanContext : planning access
+ShapeTranslator --> "0..*" PlannedCommand : emits
+PlannedCommand --> "0..1" ShapeIR : authored result
+PlannedCommand ..> ResultRef : role-valued key
+PlannedCommand --> "0..*" NamedPick : demands
+SolidExecutor --> ShapeTranslator : obtains plan
+SolidExecutor ..> BodyExecution : one per execution owner
+SolidExecutor --> TopologyExecutor : one observer
+TopologyExecutor ..> PlannedCommand : reads demands
+TopologyExecutor --> "0..*" ObservedPick : staged observations
+BodyExecution ..> ResultRef : resolves exact roles
 ```
 
 The backend owns lifecycle, result handles and export coordination.

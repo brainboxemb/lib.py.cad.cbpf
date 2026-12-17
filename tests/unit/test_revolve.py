@@ -1,5 +1,7 @@
 """Neutral revolve intent, owner-local offsets and applied source identity."""
 
+import math
+
 import pytest
 
 from cbpf import (
@@ -16,10 +18,16 @@ from cbpf import (
     Vector,
 )
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
+from cbpf.backend.solidcraft.named_edges import (
+    CircularVertexPick,
+    bind_named_edges,
+    observe_named_edges,
+)
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir.model import ModelIR
 from cbpf.ir.revolve import RevolveIR
+from cbpf.shared.geometry.frame import Frame
 
 
 @pytest.mark.verifies("VER-REVOLVE-INTENT", id="TEST-REVOLVE-INTENT")
@@ -200,3 +208,67 @@ def test_revolved_named_edge_intent():
     with pytest.raises(ForgeError):
         invalid = partial.fillet(1, edges=Edges.from_vertices("c"))
         ShapeTranslator().translate(ModelIR((invalid.to_ir(),)))
+
+
+@pytest.mark.verifies("VER-REVOLVE-RING-REFUSAL", id="TEST-REVOLVE-RING-REFUSAL")
+def test_circular_mapping_requires_a_unique_surviving_ring():
+    """Given: A named vertex and observed inner and outer concentric rings.
+    When: Bind the outer ring and then remove, duplicate or interrupt it.
+    Then: Reject unavailable identity and vertices on the revolution axis.
+    """
+    pick = CircularVertexPick("outer", "vertex", "a", "b", (0, 0, 0), (1, 0, 0))
+    bindings = {"a": "l1", "b": "l2"}
+    sketch = {
+        "plane": {
+            "origin": [0, 0, 0],
+            "x_dir": [1, 0, 0],
+            "y_dir": [0, 1, 0],
+        },
+        "curves": [
+            {
+                "id": "l1",
+                "type": "line",
+                "start": 1,
+                "end": 2,
+                "start_at": [0, 5],
+                "end_at": [10, 5],
+            },
+            {
+                "id": "l2",
+                "type": "line",
+                "start": 3,
+                "end": 1,
+                "start_at": [0, 2],
+                "end_at": [0, 5],
+            },
+        ],
+    }
+    faces = [{"name": name, "exact": True} for name in ("outer", "inner", "cap")]
+    outer = {
+        "name": "outer|cap",
+        "index": 3,
+        "length": 10 * math.pi,
+        "start": [0, 5, 0],
+        "end": [0, 5, 0],
+        "mid": [0, -5, 0],
+    }
+    inner = {
+        "name": "inner|cap",
+        "index": 4,
+        "length": 4 * math.pi,
+        "start": [0, 2, 0],
+        "end": [0, 2, 0],
+        "mid": [0, -2, 0],
+    }
+    picks = (pick,)
+    observed = observe_named_edges(picks, bindings, sketch, [outer, inner], faces)
+    assert bind_named_edges(picks, observed, [inner, outer], faces) == (3,)
+    for edges in (
+        [inner],
+        [inner, outer, {**outer, "index": 7}],
+        [inner, {**outer, "length": 5 * math.pi}],
+    ):
+        with pytest.raises(ForgeError, match="one surviving exact edge"):
+            bind_named_edges(picks, observed, edges, faces)
+    with pytest.raises(ForgeError, match="Axis vertex"):
+        pick.observe(Frame(), {}, [0, 0])

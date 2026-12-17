@@ -79,3 +79,9 @@ verifications:
     criteria:
       - Standard retains matching closed-body volume, bounds, outer chamfer and inner bore rings through all edits and reopening; the conical point removes the independently calculated additional volume.
       - Luxury has matching lower geometry at every independently rebuilt state and every successful saved edit. Any failed replay must independently reproduce the same pre-existing grip_top_fillet missing-reference error in the original coordinate-picked model; failed documents are not saved and no lower feature failure is accepted.
+  - id: VER-REVOLVE-RING-REFUSAL
+    verifies: [SPEC-REVOLVE-NAMED-RINGS, BKS-SC-REVOLVE-NAMED-RINGS]
+    owner: unit.legacy
+    method: Observe two exact concentric rings from a named sketch vertex, then remove, duplicate or interrupt the selected outer edge and map an axis vertex.
+    criteria:
+      - The correct current ring is selected independently of inventory order; unavailable, ambiguous, interrupted and axis-degenerate boundaries raise a diagnostic.

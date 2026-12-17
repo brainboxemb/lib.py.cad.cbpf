@@ -594,3 +594,9 @@ verifications:
     method: Construct an otherwise independent producer implementing the common operation contract, inspect its ShapeIR and apply a relative Move.
     criteria:
       - No list of concrete geometry types is needed for construction, history, inspection or ordered Move; unsupported orientation and non-operation input are rejected.
+  - id: VER-SHAPE-SHEET-ROLES
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Inspect one sheet blank through fold, flange, hem and perforation with the common operation collection.
+    criteria:
+      - Exact original profile, sheet rule, receiver and selection identities agree with the authored operations; the collection preserves their order without an independent sheet history.
