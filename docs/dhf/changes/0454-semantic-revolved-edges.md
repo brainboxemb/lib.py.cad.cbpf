@@ -411,3 +411,31 @@ backend test modules and all source-only assertions remain covered.
 The typed tuple annotation permits variable participant cardinality.
 No test assertion or qualification gate was weakened. This was an
 avoidable verification cycle; local Git, Ruff and mypy were unavailable.
+
+## Cross-domain operation collection completion
+
+The current ShapeIR.operations returns OperationCollection, whereas
+SketchIR.operations and ComponentIR.operations return raw tuples. This
+still leaves the agreed common operation-object collection incomplete.
+Use one generic, read-only OperationCollection contract with original
+ordered operation objects, length, iteration, indexing and exact
+identity lookup. Retain the existing receiver walk in the specialized
+solid collection; sketch and component collections are derived from
+their existing ordered owner data. They do not store another history
+or copy operations. Sketch source resolution uses the common exact
+identity lookup while retaining its existing owner-local diagnostic.
+Solid material lineage, material role accounting and legacy offsets
+remain specialized and unchanged.
+
+Independent planar expressions also participate in the common
+AuthoredOperationIR contract: ProfileIR is the neutral planar intent,
+with no operands for primitive creation and exact source/receiver/tool
+roles for Boolean2DIR and ProfileMoveIR. Do not mix independent planar
+expressions into a sketch's copy-operation chronology. Projection,
+solver constraint and sketch entity membership/position semantics
+require their own review; this correction does not change them.
+
+Verify all three collections with the same iteration and exact identity
+lookup, equal-but-distinct operation rejection, original solid receiver
+boundaries and sketch local source addresses. Verify planar operands
+without changing serialized profile expressions or their lowering.
