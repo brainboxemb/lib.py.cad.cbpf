@@ -127,7 +127,10 @@ def test_revolved_named_rims(selection, native_case, native_session, native_quer
 
 @pytest.mark.verifies("VER-REVOLVE-NAMED-RINGS", id="TEST-LINEAR-NAMED-RECEIVER")
 def test_extruded_named_edge_after_pattern(native_case, native_session, native_query):
-    """The same history contract resolves an extruded edge after an applied repeat."""
+    """Given: A named rectangular extrusion and an applied blind-hole repeat.
+    When: Chamfer the original vertical edge and edit the saved dimensions.
+    Then: The common history resolves the edge and analytic volume agrees.
+    """
     output, command = native_case("extruded_named_receiver")
     path = output / "model.sc"
     height = Parameter("height_mm", 10)
