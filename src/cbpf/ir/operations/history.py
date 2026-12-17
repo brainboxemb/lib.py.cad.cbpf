@@ -243,6 +243,7 @@ class OperationCollection:
                 return
             current = lineage.receiver
 
+
 def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:
     """Retain legacy operation offsets, excluding the creation snapshot."""
     return node.operations.snapshots(include_creation=False)
