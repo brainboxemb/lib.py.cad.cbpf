@@ -293,3 +293,35 @@ modules at the pre-correction baseline. The frontend and IR maps now
 cover 106 product modules; all other source paths are still only inventoried.
 
 The remaining backend and platform source maps complete the 250-module declaration inventory at the pre-sketch baseline. They record concrete source owners and distinguish neutral policy duplication from measured backend capability. Full responsibility assessment remains open. The creation correction with the lint fix (9ab38308) passed the complete read-only qualification in run 50120147704, including backend, API validation and static checks. The new sketch correction requires its own qualification; the preceding green result is not evidence that the new candidate passes.
+
+## R6.c — analytic primitive and placement responsibility
+
+The inspected ShapeIR still uses a concrete five-family PrimitiveIR
+union for bounds anchors, absolute and relative placement, center
+coordinates, frame resolution and local datum support, although all
+five types already implement PrimitiveGeometryIR. This is a neutral
+extension defect, not an engine command limitation. AttachmentIR also
+contains the Box dimension permutation, Cylinder axis reconstruction
+and Sphere orientation invariance.
+
+Use the existing PrimitiveGeometryIR contract as the neutral primitive
+type (retain PrimitiveIR as a compatibility alias). Move effective
+geometry orientation into each participating primitive; the common
+default refuses an unqualified attachment. Preserve the existing
+non-Cartesian Box refusal, exact symbolic dimension permutation,
+Cylinder axis, Sphere invariance and Cone/Torus refusal. AttachmentIR
+continues to own the exact child/support references and mating frame,
+not shape-specific reconstruction. The SolidCraft translator already
+owns the exact type-to-translator registration; it must refuse an
+unregistered analytic primitive before emitting any CAD command. Its
+direct Boolean path uses the same primitive translation owner. Do not
+change scale-pivot or observed-support eligibility in this slice.
+
+Witnesses: a synthetic neutral primitive implementing only the existing
+analytic contract must work with bounds anchors, movement, frame and
+cardinal datum lookup without modifying ShapeIR, and must fail closed
+in SolidCraft without a registered mapping (standalone and Boolean).
+Verify Box, Cylinder, Sphere attachment and existing negative cases
+through the public facade; retain every existing qualification gate.
+The change adds no public constructors, serialization fields, supported
+engine features or new roadmap item.
