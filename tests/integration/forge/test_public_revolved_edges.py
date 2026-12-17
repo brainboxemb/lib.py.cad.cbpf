@@ -332,9 +332,7 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
                         )
                     )
                     break
-                assert edit["errors"] == [], (
-                    key, value, failed_edit, reference_errors
-                )
+                assert edit["errors"] == [], (key, value, failed_edit, reference_errors)
             observed = check(backend, values, references[index])
             if key == "drill_tip_deg":
                 # Changing flat/drilled topology may rename the bore wall.
