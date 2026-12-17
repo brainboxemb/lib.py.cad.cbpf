@@ -102,7 +102,7 @@ receiver, and a new-body feature must not consume source path geometry.
 
 | Existing source | Design implication |
 | --- | --- |
-| frontend/sketch.py Sketch and OpenSketchChain | Reuse completed scope and exact handle; current open chain can contain line and tangent arc. Public related three-point arc extension is planned in #1115. |
+| frontend/sketch.py Sketch and OpenSketchChain | Reuse completed scope and exact handle; current open chain can contain line and tangent arc. The public relations package #1115 is parked and is not a dependency. |
 | frontend/bodies/shape.py Shape.path_pattern | Existing exact path Sketch ownership and register(result, self, path). Preserve its existing closed-contour restriction until widening is independently qualified. |
 | ir/shape.py BodyPatternIR | Existing path field carries SketchIR; validates one unrounded closed principal-plane contour. Sweep/Pipe may require a shared path validator for additional roles only when the actual consumers agree. |
 | backend/solidcraft/executors/solid.py | Current pattern_path binding creates one sketch and binds its observed boundary IDs, cached by exact intent identity. Reuse this actual sketch and ordered-path mechanism where equivalent. Do not copy coordinates into a second guide sketch. |
@@ -253,7 +253,7 @@ independent geometric expectation is the circular or annular section
 area times pi*30/2; the center of the hollow section must remain
 outside material. The actual feature must retain its guide sketch and
 curve IDs through independent section edits and reopening. These
-additional cases are pending qualification, not an accepted extension.
+additional cases have direct engine qualification as recorded in section 8, not public CBPF acceptance.
 
 Before implementation, select the exact public method signatures,
 supported orientation/scale/twist controls, section and path forms,
@@ -358,3 +358,135 @@ measured consumer need.
 
 These are proposed public signatures, not implemented methods.
 No source, runtime, new reference hierarchy or MAIN change.
+
+
+## 9. Reconciliation with the S185 common operation candidate
+
+Design checkpoint against S185 candidate 559d974e (#1128), not an
+accepted DEV dependency. Before implementation, reconcile the exact
+accepted DEV source and archive. The following proposed concrete
+operations extend the existing OperationIR contract; they do not
+introduce another feature hierarchy or a new Shape variant.
+
+| Candidate operation | Exact non-material operands | Operation-owned parameters |
+| --- | --- | --- |
+| SweepIR | profile: completed SketchIR; guide: completed SketchIR | scale (dimensionless), initial supported profile/path eligibility |
+| PipeIR | guide: completed SketchIR | d, optional inward wall (lengths) |
+| CoilIR (custom) | profile: completed radial-axial SketchIR; axis: existing AxisLineIR if applicable | exactly two of pitch, height, turns |
+| CoilIR (circular) | axis: existing AxisLineIR if applicable | centerline diameter, section diameter, exactly two of pitch, height, turns |
+
+The two Coil section modes are mutually exclusive typed inputs. A built-in
+circular section does not acquire a fictional profile sketch; a custom
+profile does not acquire a redundant diameter or wire size. Confirm the
+existing axis contract before implementing either. Do not copy the
+Revolve-specific planar axis constraints blindly.
+
+```mermaid
+classDiagram
+    class OperationIR {
+        +to_dict()
+        +lineage()
+        +auxiliary_operands()
+        +operands()
+        +material_dependencies()
+    }
+    class ShapeIR {
+        +geometry
+        +producer
+        +operations
+    }
+    class OperationCollection {
+        +ordered()
+        +source_path(role)
+    }
+    class SweepIR {
+        +profile
+        +guide
+        +scale
+    }
+    class PipeIR {
+        +guide
+        +diameter
+        +wall
+    }
+    class CoilIR {
+        +section
+        +axis
+        +quantities
+    }
+    class SketchIR
+    OperationIR <|-- SweepIR : proposed
+    OperationIR <|-- PipeIR : proposed
+    OperationIR <|-- CoilIR : proposed
+    ShapeIR --> OperationIR : geometry
+    ShapeIR --> OperationCollection : receiver history
+    SweepIR --> SketchIR : profile
+    SweepIR --> SketchIR : guide
+    PipeIR --> SketchIR : guide
+    CoilIR --> SketchIR : custom profile only
+```
+
+All standalone solid creation operations have no earlier material
+receiver. The operation-owned auxiliary operands expose existing
+objects by semantic role; they do not create new shapes or material
+dependencies. Keep profile and guide distinct even if their geometric
+coordinates happen to agree. Registration and owner validation must
+preserve exact original objects and reject ambiguous or foreign owners.
+
+The new concrete producers should not require modifying the
+ShapeIR geometry type, OperationCollection traversal, OperandCollection,
+or common relative-move behavior. Any such change must identify an
+actual gap in the common contract rather than add another per-feature
+type check. An explicitly composed Boolean still owns the receiver and
+tool roles. Native application to that exact receiver is a separate
+qualified lowering decision, not a second representation of history.
+
+```mermaid
+sequenceDiagram
+    participant A as Existing frontend authoring
+    participant O as Proposed concrete OperationIR
+    participant P as Existing shape/feature planning
+    participant S as Existing sketch executor
+    participant R as Existing material result ledger
+    A->>A: Validate completed source owners and parameters
+    A->>O: Create typed operation with exact source objects
+    A->>A: Register ShapeIR and consume source roots
+    P->>O: Inspect concrete operation and operand roles
+    P->>S: Bind original profile/guide and ordered curve IDs
+    S-->>P: Owner-scoped observed source identities
+    P->>R: Execute concrete command on explicit material scope
+    R-->>P: Observed result identity
+```
+
+Reuse the existing standalone feature plan and common post-feature
+translation. Introduce only concrete command data and the binding
+needed by the operation. Preserve the existing PlannedCommand
+authored-result identity and result-ledger contract. In particular,
+do not turn the existing pattern-only path fields into a large
+untyped optional parameter bag. Inspect the actual pattern path
+binding and sketch cache before deciding the smallest shared
+representation of observed ordered guide curves. Keep validation of
+closed contour patterns separate from validation of open sweep guides.
+
+### Implementation review gates
+
+1. Authoring/IR tests prove public construction, exact operands,
+   independent units, and invalid-input atomicity without CAD.
+2. Source tests prove the existing sketch basis, ordered guide
+   references, and exact material target in each concrete command.
+3. Runtime tests reproduce independent analytic geometry and cold
+   reopening from public models; compare the direct research results
+   without confusing engine feasibility with CBPF acceptance.
+4. Compose each accepted new solid with an existing receiver and
+   qualify a shared-history/placement witness. Do not claim arbitrary
+   applied pattern or topology reference support from a new-body test.
+5. Check the actual diff: no new producer whitelist in the common
+   ShapeIR, no duplicate receiver history, no new ledger, no parked
+   relation solver dependency. Document remaining adapter-specific
+   eligibility rules and exact evidence.
+
+Named sweep/pipe/coil boundaries are not part of this initial scope.
+The S185 linear and circular boundary mapping does not by itself
+establish a physical correspondence for a general path or helix.
+The signatures in section 8 remain proposed; this reconciliation
+does not authorize implementation against an unmerged S185 candidate.
