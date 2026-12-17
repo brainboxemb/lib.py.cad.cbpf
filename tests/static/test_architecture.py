@@ -1984,13 +1984,10 @@ def test_layer_dependencies() -> None:
         "backend/solidcraft/translators/modifiers.py": {
             "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.commands.extrude",
-            "cbpf.backend.solidcraft.commands.mirror",
-            "cbpf.backend.solidcraft.commands.pattern",
             "collections.abc",
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.commands.edge_modifier",
             "cbpf.backend.solidcraft.commands.hole",
-            "cbpf.backend.solidcraft.commands.naming",
             "cbpf.backend.solidcraft.commands.rotate",
             "cbpf.backend.solidcraft.commands.shell",
             "cbpf.backend.solidcraft.named_edges",
@@ -2005,6 +2002,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
             "cbpf.shared.geometry.rotation",
             "cbpf.shared.geometry.plane",
+            "cbpf.ir.operations.history",
         },
         "backend/solidcraft/translators/transforms.py": {
             "cbpf.backend.solidcraft.commands.pattern",

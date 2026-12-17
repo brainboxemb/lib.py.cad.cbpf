@@ -49,6 +49,7 @@ from cbpf.backend.solidcraft.translators.plan import (
 )
 from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan as JoinEdgePlan
 from cbpf.backend.solidcraft.translators.plan import PlannedCommand as PlannedCommand
+from cbpf.backend.solidcraft.translators.plan import authored_source_path
 from cbpf.backend.solidcraft.translators.plan import planning_error as _copy_error
 from cbpf.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from cbpf.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
@@ -946,14 +947,15 @@ class ShapeTranslator:
                 if isinstance(command.edges, Edges):
                     members = command.edges.constituents()
                     if any(member.kind == "profile" for member in members):
-                        named_source = source
-                        while commands[named_source].sheet is None:
-                            target = commands[named_source].target
-                            if not isinstance(target, int):
-                                raise _copy_error("Missing named sheet base.")
-                            named_source = target
+                        path = geometry.source.operations.source_path("profile")
+                        if not path or not isinstance(path[-1].producer, SheetBaseIR):
+                            raise _copy_error("Missing named sheet base.")
+                        named_source = authored_source_path(
+                            _PlanContext(self, commands, copies), source, path[-1]
+                        )[-1]
                         base = commands[named_source].sheet
-                        assert base is not None
+                        if base is None:
+                            raise _copy_error("Missing planned sheet base.")
                         groups = tuple(
                             plan_sheet_profile(
                                 base.sketch, base.rule.expected[0], member

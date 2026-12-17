@@ -455,9 +455,12 @@ skins reuse ProfilePick. Loft's multiple source roles are represented
 neutrally but its evaluated named boundaries are not implemented.
 The single-sketch observation path remains bounded. Scale, feature
 mirror and other unmeasured topology mappings remain explicitly
-unsupported. Sheet and named-operation binding still have specific
-consumers; these must be reviewed before claiming full generic
-topology closure.
+unsupported. Named sheet selection and named operation binding now use the same
+exact authored origin mapping. SheetBaseIR remains the qualified
+physical skin producer; an applied named operation must still have a
+qualified observed feature lowering. Neither consumer reconstructs
+its source from command-family recognition. This does not imply full
+generic topology closure.
 
 This is authored dependency, not a list of realized SolidCraft
 features. These identities must remain distinct:

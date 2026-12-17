@@ -582,3 +582,9 @@ verifications:
     method: Inspect distinct Loft sections sharing local names and request a bare named modifier.
     criteria:
       - The exact sections remain separate and the ambiguous name is rejected.
+  - id: VER-SHAPE-PROFILE-REPLAY
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: integration.forge
+    method: Chamfer the original vertical edge of a named extrusion after an applied blind-hole repeat, save and edit height, bevel and bore dimensions.
+    criteria:
+      - One closed receiver has independently calculated volume and bounds after each edit and reopening.

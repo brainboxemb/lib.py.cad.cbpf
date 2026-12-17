@@ -28,6 +28,8 @@ def test_operation_labels_and_plan_bind_exact_receiver():
     assert plan[-1].operation_sources == (1, 1)
     assert plan[1].command.name == "outer"
     assert plan[1].named_feature is None
+    assert ir.named_operations()[1][1] is body.to_ir()
+    assert plan[1].authored_result is body.to_ir()
 
 
 @pytest.mark.parametrize("name", ["", " ", " padded", 5])
@@ -165,6 +167,7 @@ def test_named_hole_cap_binds_the_exact_prior_cut():
     assert plan[-1].operation_sources == (1,)
     assert plan[1].named_feature == "Bore"
     assert plan[2].named_feature is None
+    assert plate.to_ir().named_operations()[0][1] is plan[1].authored_result
 
 
 def test_suppressed_and_ambiguous_named_holes_are_rejected():

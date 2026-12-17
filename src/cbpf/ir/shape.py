@@ -354,11 +354,15 @@ class ShapeIR:
 
     def operation_names(self) -> tuple[str, ...]:
         """Return names on the supported ordered material history."""
-        names: list[str] = []
+        return tuple(name for name, _ in self.named_operations())
+
+    def named_operations(self) -> tuple[tuple[str, ShapeIR], ...]:
+        """Retain each named operation's exact authored result, newest first."""
+        names: list[tuple[str, ShapeIR]] = []
         for current in self.operations.snapshots():
             lineage = lineage_of(current)
             if current.operation_name is not None:
-                names.append(current.operation_name)
+                names.append((current.operation_name, current))
             elif (
                 lineage is not None
                 and lineage.relation is Relation.CUT
@@ -376,7 +380,7 @@ class ShapeIR:
                 and current.feature_name is not None
                 and not current.feature_suppressed
             ):
-                names.append(current.feature_name)
+                names.append((current.feature_name, current))
             if lineage is None or lineage.continuity is Continuity.BOUNDARY:
                 return tuple(names)
             # A feature pattern retains the receiver, unlike a body pattern.

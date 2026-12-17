@@ -7,9 +7,6 @@ from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
-from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
-from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
-from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.named_edges import plan_named_edges, plan_named_member
@@ -24,6 +21,7 @@ from cbpf.backend.solidcraft.translators.plan import (
 )
 from cbpf.backend.solidcraft.translators.plastic import translate_plastic
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.operations.history import MaterialUse, SourceContinuity, lineage_of
 from cbpf.ir.scalar import add_scalar
 from cbpf.ir.shape import (
     CounterboreIR,
@@ -182,13 +180,17 @@ def plan_modifier(
             named_picks=picks,
             named_groups=groups,
             operation_sources=tuple(
-                _operation_source(context, source, str(member.names[0]))
+                _operation_source(
+                    context, source, geometry.source, str(member.names[0])
+                )
                 if member.kind == "operation"
                 else None
                 for member in members
             ),
             face_pairs=tuple(
-                _face_pair(context, source, member.names, operations)
+                _face_pair(
+                    context, source, geometry.source, member.names, operations
+                )
                 if operations
                 else None
                 for member, (_, operations) in zip(members, named_members, strict=True)
@@ -233,54 +235,53 @@ def _join_edge_plan(
     return JoinEdgePlan(tuple(joins), joins[selected], selection.faces)
 
 
-def _operation_source(context: PlanContext, source: int, name: str) -> int:
-    """Bind the exact earlier operation on this receiver's command history."""
-    matches: list[int] = []
-    while True:
-        step = context.step(source)
-        command = step.command
-        if (isinstance(command, EdgeModifierCommand) and command.name == name) or (
-            (
-                isinstance(command, HoleCommand)
-                or (
-                    isinstance(command, ExtrudeCommand)
-                    and command.operation == "cut"
-                    and step.extrusion is not None
-                    and step.target is not None
-                    and step.tool is None
-                )
-            )
-            and step.named_feature == name
-            and not step.feature_suppressed
-        ):
-            matches.append(source)
-        if (
-            not isinstance(
-                command,
-                (
-                    EdgeModifierCommand,
-                    HoleCommand,
-                    MoveCommand,
-                    RotateCommand,
-                    RenameBodyCommand,
-                ),
-            )
-            and getattr(command, "operation", None) != "cut"
-            and not (isinstance(command, PatternCommand) and command.feature_sources)
-            and not isinstance(command, FeatureMirrorCommand)
-        ):
-            break
-        if not isinstance(step.target, int):
-            break
-        source = step.target
+def _operation_source(
+    context: PlanContext, source: int, receiver: ShapeIR, name: str
+) -> int:
+    """Bind the exact authored operation, then check its physical lowering."""
+    matches = [
+        node for label, node in receiver.named_operations() if label == name
+    ]
     if len(matches) != 1:
         raise _named_history_error("Expected one exact named operation on receiver.")
-    return matches[0]
+    origin = matches[0]
+    for node in receiver.operations.snapshots():
+        if node is origin:
+            break
+        link = lineage_of(node)
+        if (
+            link is None
+            or link.source_continuity is not SourceContinuity.RETAIN
+            or link.use is MaterialUse.SCALE
+        ):
+            raise _named_history_error("Named operation crosses unsupported history.")
+    index = authored_source_path(context, source, origin)[-1]
+    step = context.step(index)
+    command = step.command
+    if isinstance(command, EdgeModifierCommand) and command.name == name:
+        return index
+    if (
+        (
+            isinstance(command, HoleCommand)
+            or (
+                isinstance(command, ExtrudeCommand)
+                and command.operation == "cut"
+                and step.extrusion is not None
+                and step.target is not None
+                and step.tool is None
+            )
+        )
+        and step.named_feature == name
+        and not step.feature_suppressed
+    ):
+        return index
+    raise _named_history_error("Named operation has no qualified physical lowering.")
 
 
 def _face_pair(
     context: PlanContext,
     source: int,
+    receiver: ShapeIR,
     names: tuple[object, ...],
     operations: tuple[str, ...],
 ) -> tuple[int | str, int | str]:
@@ -289,8 +290,12 @@ def _face_pair(
     if not isinstance(first, str) or not isinstance(second, str):
         raise _named_history_error("Expected exact face provenance names.")
     return (
-        _operation_source(context, source, first) if first in operations else first,
-        _operation_source(context, source, second) if second in operations else second,
+        _operation_source(context, source, receiver, first)
+        if first in operations
+        else first,
+        _operation_source(context, source, receiver, second)
+        if second in operations
+        else second,
     )
 
 

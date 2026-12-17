@@ -125,7 +125,7 @@ def test_revolved_named_rims(selection, native_case, native_session, native_quer
             assert check(backend, *expected) == inner_name
 
 
-@pytest.mark.verifies("VER-REVOLVE-NAMED-RINGS", id="TEST-LINEAR-NAMED-RECEIVER")
+@pytest.mark.verifies("VER-SHAPE-PROFILE-REPLAY", id="TEST-LINEAR-NAMED-RECEIVER")
 def test_extruded_named_edge_after_pattern(native_case, native_session, native_query):
     """Given: A named rectangular extrusion and an applied blind-hole repeat.
     When: Chamfer the original vertical edge and edit the saved dimensions.
