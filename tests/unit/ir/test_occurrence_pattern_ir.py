@@ -11,7 +11,12 @@ from cbpf.ir import (
     ShapeIR,
 )
 from cbpf.ir.component import PlacementIR
-from cbpf.ir.operations.history import AuthoredOperationIR, OperandCollection
+from cbpf.ir.operations.history import (
+    AuthoredOperationIR,
+    OperandCollection,
+    OperationCollection,
+)
+from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.shape import BooleanIR
 from cbpf.ir.sketch import SketchIR
@@ -67,6 +72,8 @@ def test_solid_sketch_and_occurrence_share_the_authored_operand_contract():
     sketch = SketchIR("Owner", Plane.XY, (seed,), (mirror,))
     part = ComponentIR("Part", (stock,))
     linked = OccurrenceIR(part)
+    body = ShapeIR(cut)
+    assembly = ComponentIR("Assembly", (part, linked), assembly=True)
 
     for operation in (cut, mirror, linked):
         assert isinstance(operation, AuthoredOperationIR)
@@ -76,3 +83,37 @@ def test_solid_sketch_and_occurrence_share_the_authored_operand_contract():
     assert mirror.operands().by_role("source")[0] is mirror.source
     assert sketch.operation_source(mirror) is seed
     assert linked.operands().by_role("source")[0] is part
+
+
+    for collection, expected, equal in (
+        (body.operations, cut, BooleanIR(stock, tool, "cut")),
+        (sketch.operations, mirror, SketchMirrorIR(PatternSourceIR(0), "X")),
+        (assembly.operations, linked, OccurrenceIR(part)),
+    ):
+        assert isinstance(collection, OperationCollection)
+        assert tuple(collection) == collection.ordered()
+        assert collection[-1] is expected
+        assert collection.index_of(expected) == len(collection) - 1
+        assert equal == expected and equal is not expected
+        with pytest.raises(ValueError, match="one exact operation"):
+            collection.index_of(equal)
+
+
+def test_planar_expressions_retain_common_operation_participants():
+    """Given: Two planar primitives, a Boolean expression and its displacement.
+    When: Inspect the operation objects and their original participants.
+    Then: Preserve source identity, semantic roles and the existing payload.
+    """
+    left, right = Circle2DIR(10), Circle2DIR(4)
+    cut = Boolean2DIR("cut", left, right)
+    moved = ProfileMoveIR(cut, (2, 3))
+    assert isinstance(left, AuthoredOperationIR)
+    assert left.operands().items == ()
+    assert cut.operands().by_role("receiver")[0] is left
+    assert cut.operands().by_role("tool")[0] is right
+    assert moved.operands().by_role("source")[0] is cut
+    assert moved.to_dict() == {
+        "type": "profile_move",
+        "source": cut.to_dict(),
+        "offset": [2, 3],
+    }

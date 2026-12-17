@@ -13,6 +13,8 @@ from cbpf.ir.operations.history import (
     MaterialUse,
     OperandCollection,
     OperandReference,
+    OperationCollection,
+    OrderedOperationCollection,
     RestrictedMaterial,
     lineage_of,
     material_closure,
@@ -119,10 +121,10 @@ class ComponentIR:
         validate_owner(self.objects)
 
     @property
-    def operations(self) -> tuple[OccurrenceOperationIR, ...]:
+    def operations(self) -> OperationCollection[OccurrenceOperationIR]:
         """Expose original occurrence operations in their authored order."""
-        return tuple(
-            obj for obj in self.objects if isinstance(obj, OccurrenceOperationIR)
+        return OrderedOperationCollection(
+            tuple(obj for obj in self.objects if isinstance(obj, OccurrenceOperationIR))
         )
 
     def to_dict(self) -> dict[str, object]:

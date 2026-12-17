@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.operations.history import OperandCollection, OperandReference
 from cbpf.ir.primitives2d.profile import ProfileIR, validate_position
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
@@ -25,6 +26,15 @@ class Boolean2DIR(ProfileIR):
                 "INVALID_BOOLEAN", "Expected two planar profiles.", "model_definition"
             )
 
+    def operands(self) -> OperandCollection:
+        """Retain the exact planar Boolean operands and their roles."""
+        return OperandCollection(
+            (
+                OperandReference("receiver", self.left),
+                OperandReference("tool", self.right),
+            )
+        )
+
     def to_dict(self) -> dict[str, object]:
         """Preserve both operands and the authored operation."""
         return {
@@ -45,6 +55,10 @@ class ProfileMoveIR(ProfileIR):
     def __post_init__(self) -> None:
         """Validate local displacement."""
         validate_position(self.offset)
+
+    def operands(self) -> OperandCollection:
+        """Retain the original planar expression without a second history."""
+        return OperandCollection((OperandReference("source", self.source),))
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the independent placement."""

@@ -34,8 +34,8 @@ from cbpf.ir.operations.history import (
     MaterialUse,
     OperandCollection,
     OperandReference,
-    OperationCollection,
     OperationIR,
+    ShapeOperationCollection,
     Relation,
     RestrictedMaterial,
     SourceContinuity,
@@ -135,9 +135,9 @@ class ShapeIR:
         return geometry
 
     @property
-    def operations(self) -> OperationCollection:
+    def operations(self) -> ShapeOperationCollection:
         """Read the exact operation history of this material result."""
-        return OperationCollection(self)
+        return ShapeOperationCollection(self)
 
     geometry: OperationIR | SplitSideIR
     position: tuple[float, float, float] = (0, 0, 0)

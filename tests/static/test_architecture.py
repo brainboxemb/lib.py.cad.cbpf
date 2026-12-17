@@ -1336,6 +1336,7 @@ def test_layer_dependencies() -> None:
         },
         "ir/primitives2d/__init__.py": set(),
         "ir/primitives2d/profile.py": {
+            "cbpf.ir.operations.history",
             "math",
             "abc",
             "cbpf.ir.scalar",
@@ -1415,6 +1416,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/operations/profile.py": {
+            "cbpf.ir.operations.history",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",
@@ -1452,6 +1454,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.plane",
         },
         "ir/sketch.py": {
+            "cbpf.ir.operations.history",
             "cbpf.ir.sketch_reference",
             "cbpf.ir.sketch_dimensions",
             "cbpf.ir.construction_plane",

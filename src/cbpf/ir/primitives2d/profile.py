@@ -1,14 +1,19 @@
 """Neutral planar profile interface and shared coordinate invariants."""
 
 import math
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 
+from cbpf.ir.operations.history import AuthoredOperationIR, OperandCollection
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 
-class ProfileIR(ABC):
+class ProfileIR(AuthoredOperationIR):
     """Base for immutable planar material expressions."""
+
+    def operands(self) -> OperandCollection:
+        """Primitive planar creation has no earlier material operands."""
+        return OperandCollection()
 
     @abstractmethod
     def to_dict(self) -> dict[str, object]:

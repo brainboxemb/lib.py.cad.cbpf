@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, coordinate, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.operations.history import OperationCollection, OrderedOperationCollection
 from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import (
@@ -227,24 +228,23 @@ class SketchIR:
             self.dimensions.validate(self)
 
     @property
-    def operations(self) -> tuple[SketchOperationIR, ...]:
+    def operations(self) -> OperationCollection[SketchOperationIR]:
         """Expose the exact ordered authored sketch operations."""
-        return self.patterns
+        return OrderedOperationCollection(self.patterns)
 
     def operation_source(
         self, operation: SketchOperationIR
     ) -> ProfileIR | SketchOperationIR:
         """Resolve the source of one exact operation in this sketch."""
-        indices = [
-            index for index, item in enumerate(self.patterns) if item is operation
-        ]
-        if len(indices) != 1:
+        try:
+            index = self.operations.index_of(operation)
+        except ValueError as error:
             raise ForgeError(
                 "INVALID_SKETCH_PATTERN",
                 "Expected one exact operation in this Sketch.",
                 "model_definition",
-            )
-        return operation.source.resolve(self.entities, self.patterns, before=indices[0])
+            ) from error
+        return operation.source.resolve(self.entities, self.patterns, before=index)
 
     def standard_basis(self) -> Frame:
         """Return the authored standard-plane basis in owner coordinates."""

@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Generic, TypeVar, overload
 
 from cbpf.shared.diagnostics import ForgeError
 
@@ -123,6 +123,54 @@ class AuthoredOperationIR(ABC):
         ...
 
 
+OperationT = TypeVar("OperationT", bound=AuthoredOperationIR, covariant=True)
+
+
+class OperationCollection(Generic[OperationT], ABC):
+    """Read-only ordered view of original authored operations in one owner."""
+
+    @abstractmethod
+    def ordered(self) -> tuple[OperationT, ...]:
+        """Return the original operation objects in authored order."""
+        ...
+
+    def __iter__(self) -> Iterator[OperationT]:
+        """Iterate the exact authored operation objects."""
+        return iter(self.ordered())
+
+    def __len__(self) -> int:
+        """Return the number of operations in this owner's history."""
+        return len(self.ordered())
+
+    @overload
+    def __getitem__(self, index: int) -> OperationT: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> tuple[OperationT, ...]: ...
+
+    def __getitem__(self, index: int | slice) -> OperationT | tuple[OperationT, ...]:
+        """Inspect original operation identity in authored order."""
+        return self.ordered()[index]
+
+    def index_of(self, operation: AuthoredOperationIR) -> int:
+        """Resolve one exact operation; equal or ambiguous objects do not match."""
+        matches = [index for index, item in enumerate(self) if item is operation]
+        if len(matches) != 1:
+            raise ValueError("Expected one exact operation in this owner.")
+        return matches[0]
+
+
+@dataclass(frozen=True, eq=False)
+class OrderedOperationCollection(OperationCollection[OperationT]):
+    """View an owner's existing ordered operation tuple without cloning objects."""
+
+    items: tuple[OperationT, ...]
+
+    def ordered(self) -> tuple[OperationT, ...]:
+        """Retain the owner's original ordered tuple."""
+        return self.items
+
+
 class OperationIR(AuthoredOperationIR):
     """Common neutral solid operation; concrete geometry owns its inputs."""
 
@@ -202,7 +250,7 @@ def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
 
 
 @dataclass(frozen=True, eq=False)
-class OperationCollection:
+class ShapeOperationCollection(OperationCollection[OperationIR]):
     """A read-only receiver-history view over one immutable material result."""
 
     result: ShapeIR
