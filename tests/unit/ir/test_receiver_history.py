@@ -5,6 +5,7 @@ import pytest
 from cbpf.ir.configuration import local_features
 from cbpf.ir.operations.history import (
     Continuity,
+    Lineage,
     OperationIR,
     Relation,
     RestrictedMaterial,
@@ -667,9 +668,15 @@ def test_operation_policies_dispatch_without_concrete_family_checks():
     Then: Dispatch to the original object without expanding type lists.
     """
 
-    class IndependentProducer(OperationIR):
+    class IndependentOperation(OperationIR):
+        def __init__(self, source):
+            self.source = source
+
         def to_dict(self):
-            return {"type": "independent_producer"}
+            return {"type": "independent_operation"}
+
+        def lineage(self):
+            return Lineage(self.source)
 
         def allows_feature_name(self):
             return True
@@ -677,10 +684,12 @@ def test_operation_policies_dispatch_without_concrete_family_checks():
         def allows_feature_pattern(self):
             return True
 
-    body = ShapeIR(IndependentProducer(), feature_name="Custom")
+    base = ShapeIR(BoxIR(20, 20, 4))
+    body = ShapeIR(IndependentOperation(base), feature_name="Custom")
     assert can_name(body)
     assert is_pattern_source(body)
     assert not can_suppress(body)
+    assert resolve_applied(body, body, eligible=is_pattern_source) is body
 
 
 def test_restricted_origin_retains_exact_selected_partition_role():
@@ -701,3 +710,26 @@ def test_restricted_origin_retains_exact_selected_partition_role():
     assert retained[0] is RestrictedMaterial.RETAINED_SPLIT
     assert retained[1] is side
     assert material_dependencies(side)[0] is split
+
+
+def test_join_operand_history_uses_the_producer_contract():
+    """Given: A new eligible independent producer and two original join tools.
+    When: Resolve the join operands through a copied and moved definition.
+    Then: Preserve exact operand identities and order without a family list.
+    """
+
+    class IndependentProducer(OperationIR):
+        def to_dict(self):
+            return {"type": "independent_producer"}
+
+        def allows_join_operand_reference(self):
+            return True
+
+    base = ShapeIR(IndependentProducer())
+    first = ShapeIR(BoxIR(2, 2, 8))
+    second = ShapeIR(BodyMoveIR(ShapeIR(BodyCopyIR(base)), (3, 0, 0)))
+    joined = ShapeIR(BooleanIR(base, first, "join"))
+    final = ShapeIR(BooleanIR(joined, second, "join"))
+    assert tuple(map(id, final.join_operands())) == tuple(
+        map(id, (base, first, second))
+    )

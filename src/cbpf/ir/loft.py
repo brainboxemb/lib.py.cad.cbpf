@@ -15,6 +15,10 @@ from cbpf.shared.geometry.plane import Plane
 class LoftIR(OperationIR):
     """Two distinct standalone closed sections in their authored order."""
 
+    def allows_join_operand_reference(self) -> bool:
+        """Retain this family's existing independent join-reference eligibility."""
+        return True
+
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Retain exact ordered section identities, not merged contour names."""
         return tuple(OperandReference("profile", section) for section in self.sections)

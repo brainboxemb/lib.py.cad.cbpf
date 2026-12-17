@@ -248,6 +248,7 @@ class OperationIR {
     material_restriction()
     allows_feature_name()
     allows_feature_pattern()
+    allows_join_operand_reference()
     provides_named_feature_faces()
 }
 class PrimitiveGeometryIR
@@ -275,6 +276,8 @@ class OperationCollection {
     ordered()
     source_path()
     restricted_origin()
+    named_operations()
+    join_operands()
 }
 class OperandCollection {
     items : tuple
@@ -956,13 +959,71 @@ eligibility; they do not prove CAD support for additional operations.
 
 | Responsibility | Owner | Remaining review |
 | --- | --- | --- |
-| Material restriction and dependency | Exact operation or output role; OperationCollection traversal | Review placement and result-shape guards against the same contract. |
+| Material restriction and dependency | Exact operation or output role; OperationCollection traversal; component material ownership consumes the restriction | Review placement and remaining result-shape guards against the same contract. |
 | Authored feature naming and repeat eligibility | OperationIR and applicable overrides | Legacy contiguous numeric pattern indices still encode concrete families. |
-| Named feature face availability | HoleIR and BooleanIR; ShapeIR retains exact names | Review continuity and observed topology independently. |
+| Named feature face availability and join sources | Producer declares eligibility; OperationCollection resolves exact named snapshots and ordered join operands | Observed topology remains a separate backend responsibility. |
 | Origin, center, frame and orientation | ShapeIR, primitive and placement implementations | Still mixed; distinguish authored frame, analytic datum and observed CAD geometry before refactoring. |
 | Complete and selected material sets | SplitIR, SplitSideIR, JointCutIR and execution result keys | Audit identity, consumption, ownership and all multi-result paths. |
 | Backend planning | ShapeTranslator and operation-family translators | Separate necessary CAD command lowering from repeated neutral policy. |
 | Sketch and Component | Existing independent IR and owner paths | Inspect comparable operation and participant semantics; no shared inheritance assumed. |
+
+#### Cross-domain ownership comparison
+
+The solid domain now exposes original operation objects through one
+receiver-history view. The sketch and assembly domains already have
+different identity models; they must not inherit solid material
+semantics merely to obtain a common method name.
+
+```mermaid
+classDiagram
+class SketchIR {
+    entities
+    patterns
+    projections
+    dimensions
+}
+class SketchOperationIR
+class ShapeIR
+class OperationCollection
+class ComponentIR {
+    objects
+}
+class OccurrenceIR {
+    source
+    inherit_pose
+}
+class OccurrencePatternIR {
+    source
+    count
+    spacing
+    direction
+}
+class PlacementIR
+class JointIR
+SketchIR --> "0..*" SketchOperationIR : ordered local operations
+ShapeIR ..> OperationCollection : receiver history
+ComponentIR --> "0..*" ShapeIR : owned solid roots
+ComponentIR --> "0..*" ComponentIR : nested definitions
+ComponentIR --> "0..*" OccurrenceIR : linked occurrences
+ComponentIR --> "0..*" OccurrencePatternIR : occurrence repetition
+ComponentIR --> "0..*" PlacementIR : placement intents
+ComponentIR --> "0..*" JointIR : joint intents
+OccurrenceIR --> "1" ComponentIR : definition via source
+OccurrencePatternIR ..> OccurrenceIR : may repeat occurrence
+OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
+```
+
+| Domain | Identity and operation scope | Open consistency work |
+| --- | --- | --- |
+| Sketch | Owner-local entity index; ordered SketchOperationIR entries; exact projection and dimension references | Inspect the concrete entity union and pattern validation in sketch.py; check neutral operand and operation views against actual 2D semantics. |
+| Shape | Exact immutable result snapshots, OperationIR producer and role-aware operands | Complete frame/placement, result-role and legacy numeric selector review. |
+| Component | Owner-local roots, completed definitions, linked occurrences and placement/joint intents | Inspect owner root type lists and occurrence/placement dependency traversal; preserve definition versus occurrence identity. |
+
+The component material-ownership walk now uses the same declared
+material restriction as the shape history. Its special SplitSideIR
+branch remains responsible for paired output-role accounting and exact
+owner identity. It is not a second operation classification system.
+The adapter's supported geometry and command families remain explicit.
 
 The full structural review is still open. Passing geometry tests and
 module dependency checks alone cannot close it. Do not equate fewer

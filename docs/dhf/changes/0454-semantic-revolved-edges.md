@@ -222,3 +222,13 @@ versus neutral policy, and comparable Sketch/Component relationships.
 The architecture document records these as open review items rather
 than an accepted architecture. S186 remains an extension witness;
 no new public selector or engine feature is implied.
+
+The subsequent ownership correction moves named and join history
+queries into OperationCollection, removes the independent join producer
+list from ShapeIR, and delegates component material restrictions to the
+same operation or output role. The shared Lineage predicates preserve
+existing material-application and feature-repeat semantics. A synthetic
+applied operation and independent join producer exercise extension
+without a concrete family list. No new public feature eligibility or
+engine support is asserted. Sketch and Component cross-domain review
+is documented but not complete.

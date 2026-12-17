@@ -14,6 +14,10 @@ ScalarXYZ = tuple[Scalar, Scalar, Scalar]
 class PrimitiveGeometryIR(OperationIR, ABC):
     """Common contract for authored primitives, not realized CAD topology."""
 
+    def allows_join_operand_reference(self) -> bool:
+        """Retain this family's existing independent join-reference eligibility."""
+        return True
+
     @abstractmethod
     def half_extents(self) -> ScalarXYZ:
         """Return exact axis-aligned half extents as authored expressions."""

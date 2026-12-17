@@ -248,89 +248,11 @@ class ShapeIR:
 
     def named_operations(self) -> tuple[tuple[str, ShapeIR], ...]:
         """Retain each named operation's exact authored result, newest first."""
-        names: list[tuple[str, ShapeIR]] = []
-        for current in self.operations.snapshots():
-            lineage = lineage_of(current)
-            if current.operation_name is not None:
-                names.append((current.operation_name, current))
-            elif (
-                lineage is not None
-                and lineage.relation is Relation.CUT
-                and current.producer.provides_named_feature_faces()
-                and current.feature_name is not None
-                and not current.feature_suppressed
-            ):
-                names.append((current.feature_name, current))
-            if lineage is None or lineage.continuity is Continuity.BOUNDARY:
-                return tuple(names)
-            # A feature pattern retains the receiver, unlike a body pattern.
-            # The backend must still observe surviving exact generated faces.
-            if (
-                lineage.relation
-                in (
-                    Relation.CUT,
-                    Relation.MODIFIER,
-                    Relation.TRANSFORM,
-                    Relation.MIRROR,
-                )
-                or (lineage.relation is Relation.JOIN and not lineage.tools)
-                or lineage.relation is Relation.PATTERN
-            ):
-                continue
-            return tuple(names)
-        return tuple(names)
+        return self.operations.named_operations()
 
     def join_operands(self) -> tuple[ShapeIR, ...]:
         """Return the original receiver and the tools of a pure join spine."""
-        tools: list[ShapeIR] = []
-        current = self
-        while True:
-            lineage = lineage_of(current)
-            if (
-                lineage is None
-                or lineage.relation is not Relation.JOIN
-                or len(lineage.tools) != 1
-            ):
-                break
-            tools.append(lineage.tools[0])
-            current = lineage.receiver
-        operands = (current, *reversed(tools))
-        for operand in operands:
-            current = operand
-            while True:
-                lineage = lineage_of(current)
-                if lineage is None or lineage.relation not in (
-                    Relation.COPY,
-                    Relation.MIRROR,
-                    Relation.TRANSFORM,
-                ):
-                    break
-                current = lineage.receiver
-            if not isinstance(
-                current.geometry,
-                (
-                    BoxIR,
-                    ConeIR,
-                    CylinderIR,
-                    SphereIR,
-                    TorusIR,
-                    ExtrudeIR,
-                    RevolveIR,
-                    LoftIR,
-                ),
-            ):
-                raise ForgeError(
-                    "INVALID_EDGE_SELECTION",
-                    "Expected independent operands in an uninterrupted join history.",
-                    "model_definition",
-                )
-        if not tools:
-            raise ForgeError(
-                "INVALID_EDGE_SELECTION",
-                "Expected an ordered join history.",
-                "model_definition",
-            )
-        return operands
+        return self.operations.join_operands()
 
     def join_edge_index(self, selection: Edges) -> int:
         """Bind named source roles to one authored join, ignoring inherited names."""

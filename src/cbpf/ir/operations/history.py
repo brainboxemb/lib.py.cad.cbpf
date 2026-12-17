@@ -83,6 +83,17 @@ class Lineage:
         default=SourceContinuity.STOP, compare=False
     )
 
+    def is_material_application(self) -> bool:
+        """Identify the cut/join subset independently of geometry."""
+        return self.relation in (Relation.JOIN, Relation.CUT)
+
+    def is_applied_repeat(self) -> bool:
+        """Distinguish a same-receiver repeat from independent bodies."""
+        return self.continuity is Continuity.SAME and self.relation in (
+            Relation.PATTERN,
+            Relation.MIRROR,
+        )
+
 
 @dataclass(frozen=True)
 class OperandReference:
@@ -128,12 +139,12 @@ class OperationIR(ABC):
         """Retain the existing neutral repeat eligibility, not engine support."""
         lineage = self.lineage()
         return lineage is not None and (
-            lineage.relation in (Relation.JOIN, Relation.CUT)
-            or (
-                lineage.continuity is Continuity.SAME
-                and lineage.relation in (Relation.PATTERN, Relation.MIRROR)
-            )
+            lineage.is_material_application() or lineage.is_applied_repeat()
         )
+
+    def allows_join_operand_reference(self) -> bool:
+        """Declare eligibility as an independent authored join operand."""
+        return False
 
     def provides_named_feature_faces(self) -> bool:
         """Declare whether a named feature supplies authored face references."""
@@ -217,6 +228,72 @@ class OperationCollection:
                 return tuple(path)
         return ()
 
+    def named_operations(self) -> tuple[tuple[str, ShapeIR], ...]:
+        """Resolve exact named snapshots without crossing reference boundaries."""
+
+        def follows(link: Lineage) -> bool:
+            return link.continuity is Continuity.SAME and (
+                link.relation
+                in (
+                    Relation.CUT,
+                    Relation.MODIFIER,
+                    Relation.TRANSFORM,
+                    Relation.MIRROR,
+                    Relation.PATTERN,
+                )
+                or (link.relation is Relation.JOIN and not link.tools)
+            )
+
+        names: list[tuple[str, ShapeIR]] = []
+        for node, lineage in self._walk(follows):
+            if node.operation_name is not None:
+                names.append((node.operation_name, node))
+            elif (
+                lineage is not None
+                and lineage.relation is Relation.CUT
+                and node.producer.provides_named_feature_faces()
+                and node.feature_name is not None
+                and not node.feature_suppressed
+            ):
+                names.append((node.feature_name, node))
+        return tuple(names)
+
+    def join_operands(self) -> tuple[ShapeIR, ...]:
+        """Resolve the ordered independent operands of a pure join spine."""
+
+        def follows_join(link: Lineage) -> bool:
+            return link.relation is Relation.JOIN and len(link.tools) == 1
+
+        def follows_definition(link: Lineage) -> bool:
+            return link.relation in (
+                Relation.COPY,
+                Relation.MIRROR,
+                Relation.TRANSFORM,
+            )
+
+        tools: list[ShapeIR] = []
+        receiver = self.result
+        for node, lineage in self._walk(follows_join):
+            receiver = node
+            if lineage is not None and follows_join(lineage):
+                tools.append(lineage.tools[0])
+        operands = (receiver, *reversed(tools))
+        for operand in operands:
+            origin = tuple(operand.operations._walk(follows_definition))[-1][0]
+            if not origin.producer.allows_join_operand_reference():
+                raise ForgeError(
+                    "INVALID_EDGE_SELECTION",
+                    "Expected independent operands in an uninterrupted join history.",
+                    "model_definition",
+                )
+        if not tools:
+            raise ForgeError(
+                "INVALID_EDGE_SELECTION",
+                "Expected an ordered join history.",
+                "model_definition",
+            )
+        return operands
+
     def restricted_origin(self) -> tuple[RestrictedMaterial, ShapeIR] | None:
         """Apply continuation rules to the common receiver walk."""
         allowed = frozenset(RestrictedMaterial)
@@ -299,17 +376,13 @@ def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, .
 def is_material_application(node: ShapeIR) -> bool:
     """Identify the existing applied material cut/join subset."""
     lineage = lineage_of(node)
-    return lineage is not None and lineage.relation in (Relation.JOIN, Relation.CUT)
+    return lineage is not None and lineage.is_material_application()
 
 
 def is_applied_repeat(node: ShapeIR) -> bool:
     """Distinguish same-receiver repetition from independent body results."""
     lineage = lineage_of(node)
-    return (
-        lineage is not None
-        and lineage.continuity is Continuity.SAME
-        and lineage.relation in (Relation.PATTERN, Relation.MIRROR)
-    )
+    return lineage is not None and lineage.is_applied_repeat()
 
 
 def is_pattern_source(node: ShapeIR) -> bool:

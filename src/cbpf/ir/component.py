@@ -20,9 +20,7 @@ from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyMoveIR,
     JointCutIR,
-    ScaleIR,
     ShapeIR,
-    SplitIR,
     SplitSideIR,
     has_scale_history,
     split_history,
@@ -634,8 +632,9 @@ def material_ownership(
         root: bool = False,
         allowed: frozenset[RestrictedMaterial] = frozenset(),
     ) -> None:
+        restriction = node.geometry.material_restriction()
         if (
-            isinstance(node.geometry, ScaleIR)
+            restriction is RestrictedMaterial.SCALED
             and RestrictedMaterial.SCALED not in allowed
         ):
             raise ForgeError(
@@ -651,11 +650,14 @@ def material_ownership(
                 "Split sides support only relative Move.",
                 "model_definition",
             )
-        if isinstance(node.geometry, SplitIR) and not (
+        if restriction in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ) and not (
             root
             or (
                 RestrictedMaterial.RETAINED_SPLIT in allowed
-                and node.geometry.keep is not Keep.BOTH
+                and restriction is RestrictedMaterial.RETAINED_SPLIT
             )
         ):
             raise ForgeError(
@@ -686,11 +688,15 @@ def material_ownership(
                 roles.add(side.keep)
             partitions.add(key)
             return
-        if isinstance(node.geometry, JointCutIR) and key not in exclusive:
+        if restriction is RestrictedMaterial.JOINT and key not in exclusive:
             exclusive.update(id(member) for member in material_closure(node))
-        if isinstance(node.geometry, SplitIR) and key not in partitions:
+        if (
+            restriction
+            in (RestrictedMaterial.COMPLETE_SPLIT, RestrictedMaterial.RETAINED_SPLIT)
+            and key not in partitions
+        ):
             partitions.update(id(member) for member in material_closure(node))
-        if isinstance(node.geometry, ScaleIR) and key not in scales:
+        if restriction is RestrictedMaterial.SCALED and key not in scales:
             scales.update(id(member) for member in material_closure(node))
         lineage = lineage_of(node)
         use = lineage.use if lineage is not None else MaterialUse.OTHER

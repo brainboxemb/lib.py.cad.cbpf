@@ -60,6 +60,10 @@ ExtentSideIR = ScalarValue | ToObjectIR | None
 class ExtrudeIR(OperationIR):
     """One solid extrusion from an immutable sketch or planar expression."""
 
+    def allows_join_operand_reference(self) -> bool:
+        """Retain this family's existing independent join-reference eligibility."""
+        return True
+
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Expose the exact profile and authored termination references."""
         result = [OperandReference("profile", self.source)]

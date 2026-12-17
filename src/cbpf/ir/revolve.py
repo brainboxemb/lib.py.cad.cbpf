@@ -38,6 +38,10 @@ class AxisLineIR:
 class RevolveIR(OperationIR):
     """One closed sketch revolved about a coplanar owner-local line."""
 
+    def allows_join_operand_reference(self) -> bool:
+        """Retain this family's existing independent join-reference eligibility."""
+        return True
+
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Retain the authored section and axis as distinct roles."""
         return (
