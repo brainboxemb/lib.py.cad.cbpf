@@ -159,3 +159,13 @@ diagnostic is accepted as an explicit capability boundary; an error
 in either lower modifier remains a failure. Standard additionally
 replays the S184 conical point from explicit flat 180 to 118 degrees
 and checks its independent volume delta.
+
+Run 50025801116 exposed a distinct test-oracle assumption: explicit
+180-to-118 drill-point editing changed the bore wall suffix from
+`side:0` to `side:1` while the separately measured inner ring and
+volume remained correct. A topology-changing Hole edit is not a
+guarantee of the same generated face identifier. Retain the unrelated
+outer chamfer identity, measure the exact current bore ring, require
+its identity across save/reopen, then return to 180 and measure restored
+volume. This correction does not relax the named lower edge geometry
+or the ordinary dimension-edit identity assertions.

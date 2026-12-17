@@ -1,5 +1,6 @@
 """Public semantic circular edge selection and saved geometry replay."""
 
+import json
 import math
 
 import pytest
@@ -212,7 +213,10 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
         ("bore_diameter_mm", 12, (30, 37, 12, 180)),
     )
     if not luxury:
-        states += (("drill_tip_deg", 118, (30, 37, 12, 118)),)
+        states += (
+            ("drill_tip_deg", 118, (30, 37, 12, 118)),
+            ("drill_tip_deg", 180, (30, 37, 12, 180)),
+        )
 
     def check(backend, values, expected):
         (body,) = backend.measure()
@@ -248,20 +252,27 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
         if luxury:
             # Even a failed saved grip replay must not hide a lower-edge
             # selection regression at any of the independently rebuilt sizes.
-            with native_session(ref_output, ref_command, role="build") as backend:
+            case_output, case_command = native_case(
+                f"star_knob_luxury_named_rebuild_{index}"
+            )
+            with native_session(case_output, case_command, role="build") as backend:
                 backend.execute(ModelIR((_star_knob(values, True, True).to_ir(),)))
                 check(backend, values, references[-1])
     if not luxury:
         radius = states[-1][2][2] / 2
         cone = math.pi * radius**3 / (3 * math.tan(math.radians(59)))
-        assert references[-2].volume_mm3 - references[-1].volume_mm3 == pytest.approx(
+        assert references[-3].volume_mm3 - references[-2].volume_mm3 == pytest.approx(
             cone, abs=1e-4
+        )
+        assert references[-1].volume_mm3 == pytest.approx(
+            references[-3].volume_mm3, abs=1e-4
         )
 
     # Reproduce saved-edit behavior with the original coordinate-picked
     # lower modifiers. This separates the pre-existing grip feature from
     # the new semantic lower boundaries; no failed document is saved.
     failed_edit = None
+    reference_errors = []
     if luxury:
         ref_output, ref_command = native_case("star_knob_luxury_saved_reference")
         ref_path = ref_output / "model.sc"
@@ -281,6 +292,7 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
                     ]
                     assert "no longer exists" in edit["errors"][0]["error"]
                     failed_edit = key
+                    reference_errors = edit["errors"]
                     break
                 check(backend, values, references[index])
 
@@ -296,13 +308,22 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
                     backend, "parameters.change", {"name": key, "expression": value}
                 )
                 if key == failed_edit:
-                    assert [error["feature"] for error in edit["errors"]] == [
-                        "grip_top_fillet"
-                    ]
-                    assert "no longer exists" in edit["errors"][0]["error"]
+                    assert edit["errors"] == reference_errors
+                    (output / "grip_replay_boundary.json").write_text(
+                        json.dumps(
+                            {"parameter": key, "value": value, "errors": reference_errors},
+                            indent=2,
+                        )
+                    )
                     break
                 assert edit["errors"] == []
-            assert check(backend, values, references[index]) == names
+            observed = check(backend, values, references[index])
+            if key == "drill_tip_deg":
+                # Changing flat/drilled topology may rename the bore wall.
+                # The unrelated outer chamfer must retain its exact identity.
+                assert observed[0] == names[0]
+                names = observed
+            assert observed == names
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             assert check(backend, values, references[index]) == names
