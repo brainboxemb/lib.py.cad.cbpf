@@ -3,10 +3,15 @@
 from __future__ import annotations
 
 import math
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from dataclasses import dataclass, field
 
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.operations.history import (
+    AuthoredOperationIR,
+    OperandCollection,
+    OperandReference,
+)
 from cbpf.ir.pattern_quantities import (
     grid_origin_index,
     linear_row,
@@ -55,10 +60,14 @@ class PatternSourceIR:
         return {"kind": "pattern" if self.pattern else "entity", "index": self.index}
 
 
-class SketchOperationIR(ABC):
+class SketchOperationIR(AuthoredOperationIR):
     """Common contract for authored sketch-local copy operations."""
 
     source: PatternSourceIR
+
+    def operands(self) -> OperandCollection:
+        """Expose the local source address retained by the authored operation."""
+        return OperandCollection((OperandReference("source", self.source),))
 
     def allows_copy_as_source(self) -> bool:
         """Retain the existing eligibility for a subsequent copy operation."""

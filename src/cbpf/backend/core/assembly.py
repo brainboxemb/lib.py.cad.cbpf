@@ -6,11 +6,13 @@ from cbpf.ir.component import (
     ComponentIR,
     JointIR,
     OccurrenceIR,
+    OccurrenceOperationIR,
     OccurrencePatternIR,
     OwnerObject,
     PlacementIR,
 )
 from cbpf.ir.pose import Pose
+from cbpf.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
@@ -99,6 +101,12 @@ def _collect_plan(
             placements.append(PlannedPlacement(item.target, pose, item))
         elif isinstance(item, OccurrencePatternIR):
             patterns.append(PlannedOccurrencePattern(item, owner))
+        elif isinstance(item, OccurrenceOperationIR) and not isinstance(item, JointIR):
+            raise ForgeError(
+                "BACKEND_UNSUPPORTED_OPERATION",
+                f"No assembly plan for {type(item).__name__}.",
+                "backend_translation",
+            )
 
 
 def _collect_joints(

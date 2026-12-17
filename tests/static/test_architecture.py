@@ -228,6 +228,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
         },
         "backend/core/assembly.py": {
+            "cbpf.shared.diagnostics",
             "dataclasses",
             "cbpf.ir.component",
             "cbpf.ir.pose",
@@ -485,6 +486,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch_pattern.py": {
+            "cbpf.ir.operations.history",
             "__future__",
             "abc",
             "cbpf.ir.primitives2d.circle",
@@ -789,6 +791,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "abc",
             "cbpf.ir.pattern_quantities",
             "cbpf.shared.geometry.keep",
             "cbpf.ir.operations.history",

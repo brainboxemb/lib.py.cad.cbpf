@@ -114,7 +114,16 @@ class OperandCollection:
         return tuple(item.value for item in self.items if item.role == role)
 
 
-class OperationIR(ABC):
+class AuthoredOperationIR(ABC):
+    """Common participant contract for authored operations in any domain."""
+
+    @abstractmethod
+    def operands(self) -> OperandCollection:
+        """Expose the operation's original typed participants or local addresses."""
+        ...
+
+
+class OperationIR(AuthoredOperationIR):
     """Common neutral solid operation; concrete geometry owns its inputs."""
 
     @abstractmethod

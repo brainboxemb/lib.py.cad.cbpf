@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import math
+from abc import abstractmethod
 from dataclasses import dataclass, field
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.operations.history import (
+    AuthoredOperationIR,
     MaterialUse,
+    OperandCollection,
+    OperandReference,
     RestrictedMaterial,
     lineage_of,
     material_closure,
@@ -33,20 +37,26 @@ from cbpf.shared.geometry.keep import Keep
 from cbpf.shared.geometry.vector import Vector
 
 
+class OccurrenceOperationIR(AuthoredOperationIR):
+    """An authored occurrence action interpreted in its exact local owner."""
+
+    @abstractmethod
+    def validate_in_owner(self, owner: _OwnerChronology, before: int) -> None:
+        """Check participants against the preceding owner entries."""
+        ...
+
+    @abstractmethod
+    def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
+        """Serialize this action using the containing owner's exact indices."""
+        ...
+
+
 @dataclass(frozen=True)
 class ComponentIR:
     """A local solid definition with one implicit identity occurrence."""
 
     name: str
-    objects: tuple[
-        ShapeIR
-        | ComponentIR
-        | OccurrenceIR
-        | OccurrencePatternIR
-        | PlacementIR
-        | JointIR,
-        ...,
-    ]
+    objects: tuple[ShapeIR | ComponentIR | OccurrenceOperationIR, ...]
     occurrence_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
@@ -65,17 +75,7 @@ class ComponentIR:
             self, "occurrence_name", occurrence_label(self.occurrence_name)
         )
         if not self.objects or not all(
-            isinstance(
-                obj,
-                (
-                    ShapeIR,
-                    ComponentIR,
-                    OccurrenceIR,
-                    OccurrencePatternIR,
-                    PlacementIR,
-                    JointIR,
-                ),
-            )
+            isinstance(obj, (ShapeIR, ComponentIR, OccurrenceOperationIR))
             for obj in self.objects
         ):
             raise ForgeError(
@@ -87,16 +87,7 @@ class ComponentIR:
         if type(self.assembly) is not bool or (
             self.assembly
             and not all(
-                isinstance(
-                    obj,
-                    (
-                        ComponentIR,
-                        OccurrenceIR,
-                        OccurrencePatternIR,
-                        PlacementIR,
-                        JointIR,
-                    ),
-                )
+                isinstance(obj, (ComponentIR, OccurrenceOperationIR))
                 for obj in self.objects
             )
         ):
@@ -127,6 +118,13 @@ class ComponentIR:
             names.add(name)
         validate_owner(self.objects)
 
+    @property
+    def operations(self) -> tuple[OccurrenceOperationIR, ...]:
+        """Expose original occurrence operations in their authored order."""
+        return tuple(
+            obj for obj in self.objects if isinstance(obj, OccurrenceOperationIR)
+        )
+
     def to_dict(self) -> dict[str, object]:
         """Return the definition without native identities."""
         result: dict[str, object] = {
@@ -148,7 +146,7 @@ class ComponentIR:
 
 
 @dataclass(frozen=True)
-class OccurrenceIR:
+class OccurrenceIR(OccurrenceOperationIR):
     """Linked occurrence with copy-time inheritance or fresh identity pose."""
 
     source: ComponentIR | OccurrenceIR
@@ -167,6 +165,36 @@ class OccurrenceIR:
                 "model_definition",
             )
 
+    def operands(self) -> OperandCollection:
+        """Retain the exact source occurrence or definition."""
+        return OperandCollection((OperandReference("source", self.source),))
+
+    def validate_in_owner(self, owner: _OwnerChronology, before: int) -> None:
+        """Validate linked-copy chronology and register the new occurrence."""
+        source = id(self.source)
+        if source in owner.patterned:
+            raise _invalid_occurrence_pattern(
+                "Copy the source before its terminal pattern."
+            )
+        if (
+            not isinstance(self.source, (ComponentIR, OccurrenceIR))
+            or source not in owner.seen
+        ):
+            raise ForgeError(
+                "INVALID_OCCURRENCE_SOURCE",
+                "An occurrence must refer to an earlier root in the same owner.",
+                "model_definition",
+            )
+        if source in owner.joint_members or _contains_joint(definition_of(self).objects):
+            raise invalid_joint(
+                "Copying attached occurrences or joint assemblies is deferred."
+            )
+        owner.register_occurrence(self)
+
+    def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
+        """Bind the existing linked-copy payload to its exact source index."""
+        return self.to_dict(indices[id(self.source)])
+
     def to_dict(self, source_index: int) -> dict[str, object]:
         """Serialize a model-local source reference, not a native ID."""
         result: dict[str, object] = {"type": "occurrence", "source": source_index}
@@ -178,7 +206,7 @@ class OccurrenceIR:
 
 
 @dataclass(frozen=True, eq=False)
-class OccurrencePatternIR:
+class OccurrencePatternIR(OccurrenceOperationIR):
     """Repeat an exact earlier occurrence along an owner-frame direction."""
 
     source: ComponentIR | OccurrenceIR
@@ -207,6 +235,23 @@ class OccurrencePatternIR:
         if not isinstance(self.spacing, ScalarIR):
             object.__setattr__(self, "spacing", spacing)
         object.__setattr__(self, "direction", direction)
+
+    def operands(self) -> OperandCollection:
+        """Retain the exact original-inclusive occurrence seed."""
+        return OperandCollection((OperandReference("source", self.source),))
+
+    def validate_in_owner(self, owner: _OwnerChronology, before: int) -> None:
+        """Require one earlier source and record terminal pattern membership."""
+        source = id(self.source)
+        if source not in owner.seen or source in owner.patterned:
+            raise _invalid_occurrence_pattern(
+                "Pattern requires an earlier distinct source in the same owner."
+            )
+        owner.patterned.add(source)
+
+    def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
+        """Bind the existing pattern payload to its exact source index."""
+        return self.to_dict(indices[id(self.source)])
 
     def to_dict(self, source_index: int) -> dict[str, object]:
         """Serialize the exact authored reference and symbolic quantities."""
@@ -302,7 +347,7 @@ class RelativePlacementIR:
 
 
 @dataclass(frozen=True)
-class PlacementIR:
+class PlacementIR(OccurrenceOperationIR):
     """An ordered rigid placement action, not a component definition."""
 
     target: ComponentIR | OccurrenceIR
@@ -353,6 +398,47 @@ class PlacementIR:
         if self.rotation is not None:
             Vector(*self.rotation)
 
+    def operands(self) -> OperandCollection:
+        """Retain the target and any exact relative-placement references."""
+        items = (OperandReference("target", self.target),)
+        if self.relative is not None:
+            items += (
+                OperandReference("support", self.relative.support.path[0]),
+                OperandReference("support_reference", self.relative.support),
+                OperandReference("child_reference", self.relative.child),
+            )
+        return OperandCollection(items)
+
+    def validate_in_owner(self, owner: _OwnerChronology, before: int) -> None:
+        """Require earlier participants and preserve placement chronology."""
+        target = id(self.target)
+        if target in owner.patterned:
+            raise _invalid_occurrence_pattern(
+                "Place the source before its terminal pattern."
+            )
+        if target in owner.joint_members:
+            raise invalid_joint("Placement after attachment is deferred.")
+        owner.placed.add(target)
+        if target not in owner.seen:
+            raise ForgeError(
+                "INVALID_PLACEMENT_TARGET",
+                "Placement must target an earlier root in the same owner.",
+                "model_definition",
+            )
+        if self.relative is not None:
+            if id(self.relative.support.path[0]) not in owner.seen:
+                raise _invalid_datum(
+                    "Relative support must be an earlier root in the same owner."
+                )
+            # Resolve only the validated owner prefix.
+            from cbpf.ir.assembly_placement import validate_relative_snapshot
+
+            validate_relative_snapshot(self, owner.objects[:before])
+
+    def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
+        """Bind the existing placement payload to its target and support."""
+        return self.to_dict(indices[id(self.target)], indices)
+
     def to_dict(
         self, target_index: int, indices: dict[int, int] | None = None
     ) -> dict[str, object]:
@@ -373,7 +459,7 @@ class PlacementIR:
 
 
 @dataclass(frozen=True)
-class JointIR:
+class JointIR(OccurrenceOperationIR):
     """One native revolute relationship between exact sibling occurrences."""
 
     parent: ComponentIR | OccurrenceIR
@@ -422,6 +508,37 @@ class JointIR:
                 )
             joint_frame(endpoint, anchor)
 
+    def operands(self) -> OperandCollection:
+        """Retain exact sibling endpoints and their authored anchor values."""
+        return OperandCollection(
+            (
+                OperandReference("parent", self.parent),
+                OperandReference("child", self.child),
+                OperandReference("parent_anchor", self.parent_anchor),
+                OperandReference("child_anchor", self.child_anchor),
+            )
+        )
+
+    def validate_in_owner(self, owner: _OwnerChronology, before: int) -> None:
+        """Validate sibling membership, attachment and joint-name chronology."""
+        endpoints = {id(self.parent), id(self.child)}
+        if (
+            not endpoints <= owner.seen
+            or endpoints & owner.joint_members
+            or id(self.child) in owner.placed
+            or self.name in owner.joint_names
+        ):
+            raise invalid_joint(
+                "Joint requires earlier siblings, unique name and an unplaced child; "
+                "joint chains are deferred."
+            )
+        owner.joint_members.update(endpoints)
+        owner.joint_names.add(self.name)
+
+    def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
+        """Bind the existing joint payload to exact sibling indices."""
+        return self.to_dict(indices)
+
     def to_dict(self, indices: dict[int, int]) -> dict[str, object]:
         """Serialize exact sibling indices and local anchor provenance."""
         result: dict[str, object] = {
@@ -444,16 +561,7 @@ class JointIR:
         return result
 
 
-OwnerObject = (
-    ShapeIR
-    | SketchIR
-    | ProfileIR
-    | ComponentIR
-    | OccurrenceIR
-    | OccurrencePatternIR
-    | PlacementIR
-    | JointIR
-)
+OwnerObject = ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceOperationIR
 
 
 def joint_frame(
@@ -492,108 +600,54 @@ def label_of(obj: ComponentIR | OccurrenceIR) -> str | None:
     return obj.occurrence_name if isinstance(obj, ComponentIR) else obj.name
 
 
+@dataclass
+class _OwnerChronology:
+    """Transient local identity and action state for validating one owner."""
+
+    objects: tuple[OwnerObject, ...]
+    identities: set[int]
+    seen: set[int] = field(default_factory=set)
+    labels: set[str] = field(default_factory=set)
+    joint_names: set[str] = field(default_factory=set)
+    joint_members: set[int] = field(default_factory=set)
+    placed: set[int] = field(default_factory=set)
+    patterned: set[int] = field(default_factory=set)
+
+    def register_occurrence(self, obj: ComponentIR | OccurrenceIR) -> None:
+        """Register one exact local occurrence and a unique optional label."""
+        key = id(obj)
+        if key in self.identities:
+            raise ForgeError(
+                "INVALID_OCCURRENCE_SOURCE",
+                "An authored occurrence cannot belong to multiple roots.",
+                "model_definition",
+            )
+        self.identities.add(key)
+        self.seen.add(key)
+        label = label_of(obj)
+        if label is not None:
+            if label in self.labels:
+                raise ForgeError(
+                    "DUPLICATE_OCCURRENCE_NAME",
+                    f"Duplicate sibling occurrence name: {label}.",
+                    "model_definition",
+                )
+            self.labels.add(label)
+
+
 def validate_owner(
     objects: tuple[OwnerObject, ...], used: set[int] | None = None
 ) -> None:
-    """Check local chronology, labels and unique recursive identities."""
+    """Check recursive ownership; each operation validates its local chronology."""
     if used is None:
         material_ownership(objects)
-    identities = set() if used is None else used
-    seen: set[int] = set()
-    labels: set[str] = set()
-    joint_names: set[str] = set()
-    joint_members: set[int] = set()
-    placed: set[int] = set()
-    patterned: set[int] = set()
+    owner = _OwnerChronology(objects, set() if used is None else used)
     for index, obj in enumerate(objects):
-        if isinstance(obj, OccurrencePatternIR):
-            source = id(obj.source)
-            if source not in seen or source in patterned:
-                raise _invalid_occurrence_pattern(
-                    "Pattern requires an earlier distinct source in the same owner."
-                )
-            patterned.add(source)
-        if isinstance(obj, PlacementIR) and id(obj.target) in patterned:
-            raise _invalid_occurrence_pattern(
-                "Place the source before its terminal pattern."
-            )
-        if isinstance(obj, OccurrenceIR) and id(obj.source) in patterned:
-            raise _invalid_occurrence_pattern(
-                "Copy the source before its terminal pattern."
-            )
-        if isinstance(obj, JointIR):
-            endpoints = {id(obj.parent), id(obj.child)}
-            if (
-                not endpoints <= seen
-                or endpoints & joint_members
-                or id(obj.child) in placed
-                or obj.name in joint_names
-            ):
-                raise invalid_joint(
-                    "Joint requires earlier siblings, unique name and an unplaced child; "
-                    "joint chains are deferred."
-                )
-            joint_members.update(endpoints)
-            joint_names.add(obj.name)
-        if isinstance(obj, PlacementIR):
-            if id(obj.target) in joint_members:
-                raise invalid_joint("Placement after attachment is deferred.")
-            placed.add(id(obj.target))
-        if isinstance(obj, PlacementIR) and id(obj.target) not in seen:
-            raise ForgeError(
-                "INVALID_PLACEMENT_TARGET",
-                "Placement must target an earlier root in the same owner.",
-                "model_definition",
-            )
-        if (
-            isinstance(obj, PlacementIR)
-            and obj.relative is not None
-            and id(obj.relative.support.path[0]) not in seen
-        ):
-            raise _invalid_datum(
-                "Relative support must be an earlier root in the same owner."
-            )
-        if isinstance(obj, PlacementIR) and obj.relative is not None:
-            # The resolver consumes only the already-validated owner prefix.
-            from cbpf.ir.assembly_placement import validate_relative_snapshot
-
-            validate_relative_snapshot(obj, objects[:index])
-        if isinstance(obj, OccurrenceIR) and (
-            not isinstance(obj.source, (ComponentIR, OccurrenceIR))
-            or id(obj.source) not in seen
-        ):
-            raise ForgeError(
-                "INVALID_OCCURRENCE_SOURCE",
-                "An occurrence must refer to an earlier root in the same owner.",
-                "model_definition",
-            )
-        if isinstance(obj, OccurrenceIR) and (
-            id(obj.source) in joint_members
-            or _contains_joint(definition_of(obj).objects)
-        ):
-            raise invalid_joint(
-                "Copying attached occurrences or joint assemblies is deferred."
-            )
-        if isinstance(obj, (ComponentIR, OccurrenceIR)):
-            if id(obj) in identities:
-                raise ForgeError(
-                    "INVALID_OCCURRENCE_SOURCE",
-                    "An authored occurrence cannot belong to multiple roots.",
-                    "model_definition",
-                )
-            identities.add(id(obj))
-            seen.add(id(obj))
-            label = label_of(obj)
-            if label is not None:
-                if label in labels:
-                    raise ForgeError(
-                        "DUPLICATE_OCCURRENCE_NAME",
-                        f"Duplicate sibling occurrence name: {label}.",
-                        "model_definition",
-                    )
-                labels.add(label)
-        if isinstance(obj, ComponentIR):
-            validate_owner(obj.objects, identities)
+        if isinstance(obj, OccurrenceOperationIR):
+            obj.validate_in_owner(owner, index)
+        elif isinstance(obj, ComponentIR):
+            owner.register_occurrence(obj)
+            validate_owner(obj.objects, owner.identities)
 
 
 def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
@@ -601,12 +655,8 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
     indices = {id(obj): index for index, obj in enumerate(objects)}
     producers: dict[int, int] = {}
     return [
-        obj.to_dict(indices[id(obj.source)])
-        if isinstance(obj, (OccurrenceIR, OccurrencePatternIR))
-        else obj.to_dict(indices[id(obj.target)], indices)
-        if isinstance(obj, PlacementIR)
-        else obj.to_dict(indices)
-        if isinstance(obj, JointIR)
+        obj.to_owner_dict(indices)
+        if isinstance(obj, OccurrenceOperationIR)
         else _shape_role_dict(obj, producers)
         if isinstance(obj, ShapeIR)
         else obj.to_dict()
