@@ -222,7 +222,7 @@ def test_profile_creation_reuses_atomic_material_commit(operation, monkeypatch):
         height = Parameter("height_mm", 10)
         if operation == "profile":
             first = Circle2D(r=2)
-            action = lambda: first.extrude(height, name="Result")
+            action = partial(first.extrude, height, name="Result")
             participants = (first,)
         else:
             with Sketch("First") as first:
@@ -230,13 +230,13 @@ def test_profile_creation_reuses_atomic_material_commit(operation, monkeypatch):
             if operation == "loft":
                 with Sketch("Second", offset=height) as second:
                     Circle2D(r=3).move(x=5)
-                action = lambda: Loft([first, second], name="Result")
+                action = partial(Loft, [first, second], name="Result")
                 participants = (first, second)
             elif operation == "revolve":
-                action = lambda: first.revolve(axis=Axis.Y, name="Result")
+                action = partial(first.revolve, axis=Axis.Y, name="Result")
                 participants = (first,)
             else:
-                action = lambda: first.extrude(height, name="Result")
+                action = partial(first.extrude, height, name="Result")
                 participants = (first,)
         before = tuple(roots.values())
         sources = tuple(participant.to_ir() for participant in participants)

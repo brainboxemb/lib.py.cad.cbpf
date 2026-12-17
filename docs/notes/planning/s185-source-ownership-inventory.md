@@ -285,3 +285,7 @@ Class/function extraction is a lexical top-level inventory, not semantic analysi
 - `frontend/extrusion.py`: `cbpf.frontend.construction_plane`, `cbpf.frontend.parameters`, `cbpf.ir.construction_plane`, `cbpf.ir.coordinates`, `cbpf.ir.extrude`, `cbpf.shared.diagnostics`, `cbpf.shared.geometry.plane`.
 - `frontend/loft.py`: `cbpf.frontend.authoring`, `cbpf.frontend.bodies.shape`, `cbpf.frontend.sketch`, `cbpf.ir.loft`, `cbpf.ir.shape`, `cbpf.shared.diagnostics`.
 - `frontend/operations.py`: `cbpf.ir.operations.history`, `cbpf.ir.shape`.
+
+## Expanded frontend review
+
+The [frontend source map](s185-frontend-source-map.md) covers every frontend module at `36bea7f42c9538560623d5ae6084c74eaa23d3c9` (54 modules, 63 top-level classes, 129 functions). It records actual declarations, stated responsibilities and direct imports. This is complete at frontend declaration-inventory level, not complete method-level assessment. The remaining IR, backend, compilation and shared source need the same declaration mapping and semantic review. The previous 248-file list is the immutable baseline; the candidate has 250 product Python files after the operation package migration.
