@@ -297,7 +297,9 @@ def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4
     while True:
         step = context.step(source)
         command = step.command
-        if step.extrusion is not None and step.target is None:
+        if (
+            step.extrusion is not None or step.revolution is not None
+        ) and step.target is None:
             return source, tuple(reversed(transforms))
         if isinstance(command, MoveCommand):
             x, y, z = command.offset
@@ -313,7 +315,9 @@ def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4
             transforms.append(command.matrix)
         elif not isinstance(
             command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
-        ) and (getattr(command, "operation", None) != "cut"):
+        ) and (getattr(command, "operation", None) != "cut") and not (
+            isinstance(command, PatternCommand) and command.feature_sources
+        ):
             raise _named_history_error("Unsupported named material history.")
         if not isinstance(step.target, int):
             raise _named_history_error("Missing observed extrusion source.")

@@ -10,8 +10,11 @@ from typing import TYPE_CHECKING, Any
 from cbpf.backend.solidcraft.edges import adjacent_faces
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.revolve import RevolveIR
+from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.shape import (
     BodyMoveIR,
+    BodyPatternIR,
     BodyRenameIR,
     BodyRotateIR,
     BooleanIR,
@@ -42,6 +45,8 @@ class NamedPick:
     lower: float
     upper: float
     extent: float | None = None
+    axis_origin: XYZ | None = None
+    axis_direction: XYZ | None = None
 
 
 @dataclass(frozen=True)
@@ -55,6 +60,7 @@ class ObservedPick:
     radius: float | None = None
     edge_name: str | None = None
     adjacency: frozenset[str] = frozenset()
+    normal: XYZ | None = None
 
 
 def plan_named_member(
@@ -71,7 +77,9 @@ def plan_named_member(
             if isinstance(name, str) and name in source.operation_names()
         )
         if operations:
-            contour, _ = _material_contour(source, position, translate)
+            contour, geometry = _material_contour(source, position, translate)
+            if isinstance(geometry, RevolveIR):
+                raise _unsupported()
             profiles = contour.segment_names()
             if any(name in profiles for name in operations):
                 raise ForgeError(
@@ -110,7 +118,12 @@ def plan_named_edges(
 ) -> tuple[NamedPick, ...]:
     """Plan a direct contour extrusion and supported downstream history."""
     contour, geometry = _material_contour(source, position, translate)
-    lower, upper = geometry.bounds()
+    if isinstance(geometry, RevolveIR):
+        if selection.kind == "profile":
+            raise _unsupported()
+        lower, upper = 0.0, 0.0
+    else:
+        lower, upper = geometry.bounds()
     result: list[NamedPick] = []
     names = selection.names
     if selection.kind == "between":
@@ -155,6 +168,16 @@ def plan_named_edges(
                     contour.segments[index - 1].name,
                     lower,
                     upper,
+                    axis_origin=(
+                        _axis_origin(geometry)
+                        if isinstance(geometry, RevolveIR)
+                        else None
+                    ),
+                    axis_direction=(
+                        geometry.axis.direction
+                        if isinstance(geometry, RevolveIR)
+                        else None
+                    ),
                 )
             )
         else:
@@ -249,11 +272,24 @@ def observe_named_edges(
                 raise _invalid(f"No unique surviving sketch vertex {pick.name!r}.")
             point_id = next(iter(common))
             local = curve["start_at"] if curve["start"] == point_id else curve["end_at"]
-            observed = ObservedPick(
-                pick.name,
-                _at(frame, local, pick.lower),
-                _at(frame, local, pick.upper),
-            )
+            if pick.axis_origin is not None and pick.axis_direction is not None:
+                point = _at(frame, local, 0)
+                axis = pick.axis_direction
+                delta = sub(point, pick.axis_origin)
+                station = dot(delta, axis)
+                center = add(pick.axis_origin, _scaled(axis, station))
+                radius = math.dist(center, point)
+                if radius <= _TOL:
+                    raise _invalid(f"Axis vertex {pick.name!r} has no circular edge.")
+                observed = ObservedPick(
+                    pick.name, point, point, center, radius, normal=axis
+                )
+            else:
+                observed = ObservedPick(
+                    pick.name,
+                    _at(frame, local, pick.lower),
+                    _at(frame, local, pick.upper),
+                )
         else:
             assert pick.extent is not None
             center = None
@@ -281,6 +317,7 @@ def observe_named_edges(
             observed.radius,
             edge["name"],
             adjacency,
+            observed.normal,
         )
     return result
 
@@ -323,6 +360,13 @@ def bind_named_edges(
                     if current.center is None
                     else _transform(matrix, current.center)
                 ),
+                normal=(
+                    None
+                    if current.normal is None
+                    else sub(
+                        _transform(matrix, current.normal), _transform(matrix, (0, 0, 0))
+                    )
+                ),
             )
         edge = _match(current, edges, faces)
         index = edge["index"]
@@ -336,14 +380,18 @@ def _material_contour(
     source: ShapeIR,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
-) -> tuple[ContourIR, ExtrudeIR]:
+) -> tuple[ContourIR, ExtrudeIR | RevolveIR]:
     """Resolve the same bounded material history for all named selectors."""
+    crossed_pattern = False
     while True:
         if source.position != (0, 0, 0):
             raise _unsupported()
         current = source.geometry
         if isinstance(current, BooleanIR) and current.operation == "cut":
             source = current.left
+        elif isinstance(current, BodyPatternIR) and current.has_feature_source:
+            crossed_pattern = True
+            source = current.source
         elif isinstance(
             current, (EdgeModifierIR, BodyMoveIR, BodyRotateIR, BodyRenameIR, HoleIR)
         ):
@@ -351,8 +399,24 @@ def _material_contour(
         else:
             break
     geometry = source.geometry
+    if isinstance(geometry, RevolveIR):
+        sketch = geometry.source
+        if (
+            scalar_value(geometry.angle) != 360
+            or isinstance(geometry.angle, ScalarIR)
+            or geometry.sym
+            or source.position != (0, 0, 0)
+            or position != (0, 0, 0)
+            or not isinstance(sketch.plane, Plane)
+            or sketch.patterns
+            or len(sketch.entities) != 1
+            or not isinstance(sketch.entities[0], ContourIR)
+        ):
+            raise _unsupported()
+        return sketch.entities[0], geometry
     if (
-        not isinstance(geometry, ExtrudeIR)
+        crossed_pattern
+        or not isinstance(geometry, ExtrudeIR)
         or geometry.through_all
         or geometry.has_extended_extent
         or geometry.profiles is not None
@@ -369,6 +433,15 @@ def _material_contour(
     ):
         raise _unsupported()
     return plan.sketch.entities[0], geometry
+
+
+def _axis_origin(geometry: RevolveIR) -> XYZ:
+    x, y, z = geometry.axis.origin
+    return scalar_value(x), scalar_value(y), scalar_value(z)
+
+
+def _scaled(vector: XYZ, scale: float) -> XYZ:
+    return vector[0] * scale, vector[1] * scale, vector[2] * scale
 
 
 def _transform(matrix: Matrix4, point: XYZ) -> XYZ:
@@ -403,7 +476,9 @@ def _match(
             continue
         if len(a) != 3 or len(b) != 3:
             continue
-        if pick.center is None:
+        if pick.normal is not None:
+            match = _matches_revolved_ring(pick, edge, adjacent)
+        elif pick.center is None:
             chord = math.dist(a, b)
             if not math.isclose(edge["length"], chord, abs_tol=_TOL):
                 continue
@@ -432,6 +507,26 @@ def _match(
     if len(matches) != 1:
         raise _invalid(f"Expected one surviving exact edge for {pick.name!r}.")
     return matches[0]
+
+
+def _matches_revolved_ring(
+    pick: ObservedPick, edge: dict[str, Any], adjacent: frozenset[str]
+) -> bool:
+    """Require one complete circle at the observed axial station and radius."""
+    assert (
+        pick.center is not None and pick.radius is not None and pick.normal is not None
+    )
+    if pick.adjacency and pick.adjacency != adjacent:
+        return False
+    if not math.isclose(edge["length"], 2 * math.pi * pick.radius, abs_tol=1e-5):
+        return False
+    for key in ("start", "end", "mid"):
+        delta = sub(_xyz(edge.get(key)), pick.center)
+        if abs(dot(delta, pick.normal)) >= _TOL or not math.isclose(
+            math.hypot(*delta), pick.radius, abs_tol=_TOL
+        ):
+            return False
+    return True
 
 
 def _on_segment(point: XYZ, start: XYZ, end: XYZ) -> bool:
@@ -481,7 +576,7 @@ def _at(frame: Frame, point: Any, extent: float) -> XYZ:
 def _unsupported() -> ForgeError:
     return ForgeError(
         "BACKEND_UNSUPPORTED_OPERATION",
-        "Named selection requires a qualified single material contour extrusion.",
+        "Named selection requires a qualified single material contour extrusion or revolve.",
         "backend_translation",
     )
 

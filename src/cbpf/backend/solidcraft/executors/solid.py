@@ -263,8 +263,15 @@ class SolidExecutor:
                 if not isinstance(command, RevolveCommand):
                     raise invalid_response("Expected a revolve command.")
                 sketch_id, _, _, _ = self._sketches.create(
-                    step.revolution.sketch, require_single_profile=True
+                    step.revolution.sketch,
+                    named_bindings=(
+                        source_bindings
+                        if self.topology.requires_named_source(index)
+                        else None
+                    ),
+                    require_single_profile=True,
                 )
+                source_sketch = sketch_id
                 sketches.append(sketch_id)
                 command = command.bind_sketch(sketch_id)
             if step.loft is not None:
