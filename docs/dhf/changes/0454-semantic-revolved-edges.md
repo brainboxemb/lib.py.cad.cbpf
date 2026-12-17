@@ -46,3 +46,15 @@ authored expressions and saved feature dependencies.
 4. Update existing API/specification/verification and CHANGELOG.
    Focused tests then full Draft, Ready and permanent evidence.
    No MAIN/runtime change.
+
+## Object-model correction before Ready
+
+The maintainer identified repeated operation-specific selection patches.
+The [object model review](../../notes/planning/s185-object-model-review.md)
+records the actual class and instance relationships, the three duplicate
+history decisions, the proposed common source/path and observation
+contracts, and cross-operation reconciliation. This is a design for
+review, not an accepted implementation. Preserve the existing four
+positive witnesses, do not add more producer-specific patches, and
+resolve the common ownership path before Ready. No new public selector
+syntax or parked sketch-solver expansion is authorized by this note.
