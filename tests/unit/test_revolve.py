@@ -6,9 +6,11 @@ from cbpf import (
     Axis,
     AxisLine,
     Box,
+    Edges,
     ForgeError,
     Parameter,
     Plane,
+    Polygon2D,
     Rectangle2D,
     Sketch,
     Vector,
@@ -167,3 +169,36 @@ def test_positioned_explicit_lines_and_unproven_axes():
         Rectangle2D(4, 10).move(x=2, y=5)
     with pytest.raises(ForgeError, match="fixed sketch rotation"):
         tilted.revolve(axis=Axis.Z)
+
+
+@pytest.mark.verifies("VER-REVOLVE-NAMED-INTENT", id="TEST-REVOLVE-NAMED-INTENT")
+def test_revolved_named_edge_intent():
+    """Given: Named full-turn and partial-turn original profiles.
+    When: Select a surviving vertex, a foreign vertex, or a cap.
+    Then: Only the exact supported full-turn selector reaches the plan.
+    """
+    with Sketch() as sketch:
+        profile = Polygon2D(
+            [("a", (0, 2)), ("b", (10, 2)), ("c", (10, 5)), ("d", (0, 5))]
+        )
+    body = sketch.revolve(axis=Axis.X)
+    assert body.vertices["c"].source is profile.vertices["c"].source
+    result = body.chamfer(1, edges=Edges.from_vertices(body.vertices["c"]))
+    plan = ShapeTranslator().translate(ModelIR((result.to_ir(),)))
+    assert plan[-1].named_source == 0
+    assert plan[-1].named_picks[0].axis_direction == (1, 0, 0)
+    other = Polygon2D(
+        [("a", (0, 2)), ("b", (10, 2)), ("c", (10, 5)), ("d", (0, 5))]
+    )
+    with pytest.raises(ForgeError):
+        body.fillet(1, edges=Edges.from_vertices(other.vertices["c"]))
+    with pytest.raises(ForgeError):
+        body.fillet(1, edges=Edges.from_vertices("missing"))
+    for selector in (Edges.from_profile("a"), Edges.between("a", "c")):
+        with pytest.raises(ForgeError):
+            invalid = body.fillet(1, edges=selector)
+            ShapeTranslator().translate(ModelIR((invalid.to_ir(),)))
+    partial = sketch.revolve(axis=Axis.X, angle=180)
+    with pytest.raises(ForgeError):
+        invalid = partial.fillet(1, edges=Edges.from_vertices("c"))
+        ShapeTranslator().translate(ModelIR((invalid.to_ir(),)))

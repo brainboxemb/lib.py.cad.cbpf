@@ -60,3 +60,15 @@ verifications:
     criteria:
       - Exactly one direct revolve cut and one feature pattern per orientation, with no separate combine.
       - One closed receiver, analytic volume and both cylinder centers agree after each edit.
+  - id: VER-REVOLVE-NAMED-INTENT
+    verifies: [SPEC-REVOLVE-NAMED-RINGS]
+    owner: unit.legacy
+    method: Inspect exact authored full-turn vertex selection and reject foreign, missing, nonadjacent, cap and partial-turn requests.
+    criteria:
+      - The exact original sketch vertex and revolve plan are retained, with invalid requests refused.
+  - id: VER-REVOLVE-NAMED-RINGS
+    verifies: [SPEC-REVOLVE-NAMED-RINGS, BKS-SC-REVOLVE-NAMED-RINGS]
+    owner: integration.forge
+    method: Fillet the named shoulder and chamfer the outer circular rim of a full-turn stepped annulus using each existing selector, including applied pattern history.
+    criteria:
+      - Independent analytic volume, unmodified inner rim, closed body and saved parameter edits agree.

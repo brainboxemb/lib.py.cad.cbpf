@@ -1,3 +1,10 @@
+# Step0185 — Semantic revolved edges (Candidate)
+
+[Change 0454](changes/0454-semantic-revolved-edges.md), #968/#972.
+Direct outer-rim research passed 50003879932. Reuse existing named
+contour selection and exact topology observation for full turns.
+Public qualification pending. No new selector or runtime.
+
 # Step0184 — Blind-hole drill points (Candidate)
 
 [Change 0453](changes/0453-blind-hole-drill-points.md), #967.
