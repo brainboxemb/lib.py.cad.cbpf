@@ -203,13 +203,13 @@ practical extension, and identifies named revolved-edge selection
 as valuable. Public sketch relations remain parked.
 
 The maintainer approved the public drill-point API at 15:44 UTC.
-Allocate S184 to blind-hole drill points for the four existing Hole
-constructors, Change 0453, candidate #1126. Direct research #1125
-passed all four geometry cases; product qualification is independent.
-Next: S185 semantic revolved-edge selection and S186 Sweep/Pipe/Coil.
-Retain existing selector vocabulary and review exact scope; no new
-reference architecture or generic solver authoring. The next two
-numbers remain provisional until their bounded contracts are reviewed.
+S184 blind-hole drill points (Change 0453, #1126) is accepted on DEV
+f902da01, permanent 50003789148, archive eda3921b verified, Extended
+50004938551 passed. [Completion review](../dhf/history/reviews/step0184-blind-hole-drill-points.md).
+S185 semantic revolved-edge selection is in implementation, Change
+0454 / #1128; direct witness #1127 passed. S186 Sweep/Pipe/Coil remains
+next, with existing path ownership and no new solver-authoring API.
+Retain the existing architecture and exact selector vocabulary.
 
 Selected-face Draft is **already accepted** in S155 (cardinal faces),
 S156 (named contour flanks) and S157 (bounded applied repetition).
@@ -250,6 +250,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S181 | P4 — Remaining one-direction distance modes | Accepted; permanent 49760495303 and exact archive bcbf6ba3 verified |
 | S182 | P4 — Independent rectangular distance modes | Accepted; permanent 49772872640 and exact archive 4408399e verified; [completion review](../dhf/history/reviews/step0182-rectangular-distance-modes.md) |
 | S183 | P4 — Independent extrusion extents | Accepted; permanent 49806091904 and exact archive 4889fe35 verified; [completion review](../dhf/history/reviews/step0183-independent-extrusion-extents.md) |
+| S184 | Blind-hole drill points | Accepted; permanent 50003789148 and exact archive eda3921b verified; [completion review](../dhf/history/reviews/step0184-blind-hole-drill-points.md) |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)
