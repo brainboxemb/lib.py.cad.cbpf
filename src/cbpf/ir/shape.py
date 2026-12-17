@@ -79,7 +79,7 @@ from cbpf.ir.scalar import (
 )
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane, Vector
+from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 from cbpf.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
 from cbpf.shared.geometry.plane import standard_frame

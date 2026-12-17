@@ -325,3 +325,46 @@ Verify Box, Cylinder, Sphere attachment and existing negative cases
 through the public facade; retain every existing qualification gate.
 The change adds no public constructors, serialization fields, supported
 engine features or new roadmap item.
+
+## R6.e — owner chronology and occurrence actions
+
+The inspected validate_owner loop owns separate concrete decisions for
+linked copies, occurrence patterns, placement, joints, repeated
+occurrence identities and nested definitions. owner_dict repeats the
+action family list solely to select the index arguments. ComponentIR
+and its owner serialization also enumerate the concrete action types.
+The assembly planner legitimately requires explicit realization
+semantics (poses, linked copies, joints, repetition).
+
+Keep occurrence creation, placement, patterns and joints as the
+existing authored objects. Introduce the common occurrence operation
+contract for owner validation, owner-indexed serialization and exact
+operands using the existing OperandCollection. This contract does not
+inherit material receiver lineage: occurrences do not consume a solid
+or replace the source definition. A local chronology object owns the
+seen identities, names, prior placement, joint and terminal pattern
+membership. Each existing action checks its own participants and
+updates the chronology; common occurrence registration and recursive
+component membership remain owner responsibilities. Preserve every
+existing ordering constraint, diagnostic code and serialized field.
+Component and occurrence definitions remain distinct from placement
+actions.
+
+Use the existing material OperandCollection across solid, sketch and
+occurrence operations through a common abstract authored-operation
+contract. Sketch copy operands retain the owner-local PatternSourceIR
+address; SketchIR resolves that address to the exact earlier object.
+Do not invent a parallel history or turn a sketch address into a
+body handle. A component exposes its ordered occurrence operations
+from its existing objects, not a second stored collection. Unknown
+occurrence operations may be represented in neutral source inspection,
+but must be rejected during assembly planning before engine effects.
+The bounded Mitcad plan still rejects non-solid roots. The exact
+public APIs, authored data fields, model serialization, role-accounting
+and material restrictions remain unchanged.
+
+Exit evidence: compare existing linked copy, fresh instance, placement,
+pattern and joint regressions, nested ownership and serialization;
+test operation participants and exact local indices, a synthetic
+neutral operation with explicit planner refusal, and existing chronology
+failures. No new public modeling operation is included.

@@ -260,7 +260,9 @@ def plan_boolean(
         geometry.operation == "join"
         and shape.name is None
         and not context.is_copy_dependency(geometry.left)
-        and isinstance(geometry.left.geometry, (PrimitiveGeometryIR, AttachmentIR, AlignmentIR))
+        and isinstance(
+            geometry.left.geometry, (PrimitiveGeometryIR, AttachmentIR, AlignmentIR)
+        )
         and isinstance(geometry.right.geometry, BooleanIR)
     ):
         right = context.realize(geometry.right, position)
