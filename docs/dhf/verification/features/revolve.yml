@@ -72,3 +72,9 @@ verifications:
     method: Fillet the named shoulder and chamfer the outer circular rim of a full-turn stepped annulus using each existing selector, including applied pattern history.
     criteria:
       - Independent analytic volume, unmodified inner rim, closed body and saved parameter edits agree.
+  - id: VER-REVOLVE-STAR-KNOB-LOWER
+    verifies: [SPEC-REVOLVE-NAMED-RINGS, BKS-SC-REVOLVE-NAMED-RINGS]
+    owner: integration.forge
+    method: Reproduce the pinned catalog Star Knob standard and luxury geometry, replace only the lower shoulder and bottom picks, edit three saved dimensions and compare to independently rebuilt coordinate-picked references.
+    criteria:
+      - One closed body with matching volume and bounds; exact outer chamfer and inner bore rings retain their identity and independently calculated radii after each saved edit.

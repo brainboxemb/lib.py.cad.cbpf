@@ -5,23 +5,30 @@ import math
 import pytest
 
 from cbpf import (
+    ArcTo,
     Axis,
+    Circle2D,
     Close,
     Edges,
     Hole,
     LineTo,
     Parameter,
     Path2D,
+    Plane,
     Polygon2D,
+    Right,
     Sketch,
     Start,
+    Up,
     Vector,
+    cadmath,
     feature,
+    num,
 )
 from cbpf.ir import ModelIR
 
 
-@pytest.mark.parametrize("selection", ["between", "vertex", "start", "end"])
+@pytest.mark.parametrize("selection", ["between", "vertex", "start", "end", "rigid"])
 @pytest.mark.verifies("VER-REVOLVE-NAMED-RINGS", id="TEST-REVOLVE-NAMED-RINGS")
 def test_revolved_named_rims(selection, native_case, native_session, native_query):
     """Given: A stepped annular revolution and optional applied hole pattern.
@@ -54,7 +61,11 @@ def test_revolved_named_rims(selection, native_case, native_session, native_quer
         with feature("grip") as grip:
             body = body + Hole(d=2, depth=3, direction=Vector(-1, 0, 0)).at(20, 7, 0)
         body = body.circular_pattern(feature=grip, count=3, axis=Axis.X)
+    rigid = selection == "rigid"
+    if rigid:
+        body = body.rotate(z=90).move(x=3, y=7, z=11)
     outer = {
+        "rigid": Edges.between("bottom", "stem"),
         "between": Edges.between("bottom", "stem"),
         "vertex": Edges.from_vertices(body.vertices[body.vertices.names[1]]),
         "start": Edges.at_start("stem"),
@@ -85,18 +96,29 @@ def test_revolved_named_rims(selection, native_case, native_session, native_quer
         )
         assert measured.name == "Turned" and measured.closed
         assert measured.volume_mm3 == pytest.approx(expected, abs=1e-4)
-        assert measured.minimum == pytest.approx((0, -9, -9), abs=1e-6)
-        assert measured.maximum == pytest.approx((20, 9, 9), abs=1e-6)
+        minimum = (-6, 7, 2) if rigid else (0, -9, -9)
+        maximum = (12, 27, 20) if rigid else (20, 9, 9)
+        assert measured.minimum == pytest.approx(minimum, abs=1e-6)
+        assert measured.maximum == pytest.approx(maximum, abs=1e-6)
+
+        def at_inner_ring(point):
+            if rigid:
+                return (
+                    point[1] == pytest.approx(7, abs=1e-6)
+                    and math.hypot(point[0] - 3, point[2] - 11)
+                    == pytest.approx(bore_r, abs=1e-6)
+                )
+            return (
+                point[0] == pytest.approx(0, abs=1e-6)
+                and math.hypot(point[1], point[2]) == pytest.approx(bore_r, abs=1e-6)
+            )
+
         edges = query(backend, "model.edges", {"body": "Turned"})["edges"]
         inner = [
             edge
             for edge in edges
             if edge["length"] == pytest.approx(2 * math.pi * bore_r, abs=1e-5)
-            and all(
-                p[0] == pytest.approx(0, abs=1e-6)
-                and math.hypot(p[1], p[2]) == pytest.approx(bore_r, abs=1e-6)
-                for p in (edge["start"], edge["end"], edge["mid"])
-            )
+            and all(at_inner_ring(p) for p in (edge["start"], edge["end"], edge["mid"]))
         ]
         assert len(inner) == 1
         return inner[0]["name"]
@@ -173,3 +195,133 @@ def test_extruded_named_edge_after_pattern(native_case, native_session, native_q
             backend.save(path)
             native_query(backend, "doc.open", {"path": str(path)})
             check(backend, *expected)
+
+
+@pytest.mark.parametrize("luxury", [False, True])
+@pytest.mark.verifies("VER-REVOLVE-STAR-KNOB-LOWER", id="TEST-REVOLVE-STAR-KNOB-LOWER")
+def test_star_knob_lower_edges(luxury, native_case, native_session, native_query):
+    """Given: The catalog Star Knob with six reliefs and both finish variants.
+    When: Replace only the lower edge picks, save and edit three dimensions.
+    Then: Compare each state to independently rebuilt coordinate-picked geometry.
+    """
+    variant = "luxury" if luxury else "standard"
+    output, command = native_case(f"star_knob_named_{variant}")
+    path = output / "model.sc"
+    query = native_query
+    states = (
+        (None, None, (28, 35, 10)),
+        ("stem_diameter_mm", 30, (30, 35, 10)),
+        ("overall_height_mm", 37, (30, 37, 10)),
+        ("bore_diameter_mm", 12, (30, 37, 12)),
+    )
+
+    def check(backend, values, expected):
+        (body,) = backend.measure()
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(expected.volume_mm3, abs=1e-4)
+        assert body.minimum == pytest.approx(expected.minimum, abs=1e-6)
+        assert body.maximum == pytest.approx(expected.maximum, abs=1e-6)
+        edges = query(backend, "model.edges", {"body": body.name})["edges"]
+        radii = (values[0] / 2 - 1, values[2] / 2)
+        names = []
+        for radius in radii:
+            matches = [
+                edge
+                for edge in edges
+                if edge["length"] == pytest.approx(2 * math.pi * radius, abs=1e-5)
+                and all(
+                    p[2] == pytest.approx(0, abs=1e-6)
+                    and math.hypot(p[0], p[1]) == pytest.approx(radius, abs=1e-6)
+                    for p in (edge["start"], edge["end"], edge["mid"])
+                )
+            ]
+            assert len(matches) == 1
+            names.append(matches[0]["name"])
+        return tuple(names)
+
+    references = []
+    for index, (_, _, values) in enumerate(states):
+        ref_output, ref_command = native_case(f"star_knob_{variant}_reference_{index}")
+        with native_session(ref_output, ref_command, role="build") as backend:
+            backend.execute(ModelIR((_star_knob(values, luxury, False).to_ir(),)))
+            (body,) = backend.measure()
+            references.append(body)
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((_star_knob(states[0][2], luxury, True).to_ir(),)))
+        names = check(backend, states[0][2], references[0])
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        for index, (key, value, values) in enumerate(states):
+            if key is not None:
+                edit = query(
+                    backend, "parameters.change", {"name": key, "expression": value}
+                )
+                assert edit["errors"] == []
+            assert check(backend, values, references[index]) == names
+            backend.save(path)
+            query(backend, "doc.open", {"path": str(path)})
+            assert check(backend, values, references[index]) == names
+
+
+def _star_knob(values, luxury, semantic):
+    """Reproduce catalog d032c3fa geometry; change only lower edge selection."""
+    stem_d, height, bore_d = values
+    if semantic:
+        stem_d = Parameter("stem_diameter_mm", stem_d)
+        height = Parameter("overall_height_mm", height)
+        bore_d = Parameter("bore_diameter_mm", bore_d)
+    head_r = 27
+    stem_r = stem_d / 2
+    radius = 130
+    ratio = head_r / radius
+    shoulder = height - 16 - radius * (1 - cadmath.sqrt(1 - ratio * ratio))
+    mid_z = height - radius * (1 - cadmath.sqrt(1 - ratio * ratio / 4))
+    with Sketch("Outer profile", plane=Plane.XZ) as profile:
+        Path2D(
+            [
+                Start(0, 0),
+                Right(stem_r, name="bottom"),
+                Up(shoulder, name="stem"),
+                Right(head_r - stem_r, name="shoulder"),
+                Up(16, name="rim"),
+                ArcTo(through=(head_r / 2, mid_z), end=(0, height), name="crown"),
+                Close(name="axis"),
+            ]
+        )
+    knob = profile.revolve(axis=Axis.Z, name="Knob")
+    with Sketch("Grip relief", plane=Plane.XY) as relief:
+        Circle2D(r=17).move(y=39)
+    cutter = relief.extrude(40)
+    knob = (knob - cutter).circular_pattern(
+        source=cutter, count=6, angle=360, axis=Axis.Z
+    )
+    if luxury:
+        y = (head_r**2 + 39**2 - 17**2) / (2 * 39)
+        x = math.sqrt(head_r**2 - y**2)
+        z = num(shoulder + 8)
+        rounded = knob.fillet(
+            2, edges=[(-x, y, z), (x, y, z)], name="grip_side_fillet"
+        )
+        knob = rounded.circular_pattern(source=rounded, count=6, angle=360, axis=Axis.Z)
+        angle = math.radians(60)
+        knob = knob.fillet(
+            2,
+            edges=[
+                (head_r * math.cos(angle), head_r * math.sin(angle), num(shoulder + 16))
+            ],
+            tangent_chain=True,
+            name="grip_top_fillet",
+        )
+    shoulder_edge = (
+        Edges.between("stem", "shoulder")
+        if semantic
+        else [(num(stem_r), 0, num(shoulder))]
+    )
+    bottom_edge = (
+        Edges.between("bottom", "stem") if semantic else [(num(stem_r), 0, 0)]
+    )
+    knob = knob.fillet(2, edges=shoulder_edge)
+    knob = knob.chamfer(1, edges=bottom_edge)
+    return knob + Hole(d=bore_d, depth=20).at(0, 0, 0)

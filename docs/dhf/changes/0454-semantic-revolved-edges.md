@@ -122,3 +122,24 @@ classes, cardinalities, instance and sequence diagrams, explicit
 invariants and remaining capability boundaries. Review source-level
 closure of each duplicate decision site before full qualification.
 Do not implement speculative public API or new engine infrastructure.
+
+## Consumer replay and generic construction checks
+
+The catalog consumer witness reproduces the Star Knob geometry from
+catalog DEV `d032c3fac1230e75e4e63586760d1674939348af`, source
+`models/basic/star_knob/cbpf/star_knob.py` (blob
+`a4896e417483f1250046724015077ab71547ab87`). Both standard and
+luxury variants retain their six reliefs, crown and original flat
+blind bore. Only the two lower edge selectors are changed. Independently
+rebuild the coordinate-picked reference at each edited dimension,
+compare closed-body volume and bounds, and measure the two lower
+concentric rings. This verifies selection equivalence, not a second
+geometry kernel. The upper interrupted grip perimeter is deliberately
+outside this full-ring scope; its existing numeric picks are unchanged.
+The catalog repository is not changed by the library witness.
+
+The source-level construction witness implements an otherwise
+unknown OperationIR and confirms that ShapeIR accepts the common
+contract, not a concrete union. Unsupported adapter lowering and
+geometric orientation remain fail-closed. The existing analytic
+primitive and attached datum behavior is not replaced.
