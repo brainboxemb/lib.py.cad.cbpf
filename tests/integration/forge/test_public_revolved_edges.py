@@ -12,6 +12,7 @@ from cbpf import (
     LineTo,
     Parameter,
     Path2D,
+    Polygon2D,
     Sketch,
     Start,
     Vector,
@@ -122,3 +123,52 @@ def test_revolved_named_rims(selection, native_case, native_session, native_quer
             backend.save(path)
             query(backend, "doc.open", {"path": str(path)})
             assert check(backend, *expected) == inner_name
+
+
+@pytest.mark.verifies("VER-REVOLVE-NAMED-RINGS", id="TEST-LINEAR-NAMED-RECEIVER")
+def test_extruded_named_edge_after_pattern(native_case, native_session, native_query):
+    """The same history contract resolves an extruded edge after an applied repeat."""
+    output, command = native_case("extruded_named_receiver")
+    path = output / "model.sc"
+    height = Parameter("height_mm", 10)
+    bevel = Parameter("bevel_mm", 1)
+    diameter = Parameter("bore_mm", 2)
+    with Sketch("Plate") as profile:
+        Polygon2D(
+            [("a", (0, 0)), ("b", (40, 0)), ("c", (40, 30)), ("d", (0, 30))]
+        )
+    body = profile.extrude(height, name="Plate")
+    with feature("drill") as drill:
+        body = body + Hole(
+            d=diameter, depth=3, direction=Vector(0, 0, -1)
+        ).at(10, 10, height)
+    body = body.linear_pattern(feature=drill, count=3, spacing=10)
+    model = body.chamfer(bevel, edges=Edges.from_vertices(body.vertices["a"]))
+
+    def check(backend, h, c, d):
+        (measured,) = backend.measure()
+        expected = 40 * 30 * h - c**2 * h / 2 - 9 * math.pi * (d / 2) ** 2
+        assert measured.closed
+        assert measured.volume_mm3 == pytest.approx(expected, abs=1e-4)
+        assert measured.minimum == pytest.approx((0, 0, 0), abs=1e-6)
+        assert measured.maximum == pytest.approx((40, 30, h), abs=1e-6)
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((model.to_ir(),)))
+        check(backend, 10, 1, 2)
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        for key, value, expected in (
+            ("height_mm", 12, (12, 1, 2)),
+            ("bevel_mm", 1.5, (12, 1.5, 2)),
+            ("bore_mm", 3, (12, 1.5, 3)),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": key, "expression": value}
+            )
+            assert edit["errors"] == []
+            check(backend, *expected)
+            backend.save(path)
+            native_query(backend, "doc.open", {"path": str(path)})
+            check(backend, *expected)

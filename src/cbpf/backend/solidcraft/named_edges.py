@@ -64,6 +64,7 @@ class LinearVertexPick(NamedPick):
     upper: float
 
     def observe(self, frame: Frame, curve: dict[str, Any], local: Any) -> ObservedPick:
+        """Sweep the vertex along the two linear bounds."""
         return ObservedPick(
             self.name, _at(frame, local, self.lower), _at(frame, local, self.upper)
         )
@@ -77,6 +78,7 @@ class CircularVertexPick(NamedPick):
     axis_direction: XYZ
 
     def observe(self, frame: Frame, curve: dict[str, Any], local: Any) -> ObservedPick:
+        """Resolve the complete ring and reject an axis-degenerate vertex."""
         point = _at(frame, local, 0)
         axis = self.axis_direction
         delta = sub(point, self.axis_origin)
@@ -95,6 +97,7 @@ class ProfilePick(NamedPick):
     extent: float
 
     def observe(self, frame: Frame, curve: dict[str, Any], local: Any) -> ObservedPick:
+        """Map the original segment at its selected extent."""
         center = None
         radius = None
         if curve["type"] == "arc":
@@ -138,12 +141,15 @@ class LinearBoundary(ContourBoundary):
 
     @property
     def supports_profile_faces(self) -> bool:
+        """A linear extrusion has two profile cap boundaries."""
         return True
 
     def vertex(self, name: str, curve: str, previous: str) -> NamedPick:
+        """Construct the expected linear vertex boundary."""
         return LinearVertexPick(name, "vertex", curve, previous, self.lower, self.upper)
 
     def profile(self, name: str, sides: str) -> tuple[NamedPick, ...]:
+        """Construct the selected original profile cap boundaries."""
         extents: tuple[float, ...] = (self.lower, self.upper)
         if sides != "both":
             extents = (self.upper if sides == "top" else self.lower,)
@@ -159,14 +165,17 @@ class CircularBoundary(ContourBoundary):
 
     @property
     def supports_profile_faces(self) -> bool:
+        """A full revolution has no extrusion caps."""
         return False
 
     def vertex(self, name: str, curve: str, previous: str) -> NamedPick:
+        """Construct the expected complete circular boundary."""
         return CircularVertexPick(
             name, "vertex", curve, previous, self.axis_origin, self.axis_direction
         )
 
     def profile(self, name: str, sides: str) -> tuple[NamedPick, ...]:
+        """Reject extrusion-cap selection on a full revolution."""
         raise _unsupported()
 
 
