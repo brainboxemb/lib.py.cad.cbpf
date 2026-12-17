@@ -65,12 +65,14 @@ from cbpf.backend.solidcraft.translators.sheet_metal import (
     translate_sheet_continuation,
     translate_sheet_creation,
 )
-from cbpf.backend.solidcraft.translators.sketch_features import plan_sketch_feature
+from cbpf.backend.solidcraft.translators.sketch_features import (
+    SectionFeaturePlanner,
+    plan_extrusion,
+)
 from cbpf.backend.solidcraft.translators.transforms import plan_transform
 from cbpf.ir.component import ComponentIR, material_ownership
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.operations.history import (
     RestrictedMaterial,
@@ -80,7 +82,6 @@ from cbpf.ir.operations.history import (
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
-from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import add_scalar, scalar_value
 from cbpf.ir.shape import (
     AlignmentIR,
@@ -130,7 +131,7 @@ class ShapeTranslator:
     """Preserve dependencies and local placements in a pure command plan."""
 
     def __init__(self) -> None:
-        """Install supported 3D primitive translators for this instance."""
+        """Install supported primitive and section-feature translators."""
         translators: list[PrimitiveTranslator[Any]] = [
             BoxTranslator(),
             ConeTranslator(),
@@ -139,6 +140,7 @@ class ShapeTranslator:
             TorusTranslator(),
         ]
         self._extrude = ExtrudeTranslator()
+        self._section_features = SectionFeaturePlanner()
         self._translators = {item.geometry_type: item for item in translators}
 
     def translate(self, model: ModelIR) -> list[PlannedCommand]:
@@ -987,8 +989,12 @@ class ShapeTranslator:
                 PlannedCommand(sheet.command, expected_name=shape.name, sheet=sheet)
             )
             return len(commands) - 1
-        if isinstance(geometry, (ExtrudeIR, RevolveIR, LoftIR)):
-            return plan_sketch_feature(
+        if self._section_features.supports(geometry):
+            return self._section_features.standalone(
+                shape, position, _PlanContext(self, commands, copies)
+            )
+        if isinstance(geometry, ExtrudeIR):
+            return plan_extrusion(
                 shape,
                 geometry,
                 position,
@@ -1007,6 +1013,7 @@ class ShapeTranslator:
             position,
             _PlanContext(self, commands, copies),
             self._extrude.translate,
+            sections=self._section_features,
             moved_cylinder=copies.symbolic_cylinder_joins.get(id(shape)),
             pattern_tool_chain=(
                 moved_cylinder_chain(geometry.right.geometry.source)
@@ -1309,11 +1316,14 @@ def _bind_projection_sources(
     """Resolve exact earlier direct roots without a consuming material dependency."""
     for index, step in enumerate(commands):
         unsupported = [
-            step.revolution.sketch if step.revolution is not None else None,
             step.sheet.sketch if step.sheet is not None else None,
             step.pattern_path,
             step.sheet_continuation_sketch,
-            *(step.loft.sections if step.loft is not None else ()),
+            *(
+                step.section_feature.sketch_dependencies()
+                if step.section_feature is not None
+                else ()
+            ),
         ]
         if any(sketch is not None and sketch.projections for sketch in unsupported):
             raise _copy_error("Projection requires a direct receiving extrusion root.")

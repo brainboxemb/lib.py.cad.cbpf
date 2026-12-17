@@ -336,3 +336,11 @@ operation collection passed the complete qualification at 3c11dfbc
 typing repair and requires its own gate. Other shape reference
 paths, backend topology and occurrence relative placement remain
 open; this finding is not closure of R6.f.
+
+The prepared backend section-feature correction removes duplicated
+Revolve/Loft material application preflight, standalone dispatch,
+projection dependency enumeration and execution binding. It retains
+actual family command objects and one registry. Extrusion's existing
+complex profile and reference semantics remain a separate adapter
+path. This is a bounded implementation of the backend-planning
+finding, not closure of every concrete planner branch.

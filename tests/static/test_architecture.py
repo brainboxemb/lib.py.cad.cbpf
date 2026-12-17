@@ -163,6 +163,9 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/translators/loft.py": {
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.backend.solidcraft.translators.section_feature",
+            "cbpf.shared.diagnostics",
             "dataclasses",
             "cbpf.backend.solidcraft.commands.loft",
             "cbpf.ir.loft",
@@ -194,6 +197,9 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "backend/solidcraft/translators/revolve.py": {
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.backend.solidcraft.translators.section_feature",
+            "cbpf.shared.diagnostics",
             "dataclasses",
             "cbpf.backend.solidcraft.commands.revolve",
             "cbpf.backend.solidcraft.translators.parameters",
@@ -1991,6 +1997,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.translators.sketch",
         },
         "backend/solidcraft/translators/plan.py": {
+            "cbpf.backend.solidcraft.translators.section_feature",
             "collections.abc",
             "cbpf.backend.core.execution",
             "cbpf.backend.solidcraft.commands.split",
@@ -2068,6 +2075,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "backend/solidcraft/translators/booleans.py": {
+            "cbpf.backend.solidcraft.translators.sketch_features",
             "cbpf.ir.primitives3d.primitive",
             "cbpf.ir.construction_plane",
             "cbpf.backend.solidcraft.translators.patterns",
@@ -2089,7 +2097,15 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry",
         },
+        "backend/solidcraft/translators/section_feature.py": {
+            "abc",
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.ir.sketch",
+        },
         "backend/solidcraft/translators/sketch_features.py": {
+            "typing",
+            "cbpf.backend.solidcraft.translators.section_feature",
+            "cbpf.ir.operations.history",
             "collections.abc",
             "dataclasses",
             "cbpf.backend.solidcraft.commands",

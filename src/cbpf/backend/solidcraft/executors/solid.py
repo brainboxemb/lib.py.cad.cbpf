@@ -13,7 +13,6 @@ from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
-from cbpf.backend.solidcraft.commands.loft import LoftCommand
 from cbpf.backend.solidcraft.commands.mirror import (
     FeatureMirrorCommand,
     MirrorCommand,
@@ -23,7 +22,6 @@ from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
-from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
@@ -259,32 +257,32 @@ class SolidExecutor:
                     sketch_id,
                     selected or tuple(curves[i] for i in step.extrusion.selected),
                 )
-            if step.revolution is not None:
-                if not isinstance(command, RevolveCommand):
-                    raise invalid_response("Expected a revolve command.")
-                sketch_id, _, _, _ = self._sketches.create(
-                    step.revolution.sketch,
-                    named_bindings=(
-                        source_bindings
-                        if self.topology.requires_named_source(index)
-                        else None
-                    ),
-                    require_single_profile=True,
-                )
-                source_sketch = sketch_id
-                sketches.append(sketch_id)
-                command = command.bind_sketch(sketch_id)
-            if step.loft is not None:
-                if not isinstance(command, LoftCommand):
-                    raise invalid_response("Expected a loft command.")
+            if step.section_feature is not None:
+                section_feature = step.section_feature
+                section_feature.validate_command(command)
+                dependencies = section_feature.sketch_dependencies()
+                named_index = section_feature.named_source_index()
+                if not dependencies or (
+                    named_index is not None and not 0 <= named_index < len(dependencies)
+                ):
+                    raise invalid_response("Invalid section feature dependencies.")
                 section_ids = []
-                for section in step.loft.sections:
+                for section_index, section in enumerate(dependencies):
+                    named = section_index == named_index
                     sketch_id, _, _, _ = self._sketches.create(
-                        section, require_single_profile=True
+                        section,
+                        named_bindings=(
+                            source_bindings
+                            if named and self.topology.requires_named_source(index)
+                            else None
+                        ),
+                        require_single_profile=True,
                     )
                     section_ids.append(sketch_id)
                     sketches.append(sketch_id)
-                command = command.bind_sections((section_ids[0], section_ids[1]))
+                    if named:
+                        source_sketch = sketch_id
+                command = section_feature.bind_sketches(command, tuple(section_ids))
             if (
                 isinstance(command, (PatternCommand, FeatureMirrorCommand))
                 and command.feature_sources
@@ -405,17 +403,9 @@ class SolidExecutor:
                     configuration_key = id(step.feature_target)
                     if configuration_key in configuration_names:
                         raise invalid_response("Repeated authored feature realization.")
-                if (
-                    step.extrusion is None
-                    and step.revolution is None
-                    and step.loft is None
-                ):
+                if step.extrusion is None and step.section_feature is None:
                     operation_features.append(identity)
-            if (
-                step.extrusion is not None
-                or step.revolution is not None
-                or step.loft is not None
-            ):
+            if step.extrusion is not None or step.section_feature is not None:
                 operation_features.append(
                     feature_identity(response, "Invalid sketch-based feature identity.")
                 )

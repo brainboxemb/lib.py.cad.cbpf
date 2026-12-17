@@ -11,9 +11,11 @@ from cbpf.backend.solidcraft.translators import plan, shape
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.ir import ModelIR
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.loft import LoftIR
 from cbpf.ir.primitives2d.profile import SketchEntityIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
+from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyCopyIR,
@@ -24,7 +26,7 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     ShapeIR,
 )
-from cbpf.ir.sketch import Circle2DIR, SketchIR, Text2DIR
+from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
@@ -219,3 +221,53 @@ def test_unregistered_sketch_entity_fails_at_backend_boundary():
         SketchTranslator().translate(sketch)
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.parametrize("kind", ["revolve", "loft"])
+def test_section_feature_shares_standalone_applied_and_binding_path(kind):
+    """Given: A registered section-derived producer with its original sketches.
+    When: Plan standalone placement and direct material application.
+    Then: Preserve ordered dependencies, native fields and receiver identity.
+    """
+    geometry: RevolveIR | LoftIR
+    dependencies: tuple[SketchIR, ...]
+    identities: tuple[int, ...]
+    if kind == "revolve":
+        profile = SketchIR("Profile", Plane.XY, (Rectangle2DIR(10, 4, (5, 2)),))
+        geometry = RevolveIR(profile, AxisLineIR((0, 0, 0), (1, 0, 0)))
+        dependencies = (profile,)
+        identities = (7,)
+    else:
+        foot = SketchIR("Foot", Plane.XY, (Circle2DIR(8),))
+        tip = SketchIR("Tip", Plane.XY, (Circle2DIR(4),), offset=12)
+        geometry = LoftIR((foot, tip))
+        dependencies = (foot, tip)
+        identities = (7, 8)
+    translator = shape.ShapeTranslator()
+    standalone = ShapeIR(geometry, position=(1, 2, 3), name="Part")
+    steps = translator.translate(ModelIR((standalone,)))
+    feature = steps[0].section_feature
+    assert feature is not None
+    assert tuple(map(id, feature.sketch_dependencies())) == tuple(map(id, dependencies))
+    assert feature.named_source_index() == (0 if kind == "revolve" else None)
+    assert steps[1].command == MoveCommand((1, 2, 3), None)
+    assert steps[1].target == 0
+    payload = feature.bind_sketches(steps[0].command, identities).to_dict()
+    assert payload["command"] == f"solid.{kind}"
+    assert payload["params"]["operation"] == "new"
+    assert payload["params"]["body_name"] == "Part"
+    with pytest.raises(ForgeError):
+        feature.bind_sketches(steps[0].command, ())
+    with pytest.raises(ForgeError):
+        feature.validate_command(steps[1].command)
+
+    stock = ShapeIR(BoxIR(30, 30, 30))
+    tool = ShapeIR(geometry)
+    applied = ShapeIR(BooleanIR(stock, tool, "join"), name="Joined")
+    applied_steps = translator.translate(ModelIR((applied,)))
+    assert len(applied_steps) == 2
+    assert applied_steps[1].target == 0
+    assert applied_steps[1].section_feature == feature
+    assert applied_steps[1].expected_name == "Joined"
+    with pytest.raises(ForgeError, match=f"Direct {kind} requires"):
+        translator.translate(ModelIR((ShapeIR(BooleanIR(stock, tool, "intersect")),)))

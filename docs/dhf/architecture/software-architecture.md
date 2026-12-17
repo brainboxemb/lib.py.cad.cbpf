@@ -901,6 +901,65 @@ The session and connector translate typed commands to the runtime
 protocol. Scripted connector tests exercise the same adapter boundary.
 Backend-specific data never enters the public model IR.
 
+### Registered native section features
+
+The existing RevolvePlan and LoftPlan implement a common adapter plan
+for ordered closed sketch dependencies. The SectionFeaturePlanner
+owns one explicit translator registration per qualified operation.
+Standalone realization and direct Boolean application share those
+registrations. The plan retains the original sketches and owns
+native command preparation and binding. PlannedCommand stores one
+section_feature object; the typed revolution and loft inspection
+properties are derived views of that original object.
+
+```mermaid
+classDiagram
+direction TB
+class SectionFeaturePlanner {
+    supports(geometry)
+    standalone()
+    direct()
+}
+class SectionFeatureTranslator {
+    geometry_type
+    name
+    translate()
+}
+class SectionFeaturePlan {
+    <<abstract>>
+    sketch_dependencies()
+    named_source_index()
+    command_for()
+    validate_command()
+    bind_sketches()
+}
+class PlannedCommand {
+    command
+    section_feature
+    target
+    expected_name
+}
+class SolidExecutor
+ShapeTranslator --> "1" SectionFeaturePlanner
+SectionFeaturePlanner --> "0..*" SectionFeatureTranslator : registry
+SectionFeatureTranslator ..> SectionFeaturePlan : creates
+SectionFeaturePlan <|-- RevolvePlan
+SectionFeaturePlan <|-- LoftPlan
+SectionFeaturePlan --> "1..*" SketchIR : original ordered sections
+PlannedCommand --> "0..1" SectionFeaturePlan
+SolidExecutor --> PlannedCommand : realizes
+SolidExecutor ..> SectionFeaturePlan : binds observed section identities
+```
+
+The executor creates the exact ordered single-profile sketches once,
+using the plan's explicit named source index when present. The actual
+plan binds the observed identities to the native command. The common
+feature result and projection preflight paths no longer classify
+Revolve and Loft separately. ExtrudePlan retains its existing complex
+selection, text, projection, datum and reference-extent processing;
+the section contract does not imply support for open sweep paths or
+unqualified engine commands.
+
 ### 5.1 Backend execution flow
 
 The application chooses when to execute. The SolidCraft coordinator

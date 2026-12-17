@@ -5,20 +5,17 @@ from dataclasses import replace
 
 from cbpf.backend.solidcraft.commands import CombineCommand
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
-from cbpf.backend.solidcraft.translators.loft import translate_loft
 from cbpf.backend.solidcraft.translators.patterns import emit_pattern
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
     planning_error,
 )
-from cbpf.backend.solidcraft.translators.revolve import translate_revolve
+from cbpf.backend.solidcraft.translators.sketch_features import SectionFeaturePlanner
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.loft import LoftIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
-from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import (
     AlignmentIR,
@@ -50,6 +47,7 @@ def plan_boolean(
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
     *,
+    sections: SectionFeaturePlanner,
     moved_cylinder: tuple[ShapeIR, ...] | None = None,
     pattern_tool_chain: tuple[ShapeIR, ...] | None = None,
 ) -> int:
@@ -100,54 +98,9 @@ def plan_boolean(
                 indices.append(target)
             context.record_feature_indices(shape, tuple(indices))
             return target
-    if isinstance(right_geometry, RevolveIR):
-        if (
-            geometry.operation not in {"join", "cut"}
-            or position != (0, 0, 0)
-            or geometry.right.position != (0, 0, 0)
-            or geometry.right.name is not None
-            or context.is_copy_dependency(geometry.right)
-        ):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Direct revolve requires an unshifted unnamed join or cut tool.",
-                "backend_translation",
-            )
-        left = context.realize(geometry.left, position)
-        revolution = translate_revolve(right_geometry)
-        revolve_command = replace(revolution.command, operation=geometry.operation)
-        return context.emit(
-            PlannedCommand(
-                revolve_command,
-                left,
-                revolution=revolution,
-                expected_name=shape.name,
-            )
-        )
-    if isinstance(right_geometry, LoftIR):
-        if (
-            geometry.operation not in {"join", "cut"}
-            or position != (0, 0, 0)
-            or geometry.right.position != (0, 0, 0)
-            or geometry.right.name is not None
-            or context.is_copy_dependency(geometry.right)
-        ):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Direct loft requires an unshifted unnamed join or cut tool.",
-                "backend_translation",
-            )
-        left = context.realize(geometry.left, position)
-        loft = translate_loft(right_geometry)
-        loft_command = replace(loft.command, operation=geometry.operation)
-        return context.emit(
-            PlannedCommand(
-                loft_command,
-                left,
-                loft=loft,
-                expected_name=shape.name,
-            )
-        )
+    direct = sections.direct(shape, geometry, position, context)
+    if direct is not None:
+        return direct
     if (
         isinstance(right_geometry, AttachmentIR)
         and right_geometry.requires_observed_support

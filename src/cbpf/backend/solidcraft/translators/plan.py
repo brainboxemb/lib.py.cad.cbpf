@@ -27,6 +27,7 @@ from cbpf.backend.solidcraft.named_edges import NamedPick
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.loft import LoftPlan
 from cbpf.backend.solidcraft.translators.revolve import RevolvePlan
+from cbpf.backend.solidcraft.translators.section_feature import SectionFeaturePlan
 from cbpf.backend.solidcraft.translators.sheet_metal import SheetPlan
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.shape import Face, ScalarXYZ, ShapeIR, ShellIR
@@ -80,8 +81,7 @@ class PlannedCommand:
     material: MaterialIR | None = None
     appearance: str | None = None
     presentation_owner: int | None = None
-    revolution: RevolvePlan | None = None
-    loft: LoftPlan | None = None
+    section_feature: SectionFeaturePlan | None = None
     shell: ShellIR | None = None
     edge_owner: ShapeIR | None = None
     join_edges: tuple[JoinEdgePlan | None, ...] = ()
@@ -108,6 +108,18 @@ class PlannedCommand:
             or len(set(self.fixed_targets)) != len(self.fixed_targets)
         ):
             raise planning_error("Invalid fixed-participant command plan.")
+
+    @property
+    def revolution(self) -> RevolvePlan | None:
+        """Retain the existing typed inspection view without duplicate storage."""
+        feature = self.section_feature
+        return feature if isinstance(feature, RevolvePlan) else None
+
+    @property
+    def loft(self) -> LoftPlan | None:
+        """Retain the existing typed inspection view without duplicate storage."""
+        feature = self.section_feature
+        return feature if isinstance(feature, LoftPlan) else None
 
     @property
     def target_index(self) -> int | None:

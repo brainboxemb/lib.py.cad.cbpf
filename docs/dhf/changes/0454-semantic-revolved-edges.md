@@ -563,3 +563,58 @@ This prepared revision is based on the typed sketch reconstruction
 correction 1c4e4ada. It is not yet qualified. The previous candidate
 3c11dfbc passed full run 50144850100 (2,618 unit, 508 source
 integration, 539 tooling, 7 architecture, 972 primary CAD cases).
+
+## R6 — native section-feature planning and execution
+
+The inspected SolidCraft planner repeats the same direct material
+application preflight for RevolveIR and LoftIR in booleans.py;
+sketch_features.py and ShapeTranslator separately classify those
+types for standalone creation. PlannedCommand stores two distinct
+optional fields, and SolidExecutor separately creates one or two
+single-profile sketches, binds their observed identities and
+classifies the same families for feature result recording.
+Projection preflight repeats the dependency enumeration.
+
+Use the existing RevolvePlan and LoftPlan as concrete implementations
+of one adapter section-feature plan contract: original ordered sketch
+dependencies, explicit optional named-source index, construction of the
+actual command and binding of observed section identities. Store one
+section_feature value in PlannedCommand. Retain the existing typed
+revolution/loft inspection properties because source tests consume
+them; they are derived views, not duplicate state.
+
+Use one explicit type-to-translator registration for standalone and
+direct material application, analogous to the existing primitive
+translator registration. Keep exact unshifted, unnamed join/cut,
+copy-dependency and diagnostic boundaries. The common executor
+realizes the plan's ordered single-profile sketches and delegates
+native command binding to the actual plan object. Keep Revolve's
+named-source behavior and Loft's lack of a named source. Preserve
+feature identity recording, expected name, command fields, material
+receiver and post-feature Move exactly.
+
+ExtrudePlan retains its qualified complex profile selection, text,
+face, projection and reference extent processing. Do not invent
+a new neutral feature hierarchy or claim that a future sweep path
+is a closed section. S186 will use the shared participant and
+adapter boundaries where its measured dependency semantics permit.
+This slice is limited to duplicated existing Revolve/Loft planning
+and execution. Unknown producer mappings remain refused. Verify
+existing standalone/applied and named-edge native cases, explicit
+unsupported operation preflight and ordered section binding. No
+new CAD feature or public API is included.
+
+The prepared section-feature correction replaces the duplicated
+Revolve/Loft standalone and direct application branches with one
+explicit registered planner. PlannedCommand has one section_feature
+field and retains typed inspection views for existing consumers.
+SolidExecutor binds ordered closed sections and records feature
+identity using the original plan object. Two additional adapter
+unit cases exercise standalone placement, direct application,
+dependency order, command mismatch and invalid direct intersection.
+The concrete native command payloads and qualified restrictions are
+preserved by design; complete qualification remains outstanding.
+
+This source candidate is a descendant of the still-unqualified
+associative datum correction. Do not promote or supersede an active
+earlier qualification solely because the later implementation exists.
