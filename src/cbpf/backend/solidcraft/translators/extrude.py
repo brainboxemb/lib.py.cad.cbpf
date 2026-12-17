@@ -18,7 +18,7 @@ from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
 )
-from cbpf.ir.scalar import ScalarIR, add_scalar, scale_scalar
+from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.ir.shape import Reference
 from cbpf.ir.sketch import (
     Boolean2DIR,
@@ -245,10 +245,7 @@ def _entity(source: ProfileIR) -> Entity:
     if isinstance(source, SketchEntityIR):
         return source
     if isinstance(source, ProfileMoveIR):
-        entity = _entity(source.source)
-        x, y = entity.position
-        dx, dy = source.offset
-        return replace(entity, position=(add_scalar(x, dx), add_scalar(y, dy)))
+        return _entity(source.source).translated(*source.offset)
     raise _unsupported()
 
 

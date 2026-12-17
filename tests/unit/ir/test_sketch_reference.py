@@ -1,9 +1,11 @@
 """Verify the neutral sketch relationship reference contract."""
 
-from dataclasses import FrozenInstanceError, replace
+from dataclasses import FrozenInstanceError, dataclass, replace
 
 import pytest
 
+from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import (
     ArcThroughSegmentIR,
@@ -13,7 +15,9 @@ from cbpf.ir.primitives2d.contour import (
 )
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.profile import SketchEntityIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
+from cbpf.ir.scalar import LiteralIR, ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_reference import (
     SketchReferenceIR,
@@ -249,3 +253,62 @@ def test_reference_does_not_change_existing_sketch_wire():
     sketch_reference(sketch, circle, "curve")
     sketch_reference(sketch, None, "axis_y")
     assert sketch.to_dict() == expected
+
+
+def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
+    """Given: A neutral entity subtype with no concrete SketchIR type case.
+    When: Translate it by an editable dimension and register both snapshots.
+    Then: Preserve the original entity, symbolic dependency and exact local slots.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentEntity(SketchEntityIR):
+        position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+        def to_dict(self) -> dict[str, object]:
+            return {"type": "independent_entity"}
+
+    offset = ParameterIR("offset_mm", LiteralIR(8), "mm")
+    original = IndependentEntity((2, 3))
+    moved = original.translated(offset, 4)
+    sketch = SketchIR("Owner", Plane.XY, (original, moved))
+    assert sketch.entities[0] is original
+    assert sketch.entities[1] is moved
+    assert original.position == (2, 3)
+    assert scalar_value(moved.position[0]) == 10
+    assert moved.position[1] == 7
+    assert isinstance(moved.position[0], ScalarIR)
+    assert isinstance(moved, IndependentEntity)
+
+
+@pytest.mark.parametrize(
+    "profile",
+    [
+        Boolean2DIR("cut", Circle2DIR(8), Circle2DIR(3)),
+        ProfileMoveIR(Circle2DIR(8), (2, 3)),
+    ],
+)
+def test_independent_planar_expression_is_not_a_sketch_entity(profile):
+    """Given: An independent planar Boolean or Move expression.
+    When: Use it as a directly authored closed sketch entity.
+    Then: Reject that membership without expanding the sketch contract.
+    """
+    assert not isinstance(profile, SketchEntityIR)
+    with pytest.raises(ForgeError, match="Expected typed entities"):
+        SketchIR("Owner", Plane.XY, (profile,))
+
+
+def test_sketch_entity_translation_preserves_positional_constructor_and_payload():
+    """Given: A rectangle created with an explicit positional XY argument.
+    When: Translate its local geometry through the shared entity contract.
+    Then: Preserve dimensions and serialized placement without changing the source.
+    """
+    original = Rectangle2DIR(10, 6, (1, 2))
+    moved = original.translated(3, 4)
+    assert original.position == (1, 2)
+    assert moved.to_dict() == {
+        "type": "rectangle2d",
+        "length": 10,
+        "width": 6,
+        "position": [4, 6],
+    }

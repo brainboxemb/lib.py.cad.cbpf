@@ -3,12 +3,12 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives2d.profile import ProfileIR, validate_position
+from cbpf.ir.primitives2d.profile import SketchEntityIR, validate_position
 from cbpf.ir.scalar import ScalarIR
 
 
 @dataclass(frozen=True)
-class Rectangle2DIR(ProfileIR):
+class Rectangle2DIR(SketchEntityIR):
     """Centered rectangle in sketch-local coordinates."""
 
     length: float | ScalarIR

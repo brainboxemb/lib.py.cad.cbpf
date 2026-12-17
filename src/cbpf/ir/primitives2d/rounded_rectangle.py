@@ -3,12 +3,16 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives2d.profile import ProfileIR, invalid_contour, validate_position
+from cbpf.ir.primitives2d.profile import (
+    SketchEntityIR,
+    invalid_contour,
+    validate_position,
+)
 from cbpf.ir.scalar import ScalarIR, scalar_value
 
 
 @dataclass(frozen=True)
-class RoundedRectangle2DIR(ProfileIR):
+class RoundedRectangle2DIR(SketchEntityIR):
     """Centered rectangle with four equal exact corner radii."""
 
     length: float | ScalarIR

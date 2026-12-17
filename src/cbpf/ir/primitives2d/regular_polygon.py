@@ -3,12 +3,16 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives2d.profile import ProfileIR, invalid_contour, validate_position
+from cbpf.ir.primitives2d.profile import (
+    SketchEntityIR,
+    invalid_contour,
+    validate_position,
+)
 from cbpf.ir.scalar import ScalarIR
 
 
 @dataclass(frozen=True)
-class RegularPolygon2DIR(ProfileIR):
+class RegularPolygon2DIR(SketchEntityIR):
     """Regular polygon with an unambiguous opposite-side or corner dimension."""
 
     sides: int

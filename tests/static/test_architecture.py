@@ -1336,6 +1336,8 @@ def test_layer_dependencies() -> None:
         },
         "ir/primitives2d/__init__.py": set(),
         "ir/primitives2d/profile.py": {
+            "dataclasses",
+            "typing",
             "cbpf.ir.operations.history",
             "math",
             "abc",

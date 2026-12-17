@@ -8,10 +8,13 @@ from cbpf.backend.solidcraft.commands import BoxCommand, MoveCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.translators import plan, shape
+from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.ir import ModelIR
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.primitives2d.profile import SketchEntityIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
+from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyCopyIR,
     BodyMirrorIR,
@@ -191,5 +194,25 @@ def test_unregistered_analytic_primitive_fails_at_backend_boundary(operation):
     )
     with pytest.raises(ForgeError, match="No solid translator") as caught:
         shape.ShapeTranslator().translate(ModelIR((root,)))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert caught.value.phase == "backend_translation"
+
+
+def test_unregistered_sketch_entity_fails_at_backend_boundary():
+    """Given: An authored sketch entity without an engine translator.
+    When: Plan the sketch through the existing adapter registry.
+    Then: Reject the unsupported geometry without inventing a native command.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentEntity(SketchEntityIR):
+        position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+        def to_dict(self) -> dict[str, object]:
+            return {"type": "independent_entity"}
+
+    sketch = SketchIR("Owner", Plane.XY, (IndependentEntity(),))
+    with pytest.raises(ForgeError, match="No sketch translator") as caught:
+        SketchTranslator().translate(sketch)
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert caught.value.phase == "backend_translation"

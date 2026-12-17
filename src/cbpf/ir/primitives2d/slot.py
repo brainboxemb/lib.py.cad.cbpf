@@ -6,7 +6,7 @@ from typing import Literal
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
-    ProfileIR,
+    SketchEntityIR,
     invalid_contour,
     numeric_point,
     validate_position,
@@ -15,7 +15,7 @@ from cbpf.ir.scalar import ScalarIR, scalar_value
 
 
 @dataclass(frozen=True)
-class StraightSlot2DIR(ProfileIR):
+class StraightSlot2DIR(SketchEntityIR):
     """Native straight slot with authored measurement convention."""
 
     construction: Literal["center_to_center", "overall", "center_point"]
@@ -55,7 +55,7 @@ class StraightSlot2DIR(ProfileIR):
 
 
 @dataclass(frozen=True)
-class CurvedSlot2DIR(ProfileIR):
+class CurvedSlot2DIR(SketchEntityIR):
     """Preserve the authored centreline construction and width."""
 
     construction: Literal["arc_center", "arc_three_point"]

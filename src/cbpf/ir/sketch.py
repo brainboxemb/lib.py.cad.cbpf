@@ -19,7 +19,7 @@ from cbpf.ir.primitives2d.contour import (
 )
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
-from cbpf.ir.primitives2d.profile import ProfileIR
+from cbpf.ir.primitives2d.profile import ProfileIR, SketchEntityIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.primitives2d.regular_polygon import RegularPolygon2DIR
 from cbpf.ir.primitives2d.rounded_rectangle import RoundedRectangle2DIR
@@ -56,19 +56,6 @@ __all__ = [
     "StraightSlot2DIR",
     "Text2DIR",
 ]
-
-
-SketchEntityIR = (
-    Rectangle2DIR
-    | Circle2DIR
-    | ContourIR
-    | RoundedRectangle2DIR
-    | Ellipse2DIR
-    | RegularPolygon2DIR
-    | StraightSlot2DIR
-    | CurvedSlot2DIR
-    | Text2DIR
-)
 
 
 @dataclass(frozen=True)

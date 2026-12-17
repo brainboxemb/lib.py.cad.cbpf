@@ -2,9 +2,11 @@
 
 import math
 from abc import abstractmethod
+from dataclasses import dataclass, replace
+from typing import Self
 
 from cbpf.ir.operations.history import AuthoredOperationIR, OperandCollection
-from cbpf.ir.scalar import ScalarIR, scalar_value
+from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -18,6 +20,22 @@ class ProfileIR(AuthoredOperationIR):
     @abstractmethod
     def to_dict(self) -> dict[str, object]:
         """Serialize the authored expression."""
+
+
+@dataclass(frozen=True)
+class SketchEntityIR(ProfileIR):
+    """Positioned closed entity with immutable local geometry."""
+
+    @property
+    @abstractmethod
+    def position(self) -> tuple[float | ScalarIR, float | ScalarIR]:
+        """Expose the concrete entity's authored local coordinates."""
+        ...
+
+    def translated(self, x: float | ScalarIR, y: float | ScalarIR) -> Self:
+        """Reconstruct the same concrete entity at a relative XY displacement."""
+        px, py = self.position
+        return replace(self, position=(add_scalar(px, x), add_scalar(py, y)))
 
 
 def numeric_point(

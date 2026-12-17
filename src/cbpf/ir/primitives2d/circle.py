@@ -3,12 +3,12 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives2d.profile import ProfileIR, validate_position
+from cbpf.ir.primitives2d.profile import SketchEntityIR, validate_position
 from cbpf.ir.scalar import ScalarIR
 
 
 @dataclass(frozen=True)
-class Circle2DIR(ProfileIR):
+class Circle2DIR(SketchEntityIR):
     """Circle in sketch-local coordinates."""
 
     diameter: float | ScalarIR

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from contextvars import ContextVar, Token
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from types import TracebackType
 from typing import TYPE_CHECKING
 
@@ -30,7 +30,7 @@ from cbpf.ir.profile_selection import (
     ProfileSelectionIR,
 )
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
-from cbpf.ir.scalar import ScalarIR, add_scalar
+from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import Face, Reference
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
 from cbpf.ir.sketch import SketchEntityIR, SketchIR
@@ -532,12 +532,9 @@ class Sketch:
                 "Expected numeric XY offsets.",
                 "model_definition",
             )
-        entity = self._entities[index]
-        px, py = entity.position
-        self._entities[index] = replace(
-            entity, position=(add_scalar(px, x), add_scalar(py, y))
-        )
-        return self._entities[index]
+        entity = self._entities[index].translated(x, y)
+        self._entities[index] = entity
+        return entity
 
 
 class SketchChain:
