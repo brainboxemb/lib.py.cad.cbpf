@@ -4,13 +4,11 @@ from dataclasses import dataclass
 
 import pytest
 
-from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from cbpf.ir.scalar import BinaryIR, LiteralIR, scalar_value
-from cbpf.ir.shape import AttachmentIR, BooleanIR, Reference, ShapeIR
+from cbpf.ir.shape import AttachmentIR, Reference, ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
 
@@ -109,7 +107,10 @@ class _IndependentPrimitive(PrimitiveGeometryIR):
 
 
 def test_analytic_primitive_contract_is_not_a_closed_type_union():
-    """Exercise generic placement and datums without adding a ShapeIR case."""
+    """Given: A test primitive implementing the analytic contract.
+    When: Apply bounds anchors, movement and absolute placement.
+    Then: Resolve authored cardinal datums without a new ShapeIR type case.
+    """
     primitive = _IndependentPrimitive()
     owner = ShapeIR(primitive, anchor=Anchor.BOTTOM)
     assert owner.primitive_geometry() is primitive
@@ -124,22 +125,11 @@ def test_analytic_primitive_contract_is_not_a_closed_type_union():
     assert Reference(placed, "top").frame().point == (1, 2, 3)
 
 
-@pytest.mark.parametrize("operation", ["standalone", "join", "cut"])
-def test_unregistered_analytic_primitive_fails_at_backend_boundary(operation):
-    """Do not infer a supported engine command from neutral analytic behavior."""
-    body = ShapeIR(_IndependentPrimitive())
-    stock = ShapeIR(BoxIR(30, 30, 30))
-    root = (
-        body if operation == "standalone" else ShapeIR(BooleanIR(stock, body, operation))
-    )
-    with pytest.raises(ForgeError, match="No solid translator") as caught:
-        ShapeTranslator().translate(ModelIR((root,)))
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
-    assert caught.value.phase == "backend_translation"
-
-
 def test_attachment_does_not_infer_a_mapping_for_an_unknown_primitive():
-    """Require the primitive's explicit orientation behavior."""
+    """Given: A primitive without a qualified orientation mapping.
+    When: Mate its bottom datum to an independent support.
+    Then: Reject attachment without inferring an equivalent primitive.
+    """
     body = ShapeIR(_IndependentPrimitive())
     support = ShapeIR(BoxIR(20, 20, 20))
     with pytest.raises(ForgeError, match="Relative attachment is not qualified"):

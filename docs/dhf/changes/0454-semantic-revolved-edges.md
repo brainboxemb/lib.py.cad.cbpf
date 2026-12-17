@@ -400,3 +400,14 @@ of the backend planning or reference-ownership findings.
 Local Git access was checked again and failed because github.com
 could not be resolved. Ruff and mypy are not installed locally.
 The new source is pending CI qualification.
+
+Run 50126626170 at a580315b passed 2,617 unit cases, 508 source
+integration cases, all seven architecture checks, lint and API contract.
+One formatting error, one inferred fixed-length tuple typing error and
+two tooling failures prevented the complete gate. The tooling failures
+were caused by new IR tests importing a backend planner, contrary to
+existing test owner rules; their backend assertions move to the existing
+backend test modules and all source-only assertions remain covered.
+The typed tuple annotation permits variable participant cardinality.
+No test assertion or qualification gate was weakened. This was an
+avoidable verification cycle; local Git, Ruff and mypy were unavailable.

@@ -402,7 +402,7 @@ class PlacementIR(OccurrenceOperationIR):
 
     def operands(self) -> OperandCollection:
         """Retain the target and any exact relative-placement references."""
-        items = (OperandReference("target", self.target),)
+        items: tuple[OperandReference, ...] = (OperandReference("target", self.target),)
         if self.relative is not None:
             items += (
                 OperandReference("support", self.relative.support.path[0]),

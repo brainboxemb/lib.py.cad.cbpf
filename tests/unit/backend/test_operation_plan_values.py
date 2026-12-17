@@ -1,5 +1,7 @@
 """Preserve the exact typed plan boundary during native lowering extraction."""
 
+from dataclasses import dataclass
+
 import pytest
 
 from cbpf.backend.solidcraft.commands import BoxCommand, MoveCommand
@@ -9,6 +11,7 @@ from cbpf.backend.solidcraft.translators import plan, shape
 from cbpf.ir import ModelIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
+from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from cbpf.ir.shape import (
     BodyCopyIR,
     BodyMirrorIR,
@@ -162,3 +165,31 @@ def test_planned_copy_and_feature_mirror_retain_scalar_results():
     steps = translator.translate_shape(mirror)
     assert [step.result_role for step in steps] == ["single", "variable", "single"]
     assert steps[-1].target == 1
+
+
+@pytest.mark.parametrize("operation", ["standalone", "join", "cut"])
+def test_unregistered_analytic_primitive_fails_at_backend_boundary(operation):
+    """Given: A neutral primitive without a registered SolidCraft translator.
+    When: Plan it alone or as an operand of an existing Boolean.
+    Then: Reject the unsupported engine operation before execution.
+    """
+
+    @dataclass(frozen=True)
+    class UnregisteredPrimitive(PrimitiveGeometryIR):
+        def half_extents(self) -> ScalarXYZ:
+            return (3, 5, 7)
+
+        def to_dict(self) -> dict[str, object]:
+            return {"type": "unregistered_primitive"}
+
+    body = ShapeIR(UnregisteredPrimitive())
+    stock = ShapeIR(BoxIR(30, 30, 30))
+    root = (
+        body
+        if operation == "standalone"
+        else ShapeIR(BooleanIR(stock, body, operation))
+    )
+    with pytest.raises(ForgeError, match="No solid translator") as caught:
+        shape.ShapeTranslator().translate(ModelIR((root,)))
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert caught.value.phase == "backend_translation"
