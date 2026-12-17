@@ -134,14 +134,12 @@ def test_extruded_named_edge_after_pattern(native_case, native_session, native_q
     bevel = Parameter("bevel_mm", 1)
     diameter = Parameter("bore_mm", 2)
     with Sketch("Plate") as profile:
-        Polygon2D(
-            [("a", (0, 0)), ("b", (40, 0)), ("c", (40, 30)), ("d", (0, 30))]
-        )
+        Polygon2D([("a", (0, 0)), ("b", (40, 0)), ("c", (40, 30)), ("d", (0, 30))])
     body = profile.extrude(height, name="Plate")
     with feature("drill") as drill:
-        body = body + Hole(
-            d=diameter, depth=3, direction=Vector(0, 0, -1)
-        ).at(10, 10, height)
+        body = body + Hole(d=diameter, depth=3, direction=Vector(0, 0, -1)).at(
+            10, 10, height
+        )
     body = body.linear_pattern(feature=drill, count=3, spacing=10)
     model = body.chamfer(bevel, edges=Edges.from_vertices(body.vertices["a"]))
 
