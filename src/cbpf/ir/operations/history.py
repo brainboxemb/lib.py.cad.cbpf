@@ -215,7 +215,9 @@ class OperationCollection:
 
     def snapshots(self, *, include_creation: bool = True) -> Iterator[ShapeIR]:
         """Yield exact result snapshots newest first, stopping at boundaries."""
-        for node, lineage in self._walk(lambda link: link.continuity is Continuity.SAME):
+        for node, lineage in self._walk(
+            lambda link: link.continuity is Continuity.SAME
+        ):
             if lineage is not None or include_creation:
                 yield node
 

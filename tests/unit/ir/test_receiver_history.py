@@ -620,7 +620,9 @@ def test_operation_roles_do_not_duplicate_partition_producer():
     assert operands.by_role("tool")[0] is tool
     assert operands.by_role("receiver") == ()
     assert tuple(map(id, material_dependencies(joint))) == (
-        id(first), id(second), id(tool)
+        id(first),
+        id(second),
+        id(tool),
     )
     split = ShapeIR(SplitIR(first, Plane.YZ))
     positive = ShapeIR(SplitSideIR(split, Keep.POSITIVE))

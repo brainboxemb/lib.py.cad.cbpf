@@ -145,9 +145,7 @@ def test_generic_profile_origin_and_ordered_sources(kind):
         sources = (first.to_ir(),)
     else:
         with Sketch("Second", offset=12) as second:
-            Polygon2D(
-                [("e", (0, 2)), ("f", (8, 2)), ("g", (8, 5)), ("h", (0, 5))]
-            )
+            Polygon2D([("e", (0, 2)), ("f", (8, 2)), ("g", (8, 5)), ("h", (0, 5))])
         body = Loft([first, second])
         sources = (first.to_ir(), second.to_ir())
     root = body.to_ir()
