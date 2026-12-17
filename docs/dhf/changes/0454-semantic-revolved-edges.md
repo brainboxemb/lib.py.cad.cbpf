@@ -450,3 +450,32 @@ authored operand contract; its Boolean and Move expressions expose
 their original participants. No serialized data fields or existing
 material/solver semantics have changed. This candidate has not yet
 been qualified.
+
+## R6.d — sketch entity membership and local placement
+
+At 3c11dfbc SketchEntityIR still enumerates nine concrete profile
+classes. Sketch authoring, immutable sketch validation and extrusion
+flattening rely on that same union. All nine classes already have the
+same authored XY position, immutable dataclass reconstruction and
+ProfileIR inspection contract. Boolean2DIR and ProfileMoveIR are
+independent material expressions rather than sketch-local entities;
+OpenChainIR retains its separate path semantics.
+
+Replace the concrete union with a SketchEntityIR abstract subtype of
+ProfileIR. It owns the position contract and immutable translated
+entity construction. Keep existing concrete dataclass fields,
+constructor argument order, validation, serialization and units. The
+Sketch owner retains active-scope validation and updates the exact
+local entity slot; the extrusion adapter uses the same translated
+entity method when flattening an independent ProfileMoveIR. A new
+neutral entity subtype must not require changes in SketchIR; engine
+command support still requires an explicitly registered translator.
+The existing import path in ir.sketch re-exports the same entity
+contract. No profile Boolean or open chain is admitted as a closed
+entity and no solver or new CAD feature is enabled.
+
+Witnesses: neutral extension with an independent entity, symbolic
+translation without mutating its original owner, unchanged constructor
+and payload examples, rejection of independent material expressions
+inside a sketch, and explicit refusal of an unregistered entity at the
+backend boundary. Keep all existing tests and test-owner separation.
