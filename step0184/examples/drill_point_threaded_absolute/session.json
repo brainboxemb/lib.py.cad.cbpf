@@ -1,0 +1,1900 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5843,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5843,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"98619bcbda66e30be54364c43affbd1b-579\",\n  \"revision\": 515277236869712\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5844,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5844,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5845,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5845,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"98619bcbda66e30be54364c43affbd1b-580\",\n  \"revision\": 515277236869714\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5846,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5846,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5847,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5847,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5848,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5848,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5849,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5849,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5850,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5850,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5851,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5851,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63793.81890026226\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63801.81890026226\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5852,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                10.1
+              ],
+              [
+                0,
+                0,
+                8.3978484524311
+              ],
+              [
+                0,
+                0,
+                9.24892422621555
+              ],
+              [
+                2.0,
+                0,
+                9.24892422621555
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5852,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5853,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5853,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5854,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "depth_mm",
+            "expression": 14
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5854,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 14.0,\n  \"errors\": [],\n  \"expression\": \"14\",\n  \"name\": \"depth_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 14.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5855,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5855,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63715.27908392252\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63723.27908392252\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5856,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                6.1
+              ],
+              [
+                0,
+                0,
+                4.3978484524310995
+              ],
+              [
+                0,
+                0,
+                5.24892422621555
+              ],
+              [
+                2.0,
+                0,
+                5.24892422621555
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5856,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5857,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5857,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5858,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5858,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 27122,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5859,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5859,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5860,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5860,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63715.27908392252\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63723.27908392252\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5861,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                6.1
+              ],
+              [
+                0,
+                0,
+                4.3978484524310995
+              ],
+              [
+                0,
+                0,
+                5.24892422621555
+              ],
+              [
+                2.0,
+                0,
+                5.24892422621555
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5861,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5862,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5862,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5863,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "point_deg",
+            "expression": 135
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5863,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 135.0,\n  \"errors\": [],\n  \"expression\": \"135\",\n  \"name\": \"point_deg\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 135.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5864,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5864,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63718.33308924543\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63726.33308924543\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5865,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                6.1
+              ],
+              [
+                0,
+                0,
+                4.864466094067263
+              ],
+              [
+                0,
+                0,
+                5.482233047033631
+              ],
+              [
+                2.0,
+                0,
+                5.482233047033631
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5865,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5866,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5866,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5867,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5867,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 27143,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5868,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5868,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5869,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5869,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63718.33308924543\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63726.33308924543\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5870,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                6.1
+              ],
+              [
+                0,
+                0,
+                4.864466094067263
+              ],
+              [
+                0,
+                0,
+                5.482233047033631
+              ],
+              [
+                2.0,
+                0,
+                5.482233047033631
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5870,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5871,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5871,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5872,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "point_deg",
+            "expression": 180
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5872,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 180.0,\n  \"errors\": [],\n  \"expression\": \"180\",\n  \"name\": \"point_deg\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 180.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5873,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5873,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63725.11064281089\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63733.11064281089\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5874,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                6.1
+              ],
+              [
+                0,
+                0,
+                5.9
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5874,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5875,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5875,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5876,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5876,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 27128,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5877,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5877,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5878,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5878,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63725.11064281089\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63733.11064281089\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5879,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                6.1
+              ],
+              [
+                0,
+                0,
+                5.9
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5879,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5880,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5880,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5881,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "point_deg",
+            "expression": 118
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5881,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 118.0,\n  \"errors\": [],\n  \"expression\": \"118\",\n  \"name\": \"point_deg\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 118.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5882,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5882,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63715.27908392252\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63723.27908392252\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5883,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                6.1
+              ],
+              [
+                0,
+                0,
+                4.3978484524310995
+              ],
+              [
+                0,
+                0,
+                5.24892422621555
+              ],
+              [
+                2.0,
+                0,
+                5.24892422621555
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5883,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5884,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5884,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5885,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5885,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 27123,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5886,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5886,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5887,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5887,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63715.27908392252\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63723.27908392252\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5888,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                6.1
+              ],
+              [
+                0,
+                0,
+                4.3978484524310995
+              ],
+              [
+                0,
+                0,
+                5.24892422621555
+              ],
+              [
+                2.0,
+                0,
+                5.24892422621555
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5888,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5889,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5889,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5890,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "depth_mm",
+            "expression": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5890,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"errors\": [],\n  \"expression\": \"10\",\n  \"name\": \"depth_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5891,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5891,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63793.81890026226\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63801.81890026226\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5892,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                10.1
+              ],
+              [
+                0,
+                0,
+                8.3978484524311
+              ],
+              [
+                0,
+                0,
+                9.24892422621555
+              ],
+              [
+                2.0,
+                0,
+                9.24892422621555
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5892,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5893,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5893,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5894,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5894,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 27118,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5895,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5895,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0184/native-workers/worker-2/examples/drill_point_threaded_absolute/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5896,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5896,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          20.0\n        ],\n        \"min\": [\n          -20.0,\n          -20.0,\n          -20.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 8,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 63793.81890026226\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 63801.81890026226\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5897,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "inspect.classify_points",
+          "params": {
+            "body": "Stock",
+            "points": [
+              [
+                0,
+                0,
+                10.1
+              ],
+              [
+                0,
+                0,
+                8.3978484524311
+              ],
+              [
+                0,
+                0,
+                9.24892422621555
+              ],
+              [
+                2.0,
+                0,
+                9.24892422621555
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5897,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"results\": [\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    },\n    {\n      \"class\": \"outside\"\n    },\n    {\n      \"class\": \"inside\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5898,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5898,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"depth\": \"depth_mm\",\n    \"diameter\": \"5 mm\",\n    \"direction\": [\n      -0.0,\n      0.0,\n      -1.0\n    ],\n    \"hole\": {\n      \"tip_angle\": \"point_deg\",\n      \"type\": \"drilled\"\n    },\n    \"participants\": [\n      \"Stock\"\n    ],\n    \"position\": [\n      0.0,\n      0.0,\n      20.0\n    ],\n    \"thread\": \"M6\"\n  },\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"5 mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d7\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"depth_mm\",\n      \"label\": \"Depth\",\n      \"param\": \"d8\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"point_deg\",\n      \"label\": \"Tip angle\",\n      \"param\": \"d9\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Hole1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"hole\",\n  \"type_name\": \"HoleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
