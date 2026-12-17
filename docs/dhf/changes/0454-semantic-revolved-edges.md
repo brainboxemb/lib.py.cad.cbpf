@@ -546,3 +546,20 @@ dynamic keyword workaround or ignore is used. Concrete position
 fields and constructor order are retained. The neutral extension
 witness implements the same reconstruction contract. Full
 qualification remains required.
+
+The prepared associative datum correction removes the central
+_rigid_datum_operation, _has_extrusion_datum, _extrusion_datum and
+_primitive_cardinal_datum module helpers. ShapeIR now delegates
+associative support to OperationIR and owns the common primitive
+support calculation. BoxIR, ExtrudeIR, LoftIR and BooleanIR provide
+their existing qualified support; RigidDatumOperationIR shares source
+propagation for the existing Move, Rename and Rotate objects.
+SketchIR resolves its existing allowed source plane. Two new source
+tests cover a synthetic neutral producer, exact rigid history, owner
+placement and join participation versus initiation. They do not claim
+backend support for the synthetic producer.
+
+This prepared revision is based on the typed sketch reconstruction
+correction 1c4e4ada. It is not yet qualified. The previous candidate
+3c11dfbc passed full run 50144850100 (2,618 unit, 508 source
+integration, 539 tooling, 7 architecture, 972 primary CAD cases).

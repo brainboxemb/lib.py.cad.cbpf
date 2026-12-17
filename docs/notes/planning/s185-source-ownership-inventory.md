@@ -327,3 +327,12 @@ Change 0454. This is separate from the still-open observed topology,
 occurrence placement and solver/projection review. The previous
 250-module declaration baseline remains historical evidence and
 is not updated to claim method-level closure.
+
+The authored datum correction is implemented in a prepared descendant
+of 1c4e4ada. It removes the central operation-family resolver and
+preserves the prior reference entry points. The existing generic
+operation collection passed the complete qualification at 3c11dfbc
+(run 50144850100). The sketch entity correction has a separate
+typing repair and requires its own gate. Other shape reference
+paths, backend topology and occurrence relative placement remain
+open; this finding is not closure of R6.f.

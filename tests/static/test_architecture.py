@@ -147,6 +147,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/loft.py": {
+            "typing",
+            "cbpf.ir.shape",
             "dataclasses",
             "cbpf.ir.scalar",
             "cbpf.ir.sketch",
@@ -646,6 +648,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
         },
         "ir/operations/history.py": {
+            "cbpf.ir.coordinates",
+            "cbpf.shared.geometry.frame",
             "cbpf.shared.geometry.keep",
             "cbpf.ir.primitives3d.box",
             "__future__",
@@ -1115,6 +1119,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/extrude.py": {
+            "typing",
             "cbpf.ir.profile_selection",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -1263,6 +1268,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.primitives3d.primitive",
         },
         "ir/primitives3d/box.py": {
+            "typing",
+            "cbpf.ir.shape",
             "math",
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry.frame",
@@ -1492,6 +1499,8 @@ def test_layer_dependencies() -> None:
         },
         "ir/operations/__init__.py": set(),
         "ir/operations/origin.py": {
+            "cbpf.ir.coordinates",
+            "cbpf.shared.geometry.frame",
             "__future__",
             "abc",
             "typing",

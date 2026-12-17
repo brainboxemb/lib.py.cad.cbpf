@@ -27,7 +27,6 @@ from cbpf.ir.dimensions import (
     positive_scalar_dimension,
 )
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.loft import LoftIR
 from cbpf.ir.operations.history import (
     Continuity,
     Lineage,
@@ -48,7 +47,11 @@ from cbpf.ir.operations.history import (
     restricted_material,
     restricted_origin,
 )
-from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
+from cbpf.ir.operations.origin import (
+    AuthoredOriginIR,
+    RigidDatumOperationIR,
+    SourceOperationIR,
+)
 from cbpf.ir.pattern_quantities import (
     grid_origin_index,
     linear_row,
@@ -419,6 +422,47 @@ class ShapeIR:
             add_scalar(z, scale_scalar(dz, -1)),
         )
 
+    def primitive_cardinal_datum(
+        self, normal: XYZ, *, snap: bool = True
+    ) -> tuple[ScalarXYZ, Frame] | None:
+        """Resolve an analytic primitive's exact authored local support."""
+        geometry = self.geometry
+        if not isinstance(geometry, PrimitiveIR):
+            return None
+        half = geometry.local_cardinal_half_extents()
+        if half is None:
+            return None
+        basis = self.orientation_frame().cardinal(normal)
+        distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
+        return (
+            add_xyz(
+                self.primitive_center_coordinates(),
+                scale_xyz(distance, basis.z, snap=snap),
+            ),
+            basis,
+        )
+
+    def has_associative_datum(self) -> bool:
+        """Ask the exact operation, not a concrete producer list."""
+        geometry = self.geometry
+        return isinstance(geometry, OperationIR) and geometry.has_associative_datum()
+
+    def associative_datum(self, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
+        """Resolve the operation-owned datum in this exact shape's coordinates."""
+        geometry = self.geometry
+        datum = (
+            geometry.associative_datum(self, normal)
+            if isinstance(geometry, OperationIR)
+            else None
+        )
+        if datum is None:
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Expected a finite extrusion.",
+                "model_definition",
+            )
+        return datum
+
     def local_frame(self) -> Frame:
         """Return the primitive's numeric canonical center frame."""
         geometry = self.geometry
@@ -565,6 +609,33 @@ class BooleanIR(AuthoredOriginIR):
     def origin_coordinates(self) -> ScalarXYZ:
         """Keep the authored origin of the Boolean's left operand."""
         return self.left.origin_coordinates()
+
+    def has_associative_datum(self) -> bool:
+        """A join retains the existing associative support eligibility."""
+        return self.operation == "join" and (
+            self.left.has_associative_datum() or self.right.has_associative_datum()
+        )
+
+    def associative_datum(
+        self, owner: ShapeIR, normal: XYZ
+    ) -> tuple[ScalarXYZ, Frame] | None:
+        """Resolve the outermost support of an authored join."""
+        if self.operation != "join":
+            return None
+        left, basis = self.left.associative_datum(normal)
+        right, right_basis = self.right.associative_datum(normal)
+        if basis.z != right_basis.z:
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Joined datum operands require matching support normals.",
+                "model_definition",
+            )
+        a = project_xyz(left, basis.z, snap=False)
+        b = project_xyz(right, basis.z, snap=False)
+        support = maximum_scalar(a, b)
+        delta = add_scalar(support, scale_scalar(a, -1))
+        origin = add_xyz(left, scale_xyz(delta, basis.z, snap=False))
+        return add_xyz(origin, owner.position), basis
 
     def to_dict(self) -> dict[str, object]:
         """Preserve the authored dependency tree."""
@@ -839,7 +910,7 @@ class ScaleIR(AuthoredOriginIR):
 
 
 @dataclass(frozen=True)
-class BodyMoveIR(SourceOperationIR):
+class BodyMoveIR(RigidDatumOperationIR):
     """An ordered relative translation of a previously constructed body."""
 
     source: ShapeIR
@@ -884,6 +955,12 @@ class BodyMoveIR(SourceOperationIR):
     def origin_coordinates(self) -> ScalarXYZ:
         """Translate the authored source datum without evaluating expressions."""
         return add_xyz(self.source.origin_coordinates(), self.offset)
+
+    def transform_datum(
+        self, origin: ScalarXYZ, basis: Frame
+    ) -> tuple[ScalarXYZ, Frame]:
+        """Translate the authored point without changing the datum orientation."""
+        return add_xyz(origin, self.offset), basis
 
     def to_dict(self) -> dict[str, object]:
         """Retain the source history and relative displacement."""
@@ -1040,7 +1117,7 @@ class BodyCopyIR(SourceOperationIR):
 
 
 @dataclass(frozen=True)
-class BodyRenameIR(SourceOperationIR):
+class BodyRenameIR(RigidDatumOperationIR):
     """A native body rename retaining its source geometry."""
 
     source: ShapeIR
@@ -1062,6 +1139,12 @@ class BodyRenameIR(SourceOperationIR):
             )
         object.__setattr__(self, "name", body_label(self.name))
 
+    def transform_datum(
+        self, origin: ScalarXYZ, basis: Frame
+    ) -> tuple[ScalarXYZ, Frame]:
+        """A label change preserves the source's point and orientation."""
+        return origin, basis
+
     def to_dict(self) -> dict[str, object]:
         """Retain the source dependency and requested label."""
         return {
@@ -1072,7 +1155,7 @@ class BodyRenameIR(SourceOperationIR):
 
 
 @dataclass(frozen=True)
-class BodyRotateIR(SourceOperationIR):
+class BodyRotateIR(RigidDatumOperationIR):
     """Ordered rigid body rotation about the source's authored origin."""
 
     source: ShapeIR
@@ -1104,6 +1187,30 @@ class BodyRotateIR(SourceOperationIR):
                 "INVALID_ROTATION", "Expected nonzero rotation.", "model_definition"
             )
         object.__setattr__(self, "angles", angles)
+
+    def transform_datum(
+        self, origin: ScalarXYZ, basis: Frame
+    ) -> tuple[ScalarXYZ, Frame]:
+        """Rotate the authored datum about the exact source's authored origin."""
+        if any(isinstance(angle, ScalarIR) for angle in self.angles):
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Symbolic angular datum orientation is not qualified.",
+                "model_definition",
+            )
+        x, y, z = self.angles
+        matrix = rotation_matrix(
+            (literal_dimension(x), literal_dimension(y), literal_dimension(z))
+        )
+        pivot = self.source.origin_coordinates()
+        relative = add_xyz(origin, negate_xyz(pivot))
+        origin = add_xyz(pivot, rotate_xyz(matrix, relative, snap=False))
+        basis = Frame(
+            x=rotate_vector(matrix, basis.x, snap=False),
+            y=rotate_vector(matrix, basis.y, snap=False),
+            z=rotate_vector(matrix, basis.z, snap=False),
+        )
+        return origin, basis
 
     def to_dict(self) -> dict[str, object]:
         """Retain the source and degrees, not native identities."""
@@ -1520,8 +1627,8 @@ class Reference:
     @property
     def is_extrusion_datum(self) -> bool:
         """Identify a cardinal datum on the supported extrusion history."""
-        return self.name not in {"origin", "center"} and _has_extrusion_datum(
-            self.owner
+        return (
+            self.name not in {"origin", "center"} and self.owner.has_associative_datum()
         )
 
     def extrusion_datum(self) -> tuple[ScalarXYZ, Frame]:
@@ -1533,7 +1640,7 @@ class Reference:
                 "model_definition",
             )
         normal = Anchor(self.name).vector
-        return _extrusion_datum(self.owner, normal)
+        return self.owner.associative_datum(normal)
 
     def orientation_frame(self) -> Frame:
         """Return the orientation of the named reference."""
@@ -1548,7 +1655,7 @@ class Reference:
         """Return the reference coordinates and orientation of a supported primitive."""
         if self.name in {"origin", "center"}:
             return None
-        return _primitive_cardinal_datum(self.owner, Anchor(self.name).vector)
+        return self.owner.primitive_cardinal_datum(Anchor(self.name).vector)
 
     def frame(self) -> Frame:
         """Return the reference point and its outward-facing coordinate system."""
@@ -2119,26 +2226,6 @@ def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
 
 
-def _primitive_cardinal_datum(
-    owner: ShapeIR, normal: XYZ, *, snap: bool = True
-) -> tuple[ScalarXYZ, Frame] | None:
-    geometry = owner.geometry
-    if not isinstance(geometry, PrimitiveIR):
-        return None
-    half = geometry.local_cardinal_half_extents()
-    if half is None:
-        return None
-    basis = owner.orientation_frame().cardinal(normal)
-    distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
-    return (
-        add_xyz(
-            owner.primitive_center_coordinates(),
-            scale_xyz(distance, basis.z, snap=snap),
-        ),
-        basis,
-    )
-
-
 def _requires_ordered_literal_move(shape: ShapeIR) -> bool:
     """Keep ordered operations except direct analytic or attached placement."""
     return not isinstance(shape.geometry, (PrimitiveIR, AttachmentIR, AlignmentIR))
@@ -2152,126 +2239,6 @@ def _move_partition(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
     if isinstance(shape.geometry, JointCutIR):
         raise _joint_result_reference()
     return partition
-
-
-def _rigid_datum_operation(
-    owner: ShapeIR,
-) -> BodyMoveIR | BodyRenameIR | BodyRotateIR | None:
-    """Identify the rigid histories that preserve authored datum resolution."""
-    geometry = owner.geometry
-    if isinstance(geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
-        return geometry
-    return None
-
-
-def _has_extrusion_datum(owner: ShapeIR) -> bool:
-    """Find an authored extrusion or loft datum anywhere in a join history."""
-    geometry = owner.geometry
-    rigid = _rigid_datum_operation(owner)
-    if rigid is not None:
-        return _has_extrusion_datum(rigid.source)
-    if isinstance(geometry, BooleanIR):
-        return geometry.operation == "join" and (
-            _has_extrusion_datum(geometry.left) or _has_extrusion_datum(geometry.right)
-        )
-    return isinstance(geometry, (ExtrudeIR, LoftIR))
-
-
-def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
-    """Resolve the authored frame through supported rigid body history."""
-    geometry = owner.geometry
-    rigid = _rigid_datum_operation(owner)
-    if rigid is not None:
-        origin, basis = _extrusion_datum(rigid.source, normal)
-        if isinstance(rigid, BodyMoveIR):
-            origin = add_xyz(origin, rigid.offset)
-        elif isinstance(rigid, BodyRotateIR):
-            if any(isinstance(angle, ScalarIR) for angle in rigid.angles):
-                raise ForgeError(
-                    "UNSUPPORTED_REFERENCE",
-                    "Symbolic angular datum orientation is not qualified.",
-                    "model_definition",
-                )
-            x, y, z = rigid.angles
-            matrix = rotation_matrix(
-                (literal_dimension(x), literal_dimension(y), literal_dimension(z))
-            )
-            pivot = rigid.source.origin_coordinates()
-            relative = add_xyz(origin, negate_xyz(pivot))
-            origin = add_xyz(pivot, rotate_xyz(matrix, relative, snap=False))
-            basis = Frame(
-                x=rotate_vector(matrix, basis.x, snap=False),
-                y=rotate_vector(matrix, basis.y, snap=False),
-                z=rotate_vector(matrix, basis.z, snap=False),
-            )
-        return add_xyz(origin, owner.position), basis
-    if isinstance(geometry, BooleanIR) and geometry.operation == "join":
-        left, basis = _extrusion_datum(geometry.left, normal)
-        right, right_basis = _extrusion_datum(geometry.right, normal)
-        if basis.z != right_basis.z:
-            raise ForgeError(
-                "UNSUPPORTED_REFERENCE",
-                "Joined datum operands require matching support normals.",
-                "model_definition",
-            )
-        a = project_xyz(left, basis.z, snap=False)
-        b = project_xyz(right, basis.z, snap=False)
-        support = maximum_scalar(a, b)
-        delta = add_scalar(support, scale_scalar(a, -1))
-        origin = add_xyz(left, scale_xyz(delta, basis.z, snap=False))
-        return add_xyz(origin, owner.position), basis
-    basis = Frame().cardinal(normal)
-    if isinstance(geometry, BoxIR):
-        primitive_support = _primitive_cardinal_datum(owner, normal, snap=False)
-        assert primitive_support is not None
-        return primitive_support
-    if isinstance(geometry, LoftIR):
-        support = geometry.support_extent(normal)
-        point = add_xyz(owner.position, scale_xyz(support, normal, snap=False))
-        return point, basis
-    if (
-        not isinstance(geometry, ExtrudeIR)
-        or geometry.is_unbounded
-        or geometry.has_reference_extent
-    ):
-        raise ForgeError(
-            "UNSUPPORTED_REFERENCE", "Expected a finite extrusion.", "model_definition"
-        )
-    source = geometry.source
-    origin = owner.position
-    if isinstance(source, SketchIR):
-        if isinstance(source.plane, Plane):
-            sketch_frame = source.standard_basis()
-            origin = add_xyz(origin, source.standard_origin())
-        elif isinstance(source.plane, Reference) and source.plane.is_extrusion_datum:
-            support_origin, sketch_frame = source.plane.extrusion_datum()
-            origin = add_xyz(origin, support_origin)
-        else:
-            raise ForgeError(
-                "UNSUPPORTED_REFERENCE",
-                "Expected a standard plane or a supported authored extrusion datum.",
-                "model_definition",
-            )
-    else:
-        sketch_frame = Frame()
-    axis = sketch_frame.z
-    projection = dot(normal, axis)
-    if abs(projection) == 1:
-        lower, upper = geometry.authored_interval()
-        extent = upper if projection > 0 else lower
-        point = add_xyz(origin, scale_xyz(extent, axis, snap=False))
-    elif projection == 0 and (
-        abs(dot(normal, sketch_frame.x)) == 1 or abs(dot(normal, sketch_frame.y)) == 1
-    ):
-        extent = geometry.profile_side_extent(sketch_frame, normal)
-        point = add_xyz(origin, scale_xyz(extent, normal, snap=False))
-    else:
-        raise ForgeError(
-            "UNSUPPORTED_REFERENCE",
-            "Oblique profile support is not qualified.",
-            "model_definition",
-        )
-    return point, basis
 
 
 def _joint_result_reference() -> ForgeError:

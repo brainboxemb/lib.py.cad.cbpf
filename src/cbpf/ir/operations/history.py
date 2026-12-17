@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING, Generic, TypeVar, overload
 from cbpf.shared.diagnostics import ForgeError
 
 if TYPE_CHECKING:
+    from cbpf.ir.coordinates import ScalarXYZ
     from cbpf.ir.shape import ShapeIR
+    from cbpf.shared.geometry.frame import XYZ, Frame
 
 
 class Relation(str, Enum):
@@ -181,6 +183,16 @@ class OperationIR(AuthoredOperationIR):
 
     def lineage(self) -> Lineage | None:
         """Creation has no earlier material receiver by default."""
+        return None
+
+    def has_associative_datum(self) -> bool:
+        """Identify a producer or history initiating authored datum resolution."""
+        return False
+
+    def associative_datum(
+        self, owner: ShapeIR, normal: XYZ
+    ) -> tuple[ScalarXYZ, Frame] | None:
+        """Resolve authored support, or declare that this producer has none."""
         return None
 
     def material_restriction(self) -> RestrictedMaterial | None:

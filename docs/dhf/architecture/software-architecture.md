@@ -249,6 +249,8 @@ class OperationIR {
     operands() OperandCollection
     auxiliary_operands()
     material_dependencies()
+    has_associative_datum()
+    associative_datum(owner,normal)
     material_restriction()
     allows_feature_name()
     allows_feature_pattern()
@@ -418,9 +420,10 @@ OperationIR <|-- AuthoredOriginIR
 AuthoredOriginIR <|-- BooleanIR
 AuthoredOriginIR <|-- ScaleIR
 AuthoredOriginIR <|-- SourceOperationIR
-SourceOperationIR <|-- BodyMoveIR
-SourceOperationIR <|-- BodyRotateIR
-SourceOperationIR <|-- BodyRenameIR
+SourceOperationIR <|-- RigidDatumOperationIR
+RigidDatumOperationIR <|-- BodyMoveIR
+RigidDatumOperationIR <|-- BodyRotateIR
+RigidDatumOperationIR <|-- BodyRenameIR
 SourceOperationIR <|-- BodyCopyIR
 SourceOperationIR <|-- BodyMirrorIR
 SourceOperationIR <|-- FeatureMirrorIR
@@ -647,6 +650,71 @@ configuration, cut suppression and geometric references retain their own
 rules. SolidCraft supports the separately specified immediate modifier
 repeat and bounded grouped spans; neutral selection is broader than
 those qualified cases. See the [solid patterns specification](../specifications/features/solid-patterns.yml).
+
+### Authored associative datum resolution
+
+A body reference delegates authored support resolution to the operation
+that produced its exact ShapeIR snapshot. The operation declares
+whether it initiates the associative path and separately resolves
+qualified support. Box contributes its analytic support when joining
+another eligible producer, but does not initiate the path by itself.
+The public Reference.extrusion_datum name and existing restrictions
+remain unchanged. Observed native face and edge selection are separate
+adapter responsibilities.
+
+```mermaid
+classDiagram
+direction TB
+class Reference {
+    owner : ShapeIR
+    is_extrusion_datum
+    extrusion_datum()
+}
+class ShapeIR {
+    geometry
+    position
+    has_associative_datum()
+    associative_datum(normal)
+    primitive_cardinal_datum(normal)
+}
+class OperationIR {
+    has_associative_datum()
+    associative_datum(owner,normal)
+}
+class RigidDatumOperationIR {
+    source : ShapeIR
+    transform_datum(point,basis)
+}
+Reference --> "1" ShapeIR : exact owner
+ShapeIR --> "1" OperationIR : delegates support
+OperationIR <|-- ExtrudeIR
+OperationIR <|-- LoftIR
+OperationIR <|-- BooleanIR
+OperationIR <|-- PrimitiveGeometryIR
+PrimitiveGeometryIR <|-- BoxIR
+OperationIR <|-- AuthoredOriginIR
+AuthoredOriginIR <|-- SourceOperationIR
+SourceOperationIR <|-- RigidDatumOperationIR
+RigidDatumOperationIR <|-- BodyMoveIR
+RigidDatumOperationIR <|-- BodyRenameIR
+RigidDatumOperationIR <|-- BodyRotateIR
+RigidDatumOperationIR --> "1" ShapeIR : source
+BooleanIR --> "2" ShapeIR : join participants
+ExtrudeIR --> "0..1" SketchIR : source
+class SketchIR {
+    associative_frame()
+}
+```
+
+The rigid operation owns its transformation of the authored point and
+basis. Move changes the point symbolically; Rename preserves point and
+basis; Rotate uses the original source's authored origin as the pivot.
+The shared rigid source operation adds its owning shape's position
+once. BooleanIR computes the outermost support along matching normals.
+ExtrudeIR owns finite extent and profile support, LoftIR owns section
+support, and SketchIR resolves its existing allowed source plane.
+The generic ShapeIR and Reference no longer classify these seven
+concrete operation families for associative datum resolution.
 
 ### 3.1 Applied-source selection
 
@@ -1107,7 +1175,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
 | Sketch | Abstract positioned SketchEntityIR, owner-local entity index, exact ordered SketchOperationIR instances and source resolution | Dimension/projection ownership and backend geometry capability review remain open. |
-| Shape | Exact immutable result snapshots, OperationIR producer and role-aware operands | Complete frame/placement, result-role and legacy numeric selector review. |
+| Shape | Exact immutable result snapshots, OperationIR producer, role-aware operands and operation-owned authored associative support | Other frame/placement paths, result-role and legacy numeric selector review remain open. |
 | Component | Ordered occurrence operations, exact operands and owner-indexed serialization; shared chronology and separate definition identity | Review assembly planning and realization dependencies, reference and relative placement ownership. |
 
 The component material-ownership walk now uses the same declared

@@ -268,6 +268,20 @@ class SketchIR:
             scale_scalar(self.offset, z),
         )
 
+    def associative_frame(self) -> tuple[ScalarXYZ, Frame]:
+        """Resolve the existing standard or associated extrusion sketch frame."""
+        from cbpf.ir.shape import Reference
+
+        if isinstance(self.plane, Plane):
+            return self.standard_origin(), self.standard_basis()
+        if isinstance(self.plane, Reference) and self.plane.is_extrusion_datum:
+            return self.plane.extrusion_datum()
+        raise ForgeError(
+            "UNSUPPORTED_REFERENCE",
+            "Expected a standard plane or a supported authored extrusion datum.",
+            "model_definition",
+        )
+
     def to_dict(self) -> dict[str, object]:
         """Serialize independently of any solid or extrusion."""
         from cbpf.ir.shape import Face
