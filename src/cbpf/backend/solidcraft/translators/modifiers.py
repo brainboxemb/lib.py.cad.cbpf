@@ -349,4 +349,6 @@ def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:
                 if isinstance(options.ease_out, str)
                 else native_scalar(options.ease_out)
             )
+    if geometry.tip_angle_deg is not None:
+        params["tip_angle"] = native_scalar(geometry.tip_angle_deg, "deg")
     return tuple(params.items())
