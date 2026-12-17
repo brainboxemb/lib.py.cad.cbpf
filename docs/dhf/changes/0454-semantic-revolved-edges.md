@@ -291,3 +291,5 @@ chronology and the existing omission restrictions. No CAD support for the
 synthetic operation is claimed. The IR declaration map covers all 52 IR
 modules at the pre-correction baseline. The frontend and IR maps now
 cover 106 product modules; all other source paths are still only inventoried.
+
+The remaining backend and platform source maps complete the 250-module declaration inventory at the pre-sketch baseline. They record concrete source owners and distinguish neutral policy duplication from measured backend capability. Full responsibility assessment remains open. The creation correction with the lint fix (9ab38308) passed the complete read-only qualification in run 50120147704, including backend, API validation and static checks. The new sketch correction requires its own qualification; the preceding green result is not evidence that the new candidate passes.

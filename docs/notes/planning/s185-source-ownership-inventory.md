@@ -293,3 +293,17 @@ The [frontend source map](s185-frontend-source-map.md) covers every frontend mod
 ## Expanded neutral IR review
 
 The [IR source map](s185-ir-source-map.md) covers every IR module at `9ab38308679b22fe7dd3f905c479422940eff812` (52 modules, 122 top-level classes, 172 functions). It records actual declarations and direct imports. Together with the frontend map, 106 of the 250 candidate product modules have a complete declaration inventory. Semantic closure remains open; remaining 144 modules and method-level decisions still require review. The sketch operation source correction changes the mapped IR revision; the map preserves its inspected baseline rather than silently presenting the old declaration as the new class.
+
+## Complete product declaration inventory
+
+All 250 product Python modules have now been read for declarations, stated purpose and direct lexical CBPF imports. The frontend map is at the creation correction revision; the other maps are at the immediately following revision with unchanged product code. The subsequent sketch-operation correction is separately recorded in Change 0454.
+
+| Area | Modules | Source map |
+|---|---:|---|
+| Frontend | 54 | [Frontend](s185-frontend-source-map.md) |
+| Neutral IR | 52 | [IR](s185-ir-source-map.md) |
+| Backend | 117 | [Backend](s185-backend-source-map.md) |
+| Platform and shared | 27 | [Platform](s185-platform-source-map.md) |
+| Total | 250 | 38,604 lines; 361 top-level class declarations; 588 top-level function declarations |
+
+The declaration inventory is complete for this baseline. Method-level responsibility, dependency direction, object composition and extension behavior are not fully assessed. In particular, component/occurrence chronology and placement, reference ownership, generic backend planning versus engine-specific restrictions, and remaining concrete type decisions still require evidence. Do not use the inventory count as an architecture acceptance gate or claim that all findings are resolved.
