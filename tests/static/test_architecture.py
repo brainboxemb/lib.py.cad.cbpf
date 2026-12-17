@@ -354,12 +354,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.contour_reference",
         },
         "frontend/provenance.py": {
-            "cbpf.ir.sheet_metal",
-            "cbpf.ir.operations.history",
-            "cbpf.ir.extrude",
             "cbpf.ir.shape",
             "cbpf.ir.sketch",
-            "cbpf.ir.revolve",
         },
         "shared/geometry/contour_reference.py": {"dataclasses"},
         "backend/solidcraft/named_edges.py": {
@@ -380,6 +376,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
             "cbpf.ir.revolve",
             "cbpf.ir.scalar",
+            "cbpf.ir.operations.history",
         },
         "frontend/features/feature.py": {
             "cbpf.ir.operations.history",

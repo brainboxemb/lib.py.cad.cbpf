@@ -37,6 +37,14 @@ class Continuity(str, Enum):
     BOUNDARY = "boundary"
 
 
+class SourceContinuity(Enum):
+    """Describe authored source identity, not evaluated topology survival."""
+
+    STOP = "stop"
+    RETAIN = "retain"
+    DEFINITION = "definition"
+
+
 class MaterialUse(Enum):
     """Distinguish the existing continuation demands of a material operation."""
 
@@ -71,6 +79,9 @@ class Lineage:
     relation: Relation = Relation.MODIFIER
     continuity: Continuity = Continuity.SAME
     use: MaterialUse = field(default=MaterialUse.OTHER, compare=False)
+    source_continuity: SourceContinuity = field(
+        default=SourceContinuity.STOP, compare=False
+    )
 
 
 @dataclass(frozen=True)
@@ -186,8 +197,10 @@ class OperationCollection:
 
     result: ShapeIR
 
-    def snapshots(self, *, include_creation: bool = True) -> Iterator[ShapeIR]:
-        """Yield exact result snapshots newest first, stopping at boundaries."""
+    def _walk(
+        self, follow: Callable[[Lineage], bool]
+    ) -> Iterator[tuple[ShapeIR, Lineage | None]]:
+        """Own one identity-safe walk with an explicit continuation policy."""
         seen: set[int] = set()
         current = self.result
         while True:
@@ -195,18 +208,37 @@ class OperationCollection:
                 raise _invalid("Cyclic receiver history.")
             seen.add(id(current))
             lineage = lineage_of(current)
-            if lineage is None:
-                if include_creation:
-                    yield current
-                return
-            yield current
-            if lineage.continuity is Continuity.BOUNDARY:
+            yield current, lineage
+            if lineage is None or not follow(lineage):
                 return
             current = lineage.receiver
+
+    def snapshots(self, *, include_creation: bool = True) -> Iterator[ShapeIR]:
+        """Yield exact result snapshots newest first, stopping at boundaries."""
+        for node, lineage in self._walk(lambda link: link.continuity is Continuity.SAME):
+            if lineage is not None or include_creation:
+                yield node
 
     def ordered(self) -> tuple[OperationIR, ...]:
         """Return the original operation objects in oldest-first order."""
         return tuple(node.producer for node in reversed(tuple(self.snapshots())))
+
+    def source_path(
+        self, role: str, *, include_definition: bool = False
+    ) -> tuple[ShapeIR, ...]:
+        """Locate an authored source role along its declared receiver links."""
+        def follows(link: Lineage) -> bool:
+            return link.source_continuity is SourceContinuity.RETAIN or (
+                include_definition
+                and link.source_continuity is SourceContinuity.DEFINITION
+            )
+
+        path: list[ShapeIR] = []
+        for node, _ in self._walk(follows):
+            path.append(node)
+            if node.producer.operands().by_role(role):
+                return tuple(path)
+        return ()
 
 
 def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:

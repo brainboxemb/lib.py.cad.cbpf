@@ -1,7 +1,7 @@
 """Immutable native command plans and exact dependency metadata."""
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
 from cbpf.backend.core.execution import (
@@ -91,6 +91,7 @@ class PlannedCommand:
     sheet_continuation_sketch: SketchIR | None = None
     projection_sources: tuple[int, ...] = ()
     fixed_targets: tuple[ResultKey, ...] = ()
+    authored_result: ShapeIR | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         """Keep fixed participation distinct from a single material input."""
@@ -287,6 +288,26 @@ class PlanContext(Protocol):
     ) -> int:
         """Emit one registered native primitive tool on its exact receiver."""
         ...
+
+
+def authored_source_path(
+    context: PlanContext, source: int, origin: ShapeIR
+) -> tuple[int, ...]:
+    """Map one resolved authored origin to its exact planned receiver path."""
+    path: list[int] = []
+    while source not in path:
+        path.append(source)
+        step = context.step(source)
+        if step.authored_result is origin:
+            return tuple(path)
+        if not isinstance(step.target, int):
+            break
+        source = step.target
+    raise ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Missing exact authored source in planned receiver history.",
+        "backend_translation",
+    )
 
 
 def resolve_feature_spans(

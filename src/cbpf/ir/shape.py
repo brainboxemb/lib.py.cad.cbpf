@@ -38,6 +38,7 @@ from cbpf.ir.operations.history import (
     OperationIR,
     Relation,
     RestrictedMaterial,
+    SourceContinuity,
     at_history_offset,
     can_name,
     can_suppress,
@@ -747,6 +748,11 @@ class BooleanIR(AuthoredOriginIR):
             tools=(self.right,),
             source_keys=(self.right,),
             relation=Relation(self.operation),
+            source_continuity=(
+                SourceContinuity.RETAIN
+                if self.operation == "cut"
+                else SourceContinuity.STOP
+            ),
         )
 
     def __post_init__(self) -> None:
@@ -989,7 +995,12 @@ class ScaleIR(AuthoredOriginIR):
 
     def lineage(self) -> Lineage:
         """Retain the same material receiver, not a new partition."""
-        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.SCALE)
+        return Lineage(
+            self.source,
+            relation=Relation.TRANSFORM,
+            use=MaterialUse.SCALE,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Transform the authored origin while retaining its dependencies."""
@@ -1053,7 +1064,12 @@ class BodyMoveIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE)
+        return Lineage(
+            self.source,
+            relation=Relation.TRANSFORM,
+            use=MaterialUse.MOVE,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Validate source and preserve an ordered symbolic or literal displacement."""
@@ -1112,7 +1128,11 @@ class FeatureMirrorIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Keep the original receiver and its operation history."""
-        return Lineage(self.source, relation=Relation.MIRROR)
+        return Lineage(
+            self.source,
+            relation=Relation.MIRROR,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Validate exact authored references and the owner-local plane."""
@@ -1163,7 +1183,10 @@ class BodyMirrorIR(SourceOperationIR):
     def lineage(self) -> Lineage:
         """Expose the dependency without sharing its private receiver history."""
         return Lineage(
-            self.source, relation=Relation.MIRROR, continuity=Continuity.BOUNDARY
+            self.source,
+            relation=Relation.MIRROR,
+            continuity=Continuity.BOUNDARY,
+            source_continuity=SourceContinuity.DEFINITION,
         )
 
     def __post_init__(self) -> None:
@@ -1215,7 +1238,10 @@ class BodyCopyIR(SourceOperationIR):
     def lineage(self) -> Lineage:
         """Expose the dependency without sharing its private receiver history."""
         return Lineage(
-            self.source, relation=Relation.COPY, continuity=Continuity.BOUNDARY
+            self.source,
+            relation=Relation.COPY,
+            continuity=Continuity.BOUNDARY,
+            source_continuity=SourceContinuity.DEFINITION,
         )
 
     def __post_init__(self) -> None:
@@ -1239,7 +1265,11 @@ class BodyRenameIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(self.source, relation=Relation.TRANSFORM)
+        return Lineage(
+            self.source,
+            relation=Relation.TRANSFORM,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Require one source and an explicit nonempty label."""
@@ -1267,7 +1297,12 @@ class BodyRotateIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.ROTATE)
+        return Lineage(
+            self.source,
+            relation=Relation.TRANSFORM,
+            use=MaterialUse.ROTATE,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Validate a typed source and finite nonzero XYZ degrees."""
@@ -1373,7 +1408,16 @@ class BodyPatternIR(SourceOperationIR):
     def lineage(self) -> Lineage:
         """Distinguish a feature repetition from a whole-body repetition."""
         continuity = Continuity.SAME if self.has_feature_source else Continuity.BOUNDARY
-        return Lineage(self.source, relation=Relation.PATTERN, continuity=continuity)
+        return Lineage(
+            self.source,
+            relation=Relation.PATTERN,
+            continuity=continuity,
+            source_continuity=(
+                SourceContinuity.RETAIN
+                if self.has_feature_source
+                else SourceContinuity.STOP
+            ),
+        )
 
     def __post_init__(self) -> None:
         """Validate original-inclusive quantities and one source history."""
@@ -2018,6 +2062,8 @@ class EdgeModifierIR(SourceOperationIR):
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Expose the authored selection."""
         return (OperandReference("selection", self.edges),)
+
+    _source_continuity = SourceContinuity.RETAIN
 
     source: ShapeIR
     size: ScalarValue

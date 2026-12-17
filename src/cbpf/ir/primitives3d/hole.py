@@ -8,7 +8,12 @@ from typing import TYPE_CHECKING, Literal
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import Lineage, OperandReference, Relation
+from cbpf.ir.operations.history import (
+    Lineage,
+    OperandReference,
+    Relation,
+    SourceContinuity,
+)
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError
@@ -198,7 +203,12 @@ class HoleIR(SourceOperationIR):
     def lineage(self) -> Lineage:
         """Preserve the applied native operand's exact authored identity."""
         keys = () if self.authored_source is None else (self.authored_source,)
-        return Lineage(self.source, source_keys=keys, relation=Relation.CUT)
+        return Lineage(
+            self.source,
+            source_keys=keys,
+            relation=Relation.CUT,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Validate initial dimensions and retain symbolic entry coordinates."""

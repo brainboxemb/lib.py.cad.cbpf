@@ -9,19 +9,11 @@ from typing import TYPE_CHECKING, Any
 
 from cbpf.backend.solidcraft.edges import adjacent_faces
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.operations.history import MaterialUse, Relation, lineage_of
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
-from cbpf.ir.shape import (
-    BodyMoveIR,
-    BodyPatternIR,
-    BodyRenameIR,
-    BodyRotateIR,
-    BooleanIR,
-    EdgeModifierIR,
-    HoleIR,
-    ShapeIR,
-)
+from cbpf.ir.shape import ShapeIR
 from cbpf.ir.sketch import ContourIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
@@ -383,22 +375,15 @@ def _material_contour(
     translate: Callable[[ExtrudeIR], ExtrudePlan],
 ) -> tuple[ContourIR, ExtrudeIR | RevolveIR]:
     """Resolve the same bounded material history for all named selectors."""
-    crossed_pattern = False
-    while True:
-        if source.position != (0, 0, 0):
+    path = source.operations.source_path("profile")
+    if not path or any(node.position != (0, 0, 0) for node in path):
+        raise _unsupported()
+    for node in path[:-1]:
+        link = lineage_of(node)
+        assert link is not None
+        if link.use is MaterialUse.SCALE or link.relation is Relation.MIRROR:
             raise _unsupported()
-        current = source.geometry
-        if isinstance(current, BooleanIR) and current.operation == "cut":
-            source = current.left
-        elif isinstance(current, BodyPatternIR) and current.has_feature_source:
-            crossed_pattern = True
-            source = current.source
-        elif isinstance(
-            current, (EdgeModifierIR, BodyMoveIR, BodyRotateIR, BodyRenameIR, HoleIR)
-        ):
-            source = current.source
-        else:
-            break
+    source = path[-1]
     geometry = source.geometry
     if isinstance(geometry, RevolveIR):
         sketch = geometry.source
@@ -416,8 +401,7 @@ def _material_contour(
             raise _unsupported()
         return sketch.entities[0], geometry
     if (
-        crossed_pattern
-        or not isinstance(geometry, ExtrudeIR)
+        not isinstance(geometry, ExtrudeIR)
         or geometry.through_all
         or geometry.has_extended_extent
         or geometry.profiles is not None

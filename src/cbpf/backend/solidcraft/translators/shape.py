@@ -687,7 +687,9 @@ class ShapeTranslator:
                     "operation": type(shape.geometry).__name__,
                 },
             ) from error
-        commands[index] = _presentation(commands[index], shape)
+        commands[index] = replace(
+            _presentation(commands[index], shape), authored_result=shape
+        )
         if shape.feature_name is not None:
             if shape.feature_name in copies.named_features:
                 raise _copy_error("Duplicate named feature in owner.")

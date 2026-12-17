@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarValue, coordinate
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import OperandReference, OperationIR
+from cbpf.ir.operations.history import OperandReference, OperationIR, SourceContinuity
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
@@ -150,6 +150,8 @@ class SheetFoldIR(SourceOperationIR):
         """Expose the exact authored guide."""
         return (OperandReference("guide", self.line),)
 
+    _source_continuity = SourceContinuity.RETAIN
+
     source: ShapeIR
     line: SketchIR | FoldPoints
     angle: ScalarValue = field(default=90, metadata={"unit_role": "deg"})
@@ -209,6 +211,8 @@ class SheetEdgeFlangeIR(SourceOperationIR):
         """Expose the exact authored selection."""
         return (OperandReference("selection", self.edges),)
 
+    _source_continuity = SourceContinuity.RETAIN
+
     source: ShapeIR
     edges: tuple[XYZ, ...] | Edges
     height: ScalarValue
@@ -265,6 +269,8 @@ class SheetHemIR(SourceOperationIR):
         """Expose the exact authored selection."""
         return (OperandReference("selection", self.edges),)
 
+    _source_continuity = SourceContinuity.RETAIN
+
     source: ShapeIR
     edges: tuple[XYZ, ...] | Edges
     length: ScalarValue
@@ -307,6 +313,8 @@ class SheetPathFlangeIR(SourceOperationIR):
         """Expose the exact authored guide."""
         return (OperandReference("guide", self.path),)
 
+    _source_continuity = SourceContinuity.RETAIN
+
     source: ShapeIR
     edge: XYZ
     path: SketchIR
@@ -345,6 +353,8 @@ class SheetPathFlangeIR(SourceOperationIR):
 @dataclass(frozen=True)
 class SheetPerforateIR(SourceOperationIR):
     """Native manufacturing perforation intent, not physical Boolean holes."""
+
+    _source_continuity = SourceContinuity.RETAIN
 
     source: ShapeIR
     diameter: ScalarValue

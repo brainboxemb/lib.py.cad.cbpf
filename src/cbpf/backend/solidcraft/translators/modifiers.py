@@ -19,6 +19,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     JoinEdgePlan,
     PlanContext,
     PlannedCommand,
+    authored_source_path,
     planning_error,
 )
 from cbpf.backend.solidcraft.translators.plastic import translate_plastic
@@ -158,7 +159,9 @@ def plan_modifier(
     groups = tuple(group for group, _ in named_members)
     picks = tuple(dict.fromkeys(pick for group in groups for pick in group))
     source = context.realize(geometry.source, position)
-    provenance, transforms = _named_origin(context, source) if picks else (None, ())
+    provenance, transforms = (
+        _named_origin(context, source, geometry.source) if picks else (None, ())
+    )
     return context.emit(
         PlannedCommand(
             EdgeModifierCommand(
@@ -291,16 +294,17 @@ def _face_pair(
     )
 
 
-def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4, ...]]:
-    """Trace exact target history and retain only supported rigid transforms."""
+def _named_origin(
+    context: PlanContext, source: int, receiver: ShapeIR
+) -> tuple[int, tuple[Matrix4, ...]]:
+    """Bind the resolved authored origin, collecting only rigid wire transforms."""
+    authored = receiver.operations.source_path("profile")
+    if not authored:
+        raise _named_history_error("Missing authored profile source.")
+    path = authored_source_path(context, source, authored[-1])
     transforms: list[Matrix4] = []
-    while True:
-        step = context.step(source)
-        command = step.command
-        if (
-            step.extrusion is not None or step.revolution is not None
-        ) and step.target is None:
-            return source, tuple(reversed(transforms))
+    for index in path[:-1]:
+        command = context.step(index).command
         if isinstance(command, MoveCommand):
             x, y, z = command.offset
             if not all(isinstance(value, (int, float)) for value in (x, y, z)):
@@ -313,17 +317,7 @@ def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4
             if command.matrix is None:
                 raise _named_history_error("Symbolic body rotations are not qualified.")
             transforms.append(command.matrix)
-        elif (
-            not isinstance(
-                command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
-            )
-            and (getattr(command, "operation", None) != "cut")
-            and not (isinstance(command, PatternCommand) and command.feature_sources)
-        ):
-            raise _named_history_error("Unsupported named material history.")
-        if not isinstance(step.target, int):
-            raise _named_history_error("Missing observed extrusion source.")
-        source = step.target
+    return path[-1], tuple(reversed(transforms))
 
 
 def _named_history_error(message: str) -> ForgeError:
