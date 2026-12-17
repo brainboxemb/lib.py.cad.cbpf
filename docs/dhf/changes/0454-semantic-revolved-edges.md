@@ -69,3 +69,56 @@ history; exact typed operands and output roles remain authoritative.
 Reuse ShapeIR, LineageProvider, Operand/Application and existing result
 ownership. Do not add a separate mutable timeline or parallel graph.
 This revised conceptual design is pending review, not implemented.
+
+## Approved correction — common operation domain
+
+The maintainer requested implementation of the generic Shape and
+Operation model and sufficiently detailed architecture documentation
+with class diagrams. The previous DSD #477, 01-operations.md and
+05-external-evidence.md already establish immutable authored lineage,
+common operand application and observed topology as distinct concepts.
+The S103 closeout accepted those bounded pieces, not a universal
+operation model. PythonSCAD evidence is authored graph/evaluator
+separation; build123d evidence is common Shape behavior, ShapeList and
+kernel ShapeHistory. Neither is evidence for an identical editable
+feature timeline. Do not copy external code or claim equivalent APIs.
+
+Implement in existing IR owners, not a new domain graph:
+
+- OperationIR is the common neutral base for actual solid producers.
+  It provides lineage and an immutable role-aware operand view over
+  existing typed fields. SourceOperationIR retains its original
+  origin delegation. Primitive creation, Extrude, Revolve, Loft and
+  sheet creation participate. SplitSideIR is an output-role view,
+  not a second operation. No redundant public CompositeShape wrapper.
+- ShapeIR.producer and ShapeIR.operations expose the original
+  operation and derived ordered OperationCollection. Preserve the
+  legacy receiver_history API and identity/offset ordering by
+  delegating to the same walk, with creation excluded for that use.
+  Separate a receiver history from tool dependencies and stop at
+  independent material boundaries. No new serialized fields.
+- Resolve the source definition via the same operation collection;
+  define reference continuity on the operation relationship once.
+  A definition link may be readable through copy/mirror without
+  implying evaluated edge identity. A backend must still establish
+  a surviving edge on the correct material result.
+- Move application receiver checking to the existing lineage
+  contract rather than a Boolean/SourceOperationIR type switch.
+  Use exact identity and keep atomic authoring. Preserve public
+  signatures, feature naming restrictions and diagnostics.
+- The adapter must consume the exact authored origin, not infer a
+  producer from concrete command kinds. Track authored result identity
+  on the existing planned result where needed. Retain the existing
+  execution ledger and topology observation. A qualified physical
+  boundary mapping remains geometry-specific; no generic optional
+  field bag and no claim that untested Loft/Sweep bindings work.
+
+Acceptance: source tests cover generic primitive, extruded, revolved,
+ordered loft, sheet and composed material intent; exact role operands,
+same-receiver operations, copies/sets, owner boundaries and no duplicate
+operation objects. Existing source and CAD tests remain intact.
+Update the authoritative software-architecture document with actual
+classes, cardinalities, instance and sequence diagrams, explicit
+invariants and remaining capability boundaries. Review source-level
+closure of each duplicate decision site before full qualification.
+Do not implement speculative public API or new engine infrastructure.
