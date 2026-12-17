@@ -181,175 +181,248 @@ acceptable OO correction. The original audit #1106 called for shared
 profile/guide concepts but did not trace the full producer-to-consumer
 selection contract. This is a missed audit finding.
 
-## 4. Proposed object model — minimum shared contracts
+## 4. Revised proposed object model — Shape and Operation first
 
-Keep Shape, ShapeIR, Edges, ComponentIR, OccurrenceIR, LineageProvider,
-the current planning owner, TopologyExecutor and BodyExecution.
-Use composition and structural protocols where behaviors are genuinely
-shared, not an artificial inheritance tree for every CAD command.
-The following names ProfileSourceProvider, ProfileOrigin and
-BoundaryMapping describe proposed **internal** contracts, not actual
-classes in the current repository. Final naming is subject to review.
+The maintainer expects general Shape and composite-shape objects,
+general Operation objects, and collections of participating objects
+and applied operations. A shape should know which operations have
+been applied to it. This supersedes the earlier interface-first
+proposal: do not introduce separate profile-origin and history
+abstractions before establishing the core object relationships.
+
+### 4.1 Domain objects
+
+The following is a proposed conceptual class diagram. Names are
+design vocabulary, not approved additions to the public API.
 
 ~~~mermaid
 classDiagram
 direction TB
-class Shape
-class ShapeIR
-class Edges
-class EdgeModifierIR
-class LineageProvider {
-  <<existing protocol>>
-  lineage()
+class Shape {
+  producer
+  outputRole
+  operations()
 }
-class ProfileSourceProvider {
-  <<proposed protocol>>
-  profile_sources()
+class CompositeShape {
+  prior shapes and operations
 }
-class ExtrudeIR
-class RevolveIR
-class LoftIR
-class SheetBaseIR
-class ProfileOrigin {
-  <<proposed value>>
-  source result snapshot
-  exact profile addresses
-  ordered receiver path
+class Operation {
+  operands
+  outputRoles
+  relation
 }
-class BoundaryMapping {
-  <<proposed adapter contract>>
-  plan_boundary()
-  observe_boundary()
+class OperationCollection {
+  ordered()
+  byName()
 }
-class ExtrudePlan
-class RevolvePlan
-class LoftPlan
-class PlannedCommand
-class TopologyExecutor
-class BodyExecution
+class OperandCollection {
+  byRole()
+}
+class OperandReference {
+  role
+  object
+}
+class ShapeCollection {
+  members
+}
+class Component
+class Sketch
+class Profile
+class Create
+class Extrude
+class Revolve
+class Loft
+class Boolean
+class Hole
+class Fillet
+class Chamfer
+class Pattern
 
-Shape --> ShapeIR : intent
-EdgeModifierIR --> ShapeIR : exact receiver
-EdgeModifierIR --> Edges : selection
-EdgeModifierIR ..|> LineageProvider
-ShapeIR ..> LineageProvider : existing relationship
-ShapeIR ..> ProfileSourceProvider : source capability
-ExtrudeIR ..|> ProfileSourceProvider
-RevolveIR ..|> ProfileSourceProvider
-LoftIR ..|> ProfileSourceProvider
-SheetBaseIR ..|> ProfileSourceProvider
-ProfileOrigin --> ShapeIR : source and path
-ProfileOrigin ..> ProfileSourceProvider
-Shape ..> ProfileOrigin : authored reference discovery
-PlannedCommand --> ProfileOrigin : resolved source identity
-PlannedCommand --> BoundaryMapping : producer-specific mapping
-ExtrudePlan ..|> BoundaryMapping
-RevolvePlan ..|> BoundaryMapping
-LoftPlan ..|> BoundaryMapping
-TopologyExecutor --> BoundaryMapping : exact observation
-TopologyExecutor --> BodyExecution : exact result binding via execution owner
+Shape <|-- CompositeShape
+Shape --> "1" Operation : produced by
+Shape ..> OperationCollection : derived applied history
+OperationCollection --> "0..*" Operation : exact ordered references
+Operation *-- "1" OperandCollection
+OperandCollection *-- "0..*" OperandReference
+OperandReference --> Shape : receiver or tool
+OperandReference --> Sketch : profile or guide
+OperandReference --> Profile : planar source
+Operation <|-- Create
+Operation <|-- Extrude
+Operation <|-- Revolve
+Operation <|-- Loft
+Operation <|-- Boolean
+Operation <|-- Hole
+Operation <|-- Fillet
+Operation <|-- Chamfer
+Operation <|-- Pattern
+ShapeCollection o-- "0..*" Shape : independent result roles
+Component o-- "0..*" Shape : local bodies
 ~~~
 
-The last association is a responsibility/dependency through the execution
-owner, not a proposal for a second body ledger or proof that
-TopologyExecutor currently stores BodyExecution directly.
+A Shape represents a geometric result. A CompositeShape is a
+Shape whose definition is composed from other authored objects and
+operations; it is substitutable for Shape when it has one material
+result. It is not a second API for fillets, patterns or references.
+It need not become a separate runtime class if the existing ShapeIR
+can represent the same distinction through composition. A collection
+of independent material results (such as both sides of a split)
+is a different concept. Do not equate that collection with one
+Boolean-combined solid or a Component/Assembly. The proposed
+ShapeCollection makes the cardinality distinction explicit.
 
-### 4.1 Neutral source ownership
+Operation is the common authored contract for a modeling action,
+including creation without a prior receiver. A primitive definition
+can implement the creation contract directly; there is no need to
+wrap each BoxIR in a duplicate creation object. Specialized operations
+retain typed parameters and validation. They do not inherit all other
+operations' parameters or contain a SolidCraft command.
 
-A profile-producing geometry exposes the original authored source
-addresses. Extrude may expose one sketch or one direct planar
-expression, Revolve one sketch, Loft two ordered sketches, SheetBase
-its blank. A future sweep has a section and guide with different
-roles. Do not turn a guide vertex into a section vertex merely because
-both are sketch geometry. The provider does not know SolidCraft curve
-IDs, inspected faces or CAD operation support.
+An operation has an ordered collection of exact participating objects,
+with explicit roles. A receiver, subtractive tool, profile section,
+guide, reference plane and repeated earlier operation are not
+interchangeable merely because they are all dependencies. The
+collection is a uniform view of existing typed fields, not another
+mutable copy of those fields. Output roles describe the authored
+result cardinality; they are not observed CAD body handles.
 
-Retain exact source/index/name through normalization and resolution.
-For legacy string selectors, expand and validate names against the
-authoritative source, and retain an unambiguous owner-relative address
-internally. The current public spelling and serialized contract should
-remain compatible wherever possible. In memory, use exact object
-identity, not value equality. For serialization, use an owner-relative
-address if new internal data must be serialized; never write id(object)
-or an observed engine index as authored identity.
+| Operation | Participating objects | Output intent |
+| --- | --- | --- |
+| Box creation | No geometry operands | One shape |
+| Extrude | Profile or Sketch; optional termination references | One shape or exact applied receiver |
+| Revolve | Sketch and axis reference | One shape or exact applied receiver |
+| Loft | Ordered section sketches | One shape or exact applied receiver |
+| Cut | Receiver and tool | Same receiver result if supported |
+| Hole | Receiver, placement reference where applicable | Same receiver result |
+| Fillet / Chamfer | Receiver and edge selection | Same receiver result |
+| Feature pattern | Receiver and exact earlier operation(s) | Same receiver result |
+| Whole-body pattern | Source shape | Authored member/result roles |
+| Split | Receiver and plane | Distinct selected or complete output roles |
+| Sweep / Pipe / Coil | Typed section, guide or helix inputs as applicable | Authored shape result |
 
-Loft illustrates a real unresolved public question: if both sections
-have a vertex named "a", a bare name does not identify a unique source
-unless the requested role is explicitly defined as a corresponding
-vertex pair. Do not invent that interpretation or a new public section
-selector in S185 without review. The common internal contract must
-represent ordered multiple sources without collapsing them.
+Operation-specific validation remains necessary. The generic contract
+does not make every combination a qualified backend feature.
 
-### 4.2 One authoritative history decision
+### 4.2 Concrete object relationships
 
-Use existing LineageProvider, lineage_of, Relation, Continuity,
-MaterialUse and is_applied_repeat. One source-resolution owner returns
-the original producer and exact ordered authored receiver path.
-Frontend discovery and adapter selection use the same path rules.
-A same-receiver operation is a candidate for survival, not a guarantee
-that any edge still exists. Do not equate neutral material continuity
-with CAD topological persistence.
+~~~mermaid
+flowchart TB
+  s3["finished : Shape<br/>producer = bevel"]
+  o3["bevel : Chamfer<br/>edges = between(bottom, stem)"]
+  s2["drilled : Shape<br/>producer = drill"]
+  o2["drill : Hole"]
+  s1["blank : Shape<br/>producer = turn"]
+  o1["turn : Revolve"]
+  sk["radial : Sketch"]
+  ops["finished.operations<br/>turn, drill, bevel"]
+  s3 --> o3
+  o3 -->|receiver| s2
+  s2 --> o2
+  o2 -->|receiver| s1
+  s1 --> o1
+  o1 -->|profile| sk
+  s3 -. derived view .-> ops
+  ops -. references .-> o1
+  ops -. references .-> o2
+  ops -. references .-> o3
+~~~
 
-Definition-level discovery and exact evaluated binding are distinct:
-copy/mirror may expose the original definition's names while creating
-a new physical result. A boundary must not be crossed using an
-earlier observed edge as if it were the same material identity.
-Preserve existing frontend discovery on copies where already supported;
-explicitly re-observe against the correct result if a future binding
-is qualified. Unsupported binding must fail clearly, not borrow an edge
-from another body. Join/intersection and partitions require distinct
-result/boundary semantics, not an arbitrary traversal of the left tool.
+The finished shape knows its producer and can expose the ordered
+operations applied to its material lineage. There is one authoritative
+operation graph: each result references the operation that produced
+it, and that operation references its exact operands. The collection
+is a read-only view over those original operation objects, not a
+second independent timeline. The preceding immutable shape still
+describes its own state before the next operation. Do not mutate it to
+insert future operations; that would invalidate existing references and
+shared definitions. Reverse consumer lookup, if needed, belongs to the
+existing model/owner scope and must not create recursive ownership.
 
-Move and Rotate retain the exact receiver. The neutral path records
-ordered transformations once; the adapter applies the existing
-qualified matrices. Symbolic transform and scale capability remains
-an adapter decision, not a restriction repeated by every producer.
+Distinguish applied receiver history from complete dependency order.
+For stock minus an independently extruded cutter, the cut belongs to
+the stock's applied history. The cutter's creation belongs to the
+dependency graph, not the stock's applied-operation collection. For a
+multi-target cut the same operation can produce multiple exact roles.
+An operation must not be duplicated just to place it in several
+result views. A copy starts a new material result identity; its source
+dependency does not make the old result's observed edges its own.
+Linked component occurrences share a definition and remain distinct
+placements, not cloned material operation histories.
 
-### 4.3 Planner and execution ownership
+### 4.3 Reconcile with existing implementation
 
-Translate the already resolved source/path to the exact result key and
-producer command in the existing PlanContext. Do not realize an old
-producer again merely to discover an edge, because its material may
-have been consumed. _CopyPlan.results is currently a copy-dependency
-cache, not a universal mapping; do not extend it by an unsafe global
-id(ShapeIR) to command-index assumption. Repeated realizations and
-multi-command applied spans require context/realization-specific
-association. Reuse the current result/feature-span owner, and
-validate the planned target ancestry against the resolved path.
-Backend command checks remain necessary for exact binding, but must
-not independently decide which authored geometry source is eligible.
+Do not build a parallel domain model beside CBPF.
 
-Use one demanded observation path in SolidExecutor and
-TopologyExecutor. A producer's existing plan supplies the mapping
-from named source geometry to a physical boundary. An extrusion maps
-a vertex along two bounds; a full revolve maps a vertex to a complete
-circle about the axis; a loft can map a section edge or a connection
-between sections only with proven correspondence. These are legitimate
-geometric differences, not separate ownership and selection systems.
-Keep shape-specific parameters in the corresponding typed mapping
-rather than adding optional fields to every generic pick.
+| Proposed responsibility | Existing code and change |
+| --- | --- |
+| Shape / CompositeShape | Shape already owns immutable ShapeIR; use that representation and distinguish single/material-set roles rather than introduce redundant wrappers. |
+| General Operation | Existing geometry IR classes describe operations but are a concrete union in ShapeIR. AuthoredOriginIR and SourceOperationIR already implement parts of the common relationship. Extend/reconcile the existing neutral contract; do not make a parallel Operation class per feature. |
+| OperandCollection | Lineage.receiver/tools/source_keys captures some inputs, but not creation profiles, ordered Loft sections or all joint-cut targets. Supply a uniform role-aware view over the typed fields of the actual operation. |
+| OperationCollection | receiver_history, operation_matches, operation_offsets and resolve_operation_refs already walk/select exact snapshots. Unify their traversal and expose a shared ordered read-only view. Do not copy the history into ShapeIR. |
+| Applying an operation | frontend.operations.Operand and Application already prepare material operations and atomic registration; _apply_operand still rechecks BooleanIR vs SourceOperationIR and _edge_modifier separately creates a Shape. Converge application and receiver verification on the common operation relationship where semantics match. |
+| ShapeCollection and roles | ResultRef, ResultKey and BodyExecution already preserve output roles and cardinality. Reuse these semantics; no second material ledger or implicit Boolean join. |
+| Topology binding | Existing TopologyExecutor and planned-result identity remain authoritative. They consume the resolved operation/source, not a producer-type list repeated at each layer. |
 
-Record observed edge identity and exact adjacent faces on the correct
-material result. Rebind the existing identity after subsequent
-operations and transforms. Missing, ambiguous, destroyed, split or
-foreign geometry fails closed unless an explicit set-selection contract
-covers the result. Saved-model edits must retain the intended feature
-dependency. Do not substitute nearest-point heuristics or silently
-change cardinality to get a passing model.
+The existing LineageProvider contract is valuable, but receiver history
+alone cannot describe all creation operands or multi-result roles.
+The actual defect is the absence of one coherent operation model
+used by authoring, history lookup, planning and selection. Avoid
+simply adding a ProfileSourceProvider while leaving the operation
+lists and history decisions fragmented.
 
-### 4.4 Consumers must remain producer-independent
+### 4.4 Consequence for semantic selection
 
-Fillet and Chamfer already share EdgeModifierIR and the corresponding
-command. They should request the same semantic selection regardless of
-producer. Draft consumes selected faces rather than edges; it can
-reuse source ownership but must retain its own planar-face and pull
-requirements. Sheet flange/hem consume qualified sheet edges with
-physical skin/side requirements. The consumer may require a particular
-geometry kind; it should not maintain a list of producer classes.
+A selection has an exact owner and an authored source role. A Shape
+resolves the selected original operation or profile through its
+operation collection. The originating operation supplies its own
+geometric interpretation; the adapter binds the evaluated result.
 
-No universal B-rep model in Python, new kernel, global topology
-registry, mandatory inheritance base for all operations or reopened
-public sketch solver is proposed.
+For Edges.between("bottom", "stem"), an extrusion and a full revolve
+can share the same logical source vertex. The corresponding physical
+edge is a line or a circle. Only the geometry mapping differs.
+A later Fillet or Chamfer must not care which producer created the
+body. Draft and sheet consumers have genuine face or sheet-side
+requirements, but must not duplicate source ownership logic.
+
+The adapter must not infer edge survival from material continuity.
+It must observe exact source identity, adjacency and current geometry,
+apply the qualified transformations and reject missing, ambiguous or
+destroyed boundaries. The same operation may map several authored
+source roles, including two ordered Loft sections. A bare name
+repeated across sections is ambiguous until a meaningful selection
+contract identifies the intended role. No new public syntax is
+approved here.
+
+Do not turn Operation into an engine-facing god class. Geometry-
+specific lowering belongs in the corresponding existing adapter
+owner; TopologyExecutor performs common observation and binding.
+PlanContext maps an already resolved authored origin to an exact
+realized command/result role. It must not recreate consumed bodies
+or assume one global id(ShapeIR)-to-command mapping across repeated
+realizations. Retain the existing result and feature-span ownership.
+
+### 4.5 Acceptance principle
+
+One new operation family should implement its own neutral operand and
+output semantics and its backend geometry mapping. It should not
+require adding its concrete type to Shape history, frontend provenance,
+modifier origin lookup and every edge consumer.
+
+Before more feature patches, demonstrate that Extrude, Revolve and
+Loft expose the same core operation/source model (including ordered
+sections), that named operations can be found through the same
+collection, and that a real composed Shape retains exact receiver
+history across a hole, pattern, modifier and transform. Preserve
+the distinction between independent copies/sets and same-receiver
+operations. Existing positive geometry tests are retained, and
+unsupported evaluated mappings remain explicit.
+
+This is a design proposal requiring review of the core object model.
+The current public fluent syntax, immutable authored result graph and
+backend boundary should remain compatible. The proposed class names
+and collections are not a request to expose additional public APIs.
+No new solver, global registry, broad geometry inheritance tree or
+second operation graph.
 
 ## 5. Cross-operation reconciliation
 
@@ -416,8 +489,9 @@ evidence. Do not label all three as simply unsupported.
    the existing efficiency section. Use existing static and test
    owners; no new CI gate.
 
-The cross-family source and ownership design is the immediate
-acceptance condition. This does not authorize implementation of
+The common Shape/Operation model, role-aware operand collection and
+single authoritative operation history are the immediate acceptance
+conditions. This does not authorize implementation of
 unreviewed new public Loft/Sweep selector syntax or claim that all
 possible geometry and history combinations are already established.
 S185 remains Draft until the shared implementation and tests exist.

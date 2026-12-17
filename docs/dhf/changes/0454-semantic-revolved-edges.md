@@ -58,3 +58,14 @@ review, not an accepted implementation. Preserve the existing four
 positive witnesses, do not add more producer-specific patches, and
 resolve the common ownership path before Ready. No new public selector
 syntax or parked sketch-solver expansion is authorized by this note.
+
+### Revised domain model direction
+
+The maintainer expects generic Shape/composite Shape, generic Operation,
+and collections of participating objects and applied operations. The
+review now defines this core model before additional profile-selection
+interfaces. A Shape exposes its producer and derived ordered operation
+history; exact typed operands and output roles remain authoritative.
+Reuse ShapeIR, LineageProvider, Operand/Application and existing result
+ownership. Do not add a separate mutable timeline or parallel graph.
+This revised conceptual design is pending review, not implemented.
