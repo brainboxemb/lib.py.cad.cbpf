@@ -232,3 +232,12 @@ applied operation and independent join producer exercise extension
 without a concrete family list. No new public feature eligibility or
 engine support is asserted. Sketch and Component cross-domain review
 is documented but not complete.
+
+Exact head 0365b800: full Draft run 50115259061 passed 2,600 unit,
+508 source integration, type checking, architecture and tooling tests.
+Ruff detected one unused import introduced when relocating the named
+and join history code. Runtime health and backend were blocked by
+lint; full API evidence validation consequently reported missing
+observations. The import is removed without weakening tests. The
+preceding runs 50113401755 and 50114542474 were superseded, not
+functional failures. The next qualification must cover the new head.

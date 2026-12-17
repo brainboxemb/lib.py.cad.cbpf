@@ -982,7 +982,9 @@ class SketchIR {
     projections
     dimensions
 }
-class SketchOperationIR
+class RectangularPatternIR
+class CircularPatternIR
+class SketchMirrorIR
 class ShapeIR
 class OperationCollection
 class ComponentIR {
@@ -1000,7 +1002,9 @@ class OccurrencePatternIR {
 }
 class PlacementIR
 class JointIR
-SketchIR --> "0..*" SketchOperationIR : ordered local operations
+SketchIR --> "0..*" RectangularPatternIR : ordered patterns
+SketchIR --> "0..*" CircularPatternIR : ordered patterns
+SketchIR --> "0..*" SketchMirrorIR : ordered patterns
 ShapeIR ..> OperationCollection : receiver history
 ComponentIR --> "0..*" ShapeIR : owned solid roots
 ComponentIR --> "0..*" ComponentIR : nested definitions
@@ -1008,14 +1012,15 @@ ComponentIR --> "0..*" OccurrenceIR : linked occurrences
 ComponentIR --> "0..*" OccurrencePatternIR : occurrence repetition
 ComponentIR --> "0..*" PlacementIR : placement intents
 ComponentIR --> "0..*" JointIR : joint intents
-OccurrenceIR --> "1" ComponentIR : definition via source
+OccurrenceIR --> "0..1" ComponentIR : direct source
+OccurrenceIR --> "0..1" OccurrenceIR : linked source
 OccurrencePatternIR ..> OccurrenceIR : may repeat occurrence
 OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 ```
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Sketch | Owner-local entity index; ordered SketchOperationIR entries; exact projection and dimension references | Inspect the concrete entity union and pattern validation in sketch.py; check neutral operand and operation views against actual 2D semantics. |
+| Sketch | Owner-local entity index; ordered entries of the SketchOperationIR type union; exact projection and dimension references | Inspect the concrete entity union and pattern validation in sketch.py; check neutral operand and operation views against actual 2D semantics. |
 | Shape | Exact immutable result snapshots, OperationIR producer and role-aware operands | Complete frame/placement, result-role and legacy numeric selector review. |
 | Component | Owner-local roots, completed definitions, linked occurrences and placement/joint intents | Inspect owner root type lists and occurrence/placement dependency traversal; preserve definition versus occurrence identity. |
 

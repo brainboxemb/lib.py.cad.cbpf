@@ -44,7 +44,6 @@ from cbpf.ir.operations.history import (
     can_suppress,
     is_pattern_source,
     legacy_pattern_history,
-    lineage_of,
     resolve_operation_refs,
     restricted_material,
     restricted_origin,
