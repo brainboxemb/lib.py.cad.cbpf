@@ -6,8 +6,14 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
-        "frontend/extrusion.py": {
+        "frontend/operations/extrusion.py": {
             "dataclasses",
+            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.operations.creation",
+            "cbpf.ir.primitives2d.profile",
+            "cbpf.ir.profile_selection",
+            "cbpf.ir.sketch",
+            "cbpf.shared.geometry.direction",
             "cbpf.frontend.construction_plane",
             "cbpf.frontend.parameters",
             "cbpf.ir.construction_plane",
@@ -132,12 +138,12 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
             "cbpf.shared.diagnostics",
         },
-        "frontend/loft.py": {
+        "frontend/operations/loft.py": {
             "cbpf.frontend.authoring",
             "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.operations.creation",
             "cbpf.frontend.sketch",
             "cbpf.ir.loft",
-            "cbpf.ir.shape",
             "cbpf.shared.diagnostics",
         },
         "ir/loft.py": {
@@ -552,7 +558,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.component",
             "cbpf.frontend.presentation",
             "cbpf.frontend.primitives3d.plastic",
-            "cbpf.frontend.loft",
+            "cbpf.frontend.operations.loft",
             "cbpf.frontend.axis_line",
             "cbpf.frontend.primitives3d",
             "cbpf.frontend.features.feature",
@@ -562,7 +568,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry",
             "cbpf.ir.shape",
-            "cbpf.frontend.extrusion",
+            "cbpf.frontend.operations.extrusion",
         },
         "__main__.py": {
             "logging",
@@ -619,7 +625,14 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives3d",
             "cbpf.frontend.sketch",
         },
-        "frontend/operations.py": {
+        "frontend/operations/__init__.py": {"cbpf.frontend.operations.application"},
+        "frontend/operations/creation.py": {
+            "cbpf.frontend.authoring",
+            "cbpf.frontend.bodies.shape",
+            "cbpf.ir.operations.history",
+            "cbpf.ir.shape",
+        },
+        "frontend/operations/application.py": {
             "__future__",
             "dataclasses",
             "typing",
@@ -820,6 +833,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
+            "cbpf.frontend.operations.creation",
             "cbpf.frontend.pattern_inputs",
             "cbpf.frontend.construction_plane",
             "cbpf.ir.construction_plane",
@@ -850,7 +864,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.primitives2d.open_chain",
             "cbpf.frontend.coordinates",
             "cbpf.ir.primitives2d.profile",
-            "cbpf.frontend.extrusion",
+            "cbpf.frontend.operations.extrusion",
         },
         "frontend/primitives2d/__init__.py": {
             "cbpf.frontend.primitives2d.text",
@@ -883,7 +897,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry.direction",
-            "cbpf.frontend.extrusion",
+            "cbpf.frontend.operations.extrusion",
         },
         "frontend/primitives2d/contour.py": {
             "copy",
