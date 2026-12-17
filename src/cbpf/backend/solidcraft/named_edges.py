@@ -364,7 +364,8 @@ def bind_named_edges(
                     None
                     if current.normal is None
                     else sub(
-                        _transform(matrix, current.normal), _transform(matrix, (0, 0, 0))
+                        _transform(matrix, current.normal),
+                        _transform(matrix, (0, 0, 0)),
                     )
                 ),
             )

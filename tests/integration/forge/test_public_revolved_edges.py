@@ -64,16 +64,24 @@ def test_revolved_named_rims(selection, native_case, native_session, native_quer
 
     def check(backend, stem_r, bore_r, station, rounding, bevel):
         (measured,) = backend.measure()
-        added = 2 * math.pi * (
-            stem_r * rounding**2 * (1 - math.pi / 4)
-            + rounding**3 * (5 / 6 - math.pi / 4)
+        added = (
+            2
+            * math.pi
+            * (
+                stem_r * rounding**2 * (1 - math.pi / 4)
+                + rounding**3 * (5 / 6 - math.pi / 4)
+            )
         )
-        expected = math.pi * (
-            (stem_r**2 - bore_r**2) * station
-            + (81 - bore_r**2) * (20 - station)
-            - (stem_r * bevel**2 - bevel**3 / 3)
-            - (9 if patterned else 0)
-        ) + added
+        expected = (
+            math.pi
+            * (
+                (stem_r**2 - bore_r**2) * station
+                + (81 - bore_r**2) * (20 - station)
+                - (stem_r * bevel**2 - bevel**3 / 3)
+                - (9 if patterned else 0)
+            )
+            + added
+        )
         assert measured.name == "Turned" and measured.closed
         assert measured.volume_mm3 == pytest.approx(expected, abs=1e-4)
         assert measured.minimum == pytest.approx((0, -9, -9), abs=1e-6)

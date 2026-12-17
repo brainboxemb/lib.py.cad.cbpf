@@ -187,9 +187,7 @@ def test_revolved_named_edge_intent():
     plan = ShapeTranslator().translate(ModelIR((result.to_ir(),)))
     assert plan[-1].named_source == 0
     assert plan[-1].named_picks[0].axis_direction == (1, 0, 0)
-    other = Polygon2D(
-        [("a", (0, 2)), ("b", (10, 2)), ("c", (10, 5)), ("d", (0, 5))]
-    )
+    other = Polygon2D([("a", (0, 2)), ("b", (10, 2)), ("c", (10, 5)), ("d", (0, 5))])
     with pytest.raises(ForgeError):
         body.fillet(1, edges=Edges.from_vertices(other.vertices["c"]))
     with pytest.raises(ForgeError):

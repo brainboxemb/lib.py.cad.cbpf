@@ -313,10 +313,12 @@ def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4
             if command.matrix is None:
                 raise _named_history_error("Symbolic body rotations are not qualified.")
             transforms.append(command.matrix)
-        elif not isinstance(
-            command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
-        ) and (getattr(command, "operation", None) != "cut") and not (
-            isinstance(command, PatternCommand) and command.feature_sources
+        elif (
+            not isinstance(
+                command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
+            )
+            and (getattr(command, "operation", None) != "cut")
+            and not (isinstance(command, PatternCommand) and command.feature_sources)
         ):
             raise _named_history_error("Unsupported named material history.")
         if not isinstance(step.target, int):
