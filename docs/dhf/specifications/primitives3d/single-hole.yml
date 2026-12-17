@@ -17,3 +17,5 @@ specifications:
     statement: "Support simple, cylindrical counterbore, conical countersink and native standard tapped holes. Standard threaded holes are cosmetic unless modeled. This bounded family does not independently qualify the modeled groove, runout or advanced thread options."
   - id: SPEC-DRILL-EDIT
     statement: "Preserve authored symbolic drill dimensions and supported entry expressions in saved CAD models; face-attached drilling follows supported upstream height changes."
+  - id: SPEC-DRILL-POINT
+    statement: "All four Hole constructors accept an optional included tip_angle_deg in (0.115, 180] for blind depth only. Depth excludes the cone. Omission retains a flat bottom and unchanged intent; 180 degrees is flat. Preserve editable angle dependencies."

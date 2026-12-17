@@ -12,3 +12,6 @@ specifications:
   - id: BKS-SC-DRILL-PATTERN
     realizes: [SPEC-DRILL-APPLY, SPEC-DRILL-EDIT]
     statement: "Retain a legacy named single-hole seed and its parameter expression; the qualified linear pattern reproduces exact hole centers for both absolute and face placement. Other pattern contracts remain in solid-patterns."
+  - id: BKS-SC-DRILL-POINT
+    realizes: [SPEC-DRILL-POINT]
+    statement: "Pass the optional included angle as tip_angle on the existing solid.hole command, retaining degree expressions, recess or thread options, and the exact target. Omit the field for the existing flat-bottom intent."
