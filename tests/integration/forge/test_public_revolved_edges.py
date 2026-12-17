@@ -279,10 +279,19 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
         with native_session(ref_output, ref_command, role="build") as backend:
             original = _star_knob(states[0][2], True, False, parameterized=True)
             backend.execute(ModelIR((original.to_ir(),)))
+            ref_names = check(backend, states[0][2], references[0])
             backend.save(ref_path)
-        with native_session(ref_output, ref_command, role="verify") as backend:
+        with native_session(
+            ref_output, ref_command, trace="replay.json", role="verify"
+        ) as backend:
             query(backend, "doc.open", {"path": str(ref_path)})
-            for index, (key, value, values) in enumerate(states[1:], 1):
+            for index, (key, value, values) in enumerate(states):
+                if key is None:
+                    assert check(backend, values, references[index]) == ref_names
+                    backend.save(ref_path)
+                    query(backend, "doc.open", {"path": str(ref_path)})
+                    assert check(backend, values, references[index]) == ref_names
+                    continue
                 edit = query(
                     backend, "parameters.change", {"name": key, "expression": value}
                 )
@@ -294,13 +303,16 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
                     failed_edit = key
                     reference_errors = edit["errors"]
                     break
-                check(backend, values, references[index])
+                assert check(backend, values, references[index]) == ref_names
+                backend.save(ref_path)
+                query(backend, "doc.open", {"path": str(ref_path)})
+                assert check(backend, values, references[index]) == ref_names
 
     with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((_star_knob(states[0][2], luxury, True).to_ir(),)))
         names = check(backend, states[0][2], references[0])
         backend.save(path)
-    with native_session(output, command, role="verify") as backend:
+    with native_session(output, command, trace="replay.json", role="verify") as backend:
         query(backend, "doc.open", {"path": str(path)})
         for index, (key, value, values) in enumerate(states):
             if key is not None:
@@ -320,7 +332,9 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
                         )
                     )
                     break
-                assert edit["errors"] == []
+                assert edit["errors"] == [], (
+                    key, value, failed_edit, reference_errors
+                )
             observed = check(backend, values, references[index])
             if key == "drill_tip_deg":
                 # Changing flat/drilled topology may rename the bore wall.
