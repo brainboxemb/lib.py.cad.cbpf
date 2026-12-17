@@ -84,7 +84,6 @@ def test_solid_sketch_and_occurrence_share_the_authored_operand_contract():
     assert sketch.operation_source(mirror) is seed
     assert linked.operands().by_role("source")[0] is part
 
-
     for collection, expected, equal in (
         (body.operations, cut, BooleanIR(stock, tool, "cut")),
         (sketch.operations, mirror, SketchMirrorIR(PatternSourceIR(0), "X")),

@@ -237,7 +237,7 @@ class ShapeIR {
     geometry
     position
     producer : OperationIR
-    operations : OperationCollection
+    operations : ShapeOperationCollection
 }
 class AuthoredOperationIR {
     <<abstract>>
@@ -281,6 +281,14 @@ class JointCutIR
 class SplitIR
 class SplitSideIR
 class OperationCollection {
+    <<abstract>>
+    ordered()
+    index_of(operation)
+    __iter__()
+    __len__()
+    __getitem__()
+}
+class ShapeOperationCollection {
     result : ShapeIR
     snapshots()
     ordered()
@@ -308,9 +316,10 @@ class Lineage {
 Shape --> "1" ShapeIR : immutable intent
 ShapeIR --> "1" OperationIR : resolved producer
 ShapeIR --> "0..1" SplitSideIR : selected output role
-ShapeIR ..> OperationCollection : derived view
-OperationCollection --> "1" ShapeIR : result
-OperationCollection ..> OperationIR : exact original instances
+ShapeIR ..> ShapeOperationCollection : derived view
+OperationCollection <|-- ShapeOperationCollection
+ShapeOperationCollection --> "1" ShapeIR : result
+OperationCollection ..> AuthoredOperationIR : exact original instances
 AuthoredOperationIR <|-- OperationIR
 AuthoredOperationIR ..> OperandCollection : derived view
 OperandCollection *-- "0..*" OperandReference
@@ -996,6 +1005,7 @@ class AuthoredOperationIR {
     operands() OperandCollection
 }
 class OperationIR
+class ProfileIR
 class OperandCollection
 class SketchIR {
     entities
@@ -1021,7 +1031,16 @@ class RectangularPatternIR
 class CircularPatternIR
 class SketchMirrorIR
 class ShapeIR
-class OperationCollection
+class OperationCollection {
+    <<abstract>>
+    ordered()
+    index_of()
+}
+class ShapeOperationCollection
+class OrderedOperationCollection {
+    items
+    ordered()
+}
 class ComponentIR {
     objects
     operations
@@ -1056,6 +1075,7 @@ class OccurrencePatternIR {
 class PlacementIR
 class JointIR
 AuthoredOperationIR <|-- OperationIR
+AuthoredOperationIR <|-- ProfileIR
 AuthoredOperationIR <|-- SketchOperationIR
 AuthoredOperationIR <|-- OccurrenceOperationIR
 AuthoredOperationIR ..> OperandCollection : derived view
@@ -1064,7 +1084,11 @@ SketchOperationIR --> "1" PatternSourceIR : local source
 SketchOperationIR <|-- RectangularPatternIR
 SketchOperationIR <|-- CircularPatternIR
 SketchOperationIR <|-- SketchMirrorIR
-ShapeIR ..> OperationCollection : receiver history
+OperationCollection <|-- ShapeOperationCollection
+OperationCollection <|-- OrderedOperationCollection
+ShapeIR ..> ShapeOperationCollection : receiver history
+SketchIR ..> OrderedOperationCollection : existing copy operations
+ComponentIR ..> OrderedOperationCollection : existing occurrence actions
 ComponentIR --> "0..*" ShapeIR : owned solid roots
 ComponentIR --> "0..*" ComponentIR : nested definitions
 ComponentIR --> "0..*" OccurrenceOperationIR : ordered actions
@@ -1134,10 +1158,16 @@ flowchart LR
 ```
 
 All three operations expose their operands through the same abstract
-contract. Only the cut has a material receiver; the linked copy does
-not consume its definition, and the sketch address is resolved inside
-its exact owner. The diagrams describe the candidate code, not a new
-public modeling API.
+contract. Their owners expose the same read-only OperationCollection
+interface for ordered access and unique identity lookup. The solid
+collection derives its sequence from receiver history; the other two
+retain their existing ordered owner data. No second stored operation
+graph is introduced. Only the solid cut has a material receiver; the
+linked copy does not consume its definition, and the sketch address is
+resolved inside its exact owner. Independent planar ProfileIR values
+also implement the operand contract: Boolean2DIR retains both original
+profiles and ProfileMoveIR its source expression. The diagrams
+describe the candidate code, not a new public modeling API.
 
 ### 7.2 Frontend solid creation and operation ownership
 

@@ -439,3 +439,14 @@ Verify all three collections with the same iteration and exact identity
 lookup, equal-but-distinct operation rejection, original solid receiver
 boundaries and sketch local source addresses. Verify planar operands
 without changing serialized profile expressions or their lowering.
+
+The candidate now also has a generic OperationCollection abstract view
+with iteration, indexing and exact unique identity lookup.
+ShapeOperationCollection retains the original solid history traversal;
+OrderedOperationCollection reads the existing sketch or occurrence
+entries. The cross-domain test checks all three collections, including
+equal-but-distinct operations. ProfileIR now implements the shared
+authored operand contract; its Boolean and Move expressions expose
+their original participants. No serialized data fields or existing
+material/solver semantics have changed. This candidate has not yet
+been qualified.
