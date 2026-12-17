@@ -631,3 +631,29 @@ def test_operation_roles_do_not_duplicate_partition_producer():
     assert positive.operations.ordered() == (split.geometry,)
     assert negative.operations.ordered() == (split.geometry,)
     assert material_dependencies(positive)[0] is split
+
+
+@pytest.mark.verifies("VER-SHAPE-GENERIC-PRODUCER", id="TEST-SHAPE-GENERIC-PRODUCER")
+def test_shape_accepts_a_new_operation_without_a_concrete_type_list():
+    """Given: A neutral producer outside the existing concrete operation families.
+    When: Construct and translate its authored ShapeIR and inspect placement.
+    Then: The common contract works without changing ShapeIR's type dispatch.
+    """
+
+    class IndependentProducer(OperationIR):
+        def to_dict(self):
+            return {"type": "independent_producer"}
+
+    operation = IndependentProducer()
+    body = ShapeIR(operation)
+    assert body.producer is operation
+    assert body.operations.ordered() == (operation,)
+    assert body.to_dict()["geometry"] == {"type": "independent_producer"}
+    assert body.center_position() == (0, 0, 0)
+    moved = body.translated(1, 2, 3)
+    assert isinstance(moved.geometry, BodyMoveIR)
+    assert moved.geometry.source is body
+    with pytest.raises(ForgeError, match="Composite references"):
+        body.orientation_frame()
+    with pytest.raises(ForgeError, match="Expected typed geometry"):
+        ShapeIR(object())

@@ -630,6 +630,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.keep",
             "cbpf.ir.primitives3d.box",
             "__future__",
+            "abc",
             "collections.abc",
             "dataclasses",
             "enum",
@@ -1576,7 +1577,6 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
             "cbpf.ir.sketch",
             "cbpf.ir.primitives3d",
-            "cbpf.ir.sheet_metal",
         },
         "backend/execution.py": {"cbpf.backend.core.execution"},
         "backend/core/execution.py": {

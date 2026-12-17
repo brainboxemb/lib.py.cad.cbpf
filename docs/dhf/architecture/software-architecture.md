@@ -240,6 +240,7 @@ class ShapeIR {
     operations : OperationCollection
 }
 class OperationIR {
+    to_dict()
     lineage()
     operands() OperandCollection
     auxiliary_operands()
@@ -324,9 +325,9 @@ Component and occurrence ownership remains distinct.
 
 | Class / relationship | Invariant |
 | --- | --- |
-| ShapeIR.geometry | Typed neutral operation intent, or explicit selected partition role. The current concrete union and construction guards still exist. |
+| ShapeIR.geometry | OperationIR or an explicit SplitSideIR output role. Construction, inspection, default center placement and ordered relative Move no longer enumerate concrete solid operations. Analytic primitive and attachment datum behavior remains specialized. |
 | ShapeIR.producer | Original operation object; resolves a selected partition role to its actual producer. No new operation is allocated on lookup. |
-| OperationIR | Common base for actual solid producers. Creation defaults to no receiver; applied operations expose existing Lineage. Concrete fields and validation remain in their owners. |
+| OperationIR | Abstract inspection contract for actual solid producers. Creation defaults to no receiver; applied operations expose existing Lineage. Concrete fields and validation remain in their owners. Both producers and output roles expose lineage directly. |
 | OperandCollection | Ordered, immutable tuple of references to original typed objects. Material receiver, tools, support, profile sections, guides, axes, selection and earlier operation roles are distinct. Not a second dependency graph. |
 | OperationCollection | Read-only view over an exact ShapeIR. One cycle-safe _walk owns traversal. ordered() returns actual operation objects oldest first; snapshots() returns exact ShapeIR objects newest first. |
 | Legacy receiver_history | Delegates to snapshots(include_creation=False), preserving original offsets and applied-feature matching. |

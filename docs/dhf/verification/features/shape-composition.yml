@@ -588,3 +588,9 @@ verifications:
     method: Chamfer the original vertical edge of a named extrusion after an applied blind-hole repeat, save and edit height, bevel and bore dimensions.
     criteria:
       - One closed receiver has independently calculated volume and bounds after each edit and reopening.
+  - id: VER-SHAPE-GENERIC-PRODUCER
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Construct an otherwise independent producer implementing the common operation contract, inspect its ShapeIR and apply a relative Move.
+    criteria:
+      - No list of concrete geometry types is needed for construction, history, inspection or ordered Move; unsupported orientation and non-operation input are rejected.

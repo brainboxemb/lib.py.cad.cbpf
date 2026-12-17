@@ -77,15 +77,6 @@ from cbpf.ir.scalar import (
     scale_length_by,
     scale_scalar,
 )
-from cbpf.ir.sheet_metal import (
-    SheetBaseIR,
-    SheetContourFlangeIR,
-    SheetEdgeFlangeIR,
-    SheetFoldIR,
-    SheetHemIR,
-    SheetPathFlangeIR,
-    SheetPerforateIR,
-)
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane, Vector
@@ -148,38 +139,7 @@ class ShapeIR:
         """Read the exact operation history of this material result."""
         return OperationCollection(self)
 
-    geometry: (
-        PrimitiveIR
-        | ExtrudeIR
-        | RevolveIR
-        | LoftIR
-        | SheetBaseIR
-        | SheetContourFlangeIR
-        | SheetFoldIR
-        | SheetEdgeFlangeIR
-        | SheetHemIR
-        | SheetPathFlangeIR
-        | SheetPerforateIR
-        | BooleanIR
-        | JointCutIR
-        | SplitIR
-        | SplitSideIR
-        | ScaleIR
-        | BodyMoveIR
-        | BodyMirrorIR
-        | FeatureMirrorIR
-        | BodyCopyIR
-        | BodyRenameIR
-        | BodyPatternIR
-        | EdgeModifierIR
-        | ShellIR
-        | DraftIR
-        | HoleIR
-        | PlasticIR
-        | BodyRotateIR
-        | AttachmentIR
-        | AlignmentIR
-    )
+    geometry: OperationIR | SplitSideIR
     position: tuple[float, float, float] = (0, 0, 0)
     anchor: Anchor | str = Anchor.CENTER
     name: str | None = None
@@ -191,41 +151,7 @@ class ShapeIR:
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
-        if not isinstance(
-            self.geometry,
-            (
-                PrimitiveIR,
-                ExtrudeIR,
-                RevolveIR,
-                LoftIR,
-                SheetBaseIR,
-                SheetContourFlangeIR,
-                SheetFoldIR,
-                SheetEdgeFlangeIR,
-                SheetHemIR,
-                SheetPathFlangeIR,
-                SheetPerforateIR,
-                BooleanIR,
-                JointCutIR,
-                SplitIR,
-                SplitSideIR,
-                ScaleIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                FeatureMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                ShellIR,
-                DraftIR,
-                HoleIR,
-                PlasticIR,
-                BodyRotateIR,
-                AttachmentIR,
-                AlignmentIR,
-            ),
-        ):
+        if not isinstance(self.geometry, (OperationIR, SplitSideIR)):
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
@@ -300,43 +226,7 @@ class ShapeIR:
                     "model_definition",
                 )
         anchor = _anchor(self.anchor)
-        if (
-            isinstance(
-                self.geometry,
-                (
-                    BooleanIR,
-                    JointCutIR,
-                    SplitIR,
-                    SplitSideIR,
-                    ScaleIR,
-                    BodyMoveIR,
-                    BodyMirrorIR,
-                    FeatureMirrorIR,
-                    BodyCopyIR,
-                    BodyRenameIR,
-                    BodyPatternIR,
-                    EdgeModifierIR,
-                    ShellIR,
-                    DraftIR,
-                    HoleIR,
-                    PlasticIR,
-                    BodyRotateIR,
-                    AttachmentIR,
-                    AlignmentIR,
-                    ExtrudeIR,
-                    RevolveIR,
-                    LoftIR,
-                    SheetBaseIR,
-                    SheetContourFlangeIR,
-                    SheetFoldIR,
-                    SheetEdgeFlangeIR,
-                    SheetHemIR,
-                    SheetPathFlangeIR,
-                    SheetPerforateIR,
-                ),
-            )
-            and anchor is not Anchor.CENTER
-        ):
+        if not isinstance(self.geometry, PrimitiveIR) and anchor is not Anchor.CENTER:
             raise ForgeError(
                 "INVALID_ANCHOR", "Composite anchors are deferred.", "model_definition"
             )
@@ -598,38 +488,7 @@ class ShapeIR:
             raise _joint_result_reference()
         if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
             return self.local_frame().point
-        if (
-            isinstance(
-                self.geometry,
-                (
-                    BooleanIR,
-                    JointCutIR,
-                    BodyMoveIR,
-                    BodyMirrorIR,
-                    FeatureMirrorIR,
-                    BodyCopyIR,
-                    BodyRenameIR,
-                    BodyPatternIR,
-                    EdgeModifierIR,
-                    ShellIR,
-                    DraftIR,
-                    HoleIR,
-                    PlasticIR,
-                    BodyRotateIR,
-                    ExtrudeIR,
-                    RevolveIR,
-                    LoftIR,
-                    SheetBaseIR,
-                    SheetContourFlangeIR,
-                    SheetFoldIR,
-                    SheetEdgeFlangeIR,
-                    SheetHemIR,
-                    SheetPathFlangeIR,
-                    SheetPerforateIR,
-                ),
-            )
-            or self.anchor is Anchor.CENTER
-        ):
+        if not isinstance(self.geometry, PrimitiveIR) or self.anchor is Anchor.CENTER:
             return self.position
         x, y, z = self.position
         dx, dy, dz = _anchor_offset(self.geometry, _anchor(self.anchor))
@@ -667,35 +526,7 @@ class ShapeIR:
             raise _split_result_reference()
         if isinstance(geometry, (AttachmentIR, AlignmentIR)):
             return geometry.orientation_frame()
-        if isinstance(
-            geometry,
-            (
-                BooleanIR,
-                JointCutIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                FeatureMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                ShellIR,
-                DraftIR,
-                HoleIR,
-                PlasticIR,
-                BodyRotateIR,
-                ExtrudeIR,
-                RevolveIR,
-                LoftIR,
-                SheetBaseIR,
-                SheetContourFlangeIR,
-                SheetFoldIR,
-                SheetEdgeFlangeIR,
-                SheetHemIR,
-                SheetPathFlangeIR,
-                SheetPerforateIR,
-            ),
-        ):
+        if not isinstance(geometry, PrimitiveIR):
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
                 "Composite references are deferred.",
@@ -2382,36 +2213,8 @@ def _primitive_cardinal_datum(
 
 
 def _requires_ordered_literal_move(shape: ShapeIR) -> bool:
-    """Classify the existing histories that require an ordered Move."""
-    return isinstance(
-        shape.geometry,
-        (
-            BooleanIR,
-            ScaleIR,
-            BodyMoveIR,
-            BodyMirrorIR,
-            FeatureMirrorIR,
-            BodyCopyIR,
-            BodyRenameIR,
-            BodyPatternIR,
-            EdgeModifierIR,
-            ShellIR,
-            DraftIR,
-            HoleIR,
-            PlasticIR,
-            BodyRotateIR,
-            ExtrudeIR,
-            RevolveIR,
-            LoftIR,
-            SheetBaseIR,
-            SheetContourFlangeIR,
-            SheetFoldIR,
-            SheetEdgeFlangeIR,
-            SheetHemIR,
-            SheetPathFlangeIR,
-            SheetPerforateIR,
-        ),
-    )
+    """Keep ordered operations except direct analytic or attached placement."""
+    return not isinstance(shape.geometry, (PrimitiveIR, AttachmentIR, AlignmentIR))
 
 
 def _move_partition(shape: ShapeIR) -> SplitIR | SplitSideIR | None:

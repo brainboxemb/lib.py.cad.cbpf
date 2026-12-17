@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import TYPE_CHECKING, Protocol, runtime_checkable
+from typing import TYPE_CHECKING
 
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.keep import Keep
@@ -103,8 +104,13 @@ class OperandCollection:
         return tuple(item.value for item in self.items if item.role == role)
 
 
-class OperationIR:
+class OperationIR(ABC):
     """Common neutral solid operation; concrete geometry owns its inputs."""
+
+    @abstractmethod
+    def to_dict(self) -> dict[str, object]:
+        """Inspect the concrete authored operation without extra history fields."""
+        ...
 
     def lineage(self) -> Lineage | None:
         """Creation has no earlier material receiver by default."""
@@ -136,21 +142,9 @@ class OperationIR:
         return () if lineage is None else (lineage.receiver, *lineage.tools)
 
 
-@runtime_checkable
-class LineageProvider(Protocol):
-    """Internal relationship contract independent of authored origin behavior."""
-
-    def lineage(self) -> Lineage | None:
-        """Return this geometry's authored receiver relationship."""
-        ...
-
-
 def lineage_of(node: ShapeIR) -> Lineage | None:
-    """Read the authored relationship, if this geometry has a receiver."""
-    geometry = node.geometry
-    if isinstance(geometry, LineageProvider):
-        return geometry.lineage()
-    return None
+    """Read the exact operation or output-role relationship."""
+    return node.geometry.lineage()
 
 
 def restricted_origin(node: ShapeIR) -> tuple[RestrictedMaterial, ShapeIR] | None:
