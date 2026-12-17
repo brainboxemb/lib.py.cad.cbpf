@@ -74,6 +74,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",
             "cbpf.shared.geometry.plane",
+            "cbpf.ir.operations.history",
         },
         "backend/solidcraft/commands/sheet_metal.py": {
             "dataclasses",
@@ -147,6 +148,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.plane",
             "cbpf.ir.coordinates",
             "cbpf.shared.geometry.frame",
+            "cbpf.ir.operations.history",
         },
         "backend/solidcraft/commands/loft.py": {
             "dataclasses",
@@ -177,6 +179,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
             "cbpf.shared.geometry.plane",
             "cbpf.shared.geometry.vector",
+            "cbpf.ir.operations.history",
         },
         "backend/solidcraft/commands/revolve.py": {
             "dataclasses",
@@ -1001,7 +1004,6 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
             "cbpf.frontend.operations",
             "cbpf.ir.operations.history",
-            "cbpf.ir.operations.origin",
             "cbpf.frontend.configuration",
             "cbpf.ir.configuration",
             "cbpf.frontend.primitives3d.plastic",
@@ -1106,6 +1108,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.frame",
             "cbpf.ir.construction_plane",
             "cbpf.shared.geometry.plane",
+            "cbpf.ir.operations.history",
         },
         "backend/solidcraft/commands/draft.py": {
             "dataclasses",
@@ -1195,6 +1198,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
             "cbpf.shared.geometry",
             "cbpf.shared.geometry.frame",
+            "cbpf.ir.operations.history",
         },
         "ir/dimensions.py": {"math", "cbpf.shared.diagnostics", "cbpf.ir.scalar"},
         "ir/pattern_quantities.py": {

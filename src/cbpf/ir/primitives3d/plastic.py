@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, ClassVar, Literal, cast
 
 from cbpf.ir.coordinates import ScalarValue, coordinate
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import Lineage, Relation
+from cbpf.ir.operations.history import Lineage, OperandReference, Relation
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError
@@ -112,6 +112,13 @@ PlasticSpec = BossIR | LipIR | RestIR | SnapFitIR
 @dataclass(frozen=True)
 class PlasticIR(SourceOperationIR):
     """Retain the typed plastic feature, receiver and authored support point."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored feature definition and optional support."""
+        result = (OperandReference("feature", self.feature),)
+        if self.face is not None:
+            result += (OperandReference("support_face", self.face),)
+        return result
 
     source: ShapeIR
     feature: PlasticSpec

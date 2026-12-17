@@ -36,15 +36,16 @@ from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.component import validate_owner
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
+    Continuity,
     MaterialUse,
     Relation,
     RestrictedMaterial,
     is_pattern_source,
+    lineage_of,
     operation_offsets,
     resolve_applied,
     restricted_material,
 )
-from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import (
@@ -1456,15 +1457,12 @@ class Shape:
         require_application(*application.consumed)
         previous = self.to_ir()
         for intent in application.steps:
-            geometry = intent.geometry
-            receiver = (
-                geometry.left
-                if isinstance(geometry, BooleanIR)
-                else geometry.source
-                if isinstance(geometry, SourceOperationIR)
-                else None
-            )
-            if receiver is not previous:
+            lineage = lineage_of(intent)
+            if (
+                lineage is None
+                or lineage.receiver is not previous
+                or lineage.continuity is not Continuity.SAME
+            ):
                 raise ForgeError(
                     "INVALID_FEATURE",
                     "Invalid applied receiver chain.",

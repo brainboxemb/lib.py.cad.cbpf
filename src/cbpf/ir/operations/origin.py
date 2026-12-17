@@ -5,18 +5,14 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
-from cbpf.ir.operations.history import Lineage
+from cbpf.ir.operations.history import Lineage, OperationIR
 
 if TYPE_CHECKING:
     from cbpf.ir.shape import ScalarXYZ, ShapeIR
 
 
-class AuthoredOriginIR(ABC):
+class AuthoredOriginIR(OperationIR, ABC):
     """An operation that determines its authored origin from its operands."""
-
-    def lineage(self) -> Lineage | None:
-        """Return no receiver unless the operation defines one."""
-        return None
 
     @abstractmethod
     def origin_coordinates(self) -> ScalarXYZ:

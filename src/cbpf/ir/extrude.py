@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.operations.history import OperandReference, OperationIR
 from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
@@ -56,8 +57,23 @@ ExtentSideIR = ScalarValue | ToObjectIR | None
 
 
 @dataclass(frozen=True)
-class ExtrudeIR:
+class ExtrudeIR(OperationIR):
     """One solid extrusion from an immutable sketch or planar expression."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact profile and authored termination references."""
+        result = [OperandReference("profile", self.source)]
+        if self.profiles is not None:
+            result.append(OperandReference("selection", self.profiles))
+        if self.from_object is not None:
+            result.append(OperandReference("start", self.from_object))
+        if isinstance(self.distance, tuple):
+            result.extend(
+                OperandReference("termination", side.reference)
+                for side in self.distance
+                if isinstance(side, ToObjectIR)
+            )
+        return tuple(result)
 
     source: SketchIR | ProfileIR
     distance: ScalarValue | tuple[ExtentSideIR, ExtentSideIR] | None

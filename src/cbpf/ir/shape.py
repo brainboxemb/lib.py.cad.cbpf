@@ -32,6 +32,10 @@ from cbpf.ir.operations.history import (
     Continuity,
     Lineage,
     MaterialUse,
+    OperandCollection,
+    OperandReference,
+    OperationCollection,
+    OperationIR,
     Relation,
     RestrictedMaterial,
     at_history_offset,
@@ -129,6 +133,19 @@ PrimitiveIR = BoxIR | ConeIR | CylinderIR | SphereIR | TorusIR
 @dataclass(frozen=True)
 class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
+
+    @property
+    def producer(self) -> OperationIR:
+        """Return the actual producing operation, including a partition role."""
+        geometry = self.geometry
+        if isinstance(geometry, SplitSideIR):
+            return geometry.producer.producer
+        return geometry
+
+    @property
+    def operations(self) -> OperationCollection:
+        """Read the exact operation history of this material result."""
+        return OperationCollection(self)
 
     geometry: (
         PrimitiveIR
@@ -337,8 +354,7 @@ class ShapeIR:
     def operation_names(self) -> tuple[str, ...]:
         """Return names on the supported ordered material history."""
         names: list[str] = []
-        current = self
-        while True:
+        for current in self.operations.snapshots():
             lineage = lineage_of(current)
             if current.operation_name is not None:
                 names.append(current.operation_name)
@@ -373,14 +389,11 @@ class ShapeIR:
                     Relation.MIRROR,
                 )
                 or (lineage.relation is Relation.JOIN and not lineage.tools)
-                or (
-                    isinstance(current.geometry, BodyPatternIR)
-                    and current.geometry.has_feature_source
-                )
+                or lineage.relation is Relation.PATTERN
             ):
-                current = lineage.receiver
-            else:
-                return tuple(names)
+                continue
+            return tuple(names)
+        return tuple(names)
 
     def join_operands(self) -> tuple[ShapeIR, ...]:
         """Return the original receiver and the tools of a pure join spine."""
@@ -797,8 +810,21 @@ class BooleanIR(AuthoredOriginIR):
 
 
 @dataclass(frozen=True)
-class JointCutIR:
+class JointCutIR(OperationIR):
     """One material cut over ordered equal-status authored target results."""
+
+    def operands(self) -> OperandCollection:
+        """Expose equal-status target roles and the separate cutting tool."""
+        return OperandCollection(
+            (
+                *(OperandReference("target", target) for target in self.targets),
+                OperandReference("tool", self.tool),
+            )
+        )
+
+    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+        """All targets are dependencies; no arbitrary primary receiver."""
+        return (*self.targets, self.tool)
 
     targets: tuple[ShapeIR, ...]
     tool: ShapeIR
@@ -829,8 +855,12 @@ class JointCutIR:
 
 
 @dataclass(frozen=True)
-class SplitIR:
+class SplitIR(OperationIR):
     """Partition one exact authored material source by an oriented owner-local plane."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored plane."""
+        return (OperandReference("plane", self.plane),)
 
     source: ShapeIR
     plane: Plane | ConstructionPlaneIR
@@ -910,6 +940,10 @@ class SplitSideIR:
 @dataclass(frozen=True)
 class ScaleIR(AuthoredOriginIR):
     """Scale one material receiver about a fixed or associated point."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored pivot."""
+        return (OperandReference("pivot", self.origin),)
 
     source: ShapeIR
     factor: ScalarValue | ScalarXYZ = field(metadata={"unit_role": ""})
@@ -1065,6 +1099,13 @@ class BodyMoveIR(SourceOperationIR):
 class FeatureMirrorIR(SourceOperationIR):
     """Reflect exact applied operations while preserving their receiver."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the mirror plane and exact earlier operation snapshots."""
+        return (
+            OperandReference("plane", self.plane),
+            *(OperandReference("operation", node) for node in self.feature_sources()),
+        )
+
     source: ShapeIR
     plane: Plane | ConstructionPlaneIR
     operation_refs: tuple[int, ...]
@@ -1111,6 +1152,10 @@ class FeatureMirrorIR(SourceOperationIR):
 @dataclass(frozen=True)
 class BodyMirrorIR(SourceOperationIR):
     """An ordered reflection of one previously constructed body."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored plane."""
+        return (OperandReference("plane", self.plane),)
 
     source: ShapeIR
     plane: Plane | ConstructionPlaneIR
@@ -1254,6 +1299,15 @@ class BodyRotateIR(SourceOperationIR):
 @dataclass(frozen=True)
 class BodyPatternIR(SourceOperationIR):
     """Repeat one body or exact applied operations in its history."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the optional guide and exact earlier operation snapshots."""
+        result = tuple(
+            OperandReference("operation", node) for node in self.feature_sources()
+        )
+        if self.path is not None:
+            result += (OperandReference("guide", self.path),)
+        return result
 
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
@@ -1710,8 +1764,15 @@ class Reference:
 
 
 @dataclass(frozen=True)
-class AttachmentIR:
+class AttachmentIR(OperationIR):
     """Position and orient a child primitive using two owned references."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Keep exact reference identities distinct from material participants."""
+        return (
+            OperandReference("child_reference", self.child),
+            OperandReference("support_reference", self.target),
+        )
 
     target: Reference
     child: Reference
@@ -1864,8 +1925,15 @@ class AttachmentIR:
 
 
 @dataclass(frozen=True)
-class AlignmentIR:
+class AlignmentIR(OperationIR):
     """Align two parallel datum planes without rotating the child."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Keep exact reference identities distinct from material participants."""
+        return (
+            OperandReference("child_reference", self.child),
+            OperandReference("support_reference", self.target),
+        )
 
     target: Reference
     child: Reference
@@ -1947,6 +2015,10 @@ class AlignmentIR:
 class EdgeModifierIR(SourceOperationIR):
     """One native edge modification and its authored selection."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored selection."""
+        return (OperandReference("selection", self.edges),)
+
     source: ShapeIR
     size: ScalarValue
     edges: Edges
@@ -2014,6 +2086,10 @@ class EdgeModifierIR(SourceOperationIR):
 class ShellIR(SourceOperationIR):
     """One native inward shell with exact authored cardinal openings."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored selection."""
+        return (OperandReference("selection", self.open_faces),)
+
     source: ShapeIR
     thickness: ScalarValue
     open_faces: tuple[Faces, ...]
@@ -2049,6 +2125,13 @@ class ShellIR(SourceOperationIR):
 @dataclass(frozen=True)
 class DraftIR(SourceOperationIR):
     """Tilt selected planar faces about an authored neutral plane."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the selected faces and authored neutral plane."""
+        return (
+            OperandReference("selection", self.faces),
+            OperandReference("plane", self.neutral_plane),
+        )
 
     source: ShapeIR
     angle_deg: ScalarValue = field(metadata={"unit_role": "deg"})

@@ -2,6 +2,7 @@
 
 from abc import ABC, abstractmethod
 
+from cbpf.ir.operations.history import OperationIR
 from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.shared.geometry import Anchor
 from cbpf.shared.geometry.frame import Frame
@@ -10,7 +11,7 @@ Scalar = float | ScalarIR
 ScalarXYZ = tuple[Scalar, Scalar, Scalar]
 
 
-class PrimitiveGeometryIR(ABC):
+class PrimitiveGeometryIR(OperationIR, ABC):
     """Common contract for authored primitives, not realized CAD topology."""
 
     @abstractmethod

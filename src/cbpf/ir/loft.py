@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from cbpf.ir.coordinates import ScalarValue
+from cbpf.ir.operations.history import OperandReference, OperationIR
 from cbpf.ir.scalar import maximum_scalar, scalar_value, scale_scalar
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
@@ -11,8 +12,12 @@ from cbpf.shared.geometry.plane import Plane
 
 
 @dataclass(frozen=True)
-class LoftIR:
+class LoftIR(OperationIR):
     """Two distinct standalone closed sections in their authored order."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Retain exact ordered section identities, not merged contour names."""
+        return tuple(OperandReference("profile", section) for section in self.sections)
 
     sections: tuple[SketchIR, SketchIR]
 

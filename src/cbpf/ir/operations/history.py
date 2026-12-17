@@ -73,6 +73,58 @@ class Lineage:
     use: MaterialUse = field(default=MaterialUse.OTHER, compare=False)
 
 
+@dataclass(frozen=True)
+class OperandReference:
+    """One exact authored participant with its semantic role."""
+
+    role: str
+    value: object
+
+
+@dataclass(frozen=True)
+class OperandCollection:
+    """Ordered immutable view over the operation's original typed operands."""
+
+    items: tuple[OperandReference, ...] = ()
+
+    def by_role(self, role: str) -> tuple[object, ...]:
+        """Retain original order and object identity for one role."""
+        return tuple(item.value for item in self.items if item.role == role)
+
+
+class OperationIR:
+    """Common neutral solid operation; concrete geometry owns its inputs."""
+
+    def lineage(self) -> Lineage | None:
+        """Creation has no earlier material receiver by default."""
+        return None
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Return authored non-material inputs in semantic order."""
+        return ()
+
+    def operands(self) -> OperandCollection:
+        """Expose material participants and other inputs without storing copies."""
+        lineage = self.lineage()
+        material: tuple[OperandReference, ...] = ()
+        if lineage is not None:
+            role = (
+                "support"
+                if lineage.relation in (Relation.ATTACH, Relation.ALIGN)
+                else "tool"
+            )
+            material = (
+                OperandReference("receiver", lineage.receiver),
+                *(OperandReference(role, tool) for tool in lineage.tools),
+            )
+        return OperandCollection((*material, *self.auxiliary_operands()))
+
+    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+        """Expose exact material dependencies without resolving selectors."""
+        lineage = self.lineage()
+        return () if lineage is None else (lineage.receiver, *lineage.tools)
+
+
 @runtime_checkable
 class LineageProvider(Protocol):
     """Internal relationship contract independent of authored origin behavior."""
@@ -128,33 +180,47 @@ def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
     return origin[0] if origin is not None else None
 
 
+@dataclass(frozen=True, eq=False)
+class OperationCollection:
+    """A read-only receiver-history view over one immutable material result."""
+
+    result: ShapeIR
+
+    def snapshots(self, *, include_creation: bool = True) -> Iterator[ShapeIR]:
+        """Yield exact result snapshots newest first, stopping at boundaries."""
+        seen: set[int] = set()
+        current = self.result
+        while True:
+            if id(current) in seen:
+                raise _invalid("Cyclic receiver history.")
+            seen.add(id(current))
+            lineage = lineage_of(current)
+            if lineage is None:
+                if include_creation:
+                    yield current
+                return
+            yield current
+            if lineage.continuity is Continuity.BOUNDARY:
+                return
+            current = lineage.receiver
+
+    def ordered(self) -> tuple[OperationIR, ...]:
+        """Return the original operation objects in oldest-first order."""
+        return tuple(node.producer for node in reversed(tuple(self.snapshots())))
+
+
 def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:
-    """Yield exact operation snapshots newest first, stopping at a boundary."""
-    seen: set[int] = set()
-    current = node
-    while True:
-        if id(current) in seen:
-            raise _invalid("Cyclic receiver history.")
-        seen.add(id(current))
-        lineage = lineage_of(current)
-        if lineage is None:
-            return
-        yield current
-        if lineage.continuity is Continuity.BOUNDARY:
-            return
-        current = lineage.receiver
+    """Retain legacy operation offsets, excluding the creation snapshot."""
+    return node.operations.snapshots(include_creation=False)
 
 
 def material_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
-    """Return material dependencies, including results without a receiver spine."""
-    from cbpf.ir.shape import JointCutIR
-
-    if isinstance(node.geometry, JointCutIR):
-        return (*node.geometry.targets, node.geometry.tool)
+    """Use the operation contract, or the exact dependency of an output view."""
+    geometry = node.geometry
+    if isinstance(geometry, OperationIR):
+        return geometry.material_dependencies()
     lineage = lineage_of(node)
-    if lineage is None:
-        return ()
-    return (lineage.receiver, *lineage.tools)
+    return () if lineage is None else (lineage.receiver, *lineage.tools)
 
 
 def material_closure(node: ShapeIR) -> tuple[ShapeIR, ...]:

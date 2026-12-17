@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Literal
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import Lineage, Relation
+from cbpf.ir.operations.history import Lineage, OperandReference, Relation
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError
@@ -176,6 +176,12 @@ class HoleThreadIR:
 @dataclass(frozen=True)
 class HoleIR(SourceOperationIR):
     """Ordered drilling operation on exactly one source body."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact placement reference when one was authored."""
+        if self.face is None:
+            return ()
+        return (OperandReference("support_face", self.face),)
 
     source: ShapeIR
     diameter: ScalarValue | None
