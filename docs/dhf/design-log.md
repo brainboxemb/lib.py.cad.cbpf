@@ -1,3 +1,10 @@
+# Step0184 — Blind-hole drill points (Candidate)
+
+[Change 0453](changes/0453-blind-hole-drill-points.md), #967.
+Approved public angle parameter, existing Hole ownership and translator.
+Direct research #1125 (49834273150) passed all four variants.
+Public qualification pending. No new geometry executor or runtime change.
+
 # Step0183 — Independent extrusion extents (Candidate)
 
 [Change 0452](changes/0452-independent-extrusion-extents.md), #947/#1114.
