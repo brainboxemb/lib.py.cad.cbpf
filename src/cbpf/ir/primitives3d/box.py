@@ -1,10 +1,13 @@
 """Backend-independent model intent."""
 
+import math
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from cbpf.ir.scalar import ScalarIR, scale_scalar
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.frame import Frame
 
 
 @dataclass(frozen=True)
@@ -43,6 +46,24 @@ class BoxIR(PrimitiveGeometryIR):
     def local_cardinal_half_extents(self) -> ScalarXYZ:
         """Return local box supports; the authored axes are Cartesian."""
         return self.half_extents()
+
+    def reoriented(self, frame: Frame) -> "BoxIR":
+        """Permute authored dimensions for a Cartesian attachment frame."""
+        axes = (frame.x, frame.y, frame.z)
+        if any(
+            not math.isclose(max(map(abs, axis)), 1, abs_tol=1e-12) for axis in axes
+        ):
+            raise ForgeError(
+                "UNSUPPORTED_ATTACHMENT",
+                "Non-Cartesian box rotation is deferred.",
+                "model_definition",
+            )
+        sizes = (self.length, self.width, self.height)
+        # Exact Cartesian permutations preserve symbolic dimensions.
+        world_sizes = tuple(
+            sizes[max(range(3), key=lambda j: abs(axes[j][i]))] for i in range(3)
+        )
+        return BoxIR(*world_sizes)
 
     def to_dict(self) -> dict[str, object]:
         """Return the box inspection representation."""

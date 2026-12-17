@@ -1211,6 +1211,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.primitives3d.torus",
         },
         "ir/primitives3d/primitive.py": {
+            "cbpf.shared.diagnostics",
             "abc",
             "cbpf.ir.scalar",
             "cbpf.shared.geometry",
@@ -1252,12 +1253,16 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "ir/primitives3d/sphere.py": {
+            "cbpf.shared.geometry.frame",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
             "cbpf.ir.primitives3d.primitive",
         },
         "ir/primitives3d/box.py": {
+            "math",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.frame",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -1568,6 +1573,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.ir.primitives3d.primitive",
             "cbpf.ir.pattern_quantities",
             "cbpf.shared.geometry.scale_pivot",
             "cbpf.ir.construction_plane",
@@ -2039,6 +2045,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "backend/solidcraft/translators/booleans.py": {
+            "cbpf.ir.primitives3d.primitive",
             "cbpf.ir.construction_plane",
             "cbpf.backend.solidcraft.translators.patterns",
             "cbpf.ir.sheet_metal",
@@ -2075,6 +2082,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/shape.py": {
+            "cbpf.ir.primitives3d.primitive",
             "cbpf.backend.core.execution",
             "cbpf.shared.geometry.scale_pivot",
             "cbpf.backend.solidcraft.commands.scale",

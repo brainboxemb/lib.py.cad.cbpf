@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from cbpf.ir.operations.history import OperationIR
 from cbpf.ir.scalar import ScalarIR, scale_scalar
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor
 from cbpf.shared.geometry.frame import Frame
 
@@ -29,6 +30,14 @@ class PrimitiveGeometryIR(OperationIR, ABC):
     def orientation_frame(self) -> Frame:
         """Return the authored orientation, independent of actual topology."""
         return Frame()
+
+    def reoriented(self, frame: Frame) -> "PrimitiveGeometryIR":
+        """Return the equivalent primitive in a qualified orientation."""
+        raise ForgeError(
+            "UNSUPPORTED_ATTACHMENT",
+            "Relative attachment is not qualified for this primitive's datums.",
+            "model_definition",
+        )
 
     def anchor_offset(self, anchor: Anchor) -> ScalarXYZ:
         """Compute the symbolic offset of a bounds anchor from the center."""

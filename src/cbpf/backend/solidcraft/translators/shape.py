@@ -79,6 +79,7 @@ from cbpf.ir.operations.history import (
 )
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
+from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import add_scalar, scalar_value
 from cbpf.ir.shape import (
@@ -816,9 +817,7 @@ class ShapeTranslator:
         geometry = shape.geometry
         if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
             raise _copy_error("Composite attachment needs its exact live support.")
-        if type(geometry) in self._translators or isinstance(
-            geometry, (AttachmentIR, AlignmentIR)
-        ):
+        if isinstance(geometry, (PrimitiveGeometryIR, AttachmentIR, AlignmentIR)):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
             name = shape.name

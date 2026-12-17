@@ -58,7 +58,7 @@ from cbpf.ir.pattern_quantities import (
     validate_grid_indices,
 )
 from cbpf.ir.presentation import MaterialIR, rgb_color
-from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
+from cbpf.ir.primitives3d import BoxIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.primitives3d.hole import (
     CounterboreIR,
     CountersinkIR,
@@ -67,6 +67,7 @@ from cbpf.ir.primitives3d.hole import (
     HoleThreadIR,
 )
 from cbpf.ir.primitives3d.plastic import PlasticIR
+from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import (
     ScalarIR,
@@ -118,7 +119,7 @@ __all__ = [
     "body_label",
 ]
 
-PrimitiveIR = BoxIR | ConeIR | CylinderIR | SphereIR | TorusIR
+PrimitiveIR = PrimitiveGeometryIR
 
 
 @dataclass(frozen=True)
@@ -1700,32 +1701,7 @@ class AttachmentIR(OperationIR):
     def effective_geometry(self) -> PrimitiveIR:
         """Return the transformed primitive supported by the current proof."""
         geometry = self.child.owner.primitive_geometry()
-        frame = self.orientation_frame()
-        if isinstance(geometry, (ConeIR, TorusIR)):
-            raise ForgeError(
-                "UNSUPPORTED_ATTACHMENT",
-                "Relative attachment of cone and torus datums is not qualified.",
-                "model_definition",
-            )
-        if isinstance(geometry, CylinderIR):
-            return CylinderIR(geometry.diameter, geometry.height, Vector(*frame.z))
-        if isinstance(geometry, SphereIR):
-            return geometry
-        axes = (frame.x, frame.y, frame.z)
-        if any(
-            not math.isclose(max(map(abs, axis)), 1, abs_tol=1e-12) for axis in axes
-        ):
-            raise ForgeError(
-                "UNSUPPORTED_ATTACHMENT",
-                "Non-Cartesian box rotation is deferred.",
-                "model_definition",
-            )
-        sizes = (geometry.length, geometry.width, geometry.height)
-        # Exact Cartesian permutations: do not introduce dimension rounding.
-        world_sizes = tuple(
-            sizes[max(range(3), key=lambda j: abs(axes[j][i]))] for i in range(3)
-        )
-        return BoxIR(*world_sizes)
+        return geometry.reoriented(self.orientation_frame())
 
     def to_dict(self) -> dict[str, object]:
         """Preserve both reference dependencies, not just resolved coordinates."""

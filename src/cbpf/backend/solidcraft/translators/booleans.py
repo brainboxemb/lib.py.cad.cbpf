@@ -17,6 +17,7 @@ from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR
+from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import (
@@ -31,7 +32,6 @@ from cbpf.ir.shape import (
     HoleIR,
     JointCutIR,
     PlasticIR,
-    PrimitiveIR,
     Reference,
     ScalarXYZ,
     ShapeIR,
@@ -260,7 +260,7 @@ def plan_boolean(
         geometry.operation == "join"
         and shape.name is None
         and not context.is_copy_dependency(geometry.left)
-        and isinstance(geometry.left.geometry, (PrimitiveIR, AttachmentIR, AlignmentIR))
+        and isinstance(geometry.left.geometry, (PrimitiveGeometryIR, AttachmentIR, AlignmentIR))
         and isinstance(geometry.right.geometry, BooleanIR)
     ):
         right = context.realize(geometry.right, position)
@@ -525,7 +525,7 @@ def _apply(
     if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
         raise planning_error("Composite attachment needs its exact live support.")
     if not context.is_copy_dependency(shape) and isinstance(
-        geometry, (PrimitiveIR, AttachmentIR, AlignmentIR)
+        geometry, (PrimitiveGeometryIR, AttachmentIR, AlignmentIR)
     ):
         return context.apply_primitive(shape, parent, operation, target)
     tool = context.realize(shape, parent)

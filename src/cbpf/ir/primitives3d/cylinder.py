@@ -67,6 +67,10 @@ class CylinderIR(PrimitiveGeometryIR):
         axis = Axis(self.axis) if isinstance(self.axis, str) else self.axis
         return Frame.from_axis((0, 0, 0), axis.unit_vector())
 
+    def reoriented(self, frame: Frame) -> "CylinderIR":
+        """Retain authored dimensions and use the mating frame's axis."""
+        return CylinderIR(self.diameter, self.height, Vector(*frame.z))
+
     def to_dict(self) -> dict[str, object]:
         """Return dimensions and the authored axis without losing magnitude."""
         axis = self.axis
