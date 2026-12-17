@@ -87,7 +87,8 @@ class ExtrudeIR(OperationIR):
             extent = upper if projection > 0 else lower
             point = add_xyz(origin, scale_xyz(extent, axis, snap=False))
         elif projection == 0 and (
-            abs(dot(normal, sketch_frame.x)) == 1 or abs(dot(normal, sketch_frame.y)) == 1
+            abs(dot(normal, sketch_frame.x)) == 1
+            or abs(dot(normal, sketch_frame.y)) == 1
         ):
             extent = self.profile_side_extent(sketch_frame, normal)
             point = add_xyz(origin, scale_xyz(extent, normal, snap=False))

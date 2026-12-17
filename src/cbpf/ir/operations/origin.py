@@ -43,9 +43,7 @@ class RigidDatumOperationIR(SourceOperationIR):
         """Preserve the source's eligibility without classifying its producer."""
         return self.source.has_associative_datum()
 
-    def associative_datum(
-        self, owner: ShapeIR, normal: XYZ
-    ) -> tuple[ScalarXYZ, Frame]:
+    def associative_datum(self, owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
         """Resolve the source once and apply the operation and owner placement."""
         origin, basis = self.source.associative_datum(normal)
         origin, basis = self.transform_datum(origin, basis)
