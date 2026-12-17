@@ -311,7 +311,11 @@ def test_star_knob_lower_edges(luxury, native_case, native_session, native_query
                     assert edit["errors"] == reference_errors
                     (output / "grip_replay_boundary.json").write_text(
                         json.dumps(
-                            {"parameter": key, "value": value, "errors": reference_errors},
+                            {
+                                "parameter": key,
+                                "value": value,
+                                "errors": reference_errors,
+                            },
                             indent=2,
                         )
                     )

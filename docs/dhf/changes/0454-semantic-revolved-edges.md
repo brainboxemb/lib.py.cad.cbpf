@@ -169,3 +169,36 @@ outer chamfer identity, measure the exact current bore ring, require
 its identity across save/reopen, then return to 180 and measure restored
 volume. This correction does not relax the named lower edge geometry
 or the ordinary dimension-edit identity assertions.
+
+## Source review checkpoint — R6
+
+Compare accepted DEV `ca889fd316dba50254fba2f31808168fb34db7d4`
+to candidate `f53f7fc45af75a354cc8d31859df8f446f2c1ac7`.
+The actual product delta is 17 existing source files, +749/-467
+lines. These are inspection figures, not a target for reducing code.
+No additional package, execution ledger or public model-authoring API
+was introduced.
+
+| Decision site in accepted base | Candidate common owner | Concrete residual restriction |
+| --- | --- | --- |
+| ShapeIR enumerates all solid geometry classes in its annotation, construction, anchor, center, orientation and Move guards | OperationIR abstract inspection; ShapeIR.geometry accepts OperationIR or SplitSideIR; nonanalytic result defaults | Analytic primitive and attachment datum calculations remain a bounded capability, not a material producer whitelist. |
+| Separate structural LineageProvider and direct SourceOperationIR/Boolean application receiver extraction | OperationIR.lineage, output-role lineage and exact previous receiver in existing Application transaction | Independently consuming roots and body-copy boundaries still require their own owner validation. |
+| Independent frontend contour-origin traversal, adapter material-contour traversal and command-kind origin walk | OperationCollection.source_path, operation-owned source continuity, exact authored_result metadata and authored_source_path | Source definition discovery is not proof of surviving evaluated geometry; backend retains qualified transform and physical scope checks. |
+| Named operation command-family history scan and Sheet base command-history scan | ShapeIR.named_operations retains exact result objects; common authored_source_path binds the planned producer | Named-feature eligibility and sheet skin geometry remain explicit capability restrictions. |
+| Single NamedPick contains extrusion bounds and optional revolve axis; observer branches on those optional values | ContourBoundary, LinearBoundary, CircularBoundary and concrete picks delegate expected edge geometry to common observation | Full circular rings and linear cap/vertex mappings are implemented; multi-section Loft, interrupted circular boundaries and new Sweep boundaries require their own measured geometric mappings. |
+| Existing receiver history and feature selector indices | OperationCollection.snapshots with legacy creation exclusion; same exact offsets and owner checks | Tool histories and independent body results are intentionally not one receiver history. |
+
+A synthetic operation demonstrates the common construction contract
+without adding a producer to ShapeIR. Existing operation-role tests
+retain exact ordered inputs, source references, copy boundaries and
+shared split producer identity. The named-sheet stub retains the
+existing request sequence. The Standard catalog witness verifies
+actual geometry rather than relying solely on source checks.
+
+The original R6 defect is addressed in candidate code. Full primary
+acceptance, exact current-head Ready evidence and permanent archive
+are still required. The neutral model does not imply a general
+persistent topology naming capability. The remaining Luxury
+interrupted upper grip replay must be reproduced against the original
+coordinate-picked model before it can be classified as an independent
+capability boundary.
