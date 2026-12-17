@@ -479,3 +479,57 @@ translation without mutating its original owner, unchanged constructor
 and payload examples, rejection of independent material expressions
 inside a sketch, and explicit refusal of an unregistered entity at the
 backend boundary. Keep all existing tests and test-owner separation.
+
+The previous exact candidate b3473614 passed complete read-only
+qualification 50127189141: 2,617 unit, 508 source integration,
+539 tooling, 7 architecture and 972 primary CAD cases. The
+prepared generic collection commit 3c11dfbc was then fast-forwarded
+to the Draft PR branch and started run 50144850100. Its independent
+build, documentation, verification and pages jobs passed; full
+read-only qualification was still active at this checkpoint.
+
+Sketch entity candidate 28897b33 replaces the closed nine-family
+type union, shares immutable translation and adds five test cases
+across the existing IR and backend owners. Its qualification is
+still outstanding. No public constructor or geometry support was
+added. The existing dataclass position fields and their argument
+order are retained.
+
+## R6 — associative datum responsibility
+
+At the inspected shape.py revision, the private
+_rigid_datum_operation, _has_extrusion_datum and _extrusion_datum
+functions classify Move, Rename, Rotate, Boolean, Box, Loft and
+Extrude. The same central resolver owns extrusion plane selection,
+loft support, union extrema and rotation mathematics. This forces
+a new producer or rigid transformation to change the central owner
+even when it already owns its geometry and inputs.
+
+Extend the existing solid OperationIR with a narrow authored
+associative datum query and resolution contract. Absence of support
+is explicit; ShapeIR retains the existing legacy reference diagnostic.
+Eligibility to initiate an associative datum is distinct from being
+a participant: Box contributes its analytic support to a join but
+does not by itself initiate the extrusion datum path. Extrude and
+Loft retain their existing eligibility even if a particular request
+cannot resolve. Preserve the existing restrictions on finite extent,
+standard plane and associative sketch support, cardinal directions,
+matching join normals and literal angular transforms.
+
+The three existing rigid transformations share a source-operation
+subtype for authored datum propagation: Move transforms the point,
+Rotate transforms point and basis about the source's authored origin,
+Rename retains them. The generic wrapper adds the owning shape's
+local position once. BooleanIR owns joined support resolution;
+ExtrudeIR and LoftIR own their respective geometry. SketchIR owns
+its existing associative plane origin and basis selection. Reference
+continues to expose the existing extrusion_datum API without
+maintaining a concrete producer list. No new public reference type,
+engine feature, scale/split reference eligibility or topology
+inference is included.
+
+Verify a synthetic operation with no central case through direct
+reference, Move, Rename and Rotate; preserve primitive and composite
+datum tests, negative source/normal/angle cases and full CAD
+qualification. A new authored datum contract does not grant an
+unregistered geometry a backend translation.

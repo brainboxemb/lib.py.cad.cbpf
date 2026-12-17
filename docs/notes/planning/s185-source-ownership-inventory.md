@@ -307,3 +307,23 @@ All 250 product Python modules have now been read for declarations, stated purpo
 | Total | 250 | 38,604 lines; 361 top-level class declarations; 588 top-level function declarations |
 
 The declaration inventory is complete for this baseline. Method-level responsibility, dependency direction, object composition and extension behavior are not fully assessed. In particular, component/occurrence chronology and placement, reference ownership, generic backend planning versus engine-specific restrictions, and remaining concrete type decisions still require evidence. Do not use the inventory count as an architecture acceptance gate or claim that all findings are resolved.
+
+## Subsequent inspected responsibilities (S185)
+
+The exact full read-only run 50127189141 at b3473614 passed the
+primitive and occurrence ownership corrections. The next candidate
+3c11dfbc shares the operation collection contract across Shape,
+Sketch and Component, and exposes independent planar operands.
+The descendant 28897b33 implements the closed entity position
+contract and common immutable translation used by the existing
+Sketch and independent extrusion paths. These later revisions
+require their own complete qualification.
+
+A method-level review of shape.py's authored reference functions
+identified the concrete rigid/Boolean/Box/Loft/Extrude dispatch and
+the mixed producer-specific frame calculations in _extrusion_datum.
+The correction and its preservation boundaries are specified in
+Change 0454. This is separate from the still-open observed topology,
+occurrence placement and solver/projection review. The previous
+250-module declaration baseline remains historical evidence and
+is not updated to claim method-level closure.

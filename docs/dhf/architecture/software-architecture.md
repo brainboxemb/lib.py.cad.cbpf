@@ -1106,7 +1106,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Sketch | Owner-local entity index; exact ordered SketchOperationIR instances; source address resolution and operation-specific source eligibility | Concrete entity union, profile and dimension/projection ownership remain under review. |
+| Sketch | Abstract positioned SketchEntityIR, owner-local entity index, exact ordered SketchOperationIR instances and source resolution | Dimension/projection ownership and backend geometry capability review remain open. |
 | Shape | Exact immutable result snapshots, OperationIR producer and role-aware operands | Complete frame/placement, result-role and legacy numeric selector review. |
 | Component | Ordered occurrence operations, exact operands and owner-indexed serialization; shared chronology and separate definition identity | Review assembly planning and realization dependencies, reference and relative placement ownership. |
 
@@ -1130,6 +1130,42 @@ circle-only omitted-grid rule and refuses a subsequent copy of an
 omitted grid. The SolidCraft translator explicitly refuses a neutral
 subtype without a supported command mapping. The existing public API
 and serialized sketch pattern sequence are unchanged.
+
+The closed entity contract is now an abstract subtype of ProfileIR.
+SketchIR validates membership through SketchEntityIR; all nine existing
+closed entity classes implement it. Its translation method preserves
+the concrete immutable dataclass and symbolic coordinates. Sketch
+authoring updates the existing owner slot; independent ProfileMoveIR
+lowering uses the same entity translation without consuming the
+original expression. Boolean2DIR and ProfileMoveIR remain independent
+material expressions; the open chain is not a closed profile.
+
+```mermaid
+classDiagram
+direction LR
+AuthoredOperationIR <|-- ProfileIR
+ProfileIR <|-- SketchEntityIR
+ProfileIR <|-- Boolean2DIR
+ProfileIR <|-- ProfileMoveIR
+SketchEntityIR <|-- Rectangle2DIR
+SketchEntityIR <|-- Circle2DIR
+SketchEntityIR <|-- ContourIR
+SketchEntityIR <|-- RoundedRectangle2DIR
+SketchEntityIR <|-- Ellipse2DIR
+SketchEntityIR <|-- RegularPolygon2DIR
+SketchEntityIR <|-- StraightSlot2DIR
+SketchEntityIR <|-- CurvedSlot2DIR
+SketchEntityIR <|-- Text2DIR
+SketchIR --> "0..*" SketchEntityIR : owned local entities
+SketchIR --> "0..1" OpenChainIR : separate path
+Boolean2DIR --> "2" ProfileIR : original operands
+ProfileMoveIR --> "1" ProfileIR : original source
+class SketchEntityIR {
+    <<abstract>>
+    position
+    translated(x,y)
+}
+```
 
 The occurrence owner no longer contains one validation and serialization
 branch for each operation family. The actions validate their own
