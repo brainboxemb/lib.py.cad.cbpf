@@ -533,3 +533,16 @@ reference, Move, Rename and Rotate; preserve primitive and composite
 datum tests, negative source/normal/angle cases and full CAD
 qualification. A new authored datum contract does not grant an
 unregistered geometry a backend translation.
+
+Run 50146488796 at 5194ac17 passed lint, formatting, seven
+architecture tests, 2,623 unit, 508 source integration and 539
+tooling cases. It failed mypy because the abstract property position
+was not a dataclass field in the static Self type passed to replace.
+This was a preventable verification cycle, not a geometry failure.
+Retain one symbolic translation implementation and make immutable
+reconstruction an abstract with_position method. Each existing
+concrete dataclass uses its own typed replace; no unchecked cast,
+dynamic keyword workaround or ignore is used. Concrete position
+fields and constructor order are retained. The neutral extension
+witness implements the same reconstruction contract. Full
+qualification remains required.

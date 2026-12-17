@@ -2,7 +2,6 @@
 
 import math
 from abc import abstractmethod
-from dataclasses import dataclass, replace
 from typing import Self
 
 from cbpf.ir.operations.history import AuthoredOperationIR, OperandCollection
@@ -22,7 +21,6 @@ class ProfileIR(AuthoredOperationIR):
         """Serialize the authored expression."""
 
 
-@dataclass(frozen=True)
 class SketchEntityIR(ProfileIR):
     """Positioned closed entity with immutable local geometry."""
 
@@ -32,10 +30,17 @@ class SketchEntityIR(ProfileIR):
         """Expose the concrete entity's authored local coordinates."""
         ...
 
+    @abstractmethod
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this concrete immutable entity at an absolute XY position."""
+        ...
+
     def translated(self, x: float | ScalarIR, y: float | ScalarIR) -> Self:
-        """Reconstruct the same concrete entity at a relative XY displacement."""
+        """Translate symbolically through the common immutable entity contract."""
         px, py = self.position
-        return replace(self, position=(add_scalar(px, x), add_scalar(py, y)))
+        return self.with_position((add_scalar(px, x), add_scalar(py, y)))
 
 
 def numeric_point(

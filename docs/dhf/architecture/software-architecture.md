@@ -1133,8 +1133,10 @@ and serialized sketch pattern sequence are unchanged.
 
 The closed entity contract is now an abstract subtype of ProfileIR.
 SketchIR validates membership through SketchEntityIR; all nine existing
-closed entity classes implement it. Its translation method preserves
-the concrete immutable dataclass and symbolic coordinates. Sketch
+closed entity classes implement it. The shared translation method
+computes symbolic coordinates and delegates immutable reconstruction to
+the concrete entity's typed with_position method. This preserves existing
+dataclass fields and constructor order without unchecked casts. Sketch
 authoring updates the existing owner slot; independent ProfileMoveIR
 lowering uses the same entity translation without consuming the
 original expression. Boolean2DIR and ProfileMoveIR remain independent
@@ -1163,6 +1165,7 @@ ProfileMoveIR --> "1" ProfileIR : original source
 class SketchEntityIR {
     <<abstract>>
     position
+    with_position(position)
     translated(x,y)
 }
 ```

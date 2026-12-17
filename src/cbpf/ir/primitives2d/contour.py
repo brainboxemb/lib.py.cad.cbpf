@@ -1,6 +1,7 @@
 """Ordered contours, vertices and exact segments."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
@@ -154,6 +155,12 @@ class ContourIR(SketchEntityIR):
                 names.append(f"fillet_{vertex.name}")
             names.append(segment.name)
         return tuple(names)
+
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
 
     def to_dict(self) -> dict[str, object]:
         """Preserve authored topology, names and local placement."""

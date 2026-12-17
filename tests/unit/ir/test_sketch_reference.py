@@ -265,6 +265,9 @@ def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
     class IndependentEntity(SketchEntityIR):
         position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
+        def with_position(self, position):
+            return replace(self, position=position)
+
         def to_dict(self) -> dict[str, object]:
             return {"type": "independent_entity"}
 

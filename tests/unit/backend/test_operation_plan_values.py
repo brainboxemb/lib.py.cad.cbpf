@@ -1,6 +1,6 @@
 """Preserve the exact typed plan boundary during native lowering extraction."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import pytest
 
@@ -207,6 +207,9 @@ def test_unregistered_sketch_entity_fails_at_backend_boundary():
     @dataclass(frozen=True)
     class IndependentEntity(SketchEntityIR):
         position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
+
+        def with_position(self, position):
+            return replace(self, position=position)
 
         def to_dict(self) -> dict[str, object]:
             return {"type": "independent_entity"}

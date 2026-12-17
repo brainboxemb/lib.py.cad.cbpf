@@ -1336,7 +1336,6 @@ def test_layer_dependencies() -> None:
         },
         "ir/primitives2d/__init__.py": set(),
         "ir/primitives2d/profile.py": {
-            "dataclasses",
             "typing",
             "cbpf.ir.operations.history",
             "math",
@@ -1345,24 +1344,28 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/primitives2d/rectangle.py": {
+            "typing",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",
             "cbpf.ir.scalar",
         },
         "ir/primitives2d/circle.py": {
+            "typing",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",
             "cbpf.ir.scalar",
         },
         "ir/primitives2d/rounded_rectangle.py": {
+            "typing",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",
             "cbpf.ir.scalar",
         },
         "ir/primitives2d/text.py": {
+            "typing",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",
@@ -1392,18 +1395,21 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/primitives2d/ellipse.py": {
+            "typing",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",
             "cbpf.ir.scalar",
         },
         "ir/primitives2d/regular_polygon.py": {
+            "typing",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",
             "cbpf.ir.scalar",
         },
         "ir/primitives2d/contour.py": {
+            "typing",
             "dataclasses",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",

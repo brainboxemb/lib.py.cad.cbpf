@@ -1,8 +1,8 @@
 """Straight and curved slot intent and initial geometric invariants."""
 
 import math
-from dataclasses import dataclass, field
-from typing import Literal
+from dataclasses import dataclass, field, replace
+from typing import Literal, Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
@@ -41,6 +41,12 @@ class StraightSlot2DIR(SketchEntityIR):
             self.construction == "overall" and length <= scalar_value(self.width)
         ):
             raise invalid_contour("Degenerate slot or overall length not above width.")
+
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
 
     def to_dict(self) -> dict[str, object]:
         """Retain the two authored points and their measurement convention."""
@@ -123,6 +129,12 @@ class CurvedSlot2DIR(SketchEntityIR):
         if not math.isfinite(radius) or not 0 < sweep < 360:
             raise invalid_contour("Expected finite radius and sweep between 0 and 360.")
         return radius, sweep
+
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored points rather than computed solver seeds."""
