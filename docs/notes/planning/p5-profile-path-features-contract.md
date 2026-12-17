@@ -1,7 +1,8 @@
 # P5 — Sweep, Pipe and Coil
 
 Design for review, 2026-12-16. Refs #947/#948, #1115, #1118.
-Base: S182 accepted DEV with retrospective 022d1739.
+Updated 2026-12-17 against accepted S184 DEV with its review, ca889fd3.
+Public sketch relations and associative references are parked by the maintainer.
 This is forward design preparation, not a new numbered milestone or
 product implementation approval.
 
@@ -78,7 +79,7 @@ Candidate examples for review:
 ```python
 # Proposed public source only; not an available API.
 body = profile.sweep(path=guide, twist_deg=twist_deg)
-tube = guide.pipe(diameter=outer_mm, wall=wall_mm)
+tube = guide.pipe(d=outer_mm, wall=wall_mm)
 spring = section.coil(turns=turns_count, pitch=pitch_mm, axis=Axis.Z)
 ```
 
@@ -144,8 +145,8 @@ reference when the analytic formula is not applicable.
 
 ## 6. Ordered work and exit
 
-1. Confirm public path/reference semantics after #1115/#1118. Inspect
-   exact pinned command fields and required current consumer roles.
+1. Use the existing coordinate-driven Sketch and OpenSketchChain path
+   semantics. The parked #1115/#1118 packages are not dependencies.
 2. Run only missing direct feasibility cases on isolated research
    branches; retain the existing upstream evidence. Review the public
    signatures and supported feature/material combinations.
@@ -189,9 +190,9 @@ Use the existing completed Sketch as path owner, consistent with
 Shape.path_pattern(path=...). It already carries the exact sole open
 chain or closed contour and participates in the authoring registry.
 The current public Sketch.chain(...).line_to(...).finish() and
-Sketch.line(...) author the measured straight guide. The three-point
-arc extension is part of the related-sketch candidate #1115; do not
-invent another path builder for Sweep or Pipe.
+Sketch.line(...) author the measured straight guide. The existing chain also supports a line followed by a tangent arc
+with a fixed endpoint. Qualify that actual path separately; do not
+require a public solver or invent another path builder.
 
 Proposed initial public spelling:
 
@@ -210,7 +211,7 @@ with Sketch("Guide", plane=Plane.XZ) as guide:
 
 body = profile.sweep(path=guide, name="Swept")
 # In an independent model, use the same path-owner contract:
-# tube = guide.pipe(diameter=10, wall=2, name="Tube")
+# tube = guide.pipe(d=10, wall=2, name="Tube")
 ```
 
 The public XZ local vertical direction is +Z. The direct SolidCraft
@@ -322,18 +323,38 @@ at helix radius 20, the volume expectation is
 2*pi*turns*pi*20 mm³ and the axial bounds are -1 to height+1.
 Overall solid height must not be presented as the authored helix height.
 
-### Implementation dependency reconciliation
+### Concrete S186 boundary after the maintainer's priority decision
 
-The S184 public open three-point arc proposal needs a bounded correction
-to its authoring-time reference resolver because SketchIR only accepts
-such a chain with complete related dimensions. Use the existing
-finished OpenChainIR and final validated SketchIR; do not bypass that
-restriction just to author a curved guide. A public curved Sweep/Pipe
-case should consume a supported explicitly related guide after #1115,
-or obtain approval for a separate coordinate-driven arc contract.
-The direct fixed-arc witness alone does not authorize either change.
+Public Sketch Relations (#1115) and Associative References (#1118)
+remain parked. Neither is a prerequisite. The existing public
+Sketch.line and Sketch.chain produce coordinate-driven open guides.
+Qualify one straight guide and the current line/tangent-arc guide
+through existing SketchIR and observed curve bindings. The direct
+standalone quarter-arc test is evidence for the engine, not permission
+to expose a new solver-based arc builder. If a standalone open arc
+is required, review it as a bounded coordinate-driven geometry
+capability, not the parked public constraint package.
 
-No source implementation, runtime, new milestone or MAIN change is
-made by this design update. The 15 direct cases support a broader
-coherent Sweep/Pipe/Coil package for review, not a claim that those
-public methods are currently available.
+Use the current completed Sketch as the path owner, consistent
+with Shape.path_pattern. Candidate signatures for review:
+
+~~~python
+profile.sweep(path=guide, scale=1, name=None)
+guide.pipe(d=10, wall=None, name=None)
+section.coil(axis=Axis.Z, pitch=8, turns=3, name=None)
+Coil(d=40, section_d=2, pitch=8, turns=3, axis=Axis.Z)
+~~~
+
+The Tube API already uses d and wall; use the same outer diameter
+and inward wall vocabulary for Pipe. A missing wall is solid.
+For built-in circular Coil, d is the helix centerline diameter,
+not overall solid diameter; section_d describes the wire. Custom
+section Coil derives radius and phase from the authored section.
+Exactly two of pitch, height and turns are required, with units
+and fractional turns as above. Names and scale preserve existing
+conventions; twist, rails, arbitrary topology paths and advanced
+helix orientation are not included without the corresponding
+measured consumer need.
+
+These are proposed public signatures, not implemented methods.
+No source, runtime, new reference hierarchy or MAIN change.

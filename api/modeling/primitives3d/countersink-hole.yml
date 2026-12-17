@@ -3,7 +3,7 @@
   "name": "CountersinkHole",
   "form": "constructor",
   "summary": "Create a drilled hole with a conical head recess.",
-  "description": "Create a drilled hole with a conical recess at its entry, for example to accommodate a countersunk screw.\n\n**Dimensions.** Specify exactly one of d and r for the drill and exactly one of countersink_d and countersink_r for the recess. The recess diameter must exceed the drill diameter. The included angle of the cone must be greater than zero and less than 180 degrees; the default is 90 degrees.\n\n**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.\n\n**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.",
+  "description": "Create a drilled hole with a conical recess at its entry, for example to accommodate a countersunk screw.\n\n**Dimensions.** Specify exactly one of d and r for the drill and exactly one of countersink_d and countersink_r for the recess. The recess diameter must exceed the drill diameter. The included angle of the cone must be greater than zero and less than 180 degrees; the default is 90 degrees.\n\n**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth measured to the end of the full-diameter bore. Optional tip_angle_deg adds a conical drill point below that depth; omit it for the existing flat bottom. The included angle must be greater than 0.115 and at most 180 degrees (180 is flat). A drill point requires a blind depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.\n\n**Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with +. The hole removes material; it is not a separate solid.",
   "usage": [
     {
       "description": "Create the hole in a 10 mm thick plate.",
@@ -50,7 +50,7 @@
       "name": "depth",
       "type": "Scalar | None",
       "kind": "keyword-only",
-      "description": "Positive blind drill depth in mm.",
+      "description": "Positive blind cylindrical depth in mm, excluding the drill point.",
       "default": null
     },
     {
@@ -65,6 +65,13 @@
       "type": "Axis | Vector | None",
       "kind": "keyword-only",
       "description": "Drilling direction. If omitted, the receiving surface determines the inward direction.",
+      "default": null
+    },
+    {
+      "name": "tip_angle_deg",
+      "type": "Scalar | None",
+      "kind": "keyword-only",
+      "description": "Included drill point angle in degrees; requires blind depth. None retains a flat bottom.",
       "default": null
     }
   ],

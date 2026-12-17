@@ -140,3 +140,40 @@ def test_face_hole_receiver_identity():
     assert plan[1].hole_face.owner is plate.to_ir()
     with pytest.raises(ForgeError):
         Box(60, 40, 10) + hole
+
+
+@pytest.mark.parametrize(
+    ("constructor", "options"),
+    [
+        (Hole, {"d": 6}),
+        (CounterboreHole, {"d": 6, "counterbore_d": 12, "counterbore_depth": 3}),
+        (CountersinkHole, {"d": 6, "countersink_d": 12}),
+        (ThreadedHole, {"thread": "M6"}),
+    ],
+)
+@pytest.mark.verifies("VER-DRILL-POINT-WIRE", id="TEST-DRILL-POINT-WIRE")
+def test_drill_point_contract(constructor, options):
+    """Given: Each hole kind with a shared symbolic included point angle.
+    When: Construct and lower a blind hole, and attempt invalid variants.
+    Then: Degree units, exact wire field and unchanged default are retained.
+    """
+    angle = Parameter("tip_deg", 118)
+    plate = Box(40, 40, 40, name="Plate")
+    drilled = plate + constructor(**options, depth=12, tip_angle_deg=angle).at(0, 0, 20)
+    model = ModelIR((drilled.to_ir(),))
+    assert model.parameters[0].name == "tip_deg"
+    assert model.parameters[0].unit == "deg"
+    plan = ShapeTranslator().translate(model)
+    assert plan[-1].bind(["Plate"]).to_dict()["params"]["tip_angle"] == "tip_deg"
+    assert "tip_angle_deg" in drilled.to_ir().geometry.to_dict()
+    for invalid in (False, 0, 0.115, -1, 181, float("inf"), float("nan")):
+        with pytest.raises(ForgeError):
+            constructor(**options, depth=12, tip_angle_deg=invalid)
+    with pytest.raises(ForgeError):
+        constructor(**options, through_all=True, tip_angle_deg=118)
+    plain = Box(40, 40, 40, name="Plain") + constructor(**options, depth=12).at(
+        0, 0, 20
+    )
+    assert "tip_angle_deg" not in plain.to_ir().geometry.to_dict()
+    plain_plan = ShapeTranslator().translate(ModelIR((plain.to_ir(),)))
+    assert "tip_angle" not in plain_plan[-1].bind(["Plain"]).to_dict()["params"]
