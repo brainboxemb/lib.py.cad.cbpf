@@ -359,6 +359,7 @@ def test_layer_dependencies() -> None:
         },
         "shared/geometry/contour_reference.py": {"dataclasses"},
         "backend/solidcraft/named_edges.py": {
+            "abc",
             "cbpf.ir.primitives2d.contour",
             "cbpf.backend.solidcraft.edges",
             "__future__",

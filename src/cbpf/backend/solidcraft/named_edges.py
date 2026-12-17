@@ -1,8 +1,9 @@
-"""Bind named extrusion provenance to observed native topology."""
+"""Bind authored contour provenance to observed native topology."""
 
 from __future__ import annotations
 
 import math
+from abc import ABC, abstractmethod
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
@@ -27,18 +28,18 @@ _TOL = 1e-6
 
 
 @dataclass(frozen=True)
-class NamedPick:
-    """A semantic source vertex or segment and its extrusion bounds."""
+class NamedPick(ABC):
+    """One named source element with an operation-specific boundary mapping."""
 
     name: str
     kind: str
     curve: str
     previous: str
-    lower: float
-    upper: float
-    extent: float | None = None
-    axis_origin: XYZ | None = None
-    axis_direction: XYZ | None = None
+
+    @abstractmethod
+    def observe(self, frame: Frame, curve: dict[str, Any], local: Any) -> ObservedPick:
+        """Map the resolved sketch element to its expected native boundary."""
+        ...
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,120 @@ class ObservedPick:
     normal: XYZ | None = None
 
 
+@dataclass(frozen=True)
+class LinearVertexPick(NamedPick):
+    """The straight boundary swept by a vertex along a linear extent."""
+
+    lower: float
+    upper: float
+
+    def observe(self, frame: Frame, curve: dict[str, Any], local: Any) -> ObservedPick:
+        return ObservedPick(
+            self.name, _at(frame, local, self.lower), _at(frame, local, self.upper)
+        )
+
+
+@dataclass(frozen=True)
+class CircularVertexPick(NamedPick):
+    """The complete ring swept by a vertex around a revolution axis."""
+
+    axis_origin: XYZ
+    axis_direction: XYZ
+
+    def observe(self, frame: Frame, curve: dict[str, Any], local: Any) -> ObservedPick:
+        point = _at(frame, local, 0)
+        axis = self.axis_direction
+        delta = sub(point, self.axis_origin)
+        station = dot(delta, axis)
+        center = add(self.axis_origin, _scaled(axis, station))
+        radius = math.dist(center, point)
+        if radius <= _TOL:
+            raise _invalid(f"Axis vertex {self.name!r} has no circular edge.")
+        return ObservedPick(self.name, point, point, center, radius, normal=axis)
+
+
+@dataclass(frozen=True)
+class ProfilePick(NamedPick):
+    """A straight or circular profile segment at one specific extent."""
+
+    extent: float
+
+    def observe(self, frame: Frame, curve: dict[str, Any], local: Any) -> ObservedPick:
+        center = None
+        radius = None
+        if curve["type"] == "arc":
+            center = _at(frame, curve["center_at"], self.extent)
+            radius = float(curve["radius"])
+        return ObservedPick(
+            self.name,
+            _at(frame, curve["start_at"], self.extent),
+            _at(frame, curve["end_at"], self.extent),
+            center,
+            radius,
+        )
+
+
+class ContourBoundary(ABC):
+    """Translate semantic contour selections without classifying the receiver."""
+
+    @property
+    @abstractmethod
+    def supports_profile_faces(self) -> bool:
+        """Whether the pair of cap boundaries identifies a profile face."""
+        ...
+
+    @abstractmethod
+    def vertex(self, name: str, curve: str, previous: str) -> NamedPick:
+        """Map one exact shared vertex."""
+        ...
+
+    @abstractmethod
+    def profile(self, name: str, sides: str) -> tuple[NamedPick, ...]:
+        """Map one exact profile segment to the requested sides."""
+        ...
+
+
+@dataclass(frozen=True)
+class LinearBoundary(ContourBoundary):
+    """Contour mapping along a linear extent."""
+
+    lower: float
+    upper: float
+
+    @property
+    def supports_profile_faces(self) -> bool:
+        return True
+
+    def vertex(self, name: str, curve: str, previous: str) -> NamedPick:
+        return LinearVertexPick(name, "vertex", curve, previous, self.lower, self.upper)
+
+    def profile(self, name: str, sides: str) -> tuple[NamedPick, ...]:
+        extents: tuple[float, ...] = (self.lower, self.upper)
+        if sides != "both":
+            extents = (self.upper if sides == "top" else self.lower,)
+        return tuple(ProfilePick(name, "profile", name, "", e) for e in extents)
+
+
+@dataclass(frozen=True)
+class CircularBoundary(ContourBoundary):
+    """Contour mapping around a full revolution axis."""
+
+    axis_origin: XYZ
+    axis_direction: XYZ
+
+    @property
+    def supports_profile_faces(self) -> bool:
+        return False
+
+    def vertex(self, name: str, curve: str, previous: str) -> NamedPick:
+        return CircularVertexPick(
+            name, "vertex", curve, previous, self.axis_origin, self.axis_direction
+        )
+
+    def profile(self, name: str, sides: str) -> tuple[NamedPick, ...]:
+        raise _unsupported()
+
+
 def plan_named_member(
     source: ShapeIR,
     selection: Edges,
@@ -69,8 +184,8 @@ def plan_named_member(
             if isinstance(name, str) and name in source.operation_names()
         )
         if operations:
-            contour, geometry = _material_contour(source, position, translate)
-            if isinstance(geometry, RevolveIR):
+            contour, boundary = _material_contour(source, position, translate)
+            if not boundary.supports_profile_faces:
                 raise _unsupported()
             profiles = contour.segment_names()
             if any(name in profiles for name in operations):
@@ -108,14 +223,8 @@ def plan_named_edges(
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
 ) -> tuple[NamedPick, ...]:
-    """Plan a direct contour extrusion and supported downstream history."""
-    contour, geometry = _material_contour(source, position, translate)
-    if isinstance(geometry, RevolveIR):
-        if selection.kind == "profile":
-            raise _unsupported()
-        lower, upper = 0.0, 0.0
-    else:
-        lower, upper = geometry.bounds()
+    """Resolve named elements once and delegate their physical boundaries."""
+    contour, boundary = _material_contour(source, position, translate)
     result: list[NamedPick] = []
     names = selection.names
     if selection.kind == "between":
@@ -153,35 +262,16 @@ def plan_named_edges(
                 raise _unsupported()
             index = matches[0]
             result.append(
-                NamedPick(
+                boundary.vertex(
                     name,
-                    "vertex",
                     contour.segments[index].name,
                     contour.segments[index - 1].name,
-                    lower,
-                    upper,
-                    axis_origin=(
-                        _axis_origin(geometry)
-                        if isinstance(geometry, RevolveIR)
-                        else None
-                    ),
-                    axis_direction=(
-                        geometry.axis.direction
-                        if isinstance(geometry, RevolveIR)
-                        else None
-                    ),
                 )
             )
         else:
             if name not in contour.segment_names():
                 raise _unsupported()
-            extents: tuple[float, ...] = (lower, upper)
-            if selection.sides != "both":
-                extents = (upper if selection.sides == "top" else lower,)
-            for extent in extents:
-                result.append(
-                    NamedPick(name, "profile", name, "", lower, upper, extent)
-                )
+            result.extend(boundary.profile(name, selection.sides))
     return tuple(result)
 
 
@@ -218,14 +308,8 @@ def plan_sheet_profile(
                 "backend_translation",
             )
         result.append(
-            NamedPick(
-                name,
-                "profile",
-                name,
-                "",
-                0,
-                thickness,
-                thickness if selection.sides == "top" else 0,
+            ProfilePick(
+                name, "profile", name, "", thickness if selection.sides == "top" else 0
             )
         )
     return tuple(dict.fromkeys(result))
@@ -252,6 +336,7 @@ def observe_named_edges(
             or curve["type"] not in ("line", "arc")
         ):
             raise _invalid(f"Missing native profile curve {pick.curve!r}.")
+        local = None
         if pick.kind == "vertex":
             previous = curves.get(bindings.get(pick.previous))
             if not previous or previous.get("construction"):
@@ -264,38 +349,7 @@ def observe_named_edges(
                 raise _invalid(f"No unique surviving sketch vertex {pick.name!r}.")
             point_id = next(iter(common))
             local = curve["start_at"] if curve["start"] == point_id else curve["end_at"]
-            if pick.axis_origin is not None and pick.axis_direction is not None:
-                point = _at(frame, local, 0)
-                axis = pick.axis_direction
-                delta = sub(point, pick.axis_origin)
-                station = dot(delta, axis)
-                center = add(pick.axis_origin, _scaled(axis, station))
-                radius = math.dist(center, point)
-                if radius <= _TOL:
-                    raise _invalid(f"Axis vertex {pick.name!r} has no circular edge.")
-                observed = ObservedPick(
-                    pick.name, point, point, center, radius, normal=axis
-                )
-            else:
-                observed = ObservedPick(
-                    pick.name,
-                    _at(frame, local, pick.lower),
-                    _at(frame, local, pick.upper),
-                )
-        else:
-            assert pick.extent is not None
-            center = None
-            radius = None
-            if curve["type"] == "arc":
-                center = _at(frame, curve["center_at"], pick.extent)
-                radius = float(curve["radius"])
-            observed = ObservedPick(
-                pick.name,
-                _at(frame, curve["start_at"], pick.extent),
-                _at(frame, curve["end_at"], pick.extent),
-                center,
-                radius,
-            )
+        observed = pick.observe(frame, curve, local)
         edge = _match(observed, edges, faces)
         exact = {face["name"] for face in faces if face.get("exact") is True}
         adjacency = adjacent_faces(edge["name"], exact)
@@ -373,7 +427,7 @@ def _material_contour(
     source: ShapeIR,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
-) -> tuple[ContourIR, ExtrudeIR | RevolveIR]:
+) -> tuple[ContourIR, ContourBoundary]:
     """Resolve the same bounded material history for all named selectors."""
     path = source.operations.source_path("profile")
     if not path or any(node.position != (0, 0, 0) for node in path):
@@ -399,7 +453,9 @@ def _material_contour(
             or not isinstance(sketch.entities[0], ContourIR)
         ):
             raise _unsupported()
-        return sketch.entities[0], geometry
+        return sketch.entities[0], CircularBoundary(
+            _axis_origin(geometry), geometry.axis.direction
+        )
     if (
         not isinstance(geometry, ExtrudeIR)
         or geometry.through_all
@@ -417,7 +473,7 @@ def _material_contour(
         or not isinstance(plan.sketch.entities[0], ContourIR)
     ):
         raise _unsupported()
-    return plan.sketch.entities[0], geometry
+    return plan.sketch.entities[0], LinearBoundary(*geometry.bounds())
 
 
 def _axis_origin(geometry: RevolveIR) -> XYZ:

@@ -8,7 +8,7 @@ from cbpf.backend.solidcraft.edges import (
     select_operation_edges,
     select_provenance_edges,
 )
-from cbpf.backend.solidcraft.named_edges import NamedPick, ObservedPick, profile_faces
+from cbpf.backend.solidcraft.named_edges import ObservedPick, ProfilePick, profile_faces
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.model import ModelIR
 
@@ -100,8 +100,8 @@ def test_operation_filter_requires_each_face_and_exact_lineage():
 
 
 def test_profile_face_from_two_exact_cap_observations():
-    a = NamedPick("inner", "profile", "inner", "", -10, 10, -10)
-    b = NamedPick("inner", "profile", "inner", "", -10, 10, 10)
+    a = ProfilePick("inner", "profile", "inner", "", -10)
+    b = ProfilePick("inner", "profile", "inner", "", 10)
     origin = (0, 0, 0)
     observed = {
         a: ObservedPick("inner", origin, origin, adjacency=frozenset({"side", "cap1"})),

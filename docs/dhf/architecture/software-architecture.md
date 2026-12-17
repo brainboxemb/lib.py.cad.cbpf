@@ -389,10 +389,71 @@ another global cache). It maps the already resolved source to the
 actual target ancestry instead of recognizing concrete Extrude or
 Revolve command families. Only qualified rigid transforms are applied
 to the observed source geometry. The adapter still owns geometric
-mapping, selection eligibility and command realization. The current
-NamedPick representation and single-sketch observation path remain
-bounded; Loft's multiple source roles are represented neutrally but
-its evaluated named boundaries are not implemented. Scale, feature
+mapping, selection eligibility and command realization. A named pick
+contains one exact contour element. The concrete pick maps that
+element into an expected physical edge; it does not store a mixture
+of optional extrusion and revolution parameters.
+
+```mermaid
+classDiagram
+class ContourBoundary {
+    vertex(name, curve, previous)
+    profile(name, sides)
+    supports_profile_faces
+}
+class LinearBoundary {
+    lower : float
+    upper : float
+}
+class CircularBoundary {
+    axis_origin : XYZ
+    axis_direction : XYZ
+}
+class NamedPick {
+    name : str
+    kind : str
+    curve : str
+    previous : str
+    observe(frame, curve, local)
+}
+class LinearVertexPick {
+    lower : float
+    upper : float
+}
+class CircularVertexPick {
+    axis_origin : XYZ
+    axis_direction : XYZ
+}
+class ProfilePick {
+    extent : float
+}
+class ObservedPick {
+    start : XYZ
+    end : XYZ
+    center
+    radius
+    edge_name
+    adjacency
+}
+ContourBoundary <|-- LinearBoundary
+ContourBoundary <|-- CircularBoundary
+NamedPick <|-- LinearVertexPick
+NamedPick <|-- CircularVertexPick
+NamedPick <|-- ProfilePick
+LinearBoundary ..> LinearVertexPick : creates
+LinearBoundary ..> ProfilePick : creates
+CircularBoundary ..> CircularVertexPick : creates
+NamedPick ..> ObservedPick : maps
+```
+
+The common observer resolves the exact source curve and shared vertex
+once, calls the pick's mapping, and validates the resulting edge and
+adjacent faces. Linear and circular mappings retain only the data
+their geometry requires. A full revolve has no extrusion caps, so
+CircularBoundary does not support profile-face selection. Sheet
+skins reuse ProfilePick. Loft's multiple source roles are represented
+neutrally but its evaluated named boundaries are not implemented.
+The single-sketch observation path remains bounded. Scale, feature
 mirror and other unmeasured topology mappings remain explicitly
 unsupported. Sheet and named-operation binding still have specific
 consumers; these must be reviewed before claiming full generic
