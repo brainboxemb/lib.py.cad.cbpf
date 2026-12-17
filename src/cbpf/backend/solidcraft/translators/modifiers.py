@@ -188,9 +188,7 @@ def plan_modifier(
                 for member in members
             ),
             face_pairs=tuple(
-                _face_pair(
-                    context, source, geometry.source, member.names, operations
-                )
+                _face_pair(context, source, geometry.source, member.names, operations)
                 if operations
                 else None
                 for member, (_, operations) in zip(members, named_members, strict=True)
@@ -239,9 +237,7 @@ def _operation_source(
     context: PlanContext, source: int, receiver: ShapeIR, name: str
 ) -> int:
     """Bind the exact authored operation, then check its physical lowering."""
-    matches = [
-        node for label, node in receiver.named_operations() if label == name
-    ]
+    matches = [node for label, node in receiver.named_operations() if label == name]
     if len(matches) != 1:
         raise _named_history_error("Expected one exact named operation on receiver.")
     origin = matches[0]
