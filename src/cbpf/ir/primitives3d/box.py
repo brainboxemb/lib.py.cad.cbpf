@@ -28,6 +28,10 @@ class BoxIR(PrimitiveGeometryIR):
                 self, name, positive_scalar_dimension(getattr(self, name), name)
             )
 
+    def allows_feature_name(self) -> bool:
+        """A Box creation retains its existing feature-name eligibility."""
+        return True
+
     def half_extents(self) -> ScalarXYZ:
         """Return exact authored box half dimensions."""
         return (

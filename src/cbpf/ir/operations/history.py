@@ -9,7 +9,6 @@ from enum import Enum
 from typing import TYPE_CHECKING
 
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry.keep import Keep
 
 if TYPE_CHECKING:
     from cbpf.ir.shape import ShapeIR
@@ -116,6 +115,30 @@ class OperationIR(ABC):
         """Creation has no earlier material receiver by default."""
         return None
 
+    def material_restriction(self) -> RestrictedMaterial | None:
+        """Declare a restriction introduced by this operation, if any."""
+        return None
+
+    def allows_feature_name(self) -> bool:
+        """Retain the existing neutral feature-name eligibility."""
+        lineage = self.lineage()
+        return lineage is not None and lineage.relation is Relation.CUT
+
+    def allows_feature_pattern(self) -> bool:
+        """Retain the existing neutral repeat eligibility, not engine support."""
+        lineage = self.lineage()
+        return lineage is not None and (
+            lineage.relation in (Relation.JOIN, Relation.CUT)
+            or (
+                lineage.continuity is Continuity.SAME
+                and lineage.relation in (Relation.PATTERN, Relation.MIRROR)
+            )
+        )
+
+    def provides_named_feature_faces(self) -> bool:
+        """Declare whether a named feature supplies authored face references."""
+        return False
+
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Return authored non-material inputs in semantic order."""
         return ()
@@ -149,34 +172,7 @@ def lineage_of(node: ShapeIR) -> Lineage | None:
 
 def restricted_origin(node: ShapeIR) -> tuple[RestrictedMaterial, ShapeIR] | None:
     """Find the exact restricted result along its permitted continuation."""
-    from cbpf.ir.shape import JointCutIR, ScaleIR, SplitIR, SplitSideIR
-
-    allowed = frozenset(RestrictedMaterial)
-    while allowed:
-        geometry = node.geometry
-        if isinstance(geometry, ScaleIR):
-            restriction = RestrictedMaterial.SCALED
-        elif isinstance(geometry, (SplitIR, SplitSideIR)):
-            restriction = (
-                RestrictedMaterial.COMPLETE_SPLIT
-                if geometry.keep is Keep.BOTH
-                else RestrictedMaterial.RETAINED_SPLIT
-            )
-        elif isinstance(geometry, JointCutIR):
-            restriction = RestrictedMaterial.JOINT
-        else:
-            lineage = lineage_of(node)
-            if lineage is None or lineage.continuity is Continuity.BOUNDARY:
-                return None
-            allowed = frozenset(
-                restriction
-                for restriction in allowed
-                if restriction.accepts(lineage.use)
-            )
-            node = lineage.receiver
-            continue
-        return (restriction, node) if restriction in allowed else None
-    return None
+    return node.operations.restricted_origin()
 
 
 def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
@@ -221,6 +217,26 @@ class OperationCollection:
                 return tuple(path)
         return ()
 
+    def restricted_origin(self) -> tuple[RestrictedMaterial, ShapeIR] | None:
+        """Apply continuation rules to the common receiver walk."""
+        allowed = frozenset(RestrictedMaterial)
+        for node, lineage in self._walk(
+            lambda link: link.continuity is Continuity.SAME
+        ):
+            restriction = node.geometry.material_restriction()
+            if restriction is not None:
+                return (restriction, node) if restriction in allowed else None
+            if lineage is None:
+                return None
+            allowed = frozenset(
+                restriction
+                for restriction in allowed
+                if restriction.accepts(lineage.use)
+            )
+            if not allowed:
+                return None
+        return None
+
     def _walk(
         self, follow: Callable[[Lineage], bool]
     ) -> Iterator[tuple[ShapeIR, Lineage | None]]:
@@ -244,12 +260,8 @@ def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:
 
 
 def material_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
-    """Use the operation contract, or the exact dependency of an output view."""
-    geometry = node.geometry
-    if isinstance(geometry, OperationIR):
-        return geometry.material_dependencies()
-    lineage = lineage_of(node)
-    return () if lineage is None else (lineage.receiver, *lineage.tools)
+    """Read dependencies from the exact operation or output-role object."""
+    return node.geometry.material_dependencies()
 
 
 def material_closure(node: ShapeIR) -> tuple[ShapeIR, ...]:
@@ -302,13 +314,7 @@ def is_applied_repeat(node: ShapeIR) -> bool:
 
 def is_pattern_source(node: ShapeIR) -> bool:
     """Identify eligible neutral applied sources, not CAD capability."""
-    from cbpf.ir.shape import EdgeModifierIR
-
-    return (
-        is_material_application(node)
-        or isinstance(node.geometry, EdgeModifierIR)
-        or is_applied_repeat(node)
-    )
+    return node.producer.allows_feature_pattern()
 
 
 def resolve_applied(
@@ -393,16 +399,8 @@ def resolve_operation_refs(
 
 
 def can_name(node: ShapeIR) -> bool:
-    """Allow explicit naming of a Box creation, cut or direct revolve join."""
-    from cbpf.ir.primitives3d.box import BoxIR
-    from cbpf.ir.shape import BooleanIR
-
-    geometry = node.geometry
-    return (
-        isinstance(geometry, BoxIR)
-        or can_suppress(node)
-        or (isinstance(geometry, BooleanIR) and geometry.is_direct_revolve_join())
-    )
+    """Ask the producing operation whether it permits an authored name."""
+    return node.producer.allows_feature_name()
 
 
 def can_suppress(node: ShapeIR) -> bool:

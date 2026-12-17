@@ -7,6 +7,7 @@ from cbpf.ir.operations.history import (
     Continuity,
     OperationIR,
     Relation,
+    RestrictedMaterial,
     at_history_offset,
     can_name,
     can_suppress,
@@ -19,6 +20,7 @@ from cbpf.ir.operations.history import (
     receiver_history,
     resolve_applied,
     resolve_operation_refs,
+    restricted_origin,
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR
@@ -657,3 +659,45 @@ def test_shape_accepts_a_new_operation_without_a_concrete_type_list():
         body.orientation_frame()
     with pytest.raises(ForgeError, match="Expected typed geometry"):
         ShapeIR(object())
+
+
+def test_operation_policies_dispatch_without_concrete_family_checks():
+    """Given: A new neutral producer declaring its own feature policies.
+    When: Query the common capability helpers.
+    Then: Dispatch to the original object without expanding type lists.
+    """
+
+    class IndependentProducer(OperationIR):
+        def to_dict(self):
+            return {"type": "independent_producer"}
+
+        def allows_feature_name(self):
+            return True
+
+        def allows_feature_pattern(self):
+            return True
+
+    body = ShapeIR(IndependentProducer(), feature_name="Custom")
+    assert can_name(body)
+    assert is_pattern_source(body)
+    assert not can_suppress(body)
+
+
+def test_restricted_origin_retains_exact_selected_partition_role():
+    """Given: A complete partition and an independently selected role.
+    When: Move the role and query its continuation restriction.
+    Then: Resolve the selected snapshot, not the complete producer.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    split = ShapeIR(SplitIR(base, Plane.YZ))
+    side = ShapeIR(SplitSideIR(split, Keep.POSITIVE))
+    moved = ShapeIR(BodyMoveIR(side, (2, 0, 0)))
+    complete = restricted_origin(split)
+    retained = restricted_origin(moved)
+    assert complete is not None
+    assert complete[0] is RestrictedMaterial.COMPLETE_SPLIT
+    assert complete[1] is split
+    assert retained is not None
+    assert retained[0] is RestrictedMaterial.RETAINED_SPLIT
+    assert retained[1] is side
+    assert material_dependencies(side)[0] is split

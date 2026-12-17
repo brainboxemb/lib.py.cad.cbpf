@@ -202,3 +202,23 @@ persistent topology naming capability. The remaining Luxury
 interrupted upper grip replay must be reproduced against the original
 coordinate-picked model before it can be classified as an independent
 capability boundary.
+
+## Second domain ownership review
+
+The maintainer requested a broader review after the first common
+operation implementation. S185 remains Draft independently of the
+previous full qualification result. The first follow-up moves
+material restriction, dependency, naming, pattern eligibility and
+named feature face decisions to their operation or output-role
+owners, reusing OperationCollection traversal. The public API and
+serialized model intent are unchanged. Existing eligibility is not
+expanded. A synthetic producer and exact retained split role provide
+additional source-level witnesses. Full candidate verification is
+required after the correction.
+
+Outstanding: origin/frame/placement ownership, legacy numeric pattern
+history, material-set consumption and ownership, backend planning
+versus neutral policy, and comparable Sketch/Component relationships.
+The architecture document records these as open review items rather
+than an accepted architecture. S186 remains an extension witness;
+no new public selector or engine feature is implied.

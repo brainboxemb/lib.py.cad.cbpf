@@ -182,6 +182,10 @@ class HoleThreadIR:
 class HoleIR(SourceOperationIR):
     """Ordered drilling operation on exactly one source body."""
 
+    def provides_named_feature_faces(self) -> bool:
+        """A named hole supplies its qualified generated face references."""
+        return True
+
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Expose the exact placement reference when one was authored."""
         if self.face is None:

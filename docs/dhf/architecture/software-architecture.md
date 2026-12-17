@@ -245,6 +245,10 @@ class OperationIR {
     operands() OperandCollection
     auxiliary_operands()
     material_dependencies()
+    material_restriction()
+    allows_feature_name()
+    allows_feature_pattern()
+    provides_named_feature_faces()
 }
 class PrimitiveGeometryIR
 class AuthoredOriginIR {
@@ -270,6 +274,7 @@ class OperationCollection {
     snapshots()
     ordered()
     source_path()
+    restricted_origin()
 }
 class OperandCollection {
     items : tuple
@@ -934,6 +939,35 @@ implementation. Do not add a class or another registry merely for a
 directory structure or to work around an unqualified case. Keep
 historical decisions in Changes and immutable accepted records.
 
+
+### 7.1 Remaining domain ownership review (S185)
+
+The first common operation model did not remove all concrete family
+decisions. A second review distinguished neutral operation policies,
+result-role semantics, and genuinely geometry-specific translation.
+
+The candidate now delegates material continuation restriction to the
+exact operation or selected output role. The OperationCollection
+uses the same receiver walk for restricted origin resolution; a
+selected partition retains its own result identity. Feature naming,
+feature-repeat eligibility and named feature face availability are
+queried from the producing operation. These policies retain existing
+eligibility; they do not prove CAD support for additional operations.
+
+| Responsibility | Owner | Remaining review |
+| --- | --- | --- |
+| Material restriction and dependency | Exact operation or output role; OperationCollection traversal | Review placement and result-shape guards against the same contract. |
+| Authored feature naming and repeat eligibility | OperationIR and applicable overrides | Legacy contiguous numeric pattern indices still encode concrete families. |
+| Named feature face availability | HoleIR and BooleanIR; ShapeIR retains exact names | Review continuity and observed topology independently. |
+| Origin, center, frame and orientation | ShapeIR, primitive and placement implementations | Still mixed; distinguish authored frame, analytic datum and observed CAD geometry before refactoring. |
+| Complete and selected material sets | SplitIR, SplitSideIR, JointCutIR and execution result keys | Audit identity, consumption, ownership and all multi-result paths. |
+| Backend planning | ShapeTranslator and operation-family translators | Separate necessary CAD command lowering from repeated neutral policy. |
+| Sketch and Component | Existing independent IR and owner paths | Inspect comparable operation and participant semantics; no shared inheritance assumed. |
+
+The full structural review is still open. Passing geometry tests and
+module dependency checks alone cannot close it. Do not equate fewer
+type checks with correct responsibility ownership: explicit geometry
+dispatch remains valid where the command or datum genuinely differs.
 
 ## 8. Source organization improvement program
 

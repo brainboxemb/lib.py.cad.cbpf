@@ -256,17 +256,7 @@ class ShapeIR:
             elif (
                 lineage is not None
                 and lineage.relation is Relation.CUT
-                and (
-                    isinstance(current.geometry, HoleIR)
-                    or (
-                        isinstance(current.geometry, BooleanIR)
-                        and isinstance(current.geometry.right.geometry, ExtrudeIR)
-                        and isinstance(current.geometry.right.geometry.source, SketchIR)
-                        and isinstance(
-                            current.geometry.right.geometry.source.plane, Face
-                        )
-                    )
-                )
+                and current.producer.provides_named_feature_faces()
                 and current.feature_name is not None
                 and not current.feature_suppressed
             ):
@@ -572,6 +562,20 @@ class ShapeIR:
 class BooleanIR(AuthoredOriginIR):
     """Composite geometry with an ordered target and tool Shape."""
 
+    def allows_feature_name(self) -> bool:
+        """Permit existing named cuts and direct revolve joins."""
+        return super().allows_feature_name() or self.is_direct_revolve_join()
+
+    def provides_named_feature_faces(self) -> bool:
+        """Recognize the qualified face-attached sketch cut."""
+        geometry = self.right.geometry
+        return (
+            self.operation == "cut"
+            and isinstance(geometry, ExtrudeIR)
+            and isinstance(geometry.source, SketchIR)
+            and isinstance(geometry.source.plane, Face)
+        )
+
     left: ShapeIR
     right: ShapeIR
     operation: Literal["join", "cut", "intersect"] = "join"
@@ -654,6 +658,10 @@ class BooleanIR(AuthoredOriginIR):
 class JointCutIR(OperationIR):
     """One material cut over ordered equal-status authored target results."""
 
+    def material_restriction(self) -> RestrictedMaterial:
+        """Declare the current joint-result continuation restriction."""
+        return RestrictedMaterial.JOINT
+
     def operands(self) -> OperandCollection:
         """Expose equal-status target roles and the separate cutting tool."""
         return OperandCollection(
@@ -698,6 +706,12 @@ class JointCutIR(OperationIR):
 @dataclass(frozen=True)
 class SplitIR(OperationIR):
     """Partition one exact authored material source by an oriented owner-local plane."""
+
+    def material_restriction(self) -> RestrictedMaterial:
+        """Distinguish a complete partition from one retained result."""
+        if self.keep is Keep.BOTH:
+            return RestrictedMaterial.COMPLETE_SPLIT
+        return RestrictedMaterial.RETAINED_SPLIT
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Expose the authored plane."""
@@ -749,6 +763,14 @@ class SplitIR(OperationIR):
 class SplitSideIR:
     """One oriented material role of an exact complete partition."""
 
+    def material_restriction(self) -> RestrictedMaterial:
+        """This role is a retained result, not the complete partition."""
+        return RestrictedMaterial.RETAINED_SPLIT
+
+    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+        """Retain the exact complete partition, not a copied stock."""
+        return (self.producer,)
+
     producer: ShapeIR
     keep: Keep
 
@@ -781,6 +803,10 @@ class SplitSideIR:
 @dataclass(frozen=True)
 class ScaleIR(AuthoredOriginIR):
     """Scale one material receiver about a fixed or associated point."""
+
+    def material_restriction(self) -> RestrictedMaterial:
+        """Declare the current scaled-result continuation restriction."""
+        return RestrictedMaterial.SCALED
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Expose the authored pivot."""
@@ -1893,6 +1919,10 @@ class AlignmentIR(OperationIR):
 @dataclass(frozen=True)
 class EdgeModifierIR(SourceOperationIR):
     """One native edge modification and its authored selection."""
+
+    def allows_feature_pattern(self) -> bool:
+        """An applied fillet or chamfer is an eligible repeat source."""
+        return True
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Expose the authored selection."""
