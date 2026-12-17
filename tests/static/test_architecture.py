@@ -485,6 +485,10 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch_pattern.py": {
+            "__future__",
+            "abc",
+            "cbpf.ir.primitives2d.circle",
+            "cbpf.ir.primitives2d.profile",
             "cbpf.ir.pattern_quantities",
             "math",
             "dataclasses",
@@ -506,6 +510,7 @@ def test_layer_dependencies() -> None:
         },
         "backend/solidcraft/pattern_alignment.py": {"cbpf.ir.pattern_quantities"},
         "backend/solidcraft/translators/sketch_pattern.py": {
+            "cbpf.shared.diagnostics",
             "cbpf.ir.pattern_quantities",
             "cbpf.backend.solidcraft.commands.pattern",
             "cbpf.backend.solidcraft.pattern_alignment",

@@ -982,6 +982,17 @@ class SketchIR {
     projections
     dimensions
 }
+class SketchOperationIR {
+    source : PatternSourceIR
+    validate_source()
+    allows_copy_as_source()
+    to_dict()
+}
+class PatternSourceIR {
+    index
+    pattern
+    resolve()
+}
 class RectangularPatternIR
 class CircularPatternIR
 class SketchMirrorIR
@@ -1002,9 +1013,11 @@ class OccurrencePatternIR {
 }
 class PlacementIR
 class JointIR
-SketchIR --> "0..*" RectangularPatternIR : ordered patterns
-SketchIR --> "0..*" CircularPatternIR : ordered patterns
-SketchIR --> "0..*" SketchMirrorIR : ordered patterns
+SketchIR --> "0..*" SketchOperationIR : exact ordered operations
+SketchOperationIR --> "1" PatternSourceIR : local source
+SketchOperationIR <|-- RectangularPatternIR
+SketchOperationIR <|-- CircularPatternIR
+SketchOperationIR <|-- SketchMirrorIR
 ShapeIR ..> OperationCollection : receiver history
 ComponentIR --> "0..*" ShapeIR : owned solid roots
 ComponentIR --> "0..*" ComponentIR : nested definitions
@@ -1020,7 +1033,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Sketch | Owner-local entity index; ordered entries of the SketchOperationIR type union; exact projection and dimension references | Inspect the concrete entity union and pattern validation in sketch.py; check neutral operand and operation views against actual 2D semantics. |
+| Sketch | Owner-local entity index; exact ordered SketchOperationIR instances; source address resolution and operation-specific source eligibility | Concrete entity union, profile and dimension/projection ownership remain under review. |
 | Shape | Exact immutable result snapshots, OperationIR producer and role-aware operands | Complete frame/placement, result-role and legacy numeric selector review. |
 | Component | Owner-local roots, completed definitions, linked occurrences and placement/joint intents | Inspect owner root type lists and occurrence/placement dependency traversal; preserve definition versus occurrence identity. |
 
@@ -1034,6 +1047,16 @@ The full structural review is still open. Passing geometry tests and
 module dependency checks alone cannot close it. Do not equate fewer
 type checks with correct responsibility ownership: explicit geometry
 dispatch remains valid where the command or datum genuinely differs.
+
+The sketch operation contract is separate from solid receiver history:
+a sketch operation refers to an owner-local entity or an earlier operation.
+SketchIR exposes the original operation tuple and resolves exact source
+identity; PatternSourceIR owns index resolution; each operation validates
+its resolved source. The rectangular operation retains the existing
+circle-only omitted-grid rule and refuses a subsequent copy of an
+omitted grid. The SolidCraft translator explicitly refuses a neutral
+subtype without a supported command mapping. The existing public API
+and serialized sketch pattern sequence are unchanged.
 
 ### 7.2 Frontend solid creation and operation ownership
 

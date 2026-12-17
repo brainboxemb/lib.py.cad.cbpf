@@ -281,3 +281,13 @@ inventory is still partial at method-level review.
 The preceding full Draft run 50115843669 at b6a9b811 passed: 2,600 unit, 508 source integration, 539 tooling, seven architecture and 972 primary CAD cases. The new creation/rollback tests pass at 36bea7f4 (2,604 unit, 508 integration, seven architecture and 539 tooling; formatting/types passed). Run 50119141817 failed lint for four assigned lambda expressions in the new test; this blocked backend and generated API evidence. Replace the assignments with the already imported functools.partial. No assertions are weakened. The intermediate run 50118531993 was superseded by the atomic commit correction. Local Git checkout was attempted but DNS/network access to github.com is unavailable in the working container; connector reads and CI are the actual evidence.
 
 The frontend source map now covers all 54 frontend source modules and declared classes. Method-level review is not complete. Next bounded R6.d correction: replace the SketchOperationIR union in ir/sketch_pattern.py by an abstract sketch-local copy operation contract with the existing source reference and to_dict. SketchIR must retain owner-local index chronology; operation-specific source eligibility belongs to the operation object. Rectangular suppression requires a circle seed and a suppressed grid cannot itself be copied; retain these exact restrictions and diagnostics, without implying engine support for other sources. Keep RectangularPatternIR, CircularPatternIR and SketchMirrorIR concrete, with unchanged dataclass fields and serialization. The SolidCraft translator must explicitly refuse an unrecognized operation rather than treat every remaining subtype as a mirror. Add a synthetic neutral operation witness and negative chronology/source tests. Do not mix independent planar Boolean expressions with sketch-local history or reopen the parked public solver program.
+
+The subsequent sketch correction implements the abstract SketchOperationIR,
+source address resolution, original ordered operation view and exact source
+lookup. The owner delegates source eligibility to the operation object.
+The adapter explicitly distinguishes a mirror from an unknown subtype.
+Four new cases exercise neutral extension, foreign identity, invalid local
+chronology and the existing omission restrictions. No CAD support for the
+synthetic operation is claimed. The IR declaration map covers all 52 IR
+modules at the pre-correction baseline. The frontend and IR maps now
+cover 106 product modules; all other source paths are still only inventoried.

@@ -289,3 +289,7 @@ Class/function extraction is a lexical top-level inventory, not semantic analysi
 ## Expanded frontend review
 
 The [frontend source map](s185-frontend-source-map.md) covers every frontend module at `36bea7f42c9538560623d5ae6084c74eaa23d3c9` (54 modules, 63 top-level classes, 129 functions). It records actual declarations, stated responsibilities and direct imports. This is complete at frontend declaration-inventory level, not complete method-level assessment. The remaining IR, backend, compilation and shared source need the same declaration mapping and semantic review. The previous 248-file list is the immutable baseline; the candidate has 250 product Python files after the operation package migration.
+
+## Expanded neutral IR review
+
+The [IR source map](s185-ir-source-map.md) covers every IR module at `9ab38308679b22fe7dd3f905c479422940eff812` (52 modules, 122 top-level classes, 172 functions). It records actual declarations and direct imports. Together with the frontend map, 106 of the 250 candidate product modules have a complete declaration inventory. Semantic closure remains open; remaining 144 modules and method-level decisions still require review. The sketch operation source correction changes the mapped IR revision; the map preserves its inspected baseline rather than silently presenting the old declaration as the new class.

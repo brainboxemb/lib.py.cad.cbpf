@@ -26,12 +26,7 @@ from cbpf.ir.primitives2d.slot import CurvedSlot2DIR, StraightSlot2DIR
 from cbpf.ir.primitives2d.text import Text2DIR
 from cbpf.ir.scalar import scale_scalar
 from cbpf.ir.sketch_dimensions import SketchDimensionsIR
-from cbpf.ir.sketch_pattern import (
-    CircularPatternIR,
-    RectangularPatternIR,
-    SketchMirrorIR,
-    SketchOperationIR,
-)
+from cbpf.ir.sketch_pattern import SketchOperationIR
 from cbpf.ir.sketch_reference import SketchProjectionIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ, Frame
@@ -167,38 +162,14 @@ class SketchIR:
                 "model_definition",
             )
         for index, pattern in enumerate(self.patterns):
-            if not isinstance(
-                pattern, (RectangularPatternIR, CircularPatternIR, SketchMirrorIR)
-            ):
+            if not isinstance(pattern, SketchOperationIR):
                 raise ForgeError(
                     "INVALID_SKETCH_PATTERN",
                     "Expected typed pattern.",
                     "model_definition",
                 )
-            limit = index if pattern.source.pattern else len(self.entities)
-            if pattern.source.index >= limit:
-                raise ForgeError(
-                    "INVALID_SKETCH_PATTERN",
-                    "Pattern source must precede operation.",
-                    "model_definition",
-                )
-            if isinstance(pattern, RectangularPatternIR) and pattern.suppress:
-                if pattern.source.pattern or not isinstance(
-                    self.entities[pattern.source.index], Circle2DIR
-                ):
-                    raise ForgeError(
-                        "INVALID_SKETCH_PATTERN",
-                        "Suppression currently requires one circle seed.",
-                        "model_definition",
-                    )
-            if pattern.source.pattern:
-                source = self.patterns[pattern.source.index]
-                if isinstance(source, RectangularPatternIR) and source.suppress:
-                    raise ForgeError(
-                        "INVALID_SKETCH_PATTERN",
-                        "Copying a suppressed grid is not yet supported.",
-                        "model_definition",
-                    )
+            source = pattern.source.resolve(self.entities, self.patterns, before=index)
+            pattern.validate_source(source)
 
         if (
             self.open_chain is not None
@@ -254,6 +225,26 @@ class SketchIR:
                     "model_definition",
                 )
             self.dimensions.validate(self)
+
+    @property
+    def operations(self) -> tuple[SketchOperationIR, ...]:
+        """Expose the exact ordered authored sketch operations."""
+        return self.patterns
+
+    def operation_source(
+        self, operation: SketchOperationIR
+    ) -> ProfileIR | SketchOperationIR:
+        """Resolve the source of one exact operation in this sketch."""
+        indices = [
+            index for index, item in enumerate(self.patterns) if item is operation
+        ]
+        if len(indices) != 1:
+            raise ForgeError(
+                "INVALID_SKETCH_PATTERN",
+                "Expected one exact operation in this Sketch.",
+                "model_definition",
+            )
+        return operation.source.resolve(self.entities, self.patterns, before=indices[0])
 
     def standard_basis(self) -> Frame:
         """Return the authored standard-plane basis in owner coordinates."""
