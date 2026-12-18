@@ -340,9 +340,9 @@ class SketchDimensionsIR:
         ):
             raise _invalid("Explicitly declare every initial source as a numeric seed.")
         if sketch.open_chain is not None:
-            _seed(sketch.open_chain)
+            _validate_seed_values(sketch.open_chain.solver_seed_values())
         for entity in sketch.entities:
-            _seed(entity)
+            _validate_seed_values(entity.solver_seed_values())
         if not isinstance(self.constraints, tuple) or not all(
             isinstance(c, SketchGeometricConstraintIR) for c in self.constraints
         ):
@@ -415,39 +415,8 @@ def _number(value: ScalarValue) -> float:
     return actual
 
 
-def _seed(source: object) -> None:
-    values: tuple[ScalarValue, ...]
-    if isinstance(source, Circle2DIR):
-        values = (*source.position, source.diameter)
-    elif isinstance(source, ContourIR):
-        if any(vertex.radius is not None for vertex in source.vertices):
-            raise _invalid("Generated corner fillets are not yet related seeds.")
-        values = (
-            *source.position,
-            *(value for vertex in source.vertices for value in vertex.point),
-            *(
-                value
-                for segment in source.segments
-                if isinstance(segment, ArcThroughSegmentIR)
-                for value in segment.through
-            ),
-        )
-    elif isinstance(source, OpenChainIR):
-        if not all(
-            isinstance(s, (LineSegmentIR, ArcThroughSegmentIR)) for s in source.segments
-        ):
-            raise _invalid("Related open chains require line or three-point arc seeds.")
-        values = (
-            *(value for point in source.points for value in point),
-            *(
-                value
-                for segment in source.segments
-                if isinstance(segment, ArcThroughSegmentIR)
-                for value in segment.through
-            ),
-        )
-    else:
-        raise _invalid("Unsupported related sketch seed.")
+def _validate_seed_values(values: tuple[ScalarValue, ...]) -> None:
+    """Require numeric seeds without discarding authored scalar expressions."""
     if any(type(value) not in (int, float) for value in values):
         raise _invalid("Symbolic geometry cannot be discarded as an initial seed.")
 

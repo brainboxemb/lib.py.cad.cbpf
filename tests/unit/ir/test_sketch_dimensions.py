@@ -16,6 +16,7 @@ from cbpf.ir.primitives2d.contour import (
     LineSegmentIR,
 )
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
@@ -30,6 +31,7 @@ from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
     SketchProjectionIR,
     SketchReferenceIR,
+    resolve_sketch_curve,
     resolve_sketch_reference,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -797,3 +799,59 @@ def test_independent_dimension_uses_generic_owner_conflict_validation():
         replace(
             sketch, dimensions=replace(relations, dimensions=(dimension, dimension))
         )
+
+
+def test_related_seed_values_retain_original_geometry_and_expressions():
+    """Given: Original circle, closed contour and open three-point arc geometry.
+    When: Inspect the coordinates each source contributes as solver seeds.
+    Then: Preserve the original expression and the authored coordinate order.
+    """
+    diameter = ParameterIR("diameter_mm", LiteralIR(10), "mm")
+    circle = Circle2DIR(diameter, (3, 4))
+    assert circle.solver_seed_values()[:2] == (3, 4)
+    assert circle.solver_seed_values()[2] is diameter
+    contour = _contour()
+    assert contour.solver_seed_values() == (0, 0, 10, 0, 0, 10, 7, 7)
+    arc = ArcThroughSegmentIR("arc", (7, 7))
+    chain = OpenChainIR(((10, 0), (0, 10)), (arc,))
+    assert chain.solver_seed_values() == (10, 0, 0, 10, 7, 7)
+    assert arc.solver_seed_values() is arc.through
+
+
+def test_unsupported_seed_uses_existing_closed_entity_default():
+    """Given: A closed profile outside the supported related-sketch seed scope.
+    When: Validate its seed values and attempt a related sketch.
+    Then: Refuse seed admission without adding solver behavior.
+    """
+    rectangle = Rectangle2DIR(10, 6)
+    with pytest.raises(ForgeError, match="Unsupported related sketch seed"):
+        rectangle.solver_seed_values()
+    relations = SketchDimensionsIR(
+        (0,),
+        (SketchReferenceIR("vertex", 0, 0),),
+        (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "length", 10),),
+    )
+    with pytest.raises(ForgeError, match="Unsupported related sketch seed") as caught:
+        SketchIR("Owner", Plane.XY, (rectangle,), dimensions=relations)
+    assert caught.value.code == "INVALID_SKETCH_DIMENSION"
+
+
+def test_projection_operands_retain_exact_source_curve_and_serialization():
+    """Given: A direct extrusion of an original straight contour member.
+    When: Inspect the projection operation and resolve its curve address.
+    Then: Retain the exact source, member identity and construction payload.
+    """
+    contour = _contour()
+    sketch = SketchIR("Source", Plane.XY, (contour,))
+    source = ShapeIR(ExtrudeIR(sketch, 5))
+    reference = SketchReferenceIR("curve", 0, 1)
+    projection = SketchProjectionIR(source, reference)
+    assert projection.operands().by_role("source")[0] is source
+    assert projection.operands().by_role("reference")[0] is reference
+    assert resolve_sketch_curve(projection.sketch, reference) is contour.segments[1]
+    assert projection.curve_kind() == "line"
+    assert projection.to_dict() == {
+        "source": source.to_dict(),
+        "reference": reference.to_dict(),
+        "construction": True,
+    }

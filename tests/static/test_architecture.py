@@ -1447,6 +1447,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch_reference.py": {
+            "cbpf.ir.operations.history",
             "cbpf.ir.shape",
             "cbpf.ir.extrude",
             "cbpf.shared.geometry.plane",

@@ -5,6 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
+from cbpf.ir.operations.history import (
+    AuthoredOperationIR,
+    OperandCollection,
+    OperandReference,
+)
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
@@ -56,7 +61,7 @@ class SketchReferenceIR:
 
 
 @dataclass(frozen=True)
-class SketchProjectionIR:
+class SketchProjectionIR(AuthoredOperationIR):
     """One exact original curve of an independently retained source extrusion."""
 
     source: ShapeIR
@@ -108,18 +113,27 @@ class SketchProjectionIR:
 
     def curve_kind(self) -> Literal["line", "circle"]:
         """Identify the supported original curve family without a geometry guess."""
-        entity = resolve_sketch_reference(self.sketch, self.reference)
-        if isinstance(entity, Circle2DIR):
+        sketch = self.sketch
+        curve = resolve_sketch_curve(sketch, self.reference)
+        if isinstance(curve, Circle2DIR):
             return "circle"
-        if (
-            isinstance(entity, ContourIR)
-            and self.reference.member is not None
-            and not any(vertex.radius is not None for vertex in entity.vertices)
-            and isinstance(entity.segments[self.reference.member], LineSegmentIR)
-        ):
-            return "line"
+        if isinstance(curve, LineSegmentIR):
+            entity = resolve_sketch_reference(sketch, self.reference)
+            if isinstance(entity, ContourIR) and not any(
+                vertex.radius is not None for vertex in entity.vertices
+            ):
+                return "line"
         raise _invalid(
             "Projection requires an original circle or straight contour member."
+        )
+
+    def operands(self) -> OperandCollection:
+        """Expose the original source shape and exact source-local curve address."""
+        return OperandCollection(
+            (
+                OperandReference("source", self.source),
+                OperandReference("reference", self.reference),
+            )
         )
 
     def to_dict(self) -> dict[str, object]:

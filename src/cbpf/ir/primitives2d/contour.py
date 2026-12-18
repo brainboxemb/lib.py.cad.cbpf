@@ -7,6 +7,7 @@ from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
     SketchEntityIR,
     invalid_contour,
+    invalid_solver_seed,
     numeric_point,
     validate_arc_points,
     validate_label,
@@ -53,6 +54,10 @@ class LineSegmentIR:
         """Validate the semantic segment name."""
         validate_label(self.name)
 
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """A straight segment has no additional authored seed coordinates."""
+        return ()
+
     def to_dict(self) -> dict[str, object]:
         """Serialize the authored segment."""
         return {"type": "line", "name": self.name}
@@ -69,6 +74,10 @@ class ArcThroughSegmentIR:
         """Validate authored identity and local through point."""
         validate_label(self.name)
         validate_position(self.through)
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Retain the exact authored intermediate point."""
+        return self.through
 
     def to_dict(self) -> dict[str, object]:
         """Serialize exact arc intent, not a polyline approximation."""
@@ -161,6 +170,22 @@ class ContourIR(SketchEntityIR):
     ) -> Self:
         """Reconstruct this entity with its existing validated constructor."""
         return replace(self, position=position)
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Expose original closed-path coordinates, excluding generated fillets."""
+        if any(vertex.radius is not None for vertex in self.vertices):
+            raise invalid_solver_seed(
+                "Generated corner fillets are not yet related seeds."
+            )
+        return (
+            *self.position,
+            *(value for vertex in self.vertices for value in vertex.point),
+            *(
+                value
+                for segment in self.segments
+                for value in segment.solver_seed_values()
+            ),
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Preserve authored topology, names and local placement."""

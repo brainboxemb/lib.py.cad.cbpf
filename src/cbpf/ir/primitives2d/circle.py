@@ -28,6 +28,10 @@ class Circle2DIR(SketchEntityIR):
         """Reconstruct this entity with its existing validated constructor."""
         return replace(self, position=position)
 
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Expose the exact original center coordinates and diameter."""
+        return (*self.position, self.diameter)
+
     def to_dict(self) -> dict[str, object]:
         """Serialize authored geometry."""
         return {

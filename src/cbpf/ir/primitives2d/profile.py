@@ -37,6 +37,10 @@ class SketchEntityIR(ProfileIR):
         """Reconstruct this concrete immutable entity at an absolute XY position."""
         ...
 
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Refuse entities outside the existing related-sketch seed scope."""
+        raise invalid_solver_seed("Unsupported related sketch seed.")
+
     def translated(self, x: float | ScalarIR, y: float | ScalarIR) -> Self:
         """Translate symbolically through the common immutable entity contract."""
         px, py = self.position
@@ -94,3 +98,8 @@ def validate_label(name: str) -> None:
 def invalid_contour(message: str) -> ForgeError:
     """Construct the common contour invariant diagnostic."""
     return ForgeError("INVALID_CONTOUR", message, "model_definition")
+
+
+def invalid_solver_seed(message: str) -> ForgeError:
+    """Report unsupported authored geometry for a related sketch seed."""
+    return ForgeError("INVALID_SKETCH_DIMENSION", message, "model_definition")

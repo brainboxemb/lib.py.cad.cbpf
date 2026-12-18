@@ -6,6 +6,7 @@ from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, LineSegmentIR
 from cbpf.ir.primitives2d.profile import (
     invalid_contour,
+    invalid_solver_seed,
     numeric_point,
     validate_arc_points,
     validate_label,
@@ -23,6 +24,12 @@ class TangentArcSegmentIR:
     def __post_init__(self) -> None:
         """Validate the semantic arc name."""
         validate_label(self.name)
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Refuse the existing tangent-arc seed limitation."""
+        raise invalid_solver_seed(
+            "Related open chains require line or three-point arc seeds."
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Retain tangent arc intent."""
@@ -68,6 +75,17 @@ class OpenChainIR:
                 raise invalid_contour(
                     "Tangent arc requires a preceding line and fixed endpoint."
                 )
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Expose the original open-path coordinates and segment seed values."""
+        return (
+            *(value for point in self.points for value in point),
+            *(
+                value
+                for segment in self.segments
+                for value in segment.solver_seed_values()
+            ),
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize ordered authored points and segments."""

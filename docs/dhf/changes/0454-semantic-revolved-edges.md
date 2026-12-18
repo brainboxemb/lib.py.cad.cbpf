@@ -714,3 +714,47 @@ passed; an unsorted import in assembly_placement.py blocked the full
 qualification and SolidCraft runtime evidence. The import order is now
 corrected without changing behavior or tests. This was an avoidable
 verification cycle; full exact-head qualification is still required.
+
+## R6 — related sketch seed ownership
+
+The remaining _seed function in sketch_dimensions.py classifies Circle,
+Contour and OpenChain, reads their fields, and repeats arc through-point
+extraction. The relationship owner should validate the numeric seed
+contract rather than reconstruct each geometry's authored coordinates.
+The existing closed entity contract is the appropriate extension point.
+OpenChain retains its distinct open-path contract.
+
+Move seed value enumeration and geometry-specific eligibility to the
+existing objects. The default closed entity refuses unsupported solver
+seeds; Circle, Contour and OpenChain retain the existing coordinate,
+corner-fillet and tangent-arc restrictions. Share the existing segment
+coordinate extraction between closed and open paths via the LineSegment
+and ArcThroughSegment objects. Keep rejection of symbolic seed values
+at the relationship owner. Do not treat these changes as new solver
+support or enable any new public constraint API.
+
+SketchProjectionIR exposes its original source and local reference as
+operands using the existing AuthoredOperationIR contract. Its supported
+curve check reuses exact curve-member resolution, while preserving the
+direct extrusion, standard plane and unrounded contour restrictions.
+Projection dependencies are not added to the sketch copy-operation
+chronology. SolidCraft binding and observed projection verification
+remain unchanged.
+
+Witnesses: compare the original seed value identities of circle and
+arc paths, reject unsupported or symbolic seeds, and verify exact
+projection source/curve identity and unchanged serialized intent.
+The existing solver and projection integration gates remain required.
+The section-feature revision 6b2ee71f passed complete run 50236002792:
+2,627 unit, 508 source integration, 539 tooling, 7 architecture,
+972 SolidCraft cases. The occurrence pose and dimension corrections
+at 33d4a865 now run in qualification 50239093652.
+
+The prepared source change implements the existing seed-value contract
+on Circle, Contour and OpenChain, and delegates segment contributions
+to the original segment objects. The numeric seed guard remains in
+SketchDimensionsIR. Projection operands and exact curve resolution
+are shared. Three added source tests cover seed identity, unsupported
+seed refusal and original projection identity/payload. This descendant
+requires its own full qualification. No new public modeling behavior
+or solver capability is introduced.

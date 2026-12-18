@@ -1377,6 +1377,25 @@ also implement the operand contract: Boolean2DIR retains both original
 profiles and ProfileMoveIR its source expression. The diagrams
 describe the candidate code, not a new public modeling API.
 
+### Related sketch seed and projection ownership
+
+Closed sketch entities expose their original solver seed values
+through the existing SketchEntityIR contract; the default refuses
+unsupported entities. Circle and Contour provide their original
+coordinates. OpenChain provides the corresponding open-path values.
+Straight and three-point arc segments supply only their own
+additional coordinates. The relationship owner checks that all
+contributed values are numeric, without evaluating away scalar
+dependencies. Generated corner fillets and tangent-arc seeds retain
+their existing refusal.
+
+SketchProjectionIR implements AuthoredOperationIR and exposes the
+original source shape and curve address as operands. It reuses exact
+curve-member resolution with dimensions and geometric constraints.
+The existing projection source and curve restrictions remain;
+projections do not enter the copy-operation chronology. SolidCraft
+still owns observed projection binding and verification.
+
 ### Driving dimension ownership
 
 ```mermaid
