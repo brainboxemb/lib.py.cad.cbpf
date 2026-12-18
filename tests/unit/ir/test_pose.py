@@ -107,11 +107,7 @@ def test_owner_poses_reject_foreign_occurrence_before_use(linked):
     """
     part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
     foreign = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
-    action = (
-        OccurrenceIR(foreign)
-        if linked
-        else PlacementIR(foreign, "at", (10, 0, 0))
-    )
+    action = OccurrenceIR(foreign) if linked else PlacementIR(foreign, "at", (10, 0, 0))
     message = (
         "Linked datum occurrence must retain its source."
         if linked

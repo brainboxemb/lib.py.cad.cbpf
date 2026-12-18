@@ -344,3 +344,11 @@ actual family command objects and one registry. Extrusion's existing
 complex profile and reference semantics remain a separate adapter
 path. This is a bounded implementation of the backend-planning
 finding, not closure of every concrete planner branch.
+
+The duplicate occurrence pose fold is replaced in a prepared revision
+by one transient OwnerPoses state and operation-owned pose effects.
+The backend retains its separate realization scheduling and refuses
+unsupported actions. Relative datum dispatch uses the common rigid
+datum operation contract. This addresses the specific duplicate
+fold, not all assembly constraint or native realization semantics.
+The source verification denominator remains open at method level.

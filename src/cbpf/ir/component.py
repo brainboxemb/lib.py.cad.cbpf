@@ -203,7 +203,8 @@ class OccurrenceIR(OccurrenceOperationIR):
         """Snapshot the earlier source pose or start a fresh identity instance."""
         if self.source not in poses:
             raise _invalid_datum("Linked datum occurrence must retain its source.")
-        poses.set_pose(self, poses.pose_of(self.source) if self.inherit_pose else Pose())
+        pose = poses.pose_of(self.source) if self.inherit_pose else Pose()
+        poses.set_pose(self, pose)
 
     def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
         """Bind the existing linked-copy payload to its exact source index."""

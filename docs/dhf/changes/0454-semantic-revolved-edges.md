@@ -655,3 +655,16 @@ The formatted associative datum revision 94d3657a passed complete
 run 50150199331 (2,625 unit, 508 source integration, 539 tooling,
 7 architecture, 972 CAD). The prepared section-feature revision
 6b2ee71f is now the Draft PR head and undergoing its own gate.
+
+The prepared owner-pose correction uses OwnerPoses in both relative
+placement and backend assembly scheduling, with the original
+OccurrenceIR and PlacementIR owning pose updates. State keeps exact
+object references alongside immutable pose values to prevent reuse of
+identity keys. Four new test cases cover copy-time snapshots,
+symbolic identity, equal-but-foreign objects and backend agreement.
+Existing nested assembly and joint tests remain unchanged. The
+prepared revision requires complete CI verification. No new public
+placement API is exposed.
+
+Local Git access was checked again and is blocked by DNS. Ruff and
+mypy are unavailable in the local environment.

@@ -56,7 +56,7 @@ class OwnerPoses:
 
     def __init__(self) -> None:
         """Start with no authored occurrences."""
-        self._poses: dict[int, Pose] = {}
+        self._poses: dict[int, tuple[ComponentIR | OccurrenceIR, Pose]] = {}
 
     @classmethod
     def from_objects(cls, objects: tuple[OwnerObject, ...]) -> Self:
@@ -81,8 +81,8 @@ class OwnerPoses:
 
     def pose_of(self, item: ComponentIR | OccurrenceIR) -> Pose:
         """Return the immutable pose at this point in the owner's chronology."""
-        return self._poses[id(item)]
+        return self._poses[id(item)][1]
 
     def set_pose(self, item: ComponentIR | OccurrenceIR, pose: Pose) -> None:
         """Record one occurrence's current immutable pose."""
-        self._poses[id(item)] = pose
+        self._poses[id(item)] = (item, pose)

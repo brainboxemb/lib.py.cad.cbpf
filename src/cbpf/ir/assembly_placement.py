@@ -94,9 +94,7 @@ def validate_relative_snapshot(
             raise _invalid("Relative datum snapshot has inconsistent rotation.")
 
 
-def _world_datum(
-    datum: OccurrenceDatum, poses: OwnerPoses
-) -> tuple[ScalarXYZ, Frame]:
+def _world_datum(datum: OccurrenceDatum, poses: OwnerPoses) -> tuple[ScalarXYZ, Frame]:
     pose = poses.pose_of(datum.path[0])
     for parent, child in zip(datum.path, datum.path[1:], strict=False):
         local = OwnerPoses.from_objects(definition_of(parent).objects)
