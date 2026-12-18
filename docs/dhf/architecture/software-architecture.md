@@ -1561,7 +1561,10 @@ owns the migration plan. Update the implementation and the architecture
 description together when a boundary changes. Derive each target directory
 map from actual dependencies, not from a hypothetical class hierarchy.
 Avoid generic mixins, duplicate registries, compatibility modules without
-a real consumer and directories without an identifiable owner.
+a real consumer and directories without an identifiable owner. The former
+backend execution, reference, session and two stub transport forwarding
+modules are removed. Their implementations reside in backend.core; the
+public backend contract and SolidCraft package exports remain unchanged.
 
 Preserve public authored API, serialized intent, diagnostics, test IDs, CAD
 command sequences and qualified geometry during a source relocation.

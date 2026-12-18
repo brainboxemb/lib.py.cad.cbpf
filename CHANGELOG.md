@@ -62,6 +62,12 @@ and API of the step in which they appear.
 
 ### Internal model and compatibility
 
+- **Removed:** The five internal backend forwarding modules for execution,
+  references, MCP sessions and the two stub transport paths. Direct internal
+  imports must use `cbpf.backend.core.execution`, `references`, `mcp_session`
+  and `stub_connector` within `cbpf.backend.core`. The public package exports
+  and model authoring behavior are unchanged.
+
 - **Changed:** Internal `SketchGeometricConstraintIR` uses `references`
   for its typed address tuple and the common `operands()` inspection
   method. Direct positional construction and serialized relationship

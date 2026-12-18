@@ -1418,3 +1418,10 @@ internal module paths must migrate; record this in CHANGELOG.
 The current full candidate must pass the complete source and CAD gate,
 including an active-source check for the retired module paths.
 Downstream compatibility remains part of the existing catalog gate.
+
+The prepared deletion removes all five forwarding files and migrates
+the known product facade and test consumers to backend.core. The
+static module boundary inventory is updated and a regression refuses
+retired paths and imports in the active trees. The public SolidCraft
+package export retains the same StubConnector class object. Exact-head
+qualification and downstream verification remain outstanding.

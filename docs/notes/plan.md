@@ -94,8 +94,10 @@ The next candidate replaces the separate sketch constraint operand
 field, shares dimension serialization and removes repeated named
 profile planning. Three additional operand cases and two extended
 mixed-selector cases require full exact-head qualification.
-Downstream catalog verification remains open. No compatibility
-layer or optional feature coverage.
+A further prepared descendant shares observed provenance validation
+and removes five internal backend forwarding modules. The existing
+public package exports remain intact. Downstream catalog verification
+remains open. No compatibility layer or optional feature coverage.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 

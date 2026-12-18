@@ -522,3 +522,13 @@ The collection-owned selectors, associated ScalePivot and primitive
 alias removal are therefore verified at that revision. The prepared
 constraint and named profile corrections require a separate full
 run. No permanent DEV acceptance or catalog build is claimed.
+
+## Observed edge and backend import ownership checkpoint
+
+The prepared descendant removes duplicated edge-index and adjacency
+validation from both provenance selectors and reuses a single iterator.
+Five internal backend forwarding modules are deleted after inspecting
+the source maps, current diff and known consumer search results. Tests
+and the retained SolidCraft package facade import the core definitions
+directly. The historical source map remains unchanged. Full source and
+CAD verification, plus downstream checks, remain required.
