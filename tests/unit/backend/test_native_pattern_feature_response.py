@@ -39,7 +39,9 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
             operation_refs=(0,),
         )
     else:
-        intent = BodyPatternIR(applied, "linear", (2,), (12,), (1, 0, 0), operation_refs=(0,))
+        intent = BodyPatternIR(
+            applied, "linear", (2,), (12,), (1, 0, 0), operation_refs=(0,)
+        )
     root = ShapeIR(intent)
 
     box = {

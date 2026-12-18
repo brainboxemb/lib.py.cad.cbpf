@@ -60,7 +60,7 @@ def _verify_repeat(operation, initial_count, native_case, native_session, native
     combined = ShapeIR(BooleanIR(stock, tool, operation), name="Stock")
     count = ParameterIR("repeat_count", LiteralIR(initial_count), "")
     pitch = ParameterIR("pitch_mm", LiteralIR(15), "mm")
-    selector = {"source_step": 0} if cut else {"operation_ref": 0}
+    selector = {"operation_refs": (0,)}
     row = ShapeIR(
         BodyPatternIR(combined, "linear", (count,), (pitch,), (0, 1, 0), **selector),
         name="Stock",

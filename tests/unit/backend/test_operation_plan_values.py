@@ -83,7 +83,7 @@ def test_planned_pattern_results_distinguish_intent(count):
     whole = ShapeIR(BodyPatternIR(base, "linear", (count,), (15,), (1, 0, 0)))
     cut = ShapeIR(BooleanIR(base, ShapeIR(CylinderIR(4, 20)), "cut"))
     applied = ShapeIR(
-        BodyPatternIR(cut, "linear", (count,), (15,), (1, 0, 0), source_step=0)
+        BodyPatternIR(cut, "linear", (count,), (15,), (1, 0, 0), operation_refs=(0,))
     )
     translator = shape.ShapeTranslator()
     whole_plan = translator.translate_shape(whole)

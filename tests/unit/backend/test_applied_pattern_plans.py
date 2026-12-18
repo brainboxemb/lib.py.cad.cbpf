@@ -417,7 +417,13 @@ def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     prior = ShapeIR(
         BodyPatternIR(
-            cut, "linear", (count,), (10,), (1, 0, 0), operation_refs=(0,), suppress=omit
+            cut,
+            "linear",
+            (count,),
+            (10,),
+            (1, 0, 0),
+            operation_refs=(0,),
+            suppress=omit,
         )
     )
     copies = ShapeIR(FeatureMirrorIR(prior, Plane.YZ, (0,)))

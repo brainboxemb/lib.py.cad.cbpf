@@ -41,7 +41,7 @@ def test_drafted_repeat_uses_exact_consuming_feature(operation):
     Then: Bind only the exact consuming Combine and repeat on the receiver.
     """
     applied = _applied(operation)
-    selector = {"source_step": 0} if operation == "cut" else {"operation_ref": 0}
+    selector = {"operation_refs": (0,)}
     row = ShapeIR(BodyPatternIR(applied, "linear", (3,), (15,), (0, 1, 0), **selector))
     root = row
     if operation == "cut":
@@ -83,10 +83,12 @@ def test_drafted_join_rejects_unqualified_repeat(fault):
     Then: Refuse before executing rather than silently copy geometry.
     """
     joined = _applied("join")
-    intent = BodyPatternIR(joined, "linear", (3,), (15,), (0, 1, 0), operation_ref=0)
+    intent = BodyPatternIR(
+        joined, "linear", (3,), (15,), (0, 1, 0), operation_refs=(0,)
+    )
     if fault == "earlier":
         intent = replace(
-            intent, source=ShapeIR(BodyMoveIR(joined, (0, 1, 0))), operation_ref=1
+            intent, source=ShapeIR(BodyMoveIR(joined, (0, 1, 0))), operation_refs=(1,)
         )
     elif fault == "rectangular":
         intent = replace(
@@ -119,7 +121,7 @@ def test_drafted_cut_mirror_requires_exact_own_row(fault):
     Then: Reject that source rather than widen the general Combine permission.
     """
     cut = _applied("cut")
-    row = BodyPatternIR(cut, "linear", (3,), (15,), (0, 1, 0), source_step=0)
+    row = BodyPatternIR(cut, "linear", (3,), (15,), (0, 1, 0), operation_refs=(0,))
     if fault == "cut-only":
         mirror = FeatureMirrorIR(cut, Plane.YZ, (0,))
     elif fault == "other-plane":

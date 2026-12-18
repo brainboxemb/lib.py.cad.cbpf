@@ -60,7 +60,6 @@ def test_joint_cut_has_no_privileged_receiver():
     model = ModelIR((root,))
     assert lineage_of(root) is None
     assert tuple(receiver_history(root)) == ()
-    assert root.cut_history() == root.pattern_history() == ()
     dependencies = material_dependencies(root)
     assert all(
         item is expected

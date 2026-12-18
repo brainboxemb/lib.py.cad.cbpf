@@ -137,7 +137,7 @@ def test_recursive_mirror_binds_observed_repeat_name(prior, fault):
     cutter = ShapeIR(CylinderIR(5, 20), position=(-10, -5, 0))
     cut = ShapeIR(BooleanIR(base, cutter, "cut"))
     previous = ShapeIR(
-        BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), source_step=0)
+        BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
         if prior == "pattern"
         else FeatureMirrorIR(cut, Plane.YZ, (0,))
     )
