@@ -13,10 +13,10 @@ from cbpf.ir import (
     TorusIR,
 )
 from cbpf.ir.operations.origin import AuthoredOriginIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.profile import ProfileIR
 from cbpf.ir.primitives2d.slot import StraightSlot2DIR
-from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import PrimitiveGeometryIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.sketch import Circle2DIR as LegacyCircle2DIR
