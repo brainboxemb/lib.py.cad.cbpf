@@ -80,32 +80,22 @@ The following table is the active finding-level progress record.
 | R5 — Residual planner/reference duplication | Closed — S180 | Shared `_requires_ordered_literal_move`, `_move_partition`, `_rigid_datum_operation` and `has_applied_feature_targets`. Sixteen new unit cases include both Move authoring paths, exact retained side, rigid datum coordinates and applied span target/tool checks. Permanent 49745636036. | Exact source eligibility, unsupported symbolic datum angles and separately validated consuming exceptions retained. No generalized topology or dispatcher rewrite. |
 | R6 — Common solid producer and source identity (missed in original audit) | Candidate — S185 / #1128; wider ownership review open | Change 0454 removes the concrete ShapeIR operation union, introduces the shared OperationIR/OperationCollection and replaces separate frontend, named-edge, named-operation and sheet origin walks with exact authored identity. Focused 50024361610 passed 2,595 unit, 508 source, seven architecture and five CAD cases. | Full exact-head acceptance and archive open. Loft ordered operands are represented, but multi-section physical mapping, partial/interrupted rings, unrestricted body-copy/mirror/scale binding and unqualified generated topology remain distinct capabilities. Luxury upper grip saved replay requires its own evidence; do not claim closure from lower rings. |
 
+The [current Change 0454](../dhf/changes/0454-semantic-revolved-edges.md)
+separates the architecture decision, known impact, remaining review
+and acceptance from the preserved chronological development record.
 The [S185 source ownership inventory](planning/s185-source-ownership-inventory.md)
-records the exact baseline module list, actual inspected declarations
-and the additional ownership gaps under R6. The original functional
-evidence and subsequent full Draft runs do not close R6. The latest
-fully verified candidate is 965f45de, run 50289581440 (2,685 unit,
-508 source integration, 539 tooling, nine architecture and 972
-SolidCraft cases). It verifies the five backend forwarding-module
-deletions, common observed edge-pair validation and preceding
-relationship and placement corrections. The failed intermediate
-migration remains recorded in Change 0454. Downstream catalog
-verification and final R6 acceptance remain open.
-The [SolidCraft 0.61.0–0.67.1 focused source review](research/solidcraft-0671-s185-delta.md)
-records the latest stable command declaration changes, upgrade risks,
-and the existing S186 functional package dependencies. The engine
-pin remains 0.61.0. The repeated restricted-history queries in absolute
-Shape placement and occurrence datum validation are removed. MitCAD
-remains at its experimental initial scope; the three redundant
-feature-specific refusals have been removed from its adapter. The
-material Move correction uses the existing general ordered operation
-path for retained results and shares admission at the owner boundary.
-Run 50326464148 at 44fa1bca passed 2,692 unit, 508 source integration,
-539 tooling and nine architecture tests and type checking; formatting
-failed and blocked CAD execution. The formatting-only correction
-requires exact-head qualification. The source declaration inventory
-is complete; method-level responsibility review and full R6
-acceptance remain open.
+records the source baseline and method-level evidence. Complete the
+remaining impact analysis before additional product corrections;
+the declaration inventory is not proof of method-level closure.
+
+The latest fully verified software is `c82c0464`, Draft run
+50328604425 (2,692 unit, 508 source integration, 539 tooling, nine
+architecture and 972 SolidCraft cases, plus API evidence). This
+includes the frozen MitCAD scope, common Move construction and
+removal of both section-plan inspection aliases. R6 and downstream
+catalog verification remain open. No permanent S185 acceptance
+is claimed. The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
+identifies future simplification opportunities; S185 retains 0.61.0.
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the
