@@ -949,10 +949,9 @@ class BodyMoveIR(RigidDatumOperationIR):
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
         _require_move_source(self.source)
-        if (
-            not any(isinstance(value, ScalarIR) for value in self.offset)
-            and not _requires_ordered_literal_move(self.source)
-        ):
+        if not any(
+            isinstance(value, ScalarIR) for value in self.offset
+        ) and not _requires_ordered_literal_move(self.source):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )

@@ -550,3 +550,27 @@ cleanup is verified at this revision. Absolute placement and occurrence
 datum admission still call the same restricted receiver walk twice;
 the next correction removes the separate Scale helper and redundant
 concrete partition checks, without changing output role identity.
+
+
+## Material Move and owner admission checkpoint
+
+The restricted-history migration and frozen MitCAD scope are included
+in the current candidate. The earlier run 50325606596 was superseded
+and cancelled by the next source commit. The material Move correction
+at 44fa1bca removes 11 net production lines across ShapeIR, frontend
+Shape and component material ownership. Retained and selected roles
+reuse ordinary ordered Move construction; the role-specific owner
+diagnostic is preserved without a duplicate admission condition.
+Eight test cases cover both roles and both directions with literal
+and symbolic displacement, exact receiver and zero-offset identity.
+
+Draft run 50326464148 passed 2,692 unit, 508 source integration,
+539 tooling and nine architecture tests, lint and type checking.
+Ruff formatting failed in one file, blocking CAD execution and
+observed API evidence. Apply the reported formatting diff and
+qualify the new exact head. Do not claim permanent acceptance.
+
+S184 predecessor verification: permanent run 50003789148 has
+successful qualification and archive jobs. The snapshot/step0184
+tag at eda3921b and accepted DEV f902da01 have identical tree
+56fe6aa066b4c8b5875ab83978f632f37d057a76.

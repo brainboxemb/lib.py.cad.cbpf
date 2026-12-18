@@ -94,10 +94,18 @@ verification and final R6 acceptance remain open.
 The [SolidCraft 0.61.0–0.67.1 focused source review](research/solidcraft-0671-s185-delta.md)
 records the latest stable command declaration changes, upgrade risks,
 and the existing S186 functional package dependencies. The engine
-pin remains 0.61.0. Next, remove the repeated restricted-history
-queries in absolute Shape placement and occurrence datum validation.
-The source declaration inventory is complete; method-level
-responsibility review and full R6 acceptance remain open.
+pin remains 0.61.0. The repeated restricted-history queries in absolute
+Shape placement and occurrence datum validation are removed. MitCAD
+remains at its experimental initial scope; the three redundant
+feature-specific refusals have been removed from its adapter. The
+material Move correction uses the existing general ordered operation
+path for retained results and shares admission at the owner boundary.
+Run 50326464148 at 44fa1bca passed 2,692 unit, 508 source integration,
+539 tooling and nine architecture tests and type checking; formatting
+failed and blocked CAD execution. The formatting-only correction
+requires exact-head qualification. The source declaration inventory
+is complete; method-level responsibility review and full R6
+acceptance remain open.
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the

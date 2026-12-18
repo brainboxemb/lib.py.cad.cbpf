@@ -1558,3 +1558,13 @@ exact original receiver and refusal of the complete partition.
 Preserve existing frontend atomic ownership, backend binding and
 saved model tests. This is removal of duplicate admission and
 construction paths, not support for new material continuations.
+
+The implemented correction removes 11 net production lines and
+extends the existing neutral retained-side Move test from two to
+eight cases. Draft 50326464148 at 44fa1bca passed lint, types, nine
+architecture, 2,692 unit, 508 source integration and 539 tooling
+tests. The single Ruff formatting mismatch blocked CAD execution
+and observed API evidence; apply the exact reported format change
+and requalify. Earlier MitCAD run 50325606596 was cancelled when
+this candidate superseded it. S184 predecessor archive and permanent
+qualification are verified; S185 remains Draft.
