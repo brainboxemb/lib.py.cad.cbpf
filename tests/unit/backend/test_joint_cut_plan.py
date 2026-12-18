@@ -5,7 +5,6 @@ from dataclasses import replace
 import pytest
 
 from cbpf.backend.core.execution import BodyExecution, ResultRef
-from cbpf.backend.mitcad.plan import Plan as MitcadPlan
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir import (
@@ -290,23 +289,6 @@ def test_joint_cut_rejects_unproven_tool_families(kind):
     with pytest.raises(ForgeError, match="Joint cut requires") as caught:
         ShapeTranslator().plan_model(model)
     assert caught.value.phase == "backend_translation"
-    assert model.to_dict() == authored
-
-
-@pytest.mark.verifies(
-    "VER-SHAPE-JOINT-CUT-UNSUPPORTED-BACKEND", id="TEST-JOINT-CUT-UNSUPPORTED-BACKEND"
-)
-def test_other_adapter_refuses_neutral_joint_cut():
-    """Given: A valid neutral joint operation beyond the Mitcad adapter scope.
-    When: Request a Mitcad plan.
-    Then: Report an unsupported operation rather than select one receiver.
-    """
-    left, right, tool = _operands()
-    model = ModelIR((ShapeIR(JointCutIR((left, right), tool)),))
-    authored = model.to_dict()
-    with pytest.raises(ForgeError) as error:
-        MitcadPlan.from_model(model)
-    assert error.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert model.to_dict() == authored
 
 

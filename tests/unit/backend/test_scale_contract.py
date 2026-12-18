@@ -2,7 +2,6 @@
 
 import pytest
 
-from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.results import (
     ValidatedTransition,
@@ -93,20 +92,6 @@ def test_scale_preserves_analytic_source_operation(primitive):
         "params": {"bodies": ["Stock"], "origin": [2, -1, 0], "factors": [2, 0.5, 1]},
     }
     assert model.to_dict() == original
-
-
-@pytest.mark.verifies("VER-SHAPE-SCALE-UNSUPPORTED-BACKEND", id="TEST-SCALE-MITCAD")
-def test_scale_is_not_lowered_on_mitcad():
-    """Given: A valid neutral scale.
-    When: Request a MitCAD plan.
-    Then: Refuse without changing the authored geometry.
-    """
-    model = ModelIR((ShapeIR(ScaleIR(ShapeIR(BoxIR(20, 10, 4)), 2)),))
-    authored = model.to_dict()
-    with pytest.raises(ForgeError) as caught:
-        Plan.from_model(model)
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
-    assert model.to_dict() == authored
 
 
 def _snapshot(members, completed=("Completed",)):

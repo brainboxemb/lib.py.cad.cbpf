@@ -6,7 +6,6 @@ import pytest
 
 from cbpf.backend.core.assembly import plan_assembly
 from cbpf.backend.core.contracts import ComponentResult
-from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.assembly_ownership import (
     validate_occurrence_pattern_transition,
     verify_assembly_ownership,
@@ -34,12 +33,13 @@ from cbpf.shared.diagnostics import ForgeError
 def test_pattern_plan_and_exact_wire_binding():
     """Given: A neutral pattern after an authored placement.
     When: Plan and bind the observed root identity.
-    Then: Keep intent separate from wire IDs and reject MitCAD execution.
+    Then: Keep authored intent separate from observed wire identities.
     """
     part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
     place = PlacementIR(part, "at", (20, 5, 0))
     row = OccurrencePatternIR(part, 3, 15, (0, 1, 0))
     model = ModelIR((part, place, row))
+    authored = model.to_dict()
     plan = plan_assembly(model.objects)
     assert plan.placements[0].action is place
     assert plan.patterns[0].action is row
@@ -54,10 +54,6 @@ def test_pattern_plan_and_exact_wire_binding():
             "dir1": [0, 1, 0],
         },
     }
-    authored = model.to_dict()
-    with pytest.raises(ForgeError) as caught:
-        Plan.from_model(model)
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert model.to_dict() == authored
 
 

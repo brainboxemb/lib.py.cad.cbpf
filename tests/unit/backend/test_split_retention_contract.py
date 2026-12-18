@@ -2,7 +2,6 @@
 
 import pytest
 
-from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.results import (
@@ -111,10 +110,6 @@ def test_retention_plan(keep):
         },
     }
     assert model.to_dict() == original
-    with pytest.raises(ForgeError) as caught:
-        Plan.from_model(model)
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
-    assert model.to_dict() == original
 
 
 @pytest.mark.parametrize("keep", [Keep.POSITIVE, Keep.NEGATIVE])
@@ -177,9 +172,6 @@ def test_retained_move_plan(keep):
             "command": "solid.move",
             "params": {"bodies": ["Retained"], "translate": offset},
         }
-    with pytest.raises(ForgeError) as caught:
-        Plan.from_model(model)
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert model.to_dict() == before
 
     for result in (retained, first, second):

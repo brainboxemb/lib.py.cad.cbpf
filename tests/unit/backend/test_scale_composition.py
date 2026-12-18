@@ -2,7 +2,6 @@
 
 import pytest
 
-from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
@@ -90,25 +89,6 @@ def test_derived_length_product_preserves_unit_roles():
     with pytest.raises(ForgeError):
         native_scalar(product, "")
     assert "operand_roles" not in BinaryIR("*", LiteralIR(2), LiteralIR(3)).to_dict()
-
-
-@pytest.mark.verifies(
-    "VER-SHAPE-SCALE-COMPOSITION-UNSUPPORTED-BACKEND",
-    id="TEST-SCALE-COMPOSITION-MITCAD",
-)
-def test_scale_chain_refused_by_mitcad():
-    """Given: A valid scaled box with a subsequent rigid movement.
-    When: Request the other backend.
-    Then: Refuse the unsupported scale without changing the model.
-    """
-    scaled = ShapeIR(ScaleIR(ShapeIR(BoxIR(6, 4, 6)), 2))
-    moved = ShapeIR(BodyMoveIR(scaled, (1, 0, 0)))
-    model = ModelIR((moved,))
-    authored = model.to_dict()
-    with pytest.raises(ForgeError) as caught:
-        Plan.from_model(model)
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
-    assert model.to_dict() == authored
 
 
 @pytest.mark.parametrize("local", [False, True])

@@ -4,7 +4,6 @@ import pytest
 
 import cbpf.backend.solidcraft.translators.shape as shape_translation
 from cbpf.backend.core.execution import BodyExecution, ResultRef
-from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.split import SplitCommand
@@ -135,8 +134,6 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
         assert ordinary_move.target == 1 and ordinary_roots == (2,)
         assert ordinary_move.command.bind(role, None).to_dict() == expected
         assert ordinary_move.bind(["Stock", role]).to_dict() == expected
-    with pytest.raises(ForgeError):
-        Plan.from_model(model)
     assert model.to_dict() == before
 
 

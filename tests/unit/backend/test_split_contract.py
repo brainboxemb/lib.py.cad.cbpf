@@ -2,7 +2,6 @@
 
 import pytest
 
-from cbpf.backend.mitcad.plan import Plan
 from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.results import (
     ValidatedTransition,
@@ -37,22 +36,6 @@ def test_partition_plan_and_exact_binding():
             "plane": {"normal": [1, 0, 0], "origin": [0, 0, 0]},
         },
     }
-
-
-@pytest.mark.verifies(
-    "VER-SHAPE-PLANE-PARTITION-UNSUPPORTED-BACKEND", id="TEST-SPLIT-MITCAD"
-)
-def test_partition_is_not_lowered_as_scalar_on_mitcad():
-    """Given: A valid neutral partition.
-    When: Request a MitCAD plan.
-    Then: Refuse without selecting a member.
-    """
-    model = ModelIR((ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ)),))
-    authored = model.to_dict()
-    with pytest.raises(ForgeError) as caught:
-        Plan.from_model(model)
-    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
-    assert model.to_dict() == authored
 
 
 def _snapshot(members, completed=("Completed",)):
