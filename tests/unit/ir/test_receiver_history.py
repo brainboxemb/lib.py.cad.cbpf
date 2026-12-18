@@ -7,6 +7,7 @@ from cbpf.ir.operations.history import (
     Continuity,
     LegacyPatternRole,
     Lineage,
+    MaterialUse,
     OperationIR,
     Relation,
     RestrictedMaterial,
@@ -25,6 +26,7 @@ from cbpf.ir.operations.history import (
     restricted_origin,
 )
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.primitives3d.plastic import BossIR, PlasticIR
@@ -878,3 +880,59 @@ def test_operation_name_uses_the_declared_exact_receiver():
         ShapeIR(named, operation_name="First")
     with pytest.raises(ForgeError, match="exact nonempty modifier operation name"):
         ShapeIR(base.geometry, operation_name="Invalid")
+
+
+def test_restricted_result_metadata_uses_exact_receiver_and_role():
+    """Validate metadata for scaled and partitioned material results.
+
+    Given: Named scaled results, their transforms and independent Split roles.
+    When: Construct the same result with its allowed name or extra metadata.
+    Then: Preserve the scaled receiver's name and the unnamed partition
+          roles; reject each extra field with the original diagnostic.
+    """
+
+    class OtherMove(OperationIR):
+        def __init__(self, source):
+            self.source = source
+
+        def to_dict(self):
+            return {"type": "other_move"}
+
+        def lineage(self):
+            return Lineage(
+                self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE
+            )
+
+    base = ShapeIR(BoxIR(20, 20, 6), name="Stock")
+    scaled = ShapeIR(ScaleIR(base, 2), name="Stock")
+    complete = ShapeIR(SplitIR(base, Plane.YZ))
+    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
+    cases = (
+        (scaled, "Stock", "INVALID_SCALE"),
+        (scaled.translated(3, 0, 0), "Stock", "INVALID_SCALE"),
+        (scaled.rotated(0, 0, 30), "Stock", "INVALID_SCALE"),
+        (ShapeIR(OtherMove(scaled), name="Stock"), "Stock", "INVALID_SCALE"),
+        (complete, None, "INVALID_SPLIT"),
+        (retained, None, "INVALID_SPLIT"),
+        (side, None, "INVALID_SPLIT"),
+        (side.translated(3, 0, 0), None, "INVALID_SPLIT"),
+    )
+    for owner, name, code in cases:
+        assert owner.name == name
+        assert ShapeIR(owner.geometry, name=name).geometry is owner.geometry
+        with pytest.raises(ForgeError) as renamed:
+            ShapeIR(owner.geometry, name="Other")
+        assert renamed.value.code == code
+        for fields in (
+            {"feature_name": "Feature"},
+            {"operation_name": "Operation"},
+            {"material": MaterialIR("PETG", 1.27)},
+            {"appearance": "#AABBCC"},
+            {"feature_suppressed": True},
+            {"position": (1, 0, 0)},
+        ):
+            with pytest.raises(ForgeError) as extra:
+                ShapeIR(owner.geometry, name=name, **fields)
+            assert extra.value.code == code
+            assert extra.value.phase == "model_definition"

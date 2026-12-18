@@ -160,34 +160,7 @@ class ShapeIR:
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
-        restriction = restricted_material(self)
-        if restriction in (
-            RestrictedMaterial.RETAINED_SPLIT,
-            RestrictedMaterial.COMPLETE_SPLIT,
-        ) and (
-            self.name is not None
-            or self.feature_name is not None
-            or self.operation_name is not None
-            or self.material is not None
-            or self.appearance is not None
-            or self.feature_suppressed
-            or self.position != (0, 0, 0)
-        ):
-            raise _split_result_reference()
-        if (
-            isinstance(self.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR))
-            and restriction is RestrictedMaterial.SCALED
-            and (
-                self.name != self.geometry.source.name
-                or self.feature_name is not None
-                or self.operation_name is not None
-                or self.material is not None
-                or self.appearance is not None
-                or self.feature_suppressed
-                or self.position != (0, 0, 0)
-            )
-        ):
-            raise _scale_result_reference()
+        self._validate_restricted_metadata()
         object.__setattr__(self, "name", body_label(self.name))
         if self.material is not None and not isinstance(self.material, MaterialIR):
             raise ForgeError(
@@ -247,6 +220,35 @@ class ShapeIR:
             "position",
             (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
         )
+
+    def _validate_restricted_metadata(self) -> None:
+        """Keep material result metadata consistent with its declared history."""
+        restriction = restricted_material(self)
+        if restriction is RestrictedMaterial.SCALED:
+            lineage = self.producer.lineage()
+            if lineage is None:
+                raise _scale_result_reference()
+            name_invalid = self.name != lineage.receiver.name
+        elif restriction in (
+            RestrictedMaterial.RETAINED_SPLIT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+        ):
+            name_invalid = self.name is not None
+        else:
+            return
+
+        if (
+            name_invalid
+            or self.feature_name is not None
+            or self.operation_name is not None
+            or self.material is not None
+            or self.appearance is not None
+            or self.feature_suppressed
+            or self.position != (0, 0, 0)
+        ):
+            if restriction is RestrictedMaterial.SCALED:
+                raise _scale_result_reference()
+            raise _split_result_reference()
 
     def _require_referenceable(self) -> None:
         """Require one material result eligible for an authored reference."""

@@ -413,3 +413,13 @@ validates name spelling and receiver-history uniqueness. The two
 new neutral tests retain existing material and naming restrictions.
 This prepared correction does not change observed face resolution or
 the direct versus inherited analytic frame restrictions.
+
+## Restricted result metadata checkpoint
+
+ShapeIR uses one result metadata validation for scaled and partitioned
+material, selected by RestrictedMaterial. The existing lineage supplies
+the exact name-preserving scaled receiver; the complete and retained
+partition roles require no name. The previous repeated field checks
+and concrete Scale/Move/Rotate test are removed. A new source test
+checks all metadata exclusions and the original diagnostic for each
+result. This is a prepared descendant and requires full qualification.

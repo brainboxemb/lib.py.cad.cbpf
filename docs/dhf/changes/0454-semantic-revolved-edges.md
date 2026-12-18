@@ -929,3 +929,12 @@ the correct diagnostic and confirm an otherwise unknown
 same-receiver transformation declaring the existing MOVE
 relationship receives the same restriction. Preserve the existing
 frontend and adapter boundaries and serialized intent.
+
+The prepared implementation removes the repeated result metadata
+field exclusions and the concrete Scale/Move/Rotate family test.
+The single ShapeIR validation uses the declared material restriction
+and the exact receiver in Lineage. One additional regression checks
+all six excluded fields, names, complete and retained Split results,
+transforms, and a synthetic same-receiver Move. Existing name
+normalization, serialized fields and diagnostics are unchanged.
+The new code is not qualified yet.
