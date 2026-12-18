@@ -251,12 +251,8 @@ class ShapeIR:
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
-        partition = _move_partition(self)
+        _require_move_source(self)
         offset = scalar_coordinates(x, y, z)
-        if partition is not None:
-            if offset == (0, 0, 0):
-                return self
-            return ShapeIR(BodyMoveIR(self, offset))
         if any(isinstance(value, ScalarIR) for value in offset) or (
             _requires_ordered_literal_move(self)
         ):
@@ -952,10 +948,9 @@ class BodyMoveIR(RigidDatumOperationIR):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
-        partition = _move_partition(self.source)
+        _require_move_source(self.source)
         if (
-            partition is None
-            and not any(isinstance(value, ScalarIR) for value in self.offset)
+            not any(isinstance(value, ScalarIR) for value in self.offset)
             and not _requires_ordered_literal_move(self.source)
         ):
             raise ForgeError(
@@ -2214,14 +2209,13 @@ def _requires_ordered_literal_move(shape: ShapeIR) -> bool:
     return not isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
 
 
-def _move_partition(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
+def _require_move_source(shape: ShapeIR) -> None:
     """Validate the material source shared by both Move authoring paths."""
-    partition = split_history(shape)
-    if partition is not None and partition.keep is Keep.BOTH:
+    restriction = restricted_material(shape)
+    if restriction is RestrictedMaterial.COMPLETE_SPLIT:
         raise _split_result_reference()
-    if isinstance(shape.geometry, JointCutIR):
+    if restriction is RestrictedMaterial.JOINT:
         raise _joint_result_reference()
-    return partition
 
 
 def _joint_result_reference() -> ForgeError:

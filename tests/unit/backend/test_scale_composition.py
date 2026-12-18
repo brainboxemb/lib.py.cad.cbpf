@@ -232,20 +232,29 @@ def test_owner_and_planner_consult_shared_continuation_policy(monkeypatch):
 
 
 @pytest.mark.parametrize("symbolic", [False, True])
-def test_split_move_authoring_preserves_exact_retained_side(symbolic):
+@pytest.mark.parametrize("keep", [Keep.POSITIVE, Keep.NEGATIVE])
+@pytest.mark.parametrize("selected", [False, True])
+def test_split_move_authoring_preserves_exact_retained_side(symbolic, keep, selected):
     """Given: A split with individually retained material roles.
     When: Move the selected role instead of the aggregate result.
     Then: Preserve role identity and refuse the complete partition.
     """
     stock = ShapeIR(BoxIR(20, 8, 6))
     partition = ShapeIR(SplitIR(stock, Plane.YZ))
-    role = ShapeIR(SplitSideIR(partition, Keep.POSITIVE))
+    role = (
+        ShapeIR(SplitSideIR(partition, keep))
+        if selected
+        else ShapeIR(SplitIR(stock, Plane.YZ, keep))
+    )
     dx = ParameterIR("shift_mm", LiteralIR(4), "mm") if symbolic else 4
     moved = role.translated(dx, 0, 0)
     assert isinstance(moved.geometry, BodyMoveIR)
     assert moved.geometry.source is role
     assert moved.geometry == BodyMoveIR(role, (dx, 0, 0))
+    assert moved.name is None
     assert role.translated(0, 0, 0) is role
+    assert moved.translated(0, 0, 0) is moved
+    assert restricted_origin(moved) == (RestrictedMaterial.RETAINED_SPLIT, role)
     with pytest.raises(ForgeError) as convenience:
         partition.translated(dx, 0, 0)
     with pytest.raises(ForgeError) as direct:

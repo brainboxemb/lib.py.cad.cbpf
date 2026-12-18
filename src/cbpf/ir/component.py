@@ -682,14 +682,6 @@ def material_ownership(
                 "Scale history requires a final contiguous transform chain.",
                 "model_definition",
             )
-        if isinstance(node.geometry, SplitSideIR) and not (
-            root or RestrictedMaterial.RETAINED_SPLIT in allowed
-        ):
-            raise ForgeError(
-                "INVALID_SPLIT",
-                "Split sides support only relative Move.",
-                "model_definition",
-            )
         if restriction in (
             RestrictedMaterial.COMPLETE_SPLIT,
             RestrictedMaterial.RETAINED_SPLIT,
@@ -702,7 +694,9 @@ def material_ownership(
         ):
             raise ForgeError(
                 "INVALID_SPLIT",
-                "Split material result is terminal.",
+                "Split sides support only relative Move."
+                if isinstance(node.geometry, SplitSideIR)
+                else "Split material result is terminal.",
                 "model_definition",
             )
         key = id(node)

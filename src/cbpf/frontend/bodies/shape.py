@@ -267,7 +267,8 @@ class Shape:
             A translated shape without modifying the original.
         """
         self._require_scalar_result(MaterialUse.MOVE)
-        if isinstance(split_history(self._intent), SplitSideIR):
+        partition = split_history(self._intent)
+        if isinstance(partition, SplitSideIR):
             intent = self._intent.translated(
                 dimension_value(x), dimension_value(y), dimension_value(z)
             )
@@ -277,7 +278,7 @@ class Shape:
                 if intent is self._intent:
                     return self
                 return _commit_application((intent,), self)
-        if split_history(self._intent) is not None:
+        if partition is not None:
             require_material_roots(self, operation="Move", code="INVALID_SPLIT")
         else:
             require_owned(self)
