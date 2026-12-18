@@ -423,3 +423,11 @@ partition roles require no name. The previous repeated field checks
 and concrete Scale/Move/Rotate test are removed. A new source test
 checks all metadata exclusions and the original diagnostic for each
 result. This is a prepared descendant and requires full qualification.
+
+The preceding reference/name candidate 4d63c330 passed 2,643 unit and
+508 source integration cases in run 50249901356. Full verification
+failed solely at the source organization gate and dependent CAD
+evidence because a private helper preceded the public definitions.
+Both private ShapeIR helpers now follow the last public method; the
+existing static test is unchanged. The restricted metadata correction
+is included in the prepared descendant.

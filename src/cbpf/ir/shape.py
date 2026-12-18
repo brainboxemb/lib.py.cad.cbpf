@@ -221,48 +221,6 @@ class ShapeIR:
             (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
         )
 
-    def _validate_restricted_metadata(self) -> None:
-        """Keep material result metadata consistent with its declared history."""
-        restriction = restricted_material(self)
-        if restriction is RestrictedMaterial.SCALED:
-            lineage = self.producer.lineage()
-            if lineage is None:
-                raise _scale_result_reference()
-            name_invalid = self.name != lineage.receiver.name
-        elif restriction in (
-            RestrictedMaterial.RETAINED_SPLIT,
-            RestrictedMaterial.COMPLETE_SPLIT,
-        ):
-            name_invalid = self.name is not None
-        else:
-            return
-
-        if (
-            name_invalid
-            or self.feature_name is not None
-            or self.operation_name is not None
-            or self.material is not None
-            or self.appearance is not None
-            or self.feature_suppressed
-            or self.position != (0, 0, 0)
-        ):
-            if restriction is RestrictedMaterial.SCALED:
-                raise _scale_result_reference()
-            raise _split_result_reference()
-
-    def _require_referenceable(self) -> None:
-        """Require one material result eligible for an authored reference."""
-        restriction = restricted_material(self)
-        if restriction is RestrictedMaterial.SCALED:
-            raise _scale_result_reference()
-        if restriction in (
-            RestrictedMaterial.RETAINED_SPLIT,
-            RestrictedMaterial.COMPLETE_SPLIT,
-        ):
-            raise _split_result_reference()
-        if restriction is RestrictedMaterial.JOINT:
-            raise _joint_result_reference()
-
     def operation_names(self) -> tuple[str, ...]:
         """Return names on the supported ordered material history."""
         return tuple(name for name, _ in self.named_operations())
@@ -538,6 +496,49 @@ class ShapeIR:
         if self.appearance is not None:
             result["appearance"] = self.appearance
         return result
+
+
+    def _validate_restricted_metadata(self) -> None:
+        """Keep material result metadata consistent with its declared history."""
+        restriction = restricted_material(self)
+        if restriction is RestrictedMaterial.SCALED:
+            lineage = self.producer.lineage()
+            if lineage is None:
+                raise _scale_result_reference()
+            name_invalid = self.name != lineage.receiver.name
+        elif restriction in (
+            RestrictedMaterial.RETAINED_SPLIT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+        ):
+            name_invalid = self.name is not None
+        else:
+            return
+
+        if (
+            name_invalid
+            or self.feature_name is not None
+            or self.operation_name is not None
+            or self.material is not None
+            or self.appearance is not None
+            or self.feature_suppressed
+            or self.position != (0, 0, 0)
+        ):
+            if restriction is RestrictedMaterial.SCALED:
+                raise _scale_result_reference()
+            raise _split_result_reference()
+
+    def _require_referenceable(self) -> None:
+        """Require one material result eligible for an authored reference."""
+        restriction = restricted_material(self)
+        if restriction is RestrictedMaterial.SCALED:
+            raise _scale_result_reference()
+        if restriction in (
+            RestrictedMaterial.RETAINED_SPLIT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+        ):
+            raise _split_result_reference()
+        if restriction is RestrictedMaterial.JOINT:
+            raise _joint_result_reference()
 
 
 @dataclass(frozen=True)

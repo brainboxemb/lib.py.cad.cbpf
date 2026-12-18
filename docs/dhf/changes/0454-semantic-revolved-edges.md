@@ -938,3 +938,15 @@ all six excluded fields, names, complete and retained Split results,
 transforms, and a synthetic same-receiver Move. Existing name
 normalization, serialized fields and diagnostics are unchanged.
 The new code is not qualified yet.
+
+Run 50249901356 at 4d63c330 passed lint, formatting, types, 2,643
+unit, 508 source integration and 539 tooling cases. Six of seven
+architecture tests passed; the new private ShapeIR helper preceded
+public methods, violating the established source organization rule.
+The backend was blocked and the dependent API evidence gate failed.
+This was a second avoidable verification cycle. Move both private
+ShapeIR helpers after the last public definition, preserving their
+bodies and all tests. The existing architecture check is unchanged.
+The source definition order and five new Given/When/Then descriptions
+were checked directly before preparing this descendant. Complete
+qualification is still outstanding.

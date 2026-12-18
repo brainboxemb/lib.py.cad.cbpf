@@ -96,9 +96,12 @@ correction replaces concrete family dispatch with explicit
 operation-owned index participation. Run 50249251934 at cf146511
 passed lint, types, architecture, 2,641 unit and 508 source integration
 tests, but failed test-layout because of missing Given/When/Then
-descriptions; CAD was blocked. The descriptions are corrected in the
-prepared descendant, which also consolidates reference admission and
-operation-name receiver ownership. Full qualification is outstanding.
+descriptions; CAD was blocked. The descriptions are corrected. Run 50249901356 at 4d63c330 passed
+2,643 unit, 508 source integration and 539 tooling tests but failed
+the public-before-private definition ordering architecture test.
+The prepared correction moves the private helpers to the end of
+ShapeIR and shares restricted result metadata validation using the
+existing lineage. Full qualification is outstanding.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 
