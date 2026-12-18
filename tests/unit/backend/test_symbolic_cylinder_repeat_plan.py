@@ -7,6 +7,7 @@ import pytest
 from cbpf.backend.solidcraft.commands import CombineCommand
 from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
+from cbpf.backend.solidcraft.pattern_sources import moved_cylinder_chain
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.component import ComponentIR, OccurrenceIR
 from cbpf.ir.extrude import ExtrudeIR
@@ -192,3 +193,25 @@ def test_unselected_symbolic_cylinder_retains_ordinary_join():
     plan = ShapeTranslator().translate_shape(root.geometry.source)
     assert isinstance(plan[-1].command, CombineCommand)
     assert plan[-1].tool is not None
+
+
+def test_moved_cylinder_chain_retains_exact_snapshots_and_boundaries():
+    """Inspect the original moved cylinder chain before pattern lowering.
+
+    Given: Two relative Moves on one cylinder and an independent body copy.
+    When: Resolve the bounded cylinder tool history.
+    Then: Return the three exact original snapshots in newest-first order,
+          refusing a named intermediate result or a copy boundary.
+    """
+    _, outer, inner, cylinder = _intent(multiple=True)
+    chain = moved_cylinder_chain(outer)
+    assert chain is not None
+    assert tuple(map(id, chain)) == tuple(map(id, (outer, inner, cylinder)))
+    assert moved_cylinder_chain(cylinder) is None
+    assert moved_cylinder_chain(replace(outer, name="Tool")) is None
+    named_inner = ShapeIR(BodyMoveIR(replace(inner, name="Tool"), (2, 0, 0)))
+    assert moved_cylinder_chain(named_inner) is None
+
+    copied = ShapeIR(BodyCopyIR(cylinder))
+    moved_copy = ShapeIR(BodyMoveIR(copied, (3, 0, 0)))
+    assert moved_cylinder_chain(moved_copy) is None

@@ -1023,3 +1023,13 @@ symbolically moved stock with unchanged rejection of source
 annotations. Existing saved-edit and CAD verification is required.
 This is a receiver-walk reuse correction, not proof of broader
 SolidCraft topology or material support.
+
+The prepared implementation replaces five adapter-specific receiver
+loops with the shared snapshots iterator. Stable Scale and Split
+use one source-root validation with their original supported
+transform sets and metadata exclusions. The shell-specific and
+cylinder-specific eligibility and the Box-only selected Split rule
+are unchanged. Three regressions check exact receiver/tool and
+equal-object separation, moved-cylinder identity, and shared
+Scale/Split source acceptance and metadata rejection. The candidate
+requires its own full qualification.

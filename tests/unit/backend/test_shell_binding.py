@@ -9,7 +9,7 @@ from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, ShapeIR, ShellIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyRotateIR, Face
+from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyRotateIR, BooleanIR, Face
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
 
@@ -150,6 +150,30 @@ def test_shell_face_provenance_preserves_native_history_boundaries():
     for geometry in (BodyCopyIR(owner), BodyRotateIR(owner, (0, 0, 90))):
         with pytest.raises(ForgeError) as caught:
             shell_face_name(Face(ShapeIR(geometry), Faces.INNER_BOTTOM), observed)
+        assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+
+
+def test_shell_lineage_follows_only_the_exact_receiver():
+    """Resolve the observed shell without following a Boolean tool.
+
+    Given: One observed shell and an equal but independently authored shell.
+    When: Query a Move after a receiver join, a tool join and the equal shell.
+    Then: Retain the original shell name only on its receiver history.
+    """
+    base = ShapeIR(BoxIR(80, 50, 30))
+    shell = ShellIR(base, 2, (Faces.TOP,))
+    owner = ShapeIR(shell)
+    observed = {id(shell): {Faces.INNER_BOTTOM: ("F2:floor",)}}
+    tool = ShapeIR(BoxIR(5, 5, 5))
+    joined = ShapeIR(BooleanIR(owner, tool, "join"))
+    moved = ShapeIR(BodyMoveIR(joined, (5, 0, 0)))
+    assert shell_face_name(Face(moved, Faces.INNER_BOTTOM), observed) == "F2:floor"
+
+    other = ShapeIR(ShellIR(base, 2, (Faces.TOP,)))
+    assert other == owner and other.geometry is not shell
+    for result in (ShapeIR(BooleanIR(tool, owner, "join")), other):
+        with pytest.raises(ForgeError) as caught:
+            shell_face_name(Face(result, Faces.INNER_BOTTOM), observed)
         assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
 
 

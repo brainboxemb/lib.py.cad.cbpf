@@ -250,3 +250,40 @@ def test_split_move_authoring_preserves_exact_retained_side(symbolic):
     with pytest.raises(ForgeError) as direct:
         BodyMoveIR(partition, (dx, 0, 0))
     assert convenience.value.code == direct.value.code == "INVALID_SPLIT"
+
+
+def test_scale_and_split_share_stable_moved_stock_policy():
+    """Plan Scale and Split using the same original stable stock history.
+
+    Given: A symbolic Move on a Box and the same Move on an annotated Box.
+    When: Plan Scale or retained Split from each source.
+    Then: Bind the clean stock through its original Move and reject the
+          annotated source before CAD execution.
+    """
+    dx = ParameterIR("shift_mm", LiteralIR(4), "mm")
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    moved = stock.translated(dx, 0, 0)
+    painted = ShapeIR(BoxIR(20, 8, 6), appearance="#AABBCC").translated(dx, 0, 0)
+
+    scaled = ShapeIR(ScaleIR(moved, 2))
+    retained = ShapeIR(SplitIR(moved, Plane.YZ, Keep.POSITIVE))
+    for result, command_name in (
+        (scaled, "solid.scale"),
+        (retained, "solid.split_body"),
+    ):
+        model = ModelIR((result,))
+        before = model.to_dict()
+        commands, roots = ShapeTranslator().plan_model(model)
+        assert roots == (2,)
+        assert [step.target for step in commands] == [None, 0, 1]
+        assert isinstance(commands[1].command, MoveCommand)
+        bound = commands[-1].command.bind("Stock", None)
+        assert bound.to_dict()["command"] == command_name
+        assert model.to_dict() == before
+
+    for result in (
+        ShapeIR(ScaleIR(painted, 2)),
+        ShapeIR(SplitIR(painted, Plane.YZ, Keep.POSITIVE)),
+    ):
+        with pytest.raises(ForgeError, match="stable unannotated"):
+            ShapeTranslator().plan_model(ModelIR((result,)))

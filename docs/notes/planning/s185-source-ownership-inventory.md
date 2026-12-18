@@ -447,3 +447,14 @@ and restricted metadata corrections passed the full Draft gate
 50250540909 at 609c39e5 (2,644 unit, 508 source integration, 539
 tooling, seven architecture and 972 SolidCraft cases). The previous
 two failed gates remain in the history of Change 0454.
+
+## Adapter receiver history checkpoint
+
+Five separate receiver walks in shell_faces.py, pattern_sources.py
+and translators/shape.py are replaced by the existing snapshot
+iterator. Scale and Split share the unannotated source check. Their
+supported transform and source families remain distinct SolidCraft
+adapter policies. Shell source and moved-cylinder identity tests
+retain the original receiver and reject tool, copy or foreign
+results. No observed topology mapping is added or widened.
+This prepared descendant requires complete verification.

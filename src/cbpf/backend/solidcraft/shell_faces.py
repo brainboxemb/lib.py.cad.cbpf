@@ -95,11 +95,11 @@ def shell_face_name(reference: Face, observed: dict[int, ShellFaceNames]) -> str
 
 def _shell_source(owner: ShapeIR) -> ShellIR | None:
     """Follow receiver-preserving history, never a copied or mirrored body."""
-    while True:
-        geometry = owner.geometry
+    for snapshot in owner.operations.snapshots():
+        geometry = snapshot.geometry
         if isinstance(geometry, ShellIR):
             return geometry
-        lineage = lineage_of(owner)
+        lineage = lineage_of(snapshot)
         if lineage is None or lineage.continuity is Continuity.BOUNDARY:
             return None
         # A qualified receiver-preserving join pattern may retain shell lineage.
@@ -123,7 +123,7 @@ def _shell_source(owner: ShapeIR) -> ShellIR | None:
             Relation.TRANSFORM,
         ):
             return None
-        owner = lineage.receiver
+    return None
 
 
 def _on_plane(face: dict[str, Any], normal: XYZ, offset: float) -> bool:

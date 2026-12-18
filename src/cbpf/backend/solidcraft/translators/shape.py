@@ -75,6 +75,7 @@ from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.operations.history import (
+    OperationIR,
     RestrictedMaterial,
     material_closure,
     material_dependencies,
@@ -1448,65 +1449,69 @@ def _primitive_position(
 
 def _box_split_source(shape: ShapeIR) -> bool:
     """Recognize the bounded convex family independently of initial result count."""
-    while isinstance(shape.geometry, BodyMoveIR):
-        shape = shape.geometry.source
-    return isinstance(shape.geometry, BoxIR)
+    for snapshot in shape.operations.snapshots():
+        if not isinstance(snapshot.geometry, BodyMoveIR):
+            return isinstance(snapshot.geometry, BoxIR)
+    return False
 
 
 def _stable_split_source(shape: ShapeIR) -> bool:
     """Bound initial material participation independently of observed body count."""
-    while True:
-        if (
-            shape.material is not None
-            or shape.appearance is not None
-            or shape.feature_name is not None
-            or shape.operation_name is not None
-            or shape.feature_suppressed
-        ):
-            return False
-        geometry = shape.geometry
-        if isinstance(geometry, BodyMoveIR):
-            shape = geometry.source
-            continue
-        if isinstance(geometry, BoxIR):
-            return True
-        if not isinstance(geometry, ExtrudeIR):
-            return False
-        sketch = geometry.source
-        return (
-            isinstance(sketch, SketchIR)
-            and sketch.plane is Plane.XY
-            and len(sketch.entities) == 1
-            and isinstance(sketch.entities[0], (Circle2DIR, ContourIR, Rectangle2DIR))
-            and not sketch.patterns
-            and not sketch.projections
-            and sketch.dimensions is None
-            and sketch.offset == 0
-            and sketch.origin is None
-            and sketch.rotation is None
-            and geometry.profiles is None
-            and not geometry.through_all
-            and not geometry.has_extended_extent
-            and geometry.distance is not None
-            and not isinstance(geometry.distance, tuple)
-            and geometry.direction in (None, Direction.POSITIVE)
-            and geometry.taper_deg == 0
-        )
+    source = _stable_source_root(shape, (BodyMoveIR,))
+    if source is None:
+        return False
+    geometry = source.geometry
+    if isinstance(geometry, BoxIR):
+        return True
+    if not isinstance(geometry, ExtrudeIR):
+        return False
+    sketch = geometry.source
+    return (
+        isinstance(sketch, SketchIR)
+        and sketch.plane is Plane.XY
+        and len(sketch.entities) == 1
+        and isinstance(sketch.entities[0], (Circle2DIR, ContourIR, Rectangle2DIR))
+        and not sketch.patterns
+        and not sketch.projections
+        and sketch.dimensions is None
+        and sketch.offset == 0
+        and sketch.origin is None
+        and sketch.rotation is None
+        and geometry.profiles is None
+        and not geometry.through_all
+        and not geometry.has_extended_extent
+        and geometry.distance is not None
+        and not isinstance(geometry.distance, tuple)
+        and geometry.direction in (None, Direction.POSITIVE)
+        and geometry.taper_deg == 0
+    )
 
 
 def _stable_scale_source(shape: ShapeIR) -> bool:
     """Require a stable analytic primitive history, not an observed singleton."""
-    while True:
+    source = _stable_source_root(shape, (BodyMoveIR, BodyRotateIR, ScaleIR))
+    return source is not None and type(source.geometry) in (
+        BoxIR,
+        CylinderIR,
+        SphereIR,
+        ConeIR,
+        TorusIR,
+    )
+
+
+def _stable_source_root(
+    shape: ShapeIR, transforms: tuple[type[OperationIR], ...]
+) -> ShapeIR | None:
+    """Resolve the first unannotated source outside the supported transforms."""
+    for snapshot in shape.operations.snapshots():
         if (
-            shape.material is not None
-            or shape.appearance is not None
-            or shape.feature_name is not None
-            or shape.operation_name is not None
-            or shape.feature_suppressed
+            snapshot.material is not None
+            or snapshot.appearance is not None
+            or snapshot.feature_name is not None
+            or snapshot.operation_name is not None
+            or snapshot.feature_suppressed
         ):
-            return False
-        geometry = shape.geometry
-        if isinstance(geometry, (BodyMoveIR, BodyRotateIR, ScaleIR)):
-            shape = geometry.source
-            continue
-        return type(geometry) in (BoxIR, CylinderIR, SphereIR, ConeIR, TorusIR)
+            return None
+        if not isinstance(snapshot.geometry, transforms):
+            return snapshot
+    return None

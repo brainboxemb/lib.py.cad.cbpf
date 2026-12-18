@@ -100,22 +100,22 @@ def moved_cylinder_chain(node: ShapeIR) -> tuple[ShapeIR, ...] | None:
     if not isinstance(node.geometry, BodyMoveIR):
         return None
     chain = []
-    while True:
+    for snapshot in node.operations.snapshots():
         if (
-            node.name is not None
-            or node.feature_name is not None
-            or node.operation_name is not None
-            or node.material is not None
-            or node.appearance is not None
+            snapshot.name is not None
+            or snapshot.feature_name is not None
+            or snapshot.operation_name is not None
+            or snapshot.material is not None
+            or snapshot.appearance is not None
         ):
             return None
-        chain.append(node)
-        if isinstance(node.geometry, BodyMoveIR):
-            node = node.geometry.source
-        elif isinstance(node.geometry, CylinderIR):
+        chain.append(snapshot)
+        if isinstance(snapshot.geometry, BodyMoveIR):
+            continue
+        if isinstance(snapshot.geometry, CylinderIR):
             return tuple(chain)
-        else:
-            return None
+        return None
+    return None
 
 
 def is_drafted_join_pattern(pattern: BodyPatternIR) -> bool:
