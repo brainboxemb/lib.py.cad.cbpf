@@ -403,6 +403,25 @@ additional command evidence and the legacy generic shape example's
 different verification schema intact. No second evidence writer or
 new test infrastructure is required.
 
+### Adapter test isolation
+
+SolidCraft-specific tests must not import or call MitCAD. The
+54-module backend unit review identified seven mixed-owner modules:
+Scale, Scale composition, Split, Split retention, Split roles,
+Joint Cut and Occurrence Pattern binding. Remove their incidental
+MitCAD calls; retain all neutral and SolidCraft assertions.
+
+Four standalone refusal tests have explicit existing VER/TEST
+identities. Move those checks, unchanged in scope, to the existing
+MitCAD test module under the backend unit owner. Do not add three
+new Split-specific cases or a shared cross-adapter test framework.
+The existing generic unsupported preflight test remains unchanged.
+The Occurrence Pattern and Split retention verification methods
+describe their actual SolidCraft planning responsibility, not an
+additional MitCAD capability requirement. Historical evidence
+remains at its original revision. The explicit legacy refusal
+requirements are not silently retired in this correction.
+
 ## 6. Verification and acceptance
 
 The initial Star Knob research compared semantic selection with
@@ -450,9 +469,11 @@ Run 50337880073 at f33cd40b passed the unit, source integration,
 tooling and architecture tests but failed Ruff formatting on one
 blank line in the merged transaction test. CAD execution was
 blocked and API evidence incomplete. Apply the reported format
-change. The transaction, occurrence checkpoints and subsequent
-primitive/example cleanup require full exact-head qualification;
-no additional measured performance result is claimed yet. Earlier failure
+change. The subsequent full run 50338426912 at 1b281ff1 passed all 4,721
+cases and API evidence (397.6 s total, 310.9 s CAD). Both the
+transaction consolidation and the reduced occurrence persistence
+checkpoints are verified. The timing varies between runners; no
+additional controlled speedup is established. Earlier failure
 records and the complete original design remain retained.
 
 Before Ready:
