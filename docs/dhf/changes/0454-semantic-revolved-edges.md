@@ -887,5 +887,15 @@ Face/Reference restricted material checks on ShapeIR. Two neutral
 regressions exercise the original restricted result cases and a
 synthetic named operation. The existing public naming contract,
 metadata fields and frame calculations remain unchanged. The
-prepared descendant requires complete qualification; the preceding
-legacy pattern run 50249251934 is not superseded.
+prepared descendant requires complete qualification.
+
+Run 50249251934 at cf146511 passed lint, formatting, types, seven
+architecture tests, 2,641 unit and 508 source integration cases.
+The two new tests omitted their required Given/When/Then descriptions.
+The test-layout gate and two dependent verification tooling tests
+therefore failed; CAD execution was blocked and the dependent API
+evidence check failed. This was an avoidable verification cycle.
+The descriptions are corrected in all four new tests, including
+the prepared reference and naming cases. No assertions, verification
+criteria or qualification gates are weakened. The combined descendant
+now requires a complete exact-head run.

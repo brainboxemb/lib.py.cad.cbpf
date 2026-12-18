@@ -398,7 +398,10 @@ witnesses cover transparent Boolean joins and intersections, hole indices,
 an unsupported legacy operation and explicit neutral participation.
 This does not change exact-offset pattern eligibility or backend support.
 The preceding d713b49c full Draft gate (50241491755) passed; the new
-source and regression delta still requires its own qualification.
+source and regression delta passed unit and source integration in run
+50249251934 but failed the test-layout description gate. The missing
+Given/When/Then descriptions are corrected without changing assertions.
+Complete qualification remains required.
 
 ## Result reference and operation-name checkpoint
 

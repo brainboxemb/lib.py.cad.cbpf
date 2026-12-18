@@ -92,10 +92,15 @@ authored datum, Revolve/Loft planning, shared owner poses, typed
 driving dimensions, solver seeds, projection operands and primitive
 placement corrections. The earlier lint correction 3ae276d3 also
 passed full run 50239517202. The next prepared legacy pattern history
-correction d9cf09f0 replaces concrete family dispatch with explicit
-operation-owned index participation; its complete qualification is
-outstanding. The source declaration inventory is complete;
-method-level responsibility review and full R6 acceptance remain open.
+correction replaces concrete family dispatch with explicit
+operation-owned index participation. Run 50249251934 at cf146511
+passed lint, types, architecture, 2,641 unit and 508 source integration
+tests, but failed test-layout because of missing Given/When/Then
+descriptions; CAD was blocked. The descriptions are corrected in the
+prepared descendant, which also consolidates reference admission and
+operation-name receiver ownership. Full qualification is outstanding.
+The source declaration inventory is complete; method-level
+responsibility review and full R6 acceptance remain open.
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the

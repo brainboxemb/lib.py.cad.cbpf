@@ -739,7 +739,13 @@ def test_join_operand_history_uses_the_producer_contract():
 
 
 def test_legacy_pattern_history_preserves_transparent_booleans_and_holes():
-    """Retain cut indices across ordinary joins and intersections."""
+    """Retain cut indices across ordinary joins and intersections.
+
+    Given: A Boolean cut, ordinary join, intersection and hole in one history.
+    When: Inspect legacy cut indices and resolve patterns by source_step.
+    Then: The hole is index zero, the earlier cut is index one and the
+          intervening operations contribute no index.
+    """
     base = ShapeIR(BoxIR(20, 20, 6))
     tool = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
@@ -759,7 +765,13 @@ def test_legacy_pattern_history_preserves_transparent_booleans_and_holes():
 
 
 def test_legacy_pattern_history_uses_declared_role_not_concrete_producer():
-    """A neutral cut must opt into legacy indexing independently of exact offsets."""
+    """Keep legacy indexing separate from exact operation offsets.
+
+    Given: Two neutral cut types with different declared legacy roles.
+    When: Inspect pattern history and exact receiver offsets.
+    Then: The default cut stops legacy selection without hiding its exact
+          offset; the participating cut retains both cut indices.
+    """
 
     class OtherCut(OperationIR):
         def __init__(self, source):
@@ -790,9 +802,14 @@ def test_legacy_pattern_history_uses_declared_role_not_concrete_producer():
     )
 
 
-
 def test_reference_constructors_share_material_restriction_policy():
-    """Face and datum references retain the same exact owner restrictions."""
+    """Retain the same material restrictions for face and datum references.
+
+    Given: Ordinary, scaled, partitioned and joint material results.
+    When: Construct a Face and a Reference on each original or moved owner.
+    Then: Both retain the exact ordinary owner or report the same expected
+          scale, split or joint diagnostic.
+    """
     base = ShapeIR(BoxIR(20, 20, 6))
     tool = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
@@ -826,7 +843,13 @@ def test_reference_constructors_share_material_restriction_policy():
 
 
 def test_operation_name_uses_the_declared_exact_receiver():
-    """Keep naming eligibility and uniqueness independent of concrete types."""
+    """Keep naming eligibility and uniqueness independent of concrete types.
+
+    Given: A named edge modifier and a neutral operation declaring its receiver.
+    When: Assign distinct or repeated operation names on that history.
+    Then: The original named snapshots remain addressable, a duplicate
+          name fails and an independent primitive cannot receive a name.
+    """
 
     class NamedOperation(OperationIR):
         def __init__(self, source):
