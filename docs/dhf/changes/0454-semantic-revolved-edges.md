@@ -1334,3 +1334,21 @@ relationship families use the existing common operand view. The
 constraint retains a single typed reference tuple and the same wire
 representation. Three neutral tests verify unary, paired and projected
 operand identity and serialization. Full verification remains required.
+
+
+### Remove repeated named profile planning
+
+The mixed operation/profile selection in plan_named_member resolves
+the same material contour once to validate the two names, then calls
+plan_named_edges to resolve and translate that contour again. It also
+reads the same operation-name history for each name. The existing
+ContourBoundary is already the owner of the cap-boundary mapping.
+Reuse that exact resolved boundary for the validated profile name
+and read operation names once. Keep the existing collision, missing
+name, unsupported Revolve profile-face and observed topology rules.
+The selector still requests both profile caps. No additional cache,
+planner or geometry-specific path is needed.
+
+Extend the existing mixed operation/profile test for both operand
+orders to witness one translation of the original extrusion and
+unchanged independent cap and plan-index expectations.
