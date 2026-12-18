@@ -1299,3 +1299,31 @@ PrimitiveIR alias failed formatting, blocking CAD and dependent
 API evidence. Restore the exact formatter spacing without changing
 behavior. Do not advance the branch while the corrected full run
 is active; prepare any further source work separately.
+
+
+### Complete the existing sketch operand contract
+
+SketchGeometricConstraintIR is the remaining sketch relationship
+that exposes a field called operands instead of the common
+AuthoredOperationIR.operands() query. Its ordered typed addresses
+already represent the entire operation input. Rename that field to
+references, retaining the positional constructor and serialized
+"operands" key; derive the same immutable operand view as the
+driving dimensions and projections, with one "reference" role per
+original address. Update validation and the SolidCraft binder to use
+the single typed tuple. No additional storage, fallback or
+compatibility property. Do not invent a chronology for constraints
+or put them in the sketch copy-operation sequence.
+
+The length and angle driving dimension serializers also duplicate
+the same dictionary construction. Keep that implementation once on
+SketchDimensionIR; the coordinate dimension retains its explicit
+axis field and existing wire layout. Preserve exact diagnostics,
+units, identity, ordering, validation and observed solver binding.
+
+Verify exact identity and role order on unary, paired and projected
+constraints, including the common operand view and unchanged
+serialized addresses. Reuse existing independent solver and saved
+CAD evidence. The internal keyword operands= for direct constraint
+construction is replaced by references=; there is no public sketch
+constraint API expansion.
