@@ -13,6 +13,7 @@ from cbpf.ir.operations.history import (
     MaterialUse,
     RestrictedMaterial,
     lineage_of,
+    restricted_material,
     restricted_origin,
 )
 from cbpf.ir.parameter import ParameterIR
@@ -25,7 +26,6 @@ from cbpf.ir.shape import (
     ScaleIR,
     SplitIR,
     SplitSideIR,
-    has_scale_history,
     split_history,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -182,7 +182,7 @@ def test_restricted_origin_preserves_exact_receiver_and_role():
     rotated_scale = ShapeIR(BodyRotateIR(moved_scale, (0, 0, 10)))
     state, origin = restricted_origin(rotated_scale)
     assert state is RestrictedMaterial.SCALED and origin is scale
-    assert has_scale_history(rotated_scale)
+    assert restricted_material(rotated_scale) is RestrictedMaterial.SCALED
     assert split_history(rotated_scale) is None
 
     producer = ShapeIR(SplitIR(stock, Plane.YZ))
@@ -191,7 +191,7 @@ def test_restricted_origin_preserves_exact_receiver_and_role():
     state, origin = restricted_origin(moved_role)
     assert state is RestrictedMaterial.RETAINED_SPLIT and origin is role
     assert split_history(moved_role) is role.geometry
-    assert not has_scale_history(moved_role)
+    assert restricted_material(moved_role) is RestrictedMaterial.RETAINED_SPLIT
     assert restricted_origin(producer) == (
         RestrictedMaterial.COMPLETE_SPLIT,
         producer,
