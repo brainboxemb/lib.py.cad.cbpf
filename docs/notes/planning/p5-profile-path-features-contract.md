@@ -490,3 +490,41 @@ The S185 linear and circular boundary mapping does not by itself
 establish a physical correspondence for a general path or helix.
 The signatures in section 8 remain proposed; this reconciliation
 does not authorize implementation against an unmerged S185 candidate.
+
+
+## 10. Exact guide binding review against S185 candidate
+
+Source inspected at 168a04d28e0fd3b6542d3ae6dfe8ca0d13ed8812. The S185 candidate still qualifies
+on the existing SolidCraft 0.61.0 runtime. This note does not
+authorize a new public contract or implementation before R6 closes.
+
+| Existing owner | Actual responsibility | S186 implication |
+| --- | --- | --- |
+| `frontend/sketch.py`, Sketch.line / Sketch.chain | One completed open-chain Sketch and its exact original owner. | Use the completed Sketch, not a second path builder or copied points. |
+| `ir/sketch.py`, SketchIR.open_chain | Open chain is distinct from closed entities and pattern operations; existing plane/owner validation stays intact. | Do not widen unrelated closed-profile or pattern eligibility to admit guides. |
+| `backend/solidcraft/executors/sketch.py`, SketchExecutor.create | Returns original observed sketch ID and ordered boundary curve tuples, checks zero closed profiles for an open chain, and verifies observed curve identities. | Reuse the returned ordered boundary tuple; a guide must not pass require_single_profile=True. |
+| `backend/solidcraft/executors/solid.py`, pattern_path binding | Caches exact path sketch ID and one ordered observed boundary by authored object identity inside material execution. | Reuse this measured binding mechanism if the new operation needs the same guide; keep the cache owner-local and validate a single intended boundary. |
+| `backend/solidcraft/translators/section_feature.py`, SectionFeaturePlan | Ordered closed sections, command validation, sketch identity binding. SolidExecutor creates every section with require_single_profile=True. | A Sweep has different profile and guide roles; do not disguise the guide as an extra closed section. Pipe has only a guide. Coil custom section uses the existing closed-section boundary where the measured contract agrees. |
+| `backend/solidcraft/translators/sketch_features.py`, SectionFeaturePlanner | Shared standalone and explicit direct join/cut plans; emits the actual command and optional post-feature Move. | Preserve explicit material participation and original authored result. Do not copy the existing planner per feature. |
+
+The initial implementation should keep one ordered physical boundary
+binding, not infer paths from the order of sketch.inspect records or
+sample the curve geometry into a second sketch. The returned boundary
+order already follows the authored sketch command sequence. No new
+generic path registry, command ledger or public path class is justified.
+
+The existing SectionFeaturePlan assumes closed sections. Do not
+generalize that contract with unused optional fields merely to fit
+Pipe. At implementation review, choose the smallest shared binding
+based on the actual three command contracts and preserve the current
+Revolve/Loft path. In particular, do not add a per-feature typed
+inspection alias to PlannedCommand just for tests. Tests should inspect
+the actual plan and its dependency/command binding contract.
+
+Acceptance additions: assert guide identity and ordered curve list in
+the bound Sweep/Pipe command; assert closed profile versus open guide
+requirements independently; assert the same original guide remains
+associated after a saved path-length edit. Keep existing Path Pattern
+closed-contour tests and contour-flange open-chain tests unchanged.
+No runtime pin, numbered Step, or product implementation changed by
+this review.
