@@ -253,6 +253,7 @@ class OperationIR {
     associative_datum(owner,normal)
     material_restriction()
     allows_feature_name()
+    operation_name_receiver()
     allows_feature_pattern()
     legacy_pattern_role()
     allows_join_operand_reference()
@@ -363,6 +364,8 @@ Component and occurrence ownership remains distinct.
 | OperandCollection | Ordered, immutable tuple of references to original typed objects. Material receiver, tools, support, profile sections, guides, axes, selection and earlier operation roles are distinct. Not a second dependency graph. |
 | OperationCollection | Read-only view over an exact ShapeIR. One cycle-safe _walk owns traversal. ordered() returns actual operation objects oldest first; snapshots() returns exact ShapeIR objects newest first. |
 | Legacy receiver_history | Delegates to snapshots(include_creation=False), preserving original offsets and applied-feature matching. |
+| Operation names | The producer supplies the exact eligible receiver, or none. ShapeIR validates spelling and receiver-history uniqueness; feature-name policy stays separate. Only the existing edge modifier family supplies a receiver for operation names. |
+| Reference admission | Face and Reference use one ShapeIR check against the existing restricted material history. Analytic datum calculations and observed face binding retain their separate responsibilities. |
 | Legacy pattern indices | The producing operation declares its LegacyPatternRole. The history preserves newest-first cuts followed by newest-first direct revolve joins. Ordinary Boolean joins and intersections are transparent; all other operations stop unless they explicitly participate. Exact operation offsets remain a separate selection contract. |
 | Source continuity | RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival. |
 | Application | Existing Operand/Application prepares exact ordered receiver snapshots. Validation uses lineage receiver identity and SAME continuity, then commits through existing atomic registration. |

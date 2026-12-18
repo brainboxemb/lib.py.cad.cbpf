@@ -213,6 +213,10 @@ class OperationIR(AuthoredOperationIR):
         lineage = self.lineage()
         return lineage is not None and lineage.relation is Relation.CUT
 
+    def operation_name_receiver(self) -> ShapeIR | None:
+        """Return the exact receiver eligible for an authored operation name."""
+        return None
+
     def allows_feature_pattern(self) -> bool:
         """Retain the existing neutral repeat eligibility, not engine support."""
         lineage = self.lineage()

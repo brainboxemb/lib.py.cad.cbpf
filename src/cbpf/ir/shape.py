@@ -213,8 +213,9 @@ class ShapeIR:
                 "model_definition",
             )
         if self.operation_name is not None:
+            receiver = self.producer.operation_name_receiver()
             if (
-                not isinstance(self.geometry, EdgeModifierIR)
+                receiver is None
                 or not isinstance(self.operation_name, str)
                 or not 1 <= len(self.operation_name) <= 128
                 or self.operation_name != self.operation_name.strip()
@@ -224,7 +225,7 @@ class ShapeIR:
                     "Expected an exact nonempty modifier operation name.",
                     "model_definition",
                 )
-            if self.operation_name in self.geometry.source.operation_names():
+            if self.operation_name in receiver.operation_names():
                 raise ForgeError(
                     "INVALID_OPERATION_NAME",
                     "Duplicate operation name in receiver history.",
@@ -246,6 +247,19 @@ class ShapeIR:
             "position",
             (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
         )
+
+    def _require_referenceable(self) -> None:
+        """Require one material result eligible for an authored reference."""
+        restriction = restricted_material(self)
+        if restriction is RestrictedMaterial.SCALED:
+            raise _scale_result_reference()
+        if restriction in (
+            RestrictedMaterial.RETAINED_SPLIT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+        ):
+            raise _split_result_reference()
+        if restriction is RestrictedMaterial.JOINT:
+            raise _joint_result_reference()
 
     def operation_names(self) -> tuple[str, ...]:
         """Return names on the supported ordered material history."""
@@ -1593,12 +1607,7 @@ class Face:
                 "Expected a Shape and a cardinal Faces or shell-relative value.",
                 "model_definition",
             )
-        if has_scale_history(self.owner):
-            raise _scale_result_reference()
-        if split_history(self.owner) is not None:
-            raise _split_result_reference()
-        if isinstance(self.owner.geometry, JointCutIR):
-            raise _joint_result_reference()
+        self.owner._require_referenceable()
 
 
 @dataclass(frozen=True)
@@ -1625,12 +1634,7 @@ class Reference:
                 "Expected a named object datum.",
                 "model_definition",
             )
-        if has_scale_history(self.owner):
-            raise _scale_result_reference()
-        if split_history(self.owner) is not None:
-            raise _split_result_reference()
-        if isinstance(self.owner.geometry, JointCutIR):
-            raise _joint_result_reference()
+        self.owner._require_referenceable()
 
     @property
     def is_extrusion_datum(self) -> bool:
@@ -1951,6 +1955,10 @@ class AlignmentIR(PrimitivePlacementIR):
 @dataclass(frozen=True)
 class EdgeModifierIR(SourceOperationIR):
     """One native edge modification and its authored selection."""
+
+    def operation_name_receiver(self) -> ShapeIR:
+        """Expose the exact material receiver of this named modifier."""
+        return self.source
 
     def allows_feature_pattern(self) -> bool:
         """An applied fillet or chamfer is an eligible repeat source."""

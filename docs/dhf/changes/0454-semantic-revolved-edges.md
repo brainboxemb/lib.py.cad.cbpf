@@ -880,3 +880,12 @@ Verify exact named receiver identity, duplicate rejection and a
 synthetic neutral operation exposing the same contract. Existing
 modifier and observed topology tests remain unchanged. No new
 geometry or public capability is implied.
+
+The prepared implementation delegates operation-name receiver
+selection to the actual producer and consolidates the identical
+Face/Reference restricted material checks on ShapeIR. Two neutral
+regressions exercise the original restricted result cases and a
+synthetic named operation. The existing public naming contract,
+metadata fields and frame calculations remain unchanged. The
+prepared descendant requires complete qualification; the preceding
+legacy pattern run 50249251934 is not superseded.

@@ -399,3 +399,14 @@ an unsupported legacy operation and explicit neutral participation.
 This does not change exact-offset pattern eligibility or backend support.
 The preceding d713b49c full Draft gate (50241491755) passed; the new
 source and regression delta still requires its own qualification.
+
+## Result reference and operation-name checkpoint
+
+Face and Reference now use one restricted material query on ShapeIR;
+the original scale, partition and joint-result diagnostics remain.
+The producing operation supplies the exact name-eligible receiver
+instead of ShapeIR classifying EdgeModifierIR. The owner still
+validates name spelling and receiver-history uniqueness. The two
+new neutral tests retain existing material and naming restrictions.
+This prepared correction does not change observed face resolution or
+the direct versus inherited analytic frame restrictions.

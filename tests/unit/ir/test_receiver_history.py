@@ -39,8 +39,10 @@ from cbpf.ir.shape import (
     BodyRenameIR,
     BooleanIR,
     EdgeModifierIR,
+    Face,
     JointCutIR,
     Reference,
+    ScaleIR,
     ShapeIR,
     ShellIR,
     SplitIR,
@@ -786,3 +788,70 @@ def test_legacy_pattern_history_uses_declared_role_not_concrete_producer():
         id(participating),
         id(cut),
     )
+
+
+
+def test_reference_constructors_share_material_restriction_policy():
+    """Face and datum references retain the same exact owner restrictions."""
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    for owner in (base, cut):
+        assert Face(owner, Faces.TOP).owner is owner
+        assert Reference(owner, "top").owner is owner
+
+    scaled = ShapeIR(ScaleIR(base, 2))
+    complete = ShapeIR(SplitIR(base, Plane.YZ))
+    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
+    joint = ShapeIR(JointCutIR((base, cut), tool))
+    cases = (
+        (scaled, "INVALID_SCALE"),
+        (scaled.translated(3, 0, 0), "INVALID_SCALE"),
+        (scaled.rotated(0, 0, 30), "INVALID_SCALE"),
+        (complete, "INVALID_SPLIT"),
+        (retained, "INVALID_SPLIT"),
+        (side, "INVALID_SPLIT"),
+        (side.translated(3, 0, 0), "INVALID_SPLIT"),
+        (joint, "UNSUPPORTED_REFERENCE"),
+    )
+    for owner, code in cases:
+        with pytest.raises(ForgeError) as face:
+            Face(owner, Faces.TOP)
+        with pytest.raises(ForgeError) as datum:
+            Reference(owner, "top")
+        assert face.value.code == code
+        assert face.value.phase == "model_definition"
+        assert face.value.to_dict() == datum.value.to_dict()
+
+
+def test_operation_name_uses_the_declared_exact_receiver():
+    """Keep naming eligibility and uniqueness independent of concrete types."""
+
+    class NamedOperation(OperationIR):
+        def __init__(self, source):
+            self.source = source
+
+        def to_dict(self):
+            return {"type": "named_operation"}
+
+        def lineage(self):
+            return Lineage(self.source)
+
+        def operation_name_receiver(self):
+            return self.source
+
+    base = ShapeIR(BoxIR(20, 20, 6))
+    modifier = EdgeModifierIR(base, 1, Edges.VERTICAL)
+    first = ShapeIR(modifier, operation_name="First")
+    assert modifier.operation_name_receiver() is base
+    named = NamedOperation(first)
+    second = ShapeIR(named, operation_name="Second")
+    assert second.producer is named
+    assert second.named_operations()[0][1] is second
+    assert second.named_operations()[1][1] is first
+    assert second.to_dict()["operation_name"] == "Second"
+    with pytest.raises(ForgeError, match="Duplicate operation name"):
+        ShapeIR(named, operation_name="First")
+    with pytest.raises(ForgeError, match="exact nonempty modifier operation name"):
+        ShapeIR(base.geometry, operation_name="Invalid")
