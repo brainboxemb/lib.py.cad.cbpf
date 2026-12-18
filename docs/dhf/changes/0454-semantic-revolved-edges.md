@@ -12,7 +12,7 @@ Updated 18 December 2026.
 **References:** #968, #972, #947, #948, #1127, [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128).
 Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
 PR comparison base: `ca889fd3`. Latest fully verified software and tests:
-`64e64ba4`, SolidCraft 0.61.0. Test review remains active.
+`47a49338`, SolidCraft 0.61.0. Test review remains active.
 
 ## 1. Context and objective
 
@@ -245,10 +245,10 @@ include retired/extended files and are not counts of redundant tests.
 | Primitive Boolean application | One Cone/Torus test for join, cut and intersect. | Passed; all six cases retained. |
 | Semantic revolved edges | Replace the two full Star Knob cases with an analytic stepped annulus and a generic cut/repeat case. | Six named-ring cases passed; lower-ring identity, volume and saved edits retained. Dedicated Hole/Pattern tests cover their own contracts. Catalog migration is still open. |
 | Occurrence replay | Measure all ten edits in each of 30 initial cases; reopen at four independent persistence checkpoints rather than after every edit. | Passed; 180 save/reopen rounds removed. |
-| Adapter isolation | Remove MitCAD imports and refusals from seven SolidCraft-related unit modules. Preserve the four explicitly linked legacy refusal checks in the MitCAD planner owner. | Implemented at 47a49338; qualification pending. Reviewed all 43 SolidCraft integration modules, none mentions MitCAD. |
-| Core material-result ledger | Keep direct BodyExecution checks under the existing shared execution owner, not inside the pattern and fixed-participant feature test files. Merge the two identical scalar stale-result setups into one test with both scalar and final-root refusal checks. | Planned in this revision; preserve all seven lifetime TEST IDs, ten fixed-selection cases and both transfer/recreation variants. |
-| Adapter import boundaries | Extend the existing source architecture test owner to check concrete adapter imports in backend test modules. | Planned: a backend module may use shared core and one adapter, never both. Explicit adapter directories cannot import the other adapter; an explicit core directory cannot import concrete adapters. No new framework or separate CI stage. |
-| Attached pattern replay | Eliminate no-change count edits in the four adapter geometry cases. Restore each dimension once; retain every distinct state, measurement and saved reopen. | Planned: 14 redundant parameter calls and persistence cycles removed; no change to the public follow-up port witness or VER IDs. |
+| Adapter isolation | Remove MitCAD imports and refusals from seven SolidCraft-related unit modules. Preserve the four explicitly linked legacy refusal checks in the MitCAD planner owner. | Passed at 47a49338. Reviewed all 43 SolidCraft integration modules, none mentions MitCAD. |
+| Core material-result ledger | Keep direct BodyExecution checks under the existing shared execution owner, not inside the pattern and fixed-participant feature test files. Merge the two identical scalar stale-result setups into one test with both scalar and final-root refusal checks. | Implemented; seven lifetime TEST IDs, ten fixed-selection cases and both transfer/recreation variants retained. Qualification pending. |
+| Adapter import boundaries | Extend the existing source architecture test owner to check concrete adapter imports in backend test modules. | Implemented: a backend module may use shared core and one adapter, never both. Explicit adapter directories cannot import the other adapter; an explicit core directory cannot import concrete adapters. No new framework or separate CI stage. |
+| Attached pattern replay | Eliminate no-change count edits in the four adapter geometry cases. Restore each dimension once; retain every distinct state, measurement and saved reopen. | Implemented: 14 redundant parameter calls and persistence cycles removed; no change to the public follow-up port witness or VER IDs. |
 
 Remaining review: inspect common placement and pattern quantity
 contracts, source and CAD replay matrices, and legacy product-like
@@ -278,43 +278,32 @@ coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
 The latest complete Draft verification is
-[run 50336437672](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50336437672),
-revision `64e64ba4`. All six generic named-ring cases passed,
-including the direct cut and repeated rim modifier. The two
-Draft evidence callers are corrected, and the previous edge-group
-console messages did not correspond to failed cases in the retained
-worker JUnit; both pass in the new full run.
+[run 50350264982](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50350264982),
+revision `47a49338`. All 4,721 cases, lint, formatting, types,
+composition and API evidence passed, including adapter isolation.
+The previous two complete runs also passed.
 
-| Test layer | Baseline c82c0464 | Verified 64e64ba4 |
-| --- | ---: | ---: |
-| Unit | 2,692 | 2,694 |
-| Source integration | 508 | 508 |
-| Tooling | 539 | 539 |
-| Architecture | 9 | 9 |
-| SolidCraft | 972 | 971 |
-| Total | 4,720 | 4,721 |
-| CAD phase (s) | 422.4 | 262.7 |
-| Full qualification (s) | 503.4 | 332.5 |
+| Test layer | Baseline c82c0464 | 64e64ba4 | 1b281ff1 | 47a49338 |
+| --- | ---: | ---: | ---: | ---: |
+| Unit | 2,692 | 2,694 | 2,694 | 2,694 |
+| Source integration | 508 | 508 | 508 | 508 |
+| Tooling | 539 | 539 | 539 | 539 |
+| Architecture | 9 | 9 | 9 | 9 |
+| SolidCraft | 972 | 971 | 971 | 971 |
+| Total | 4,720 | 4,721 | 4,721 | 4,721 |
+| CAD phase (s) | 422.4 | 262.7 | 310.9 | 347.2 |
+| Full qualification (s) | 503.4 | 332.5 | 397.6 | 429.3 |
 
-The measured full qualification time decreased by 34%, and
-the CAD phase by 38%, with four workers in each run. These are
-single-run observations, not a controlled benchmark; CLI launches
-remained 1,061. The principal structural removal is the two
-complete catalog-model cases, replaced by one small analytic
-composition case. The common named-ring cases now measure both
-lower rings and keep their identities through edits and reopening.
+These are separate runner observations, not controlled performance
+measurements. All runs used four workers and 1,061 CLI launches.
+The full catalog-model removal is verified; the later runtime
+variation does not establish a further speedup.
 
-Lint, formatting, types, composition and API evidence passed.
-Run 50337880073 at f33cd40b passed the unit, source integration,
-tooling and architecture tests but failed Ruff formatting on one
-blank line in the merged transaction test. CAD execution was
-blocked and API evidence incomplete. Apply the reported format
-change. The subsequent full run 50338426912 at 1b281ff1 passed all 4,721
-cases and API evidence (397.6 s total, 310.9 s CAD). Both the
-transaction consolidation and the reduced occurrence persistence
-checkpoints are verified. The timing varies between runners; no
-additional controlled speedup is established. Earlier failure
-records and the complete original design remain retained.
+The current candidate consolidates direct ledger tests, adds the
+adapter test boundary check and removes identical-value replay
+operations. Two duplicate scalar cases are consolidated, one
+architecture check added, and all other cases are expected to
+remain. The latest candidate requires exact-head qualification.
 
 Before Ready:
 

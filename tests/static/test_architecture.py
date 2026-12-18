@@ -2443,7 +2443,9 @@ def test_backend_test_adapter_boundaries() -> None:
                     imports.update(alias.name for alias in node.names)
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     imports.add(node.module)
-                    imports.update(f"{node.module}.{alias.name}" for alias in node.names)
+                    imports.update(
+                        f"{node.module}.{alias.name}" for alias in node.names
+                    )
             used = {
                 name.split(".")[2]
                 for name in imports
