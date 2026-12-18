@@ -385,6 +385,24 @@ selection change is needed. Compare actual case and qualification
 times after verification; do not claim a speedup from command
 counts alone.
 
+### Common primitive Boolean and example evidence tests
+
+The legacy curved-primitive test repeats the same source, target,
+volume and command assertions in its cut and contained join/intersect
+functions. Use the existing contained Boolean test for all three
+operations on Cone and Torus. Preserve the six cases and their
+independent expected volumes and bounds; only the two unmarked cut
+node IDs move to the common function. Assert one measured result
+for all operations. No geometry or command support changes.
+
+The two Revolve public examples and two legacy Cone/Torus examples
+also serialize the standard four evidence files manually. Use the
+existing sequence-aware writer with unchanged expected IR,
+measurements, artifacts and TEST IDs. Keep bespoke failure records,
+additional command evidence and the legacy generic shape example's
+different verification schema intact. No second evidence writer or
+new test infrastructure is required.
+
 ## 6. Verification and acceptance
 
 The functional verification compares authored semantic selection
