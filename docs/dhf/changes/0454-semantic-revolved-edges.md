@@ -359,6 +359,32 @@ distinct grouped feature/linked-owner and retained-section
 comparison obligations; do not delete them solely because their
 names refer to consumer projects.
 
+### Occurrence replay: separate editing from persistence checks
+
+The existing VER-OCCURRENCE-PATTERN-REPLAY requires editable
+quantities, exact poses, measured bodies, shared definition ownership,
+unrelated roots and saved reopening. The 30 initial direction/count
+cases and all ten edit transitions remain necessary to the existing
+matrix. Repeating the save/open/measurement sequence after every
+scalar edit is not necessary to prove those distinct behaviors.
+
+Keep the initial save and independent reopened measurement in all
+30 cases. Keep each of the ten edit commands and the complete
+geometry, pose, owner and feature check immediately afterward.
+Save and reopen again at negative pitch with expanded membership,
+count one after the pitch restoration and height change, regrowth
+from one after the source pose edit, and final restored offset.
+These four states distinguish the persisted sign, retirement,
+regeneration and combined edited state. Every edit is still
+measured and the last edited model is still retained. This removes
+six redundant save/open/measurement rounds per case (180 across
+the matrix) without removing cases or changing expected positions.
+The other assembly and retained member identity tests remain
+unchanged. No fixture, production code, worker count or test
+selection change is needed. Compare actual case and qualification
+times after verification; do not claim a speedup from command
+counts alone.
+
 ## 6. Verification and acceptance
 
 The functional verification compares authored semantic selection
