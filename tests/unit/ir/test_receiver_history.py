@@ -735,8 +735,9 @@ def test_join_operand_history_uses_the_producer_contract():
         map(id, (base, first, second))
     )
 
+
 def test_legacy_pattern_history_preserves_transparent_booleans_and_holes():
-    """Only cuts contribute indices; ordinary joins and intersections are transparent."""
+    """Retain cut indices across ordinary joins and intersections."""
     base = ShapeIR(BoxIR(20, 20, 6))
     tool = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))

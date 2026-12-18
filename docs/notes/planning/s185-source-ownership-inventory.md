@@ -375,10 +375,10 @@ permanent DEV integration.
 | Sketch entity type union and duplicated translation | SketchEntityIR owns symbolic displacement and concrete reconstruction. | Full run 50147341135 at 1c4e4ada. |
 | Central authored extrusion datum resolver | Original producer, rigid source operation and sketch own support and frame calculation. | Full run 50150199331 at 94d3657a. |
 | Separate Revolve/Loft material planning and section binding | One section-feature registration and original plan object own shared lowering and ordered dependencies. | Full run 50236002792 at 6b2ee71f. |
-| Relative placement and assembly planner fold the same owner poses separately | OwnerPoses holds transient exact-identity state; original occurrence and placement actions update it. | 33d4a865 source tests passed; lint corrected at 3ae276d3. Full rerun pending. |
+| Relative placement and assembly planner fold the same owner poses separately | OwnerPoses holds transient exact-identity state; original occurrence and placement actions update it. | Full run 50239517202 at 3ae276d3 and 50241491755 at d713b49c. |
 | SketchDimensionsIR concrete dimension union and duplicated curve-member lookup | Typed dimension owns target/unit/conflict; common reference resolver returns the original curve member. | Same gate as owner pose correction. |
-| SketchDimensionsIR reconstructs concrete seed geometry; projection does not expose common operands | Original geometry and segments supply seed values; projection exposes exact source and curve. | Prepared at 9c58bdab; not yet qualified. |
-| ShapeIR and Reference repeatedly classify Attachment/Alignment; those operations duplicate lineage and operands | PrimitivePlacementIR owns common references and lineage, with concrete frame calculations preserved. | Prepared at b1f8aaef; not yet qualified. |
+| SketchDimensionsIR reconstructs concrete seed geometry; projection does not expose common operands | Original geometry and segments supply seed values; projection exposes exact source and curve. | Full run 50241491755 at d713b49c. |
+| ShapeIR and Reference repeatedly classify Attachment/Alignment; those operations duplicate lineage and operands | PrimitivePlacementIR owns common references and lineage, with concrete frame calculations preserved. | Full run 50241491755 at d713b49c. |
 
 Remaining method-level findings must be assessed against concrete
 source, not inferred from this table: observed support restrictions,

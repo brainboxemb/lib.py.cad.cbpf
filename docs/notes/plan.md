@@ -82,18 +82,20 @@ The following table is the active finding-level progress record.
 
 The [S185 source ownership inventory](planning/s185-source-ownership-inventory.md)
 records the exact baseline module list, actual inspected declarations
-and the additional ownership gaps under R6. The original functional evidence and subsequent full Draft runs do
-not close R6. The latest fully verified candidate is 6b2ee71f, run
-50236002792 (2,627 unit, 508 source integration, 539 tooling, seven
-architecture and 972 SolidCraft cases). This includes the common
-operation and operand contracts, analytic primitive, sketch entity,
-occurrence validation, authored datum and Revolve/Loft planning
-corrections. The following owner-pose and driving-dimension candidate
-33d4a865 passed the source tests but failed lint; correction 3ae276d3
-requires its own full qualification. Further prepared seed, projection
-and primitive placement corrections are not yet qualified. The source
-declaration inventory is complete; method-level responsibility review
-and full R6 acceptance remain open.
+and the additional ownership gaps under R6. The original functional
+evidence and subsequent full Draft runs do not close R6. The latest
+fully verified candidate is d713b49c, run 50241491755 (2,639 unit,
+508 source integration, 539 tooling, seven architecture and 972
+SolidCraft cases). This includes the common operation and operand
+contracts, analytic primitive, sketch entity, occurrence validation,
+authored datum, Revolve/Loft planning, shared owner poses, typed
+driving dimensions, solver seeds, projection operands and primitive
+placement corrections. The earlier lint correction 3ae276d3 also
+passed full run 50239517202. The next prepared legacy pattern history
+correction d9cf09f0 replaces concrete family dispatch with explicit
+operation-owned index participation; its complete qualification is
+outstanding. The source declaration inventory is complete;
+method-level responsibility review and full R6 acceptance remain open.
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the
