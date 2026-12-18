@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from cbpf.backend.solidcraft import StubConnector
+from cbpf.backend.core.stub_connector import StubConnector
 from cbpf.shared.diagnostics import ForgeError
 
-STEP = Path(__file__).resolve().parents[3]
+STEP = Path(__file__).resolve().parents[4]
 
 
 def test_connector_rejects_unexpected_and_unused_messages() -> None:

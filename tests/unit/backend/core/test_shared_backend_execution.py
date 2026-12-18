@@ -160,23 +160,29 @@ def test_empty_material_and_no_material_result_are_distinct():
         execution.operand(3)
 
 
-def test_failed_transfer_preserves_current_result_ownership():
+@pytest.mark.parametrize("consumed", [(), ("A",)], ids=["collision", "transfer"])
+def test_failed_transfer_preserves_current_result_ownership(consumed):
     """Given: Two independent current bodies and their feature identities.
-    When: An invalid transition attempts to take an unrelated body.
-    Then: Preserve both result owners and leave the new index uncommitted.
+    When: A new or consuming operation attempts to take an already owned body.
+    Then: Preserve both result owners and allow a valid retry at the same index.
     """
     execution: BodyExecution[str, str] = BodyExecution()
     execution.record(("A",), feature="First")
     execution.record(("B",), feature="Second")
     with pytest.raises(ForgeError, match="Inconsistent"):
-        execution.record(("B",), consumed=("A",), feature="Rejected")
+        execution.record(("B",), consumed=consumed, feature="Rejected")
+    assert execution.live == {"A", "B"}
     assert execution.operand(0) == "A"
     assert execution.operand(1) == "B"
     assert execution.final((0, 1)) == ("A", "B")
     with pytest.raises(ForgeError, match="Missing named feature"):
         execution.feature(2)
-    execution.record(("A",), consumed=("A",), feature="Accepted")
-    assert execution.final((2, 1)) == ("A", "B")
+    replacement = "A" if consumed else "C"
+    execution.record((replacement,), consumed=consumed, feature="Accepted")
+    if consumed:
+        assert execution.final((2, 1)) == ("A", "B")
+    else:
+        assert execution.final((0, 1, 2)) == ("A", "B", "C")
     assert execution.feature(2) == "Accepted"
 
 
@@ -623,3 +629,20 @@ def test_fixed_operand_rejection_preserves_live_results(indices):
     assert execution.final((0, 1, 2, 4, 6)) == (10, 20, 30, 31, 40)
     assert execution.feature(0) == 100
     assert execution.feature(1) == 200
+
+
+def test_conflicting_feature_commit_leaves_body_ledger_unchanged():
+    """Given: A legacy staged feature on the next operation index.
+    When: Attempt a combined transition with a second feature identity.
+    Then: Reject before body mutation and preserve the original staged binding.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("Source",))
+    execution.record_feature(1, "Staged")
+    with pytest.raises(ForgeError, match="Invalid named feature"):
+        execution.record(("New",), consumed=("Source",), feature="Other")
+    assert execution.live == {"Source"}
+    assert execution.operand(0) == "Source"
+    execution.record(("New",), consumed=("Source",))
+    assert execution.feature(1) == "Staged"
+    assert execution.final((1,)) == ("New",)
