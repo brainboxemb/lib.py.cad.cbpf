@@ -497,7 +497,6 @@ class ShapeIR:
             result["appearance"] = self.appearance
         return result
 
-
     def _validate_restricted_metadata(self) -> None:
         """Keep material result metadata consistent with its declared history."""
         restriction = restricted_material(self)
