@@ -1526,3 +1526,35 @@ the two tests that assert feature-specific message text to assert the
 general diagnostic code and unchanged authored intent instead. Other
 existing rejection and supported-slice tests remain. No new MitCAD
 capability or change to the SolidCraft contract is authorized.
+
+
+### Remove redundant material Move paths
+
+ShapeIR.translated and BodyMoveIR.__post_init__ currently ask
+_move_partition for a concrete Split object to select a separate
+Move path. Both complete and retained partition classifications
+are already exposed by restricted_material. Retained Split results
+are composite geometry and their name is necessarily None under
+ShapeIR's existing metadata validation. The separate construction
+branch therefore produces the same BodyMoveIR as the ordinary
+ordered Move path, including the zero-offset identity rule.
+Use the existing material classification for the shared source
+guard; remove the special construction path and rename the guard
+to describe its validation-only responsibility.
+
+Frontend Shape.move currently resolves the identical split history
+twice when the original result is not a selected side. Resolve it
+once. Keep selected-side activation atomic and keep the existing
+ordinary versus exclusive material root ownership rules.
+The owner audit separately rejects selected sides with exactly the
+same admission condition as retained Split; collapse the duplicate
+condition while retaining the existing role-specific diagnostic.
+Exact producer/role registration and ownership accounting remain
+unchanged.
+
+Exercise retained and selected results on either side, with literal
+and symbolic moves, zero-offset identity, unnamed result metadata,
+exact original receiver and refusal of the complete partition.
+Preserve existing frontend atomic ownership, backend binding and
+saved model tests. This is removal of duplicate admission and
+construction paths, not support for new material continuations.
