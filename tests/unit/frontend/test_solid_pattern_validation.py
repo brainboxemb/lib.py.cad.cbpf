@@ -76,19 +76,20 @@ def test_unapplied_unrelated_and_multiply_applied_source_are_rejected():
 
 
 @pytest.mark.parametrize(
-    "alignment,reverse,original",
+    "count,alignment,reverse,original",
     [
-        ("start", False, (0, 0)),
-        ("start", True, (3, 2)),
-        ("end", False, (3, 2)),
-        ("end", True, (0, 0)),
-        ("center", False, (1, 1)),
-        ("center", True, (2, 1)),
-        (("center", "end"), (True, False), (2, 2)),
+        ((4, 3), "start", False, (0, 0)),
+        ((4, 3), "start", True, (3, 2)),
+        ((4, 3), "end", False, (3, 2)),
+        ((4, 3), "end", True, (0, 0)),
+        ((4, 3), "center", False, (1, 1)),
+        ((4, 3), "center", True, (2, 1)),
+        ((4, 3), ("center", "end"), (True, False), (2, 2)),
+        ((3, 3), "center", False, (1, 1)),
     ],
 )
 @pytest.mark.verifies("VER-SOLPAT-OMISSION-INVALID", id="TEST-SOLPAT-OMISSION-INVALID")
-def test_feature_grid_cannot_omit_original(alignment, reverse, original):
+def test_feature_grid_cannot_omit_original(count, alignment, reverse, original):
     """Given: A rectangular applied hole pattern with different original placements.
     When: Omit the physical initial grid index occupied by the original.
     Then: Reject the request during model definition.
@@ -99,7 +100,7 @@ def test_feature_grid_cannot_omit_original(alignment, reverse, original):
     with pytest.raises(ForgeError, match="original seed") as caught:
         plate.rectangular_pattern(
             hole,
-            count=(4, 3),
+            count=count,
             spacing=12,
             alignment=alignment,
             reversed=reverse,

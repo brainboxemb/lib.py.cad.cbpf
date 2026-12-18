@@ -166,7 +166,6 @@ def test_automatic_pattern_rejects_unsupported_context(kind):
         ModelIR((root.to_ir(),))
 
 
-@pytest.mark.parametrize("domain", ["applied", "sketch"])
 @pytest.mark.parametrize(
     "count, alignment, reverse, seed",
     [
@@ -180,8 +179,8 @@ def test_automatic_pattern_rejects_unsupported_context(kind):
         ((3, 3), "center", False, (1, 1)),
     ],
 )
-def test_original_is_refused_at_authoring(domain, count, alignment, reverse, seed):
-    """Given: The original physical grid position in either applied domain.
+def test_original_is_refused_at_authoring(count, alignment, reverse, seed):
+    """Given: The original physical grid position of a sketch pattern.
     When: Author suppression of that original position.
     Then: Reject during model definition, before adding a pattern.
     """
@@ -193,14 +192,10 @@ def test_original_is_refused_at_authoring(domain, count, alignment, reverse, see
         "suppress": [seed],
     }
     with pytest.raises(ForgeError, match="original seed") as caught:
-        if domain == "applied":
-            base = Box(120, 100, 8)
-            hole = Hole(d=6).on(base.top)
-            (base + hole).rectangular_pattern(hole, **kwargs)
-        else:
-            with Sketch() as sketch:
-                circle = Circle2D(d=6)
-                sketch.rectangular_pattern(circle, **kwargs)
+        with Sketch() as sketch:
+            circle = Circle2D(d=6)
+            sketch.rectangular_pattern(circle, **kwargs)
+    assert caught.value.code == "INVALID_SKETCH_PATTERN"
     assert caught.value.phase == "model_definition"
 
 
