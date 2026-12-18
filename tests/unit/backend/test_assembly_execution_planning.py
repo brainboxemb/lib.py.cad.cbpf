@@ -15,7 +15,7 @@ from cbpf.ir.component import (
 )
 from cbpf.ir.operations.history import OperandCollection, OperandReference
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.pose import Pose
+from cbpf.ir.pose import OwnerPoses, Pose
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import ShapeIR
@@ -255,3 +255,24 @@ def test_independent_occurrence_operation_is_not_silently_ignored_by_planning():
         plan_assembly((owner,))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert caught.value.phase == "backend_translation"
+
+
+def test_assembly_planning_uses_the_same_authored_pose_state():
+    """Given: Ordered placements, a linked copy and a fresh instance.
+    When: Compare final neutral poses with the scheduled backend placements.
+    Then: Keep exact copy-time, relative and symbolic placement semantics.
+    """
+    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    at = PlacementIR(part, "at", (10, 20, 0), (0, 0, 90))
+    linked = OccurrenceIR(part)
+    move = PlacementIR(part, "move", (30, 0, 0))
+    fresh = OccurrenceIR(part, inherit_pose=False)
+    fresh_at = PlacementIR(fresh, "at", (60, 0, 0))
+    objects = (part, at, linked, move, fresh, fresh_at)
+    state = OwnerPoses.from_objects(objects)
+    plan = plan_assembly(objects)
+    last = {id(item.target): item.pose for item in plan.placements}
+    for target in (part, linked, fresh):
+        assert last[id(target)] == state.pose_of(target)
+    assert state.pose_of(linked).position == (10, 20, 0)
+    assert state.pose_of(part).position == (40, 20, 0)

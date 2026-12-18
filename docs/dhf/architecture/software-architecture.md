@@ -1008,6 +1008,48 @@ mutation is not safe to retry on the same body.
 
 ## 6. Components, sheet geometry and saved models
 
+### Authored occurrence pose ownership
+
+```mermaid
+classDiagram
+class OwnerPoses {
+    advance(item)
+    pose_of(item)
+    set_pose(item,pose)
+    from_objects(objects)
+}
+class Pose {
+    position
+    rotation
+    apply(action)
+    compose(child)
+}
+class OccurrenceOperationIR {
+    update_poses(poses)
+}
+OccurrenceOperationIR <|-- OccurrenceIR
+OccurrenceOperationIR <|-- PlacementIR
+OccurrenceOperationIR <|-- OccurrencePatternIR
+OccurrenceOperationIR <|-- JointIR
+OwnerPoses --> "0..*" Pose : transient exact identity state
+OwnerPoses ..> OccurrenceOperationIR : delegates authored pose effect
+OccurrenceIR --> OwnerPoses : snapshot or fresh pose
+PlacementIR --> OwnerPoses : ordered pose update
+OwnerPoses ..> ComponentIR : initialize identity
+AssemblyPlan ..> OwnerPoses : derive native scheduling inputs
+RelativePlacementIR ..> OwnerPoses : derive support and child poses
+```
+
+Relative placement and backend assembly scheduling fold the same
+original owner entries through OwnerPoses. The state is transient;
+it stores immutable pose values keyed by exact occurrence identity,
+not another history. OccurrenceIR owns copy-time or fresh identity
+inheritance and PlacementIR applies its original action through Pose.
+Joint and pattern actions do not alter this authored pre-joint state.
+Native placement suppression, scheduling and joint realization remain
+backend responsibilities. No new public modeling behavior is added.
+
+
 The neutral assembly planner owns authored owner-local poses and
 dependency ordering. SolidCraft realizes definitions, linked occurrences
 and captured placements in their qualified order. Copy-time inheritance

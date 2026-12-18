@@ -4,9 +4,7 @@ import math
 from typing import Literal, cast
 
 from cbpf.ir.component import (
-    ComponentIR,
     OccurrenceDatum,
-    OccurrenceIR,
     OwnerObject,
     PlacementIR,
     RelativePlacementIR,
@@ -22,8 +20,9 @@ from cbpf.ir.coordinates import (
     subtract_xyz,
 )
 from cbpf.ir.parameter import same_scalar_expression
-from cbpf.ir.pose import Pose
-from cbpf.ir.shape import BodyMoveIR, BodyRenameIR, BodyRotateIR, Reference
+from cbpf.ir.operations.origin import RigidDatumOperationIR
+from cbpf.ir.pose import OwnerPoses
+from cbpf.ir.shape import Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ, Frame, dot
 from cbpf.shared.geometry.rotation import Matrix3, multiply, rotation_matrix
@@ -37,15 +36,15 @@ def resolve_relative(
     Preserve the original support and child paths in the IR. The existing
     backend's first editable placement boundary still applies.
     """
-    poses = _owner_poses(objects)
+    poses = OwnerPoses.from_objects(objects)
     support = relative.support
     child = relative.child
     root = child.path[0]
-    if id(root) not in poses or id(support.path[0]) not in poses:
+    if root not in poses or support.path[0] not in poses:
         raise _invalid("Both datum roots must belong to the current assembly owner.")
     target_point, target_basis = _world_datum(support, poses)
     child_point, child_basis = _world_datum(child, poses)
-    root_pose = poses[id(root)]
+    root_pose = poses.pose_of(root)
     if relative.mode == "align":
         if not math.isclose(
             abs(dot(target_basis.z, child_basis.z)), 1, rel_tol=0, abs_tol=1e-9
@@ -95,29 +94,13 @@ def validate_relative_snapshot(
             raise _invalid("Relative datum snapshot has inconsistent rotation.")
 
 
-def _owner_poses(objects: tuple[OwnerObject, ...]) -> dict[int, Pose]:
-    poses: dict[int, Pose] = {}
-    for item in objects:
-        if isinstance(item, ComponentIR):
-            poses[id(item)] = Pose()
-        elif isinstance(item, OccurrenceIR):
-            if id(item.source) not in poses:
-                raise _invalid("Linked datum occurrence must retain its source.")
-            poses[id(item)] = poses[id(item.source)] if item.inherit_pose else Pose()
-        elif isinstance(item, PlacementIR):
-            if id(item.target) not in poses:
-                raise _invalid("Missing earlier occurrence placement.")
-            poses[id(item.target)] = poses[id(item.target)].apply(item)
-    return poses
-
-
 def _world_datum(
-    datum: OccurrenceDatum, poses: dict[int, Pose]
+    datum: OccurrenceDatum, poses: OwnerPoses
 ) -> tuple[ScalarXYZ, Frame]:
-    pose = poses[id(datum.path[0])]
+    pose = poses.pose_of(datum.path[0])
     for parent, child in zip(datum.path, datum.path[1:], strict=False):
-        local = _owner_poses(definition_of(parent).objects)
-        pose = pose.compose(local[id(child)])
+        local = OwnerPoses.from_objects(definition_of(parent).objects)
+        pose = pose.compose(local.pose_of(child))
     point, basis = _local_datum(datum)
     return add_xyz(pose.position, rotate_xyz(pose.rotation, point)), Frame(
         x=rotate_vector(pose.rotation, basis.x),
@@ -133,9 +116,7 @@ def _local_datum(datum: OccurrenceDatum) -> tuple[ScalarXYZ, Frame]:
     )
     reference = Reference(datum.shape, name)
     geometry = datum.shape.geometry
-    if reference.is_extrusion_datum or isinstance(
-        geometry, (BodyMoveIR, BodyRotateIR, BodyRenameIR)
-    ):
+    if reference.is_extrusion_datum or isinstance(geometry, RigidDatumOperationIR):
         # Rigid history retains its existing qualified authored datum policy.
         return reference.extrusion_datum()
     support = reference.primitive_datum()

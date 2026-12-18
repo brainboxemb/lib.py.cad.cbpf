@@ -731,6 +731,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/assembly_placement.py": {
+            "cbpf.ir.operations.origin",
             "math",
             "typing",
             "cbpf.ir.component",
@@ -801,6 +802,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "cbpf.ir.pose",
             "abc",
             "cbpf.ir.pattern_quantities",
             "cbpf.shared.geometry.keep",

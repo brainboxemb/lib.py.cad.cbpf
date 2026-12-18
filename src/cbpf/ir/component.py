@@ -21,6 +21,7 @@ from cbpf.ir.operations.history import (
     material_dependencies,
 )
 from cbpf.ir.pattern_quantities import pattern_count, pattern_scalar
+from cbpf.ir.pose import OwnerPoses, Pose
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
@@ -51,6 +52,9 @@ class OccurrenceOperationIR(AuthoredOperationIR):
     def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
         """Serialize this action using the containing owner's exact indices."""
         ...
+
+    def update_poses(self, poses: OwnerPoses) -> None:
+        """By default an action does not alter the authored pre-joint poses."""
 
 
 @dataclass(frozen=True)
@@ -194,6 +198,12 @@ class OccurrenceIR(OccurrenceOperationIR):
                 "Copying attached occurrences or joint assemblies is deferred."
             )
         owner.register_occurrence(self)
+
+    def update_poses(self, poses: OwnerPoses) -> None:
+        """Snapshot the earlier source pose or start a fresh identity instance."""
+        if self.source not in poses:
+            raise _invalid_datum("Linked datum occurrence must retain its source.")
+        poses.set_pose(self, poses.pose_of(self.source) if self.inherit_pose else Pose())
 
     def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
         """Bind the existing linked-copy payload to its exact source index."""
@@ -438,6 +448,12 @@ class PlacementIR(OccurrenceOperationIR):
             from cbpf.ir.assembly_placement import validate_relative_snapshot
 
             validate_relative_snapshot(self, owner.objects[:before])
+
+    def update_poses(self, poses: OwnerPoses) -> None:
+        """Apply this exact authored action to its earlier occurrence."""
+        if self.target not in poses:
+            raise _invalid_datum("Missing earlier occurrence placement.")
+        poses.set_pose(self.target, poses.pose_of(self.target).apply(self))
 
     def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
         """Bind the existing placement payload to its target and support."""
