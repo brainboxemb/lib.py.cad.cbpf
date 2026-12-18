@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
+from cbpf.ir.primitives3d.primitive import CentrallySymmetricPrimitiveIR, ScalarXYZ
 from cbpf.ir.scalar import ScalarIR, add_scalar, scale_scalar
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Axis, Vector
@@ -12,7 +12,7 @@ from cbpf.shared.geometry.frame import Frame
 
 
 @dataclass(frozen=True)
-class CylinderIR(PrimitiveGeometryIR):
+class CylinderIR(CentrallySymmetricPrimitiveIR):
     """A centered cylinder with an authored Cartesian axis direction."""
 
     diameter: float | ScalarIR

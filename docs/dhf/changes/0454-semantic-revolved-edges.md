@@ -1261,3 +1261,10 @@ replay evidence. Add neutral tests for the four anchored centers,
 unsupported corner/producer cases, and an ordered Move/Rotate/Scale
 chain retaining a material vertex. The public ScalePivot contract and
 serialized fields remain unchanged.
+
+The prepared implementation removes the centralized recursive dispatch.
+The symmetric primitive class owns center selection and Box owns its
+material vertex. Move, Rotate and Scale own the relative vector
+calculation. Eleven additional neutral cases cover anchored centers,
+unsupported producers and the ordered material point. Existing
+serialization and backend qualification remain required.

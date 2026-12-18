@@ -6,18 +6,23 @@ import pytest
 
 from cbpf.ir.operations.history import Continuity, Relation
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR
+from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from cbpf.ir.scalar import BinaryIR, LiteralIR, scalar_value
 from cbpf.ir.shape import (
     AlignmentIR,
     AttachmentIR,
+    BodyMoveIR,
+    BodyRenameIR,
+    BodyRotateIR,
     PrimitivePlacementIR,
     Reference,
+    ScaleIR,
     ShapeIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 
 @pytest.mark.parametrize(
@@ -186,3 +191,68 @@ def test_relative_primitive_placement_shares_exact_participants_and_frames(
     assert moved.geometry is operation
     assert Reference(moved, "bottom").frame().point == (2, 3, 9)
     assert child.origin_coordinates() == (0, 0, 0)
+
+
+@pytest.mark.parametrize(
+    "primitive, expected",
+    [
+        (BoxIR(6, 4, 8), (3, 2, 4)),
+        (CylinderIR(6, 8), (3, 3, 4)),
+        (SphereIR(3), (3, 3, 3)),
+        (TorusIR(5, 2), (7, 7, 2)),
+    ],
+)
+def test_scale_pivot_anchored_center(primitive, expected):
+    """Given: A centrally symmetric primitive anchored at a bounds corner.
+    When: Resolve the associated center before scaling.
+    Then: Preserve the exact relative center, not the constructor anchor.
+    """
+    shape = ShapeIR(primitive, anchor=Anchor.FRONT_BOTTOM_LEFT)
+    intent = ScaleIR(shape, 2, ScalePivot.center())
+    assert intent.pivot_coordinates() == expected
+
+
+@pytest.mark.parametrize("primitive", [CylinderIR(6, 8), SphereIR(3), TorusIR(5, 2)])
+def test_scale_pivot_nonmaterial_bounds_corner(primitive):
+    """Given: A symmetric primitive without a supported material corner.
+    When: Select a bounds vertex.
+    Then: Refuse the corner instead of inferring material topology.
+    """
+    with pytest.raises(ForgeError, match="original Box") as error:
+        ScaleIR(ShapeIR(primitive), 2, ScalePivot.vertex(Anchor.BACK_TOP_RIGHT))
+    assert error.value.code == "INVALID_SCALE"
+
+
+def test_scale_pivot_relative_vector_through_ordered_transforms():
+    """Given: A corner-anchored box, moved, rotated and nonuniformly scaled.
+    When: Resolve its original opposite corner.
+    Then: Preserve the original material point through all three operations.
+    """
+    stock = ShapeIR(BoxIR(6, 4, 8), anchor=Anchor.FRONT_BOTTOM_LEFT)
+    shift = ParameterIR("shift_mm", LiteralIR(10), "mm")
+    moved = ShapeIR(BodyMoveIR(stock, (shift, 20, 30)))
+    rotated = ShapeIR(BodyRotateIR(moved, (0, 0, 90)))
+    scaled = ShapeIR(ScaleIR(rotated, (2, 3, 1), (10, 20, 30)))
+    point = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)
+    assert tuple(map(scalar_value, ScaleIR(scaled, 1, point).pivot_coordinates())) == (
+        2,
+        38,
+        38,
+    )
+
+
+@pytest.mark.parametrize("kind", ["cone", "rename", "unknown"])
+def test_scale_pivot_unsupported_producer(kind):
+    """Given: A primitive without a supported pivot or an unsupported operation.
+    When: Select the associated center.
+    Then: Refuse rather than following an arbitrary source dependency.
+    """
+    if kind == "cone":
+        shape = ShapeIR(ConeIR(6, 8))
+    elif kind == "rename":
+        shape = ShapeIR(BodyRenameIR(ShapeIR(BoxIR(6, 4, 8)), "Stock"))
+    else:
+        shape = ShapeIR(_IndependentPrimitive())
+    with pytest.raises(ForgeError, match="stable symmetric primitive") as error:
+        ScaleIR(shape, 2, ScalePivot.center())
+    assert error.value.code == "INVALID_SCALE"

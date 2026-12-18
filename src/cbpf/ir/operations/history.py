@@ -13,7 +13,9 @@ from cbpf.shared.diagnostics import ForgeError
 if TYPE_CHECKING:
     from cbpf.ir.coordinates import ScalarXYZ
     from cbpf.ir.shape import ShapeIR
+    from cbpf.shared.geometry import Anchor
     from cbpf.shared.geometry.frame import XYZ, Frame
+    from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 
 class Relation(str, Enum):
@@ -194,6 +196,14 @@ class OperationIR(AuthoredOperationIR):
     ) -> tuple[ScalarXYZ, Frame] | None:
         """Resolve authored support, or declare that this producer has none."""
         return None
+
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Resolve an authored scale point relative to this result's origin."""
+        raise ForgeError(
+            "INVALID_SCALE",
+            "Associated pivots require a stable symmetric primitive.",
+            "model_definition",
+        )
 
     def material_restriction(self) -> RestrictedMaterial | None:
         """Declare a restriction introduced by this operation, if any."""

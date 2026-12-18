@@ -656,6 +656,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
         },
         "ir/operations/history.py": {
+            "cbpf.shared.geometry",
+            "cbpf.shared.geometry.scale_pivot",
             "cbpf.ir.coordinates",
             "cbpf.shared.geometry.frame",
             "cbpf.shared.geometry.keep",
@@ -1228,6 +1230,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.primitives3d.torus",
         },
         "ir/primitives3d/primitive.py": {
+            "cbpf.ir.coordinates",
+            "cbpf.shared.geometry.scale_pivot",
             "cbpf.shared.diagnostics",
             "abc",
             "cbpf.ir.scalar",
@@ -1277,6 +1281,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.primitives3d.primitive",
         },
         "ir/primitives3d/box.py": {
+            "cbpf.shared.geometry",
             "typing",
             "cbpf.ir.shape",
             "math",
@@ -2470,7 +2475,8 @@ def test_retired_pattern_selection_paths_are_absent() -> None:
         r"\b(?:LegacyPatternRole|legacy_pattern_role|legacy_pattern_history|"
         r"cut_history|pattern_history|source_step|operation_ref|"
         r"direct_pattern_sources|is_direct_pattern_source|"
-        r"history_offset|at_history_offset|operation_offsets|resolve_operation_refs)\b"
+        r"history_offset|at_history_offset|operation_offsets|resolve_operation_refs|"
+        r"_scale_pivot_relative)\b"
     )
     remaining = []
     for root in (SOURCE, SOURCE.parents[1] / "tests"):

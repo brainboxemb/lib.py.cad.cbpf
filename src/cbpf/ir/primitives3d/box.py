@@ -5,9 +5,10 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
+from cbpf.ir.primitives3d.primitive import CentrallySymmetricPrimitiveIR, ScalarXYZ
 from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Anchor
 from cbpf.shared.geometry.frame import XYZ, Frame
 
 if TYPE_CHECKING:
@@ -15,7 +16,7 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True)
-class BoxIR(PrimitiveGeometryIR):
+class BoxIR(CentrallySymmetricPrimitiveIR):
     """Immutable box centered on the XYZ origin, in millimeters.
 
     Attributes:
@@ -46,6 +47,10 @@ class BoxIR(PrimitiveGeometryIR):
             scale_scalar(self.width, 0.5),
             scale_scalar(self.height, 0.5),
         )
+
+    def material_vertex_offset(self, anchor: Anchor) -> ScalarXYZ:
+        """A complete Box corner is an actual material vertex."""
+        return self.anchor_offset(anchor)
 
     def local_cardinal_half_extents(self) -> ScalarXYZ:
         """Return local box supports; the authored axes are Cartesian."""

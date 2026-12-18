@@ -2,11 +2,13 @@
 
 from abc import ABC, abstractmethod
 
+from cbpf.ir.coordinates import add_xyz, negate_xyz
 from cbpf.ir.operations.history import OperationIR
 from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor
 from cbpf.shared.geometry.frame import Frame
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 Scalar = float | ScalarIR
 ScalarXYZ = tuple[Scalar, Scalar, Scalar]
@@ -48,3 +50,28 @@ class PrimitiveGeometryIR(OperationIR, ABC):
     @abstractmethod
     def to_dict(self) -> dict[str, object]:
         """Return the backend-neutral inspection representation."""
+
+
+class CentrallySymmetricPrimitiveIR(PrimitiveGeometryIR, ABC):
+    """Primitive whose center of symmetry coincides with its bounds center."""
+
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Resolve a center or supported material vertex from the authored anchor."""
+        delta = negate_xyz(self.anchor_offset(anchor))
+        if pivot.kind == "center":
+            return delta
+        if pivot.anchor is None:
+            raise ForgeError(
+                "INVALID_SCALE",
+                "Material vertex pivots require an original Box.",
+                "model_definition",
+            )
+        return add_xyz(delta, self.material_vertex_offset(pivot.anchor))
+
+    def material_vertex_offset(self, anchor: Anchor) -> ScalarXYZ:
+        """Reject a bounds corner that is not a supported material vertex."""
+        raise ForgeError(
+            "INVALID_SCALE",
+            "Material vertex pivots require an original Box.",
+            "model_definition",
+        )

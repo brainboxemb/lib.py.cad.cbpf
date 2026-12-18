@@ -59,7 +59,7 @@ from cbpf.ir.pattern_quantities import (
     validate_grid_indices,
 )
 from cbpf.ir.presentation import MaterialIR, rgb_color
-from cbpf.ir.primitives3d import BoxIR, CylinderIR, SphereIR, TorusIR
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import (
     CounterboreIR,
     CountersinkIR,
@@ -333,6 +333,10 @@ class ShapeIR:
         else:
             datum = self.origin_coordinates()
         return self.translated(*add_xyz(authored, negate_xyz(datum)))
+
+    def scale_pivot_relative(self, pivot: ScalePivot) -> ScalarXYZ:
+        """Ask the exact producer for a point relative to the authored origin."""
+        return self.producer.scale_pivot_relative(_anchor(self.anchor), pivot)
 
     def origin_position(self) -> XYZ:
         """Resolve a numeric authored origin for operations requiring a rigid frame."""
@@ -834,7 +838,7 @@ class ScaleIR(AuthoredOriginIR):
                 factor = positive_scalar_dimension(self.factor, "scale factor")
             if isinstance(self.origin, ScalePivot):
                 origin: XYZ | ScalePivot = self.origin
-                _scale_pivot_relative(self.source, self.origin)
+                self.source.scale_pivot_relative(self.origin)
             else:
                 if not isinstance(self.origin, tuple) or len(self.origin) != 3:
                     raise _invalid_scale("Expected a literal XYZ or ScalePivot.")
@@ -863,7 +867,7 @@ class ScaleIR(AuthoredOriginIR):
         x, y, z = self.source.origin_coordinates()
         fx, fy, fz = self.factors()
         if isinstance(self.origin, ScalePivot):
-            dx, dy, dz = _scale_pivot_relative(self.source, self.origin)
+            dx, dy, dz = self.source.scale_pivot_relative(self.origin)
             return (
                 add_scalar(x, scale_length_by(dx, add_scalar(1, scale_scalar(fx, -1)))),
                 add_scalar(y, scale_length_by(dy, add_scalar(1, scale_scalar(fy, -1)))),
@@ -884,12 +888,22 @@ class ScaleIR(AuthoredOriginIR):
             return self.factor
         return (self.factor, self.factor, self.factor)
 
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Scale the original material point's relative length vector."""
+        x, y, z = self.source.scale_pivot_relative(pivot)
+        fx, fy, fz = self.factors()
+        return (
+            scale_length_by(x, fx),
+            scale_length_by(y, fy),
+            scale_length_by(z, fz),
+        )
+
     def pivot_coordinates(self) -> ScalarXYZ:
         """Resolve the selected point before this scale, retaining expressions."""
         if isinstance(self.origin, ScalePivot):
             return add_xyz(
                 self.source.origin_coordinates(),
-                _scale_pivot_relative(self.source, self.origin),
+                self.source.scale_pivot_relative(self.origin),
             )
         return self.origin
 
@@ -957,6 +971,10 @@ class BodyMoveIR(RigidDatumOperationIR):
     def origin_coordinates(self) -> ScalarXYZ:
         """Translate the authored source datum without evaluating expressions."""
         return add_xyz(self.source.origin_coordinates(), self.offset)
+
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Translation preserves a point relative to the authored origin."""
+        return self.source.scale_pivot_relative(pivot)
 
     def transform_datum(
         self, origin: ScalarXYZ, basis: Frame
@@ -1189,6 +1207,12 @@ class BodyRotateIR(RigidDatumOperationIR):
                 "INVALID_ROTATION", "Expected nonzero rotation.", "model_definition"
             )
         object.__setattr__(self, "angles", angles)
+
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Rotate the original relative vector, retaining symbolic angles."""
+        return rotate_relative_point(
+            self.source.scale_pivot_relative(pivot), self.angles
+        )
 
     def transform_datum(
         self, origin: ScalarXYZ, basis: Frame
@@ -2218,33 +2242,6 @@ def _split_result_reference() -> ForgeError:
         "Split material result is terminal and has no single body datum.",
         "model_definition",
     )
-
-
-def _scale_pivot_relative(shape: ShapeIR, pivot: ScalePivot) -> ScalarXYZ:
-    """Propagate a point relative to the authored origin, not a rigid frame."""
-    geometry = shape.geometry
-    if isinstance(geometry, BodyMoveIR):
-        return _scale_pivot_relative(geometry.source, pivot)
-    if isinstance(geometry, BodyRotateIR):
-        return rotate_relative_point(
-            _scale_pivot_relative(geometry.source, pivot), geometry.angles
-        )
-    if isinstance(geometry, ScaleIR):
-        x, y, z = _scale_pivot_relative(geometry.source, pivot)
-        fx, fy, fz = geometry.factors()
-        return (
-            scale_length_by(x, fx),
-            scale_length_by(y, fy),
-            scale_length_by(z, fz),
-        )
-    if not isinstance(geometry, (BoxIR, CylinderIR, SphereIR, TorusIR)):
-        raise _invalid_scale("Associated pivots require a stable symmetric primitive.")
-    delta = negate_xyz(geometry.anchor_offset(_anchor(shape.anchor)))
-    if pivot.kind == "center":
-        return delta
-    if not isinstance(geometry, BoxIR) or pivot.anchor is None:
-        raise _invalid_scale("Material vertex pivots require an original Box.")
-    return add_xyz(delta, geometry.anchor_offset(pivot.anchor))
 
 
 def _invalid_scale(message: str) -> ForgeError:

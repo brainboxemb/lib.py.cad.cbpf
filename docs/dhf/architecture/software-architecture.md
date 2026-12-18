@@ -251,6 +251,7 @@ class OperationIR {
     material_dependencies()
     has_associative_datum()
     associative_datum(owner,normal)
+    scale_pivot_relative(anchor,pivot)
     material_restriction()
     allows_feature_name()
     operation_name_receiver()
@@ -388,11 +389,12 @@ registration and rejects unregistered geometry.
 classDiagram
 direction LR
 OperationIR <|-- PrimitiveGeometryIR
-PrimitiveGeometryIR <|-- BoxIR
-PrimitiveGeometryIR <|-- CylinderIR
+PrimitiveGeometryIR <|-- CentrallySymmetricPrimitiveIR
+CentrallySymmetricPrimitiveIR <|-- BoxIR
+CentrallySymmetricPrimitiveIR <|-- CylinderIR
 PrimitiveGeometryIR <|-- ConeIR
-PrimitiveGeometryIR <|-- SphereIR
-PrimitiveGeometryIR <|-- TorusIR
+CentrallySymmetricPrimitiveIR <|-- SphereIR
+CentrallySymmetricPrimitiveIR <|-- TorusIR
 OperationIR <|-- ExtrudeIR
 OperationIR <|-- RevolveIR
 OperationIR <|-- LoftIR
@@ -719,6 +721,7 @@ class ShapeIR {
 class OperationIR {
     has_associative_datum()
     associative_datum(owner,normal)
+    scale_pivot_relative(anchor,pivot)
 }
 class RigidDatumOperationIR {
     source : ShapeIR
@@ -730,7 +733,8 @@ OperationIR <|-- ExtrudeIR
 OperationIR <|-- LoftIR
 OperationIR <|-- BooleanIR
 OperationIR <|-- PrimitiveGeometryIR
-PrimitiveGeometryIR <|-- BoxIR
+PrimitiveGeometryIR <|-- CentrallySymmetricPrimitiveIR
+CentrallySymmetricPrimitiveIR <|-- BoxIR
 OperationIR <|-- AuthoredOriginIR
 AuthoredOriginIR <|-- SourceOperationIR
 SourceOperationIR <|-- RigidDatumOperationIR
