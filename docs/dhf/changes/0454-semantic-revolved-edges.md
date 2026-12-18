@@ -793,3 +793,41 @@ use the shared contract; the SolidCraft supported-operation
 mapping remains unchanged. Two source test cases cover original
 participants, serialized payload, exact frames and subsequent Move.
 Full exact-head qualification remains outstanding.
+
+
+## R6 — legacy pattern history ownership
+
+At the inspected candidate d713b49c, legacy_pattern_history in
+ir/operations/history.py imports HoleIR and BooleanIR at runtime and
+classifies both operation families. It combines traversal, eligibility
+and the legacy cut-before-join ordering. The generic operation history
+therefore depends on concrete producers even though their authored
+relationships are already explicit.
+
+Keep the existing receiver walk and its two ordered index groups.
+Each operation declares its legacy pattern role: stop the legacy
+walk, continue without contributing an index, contribute a cut, or
+contribute a direct revolve join. OperationIR defaults to stop.
+BooleanIR owns its existing cut, direct revolve join and skip decisions;
+HoleIR contributes a cut. All other producers retain their existing
+stop boundary, even if they are eligible via the newer exact operation
+offset contract. A normal join or intersection remains transparent to
+the legacy walk but contributes no index. The history owner only
+assembles the two groups; no concrete runtime import is needed.
+Do not broaden any feature eligibility, change wire fields, add a
+public selector, or claim new SolidCraft command support.
+
+Verify the original exact cut and direct revolve join indices,
+ordinary join and intersection transparency, hole ordering and
+a nonlegacy cut stopping the walk. Preserve all independent geometry
+and saved-edit tests. Remove the obsolete runtime dependency from
+the existing static architecture import inventory.
+
+The corrected occurrence/dimension head 3ae276d3 completed read-only
+qualification 50239517202 successfully, including the independent
+build, documentation, verification and pages jobs. Publication and
+archive jobs were skipped as expected for Draft. The four prepared
+descendant commits at d713b49c were advanced by a non-forced branch
+update after verifying ancestry and the exact prior head. Draft
+qualification 50241491755 is queued; do not supersede it solely for
+this next implementation.
