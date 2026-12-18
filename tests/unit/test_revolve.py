@@ -50,8 +50,11 @@ def test_shifted_symbolic_revolve_preserves_units_and_roots():
     }
     plan = ShapeTranslator().translate(model)
     assert len(plan) == 1
-    assert plan[0].revolution is not None
-    command = plan[0].revolution.command.bind_sketch(7).to_dict()
+    feature = plan[0].section_feature
+    assert feature is not None
+    assert isinstance(plan[0].command, RevolveCommand)
+    assert feature.sketch_dependencies()[0] is intent.source
+    command = feature.bind_sketches(plan[0].command, (7,)).to_dict()
     assert command["command"] == "solid.revolve"
     assert command["params"]["angle"] == "angle_deg"
 
@@ -84,7 +87,9 @@ def test_direct_revolve_pattern_plans_one_applied_feature(join):
     model = result.linear_pattern(count=2, spacing=20, source=tool)
     plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     assert len(plan) == 3
-    assert plan[1].revolution is not None
+    feature = plan[1].section_feature
+    assert feature is not None
+    assert feature.sketch_dependencies()[0] is tool.to_ir().geometry.source
     assert plan[1].pattern_source
     assert plan[1].target == 0
     assert isinstance(plan[1].command, RevolveCommand)
@@ -141,8 +146,11 @@ def test_positioned_principal_axis_retains_symbolic_origin(rotated):
     assert intent.axis.origin == intent.source.standard_origin()
     assert intent.axis.direction == axis.unit_vector()
     plan = ShapeTranslator().translate(ModelIR((body.to_ir(),)))
-    assert plan[0].revolution is not None
-    command = plan[0].revolution.command.bind_sketch(7).to_dict()
+    feature = plan[0].section_feature
+    assert feature is not None
+    assert isinstance(plan[0].command, RevolveCommand)
+    assert feature.sketch_dependencies()[0] is intent.source
+    command = feature.bind_sketches(plan[0].command, (7,)).to_dict()
     assert command["params"]["axis"] == {
         "origin": expected,
         "dir": list(axis.unit_vector()),

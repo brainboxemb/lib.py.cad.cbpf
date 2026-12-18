@@ -2019,8 +2019,6 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands",
             "cbpf.backend.solidcraft.named_edges",
             "cbpf.backend.solidcraft.translators.extrude",
-            "cbpf.backend.solidcraft.translators.loft",
-            "cbpf.backend.solidcraft.translators.revolve",
             "cbpf.ir.presentation",
             "cbpf.ir.shape",
             "cbpf.ir.sketch",

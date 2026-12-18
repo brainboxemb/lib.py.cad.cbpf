@@ -1568,3 +1568,20 @@ and observed API evidence; apply the exact reported format change
 and requalify. Earlier MitCAD run 50325606596 was cancelled when
 this candidate superseded it. S184 predecessor archive and permanent
 qualification are verified; S185 remains Draft.
+
+### Remove superseded section-plan inspection aliases
+
+The previous section-feature change deliberately kept the derived
+PlannedCommand.revolution and PlannedCommand.loft properties for
+source tests. The removal-first review at 168a04d2 identifies those
+as redundant inspection paths: product execution already consumes
+section_feature, including the existing sketch_dependencies and
+bind_sketches methods. The generic standalone/applied witness also
+uses that contract. Remove both aliases and their concrete plan
+imports. Migrate the original Revolve and Loft tests to the common
+plan, verifying exact original sketch identities and retaining the
+existing wire, material receiver and operation assertions. No
+additional abstraction, behavior or public API change is needed.
+
+This correction is prepared separately from the active qualification
+of 168a04d2; do not interrupt that run merely to publish it.

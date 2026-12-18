@@ -952,8 +952,9 @@ owns one explicit translator registration per qualified operation.
 Standalone realization and direct Boolean application share those
 registrations. The plan retains the original sketches and owns
 native command preparation and binding. PlannedCommand stores one
-section_feature object; the typed revolution and loft inspection
-properties are derived views of that original object.
+section_feature object. Source tests and execution inspect the same
+plan and bind its actual command; there are no family-specific
+inspection properties on PlannedCommand.
 
 ```mermaid
 classDiagram
