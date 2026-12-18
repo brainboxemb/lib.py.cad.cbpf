@@ -668,3 +668,30 @@ placement API is exposed.
 
 Local Git access was checked again and is blocked by DNS. Ruff and
 mypy are unavailable in the local environment.
+
+## R6 — typed driving dimension responsibility
+
+SketchDimensionsIR currently validates a concrete union and branches
+on coordinate, length, angle and size kinds. The actual dimension
+objects own scalar validation but not owner-local target validation
+or conflict semantics. The same source-to-curve-member resolution is
+duplicated in dimension and geometric-constraint validation.
+
+Introduce the common abstract SketchDimensionIR contract in the
+existing dimension module. Its original target is an authored operand;
+each existing dimension family validates its target and conflict key
+and declares its unit. The relationship collection remains responsible
+for ordered membership, seed checks and duplicate keys, not individual
+dimension kinds. Extract one exact curve-member resolution in the
+existing reference module; geometric constraints use it too. Preserve
+all current scalar unit metadata, wire fields, constructor signatures,
+error messages, seed restrictions and constraint behavior.
+
+Backend bindings explicitly admit the existing length, angle and
+coordinate types and reject unregistered neutral dimensions. Keep
+command-specific native kind mapping and observed verification in
+SolidCraft, not in IR. Verify original target identity, conflict keys
+and symbolic unit roles; a synthetic neutral dimension demonstrates
+generic owner validation and explicit unsupported backend binding.
+No public constraint API, solver semantics or new dimension kind is
+enabled.
