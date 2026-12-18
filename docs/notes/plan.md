@@ -84,18 +84,19 @@ The [S185 source ownership inventory](planning/s185-source-ownership-inventory.m
 records the exact baseline module list, actual inspected declarations
 and the additional ownership gaps under R6. The original functional
 evidence and subsequent full Draft runs do not close R6. The latest
-fully verified candidate is afd51005, run 50252396360 (2,645 unit,
+fully verified candidate is a3f3b4b, run 50253661576 (2,648 unit,
 508 source integration, 539 tooling, seven architecture and 972
-SolidCraft cases). It includes the earlier shared operation and
-operand contracts, primitive/sketch/occurrence ownership corrections,
-authored datum and section planning, owner poses, dimensions, solver
-seeds, projections and primitive placement. Run 50250540909 at
-609c39e5 verified legacy pattern indices, result references,
-operation names and restricted metadata; the subsequent complete
-run verifies the common sketch relationship curve classification.
-The next prepared correction reuses the shared receiver snapshots
-for shell, cylinder, Scale and Split source checks; full qualification
-is outstanding.
+SolidCraft cases), including shared adapter receiver snapshots.
+The maintainer clarified that replaced paths must be removed, not
+retained behind new contracts. The earlier legacy pattern-role
+refactor therefore remains an open R6 defect. Prioritize removal of
+the filtered legacy history and source_step, migrate named and direct
+selection to exact operation references, and reconcile adapter
+eligibility with actual operation and command spans. Verify existing
+behavior, update current fixtures and applicable consumers, and
+record concrete deletions before Ready. No compatibility layer or
+new optional feature coverage. Change 0454 records the revised
+acceptance conditions.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 

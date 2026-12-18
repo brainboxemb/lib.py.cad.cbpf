@@ -1042,3 +1042,53 @@ compatibility matrix. The subsequent adapter receiver-history
 correction requires its own full qualification. The architecture
 review tables and relationship diagram now distinguish implemented
 ownership from remaining observed solver and topology boundaries.
+
+## Maintainer correction — remove replaced history paths (2026-12-18)
+
+The maintainer explicitly rejects keeping the old pattern-history path
+beside the common operation model. The previous R6 legacy-role change
+moved an obsolete decision into OperationIR instead of eliminating it.
+It is not a completed architecture correction, despite passing tests.
+This supersedes the earlier requirement to retain source_step and its
+filtered index order. Remove the obsolete path within S185 before Ready;
+do not add a compatibility adapter, deprecated alias or new legacy role.
+
+Concrete current source at a3f3b4b:
+Shape._pattern_source still prefers a filtered pattern_history index
+and only falls back to operation_offsets. Feature._reference also
+consults that filtered history. BodyPatternIR resolves feature,
+source_step, operation_ref and operation_refs separately. The adapter
+then applies different eligibility and feature-span checks depending
+on whether the source was encoded as operation_ref. Merely renaming
+source_step would either reject previously working cut patterns or
+silently admit unverified combinations.
+
+Use the existing exact receiver OperationCollection and its offset
+resolution as the sole source identity. The public applied-object and
+Feature handle forms should resolve the same exact authored operation;
+a label is metadata, not an alternative history. Normalize them before
+planning, keeping existing owner checks and feature-name/suppression
+behavior. Remove source_step, LegacyPatternRole, legacy_pattern_history,
+ShapeIR.cut_history and ShapeIR.pattern_history and all overrides and
+callers. Replace encoding-dependent backend branching with actual
+selected operation/receiver and command-span eligibility. Keep the
+existing supported cut, hole, composed-cut, full-revolve join, modifier,
+repeat and detached-tool cases and explicit unsupported combinations;
+do not expand CAD capabilities as a side effect. Mirror and Pattern
+must consult the same exact operation identity model.
+
+Migrate current tests, examples, IR fixtures and applicable consumer
+models to exact references. Preserve independent geometry, command,
+identity, save/reopen, edit and refusal assertions. Historical accepted
+snapshots and reports are immutable; no rewriting accepted history.
+Inspect the actual diff against DEV and report removed product paths,
+remaining justified exceptions and any product size growth. No new
+legacy route or numerical code-size target. Full exact-head
+qualification and explicit removal evidence are required before Ready.
+The same removal-first rule applies to other replaced R6 paths:
+consolidation alone is insufficient if superseded code still executes.
+
+Full Draft run 50253661576 at a3f3b4b passed 2,648 unit,
+508 source integration, 539 tooling, seven architecture and 972
+SolidCraft cases. This verifies the adapter receiver-walk reuse;
+it does not satisfy the newly clarified removal requirement.

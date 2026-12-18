@@ -462,3 +462,15 @@ This prepared descendant requires complete verification.
 The common sketch curve classification passed full Draft run
 50252396360 at afd51005. The next adapter source correction remains
 a prepared descendant; no permanent DEV acceptance is claimed.
+
+## Removal-first correction
+
+The adapter receiver-walk change passed full run 50253661576 at
+a3f3b4b. The maintainer rejected retention of the legacy pattern path.
+The earlier operation-owned legacy-role result is therefore not
+accepted as closure. Change 0454 specifies deletion of the obsolete
+index model, its roles, queries, serialized selector and call sites,
+migration of consumers and tests, and common backend eligibility
+based on the actual selected operation and command spans. This is
+the next active implementation within R6; no source removal is
+claimed at this documentation checkpoint.
