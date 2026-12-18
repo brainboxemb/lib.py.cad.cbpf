@@ -1,6 +1,14 @@
 """Resolve SolidCraft edge names against exact observed face identities."""
 
-from cbpf.backend.solidcraft.edges import adjacent_faces
+import pytest
+
+from cbpf.backend.solidcraft.edges import (
+    adjacent_faces,
+    select_operation_edges,
+    select_provenance_edges,
+)
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Edges
 
 
 def test_nested_face_history_separator():
@@ -69,3 +77,43 @@ def test_numbered_seam_preserves_existing_seam_contract():
     Then: The result contains exactly the Cylinder face.
     """
     assert adjacent_faces("Cylinder|Cylinder~1", {"Cylinder"}) == {"Cylinder"}
+
+
+@pytest.mark.parametrize("operation", [False, True])
+@pytest.mark.parametrize(
+    "extra, message",
+    [
+        ({"index": 4, "name": "a|b"}, "Invalid native edge index"),
+        ({"index": -1, "name": "a|b"}, "Invalid native edge index"),
+        ({"index": True, "name": "a|b"}, "Invalid native edge index"),
+        ({"index": 5, "name": "a|missing"}, "Unresolved native edge adjacency"),
+        ({"index": 5, "name": "a|b|c"}, "Unresolved native edge adjacency"),
+        ({"index": 5, "name": None}, "Unresolved native edge adjacency"),
+        ({"index": 5, "name": "c"}, None),
+    ],
+)
+def test_provenance_consumers_validate_every_observed_edge(operation, extra, message):
+    """Given: A valid selected pair and a second observed edge.
+    When: Bind operation or paired face provenance.
+    Then: Reject invalid observations even after a match and ignore valid seams.
+    """
+    faces = [
+        {"name": name, "exact": True}
+        for name in ("a", "b", "c", "a|b", "b|c", "selected")
+    ]
+    edges = [{"index": 4, "name": "a|selected"}, extra]
+
+    def select():
+        if operation:
+            return select_operation_edges(
+                Edges.from_operation("cut"), frozenset({"a"}), edges, faces
+            )
+        return select_provenance_edges(
+            frozenset({"a"}), frozenset({"selected"}), edges, faces
+        )
+
+    if message is None:
+        assert select() == (4,)
+    else:
+        with pytest.raises(ForgeError, match=message):
+            select()

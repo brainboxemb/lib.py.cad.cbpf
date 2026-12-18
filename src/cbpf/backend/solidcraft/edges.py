@@ -1,6 +1,7 @@
 """Resolve semantic edge selections against observed native topology."""
 
 import math
+from collections.abc import Iterator
 from typing import Any
 
 from cbpf.shared.diagnostics import ForgeError
@@ -243,17 +244,9 @@ def select_operation_edges(
             raise _invalid(f"Expected one exact {cardinal.value} face.")
         chosen.add(matches[0])
     result: list[int] = []
-    observed: set[int] = set()
     contributed: set[str] = set()
-    for edge in edges:
-        index, name = edge.get("index"), edge.get("name")
-        if type(index) is not int or index < 0 or index in observed:
-            raise _invalid("Invalid native edge index.")
-        observed.add(index)
-        pair = adjacent_faces(name, set(records)) if isinstance(name, str) else None
-        if pair is None:
-            raise _invalid("Unresolved native edge adjacency.")
-        if len(pair) != 2 or not (pair & generated):
+    for index, pair in _provenance_pairs(edges, set(records)):
+        if not (pair & generated):
             continue
         opposite = pair - generated
         if chosen and not (opposite & chosen):
@@ -283,21 +276,31 @@ def select_provenance_edges(
         or any(records[name].get("exact") is not True for name in first | second)
     ):
         raise _invalid("Missing, overlapping or stale exact face provenance.")
+    result = [
+        index
+        for index, pair in _provenance_pairs(edges, set(records))
+        if pair & first and pair & second
+    ]
+    if not result:
+        raise _invalid("No shared edges between the requested face lineages.")
+    return tuple(result)
+
+
+def _provenance_pairs(
+    edges: list[dict[str, Any]], names: set[str]
+) -> Iterator[tuple[int, frozenset[str]]]:
+    """Validate all observed edge indices and yield non-seam face pairs."""
     observed: set[int] = set()
-    result: list[int] = []
     for edge in edges:
         index, name = edge.get("index"), edge.get("name")
         if type(index) is not int or index < 0 or index in observed:
             raise _invalid("Invalid native edge index.")
         observed.add(index)
-        pair = adjacent_faces(name, set(records)) if isinstance(name, str) else None
+        pair = adjacent_faces(name, names) if isinstance(name, str) else None
         if pair is None:
             raise _invalid("Unresolved native edge adjacency.")
-        if len(pair) == 2 and pair & first and pair & second:
-            result.append(index)
-    if not result:
-        raise _invalid("No shared edges between the requested face lineages.")
-    return tuple(result)
+        if len(pair) == 2:
+            yield index, pair
 
 
 def observe_join_inputs(

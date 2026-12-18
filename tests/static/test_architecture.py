@@ -352,6 +352,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.vector",
         },
         "backend/solidcraft/edges.py": {
+            "collections.abc",
             "math",
             "typing",
             "cbpf.shared.diagnostics",

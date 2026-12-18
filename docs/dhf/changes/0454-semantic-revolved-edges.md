@@ -1386,3 +1386,9 @@ on repeated or invalid indices, ambiguous and missing adjacency, and a
 valid pair with a single-face seam. Preserve the existing generated
 face, join, and saved-edit CAD evidence. No new topology representation
 or public selector is introduced.
+
+The prepared correction removes the identical validation loop from both
+provenance selectors in favor of one iterator in the existing module.
+Fourteen cases cover invalid observations after a valid match and the
+single-face seam rule. The geometry-specific selection criteria remain
+unchanged. Full exact-head verification is still required.
