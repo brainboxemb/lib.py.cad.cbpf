@@ -197,7 +197,10 @@ class ShapeIR:
                     "model_definition",
                 )
         anchor = _anchor(self.anchor)
-        if not isinstance(self.geometry, PrimitiveGeometryIR) and anchor is not Anchor.CENTER:
+        if (
+            not isinstance(self.geometry, PrimitiveGeometryIR)
+            and anchor is not Anchor.CENTER
+        ):
             raise ForgeError(
                 "INVALID_ANCHOR", "Composite anchors are deferred.", "model_definition"
             )
@@ -363,7 +366,10 @@ class ShapeIR:
             raise _joint_result_reference()
         if isinstance(self.geometry, PrimitivePlacementIR):
             return self.local_frame().point
-        if not isinstance(self.geometry, PrimitiveGeometryIR) or self.anchor is Anchor.CENTER:
+        if (
+            not isinstance(self.geometry, PrimitiveGeometryIR)
+            or self.anchor is Anchor.CENTER
+        ):
             return self.position
         x, y, z = self.position
         dx, dy, dz = _anchor_offset(self.geometry, _anchor(self.anchor))

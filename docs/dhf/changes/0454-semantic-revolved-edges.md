@@ -1281,3 +1281,9 @@ Add the retired name to the existing source check and update the
 current architecture description. Historical records stay intact.
 Direct IR consumers must import PrimitiveGeometryIR from its defining
 module; public model constructors and serialization remain unchanged.
+
+The prepared descendant removes the PrimitiveIR alias, migrates all
+remaining ShapeIR uses to PrimitiveGeometryIR and extends the retired
+identifier check. The current architecture diagram shows the shared
+centrally symmetric primitive base. The exact-head qualification of
+these changes remains outstanding.

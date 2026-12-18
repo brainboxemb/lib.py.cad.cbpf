@@ -62,6 +62,11 @@ and API of the step in which they appear.
 
 ### Internal model and compatibility
 
+- **Removed:** The internal `PrimitiveIR` alias. Use `PrimitiveGeometryIR`
+  from `cbpf.ir.primitives3d.primitive` for the common analytic contract.
+  Associated scale points are resolved by the original geometry and
+  transformation operations; public model authoring is unchanged.
+
 - **Changed:** Applied Pattern and Mirror use one ordered operation
   reference collection. Removed the filtered cut/revolve index and
   alternative Pattern selector fields. Public model source keeps

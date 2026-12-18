@@ -495,3 +495,13 @@ functions, assigning both reference queries to the existing
 ShapeOperationCollection. No additional collection or history state
 is introduced; full exact-head qualification of this descendant
 and downstream catalog verification remain outstanding.
+
+## Associated scale and primitive ownership checkpoint
+
+The centralized ScalePivot geometry and transform dispatch is removed.
+Move, Rotate, Scale and the symmetric primitive base supply the relative
+point; Box alone supplies the material corner. The old PrimitiveIR
+compatibility alias and its export are removed. Eleven neutral cases
+check anchored centers, ordered transforms and unsupported sources.
+The exact candidate must pass the full qualification, including saved
+CAD replay. No additional public feature coverage is introduced.

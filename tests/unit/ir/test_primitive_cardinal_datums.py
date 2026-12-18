@@ -234,11 +234,8 @@ def test_scale_pivot_relative_vector_through_ordered_transforms():
     rotated = ShapeIR(BodyRotateIR(moved, (0, 0, 90)))
     scaled = ShapeIR(ScaleIR(rotated, (2, 3, 1), (10, 20, 30)))
     point = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)
-    assert tuple(map(scalar_value, ScaleIR(scaled, 1, point).pivot_coordinates())) == (
-        2,
-        38,
-        38,
-    )
+    actual = ScaleIR(scaled, 1, point).pivot_coordinates()
+    assert tuple(map(scalar_value, actual)) == (2, 38, 38)
 
 
 @pytest.mark.parametrize("kind", ["cone", "rename", "unknown"])

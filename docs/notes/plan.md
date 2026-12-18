@@ -87,15 +87,16 @@ evidence and subsequent full Draft runs do not close R6. The latest
 fully verified candidate is b95a5e5d, run 50279405402 (2,648 unit,
 508 source integration, 539 tooling, eight architecture and 972
 SolidCraft cases). It verifies deletion of the filtered pattern history
-and separate selectors, all migrated active tests and example IR,
-and the shared Pattern/Mirror reference collection. Both avoidable
-migration failures (50278113021 and 50278722891) are retained in
-Change 0454. The prepared descendant removes the remaining
-name-dependent span flag and four free offset helpers; the existing
-ShapeOperationCollection owns encoding and decoding with one receiver
-walk per query. Nine new source cases cover the common diagnostic,
-span ancestry and walk count. Exact-head qualification of this
-descendant and downstream catalog verification remain outstanding.
+and separate selectors. The next candidate 1891dfe8 passed the
+source tests and architecture check but failed formatting, blocking CAD
+and dependent API evidence. The exact formatter correction at e065ab69
+is under full qualification. The prepared descendant removes the
+centralized ScalePivot type dispatcher and the PrimitiveIR alias.
+The original operation owns the relative vector; the symmetric
+primitive base shares center selection and Box supplies the material
+corner. Eleven neutral cases are added. Existing placement, pivot and
+SolidCraft capability restrictions remain unchanged. Exact-head
+qualification and downstream catalog verification remain open.
 No compatibility layer or optional feature coverage.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
