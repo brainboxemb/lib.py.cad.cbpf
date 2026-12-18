@@ -474,3 +474,14 @@ migration of consumers and tests, and common backend eligibility
 based on the actual selected operation and command spans. This is
 the next active implementation within R6; no source removal is
 claimed at this documentation checkpoint.
+
+The removal implementation at 69b4511a replaces the old path rather
+than relocating it. Twelve product files change, +85/-204 before
+whitespace cleanup. Legacy role, filtered index, name lookup and
+singular selector fields are absent from the changed product source;
+Pattern and Mirror use the same operation reference collection.
+The previous direct-pattern demand flag is also removed. The
+static regression checks the entire product tree for those retired
+identifiers. The remaining adapter replay checks are explicit
+capability constraints, not identity selection. Full qualification
+and downstream consumer verification remain open.

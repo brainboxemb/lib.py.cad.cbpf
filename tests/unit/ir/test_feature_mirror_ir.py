@@ -97,7 +97,7 @@ def test_feature_mirror_ir_selects_recursive_pattern_source():
     """
     cut, _ = _receiver()
     pattern = ShapeIR(
-        BodyPatternIR(cut, "linear", (2,), (20,), (1, 0, 0), source_step=0)
+        BodyPatternIR(cut, "linear", (2,), (20,), (1, 0, 0), operation_refs=(0,))
     )
     reflected = FeatureMirrorIR(pattern, Plane.YZ, (0,))
     assert reflected.feature_sources()[0] is pattern

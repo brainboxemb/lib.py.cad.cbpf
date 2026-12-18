@@ -60,6 +60,17 @@ and API of the step in which they appear.
   needed. Partial turns, axis vertices and extrusion-cap selectors on
   revolutions are outside this scope.
 
+### Internal model and compatibility
+
+- **Changed:** Applied Pattern and Mirror use one ordered operation
+  reference collection. Removed the filtered cut/revolve index and
+  alternative Pattern selector fields. Public model source keeps
+  the existing Pattern signatures and Feature handles. Code that
+  constructs internal BodyPatternIR directly must use
+  `operation_refs=(offset,)` for one selected operation or a tuple
+  of offsets for several. The offset refers to the complete receiver
+  history, newest first. No compatibility alias is retained.
+
 ## [Step 0184] - 2026-12-16
 
 ### Public API and behavior

@@ -1,4 +1,5 @@
 import ast
+import re
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
@@ -2458,6 +2459,21 @@ def test_boundary_policy_examples() -> None:
     assert not _allowed_boundary(
         "cbpf.frontend.bodies.shape", "cbpf.compilation.loader"
     )
+
+
+def test_retired_pattern_selection_paths_are_absent() -> None:
+    """Given: The unified applied-operation selection contract.
+    When: Inspect the complete active production source tree.
+    Then: No former filtered history, alternate selector or mode flag remains.
+    """
+    retired = re.compile(
+        r"\b(?:LegacyPatternRole|legacy_pattern_role|legacy_pattern_history|"
+        r"cut_history|pattern_history|source_step|operation_ref|"
+        r"direct_pattern_sources|is_direct_pattern_source)\b"
+    )
+    for path in SOURCE.rglob("*.py"):
+        match = retired.search(path.read_text(encoding="utf-8"))
+        assert match is None, (path, match)
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

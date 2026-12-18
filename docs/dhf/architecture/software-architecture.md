@@ -255,7 +255,6 @@ class OperationIR {
     allows_feature_name()
     operation_name_receiver()
     allows_feature_pattern()
-    legacy_pattern_role()
     allows_join_operand_reference()
     provides_named_feature_faces()
 }
@@ -368,7 +367,7 @@ Component and occurrence ownership remains distinct.
 | Operation names | The producer supplies the exact eligible receiver, or none. ShapeIR validates spelling and receiver-history uniqueness; feature-name policy stays separate. Only the existing edge modifier family supplies a receiver for operation names. |
 | Restricted result metadata | ShapeIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver's name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata. |
 | Reference admission | Face and Reference use one ShapeIR check against the existing restricted material history. Analytic datum calculations and observed face binding retain their separate responsibilities. |
-| Legacy pattern indices | The producing operation declares its LegacyPatternRole. The history preserves newest-first cuts followed by newest-first direct revolve joins. Ordinary Boolean joins and intersections are transparent; all other operations stop unless they explicitly participate. Exact operation offsets remain a separate selection contract. |
+| Applied Pattern and Mirror sources | Both use the same exact receiver offsets and `resolve_operation_refs`. One or more original operations are stored as `operation_refs`; a named Feature handle resolves the same original operation as its applied operand. Backend eligibility is separate from identity. |
 | Source continuity | RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival. |
 | Application | Existing Operand/Application prepares exact ordered receiver snapshots. Validation uses lineage receiver identity and SAME continuity, then commits through existing atomic registration. |
 
@@ -649,8 +648,10 @@ Owner inspection binds role producer declarations by first authored use,
 without serializing the same Move source subtree at every level.
 
 Exact operation matching is independent of the requesting use.
-Pattern selection uses either a legacy index/name or a receiver-history
-offset. Exact fillet/chamfer results are eligible in neutral pattern intent;
+Pattern and Mirror selection use the same exact receiver-history offsets.
+Pattern stores a single ordered collection for one or more sources; a
+completed named Feature and its applied operand resolve identically.
+Exact fillet/chamfer results are eligible in neutral pattern intent;
 other MODIFIER relations are not admitted. The same policy
 governs source selection and offset encoding/decoding. Naming for
 configuration, cut suppression and geometric references retain their own
@@ -760,26 +761,26 @@ and the neutral history owner are separate from backend realization.
 
 ```mermaid
 flowchart TD
-    Start["Feature pattern request"] --> Source{"Exact source operand supplied?"}
-    Source -->|No| Legacy["Resolve optional named Feature or body-pattern mode"]
-    Source -->|Yes| Owner["Validate owner and reject simultaneous named selector"]
-    Owner --> Match["Walk exact receiver history: operation_matches"]
-    Match --> Policy["Filter by pattern eligibility"]
-    Policy --> One{"Exactly one eligible application?"}
-    One -->|No| Invalid["Reject missing or ambiguous application"]
-    One -->|Yes| Encode["Encode legacy source index or exact operation_ref offset"]
-    Legacy --> IR["BodyPatternIR"]
-    Encode --> IR
-    IR --> Decode["Decode with same requesting-use policy"]
+    Start["Pattern or applied Mirror request"] --> Source{"Source selection"}
+    Source -->|No sources| Whole["Whole-body operation"]
+    Source -->|Applied operands or results| Owner["Validate owner and exact applications"]
+    Source -->|Completed Feature| Named["Resolve exact original operation"]
+    Owner --> Encode["operation_offsets: validate and encode one or more sources"]
+    Named --> Encode
+    Encode --> IR["BodyPatternIR or FeatureMirrorIR"]
+    IR --> Decode["resolve_operation_refs: exact ordered snapshots"]
+    Whole --> WholePlan["Whole-body command planning"]
     Decode --> Backend{"Qualified adapter lowering for selected source?"}
     Backend -->|No| Unsupported["Backend translation diagnostic"]
     Backend -->|Yes| Plan["Typed plan with demanded feature span"]
 ```
 
 The distinct material-only default used by suppression is not replaced
-by pattern eligibility. Immediate modifier repeats and bounded grouped
-spans have their own measured backend requirements; do not infer
-arbitrary modifier combinations from neutral eligibility.
+by pattern eligibility. Immediate modifier repeats, cut/revolve replay
+and bounded grouped spans have their own measured backend requirements.
+A named composite cut retains its Combine command; an unnamed composed
+cut may use an ordered multi-command span. These depend on the selected
+operation and planned span, not the public handle used to select it.
 
 ## 4. Geometry and references
 
@@ -1187,7 +1188,7 @@ eligibility; they do not prove CAD support for additional operations.
 | Responsibility | Owner | Remaining review |
 | --- | --- | --- |
 | Material restriction and dependency | Exact operation or output role; OperationCollection traversal; ShapeIR reference and result metadata validation; component material ownership consumes the restriction | Distinguish remaining placement eligibility from material continuation and observed support. |
-| Authored feature naming and repeat eligibility | OperationIR and applicable overrides, including the original legacy index role and exact name-eligible receiver | Retain separate SolidCraft command eligibility and observed feature identity. |
+| Authored feature naming and repeat eligibility | OperationIR and applicable overrides, including exact name-eligible receiver and common repeat eligibility | Retain separate SolidCraft command eligibility and observed feature identity. |
 | Named feature face availability and join sources | Producer declares eligibility; OperationCollection resolves exact named snapshots and ordered join operands | Observed topology remains a separate backend responsibility. |
 | Origin, center, frame and orientation | Operation-owned associative datum, PrimitiveGeometryIR, PrimitivePlacementIR and ShapeIR coordinate composition | Review remaining absolute-position and analytic frame guards; do not equate authored support with observed CAD geometry. |
 | Complete and selected material sets | SplitIR, SplitSideIR, JointCutIR and execution result keys | Audit identity, consumption, ownership and all multi-result paths. |
@@ -1312,7 +1313,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
 | Sketch | Positioned SketchEntityIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions and projection operands | Geometric constraint operand representation and observed solver binding remain distinct from the copy-operation history. |
-| Shape | Exact immutable result snapshots, OperationIR producer, role-aware operands, authored associative support and operation-owned legacy index rules | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
+| Shape | Exact immutable result snapshots, OperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
 
 The component material-ownership walk now uses the same declared

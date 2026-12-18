@@ -11,6 +11,7 @@ from cbpf.backend.solidcraft.edges import (
 from cbpf.backend.solidcraft.named_edges import ObservedPick, ProfilePick, profile_faces
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.history import is_material_application
 
 
 def test_operation_labels_and_plan_bind_exact_receiver():
@@ -21,7 +22,7 @@ def test_operation_labels_and_plan_bind_exact_receiver():
     assert ir.name == "Plate"
     assert ir.operation_name == "cap"
     assert ir.feature_name is None
-    assert all(node.feature_name is None for node in ir.operations.snapshots())
+    assert not any(is_material_application(node) for node in ir.operations.snapshots())
     assert ir.to_dict()["operation_name"] == "cap"
     assert ir.geometry.source.operation_name == "outer"
     plan = ShapeTranslator().translate(ModelIR((ir,)))

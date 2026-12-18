@@ -56,7 +56,6 @@ class Feature:
         return self._intent
 
 
-
 _ACTIVE: ContextVar[Feature | None] = ContextVar("feature", default=None)
 
 

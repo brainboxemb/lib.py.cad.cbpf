@@ -1092,3 +1092,42 @@ Full Draft run 50253661576 at a3f3b4b passed 2,648 unit,
 508 source integration, 539 tooling, seven architecture and 972
 SolidCraft cases. This verifies the adapter receiver-walk reuse;
 it does not satisfy the newly clarified removal requirement.
+
+### Removal implementation
+
+The product correction 69b4511a deletes the legacy role enum,
+operation overrides, filtered history function, cut_history and
+pattern_history methods, and both source_step and operation_ref
+fields. BodyPatternIR now stores the same operation_refs tuple as
+FeatureMirrorIR for single and grouped selection. The former pattern
+feature-name field is removed; a completed Feature resolves its
+exact original snapshot through the existing operation-offset path.
+The source snapshot retains its name and suppression metadata.
+
+The actual selected operations and their planned command spans
+determine SolidCraft eligibility. The separate direct-pattern demand
+set is deleted. Named composite cuts retain their existing Combine
+command regardless of how selected; unnamed composed cuts retain
+the existing multi-command rule. This deliberately eliminates the
+old disagreement where choosing the same named composite via its
+applied operand was refused. The existing singular cut/revolve
+replay bounds, immediate modifiers, detached Draft joins and
+grouped source restrictions remain adapter checks, not an
+alternative identity model.
+
+Compared with the preceding candidate, the product correction
+changes 12 files, adding 85 and deleting 204 lines before the
+subsequent whitespace cleanup (net reduction 119 lines).
+The current tests and eight example IR fixtures are migrated to
+the new tuple. The existing negative geometry and command-span
+checks are retained; tests of removed index ordering are replaced
+with exact chronological identity assertions, and the same named
+and direct source now serializes identically. A static regression
+checks the entire active product tree for retired identifiers.
+Historical records and accepted snapshots remain unchanged.
+
+This is source-level removal evidence, not completed qualification.
+Full exact-head testing and downstream consumer verification remain
+outstanding. The public Pattern method signatures are unchanged;
+direct neutral IR consumers must use operation_refs=(offset,) or a
+tuple of several offsets. No compatibility alias is provided.

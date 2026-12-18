@@ -44,7 +44,7 @@ parameters:
   - {name: path, type: Sketch, kind: keyword-only, description: Completed one-contour path sketch.}
   - {name: count, type: Scalar, kind: keyword-only, description: Number of instances including the original.}
   - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch along the path in mm.}
-  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
+  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional completed named Feature reference; mutually exclusive with source.}
   - {name: suppress, type: "list[int] | None", kind: keyword-only, default: null, description: Initial zero-based feature positions to omit.}
 returns: Shape
 return_description: The repeated bodies or features.

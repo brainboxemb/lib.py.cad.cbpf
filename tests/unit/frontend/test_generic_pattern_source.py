@@ -57,13 +57,16 @@ def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):
     assert pattern.to_dict()["operation_refs"] == [offset]
 
 
-def test_named_and_direct_sources_share_one_serialized_reference():
+@pytest.mark.parametrize("composed", [False, True])
+def test_named_and_direct_sources_share_one_serialized_reference(composed):
     """Given: A named cut and a body-pattern receiver.
     When: Select the cut by handle or source or omit the source.
     Then: Both handles serialize identically and body patterns have no references.
     """
     base = Box(60, 40, 8)
     tool = Cylinder(d=5, h=20)
+    if composed:
+        tool = tool + Cylinder(d=3, h=20).move(x=2)
     with feature("Bore") as named:
         applied = base - tool
     direct = applied.linear_pattern(tool, count=2, spacing=12).to_ir().geometry

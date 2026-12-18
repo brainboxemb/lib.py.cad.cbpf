@@ -88,15 +88,16 @@ fully verified candidate is a3f3b4b, run 50253661576 (2,648 unit,
 508 source integration, 539 tooling, seven architecture and 972
 SolidCraft cases), including shared adapter receiver snapshots.
 The maintainer clarified that replaced paths must be removed, not
-retained behind new contracts. The earlier legacy pattern-role
-refactor therefore remains an open R6 defect. Prioritize removal of
-the filtered legacy history and source_step, migrate named and direct
-selection to exact operation references, and reconcile adapter
-eligibility with actual operation and command spans. Verify existing
-behavior, update current fixtures and applicable consumers, and
-record concrete deletions before Ready. No compatibility layer or
-new optional feature coverage. Change 0454 records the revised
-acceptance conditions.
+retained behind new contracts. The prepared product correction
+69b4511a deletes the old filtered history and selector fields.
+Pattern and Mirror now use one operation_refs collection, with
+source identity independent of public selection syntax. The
+subsequent test and fixture migration and architecture regression
+are included in the candidate. Existing backend restrictions
+are preserved by selected-operation and command-span checks.
+Full qualification and downstream consumer verification remain
+outstanding. No compatibility layer or optional feature coverage.
+Change 0454 records the concrete source deletions.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 
