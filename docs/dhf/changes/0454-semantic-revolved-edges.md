@@ -405,14 +405,13 @@ new test infrastructure is required.
 
 ## 6. Verification and acceptance
 
-The functional verification compares authored semantic selection
-with independently rebuilt coordinate-picked geometry. A stepped
-annulus proves the exact outer and inner rings, shoulder, volume
-and saved dimensional edits. The Standard and Luxury Star Knob
-witnesses use the catalog's actual six-relief construction; the
-lower-edge changes preserve geometry and material identity.
-The Standard witness also verifies the S184 drill-point volume
-change and unrelated outer-edge identity.
+The initial Star Knob research compared semantic selection with
+independently rebuilt coordinate-picked geometry. That evidence is
+retained in the historical qualified revision. The current library
+verification uses the stepped annulus and independent analytic
+geometry, including the exact outer and inner rings, shoulder,
+volume and saved dimensional edits. Dedicated Hole and modifier
+pattern tests retain their separate obligations.
 
 The Luxury variant has a separate existing interrupted upper
 `grip_top_fillet` saved-edit failure, reproduced with the original
@@ -447,9 +446,13 @@ composition case. The common named-ring cases now measure both
 lower rings and keep their identities through edits and reopening.
 
 Lint, formatting, types, composition and API evidence passed.
-The new common transaction and occurrence persistence changes
-require their own exact-head qualification; they do not have
-observed speed or correctness evidence yet. Earlier failure
+Run 50337880073 at f33cd40b passed the unit, source integration,
+tooling and architecture tests but failed Ruff formatting on one
+blank line in the merged transaction test. CAD execution was
+blocked and API evidence incomplete. Apply the reported format
+change. The transaction, occurrence checkpoints and subsequent
+primitive/example cleanup require full exact-head qualification;
+no additional measured performance result is claimed yet. Earlier failure
 records and the complete original design remain retained.
 
 Before Ready:

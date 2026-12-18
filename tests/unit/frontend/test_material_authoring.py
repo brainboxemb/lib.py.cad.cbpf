@@ -128,6 +128,7 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
                 map(id, sources)
             )
 
+
 @pytest.mark.parametrize("operation", ["scale", "split"])
 @pytest.mark.parametrize("metadata", ["configured", "edited"])
 def test_exclusive_preflight_without_collector(operation, metadata):
