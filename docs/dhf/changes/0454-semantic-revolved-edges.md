@@ -1268,3 +1268,16 @@ material vertex. Move, Rotate and Scale own the relative vector
 calculation. Eleven additional neutral cases cover anchored centers,
 unsupported producers and the ordered material point. Existing
 serialization and backend qualification remain required.
+
+
+### Remove the remaining primitive type alias
+
+ShapeIR still exports PrimitiveIR as a compatibility alias for
+PrimitiveGeometryIR. The active implementation has no second primitive
+contract. Replace the remaining ShapeIR annotations and type checks
+with their existing common base and remove the alias and export.
+The SolidCraft adapter already imports PrimitiveGeometryIR directly.
+Add the retired name to the existing source check and update the
+current architecture description. Historical records stay intact.
+Direct IR consumers must import PrimitiveGeometryIR from its defining
+module; public model constructors and serialization remain unchanged.
