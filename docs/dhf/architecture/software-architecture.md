@@ -1186,13 +1186,13 @@ eligibility; they do not prove CAD support for additional operations.
 
 | Responsibility | Owner | Remaining review |
 | --- | --- | --- |
-| Material restriction and dependency | Exact operation or output role; OperationCollection traversal; component material ownership consumes the restriction | Review placement and remaining result-shape guards against the same contract. |
-| Authored feature naming and repeat eligibility | OperationIR and applicable overrides | Legacy contiguous numeric pattern indices still encode concrete families. |
+| Material restriction and dependency | Exact operation or output role; OperationCollection traversal; ShapeIR reference and result metadata validation; component material ownership consumes the restriction | Distinguish remaining placement eligibility from material continuation and observed support. |
+| Authored feature naming and repeat eligibility | OperationIR and applicable overrides, including the original legacy index role and exact name-eligible receiver | Retain separate SolidCraft command eligibility and observed feature identity. |
 | Named feature face availability and join sources | Producer declares eligibility; OperationCollection resolves exact named snapshots and ordered join operands | Observed topology remains a separate backend responsibility. |
-| Origin, center, frame and orientation | ShapeIR, primitive and placement implementations | Still mixed; distinguish authored frame, analytic datum and observed CAD geometry before refactoring. |
+| Origin, center, frame and orientation | Operation-owned associative datum, PrimitiveGeometryIR, PrimitivePlacementIR and ShapeIR coordinate composition | Review remaining absolute-position and analytic frame guards; do not equate authored support with observed CAD geometry. |
 | Complete and selected material sets | SplitIR, SplitSideIR, JointCutIR and execution result keys | Audit identity, consumption, ownership and all multi-result paths. |
-| Backend planning | ShapeTranslator and operation-family translators | Separate necessary CAD command lowering from repeated neutral policy. |
-| Sketch and Component | Existing independent IR and owner paths | Inspect comparable operation and participant semantics; no shared inheritance assumed. |
+| Backend planning | ShapeTranslator and operation-family translators; shared section planning and original receiver snapshots for stable source checks | Inspect remaining observed topology and solver binding decisions separately from neutral ownership. |
+| Sketch and Component | Common AuthoredOperationIR and OperationCollection views; sketch-local addresses; occurrence-owned chronology and shared owner poses | Geometric constraints retain their own operand tuple; solver binding and assembly realization remain adapter responsibilities. |
 
 #### Cross-domain ownership comparison
 
@@ -1311,9 +1311,9 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Sketch | Abstract positioned SketchEntityIR, owner-local entity index, exact ordered SketchOperationIR instances and source resolution | Dimension/projection ownership and backend geometry capability review remain open. |
-| Shape | Exact immutable result snapshots, OperationIR producer, role-aware operands and operation-owned authored associative support | Other frame/placement paths, result-role and legacy numeric selector review remain open. |
-| Component | Ordered occurrence operations, exact operands and owner-indexed serialization; shared chronology and separate definition identity | Review assembly planning and realization dependencies, reference and relative placement ownership. |
+| Sketch | Positioned SketchEntityIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions and projection operands | Geometric constraint operand representation and observed solver binding remain distinct from the copy-operation history. |
+| Shape | Exact immutable result snapshots, OperationIR producer, role-aware operands, authored associative support and operation-owned legacy index rules | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
+| Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
 
 The component material-ownership walk now uses the same declared
 material restriction as the shape history. Its special SplitSideIR
@@ -1432,7 +1432,7 @@ The existing projection source and curve restrictions remain;
 projections do not enter the copy-operation chronology. SolidCraft
 still owns observed projection binding and verification.
 
-### Driving dimension ownership
+### Sketch relationship ownership
 
 ```mermaid
 classDiagram
@@ -1442,14 +1442,34 @@ SketchDimensionIR <|-- SketchAngleDimensionIR
 SketchDimensionIR <|-- SketchCoordinateDimensionIR
 SketchIR --> "0..1" SketchDimensionsIR : relationships
 SketchDimensionsIR --> "0..*" SketchDimensionIR : exact ordered dimensions
+SketchDimensionsIR --> "0..*" SketchGeometricConstraintIR : ordered constraints
+SketchDimensionsIR --> "0..*" SketchReferenceIR : anchors
 SketchDimensionIR --> "1" SketchReferenceIR : original local target
+SketchGeometricConstraintIR --> "0..2" SketchReferenceIR : original operands
+SketchGeometricConstraintIR --> "0..1" ProjectedCurveReferenceIR : projected operand
+AuthoredOperationIR <|-- SketchProjectionIR
+SketchIR --> "0..*" SketchProjectionIR : linked source curves
+SketchProjectionIR --> "1" ShapeIR : original source
+SketchProjectionIR --> "1" SketchReferenceIR : original curve
 class SketchDimensionIR {
     operands()
     unit()
     validate_target(sketch)
     register_target(sketch,seen)
 }
+class SketchGeometricConstraintIR {
+    kind
+    operands : tuple
+    validate(sketch)
+}
 ```
+
+The geometric constraint still stores one or two original references,
+including at most one projected curve for the supported point-on-curve
+case. It is not a subclass of AuthoredOperationIR; the tuple field and
+the common operand-view method remain distinct. The projection and
+driving dimension objects do implement that method. None of these
+relationships is added to the existing sketch copy-operation chronology.
 
 The relationship collection validates shared seed and owner rules.
 Each driving dimension owns its target eligibility and conflict
