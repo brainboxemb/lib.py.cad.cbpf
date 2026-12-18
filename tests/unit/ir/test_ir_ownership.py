@@ -13,10 +13,16 @@ from cbpf.ir import (
     TorusIR,
 )
 from cbpf.ir.operations.origin import AuthoredOriginIR
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.primitives2d.profile import ProfileIR
+from cbpf.ir.primitives2d.slot import StraightSlot2DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import PrimitiveGeometryIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
-from cbpf.shared.geometry import Anchor, Axis
+from cbpf.ir.sketch import Circle2DIR as LegacyCircle2DIR
+from cbpf.ir.sketch import SketchIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Anchor, Axis, Plane
 
 
 @pytest.mark.parametrize(
@@ -82,3 +88,31 @@ def test_boolean_and_source_operations_own_authored_origins():
     assert tuple(scalar_value(v) for v in xyz) == (10, 4, 5)
     assert xyz[0].to_dict()["type"] != "literal"
     assert moved.origin_coordinates() == xyz
+
+
+def test_invalid_boolean_ir_operands_and_operator():
+    """Given: A neutral Box and invalid operand or operation name.
+    When: Construct the Boolean IR directly.
+    Then: Reject both invalid definitions at the IR boundary.
+    """
+    box = ShapeIR(BoxIR(1, 2, 3))
+    with pytest.raises(ForgeError, match="two ShapeIR"):
+        BooleanIR(box, 1)
+    with pytest.raises(ForgeError, match="join, cut or intersect"):
+        BooleanIR(box, box, "invalid")
+
+
+def test_profile_owners_preserve_identity_and_serialization():
+    """Given: Circle and straight-slot profile IR.
+    When: Inspect the profile type and serialize their owning sketch.
+    Then: Preserve the shared profile contract, identity and entity payloads.
+    """
+    circle = Circle2DIR(8)
+    slot = StraightSlot2DIR("center_point", (0, 0), (10, 0), 8)
+    assert Circle2DIR is LegacyCircle2DIR
+    assert isinstance(circle, ProfileIR)
+    assert isinstance(slot, ProfileIR)
+    sketch = SketchIR("profiles", Plane.XY, (circle, slot))
+    assert sketch.to_dict()["entities"] == [circle.to_dict(), slot.to_dict()]
+    with pytest.raises(TypeError):
+        ProfileIR()

@@ -10,7 +10,7 @@ verifications:
   - id: VER-SHAPE-JOIN-INTENT
     title: Preserve operands and authored join grouping
     verifies: [SPEC-SHAPE-JOIN]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Compose three Boxes with both join operators and two grouping orders.
     criteria:
       - The original first operand is unchanged.
@@ -18,7 +18,7 @@ verifications:
   - id: VER-SHAPE-CUT-INTERSECT-INTENT
     title: Preserve cut and intersection order
     verifies: [SPEC-SHAPE-CUT-INTERSECT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Construct ordered cut and intersection expressions with three Boxes.
     criteria:
       - The IR records the respective operators, exact operand order and grouping.
