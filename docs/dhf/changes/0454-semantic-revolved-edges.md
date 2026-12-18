@@ -845,3 +845,38 @@ Full Draft run 50241491755 at d713b49c completed successfully.
 This verifies the preceding seed, projection and primitive-placement
 candidate, not the new legacy pattern correction. The latter requires
 its own exact-head gate.
+
+
+## R6 — result reference and operation-name ownership
+
+At the inspected candidate cf146511, Face and Reference each
+independently traverse the same restricted material history and
+classify Scale, Split and JointCut. ShapeIR also uses a concrete
+EdgeModifierIR test to admit operation_name and extract its receiver.
+These are neutral result metadata decisions; they do not depend on
+observed CAD topology.
+
+Use the existing restricted_material history query once at the ShapeIR
+owner for both reference constructors. Dispatch on the existing
+RestrictedMaterial categories and preserve the original diagnostic
+for scaled results, complete and retained partitions, and joint cuts.
+The selector and name checks remain in their own reference classes.
+This does not merge analytic frame resolution with observed face
+binding; in particular, the existing direct versus inherited scale
+frame restrictions remain unchanged.
+
+OperationIR declares the exact eligible receiver for an operation
+name, or no receiver by default. EdgeModifierIR returns its existing
+source. ShapeIR retains name spelling, exact receiver-history
+uniqueness and serialized metadata; the operation collection retains
+its current named history policy. Keep feature names and operation
+names distinct, and do not admit additional concrete operation
+families or add a public selector.
+
+Verify equal reference admission and exact error codes for ordinary
+results, scaled and moved/rotated scaled results, complete and retained
+partitions including moved output roles, and joint material sets.
+Verify exact named receiver identity, duplicate rejection and a
+synthetic neutral operation exposing the same contract. Existing
+modifier and observed topology tests remain unchanged. No new
+geometry or public capability is implied.
