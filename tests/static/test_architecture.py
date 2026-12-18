@@ -2476,7 +2476,7 @@ def test_retired_pattern_selection_paths_are_absent() -> None:
         r"cut_history|pattern_history|source_step|operation_ref|"
         r"direct_pattern_sources|is_direct_pattern_source|"
         r"history_offset|at_history_offset|operation_offsets|resolve_operation_refs|"
-        r"_scale_pivot_relative)\b"
+        r"_scale_pivot_relative|PrimitiveIR)\b"
     )
     remaining = []
     for root in (SOURCE, SOURCE.parents[1] / "tests"):

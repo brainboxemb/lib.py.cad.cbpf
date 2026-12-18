@@ -379,8 +379,7 @@ Component and occurrence ownership remains distinct.
 The overview above shows the shared structure. The following two class
 diagrams enumerate the currently implemented solid producers. They
 are separated to keep the diagrams readable; both use the same
-OperationIR base. PrimitiveIR is now a compatibility alias for
-PrimitiveGeometryIR. ShapeIR consumes the analytic contract rather
+OperationIR base. PrimitiveGeometryIR is the sole analytic primitive contract. ShapeIR consumes it rather
 than enumerating concrete types. The primitives own their attachment
 orientation behavior; SolidCraft retains explicit translator
 registration and rejects unregistered geometry.

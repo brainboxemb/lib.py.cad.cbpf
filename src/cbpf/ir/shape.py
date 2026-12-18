@@ -112,16 +112,12 @@ __all__ = [
     "HoleIR",
     "PlasticIR",
     "HoleThreadIR",
-    "PrimitiveIR",
     "Reference",
     "ScalarValue",
     "ScalarXYZ",
     "ShapeIR",
     "body_label",
 ]
-
-PrimitiveIR = PrimitiveGeometryIR
-
 
 @dataclass(frozen=True)
 class ShapeIR:
@@ -201,7 +197,7 @@ class ShapeIR:
                     "model_definition",
                 )
         anchor = _anchor(self.anchor)
-        if not isinstance(self.geometry, PrimitiveIR) and anchor is not Anchor.CENTER:
+        if not isinstance(self.geometry, PrimitiveGeometryIR) and anchor is not Anchor.CENTER:
             raise ForgeError(
                 "INVALID_ANCHOR", "Composite anchors are deferred.", "model_definition"
             )
@@ -298,7 +294,7 @@ class ShapeIR:
         primitive = self
         while isinstance(primitive.geometry, BodyMoveIR):
             primitive = primitive.geometry.source
-        if isinstance(primitive.geometry, PrimitiveIR):
+        if isinstance(primitive.geometry, PrimitiveGeometryIR):
             selected = primitive.anchor if anchor is None else _anchor(anchor)
             wanted = authored
             if selected is not primitive.anchor:
@@ -367,7 +363,7 @@ class ShapeIR:
             raise _joint_result_reference()
         if isinstance(self.geometry, PrimitivePlacementIR):
             return self.local_frame().point
-        if not isinstance(self.geometry, PrimitiveIR) or self.anchor is Anchor.CENTER:
+        if not isinstance(self.geometry, PrimitiveGeometryIR) or self.anchor is Anchor.CENTER:
             return self.position
         x, y, z = self.position
         dx, dy, dz = _anchor_offset(self.geometry, _anchor(self.anchor))
@@ -376,7 +372,7 @@ class ShapeIR:
     def primitive_center_coordinates(self) -> ScalarXYZ:
         """Resolve primitive center coordinates while retaining symbolic dimensions."""
         geometry = self.geometry
-        if not isinstance(geometry, PrimitiveIR):
+        if not isinstance(geometry, PrimitiveGeometryIR):
             return self.center_position()
         dx, dy, dz = geometry.anchor_offset(_anchor(self.anchor))
         x, y, z = self.position
@@ -391,7 +387,7 @@ class ShapeIR:
     ) -> tuple[ScalarXYZ, Frame] | None:
         """Resolve an analytic primitive's exact authored local support."""
         geometry = self.geometry
-        if not isinstance(geometry, PrimitiveIR):
+        if not isinstance(geometry, PrimitiveGeometryIR):
             return None
         half = geometry.local_cardinal_half_extents()
         if half is None:
@@ -446,7 +442,7 @@ class ShapeIR:
             raise _split_result_reference()
         if isinstance(geometry, PrimitivePlacementIR):
             return geometry.orientation_frame()
-        if not isinstance(geometry, PrimitiveIR):
+        if not isinstance(geometry, PrimitiveGeometryIR):
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
                 "Composite references are deferred.",
@@ -454,12 +450,12 @@ class ShapeIR:
             )
         return geometry.orientation_frame()
 
-    def primitive_geometry(self) -> PrimitiveIR:
+    def primitive_geometry(self) -> PrimitiveGeometryIR:
         """Resolve the primitive dimensions and orientation for lowering."""
         geometry = self.geometry
         if isinstance(geometry, PrimitivePlacementIR):
             return geometry.effective_geometry()
-        if isinstance(geometry, PrimitiveIR):
+        if isinstance(geometry, PrimitiveGeometryIR):
             return geometry
         raise ForgeError(
             "INVALID_GEOMETRY", "Expected a primitive.", "model_definition"
@@ -1636,7 +1632,7 @@ class Reference:
             geometry = geometry.child.owner.geometry
         half = (
             geometry.local_cardinal_half_extents()
-            if isinstance(geometry, PrimitiveIR)
+            if isinstance(geometry, PrimitiveGeometryIR)
             else None
         )
         if half is None:
@@ -1703,7 +1699,7 @@ class PrimitivePlacementIR(AuthoredOriginIR):
         ...
 
     @abstractmethod
-    def effective_geometry(self) -> PrimitiveIR:
+    def effective_geometry(self) -> PrimitiveGeometryIR:
         """Resolve the effective primitive for supported engine lowering."""
         ...
 
@@ -1802,7 +1798,7 @@ class AttachmentIR(PrimitivePlacementIR):
             self.child.orientation_frame(), self.target.orientation_frame().mated()
         )
 
-    def effective_geometry(self) -> PrimitiveIR:
+    def effective_geometry(self) -> PrimitiveGeometryIR:
         """Return the transformed primitive supported by the current proof."""
         geometry = self.child.owner.primitive_geometry()
         return geometry.reoriented(self.orientation_frame())
@@ -1881,7 +1877,7 @@ class AlignmentIR(PrimitivePlacementIR):
         """Preserve the authored origin relative to the child."""
         return add(self.child.owner.origin_position(), self.displacement())
 
-    def effective_geometry(self) -> PrimitiveIR:
+    def effective_geometry(self) -> PrimitiveGeometryIR:
         """Retain the original primitive geometry and orientation."""
         return self.child.owner.primitive_geometry()
 
@@ -2207,7 +2203,7 @@ def _anchor(value: Anchor | str) -> Anchor:
         ) from error
 
 
-def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
+def _anchor_offset(geometry: PrimitiveGeometryIR, anchor: Anchor) -> XYZ:
     """Resolve a numeric-only frame offset, not a native placement expression."""
     x, y, z = geometry.anchor_offset(anchor)
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
@@ -2215,7 +2211,7 @@ def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
 
 def _requires_ordered_literal_move(shape: ShapeIR) -> bool:
     """Keep ordered operations except direct analytic or attached placement."""
-    return not isinstance(shape.geometry, (PrimitiveIR, PrimitivePlacementIR))
+    return not isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
 
 
 def _move_partition(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
