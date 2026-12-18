@@ -412,8 +412,10 @@ Joint Cut and Occurrence Pattern binding. Remove their incidental
 MitCAD calls; retain all neutral and SolidCraft assertions.
 
 Four standalone refusal tests have explicit existing VER/TEST
-identities. Move those checks, unchanged in scope, to the existing
-MitCAD test module under the backend unit owner. Do not add three
+identities. Move those checks, unchanged in scope, to one MitCAD-only planner
+module under the backend unit owner. The existing flat adapter test
+also exercises Forge and public authoring; moving it into backend
+unit ownership would violate the existing test import boundary. Do not add three
 new Split-specific cases or a shared cross-adapter test framework.
 The existing generic unsupported preflight test remains unchanged.
 The Occurrence Pattern and Split retention verification methods
