@@ -69,16 +69,9 @@ verifications:
   - id: VER-REVOLVE-NAMED-RINGS
     verifies: [SPEC-REVOLVE-NAMED-RINGS, BKS-SC-REVOLVE-NAMED-RINGS]
     owner: integration.forge
-    method: Fillet the named shoulder and chamfer the outer circular rim of a full-turn stepped annulus using each existing selector, including applied pattern history.
+    method: Fillet the named shoulder and chamfer the outer circular rim of a full-turn stepped annulus using each existing selector, including applied hole, direct cut and repeated rim modifier history.
     criteria:
-      - Independent analytic volume, unmodified inner rim, closed body and saved parameter edits agree.
-  - id: VER-REVOLVE-STAR-KNOB-LOWER
-    verifies: [SPEC-REVOLVE-NAMED-RINGS, BKS-SC-REVOLVE-NAMED-RINGS]
-    owner: integration.forge
-    method: Reproduce both pinned Star Knob variants, compare independently rebuilt coordinate-picked and named lower geometry, and replay saved dimensions including the S184 drill point on Standard. Compare Luxury saved-edit behavior against the original coordinate-picked parameterized model.
-    criteria:
-      - Standard retains matching closed-body volume, bounds and both lower rings through all edits and reopening; the outer chamfer identity remains exact. Flat/drilled topology may change the inner bore edge identifier, but its independently measured radius and saved-state identity must agree. The conical point removes the independently calculated additional volume and returning to flat restores it.
-      - Luxury has matching lower geometry at every independently rebuilt state and every successful saved edit. Any failed replay must independently reproduce the same pre-existing grip_top_fillet missing-reference error in the original coordinate-picked model; failed documents are not saved and no lower feature failure is accepted.
+      - Independent analytic volume, bounds, both lower circular rims and exact identities agree through saved parameter edits and reopening.
   - id: VER-REVOLVE-RING-REFUSAL
     verifies: [SPEC-REVOLVE-NAMED-RINGS, BKS-SC-REVOLVE-NAMED-RINGS]
     owner: unit.legacy

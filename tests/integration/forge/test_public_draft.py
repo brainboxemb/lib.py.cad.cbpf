@@ -31,7 +31,7 @@ def test_documented_draft_box(native_case, snapshot_examples, write_model_eviden
         )
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    write_model_evidence(output, model, result, body, backend)
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.verifies("VER-DRAFT-PROFILE-EXAMPLE", id="TEST-DRAFT-PROFILE-EXAMPLE")
@@ -59,4 +59,4 @@ def test_documented_draft_profile(native_case, snapshot_examples, write_model_ev
         assert body.maximum[2] == pytest.approx(6)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    write_model_evidence(output, model, result, body, backend)
+    write_model_evidence(output, model, result, (body,), backend)
