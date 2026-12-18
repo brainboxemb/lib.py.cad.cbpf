@@ -707,3 +707,10 @@ dimension types. Three new source/adapter tests check actual
 operands, generic conflict validation and unsupported binding.
 Full verification is outstanding. No public solver feature or new
 supported dimension has been added.
+
+Run 50239093652 at 33d4a865 passed 2,634 unit, 508 source
+integration, 539 tooling and seven architecture tests. Ruff formatting
+passed; an unsorted import in assembly_placement.py blocked the full
+qualification and SolidCraft runtime evidence. The import order is now
+corrected without changing behavior or tests. This was an avoidable
+verification cycle; full exact-head qualification is still required.

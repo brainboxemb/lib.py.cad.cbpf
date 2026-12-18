@@ -19,8 +19,8 @@ from cbpf.ir.coordinates import (
     scale_xyz,
     subtract_xyz,
 )
-from cbpf.ir.parameter import same_scalar_expression
 from cbpf.ir.operations.origin import RigidDatumOperationIR
+from cbpf.ir.parameter import same_scalar_expression
 from cbpf.ir.pose import OwnerPoses
 from cbpf.ir.shape import Reference
 from cbpf.shared.diagnostics import ForgeError
