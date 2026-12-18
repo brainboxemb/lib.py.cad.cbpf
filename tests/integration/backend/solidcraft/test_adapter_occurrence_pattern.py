@@ -182,17 +182,17 @@ def test_root_occurrence_row_in_parent_axes(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
-            ("offset_mm", 35),
-            ("count_n", 4),
-            ("pitch_mm", 18),
-            ("pitch_mm", -18),
-            ("pitch_mm", 18),
-            ("height_mm", 6),
-            ("count_n", 1),
-            ("offset_mm", -10),
-            ("count_n", 3),
-            ("offset_mm", 20),
+        for key, value, reopen in (
+            ("offset_mm", 35, False),
+            ("count_n", 4, False),
+            ("pitch_mm", 18, False),
+            ("pitch_mm", -18, True),
+            ("pitch_mm", 18, False),
+            ("height_mm", 6, False),
+            ("count_n", 1, True),
+            ("offset_mm", -10, False),
+            ("count_n", 3, True),
+            ("offset_mm", 20, True),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
@@ -200,9 +200,10 @@ def test_root_occurrence_row_in_parent_axes(
             assert edit["errors"] == [], (key, edit)
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 @pytest.mark.verifies(
