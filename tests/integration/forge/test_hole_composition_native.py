@@ -140,7 +140,7 @@ def test_native_hole_composition_documented_example(
         assert [h["position"] for h in holes] == [[5, -5, 5], [5, 5, 5]]
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    write_model_evidence(output, model, result, body, backend)
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 def _verify_seats(

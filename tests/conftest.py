@@ -163,14 +163,14 @@ def snapshot_examples():
 def write_model_evidence():
     """Serialize observed model, execution and measurement, never assert them."""
 
-    def write(output, model, result, body, backend):
+    def write(output, model, result, bodies, backend):
         data = {
             "ir.json": model.to_dict(),
             "execution.json": {**asdict(result), "status": "passed"},
             "verification.json": {
                 "result": "passed",
                 "execution_id": result.execution_id,
-                "bodies": [asdict(body)],
+                "bodies": [asdict(body) for body in bodies],
             },
             "session.json": backend.trace,
         }
