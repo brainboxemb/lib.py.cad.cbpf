@@ -82,13 +82,18 @@ The following table is the active finding-level progress record.
 
 The [S185 source ownership inventory](planning/s185-source-ownership-inventory.md)
 records the exact baseline module list, actual inspected declarations
-and the additional ownership gaps under R6. The earlier full Draft
-run 50115843669 passed at b6a9b811 but does not close these findings.
-The frontend solid creation and sketch operation corrections passed
-full Draft runs 50120147704 and 50123163344 respectively. The subsequent
-analytic primitive and occurrence owner corrections remain candidate
-pending exact-head verification. The source declaration inventory is
-complete; method-level responsibility review remains open.
+and the additional ownership gaps under R6. The original functional evidence and subsequent full Draft runs do
+not close R6. The latest fully verified candidate is 6b2ee71f, run
+50236002792 (2,627 unit, 508 source integration, 539 tooling, seven
+architecture and 972 SolidCraft cases). This includes the common
+operation and operand contracts, analytic primitive, sketch entity,
+occurrence validation, authored datum and Revolve/Loft planning
+corrections. The following owner-pose and driving-dimension candidate
+33d4a865 passed the source tests but failed lint; correction 3ae276d3
+requires its own full qualification. Further prepared seed, projection
+and primitive placement corrections are not yet qualified. The source
+declaration inventory is complete; method-level responsibility review
+and full R6 acceptance remain open.
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the

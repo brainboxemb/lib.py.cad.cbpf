@@ -359,3 +359,32 @@ in SketchDimensionsIR and geometric constraints. The actual solver
 seed geometry eligibility, projection ownership and native constraint
 binding still require separate review. No source declaration count is
 treated as a measure of completed semantic review.
+
+## R6 method-level checkpoint — 18 December
+
+The table records inspected decision sites and their implemented
+replacement, not acceptance of an entire class or source file.
+All revisions below remain Draft; full test success is not a
+permanent DEV integration.
+
+| Inspected decision site | Concrete correction | Evidence or outstanding gate |
+| --- | --- | --- |
+| ShapeIR concrete primitive union and attachment-specific reconstruction | PrimitiveGeometryIR owns analytic support and primitive reorientation. | Full run 50127189141 at b3473614. |
+| Component owner validation and serialization type cases | OccurrenceOperationIR owns participant validation and owner indices. | Full run 50127189141. |
+| Shape, Sketch and Component incompatible operation views | OperationCollection supplies ordered access and exact identity lookup; solid lineage is specialized. | Full run 50144850100 at 3c11dfbc. |
+| Sketch entity type union and duplicated translation | SketchEntityIR owns symbolic displacement and concrete reconstruction. | Full run 50147341135 at 1c4e4ada. |
+| Central authored extrusion datum resolver | Original producer, rigid source operation and sketch own support and frame calculation. | Full run 50150199331 at 94d3657a. |
+| Separate Revolve/Loft material planning and section binding | One section-feature registration and original plan object own shared lowering and ordered dependencies. | Full run 50236002792 at 6b2ee71f. |
+| Relative placement and assembly planner fold the same owner poses separately | OwnerPoses holds transient exact-identity state; original occurrence and placement actions update it. | 33d4a865 source tests passed; lint corrected at 3ae276d3. Full rerun pending. |
+| SketchDimensionsIR concrete dimension union and duplicated curve-member lookup | Typed dimension owns target/unit/conflict; common reference resolver returns the original curve member. | Same gate as owner pose correction. |
+| SketchDimensionsIR reconstructs concrete seed geometry; projection does not expose common operands | Original geometry and segments supply seed values; projection exposes exact source and curve. | Prepared at 9c58bdab; not yet qualified. |
+| ShapeIR and Reference repeatedly classify Attachment/Alignment; those operations duplicate lineage and operands | PrimitivePlacementIR owns common references and lineage, with concrete frame calculations preserved. | Prepared at b1f8aaef; not yet qualified. |
+
+Remaining method-level findings must be assessed against concrete
+source, not inferred from this table: observed support restrictions,
+shape placement and result metadata restrictions, legacy and observed
+topology selection, geometric constraint binding/solver behavior,
+and other planner decisions. Keep existing measured restrictions
+until evidence supports a change. The original source maps remain
+a historical declaration baseline; do not treat them as complete
+semantic review or as a numerical architecture-closure percentage.
