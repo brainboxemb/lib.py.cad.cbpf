@@ -54,8 +54,11 @@ def test_pattern_plan_and_exact_wire_binding():
             "dir1": [0, 1, 0],
         },
     }
-    with pytest.raises(ForgeError, match="Occurrence patterns"):
+    authored = model.to_dict()
+    with pytest.raises(ForgeError) as caught:
         Plan.from_model(model)
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
+    assert model.to_dict() == authored
 
 
 @pytest.mark.parametrize("count", [1, 4])

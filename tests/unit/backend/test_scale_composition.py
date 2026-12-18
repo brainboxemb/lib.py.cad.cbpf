@@ -105,8 +105,9 @@ def test_scale_chain_refused_by_mitcad():
     moved = ShapeIR(BodyMoveIR(scaled, (1, 0, 0)))
     model = ModelIR((moved,))
     authored = model.to_dict()
-    with pytest.raises(ForgeError, match="Material scale"):
+    with pytest.raises(ForgeError) as caught:
         Plan.from_model(model)
+    assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
     assert model.to_dict() == authored
 
 
