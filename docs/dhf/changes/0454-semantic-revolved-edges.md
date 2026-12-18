@@ -1234,3 +1234,30 @@ Run 50280947538 at 1891dfe8 passed lint, types, architecture,
 unit and source integration. The formatter rejected one new test
 line; dependent CAD and API evidence was blocked. The exact
 formatter correction is applied without changing test assertions.
+
+
+### Remove centralized ScalePivot geometry dispatch
+
+The remaining _scale_pivot_relative helper in ir/shape.py enumerates
+three transformation producers and four primitive families. It owns
+both source traversal and geometry-specific calculations despite the
+existing OperationIR/PrimitiveGeometryIR ownership model. The relative
+length vector is not a rigid datum frame: symbolic rotations and
+anisotropic scale require their existing point arithmetic.
+
+Replace the helper with a producer-owned relative point query.
+ShapeIR delegates to its exact producing operation with the authored
+anchor. Move preserves the relative vector, Rotate transforms it and
+Scale applies its factors. The centrally symmetric primitives (Box,
+Cylinder, Sphere, Torus) share the same center calculation through a
+semantic primitive base; Box alone resolves a material corner. The
+default producer rejects unsupported geometry; Cone and other
+operations retain their previous refusal. Do not introduce a second
+history or change the SolidCraft vertex binding or scale eligibility.
+Remove the old recursive dispatcher and unused concrete imports.
+
+Verify the existing independent symbolic origin, parameter and CAD
+replay evidence. Add neutral tests for the four anchored centers,
+unsupported corner/producer cases, and an ordered Move/Rotate/Scale
+chain retaining a material vertex. The public ScalePivot contract and
+serialized fields remain unchanged.
