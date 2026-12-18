@@ -1506,3 +1506,23 @@ Migrate the composition assertions to the same enum-valued query,
 checking the exact retained role and scaled classification independently
 of restricted_origin. Do not restore the retired helper or relax
 the architecture check. Re-run the complete candidate gate.
+
+
+### Maintainer direction — freeze the experimental MitCAD scope
+
+The maintainer clarified that MitCAD remains an initial adapter slice,
+not an active feature-development target. Do not add product or neutral
+IR support solely for MitCAD. Keep the existing Box, supported Fillet
+and Hole translation and shared backend boundary working. Unsupported
+models must fail before CAD mutation using the existing adapter
+capability checks; do not enumerate newer unsupported feature families.
+
+The current MitCAD plan explicitly recognizes Scale history, Split and
+occurrence patterns only to reject them. Its existing single-Shape-root
+and Box-based supported-chain checks already reject these inputs.
+Remove the three redundant feature-specific guards and imports, and
+retain the general BACKEND_UNSUPPORTED_OPERATION diagnostic. Update
+the two tests that assert feature-specific message text to assert the
+general diagnostic code and unchanged authored intent instead. Other
+existing rejection and supported-slice tests remain. No new MitCAD
+capability or change to the SolidCraft contract is authorized.
