@@ -758,3 +758,28 @@ are shared. Three added source tests cover seed identity, unsupported
 seed refusal and original projection identity/payload. This descendant
 requires its own full qualification. No new public modeling behavior
 or solver capability is introduced.
+
+## R6 — common primitive relative placement contract
+
+AttachmentIR and AlignmentIR already expose the same center frame,
+authored origin, orientation, effective primitive and reference
+participants. They duplicate their operand and lineage construction,
+while ShapeIR, Reference and the literal Move policy repeatedly
+enumerate those two concrete types.
+
+Use a shared abstract PrimitivePlacementIR derived from the existing
+AuthoredOriginIR. It owns the two exact reference participants and
+boundary lineage; each operation retains its existing relation and
+geometry calculation. ShapeIR consumes the common frame and effective
+primitive contract, and Reference retains the original child primitive
+when resolving a cardinal datum. Do not confuse that local primitive
+with its world-oriented effective geometry. Preserve all absolute
+placement, reattachment refusal, literal/symbolic boundaries and
+serialized fields. The SolidCraft adapter retains explicit supported
+Attachment/Alignment mappings, including observed support; this
+change does not grant another placement subtype an engine mapping.
+
+Verify both existing operation families with the same exact operands,
+lineage boundaries, origin, center, cardinal frame and later Move.
+Keep the existing rotated cylinder, Cartesian box, sphere, parallel
+alignment and negative cases. No public modeling behavior is added.
