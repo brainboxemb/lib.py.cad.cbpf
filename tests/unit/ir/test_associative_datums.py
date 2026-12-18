@@ -5,9 +5,11 @@ from dataclasses import dataclass
 import pytest
 
 from cbpf.ir.coordinates import ScalarXYZ, add_xyz, scale_xyz
+from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import OperationIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d.box import BoxIR
-from cbpf.ir.scalar import scalar_value
+from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.shape import (
     BodyMoveIR,
     BodyRenameIR,
@@ -16,6 +18,7 @@ from cbpf.ir.shape import (
     Reference,
     ShapeIR,
 )
+from cbpf.ir.sketch import Rectangle2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ, Frame
 
@@ -78,3 +81,39 @@ def test_join_participant_support_is_distinct_from_datum_initiation():
     assert not Reference(cut, "top").is_extrusion_datum
     with pytest.raises(ForgeError, match="Expected a finite extrusion"):
         Reference(cut, "top").extrusion_datum()
+
+
+def test_rigid_datum_history_retains_reference_coordinates():
+    """Given: An extrusion, translated, renamed and then rotated around X.
+    When: Resolve the authored top reference through all three operations.
+    Then: Preserve the transformed point and normal independently of labels.
+    """
+    stock = ShapeIR(ExtrudeIR(Rectangle2DIR(10, 6), 8))
+    moved = stock.translated(3, 4, 5)
+    named = ShapeIR(BodyRenameIR(moved, "Raised"))
+    rotated = ShapeIR(BodyRotateIR(named, (90, 0, 0)))
+    for owner in (stock, moved, named, rotated):
+        assert Reference(owner, "top").is_extrusion_datum
+    origin, basis = Reference(rotated, "top").extrusion_datum()
+    assert tuple(scalar_value(value) for value in origin) == pytest.approx((3, -4, 5))
+    assert basis.z == pytest.approx((0, -1, 0))
+    cut = ShapeIR(BooleanIR(stock, stock.translated(2, 0, 0), "cut"))
+    assert not Reference(cut, "top").is_extrusion_datum
+
+
+def test_rigid_datum_history_retains_resolution_boundaries():
+    """Given: An eligible extrusion history with unresolved orientation.
+    When: Resolve its datum or join incompatible authored normals.
+    Then: Retain the distinct eligibility and actual resolution checks.
+    """
+    stock = ShapeIR(ExtrudeIR(Rectangle2DIR(10, 6), 8))
+    angle = ParameterIR("angle_deg", LiteralIR(90), "deg")
+    symbolic = ShapeIR(BodyRotateIR(stock, (angle, 0, 0)))
+    assert Reference(symbolic, "top").is_extrusion_datum
+    with pytest.raises(ForgeError, match="Symbolic angular datum orientation"):
+        Reference(symbolic, "top").extrusion_datum()
+    rotated = ShapeIR(BodyRotateIR(stock, (90, 0, 0)))
+    join = ShapeIR(BooleanIR(stock, rotated, "join"))
+    assert Reference(join, "top").is_extrusion_datum
+    with pytest.raises(ForgeError, match="matching support normals"):
+        Reference(join, "top").extrusion_datum()
