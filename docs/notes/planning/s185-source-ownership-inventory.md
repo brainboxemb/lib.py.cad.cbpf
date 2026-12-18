@@ -532,3 +532,13 @@ the source maps, current diff and known consumer search results. Tests
 and the retained SolidCraft package facade import the core definitions
 directly. The historical source map remains unchanged. Full source and
 CAD verification, plus downstream checks, remain required.
+
+Full Draft run 50287244268 at 0e05a28e passed lint, format, types,
+eight architecture, 2,671 unit, 508 source integration, 539 tooling,
+972 SolidCraft cases and API evidence. The sketch relationship and
+mixed-profile planning corrections are verified. The backend forwarding
+module removal and common provenance validation still require a
+separate exact-head gate. The maintainer requested productive independent
+work during qualification, including comparison with the latest SolidCraft
+version; this must not interrupt the active run or silently change its
+engine pin or approved API scope.

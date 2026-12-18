@@ -84,20 +84,19 @@ The [S185 source ownership inventory](planning/s185-source-ownership-inventory.m
 records the exact baseline module list, actual inspected declarations
 and the additional ownership gaps under R6. The original functional
 evidence and subsequent full Draft runs do not close R6. The latest
-fully verified candidate is 71b55ba1, run 50285635461 (2,668 unit,
+fully verified candidate is 0e05a28e, run 50287244268 (2,671 unit,
 508 source integration, 539 tooling, eight architecture and 972
-SolidCraft cases). It verifies the filtered history removal, the
-common collection-owned offset queries, associated ScalePivot
-ownership and deletion of the PrimitiveIR alias. Prior formatting
-failures and the interrupted CAD run remain recorded in Change 0454.
-The next candidate replaces the separate sketch constraint operand
-field, shares dimension serialization and removes repeated named
-profile planning. Three additional operand cases and two extended
-mixed-selector cases require full exact-head qualification.
-A further prepared descendant shares observed provenance validation
-and removes five internal backend forwarding modules. The existing
-public package exports remain intact. Downstream catalog verification
-remains open. No compatibility layer or optional feature coverage.
+SolidCraft cases). It verifies the common sketch relationship operand
+contract, shared dimension serialization and single mixed-profile
+planning, in addition to the prior collection and pivot corrections.
+The next candidate removes five internal backend forwarding modules
+and shares observed provenance validation. Fourteen additional
+unit cases and a retired-module architecture check require full
+qualification. Downstream catalog verification remains open.
+During qualification, independently compare the latest published
+SolidCraft command reference with the pinned 0.61.0 reference and
+existing functional backlog; record evidence without changing the
+engine pin, public API or active Step.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 
