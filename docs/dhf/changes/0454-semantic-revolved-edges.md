@@ -1033,3 +1033,12 @@ are unchanged. Three regressions check exact receiver/tool and
 equal-object separation, moved-cylinder identity, and shared
 Scale/Split source acceptance and metadata rejection. The candidate
 requires its own full qualification.
+
+Full Draft run 50252396360 at afd51005 passed 2,645 unit,
+508 source integration, 539 tooling, seven architecture and 972
+SolidCraft cases. Lint, formatting, types, test descriptions and
+API evidence passed. This includes the new sketch relationship
+compatibility matrix. The subsequent adapter receiver-history
+correction requires its own full qualification. The architecture
+review tables and relationship diagram now distinguish implemented
+ownership from remaining observed solver and topology boundaries.

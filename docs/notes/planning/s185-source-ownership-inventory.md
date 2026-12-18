@@ -458,3 +458,7 @@ adapter policies. Shell source and moved-cylinder identity tests
 retain the original receiver and reject tool, copy or foreign
 results. No observed topology mapping is added or widened.
 This prepared descendant requires complete verification.
+
+The common sketch curve classification passed full Draft run
+50252396360 at afd51005. The next adapter source correction remains
+a prepared descendant; no permanent DEV acceptance is claimed.

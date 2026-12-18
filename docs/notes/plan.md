@@ -84,18 +84,18 @@ The [S185 source ownership inventory](planning/s185-source-ownership-inventory.m
 records the exact baseline module list, actual inspected declarations
 and the additional ownership gaps under R6. The original functional
 evidence and subsequent full Draft runs do not close R6. The latest
-fully verified candidate is 609c39e5, run 50250540909 (2,644 unit,
+fully verified candidate is afd51005, run 50252396360 (2,645 unit,
 508 source integration, 539 tooling, seven architecture and 972
 SolidCraft cases). It includes the earlier shared operation and
 operand contracts, primitive/sketch/occurrence ownership corrections,
 authored datum and section planning, owner poses, dimensions, solver
-seeds, projections and primitive placement. It also verifies the
-legacy pattern-index, result reference, operation-name and restricted
-metadata corrections. Both earlier failed qualification cycles
-(50249251934 and 50249901356) remain documented in Change 0454.
-The next prepared correction uses the original curve's classification
-for size, angle and geometric constraint compatibility; its complete
-qualification is outstanding.
+seeds, projections and primitive placement. Run 50250540909 at
+609c39e5 verified legacy pattern indices, result references,
+operation names and restricted metadata; the subsequent complete
+run verifies the common sketch relationship curve classification.
+The next prepared correction reuses the shared receiver snapshots
+for shell, cylinder, Scale and Split source checks; full qualification
+is outstanding.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 

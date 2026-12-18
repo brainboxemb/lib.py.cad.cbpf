@@ -1432,7 +1432,7 @@ The existing projection source and curve restrictions remain;
 projections do not enter the copy-operation chronology. SolidCraft
 still owns observed projection binding and verification.
 
-### Sketch relationship ownership
+### Driving dimension ownership
 
 ```mermaid
 classDiagram
