@@ -514,3 +514,11 @@ separate field called operands is removed; the serialized key stays
 unchanged. Size and angle dimensions share one existing base serializer.
 Three tests preserve original identity and wire order for unary, paired
 and projected references. The prepared descendant awaits qualification.
+
+Full Draft run 50285635461 at 71b55ba1 passed lint, format, types,
+test contracts, eight architecture, 2,668 unit, 508 source
+integration, 539 tooling and 972 SolidCraft cases, plus API evidence.
+The collection-owned selectors, associated ScalePivot and primitive
+alias removal are therefore verified at that revision. The prepared
+constraint and named profile corrections require a separate full
+run. No permanent DEV acceptance or catalog build is claimed.

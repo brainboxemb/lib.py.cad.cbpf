@@ -84,30 +84,18 @@ The [S185 source ownership inventory](planning/s185-source-ownership-inventory.m
 records the exact baseline module list, actual inspected declarations
 and the additional ownership gaps under R6. The original functional
 evidence and subsequent full Draft runs do not close R6. The latest
-fully verified candidate is b95a5e5d, run 50279405402 (2,648 unit,
+fully verified candidate is 71b55ba1, run 50285635461 (2,668 unit,
 508 source integration, 539 tooling, eight architecture and 972
-SolidCraft cases). It verifies deletion of the filtered pattern history
-and separate selectors. The next candidate 1891dfe8 passed the
-source tests and architecture check but failed formatting, blocking CAD
-and dependent API evidence. The exact formatter correction at e065ab69 passed source checks
-but its full CAD run was interrupted by the next branch update. The prepared descendant removes the
-centralized ScalePivot type dispatcher and the PrimitiveIR alias.
-The original operation owns the relative vector; the symmetric
-primitive base shares center selection and Box supplies the material
-corner. Eleven neutral cases are added. Run 50285062826 passed all 2,668
-unit, 508 integration, 539 tooling and eight architecture cases,
-but one formatting defect blocked CAD verification. The exact
-spacing correction is applied. Existing placement, pivot and
-SolidCraft capability restrictions remain unchanged. Exact-head
-qualification and downstream catalog verification remain open.
-The prepared sketch relationship correction replaces the separate
-constraint operand field with the common authored-operation view
-and removes duplicate dimension serialization. The internal direct
-constraint keyword is references; the serialized operands key and
-public authoring remain unchanged. Three source cases cover identity
-and order. This descendant is held separately until the active full
-qualification completes.
-No compatibility layer or optional feature coverage.
+SolidCraft cases). It verifies the filtered history removal, the
+common collection-owned offset queries, associated ScalePivot
+ownership and deletion of the PrimitiveIR alias. Prior formatting
+failures and the interrupted CAD run remain recorded in Change 0454.
+The next candidate replaces the separate sketch constraint operand
+field, shares dimension serialization and removes repeated named
+profile planning. Three additional operand cases and two extended
+mixed-selector cases require full exact-head qualification.
+Downstream catalog verification remains open. No compatibility
+layer or optional feature coverage.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 
