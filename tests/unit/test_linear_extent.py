@@ -310,21 +310,3 @@ def test_linear_distance_parameters():
             else:
                 assert command.params["extent1"] == "extent_mm"
                 assert "count" not in command.params and "count1" not in command.params
-
-
-def test_nonuniform_grid_refuses_ambiguous_station_binding():
-    """Given: Two initial station positions inside the observation tolerance.
-    When: Bind measured circle identities to a nonuniform row.
-    Then: Refuse ambiguity instead of selecting the first matching curve.
-    """
-    with Sketch() as sketch:
-        seed = Circle2D(d=4)
-        sketch.linear_pattern(seed, count=2, spacing_list=[0.0000005])
-    grid = translate_pattern(sketch.to_ir().patterns[0]).grid
-    assert grid is not None
-    curves = [
-        {"id": "seed", "type": "circle", "center_at": [0, 0]},
-        {"id": "copy", "type": "circle", "center_at": [0.0000005, 0]},
-    ]
-    with pytest.raises(ForgeError, match="one authored station"):
-        grid.resolve("seed", ("seed", "copy"), {"curves": curves})

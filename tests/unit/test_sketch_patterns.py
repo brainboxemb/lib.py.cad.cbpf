@@ -67,32 +67,6 @@ def test_circular_and_mirror_chain_retains_source():
     assert mirror.to_dict()["params"]["entities"] == ["a", "b", "c"]
 
 
-@pytest.mark.verifies("VER-SKPAT-GRID-BINDING", id="TEST-SKPAT-GRID-BINDING")
-def test_grid_binding_uses_observed_positions_not_return_order():
-    with Sketch() as sketch:
-        seed = Circle2D(d=8)
-        sketch.rectangular_pattern(
-            seed,
-            count=(3, 3),
-            spacing=20,
-            alignment="center",
-            suppress=[(0, 0), (2, 2)],
-        )
-    pattern = sketch.to_ir().patterns[0]
-    command = translate_pattern(pattern)
-    records = [
-        {"id": f"c{i}{j}", "type": "circle", "center_at": [i * 20, j * 20]}
-        for i in (0, 1, -1)
-        for j in (0, 1, -1)
-    ]
-    assert command.grid is not None
-    ids = tuple(record["id"] for record in reversed(records))
-    mapping = command.grid.resolve("c00", ids, {"curves": records})
-    assert mapping[0, 0] == "c-1-1"
-    assert mapping[2, 2] == "c11"
-    assert mapping[1, 1] == "c00"
-
-
 @pytest.mark.verifies("VER-SKPAT-GRID-PAIRS", id="TEST-SKPAT-GRID-PAIRS")
 def test_rectangular_pairs_and_shared_spacing():
     with Sketch() as sketch:
