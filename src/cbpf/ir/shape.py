@@ -42,7 +42,6 @@ from cbpf.ir.operations.history import (
     can_name,
     can_suppress,
     is_pattern_source,
-    resolve_operation_refs,
     restricted_material,
     restricted_origin,
 )
@@ -1014,8 +1013,8 @@ class FeatureMirrorIR(SourceOperationIR):
 
     def feature_sources(self) -> tuple[ShapeIR, ...]:
         """Resolve the selected operations in their original timeline order."""
-        return resolve_operation_refs(
-            self.source, self.operation_refs, eligible=is_pattern_source
+        return self.source.operations.resolve_refs(
+            self.operation_refs, eligible=is_pattern_source
         )
 
     def to_dict(self) -> dict[str, object]:
@@ -1413,8 +1412,8 @@ class BodyPatternIR(SourceOperationIR):
         """Resolve the selected operations using the same offsets as FeatureMirrorIR."""
         if self.operation_refs is None:
             return ()
-        return resolve_operation_refs(
-            self.source, self.operation_refs, eligible=is_pattern_source
+        return self.source.operations.resolve_refs(
+            self.operation_refs, eligible=is_pattern_source
         )
 
     def feature_source(self) -> ShapeIR:

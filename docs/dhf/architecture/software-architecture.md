@@ -367,7 +367,7 @@ Component and occurrence ownership remains distinct.
 | Operation names | The producer supplies the exact eligible receiver, or none. ShapeIR validates spelling and receiver-history uniqueness; feature-name policy stays separate. Only the existing edge modifier family supplies a receiver for operation names. |
 | Restricted result metadata | ShapeIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver's name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata. |
 | Reference admission | Face and Reference use one ShapeIR check against the existing restricted material history. Analytic datum calculations and observed face binding retain their separate responsibilities. |
-| Applied Pattern and Mirror sources | Both use the same exact receiver offsets and `resolve_operation_refs`. One or more original operations are stored as `operation_refs`; a named Feature handle resolves the same original operation as its applied operand. Backend eligibility is separate from identity. |
+| Applied Pattern and Mirror sources | Both use the same exact receiver offsets and `ShapeOperationCollection.resolve_refs()`. Encoding and decoding walk the original receiver only once per selection. One or more original operations are stored as `operation_refs`; a named Feature handle resolves the same original operation as its applied operand. Backend eligibility is separate from identity. |
 | Source continuity | RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival. |
 | Application | Existing Operand/Application prepares exact ordered receiver snapshots. Validation uses lineage receiver identity and SAME continuity, then commits through existing atomic registration. |
 
@@ -765,10 +765,10 @@ flowchart TD
     Source -->|No sources| Whole["Whole-body operation"]
     Source -->|Applied operands or results| Owner["Validate owner and exact applications"]
     Source -->|Completed Feature| Named["Resolve exact original operation"]
-    Owner --> Encode["operation_offsets: validate and encode one or more sources"]
+    Owner --> Encode["ShapeOperationCollection.offsets: encode exact sources"]
     Named --> Encode
     Encode --> IR["BodyPatternIR or FeatureMirrorIR"]
-    IR --> Decode["resolve_operation_refs: exact ordered snapshots"]
+    IR --> Decode["ShapeOperationCollection.resolve_refs: exact ordered snapshots"]
     Whole --> WholePlan["Whole-body command planning"]
     Decode --> Backend{"Qualified adapter lowering for selected source?"}
     Backend -->|No| Unsupported["Backend translation diagnostic"]

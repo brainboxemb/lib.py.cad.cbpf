@@ -2469,7 +2469,8 @@ def test_retired_pattern_selection_paths_are_absent() -> None:
     retired = re.compile(
         r"\b(?:LegacyPatternRole|legacy_pattern_role|legacy_pattern_history|"
         r"cut_history|pattern_history|source_step|operation_ref|"
-        r"direct_pattern_sources|is_direct_pattern_source)\b"
+        r"direct_pattern_sources|is_direct_pattern_source|"
+        r"history_offset|at_history_offset|operation_offsets|resolve_operation_refs)\b"
     )
     remaining = []
     for root in (SOURCE, SOURCE.parents[1] / "tests"):

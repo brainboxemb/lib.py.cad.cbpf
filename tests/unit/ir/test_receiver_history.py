@@ -10,18 +10,15 @@ from cbpf.ir.operations.history import (
     OperationIR,
     Relation,
     RestrictedMaterial,
-    at_history_offset,
+    ShapeOperationCollection,
     can_name,
     can_suppress,
-    history_offset,
     is_pattern_source,
     lineage_of,
     material_dependencies,
     operation_matches,
-    operation_offsets,
     receiver_history,
     resolve_applied,
-    resolve_operation_refs,
     restricted_origin,
 )
 from cbpf.ir.parameter import ParameterIR
@@ -83,10 +80,10 @@ def test_receiver_spine_excludes_tool_history():
     assert operation_matches(renamed, private_cutter) == ()
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         resolve_applied(renamed, private_cutter)
-    assert history_offset(renamed, cut, eligible=is_pattern_source) == 2
-    assert at_history_offset(renamed, 2, eligible=is_pattern_source) is cut
+    assert renamed.operations.offsets((cut,), eligible=is_pattern_source) == (2,)
+    assert renamed.operations.resolve_refs((2,), eligible=is_pattern_source)[0] is cut
     with pytest.raises(ForgeError):
-        at_history_offset(renamed, 1, eligible=is_pattern_source)
+        renamed.operations.resolve_refs((1,), eligible=is_pattern_source)
 
 
 def test_equal_and_reused_boolean_tools_require_exact_identity():
@@ -211,19 +208,20 @@ def test_feature_pattern_keeps_continuity_and_exact_repeat_identity():
     relation = lineage_of(pattern)
     assert relation is not None and relation.continuity is Continuity.SAME
     assert resolve_applied(pattern, tool) is cut
-    assert history_offset(pattern, cut) == 1
-    assert at_history_offset(pattern, 1) is cut
+    assert pattern.operations.offsets((cut,)) == (1,)
+    assert pattern.operations.resolve_refs((1,))[0] is cut
     (matched_pattern,) = operation_matches(pattern, pattern)
     assert matched_pattern is pattern
     assert is_pattern_source(pattern)
     assert resolve_applied(pattern, pattern, eligible=is_pattern_source) is pattern
-    assert history_offset(pattern, pattern, eligible=is_pattern_source) == 0
-    assert at_history_offset(pattern, 0, eligible=is_pattern_source) is pattern
+    assert pattern.operations.offsets((pattern,), eligible=is_pattern_source) == (0,)
+    (resolved,) = pattern.operations.resolve_refs((0,), eligible=is_pattern_source)
+    assert resolved is pattern
     with pytest.raises(ForgeError):
         resolve_applied(pattern, pattern)
     for offset in (0, -1, True, 2):
         with pytest.raises(ForgeError):
-            at_history_offset(pattern, offset)
+            pattern.operations.resolve_refs((offset,))
 
 
 def test_intersection_is_ancestry_not_an_applied_feature_seed():
@@ -238,8 +236,8 @@ def test_intersection_is_ancestry_not_an_applied_feature_seed():
     intersect = ShapeIR(BooleanIR(cut, mask, "intersect"))
     moved = ShapeIR(BodyMoveIR(intersect, (1, 0, 0)))
     assert resolve_applied(moved, tool) is cut
-    assert history_offset(moved, cut) == 2
-    assert at_history_offset(moved, 2) is cut
+    assert moved.operations.offsets((cut,)) == (2,)
+    assert moved.operations.resolve_refs((2,))[0] is cut
     (matched_intersection,) = operation_matches(moved, mask)
     assert matched_intersection is intersect
     (matched_move,) = operation_matches(moved, moved)
@@ -252,7 +250,7 @@ def test_intersection_is_ancestry_not_an_applied_feature_seed():
             resolve_applied(moved, selected)
     for offset in (0, 1, 3):
         with pytest.raises(ForgeError):
-            at_history_offset(moved, offset)
+            moved.operations.resolve_refs((offset,))
 
 
 def test_receiver_walk_rejects_cycles_by_identity():
@@ -338,16 +336,17 @@ def test_operation_identity_is_independent_of_feature_eligibility(kind):
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         resolve_applied(moved, modifier)
     with pytest.raises(ForgeError):
-        history_offset(moved, modifier)
+        moved.operations.offsets((modifier,))
     with pytest.raises(ForgeError):
-        at_history_offset(moved, 2)
-    assert history_offset(moved, cut) == 1
-    assert at_history_offset(moved, 1) is cut
+        moved.operations.resolve_refs((2,))
+    assert moved.operations.offsets((cut,)) == (1,)
+    assert moved.operations.resolve_refs((1,))[0] is cut
     assert operation_matches(ShapeIR(BodyCopyIR(moved)), modifier) == ()
     assert is_pattern_source(modifier)
     assert resolve_applied(moved, modifier, eligible=is_pattern_source) is modifier
-    assert history_offset(moved, modifier, eligible=is_pattern_source) == 2
-    assert at_history_offset(moved, 2, eligible=is_pattern_source) is modifier
+    assert moved.operations.offsets((modifier,), eligible=is_pattern_source) == (2,)
+    (resolved,) = moved.operations.resolve_refs((2,), eligible=is_pattern_source)
+    assert resolved is modifier
     pattern = BodyPatternIR(moved, "linear", (2,), (5,), (1, 0, 0), operation_refs=(2,))
     assert pattern.feature_source() is modifier
     assert pattern.to_dict()["operation_refs"] == [2]
@@ -456,14 +455,14 @@ def test_shared_operation_refs_round_trip(reverse):
     moved = ShapeIR(BodyMoveIR(bevel, (1, 0, 0)))
     selected = (bevel, cut) if reverse else (cut, bevel)
 
-    refs = operation_offsets(moved, selected, eligible=is_pattern_source)
+    refs = moved.operations.offsets(selected, eligible=is_pattern_source)
     assert refs == (2, 1)
-    first, second = resolve_operation_refs(moved, refs, eligible=is_pattern_source)
+    first, second = moved.operations.resolve_refs(refs, eligible=is_pattern_source)
     assert first is cut
     assert second is bevel
-    assert resolve_operation_refs(moved, (1, 2), eligible=is_pattern_source)[0] is cut
-    assert operation_offsets(moved, (bevel,), eligible=is_pattern_source) == (1,)
-    assert resolve_operation_refs(moved, (1,), eligible=is_pattern_source)[0] is bevel
+    assert moved.operations.resolve_refs((1, 2), eligible=is_pattern_source)[0] is cut
+    assert moved.operations.offsets((bevel,), eligible=is_pattern_source) == (1,)
+    assert moved.operations.resolve_refs((1,), eligible=is_pattern_source)[0] is bevel
 
 
 @pytest.mark.parametrize("refs", [(), (0, 0), (True,), (-1,), (2,), (0.0,)])
@@ -476,7 +475,7 @@ def test_shared_operation_refs_reject_invalid_offsets(refs):
     cut = ShapeIR(BooleanIR(base, ShapeIR(BoxIR(2, 2, 8)), "cut"))
     bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     with pytest.raises(ForgeError) as caught:
-        resolve_operation_refs(bevel, refs, eligible=is_pattern_source)
+        bevel.operations.resolve_refs(refs, eligible=is_pattern_source)
     assert caught.value.code == "INVALID_FEATURE"
     assert caught.value.phase == "model_definition"
 
@@ -503,9 +502,9 @@ def test_shared_operation_offsets_reject_invalid_identity(case):
     assert equal == cut and equal is not cut
     with pytest.raises(ForgeError) as caught:
         if case == "policy":
-            operation_offsets(receiver, targets)
+            receiver.operations.offsets(targets)
         else:
-            operation_offsets(receiver, targets, eligible=is_pattern_source)
+            receiver.operations.offsets(targets, eligible=is_pattern_source)
     assert caught.value.code == "INVALID_FEATURE"
 
 
@@ -519,10 +518,10 @@ def test_shared_operation_refs_respect_policy_and_body_boundary():
     bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     copied = ShapeIR(BodyCopyIR(bevel))
     with pytest.raises(ForgeError):
-        resolve_operation_refs(bevel, (0,))
+        bevel.operations.resolve_refs((0,))
     with pytest.raises(ForgeError):
-        resolve_operation_refs(copied, (1,), eligible=is_pattern_source)
-    assert resolve_operation_refs(bevel, (0,), eligible=is_pattern_source)[0] is bevel
+        copied.operations.resolve_refs((1,), eligible=is_pattern_source)
+    assert bevel.operations.resolve_refs((0,), eligible=is_pattern_source)[0] is bevel
 
 
 @pytest.mark.parametrize("kind", ["primitive", "attachment", "alignment", "cut"])
@@ -791,7 +790,7 @@ def test_pattern_and_mirror_resolve_unknown_neutral_cut_by_same_reference():
     tool = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     result = ShapeIR(OtherCut(cut))
-    refs = operation_offsets(result, (result, cut), eligible=is_pattern_source)
+    refs = result.operations.offsets((result, cut), eligible=is_pattern_source)
     pattern = BodyPatternIR(
         result, "linear", (2,), (5,), (1, 0, 0), operation_refs=refs
     )
@@ -933,3 +932,29 @@ def test_restricted_result_metadata_uses_exact_receiver_and_role():
                 ShapeIR(owner.geometry, name=name, **fields)
             assert extra.value.code == code
             assert extra.value.phase == "model_definition"
+
+
+def test_group_offset_queries_each_walk_receiver_once(monkeypatch):
+    """Given: A cut and chamfer separated by a non-feature Move.
+    When: Encode and decode the two original operation snapshots.
+    Then: Walk the exact receiver only once per query and retain both identities.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    moved = ShapeIR(BodyMoveIR(cut, (2, 0, 0)))
+    bevel = ShapeIR(EdgeModifierIR(moved, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    original = ShapeOperationCollection.snapshots
+    walks = []
+
+    def counted(collection, *, include_creation=True):
+        walks.append(collection.result)
+        return original(collection, include_creation=include_creation)
+
+    monkeypatch.setattr(ShapeOperationCollection, "snapshots", counted)
+    refs = bevel.operations.offsets((bevel, cut), eligible=is_pattern_source)
+    assert refs == (2, 0)
+    assert len(walks) == 1 and walks[0] is bevel
+    earlier, later = bevel.operations.resolve_refs(refs, eligible=is_pattern_source)
+    assert earlier is cut and later is bevel
+    assert len(walks) == 2 and walks[1] is bevel

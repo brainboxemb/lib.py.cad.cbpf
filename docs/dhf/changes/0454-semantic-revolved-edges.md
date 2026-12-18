@@ -1209,3 +1209,11 @@ interface, retaining independent expected offsets, foreign-source
 refusals and type checks. Add an exact walk-count regression for a
 group containing a non-feature intervening transform; do not cache
 new history state or alter public Pattern/Mirror signatures.
+
+The prepared implementation removes all four free offset functions.
+ShapeOperationCollection now performs encoding and decoding against
+one original receiver traversal per request. Frontend Pattern and
+Mirror and both IR classes use those methods directly. Existing
+identity and invalid-source tests are migrated, with an additional
+walk-count regression; the retired-path check includes the four
+removed function names. Full verification remains outstanding.

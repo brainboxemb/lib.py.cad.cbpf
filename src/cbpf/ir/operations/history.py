@@ -265,6 +265,12 @@ def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
     return origin[0] if origin is not None else None
 
 
+def is_material_application(node: ShapeIR) -> bool:
+    """Identify the existing applied material cut/join subset."""
+    lineage = lineage_of(node)
+    return lineage is not None and lineage.is_material_application()
+
+
 @dataclass(frozen=True, eq=False)
 class ShapeOperationCollection(OperationCollection[OperationIR]):
     """A read-only receiver-history view over one immutable material result."""
@@ -282,6 +288,50 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
     def ordered(self) -> tuple[OperationIR, ...]:
         """Return the original operation objects in oldest-first order."""
         return tuple(node.producer for node in reversed(tuple(self.snapshots())))
+
+    def offsets(
+        self,
+        targets: tuple[ShapeIR, ...],
+        *,
+        eligible: Callable[[ShapeIR], bool] = is_material_application,
+    ) -> tuple[int, ...]:
+        """Encode distinct original results in their authored timeline order."""
+        if not targets:
+            raise _invalid("Expected applied sources.")
+        offsets = {
+            id(node): index
+            for index, node in enumerate(self.snapshots(include_creation=False))
+        }
+        refs: list[int] = []
+        for target in targets:
+            offset = offsets.get(id(target))
+            if offset is None or not eligible(target):
+                raise _invalid("Expected an eligible operation in receiver history.")
+            refs.append(offset)
+        if len(set(refs)) != len(refs):
+            raise _invalid("Expected distinct applied operation sources.")
+        return tuple(sorted(refs, reverse=True))
+
+    def resolve_refs(
+        self,
+        refs: tuple[int, ...],
+        *,
+        eligible: Callable[[ShapeIR], bool] = is_material_application,
+    ) -> tuple[ShapeIR, ...]:
+        """Resolve distinct receiver offsets to exact results, oldest first."""
+        if (
+            not isinstance(refs, tuple)
+            or not refs
+            or any(type(ref) is not int or ref < 0 for ref in refs)
+            or len(set(refs)) != len(refs)
+        ):
+            raise _invalid("Expected distinct applied operation selectors.")
+        snapshots = tuple(self.snapshots(include_creation=False))
+        if any(ref >= len(snapshots) or not eligible(snapshots[ref]) for ref in refs):
+            raise _invalid(
+                "Expected an eligible operation at the receiver history offset."
+            )
+        return tuple(snapshots[ref] for ref in sorted(refs, reverse=True))
 
     def source_path(
         self, role: str, *, include_definition: bool = False
@@ -446,12 +496,6 @@ def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, .
     return tuple(matches)
 
 
-def is_material_application(node: ShapeIR) -> bool:
-    """Identify the existing applied material cut/join subset."""
-    lineage = lineage_of(node)
-    return lineage is not None and lineage.is_material_application()
-
-
 def is_applied_repeat(node: ShapeIR) -> bool:
     """Distinguish same-receiver repetition from independent body results."""
     lineage = lineage_of(node)
@@ -476,72 +520,6 @@ def resolve_applied(
     if len(matches) != 1:
         raise _invalid("Expected exactly one applied cut or join source.")
     return matches[0]
-
-
-def history_offset(
-    receiver: ShapeIR,
-    target: ShapeIR,
-    *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> int:
-    """Return the exact receiver-spine offset of an eligible operation."""
-    for offset, node in enumerate(receiver_history(receiver)):
-        if node is target and eligible(node):
-            return offset
-    raise _invalid("Expected an eligible operation in receiver history.")
-
-
-def at_history_offset(
-    receiver: ShapeIR,
-    offset: int,
-    *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> ShapeIR:
-    """Return the eligible operation at a nonnegative receiver-spine offset."""
-    if type(offset) is int and offset >= 0:
-        for index, node in enumerate(receiver_history(receiver)):
-            if index == offset:
-                if eligible(node):
-                    return node
-                break
-    raise _invalid("Expected an eligible operation at the receiver history offset.")
-
-
-def operation_offsets(
-    receiver: ShapeIR,
-    targets: tuple[ShapeIR, ...],
-    *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> tuple[int, ...]:
-    """Encode exact selected operations in their original timeline order."""
-    if not targets:
-        raise _invalid("Expected applied sources.")
-    refs = tuple(
-        history_offset(receiver, target, eligible=eligible) for target in targets
-    )
-    if len(set(refs)) != len(refs):
-        raise _invalid("Expected distinct applied operation sources.")
-    return tuple(sorted(refs, reverse=True))
-
-
-def resolve_operation_refs(
-    receiver: ShapeIR,
-    refs: tuple[int, ...],
-    *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> tuple[ShapeIR, ...]:
-    """Resolve distinct receiver offsets to exact snapshots, oldest first."""
-    if (
-        not isinstance(refs, tuple)
-        or not refs
-        or any(type(ref) is not int or ref < 0 for ref in refs)
-        or len(set(refs)) != len(refs)
-    ):
-        raise _invalid("Expected distinct applied operation selectors.")
-    return tuple(
-        at_history_offset(receiver, ref, eligible=eligible)
-        for ref in sorted(refs, reverse=True)
-    )
 
 
 def can_name(node: ShapeIR) -> bool:

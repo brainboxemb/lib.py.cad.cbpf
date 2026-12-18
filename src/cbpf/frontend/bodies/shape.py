@@ -42,7 +42,6 @@ from cbpf.ir.operations.history import (
     RestrictedMaterial,
     is_pattern_source,
     lineage_of,
-    operation_offsets,
     resolve_applied,
     restricted_material,
 )
@@ -435,7 +434,7 @@ class Shape:
                 targets = (target,)
             else:
                 targets = self._applied_sources(source)
-            refs = operation_offsets(self._intent, targets, eligible=is_pattern_source)
+            refs = self._intent.operations.offsets(targets, eligible=is_pattern_source)
             intent = ShapeIR(
                 FeatureMirrorIR(self._intent, support, refs), name=self.name
             )
@@ -1475,7 +1474,7 @@ class Shape:
             if feature is not None
             else self._applied_sources(source)
         )
-        return operation_offsets(self._intent, targets, eligible=is_pattern_source)
+        return self._intent.operations.offsets(targets, eligible=is_pattern_source)
 
     def _applied_sources(self, source: object) -> tuple[ShapeIR, ...]:
         """Normalize and resolve a nonempty selection for applied repetition."""
