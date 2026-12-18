@@ -72,7 +72,7 @@ def test_reject_stale_duplicate_and_missing_results():
 def test_stale_scalar_result_does_not_resolve(recreated):
     """Given: A result whose observed name is transferred or reused.
     When: Resolve the old operation after a later operation owns the name.
-    Then: Reject the old operand while retaining its feature history.
+    Then: Reject the old operand and final root while retaining feature history.
     """
     execution: BodyExecution[str, str] = BodyExecution()
     execution.record(("A",), feature="Original")
@@ -88,23 +88,6 @@ def test_stale_scalar_result_does_not_resolve(recreated):
     assert execution.final((current,)) == ("A",)
     with pytest.raises(ForgeError, match="live operand"):
         execution.operand(0)
-
-
-@pytest.mark.parametrize("recreated", [False, True])
-def test_stale_result_cannot_be_a_final_root(recreated):
-    """Given: A later operation owns the only live body handle.
-    When: Request the old result instead as the sole final root.
-    Then: Reject it even though the document inventory has the same name.
-    """
-    execution: BodyExecution[str, str] = BodyExecution()
-    execution.record(("A",))
-    if recreated:
-        execution.record((), consumed=("A",))
-        execution.record(("A",))
-    else:
-        execution.record(("A",), consumed=("A",))
-    current = 2 if recreated else 1
-    assert execution.final((current,)) == ("A",)
     with pytest.raises(ForgeError):
         execution.final((0,))
 
@@ -430,3 +413,213 @@ def test_exact_fixed_keys_share_scalar_resolution():
         execution.fixed_operands((positive, 2))
     assert execution.fixed_operands((negative, 3)) == ("B", "A")
     assert execution.final((3, negative, 2)) == ("A", "B", "Witness")
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-ORDER"
+)
+def test_complete_operand_preserves_order_and_requires_every_member():
+    """Given: A prior set, another body and an empty result.
+    When: Resolve the complete set and then consume one of its members.
+    Then: Preserve the original order; reject absent, empty and stale results.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("B", "A", "C"), feature="Producer")
+    execution.record(("Sentinel",))
+    execution.record(())
+    assert execution.operands(0) == ("B", "A", "C")
+    assert execution.feature(0) == "Producer"
+    with pytest.raises(ForgeError, match="exactly one"):
+        execution.operand(0)
+    with pytest.raises(ForgeError, match="complete live operand set"):
+        execution.operands(2)
+    for index in (-1, 3):
+        with pytest.raises(ForgeError, match="Missing earlier"):
+            execution.operands(index)
+    execution.record(("Replacement",), consumed=("A",))
+    before = execution.live
+    with pytest.raises(ForgeError, match="complete live operand set"):
+        execution.operands(0)
+    assert execution.live == before
+    assert execution.operands(1) == ("Sentinel",)
+    assert execution.live == {"B", "C", "Replacement", "Sentinel"}
+
+
+@pytest.mark.parametrize("transfer", ["retained", "recreated", "partial-recreated"])
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-STALE"
+)
+def test_complete_operand_rejects_stale_result_with_live_names(transfer):
+    """Given: A complete result and later ownership of one or more handles.
+    When: Resolve the old result after the same display names are live again.
+    Then: Reject its stale ownership without losing current results or history.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("A", "B"), feature="Producer")
+    execution.record(("Sentinel",))
+    if transfer == "retained":
+        execution.record(("B", "A", "C"), consumed=("A", "B"), feature="Repeat")
+        current = 2
+        expected = ("B", "A", "C")
+    elif transfer == "recreated":
+        execution.record((), consumed=("A", "B"))
+        execution.record(("B", "A"), feature="Repeat")
+        current = 3
+        expected = ("B", "A")
+    else:
+        execution.record((), consumed=("A",))
+        execution.record(("A",), feature="Repeat")
+        current = 3
+        expected = ("A",)
+
+    before = execution.live
+    assert execution.operands(current) == expected
+    assert execution.operands(1) == ("Sentinel",)
+    assert execution.feature(0) == "Producer"
+    assert execution.feature(current) == "Repeat"
+    with pytest.raises(ForgeError, match="complete live operand set"):
+        execution.operands(0)
+    assert execution.live == before
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-OWNER"
+)
+def test_complete_operand_is_independent_of_handle_type_and_owner():
+    """Given: Two owner scopes with equal opaque integer body handles.
+    When: Transfer the first owner's result and inspect the second owner.
+    Then: The second owner and both historical feature bindings are independent.
+    """
+    left: BodyExecution[int, int] = BodyExecution()
+    right: BodyExecution[int, int] = BodyExecution()
+    left.record((10, 20), feature=100)
+    right.record((10, 20), feature=200)
+    left.record((20, 10), consumed=(10, 20), feature=101)
+
+    assert left.operands(1) == (20, 10)
+    assert right.operands(0) == (10, 20)
+    assert left.feature(0) == 100
+    assert right.feature(0) == 200
+    assert left.feature(1) == 101
+    with pytest.raises(ForgeError, match="complete live operand set"):
+        left.operands(0)
+    assert left.live == right.live == {10, 20}
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-EMPTY"
+)
+def test_empty_and_no_result_are_not_complete_operands():
+    """Given: A valid empty material result and an operation with no result.
+    When: Resolve either as a complete operand.
+    Then: Reject both, while preserving their independent feature histories.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record((), feature="Empty")
+    execution.record(None, feature="NoResult")
+    assert execution.final((0,)) == ()
+    for index in (0, 1):
+        with pytest.raises(ForgeError, match="complete live operand set"):
+            execution.operands(index)
+    for index in (-1, 2):
+        with pytest.raises(ForgeError, match="Missing earlier"):
+            execution.operands(index)
+    assert execution.feature(0) == "Empty"
+    assert execution.feature(1) == "NoResult"
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-ATOMIC"
+)
+def test_failed_transfer_preserves_complete_set():
+    """Given: A complete result and an independently owned body.
+    When: An invalid transition attempts to take the unrelated body.
+    Then: Keep both operands and do not commit a new feature binding.
+    """
+    execution: BodyExecution[str, str] = BodyExecution()
+    execution.record(("A", "B"), feature="First")
+    execution.record(("C",), feature="Other")
+    with pytest.raises(ForgeError, match="Inconsistent"):
+        execution.record(("C",), consumed=("A", "B"), feature="Bad")
+    assert execution.operands(0) == ("A", "B")
+    assert execution.operands(1) == ("C",)
+    assert execution.final((0, 1)) == ("A", "B", "C")
+    with pytest.raises(ForgeError, match="Missing named feature"):
+        execution.feature(2)
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-COPY"
+)
+def test_nonconsuming_copy_preserves_complete_source():
+    """Given: An existing set and a separate copy with distinct handles.
+    When: Resolve both complete operands.
+    Then: Preserve the original and the independent copy in authored order.
+    """
+    execution: BodyExecution[int, int] = BodyExecution()
+    execution.record((10, 20), feature=1)
+    execution.record((30, 40), feature=2)
+    assert execution.operands(0) == (10, 20)
+    assert execution.operands(1) == (30, 40)
+    assert execution.final((0, 1)) == (10, 20, 30, 40)
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-COMPLETE-SET-LIFETIME", id="TEST-SOLPAT-COMPLETE-SET-HISTORY"
+)
+def test_bound_feature_history_is_not_a_material_operand():
+    """Given: A producer whose feature was bound before recording material.
+    When: Transfer the complete material result.
+    Then: Keep historical feature identity separate from current ownership.
+    """
+    execution: BodyExecution[str, int] = BodyExecution()
+    execution.record_feature(0, 100)
+    execution.record(("A", "B"))
+    execution.record(("B", "A", "C"), consumed=("A", "B"), feature=101)
+    assert execution.feature(0) == 100
+    assert execution.feature(1) == 101
+    with pytest.raises(ForgeError, match="complete live operand set"):
+        execution.operands(0)
+    assert execution.operands(1) == ("B", "A", "C")
+    assert execution.final((1,)) == ("B", "A", "C")
+
+
+def _ledger():
+    execution: BodyExecution[int, int] = BodyExecution()
+    execution.record((10,), feature=100)
+    execution.record((20,), feature=200)
+    execution.record(())
+    execution.record(None)
+    execution.record((30, 31))
+    execution.record((40,))
+    execution.record((40,), consumed=(40,))
+    return execution
+
+
+@pytest.mark.parametrize(
+    "indices",
+    [
+        (),
+        (0,),
+        (0, 0),
+        (0, -1),
+        (0, 7),
+        (0, 2),
+        (0, 3),
+        (0, 4),
+        (0, 5),
+        (0, True),
+    ],
+)
+def test_fixed_operand_rejection_preserves_live_results(indices):
+    """Given: Distinct current, stale, empty and multi-member material results.
+    When: Resolve an invalid fixed selection of result indices.
+    Then: Reject it atomically and retain valid ordered operands and history.
+    """
+    execution = _ledger()
+    with pytest.raises(ForgeError):
+        execution.fixed_operands(indices)
+    assert execution.fixed_operands((1, 0)) == (20, 10)
+    assert execution.final((0, 1, 2, 4, 6)) == (10, 20, 30, 31, 40)
+    assert execution.feature(0) == 100
+    assert execution.feature(1) == 200

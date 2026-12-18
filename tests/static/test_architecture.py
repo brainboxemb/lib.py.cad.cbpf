@@ -2427,6 +2427,36 @@ def test_package_dependency_boundaries() -> None:
                 assert _allowed_boundary(module, imported), (module, imported)
 
 
+def test_backend_test_adapter_boundaries() -> None:
+    """Given: Owned backend unit and integration test modules.
+    When: Inspect their direct imports and explicit adapter directories.
+    Then: Shared core tests remain neutral and adapter tests never mix adapters.
+    """
+    adapters = {"solidcraft", "mitcad"}
+    tests = SOURCE.parents[1] / "tests"
+    for root in (tests / "unit/backend", tests / "integration/backend"):
+        for path in root.rglob("*.py"):
+            imports: set[str] = set()
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    imports.update(alias.name for alias in node.names)
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    imports.add(node.module)
+                    imports.update(f"{node.module}.{alias.name}" for alias in node.names)
+            used = {
+                name.split(".")[2]
+                for name in imports
+                if name.startswith("cbpf.backend.") and name.split(".")[2] in adapters
+            }
+            owner = path.relative_to(root).parts[0]
+            assert len(used) <= 1, (path, used)
+            if owner in adapters:
+                assert used <= {owner}, (path, used)
+            elif owner == "core":
+                assert not used, (path, used)
+
+
 def test_boundary_policy_examples() -> None:
     """Check policy independently of the current production imports."""
     assert _allowed_boundary("cbpf.backend.core.execution", "cbpf.shared.diagnostics")

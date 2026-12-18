@@ -14,47 +14,6 @@ from cbpf.backend.solidcraft.results import (
 from cbpf.shared.diagnostics import ForgeError
 
 
-def _ledger():
-    execution: BodyExecution[int, int] = BodyExecution()
-    execution.record((10,), feature=100)
-    execution.record((20,), feature=200)
-    execution.record(())
-    execution.record(None)
-    execution.record((30, 31))
-    execution.record((40,))
-    execution.record((40,), consumed=(40,))
-    return execution
-
-
-@pytest.mark.parametrize(
-    "indices",
-    [
-        (),
-        (0,),
-        (0, 0),
-        (0, -1),
-        (0, 7),
-        (0, 2),
-        (0, 3),
-        (0, 4),
-        (0, 5),
-        (0, True),
-    ],
-)
-def test_fixed_operand_rejection_preserves_live_results(indices):
-    """Given: Distinct current, stale, empty and multi-member material results.
-    When: Resolve an invalid fixed selection of result indices.
-    Then: Reject it atomically and retain valid ordered operands and history.
-    """
-    execution = _ledger()
-    with pytest.raises(ForgeError):
-        execution.fixed_operands(indices)
-    assert execution.fixed_operands((1, 0)) == (20, 10)
-    assert execution.final((0, 1, 2, 4, 6)) == (10, 20, 30, 31, 40)
-    assert execution.feature(0) == 100
-    assert execution.feature(1) == 200
-
-
 def _command():
     return (
         ExtrudeCommand(2, "positive", operation="cut", all_profiles=True)
