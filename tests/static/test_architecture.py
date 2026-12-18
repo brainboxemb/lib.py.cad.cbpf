@@ -55,6 +55,7 @@ def test_layer_dependencies() -> None:
         },
         "ir/primitives2d/open_chain.py": {
             "dataclasses",
+            "typing",
             "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.contour",
             "cbpf.ir.primitives2d.profile",
@@ -1469,7 +1470,6 @@ def test_layer_dependencies() -> None:
             "typing",
             "cbpf.ir.coordinates",
             "cbpf.ir.dimensions",
-            "cbpf.ir.primitives2d.circle",
             "cbpf.ir.primitives2d.contour",
             "cbpf.ir.primitives2d.open_chain",
             "cbpf.ir.scalar",

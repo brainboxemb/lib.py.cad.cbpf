@@ -977,3 +977,11 @@ arc, ellipse and tangent arc. Preserve their original relative
 addresses, existing diagnostics, serialization and runtime tests.
 This is a neutral ownership correction inside the approved R6 scope,
 not a new public sketch constraint API.
+
+The prepared implementation removes the three concrete curve-family
+decisions from sketch_dimensions.py. Original closed entities and
+segments provide the common classification; dimension and constraint
+objects retain their compatibility rules. The regression checks five
+original curve types against seven existing relationship kinds without
+invoking a solver. No existing tests or wire fields are modified.
+The candidate requires exact-head qualification.

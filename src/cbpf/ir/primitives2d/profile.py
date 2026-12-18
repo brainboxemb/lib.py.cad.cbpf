@@ -2,7 +2,7 @@
 
 import math
 from abc import abstractmethod
-from typing import Self
+from typing import Literal, Self
 
 from cbpf.ir.operations.history import AuthoredOperationIR, OperandCollection
 from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
@@ -36,6 +36,10 @@ class SketchEntityIR(ProfileIR):
     ) -> Self:
         """Reconstruct this concrete immutable entity at an absolute XY position."""
         ...
+
+    def solver_curve_kind(self) -> Literal["line", "circle", "arc", "unsupported"]:
+        """Classify a curve for the existing sketch relationship scope."""
+        return "unsupported"
 
     def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
         """Refuse entities outside the existing related-sketch seed scope."""

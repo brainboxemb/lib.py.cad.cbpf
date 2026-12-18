@@ -1,6 +1,7 @@
 """Ordered open sketch intent, deliberately distinct from closed profiles."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, LineSegmentIR
@@ -24,6 +25,10 @@ class TangentArcSegmentIR:
     def __post_init__(self) -> None:
         """Validate the semantic arc name."""
         validate_label(self.name)
+
+    def solver_curve_kind(self) -> Literal["unsupported"]:
+        """Retain the tangent-arc restriction for sketch relationships."""
+        return "unsupported"
 
     def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
         """Refuse the existing tangent-arc seed limitation."""

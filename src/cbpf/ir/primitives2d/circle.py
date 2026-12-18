@@ -1,7 +1,7 @@
 """Authored circle profile."""
 
 from dataclasses import dataclass, replace
-from typing import Self
+from typing import Literal, Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import SketchEntityIR, validate_position
@@ -27,6 +27,10 @@ class Circle2DIR(SketchEntityIR):
     ) -> Self:
         """Reconstruct this entity with its existing validated constructor."""
         return replace(self, position=position)
+
+    def solver_curve_kind(self) -> Literal["circle"]:
+        """Identify a complete circular curve for sketch relationships."""
+        return "circle"
 
     def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
         """Expose the exact original center coordinates and diameter."""

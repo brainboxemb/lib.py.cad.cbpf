@@ -431,3 +431,13 @@ evidence because a private helper preceded the public definitions.
 Both private ShapeIR helpers now follow the last public method; the
 existing static test is unchanged. The restricted metadata correction
 is included in the prepared descendant.
+
+## Sketch relationship curve checkpoint
+
+The shared exact curve resolution now supplies the original curve's
+relationship classification to size, angle and geometric constraint
+validation. Concrete curve family imports are no longer required for
+those decisions in sketch_dimensions.py. The independent compatibility
+matrix includes unsupported ellipse and tangent-arc cases. Projection
+source restrictions and backend solver binding remain separate.
+Full qualification is outstanding for this prepared descendant.

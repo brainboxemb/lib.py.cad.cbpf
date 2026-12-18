@@ -15,6 +15,7 @@ from cbpf.ir.primitives2d.contour import (
     ContourVertexIR,
     LineSegmentIR,
 )
+from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.scalar import LiteralIR
@@ -855,3 +856,79 @@ def test_projection_operands_retain_exact_source_curve_and_serialization():
         "reference": reference.to_dict(),
         "construction": True,
     }
+
+
+def test_sketch_relationships_share_authored_curve_classification():
+    """Check size, angle and constraint eligibility on original curve objects.
+
+    Given: Original straight, circular, three-point, ellipse and tangent curves.
+    When: Validate size, angle, horizontal and point-on-curve relationships.
+    Then: Admit only their original compatible curve families and preserve
+          the exact resolved curve identity and unsupported diagnostics.
+    """
+    contour = _contour()
+    closed = SketchIR("Contour", Plane.XY, (contour,))
+    circle = Circle2DIR(10)
+    ellipse = Ellipse2DIR(10, 6)
+    tangent = TangentArcSegmentIR("tangent")
+    chain = OpenChainIR(((0, 0), (10, 0), (15, 5)), (LineSegmentIR("lead"), tangent))
+    cases = (
+        (
+            closed,
+            SketchReferenceIR("curve", 0, 1),
+            contour.segments[1],
+            ("length", "angle", "horizontal", "point_on_curve"),
+        ),
+        (
+            closed,
+            SketchReferenceIR("curve", 0, 0),
+            contour.segments[0],
+            ("radius", "diameter", "sweep", "point_on_curve"),
+        ),
+        (
+            SketchIR("Circle", Plane.XY, (circle,)),
+            SketchReferenceIR("curve", 0),
+            circle,
+            ("radius", "diameter", "point_on_curve"),
+        ),
+        (
+            SketchIR("Ellipse", Plane.XY, (ellipse,)),
+            SketchReferenceIR("curve", 0),
+            ellipse,
+            (),
+        ),
+        (
+            SketchIR("Tangent", Plane.XY, (), open_chain=chain),
+            SketchReferenceIR("curve", member=1),
+            tangent,
+            (),
+        ),
+    )
+    for sketch, target, original, allowed in cases:
+        assert resolve_sketch_curve(sketch, target) is original
+        for kind in ("length", "radius", "diameter"):
+            dimension = SketchLengthDimensionIR(target, kind, 10)
+            if kind in allowed:
+                expected = "length" if kind == "length" else "circular_size"
+                assert dimension.validate_target(sketch) == expected
+            else:
+                with pytest.raises(ForgeError, match="incompatible"):
+                    dimension.validate_target(sketch)
+        for kind in ("angle", "sweep"):
+            dimension = SketchAngleDimensionIR(target, kind, 90)
+            if kind in allowed:
+                assert dimension.validate_target(sketch) == kind
+            else:
+                with pytest.raises(ForgeError, match="incompatible"):
+                    dimension.validate_target(sketch)
+        for constraint in (
+            SketchGeometricConstraintIR("horizontal", (target,)),
+            SketchGeometricConstraintIR(
+                "point_on_curve", (SketchReferenceIR("origin"), target)
+            ),
+        ):
+            if constraint.kind in allowed:
+                constraint.validate(sketch)
+            else:
+                with pytest.raises(ForgeError, match="Incompatible"):
+                    constraint.validate(sketch)

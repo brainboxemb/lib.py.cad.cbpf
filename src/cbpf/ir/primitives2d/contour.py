@@ -1,7 +1,7 @@
 """Ordered contours, vertices and exact segments."""
 
 from dataclasses import dataclass, replace
-from typing import Self
+from typing import Literal, Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
@@ -54,6 +54,10 @@ class LineSegmentIR:
         """Validate the semantic segment name."""
         validate_label(self.name)
 
+    def solver_curve_kind(self) -> Literal["line"]:
+        """Identify a straight curve for sketch relationships."""
+        return "line"
+
     def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
         """A straight segment has no additional authored seed coordinates."""
         return ()
@@ -74,6 +78,10 @@ class ArcThroughSegmentIR:
         """Validate authored identity and local through point."""
         validate_label(self.name)
         validate_position(self.through)
+
+    def solver_curve_kind(self) -> Literal["arc"]:
+        """Identify an original three-point arc for sketch relationships."""
+        return "arc"
 
     def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
         """Retain the exact authored intermediate point."""

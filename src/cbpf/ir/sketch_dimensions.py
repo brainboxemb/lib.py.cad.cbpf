@@ -14,8 +14,7 @@ from cbpf.ir.operations.history import (
     OperandCollection,
     OperandReference,
 )
-from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
+from cbpf.ir.primitives2d.contour import ContourIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch_reference import (
@@ -94,14 +93,14 @@ class SketchLengthDimensionIR(SketchDimensionIR):
 
     def validate_target(self, sketch: SketchIR) -> str:
         """Validate the actual curve family and size-conflict category."""
-        curve = resolve_sketch_curve(sketch, self.target)
+        kind = resolve_sketch_curve(sketch, self.target).solver_curve_kind()
         if self.kind == "length":
-            if not isinstance(curve, LineSegmentIR):
+            if kind != "line":
                 raise _invalid(
                     "Dimension kind is incompatible with its authored curve."
                 )
             return "length"
-        if not isinstance(curve, (Circle2DIR, ArcThroughSegmentIR)):
+        if kind not in ("circle", "arc"):
             raise _invalid("Dimension kind is incompatible with its authored curve.")
         return "circular_size"
 
@@ -137,9 +136,9 @@ class SketchAngleDimensionIR(SketchDimensionIR):
 
     def validate_target(self, sketch: SketchIR) -> str:
         """Require a straight heading or an original three-point arc sweep."""
-        curve = resolve_sketch_curve(sketch, self.target)
-        if (self.kind == "angle" and not isinstance(curve, LineSegmentIR)) or (
-            self.kind == "sweep" and not isinstance(curve, ArcThroughSegmentIR)
+        kind = resolve_sketch_curve(sketch, self.target).solver_curve_kind()
+        if (self.kind == "angle" and kind != "line") or (
+            self.kind == "sweep" and kind != "arc"
         ):
             raise _invalid("Dimension kind is incompatible with its authored curve.")
         return self.kind
@@ -265,10 +264,10 @@ class SketchGeometricConstraintIR:
                 resolve_sketch_reference(sketch, ref)
                 roles.append("point")
             elif ref.kind == "curve":
-                curve = resolve_sketch_curve(sketch, ref)
-                if isinstance(curve, LineSegmentIR):
+                kind = resolve_sketch_curve(sketch, ref).solver_curve_kind()
+                if kind == "line":
                     roles.append("line")
-                elif isinstance(curve, (Circle2DIR, ArcThroughSegmentIR)):
+                elif kind in ("circle", "arc"):
                     roles.append("round")
                 else:
                     roles.append("unsupported")

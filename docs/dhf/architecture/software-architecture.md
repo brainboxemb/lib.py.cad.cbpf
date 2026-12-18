@@ -1459,6 +1459,12 @@ solver validation. An unknown neutral dimension is not translated.
 Existing geometric relationship types and their solver restrictions
 are unchanged; this does not enable a new public constraint API.
 
+The original sketch curve supplies its relationship classification through
+`solver_curve_kind()`. Size and angle dimensions and geometric constraints
+use that query after exact curve resolution. Each relationship retains its
+own compatibility and conflict rules. Unsupported ellipse and tangent-arc
+relationships, projection scope and SolidCraft binding remain unchanged.
+
 ### 7.2 Frontend solid creation and operation ownership
 
 Extrusion construction previously existed in both Sketch and Shape2D.
