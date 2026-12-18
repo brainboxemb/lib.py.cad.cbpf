@@ -68,12 +68,8 @@ def test_native_composed_seat_on_orthogonal_arms(
         assert all(c["targets"] == ["Support"] for c in holes)
         directions = [[0, 0, -1]] * 3 + [[0, 0, 1]]
         rotated_directions = [[1, 0, 0]] * 3 + [[-1, 0, 0]]
-        assert [h["direction"] for h in holes] == (
-            directions + rotated_directions
-        ) * 2
-        _verify_seats(
-            forge, backend, native_query, 12, 1, 10.4, 5.4, 0.2, 24, 18, 0
-        )
+        assert [h["direction"] for h in holes] == (directions + rotated_directions) * 2
+        _verify_seats(forge, backend, native_query, 12, 1, 10.4, 5.4, 0.2, 24, 18, 0)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
     with forge_session(output, command, "reopen-session.json") as (forge, backend):

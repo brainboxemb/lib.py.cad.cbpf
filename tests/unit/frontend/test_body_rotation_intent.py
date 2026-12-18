@@ -108,7 +108,7 @@ def test_equivalent_placement_rotation_forms(kind, axis):
             assert action.target is receiver.to_ir()
             assert action.operation == "rotate"
             assert action.xyz == tuple(45 if key == coordinate else 0 for key in "xyz")
-            model = ModelIR((*[obj.to_ir() for obj in objects], action))
+            model = ModelIR(tuple(obj.to_ir() for obj in objects) + (action,))
             intents.append(model.to_dict())
     assert intents[0] == intents[1] == intents[2]
     assert intents[0]["objects"][-1]["target"] == (0 if kind == "component" else 1)

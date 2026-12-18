@@ -12,7 +12,7 @@ Updated 18 December 2026.
 **References:** #968, #972, #947, #948, #1127, [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128).
 Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
 PR comparison base: `ca889fd3`. Latest fully verified software and tests:
-`5bf3e93c`, SolidCraft 0.61.0. Test review remains active.
+`761a6e52`, SolidCraft 0.61.0. Test review remains active.
 
 ## 1. Context and objective
 
@@ -247,12 +247,12 @@ include retired/extended files and are not counts of redundant tests.
 | Occurrence replay | Measure all ten edits in each of 30 initial cases; reopen at four independent persistence checkpoints rather than after every edit. | Passed; 180 save/reopen rounds removed. |
 | Adapter isolation | Remove MitCAD imports and refusals from seven SolidCraft-related unit modules. Preserve the four explicitly linked legacy refusal checks in the MitCAD planner owner. | Passed at 47a49338. Reviewed all 43 SolidCraft integration modules, none mentions MitCAD. |
 | Core material-result ledger | Keep direct BodyExecution checks under the existing shared execution owner, not inside the pattern and fixed-participant feature test files. Merge the two identical scalar stale-result setups into one test with both scalar and final-root refusal checks. | Passed at 5bf3e93c; seven lifetime TEST IDs, ten fixed-selection cases and both transfer/recreation variants retained. |
-| Core execution and transport | The complete 55-module unit import review found three core-only modules and one core transport test importing the SolidCraft re-export. Merge the separate atomic-commit module into the shared execution tests, parameterizing the two colliding-body cases while keeping the staged-feature conflict distinct. Move the three remaining core files to `unit/backend/core` and import StubConnector from its actual owner. | Implemented, pending qualification: no change to case count. Adjust the connector fixture path and preserve the assembly and material lifetime TEST identities. No production API change. |
+| Core execution and transport | The complete 55-module unit import review found three core-only modules and one core transport test importing the SolidCraft re-export. Merge the separate atomic-commit module into the shared execution tests, parameterizing the two colliding-body cases while keeping the staged-feature conflict distinct. Move the three remaining core files to `unit/backend/core` and import StubConnector from its actual owner. | Passed at 761a6e52: no change to case count. Adjust the connector fixture path and preserve the assembly and material lifetime TEST identities. No production API change. |
 | Adapter import boundaries | Extend the existing source architecture test owner to check concrete adapter imports in backend test modules. | Passed at 5bf3e93c: a backend module may use shared core and one adapter, never both. Explicit adapter directories cannot import the other adapter; an explicit core directory cannot import concrete adapters. No new framework or separate CI stage. |
 | Attached pattern replay | Eliminate no-change count edits in the four adapter geometry cases. Restore each dimension once; retain every distinct state, measurement and saved reopen. | Passed at 5bf3e93c: 14 redundant parameter calls and persistence cycles removed; no change to the public follow-up port witness or VER IDs. |
-| Common grid omission | The positive applied-hole original-index matrix is executed twice, once in solid validation and again in the shared sketch/applied validation. Retain the marked solid matrix, add its unique odd-grid case, and let the existing sketch matrix cover only Sketch. Signed pitch still needs both domains. | Planned: remove seven identical cases, preserve the original diagnostic, all unique counts and alignments, and existing TEST IDs. |
-| Public rotation arguments | The same malformed axis-angle calls are tested in the direct Shape test and in file-loaded Component/Occurrence scripts. The production frontend already shares `rotation_arguments`. Use the direct rotation tests for all three receivers; preserve receiver-specific numeric validation and the six placement axis/form equivalence cases. | Planned: remove two legacy file-loading matrices from `test_placement.py`, retain all distinct cases in the current frontend owner, and check exact roots and authored placement action. The existing actual file-loading placement witness remains. |
-| Reusable hole seats | Both integration tests construct and close Forge and SolidCraft manually although the existing session fixture owns that lifetime and trace. The bore-center assertions repeat the stricter per-radius center/axis check. | Planned: reuse the session fixture, remove the duplicate bore assertions and local JSON writer. Retain all sixteen commands, four seats, eight edits, exact radius/axis/apex checks and evidence files. |
+| Common grid omission | The positive applied-hole original-index matrix is executed twice, once in solid validation and again in the shared sketch/applied validation. Retain the marked solid matrix, add its unique odd-grid case, and let the existing sketch matrix cover only Sketch. Signed pitch still needs both domains. | Implemented: remove seven identical cases, preserve the original diagnostic, all unique counts and alignments, and existing TEST IDs. |
+| Public rotation arguments | The same malformed axis-angle calls are tested in the direct Shape test and in file-loaded Component/Occurrence scripts. The production frontend already shares `rotation_arguments`. Use the direct rotation tests for all three receivers; preserve receiver-specific numeric validation and the six placement axis/form equivalence cases. | Implemented: remove two legacy file-loading matrices from `test_placement.py`, retain all distinct cases in the current frontend owner, and check exact roots and authored placement action. The existing actual file-loading placement witness remains. |
+| Reusable hole seats | Both integration tests construct and close Forge and SolidCraft manually although the existing session fixture owns that lifetime and trace. The bore-center assertions repeat the stricter per-radius center/axis check. | Implemented: reuse the session fixture, remove the duplicate bore assertions and local JSON writer. Retain all sixteen commands, four seats, eight edits, exact radius/axis/apex checks and evidence files. |
 | Combined Worktop witness | The source is already an analytic plate regression rather than a copied catalog model. Its exact recursive feature order, independent multi-face geometry and linked occurrence identity form a distinct collaboration obligation. | Retain pending the broader recursive-pattern review; do not remove based on its product-derived name or case duration. |
 
 Remaining review: inspect common placement and pattern quantity
@@ -283,28 +283,34 @@ coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
 The latest complete Draft verification is
-[run 50351986561](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50351986561),
-revision `5bf3e93c`. All 4,720 cases, lint, formatting, types,
-composition and API evidence passed, including the consolidated
-ledger cases, adapter import boundary and attached pattern edits.
+[run 50357747384](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50357747384),
+revision `761a6e52`. All 4,720 cases, lint, formatting, types,
+composition and API evidence passed, including the dedicated
+core ownership and atomic commit consolidation.
 
-| Test layer | Baseline c82c0464 | 64e64ba4 | 1b281ff1 | 47a49338 | 5bf3e93c |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Unit | 2,692 | 2,694 | 2,694 | 2,694 | 2,692 |
-| Source integration | 508 | 508 | 508 | 508 | 508 |
-| Tooling | 539 | 539 | 539 | 539 | 539 |
-| Architecture | 9 | 9 | 9 | 9 | 10 |
-| SolidCraft | 972 | 971 | 971 | 971 | 971 |
-| Total | 4,720 | 4,721 | 4,721 | 4,721 | 4,720 |
-| CAD phase (s) | 422.4 | 262.7 | 310.9 | 347.2 | 246.6 |
-| Full qualification (s) | 503.4 | 332.5 | 397.6 | 429.3 | 309.2 |
+| Test layer | Baseline c82c0464 | 5bf3e93c | 761a6e52 |
+| --- | ---: | ---: | ---: |
+| Unit | 2,692 | 2,692 | 2,692 |
+| Source integration | 508 | 508 | 508 |
+| Tooling | 539 | 539 | 539 |
+| Architecture | 9 | 10 | 10 |
+| SolidCraft | 972 | 971 | 971 |
+| Total | 4,720 | 4,720 | 4,720 |
+| CAD phase (s) | 422.4 | 246.6 | 242.3 |
+| Full qualification (s) | 503.4 | 309.2 | 310.4 |
 
 Separate runner observations are not controlled performance
-measurements. All runs used four workers and 1,061 CLI launches.
-The current candidate moves the remaining direct core modules to
-their own directory and consolidates atomic commit setup. This
-changes test paths but retains verification identities and the
-number of cases. Exact-head qualification remains required.
+measurements. Earlier successful runs measured 332.5, 397.6 and
+429.3 s. The latest two are within 1.2 s of each other; no
+attribution to a single correction is claimed.
+
+The current candidate removes seven duplicate positive grid cases
+and consolidates the shared rotation argument checks. It replaces
+34 file-load invocations with direct frontend calls while keeping
+the independent file-loading placement witness. Reusable hole
+integration tests use the existing session owner and the stricter
+per-radius geometry check. Exact-head qualification remains open;
+4,713 cases are expected, subject to actual collection.
 
 Before Ready:
 

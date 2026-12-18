@@ -91,13 +91,13 @@ Then reconcile the remaining
 architecture impact analysis;
 the declaration inventory is not proof of method-level closure.
 
-The latest fully verified software and tests are `5bf3e93c`,
-Draft run 50351986561 (4,720 cases, including ten architecture
-checks and 971 SolidCraft cases, plus API evidence). The core
-ledger consolidation and redundant attached pattern edits passed.
-The current candidate consolidates remaining atomic commit cases
-and places core-only tests under their actual owner. R6 and
-downstream catalog verification remain open.
+The latest fully verified software and tests are `761a6e52`,
+Draft run 50357747384 (4,720 cases, including ten architecture
+checks and 971 SolidCraft cases, plus API evidence). Dedicated
+core ownership and atomic commit consolidation passed. The
+current candidate removes overlapping grid cases and file-loading
+rotation matrices and reuses the existing hole integration session.
+R6 and downstream catalog verification remain open.
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.
 
