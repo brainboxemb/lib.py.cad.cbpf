@@ -1366,3 +1366,23 @@ The collection-owned selectors, associated ScalePivot and primitive
 alias removal are therefore verified at that revision. The prepared
 constraint and named profile corrections require a separate full
 run. No permanent DEV acceptance or catalog build is claimed.
+
+
+### Remove duplicate observed edge-pair validation
+
+select_operation_edges and select_provenance_edges in the SolidCraft
+edges module independently validate every edge index and resolve its
+adjacency against the same face inventory. Both use identical
+diagnostics and ignore single-face seams; their actual selection
+criteria differ. Retain the distinct selection policies and use one
+iterator over validated two-face edge pairs, constructing the
+observed face-name set once per call. Do not change selection order,
+edge-index checks, name resolution, exactness requirements, or the
+rule that malformed unrelated edges also invalidate the observation.
+
+The ordinary and sheet selectors retain their distinct diagnostics and
+sheet-specific edge record/name checks. Test both provenance consumers
+on repeated or invalid indices, ambiguous and missing adjacency, and a
+valid pair with a single-face seam. Preserve the existing generated
+face, join, and saved-edit CAD evidence. No new topology representation
+or public selector is introduced.
