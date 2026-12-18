@@ -1161,3 +1161,18 @@ All three are migrated without changing geometric assertions.
 The existing guard now reports every remaining source location in
 one result instead of stopping at the first file. This is a second
 avoidable migration cycle and is retained in the change record.
+
+
+### Remove remaining name-dependent span mode
+
+The common Pattern/Mirror command-span resolver in translators/plan.py
+still accepts a named flag. It changes only the diagnostic text for a
+missing, overlapping or unrelated span; it does not change planning.
+Pattern computes that flag from metadata, Mirror does not. This is
+unnecessary now that both select the same authored operation objects.
+Remove the flag and use the exact applied-operation diagnostic in all
+cases. Keep the error code, phase, ancestry, uniqueness and empty-span
+checks. Verify a missing span on both an unnamed and a named cut,
+plus a valid exact span and unrelated or overlapping spans. This does
+not change named Combine realization or configuration metadata.
+No additional history or planning abstraction is needed.
