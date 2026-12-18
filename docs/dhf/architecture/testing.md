@@ -39,6 +39,10 @@ flowchart LR
 | Forge integration | Public Python model and Forge | Collaboration across the whole chain, including geometry when necessary | Yes |
 | Extended integration | Declared expensive or consumer-like regression | Independent expected behavior not required in the primary gate | Yes |
 
+A backend test belongs to one concrete adapter or to the shared backend
+core. A SolidCraft test does not import or call MitCAD, and a MitCAD
+test does not import or call SolidCraft. The shared core tests use
+opaque identities and neutral contracts, without a concrete adapter.
 Backend integration does not import public frontend constructors or instantiate
 the Forge engine. A full-chain test does not repeat every adapter check
 unless that check is necessary to distinguish a collaboration failure.
@@ -80,7 +84,9 @@ tests/
     frontend/                   Public modeling behavior
     ir/                         Neutral data and validation
     engine/                     Execution coordination
-    backend/                    Command translation and response handling
+    backend/                    Shared backend and adapter unit tests
+      solidcraft/               SolidCraft-specific unit tests
+      mitcad/                   Experimental MitCAD unit tests
     shared/                     Geometry and diagnostics
     test_*.py                   Legacy source tests awaiting owner review
   integration/

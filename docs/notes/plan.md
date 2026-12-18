@@ -91,15 +91,14 @@ Then reconcile the remaining
 architecture impact analysis;
 the declaration inventory is not proof of method-level closure.
 
-The latest fully verified software and tests are `64e64ba4`,
-Draft run 50336437672 (2,694 unit, 508 source integration, 539
+The latest fully verified software and tests are `1b281ff1`,
+Draft run 50338426912 (2,694 unit, 508 source integration, 539
 tooling, nine architecture and 971 SolidCraft cases, plus API
-evidence). The generic named-ring composition replaces the two
-catalog Star Knob cases, and the CAD phase measured 262.7 s
-against the 422.4 s baseline. The next test-only correction
-consolidates material transaction cases and repeated occurrence
-save/reopen checkpoints. Exact-head qualification remains
-required. R6 and downstream catalog verification remain open.
+evidence). Qualification took 397.6 s, including 310.9 s CAD.
+The adapter isolation correction at 47a49338 is under qualification.
+The next reviewed test changes consolidate direct core ledger tests
+and protect the adapter import boundary. R6 and downstream catalog
+verification remain open.
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.
 

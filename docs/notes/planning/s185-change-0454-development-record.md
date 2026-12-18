@@ -1597,3 +1597,210 @@ additional abstraction, behavior or public API change is needed.
 
 This correction is prepared separately from the active qualification
 of 168a04d2; do not interrupt that run merely to publish it.
+
+## Test-first review checkpoint 47a49338
+
+The following is the complete test-review decision record from Change
+0454 at revision 47a49338, retained before summarizing its current
+state in the active change. Earlier proposals may have been superseded.
+
+### Test design and efficiency review — maintainer priority
+
+Before more product changes, review the entire active test suite.
+Incremental regression tests must be reconciled with the current
+object model just as production code is. Test count is not an
+acceptance target: a parameterized contract may exercise several
+operation types while preserving separate failure identities.
+
+The verified baseline (run 50328604425) contains 4,720 passing
+cases, not 4,720 separate test functions. Its qualification took
+503.4 seconds, of which the CAD phase used 422.4 seconds (84%).
+The 2,692 unit cases took 12.5 seconds, source integration 3.7,
+tooling 37.6 and architecture checks 1.7. Four CAD workers
+reported 1,061 CLI launches. Case durations include fixture time.
+The slowest case was Luxury Star Knob (147.58 seconds).
+The source tree contains 389 product test modules (including
+legacy, retired and extended) and 93 tooling test modules.
+These inventory counts do not establish redundancy.
+
+Review common contracts by behavior rather than by historical
+feature or step: Shape/Sketch/Occurrence quantities, operations
+and source identity, material roles, placement, and adapter
+binding. Inspect current source assertions and verification IDs,
+then choose the cheapest adequate layer. Preserve separate
+evidence for distinct geometry, ownership, errors, persistence
+and public-chain collaboration. A Cartesian parameter matrix is
+justified only where both dimensions can change the outcome.
+Do not reduce the count by hiding separate cases in a loop or
+by moving primary coverage to Extended.
+
+Initial reviewed changes (test-only):
+
+| Existing test responsibility | Intended correction | Preserved evidence |
+| --- | --- | --- |
+| Public Scale and Split examples repeat the same model/execution/measurement JSON writer eight times. The existing conftest writer accepts only one body. | Change that writer to accept the measured body sequence and migrate its existing callers and all eight examples; no second writer or compatibility wrapper. | Existing test IDs, model/command/geometry assertions, measured body order, artifact names and session traces. |
+| Retained-side Move test repeats identical complete-partition refusal for each sign and selection variant. | Separate the refusal from the eight positive cases; exercise it once for literal and once for symbolic offsets. | All eight exact retained-side identities and both direct/convenience refusal contracts. |
+| Standard Star Knob builds an identical literal reference before and after the drill-tip round trip. | Reuse that already measured independent reference at the final identical input state; still perform the actual saved edit, volume restoration and reopen. | All saved states, cone-volume check, ring identities and separate Luxury control and literal rebuilds. |
+
+The remaining review must map test responsibilities and actual
+independent assertions to their verification obligations, identify
+duplicates and expensive setup/replay, and record old-to-new
+identities before deleting or consolidating tests. Compare source
+size, case collection, verification relationships and comparable
+CAD wall time against the baseline. Do not claim a complete review
+or improved runtime from a few refactors. Existing acceptance
+gates and historical snapshots remain unchanged.
+
+### Consumer model separation and shared test responsibility
+
+The maintainer directed test cleanup first and agreed that the
+complete Star Knob is a catalog acceptance model, not a permanent
+library regression. The current library test copies its source,
+builds coordinate-picked controls for both finishes, rebuilds Luxury
+at each size and repeats full-model saved edits. The complete model
+also tests a known interrupted upper grip limitation unrelated to
+the lower surviving circle contract. Its two cases took 158.43 s
+of summed case time in the verified baseline.
+
+The functional obligation remains unchanged. Keep the existing
+stepped annulus cases for each semantic selector, rigid history,
+applied hole pattern and saved geometry. Add one simple case using
+a direct cylindrical cut, its circular pattern, and a patterned
+rim modifier before selecting the original lower rings. This
+exercises the material and modifier repeat history without copying
+the knob or its crown. Check independent volume (three blind
+cylindrical cuts and their rim chamfers), bounds, both surviving
+lower ring identities and saved dimensional edits. In the existing
+annulus cases also measure the outer bevel ring directly, not just
+the total volume and unchanged inner ring.
+
+The dedicated Hole-family replay and pattern tests already check
+flat/pointed transitions, conical volume, target identity, and
+restoration. The modifier pattern suite independently checks
+grouped and separate fillet/chamfer repetition. Do not repeat
+those full matrices here. Replace the product-specific VER and
+TEST relationship with the existing named-ring VER and its
+generic composition case; preserve old evidence in the recorded
+verified revision, not in another executable library copy.
+
+Catalog DEV already owns Standard analytical geometry and saved
+edit checks, and independent Luxury nominal geometry checks.
+Luxury saved edit acceptance remains open there; its existing
+upper grip failure must not be interpreted as a successful edit.
+Do not claim catalog migration to the S185 selectors until the
+accepted dependency is available and the actual model is updated
+and verified in that repository. No catalog source is changed by
+this library-only correction.
+
+### Correction of the test evidence migration
+
+Run 50332475478 passed 2,694 unit, 508 source integration, 539
+tooling and nine architecture tests, lint, formatting and types.
+CAD qualification failed because the evidence writer's two Draft
+callers still passed a single BodyMeasurement. The initial search
+had returned an incomplete caller inventory. Read all 64 public
+CAD test files, 43 adapter files, 48 legacy CAD files and the
+11 extended/retired files at 0e34758a; only the two Draft calls
+still need the sequence argument. Correct them without a
+compatibility wrapper or altered assertions. The same run printed
+two edge-group failures from another worker; the root diagnostic
+must be examined separately and rechecked, not dismissed or fixed
+by changing expected geometry. API evidence is incomplete because
+qualification failed. The new exact head must pass.
+
+### Common transaction test — next bounded cleanup
+
+Both test_material_commit_is_shared_and_atomic and
+test_profile_creation_reuses_atomic_material_commit in
+tests/unit/frontend/test_material_authoring.py repeat the same
+failure injection, root rollback, retry and exact result checks.
+They have no explicit TEST marker. Consolidate their ten cases
+into the first function, with one failure injection and retry.
+Use the actual import site for each group (Shape authoring or
+solid creation) and retain the original producer profile
+identities, participant identities, result step and root
+expectations. Only selected Split roles may complete their
+intermediate registration before the injected failure. Move the
+four old creation node IDs to the common function with unchanged
+parameter labels. Do not remove the independently marked
+joint-cut rollback test as a side effect: the present traceability
+collector associates one literal VER/TEST declaration with the
+entire function, and a joint-specific obligation must not be
+claimed by unrelated cases.
+
+The baseline occurrence replay has 30 cases (five directions,
+two direction signs and three initial count/pitch states). Each
+repeats ten saved edits and reopen checks. Review the initial
+geometry and edit-transition obligations separately before
+reducing that matrix. Its 35.58 s summed duration does not by
+itself establish unnecessary coverage. In particular retain
+directional transport, negative initial spacing and count-one
+growth/shrink behavior. The Worktop and HUB75 witnesses contain
+distinct grouped feature/linked-owner and retained-section
+comparison obligations; do not delete them solely because their
+names refer to consumer projects.
+
+### Occurrence replay: separate editing from persistence checks
+
+The existing VER-OCCURRENCE-PATTERN-REPLAY requires editable
+quantities, exact poses, measured bodies, shared definition ownership,
+unrelated roots and saved reopening. The 30 initial direction/count
+cases and all ten edit transitions remain necessary to the existing
+matrix. Repeating the save/open/measurement sequence after every
+scalar edit is not necessary to prove those distinct behaviors.
+
+Keep the initial save and independent reopened measurement in all
+30 cases. Keep each of the ten edit commands and the complete
+geometry, pose, owner and feature check immediately afterward.
+Save and reopen again at negative pitch with expanded membership,
+count one after the pitch restoration and height change, regrowth
+from one after the source pose edit, and final restored offset.
+These four states distinguish the persisted sign, retirement,
+regeneration and combined edited state. Every edit is still
+measured and the last edited model is still retained. This removes
+six redundant save/open/measurement rounds per case (180 across
+the matrix) without removing cases or changing expected positions.
+The other assembly and retained member identity tests remain
+unchanged. No fixture, production code, worker count or test
+selection change is needed. Compare actual case and qualification
+times after verification; do not claim a speedup from command
+counts alone.
+
+### Common primitive Boolean and example evidence tests
+
+The legacy curved-primitive test repeats the same source, target,
+volume and command assertions in its cut and contained join/intersect
+functions. Use the existing contained Boolean test for all three
+operations on Cone and Torus. Preserve the six cases and their
+independent expected volumes and bounds; only the two unmarked cut
+node IDs move to the common function. Assert one measured result
+for all operations. No geometry or command support changes.
+
+The two Revolve public examples and two legacy Cone/Torus examples
+also serialize the standard four evidence files manually. Use the
+existing sequence-aware writer with unchanged expected IR,
+measurements, artifacts and TEST IDs. Keep bespoke failure records,
+additional command evidence and the legacy generic shape example's
+different verification schema intact. No second evidence writer or
+new test infrastructure is required.
+
+### Adapter test isolation
+
+SolidCraft-specific tests must not import or call MitCAD. The
+54-module backend unit review identified seven mixed-owner modules:
+Scale, Scale composition, Split, Split retention, Split roles,
+Joint Cut and Occurrence Pattern binding. Remove their incidental
+MitCAD calls; retain all neutral and SolidCraft assertions.
+
+Four standalone refusal tests have explicit existing VER/TEST
+identities. Move those checks, unchanged in scope, to one MitCAD-only planner
+module under the backend unit owner. The existing flat adapter test
+also exercises Forge and public authoring; moving it into backend
+unit ownership would violate the existing test import boundary. Do not add three
+new Split-specific cases or a shared cross-adapter test framework.
+The existing generic unsupported preflight test remains unchanged.
+The Occurrence Pattern and Split retention verification methods
+describe their actual SolidCraft planning responsibility, not an
+additional MitCAD capability requirement. Historical evidence
+remains at its original revision. The explicit legacy refusal
+requirements are not silently retired in this correction.
