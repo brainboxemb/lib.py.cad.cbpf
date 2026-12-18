@@ -1392,3 +1392,29 @@ provenance selectors in favor of one iterator in the existing module.
 Fourteen cases cover invalid observations after a valid match and the
 single-face seam rule. The geometry-specific selection criteria remain
 unchanged. Full exact-head verification is still required.
+
+
+### Remove unused internal backend forwarding modules
+
+The source-organization review in #809 requires explicit consumer
+review before deleting compatibility modules. Five current modules
+contain only forwarding imports and __all__: backend/execution.py,
+backend/references.py, backend/mcp_session.py, backend/stub_connector.py
+and backend/solidcraft/stub_connector.py. The recorded source maps
+show no product consumers except the SolidCraft package facade's
+StubConnector import. Default-branch code search identifies five
+test modules using the old paths. The current R6 diff contains no
+new product or test consumers. Code search of the catalog, reference
+CI, remote and runtime repositories returns no cbpf.backend imports;
+this is not proof of all external or nondefault-branch consumers.
+
+Prepare deletion of these five redundant modules, migrating their
+identified tests to the original backend.core owners. Retain the
+existing public cbpf.backend contract exports and the SolidCraft
+package-level StubConnector export, which imports the core object
+directly. Do not change transport, execution or face-binding behavior,
+or add new forwarding modules. Direct imports of the five obsolete
+internal module paths must migrate; record this in CHANGELOG.
+The current full candidate must pass the complete source and CAD gate,
+including an active-source check for the retired module paths.
+Downstream compatibility remains part of the existing catalog gate.
