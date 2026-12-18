@@ -2,7 +2,17 @@
 
 import pytest
 
-from cbpf import Axis, Box, Cylinder, Faces, ForgeError, Hole, Plane, Rectangle2D, Sketch
+from cbpf import (
+    Axis,
+    Box,
+    Cylinder,
+    Faces,
+    ForgeError,
+    Hole,
+    Plane,
+    Rectangle2D,
+    Sketch,
+)
 from cbpf.backend.core.references import ObservedFace, select_planar_face
 
 

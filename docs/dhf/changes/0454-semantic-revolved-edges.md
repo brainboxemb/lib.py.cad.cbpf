@@ -12,7 +12,7 @@ Updated 18 December 2026.
 **References:** #968, #972, #947, #948, #1127, [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128).
 Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
 PR comparison base: `ca889fd3`. Latest fully verified software and tests:
-`bb8816c7`, SolidCraft 0.61.0. Test review remains active.
+`32a2d532`, SolidCraft 0.61.0. Test review remains active.
 
 ## 1. Context and objective
 
@@ -245,14 +245,14 @@ include retired/extended files and are not counts of redundant tests.
 | Primitive Boolean application | One Cone/Torus test for join, cut and intersect. | Passed; all six cases retained. |
 | Semantic revolved edges | Replace the two full Star Knob cases with an analytic stepped annulus and a generic cut/repeat case. | Six named-ring cases passed; lower-ring identity, volume and saved edits retained. Dedicated Hole/Pattern tests cover their own contracts. Catalog migration is still open. |
 | Occurrence replay | Measure all ten edits in each of 30 initial cases; reopen at four independent persistence checkpoints rather than after every edit. | Passed; 180 save/reopen rounds removed. |
-| Linear extent and mixed-grid replay | Separate immediate edit verification from persistence. For six count/extent cases, reopen after the combined count/extent edit, collapsed count and regrowth; retain every intermediate count and identity check. For ten mixed-grid cases, preserve exact endpoint, nonuniform endpoint, shrink, collapse and regrowth reopen checks. The first gap edit and span edit while collapsed still receive full live geometry checks; the next reopened state contains their new values. The selected-profile cases stop at their original retirement boundary. | Planned: remove 30 repeated save/open/measurement rounds without changing the existing case set, wire assertions, station oracles, edit order or verification IDs. |
-| Observed sketch grid binding | The two unmarked first/second-axis ambiguity tests construct a public sketch merely to exercise the same SolidCraft GridBinding tolerance guard. Test both axes directly through one parameterized test. Move the marked centered-grid observation test to that same backend owner, constructing the neutral pattern before translation and retaining omission/return-order evidence. | Planned: no change in count, preserve the centered-grid TEST ID and update its VER owner. All public distance matrices remain unchanged. |
+| Linear extent and mixed-grid replay | Separate immediate edit verification from persistence. For six count/extent cases, reopen after the combined count/extent edit, collapsed count and regrowth; retain every intermediate count and identity check. For ten mixed-grid cases, preserve exact endpoint, nonuniform endpoint, shrink, collapse and regrowth reopen checks. The first gap edit and span edit while collapsed still receive full live geometry checks; the next reopened state contains their new values. The selected-profile cases stop at their original retirement boundary. | Implemented: remove 30 repeated save/open/measurement rounds without changing the existing case set, wire assertions, station oracles, edit order or verification IDs. |
+| Observed sketch grid binding | The two unmarked first/second-axis ambiguity tests construct a public sketch merely to exercise the same SolidCraft GridBinding tolerance guard. Test both axes directly through one parameterized test. Move the marked centered-grid observation test to that same backend owner, constructing the neutral pattern before translation and retaining omission/return-order evidence. | Implemented: no change in count, preserve the centered-grid TEST ID and update its VER owner. All public distance matrices remain unchanged. |
 | Adapter isolation | Remove MitCAD imports and refusals from seven SolidCraft-related unit modules. Preserve the four explicitly linked legacy refusal checks in the MitCAD planner owner. | Passed at 47a49338. Reviewed all 43 SolidCraft integration modules, none mentions MitCAD. |
 | Core material-result ledger | Keep direct BodyExecution checks under the existing shared execution owner, not inside the pattern and fixed-participant feature test files. Merge the two identical scalar stale-result setups into one test with both scalar and final-root refusal checks. | Passed at 5bf3e93c; seven lifetime TEST IDs, ten fixed-selection cases and both transfer/recreation variants retained. |
 | Core execution and transport | The complete 55-module unit import review found three core-only modules and one core transport test importing the SolidCraft re-export. Merge the separate atomic-commit module into the shared execution tests, parameterizing the two colliding-body cases while keeping the staged-feature conflict distinct. Move the three remaining core files to `unit/backend/core` and import StubConnector from its actual owner. | Passed at 761a6e52: no change to case count. Adjust the connector fixture path and preserve the assembly and material lifetime TEST identities. No production API change. |
 | Adapter import boundaries | Extend the existing source architecture test owner to check concrete adapter imports in backend test modules. | Passed at 5bf3e93c: a backend module may use shared core and one adapter, never both. Explicit adapter directories cannot import the other adapter; an explicit core directory cannot import concrete adapters. No new framework or separate CI stage. |
-| Complete adapter test ownership | The 49 remaining flat backend unit modules all import SolidCraft, none imports MitCAD. Move them without changing their assertions to `unit/backend/solidcraft`. Six modules use relative fixture paths; adjust their depth. Update the active architecture example link and extend the existing boundary check to require an explicit owner directory. | Planned: preserve all collected cases and TEST IDs, no new test function, infrastructure or product code. Historic records retain their original paths. |
-| Composite reference and model-loader ownership | The 38 remaining flat unit modules were reviewed for direct public, engine and adapter dependencies. Composite reference is the one additional module importing both SolidCraft and MitCAD; its MitCAD refusal is incidental. Remove it and the mixed module. Place the two attachment/plan functions with source attachment translation, the two observed face functions with shared reference collaboration, and the two neutral datum functions with associative IR tests. Move the CSG root discovery test from direct pattern sources to the existing loader owner. | Planned: preserve all seven composite-reference cases and the loader case, migrate the explicit top projection VER owner, retain all geometry and diagnostic checks. No extra MitCAD cases. Other flat mixed-owner modules remain subject to method-level review. |
+| Complete adapter test ownership | The 49 remaining flat backend unit modules all import SolidCraft, none imports MitCAD. Move them without changing their assertions to `unit/backend/solidcraft`. Six modules use relative fixture paths; adjust their depth. Update the active architecture example link and extend the existing boundary check to require an explicit owner directory. | Passed at 32a2d532: all collected cases and TEST IDs preserved, no new test function, infrastructure or product code. Historic records retain their original paths. |
+| Composite reference and model-loader ownership | The 38 remaining flat unit modules were reviewed for direct public, engine and adapter dependencies. Composite reference is the one additional module importing both SolidCraft and MitCAD; its MitCAD refusal is incidental. Remove it and the mixed module. Place the two attachment/plan functions with source attachment translation, the two observed face functions with shared reference collaboration, and the two neutral datum functions with associative IR tests. Move the CSG root discovery test from direct pattern sources to the existing loader owner. | Implemented: preserve all seven composite-reference cases and the loader case, migrate the explicit top projection VER owner, retain all geometry and diagnostic checks. No extra MitCAD cases. Other flat mixed-owner modules remain subject to method-level review. |
 | Attached pattern replay | Eliminate no-change count edits in the four adapter geometry cases. Restore each dimension once; retain every distinct state, measurement and saved reopen. | Passed at 5bf3e93c: 14 redundant parameter calls and persistence cycles removed; no change to the public follow-up port witness or VER IDs. |
 | Common grid omission | The positive applied-hole original-index matrix is executed twice, once in solid validation and again in the shared sketch/applied validation. Retain the marked solid matrix, add its unique odd-grid case, and let the existing sketch matrix cover only Sketch. Signed pitch still needs both domains. | Passed at bb8816c7: seven identical cases removed, preserve the original diagnostic, all unique counts and alignments, and existing TEST IDs. |
 | Public rotation arguments | The same malformed axis-angle calls are tested in the direct Shape test and in file-loaded Component/Occurrence scripts. The production frontend already shares `rotation_arguments`. Use the direct rotation tests for all three receivers; preserve receiver-specific numeric validation and the six placement axis/form equivalence cases. | Passed at bb8816c7: two legacy file-loading matrices removed from `test_placement.py`, retain all distinct cases in the current frontend owner, and check exact roots and authored placement action. The existing actual file-loading placement witness remains. |
@@ -287,30 +287,32 @@ coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
 The latest complete Draft verification is
-[run 50359157201](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50359157201),
-revision `bb8816c7`. All 4,713 cases, lint, formatting, types,
-composition and API evidence passed, including grid, rotation
-and reusable hole test consolidation.
+[run 50364962655](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50364962655),
+revision `32a2d532`. All 4,713 cases, lint, formatting, types,
+composition and API evidence passed, including explicit
+core, SolidCraft and MitCAD backend unit ownership.
 
-| Test layer | Baseline c82c0464 | 761a6e52 | bb8816c7 |
+| Test layer | Baseline c82c0464 | bb8816c7 | 32a2d532 |
 | --- | ---: | ---: | ---: |
-| Unit | 2,692 | 2,692 | 2,685 |
+| Unit | 2,692 | 2,685 | 2,685 |
 | Source integration | 508 | 508 | 508 |
 | Tooling | 539 | 539 | 539 |
 | Architecture | 9 | 10 | 10 |
 | SolidCraft | 972 | 971 | 971 |
-| Total | 4,720 | 4,720 | 4,713 |
-| CAD phase (s) | 422.4 | 242.3 | 251.1 |
-| Full qualification (s) | 503.4 | 310.4 | 316.8 |
+| Total | 4,720 | 4,713 | 4,713 |
+| CAD phase (s) | 422.4 | 251.1 | 254.5 |
+| Full qualification (s) | 503.4 | 316.8 | 323.6 |
 
 Separate runner observations are not controlled performance
-measurements. The earlier successful 309.2 s run and the latest
-two show comparable wall time; no attribution to a single
-correction is claimed.
+measurements. The directory migration preserves executable test
+contracts and is not a performance optimization.
 
-The next correction completes explicit backend test ownership.
-Review fixtures, active links and exact collection; retain case
-counts, verification identities and existing qualification gates.
+The current candidate eliminates 30 repeated persistence rounds,
+consolidates observed grid binding, removes the additional mixed
+adapter reference module and places the CSG loader test at its
+actual owner. Expect 2,679 unit and 514 source integration cases,
+with unchanged total and other layers. Full exact-head
+qualification and review of verification ownership remain required.
 
 Before Ready:
 
