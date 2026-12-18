@@ -441,3 +441,9 @@ those decisions in sketch_dimensions.py. The independent compatibility
 matrix includes unsupported ellipse and tangent-arc cases. Projection
 source restrictions and backend solver binding remain separate.
 Full qualification is outstanding for this prepared descendant.
+
+The preceding legacy pattern-index, operation-name, result reference
+and restricted metadata corrections passed the full Draft gate
+50250540909 at 609c39e5 (2,644 unit, 508 source integration, 539
+tooling, seven architecture and 972 SolidCraft cases). The previous
+two failed gates remain in the history of Change 0454.

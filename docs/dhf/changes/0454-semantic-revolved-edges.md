@@ -985,3 +985,10 @@ objects retain their compatibility rules. The regression checks five
 original curve types against seven existing relationship kinds without
 invoking a solver. No existing tests or wire fields are modified.
 The candidate requires exact-head qualification.
+
+Full Draft run 50250540909 at 609c39e5 passed 2,644 unit,
+508 source integration, 539 tooling, seven architecture and 972
+SolidCraft cases, including all five preceding new regressions.
+Lint, formatting, types, test descriptions and API evidence passed.
+The preceding two failed gates are resolved at this exact revision.
+The new sketch relationship correction is not covered by that run.

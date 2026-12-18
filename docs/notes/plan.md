@@ -84,24 +84,18 @@ The [S185 source ownership inventory](planning/s185-source-ownership-inventory.m
 records the exact baseline module list, actual inspected declarations
 and the additional ownership gaps under R6. The original functional
 evidence and subsequent full Draft runs do not close R6. The latest
-fully verified candidate is d713b49c, run 50241491755 (2,639 unit,
+fully verified candidate is 609c39e5, run 50250540909 (2,644 unit,
 508 source integration, 539 tooling, seven architecture and 972
-SolidCraft cases). This includes the common operation and operand
-contracts, analytic primitive, sketch entity, occurrence validation,
-authored datum, Revolve/Loft planning, shared owner poses, typed
-driving dimensions, solver seeds, projection operands and primitive
-placement corrections. The earlier lint correction 3ae276d3 also
-passed full run 50239517202. The next prepared legacy pattern history
-correction replaces concrete family dispatch with explicit
-operation-owned index participation. Run 50249251934 at cf146511
-passed lint, types, architecture, 2,641 unit and 508 source integration
-tests, but failed test-layout because of missing Given/When/Then
-descriptions; CAD was blocked. The descriptions are corrected. Run 50249901356 at 4d63c330 passed
-2,643 unit, 508 source integration and 539 tooling tests but failed
-the public-before-private definition ordering architecture test.
-The prepared correction moves the private helpers to the end of
-ShapeIR and shares restricted result metadata validation using the
-existing lineage. Full qualification is outstanding.
+SolidCraft cases). It includes the earlier shared operation and
+operand contracts, primitive/sketch/occurrence ownership corrections,
+authored datum and section planning, owner poses, dimensions, solver
+seeds, projections and primitive placement. It also verifies the
+legacy pattern-index, result reference, operation-name and restricted
+metadata corrections. Both earlier failed qualification cycles
+(50249251934 and 50249901356) remain documented in Change 0454.
+The next prepared correction uses the original curve's classification
+for size, angle and geometric constraint compatibility; its complete
+qualification is outstanding.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 
