@@ -352,3 +352,10 @@ unsupported actions. Relative datum dispatch uses the common rigid
 datum operation contract. This addresses the specific duplicate
 fold, not all assembly constraint or native realization semantics.
 The source verification denominator remains open at method level.
+
+The prepared driving dimension slice addresses concrete union-based
+membership, central conflict rules and repeated curve-member lookup
+in SketchDimensionsIR and geometric constraints. The actual solver
+seed geometry eligibility, projection ownership and native constraint
+binding still require separate review. No source declaration count is
+treated as a measure of completed semantic review.

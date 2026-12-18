@@ -97,7 +97,9 @@ class SketchLengthDimensionIR(SketchDimensionIR):
         curve = resolve_sketch_curve(sketch, self.target)
         if self.kind == "length":
             if not isinstance(curve, LineSegmentIR):
-                raise _invalid("Dimension kind is incompatible with its authored curve.")
+                raise _invalid(
+                    "Dimension kind is incompatible with its authored curve."
+                )
             return "length"
         if not isinstance(curve, (Circle2DIR, ArcThroughSegmentIR)):
             raise _invalid("Dimension kind is incompatible with its authored curve.")

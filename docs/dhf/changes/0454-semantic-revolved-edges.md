@@ -695,3 +695,15 @@ and symbolic unit roles; a synthetic neutral dimension demonstrates
 generic owner validation and explicit unsupported backend binding.
 No public constraint API, solver semantics or new dimension kind is
 enabled.
+
+The prepared driving dimension correction implements the abstract
+SketchDimensionIR in the existing module, preserving concrete
+dataclass fields and their unit metadata. Target identity, actual
+curve-member selection, validation and conflict categories are
+delegated to the original typed dimension objects. Geometric
+constraints share exact curve-member resolution, but retain their
+existing validation rules. The native binder refuses unknown
+dimension types. Three new source/adapter tests check actual
+operands, generic conflict validation and unsupported binding.
+Full verification is outstanding. No public solver feature or new
+supported dimension has been added.

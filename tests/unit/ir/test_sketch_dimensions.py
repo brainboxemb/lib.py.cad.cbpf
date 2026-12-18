@@ -794,4 +794,6 @@ def test_independent_dimension_uses_generic_owner_conflict_validation():
     assert relations.dimensions[0] is dimension
     assert dimension.operands().by_role("target")[0] is target
     with pytest.raises(ForgeError, match="Duplicate or conflicting"):
-        replace(sketch, dimensions=replace(relations, dimensions=(dimension, dimension)))
+        replace(
+            sketch, dimensions=replace(relations, dimensions=(dimension, dimension))
+        )
