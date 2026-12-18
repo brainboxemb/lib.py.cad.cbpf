@@ -327,6 +327,38 @@ must be examined separately and rechecked, not dismissed or fixed
 by changing expected geometry. API evidence is incomplete because
 qualification failed. The new exact head must pass.
 
+### Common transaction test — next bounded cleanup
+
+Both test_material_commit_is_shared_and_atomic and
+test_profile_creation_reuses_atomic_material_commit in
+tests/unit/frontend/test_material_authoring.py repeat the same
+failure injection, root rollback, retry and exact result checks.
+They have no explicit TEST marker. Consolidate their ten cases
+into the first function, with one failure injection and retry.
+Use the actual import site for each group (Shape authoring or
+solid creation) and retain the original producer profile
+identities, participant identities, result step and root
+expectations. Only selected Split roles may complete their
+intermediate registration before the injected failure. Move the
+four old creation node IDs to the common function with unchanged
+parameter labels. Do not remove the independently marked
+joint-cut rollback test as a side effect: the present traceability
+collector associates one literal VER/TEST declaration with the
+entire function, and a joint-specific obligation must not be
+claimed by unrelated cases.
+
+The baseline occurrence replay has 30 cases (five directions,
+two direction signs and three initial count/pitch states). Each
+repeats ten saved edits and reopen checks. Review the initial
+geometry and edit-transition obligations separately before
+reducing that matrix. Its 35.58 s summed duration does not by
+itself establish unnecessary coverage. In particular retain
+directional transport, negative initial spacing and count-one
+growth/shrink behavior. The Worktop and HUB75 witnesses contain
+distinct grouped feature/linked-owner and retained-section
+comparison obligations; do not delete them solely because their
+names refer to consumer projects.
+
 ## 6. Verification and acceptance
 
 The functional verification compares authored semantic selection
