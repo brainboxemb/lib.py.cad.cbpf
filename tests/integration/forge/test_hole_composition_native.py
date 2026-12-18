@@ -15,13 +15,13 @@ from cbpf import (
     Sketch,
     Vector,
 )
-from cbpf.backend.solidcraft import SolidCraftBackend
-from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-SC-HOLE-NATIVE-SEATS", id="TEST-SC-HOLE-NATIVE-SEATS")
-def test_native_composed_seat_on_orthogonal_arms(native_case, native_query):
+def test_native_composed_seat_on_orthogonal_arms(
+    native_case, native_query, forge_session
+):
     """Given: An L-shaped support and four seats, each made of four holes.
     When: Save, reopen and edit eight dimensions and positions in turn.
     Then: Sixteen hole commands target Support; measured bounds, volume,
@@ -58,63 +58,51 @@ def test_native_composed_seat_on_orthogonal_arms(native_case, native_query):
         body = body + seat.copy().at(bolt, bolt_y, wall)
         body = body + seat.copy().rotate(y=-90).at(-wall, bolt_y, -bolt)
 
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
-        try:
-            result = forge.execute(ModelIR((body.to_ir(),)))
-            assert result.created_bodies == ("Support",)
-            commands = [c.to_dict() for c in backend.last_commands]
-            holes = [c["params"] for c in commands if c["command"] == "solid.hole"]
-            assert len(holes) == 16
-            assert not any(c["command"] == "solid.combine" for c in commands)
-            assert all(c["targets"] == ["Support"] for c in holes)
-            directions = [[0, 0, -1]] * 3 + [[0, 0, 1]]
-            rotated_directions = [[1, 0, 0]] * 3 + [[-1, 0, 0]]
-            assert [h["direction"] for h in holes] == (
-                directions + rotated_directions
-            ) * 2
-            _verify_seats(
-                forge, backend, native_query, 12, 1, 10.4, 5.4, 0.2, 24, 18, 0
+    with forge_session(output, command) as (forge, backend):
+        result = forge.execute(ModelIR((body.to_ir(),)))
+        assert result.created_bodies == ("Support",)
+        commands = [c.to_dict() for c in backend.last_commands]
+        holes = [c["params"] for c in commands if c["command"] == "solid.hole"]
+        assert len(holes) == 16
+        assert not any(c["command"] == "solid.combine" for c in commands)
+        assert all(c["targets"] == ["Support"] for c in holes)
+        directions = [[0, 0, -1]] * 3 + [[0, 0, 1]]
+        rotated_directions = [[1, 0, 0]] * 3 + [[-1, 0, 0]]
+        assert [h["direction"] for h in holes] == (
+            directions + rotated_directions
+        ) * 2
+        _verify_seats(
+            forge, backend, native_query, 12, 1, 10.4, 5.4, 0.2, 24, 18, 0
+        )
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(output / "model.sc")})
+        values = [12, 1, 10.4, 5.4, 0.2, 24, 18, 0]
+        _verify_seats(forge, backend, native_query, *values)
+        edits = (
+            ("wall_mm", 14),
+            ("recess_mm", 1.2),
+            ("head_d_mm", 11),
+            ("bore_d_mm", 6),
+            ("relief_mm", 0.3),
+            ("first_bolt_mm", 25),
+            ("spacing_mm", 20),
+            ("bolt_y_mm", 2),
+        )
+        for index, (name, value) in enumerate(edits):
+            changed = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
             )
-            forge.save(output / "model.sc")
-            forge.screenshot(output / "preview.png")
-        finally:
-            _write(output, "session", backend.trace)
-    fresh = Forge()
-    reopened = SolidCraftBackend(command, workspace=output)
-    fresh.configure_backend(reopened)
-    with fresh:
-        try:
-            native_query(reopened, "doc.open", {"path": str(output / "model.sc")})
-            values = [12, 1, 10.4, 5.4, 0.2, 24, 18, 0]
-            _verify_seats(fresh, reopened, native_query, *values)
-            edits = (
-                ("wall_mm", 14),
-                ("recess_mm", 1.2),
-                ("head_d_mm", 11),
-                ("bore_d_mm", 6),
-                ("relief_mm", 0.3),
-                ("first_bolt_mm", 25),
-                ("spacing_mm", 20),
-                ("bolt_y_mm", 2),
-            )
-            for index, (name, value) in enumerate(edits):
-                changed = native_query(
-                    reopened, "parameters.change", {"name": name, "expression": value}
-                )
-                assert changed["errors"] == []
-                values[index] = value
-                _verify_seats(fresh, reopened, native_query, *values)
-            fresh.save(output / "edited.sc")
-        finally:
-            _write(output, "reopen-session", reopened.trace)
+            assert changed["errors"] == []
+            values[index] = value
+            _verify_seats(forge, backend, native_query, *values)
+        forge.save(output / "edited.sc")
 
 
 @pytest.mark.verifies("VER-SC-HOLE-PUBLIC-EXAMPLE", id="TEST-SC-HOLE-PUBLIC-EXAMPLE")
 def test_native_hole_composition_documented_example(
-    native_case, snapshot_examples, write_model_evidence
+    native_case, snapshot_examples, write_model_evidence, forge_session
 ):
     """Given: The executable public example and its expected neutral model.
     When: Load and execute the example through Forge and save its evidence.
@@ -122,12 +110,9 @@ def test_native_hole_composition_documented_example(
     """
     output, command = native_case("hole_composition")
     folder = snapshot_examples / "hole_composition"
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    model = forge.load_file_model(folder / "model.py")
-    assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
-    with forge:
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
         result = forge.execute(model)
         (body,) = forge.measure()
         assert body.name == "Plate" and body.closed
@@ -163,12 +148,6 @@ def _verify_seats(
     )
     faces = query(backend, "model.faces", {"body": "Support"})["faces"]
     all_cylinders = [face["cylinder"] for face in faces if face.get("cylinder")]
-    cylinders = [c for c in all_cylinders if c["radius"] == pytest.approx(b)]
-    assert len(cylinders) == 4
-    for bolt in (first, first + spacing):
-        assert any(c["origin"][:2] == pytest.approx((bolt, y)) for c in cylinders)
-        assert any(c["origin"][1:] == pytest.approx((y, -bolt)) for c in cylinders)
-
     # Each seat has a head, bore and two relief cylinders, plus one cone.
     assert len(all_cylinders) == 16
     for radius in (r, b, r + relief, b + relief):
@@ -206,7 +185,3 @@ def _verify_seat_centers(surfaces, point_key, first, spacing, y):
             z_axis.append(point[0])
     assert sorted(x_axis) == pytest.approx([-first - spacing, -first], abs=1e-6, rel=0)
     assert sorted(z_axis) == pytest.approx([first, first + spacing], abs=1e-6, rel=0)
-
-
-def _write(output, label, value):
-    (output / (label + ".json")).write_text(json.dumps(value, indent=2))
