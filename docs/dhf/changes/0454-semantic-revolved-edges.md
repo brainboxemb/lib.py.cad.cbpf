@@ -618,3 +618,40 @@ preserved by design; complete qualification remains outstanding.
 This source candidate is a descendant of the still-unqualified
 associative datum correction. Do not promote or supersede an active
 earlier qualification solely because the later implementation exists.
+
+## R6 — one authored occurrence pose fold
+
+The relative-datum resolver in ir/assembly_placement._owner_poses and
+backend/core/assembly._collect_plan both independently initialize
+definitions, snapshot linked-copy poses, reset fresh instances and
+apply ordered placements. This duplicates authored geometry policy
+in backend planning.
+
+Keep Pose as the immutable transform value. Add one transient owner
+pose state in the existing pose module; it consumes exact owner
+entries in chronology, initializes definitions and delegates each
+occurrence operation's pose effect to the original action object.
+Copy inheritance and placement updates belong to OccurrenceIR and
+PlacementIR, respectively. Pattern and Joint do not change authored
+pre-joint poses. The state is derived, never serialized or stored
+as another operation graph. Relative placement and assembly planning
+must both use it. Keep native scheduling, synthetic placement
+suppression, explicit action order, unsupported-operation refusal
+and joint world-pose composition in the backend planner.
+
+The remaining relative datum dispatch must recognize the existing
+RigidDatumOperationIR abstraction, not three concrete transforms.
+Keep the separate existing primitive-versus-associative support
+diagnostics and symbolic translations. Do not enable symbolic
+angular placement, new joints or pattern placements.
+
+Verify copy-time versus final pose, fresh instances, identity
+rather than equality, parameter identity and nested owner
+composition. Preserve invalid source diagnostics and all previous
+assembly execution tests. This is a behavior-preserving correction,
+not closure of all occurrence, solver or backend responsibilities.
+
+The formatted associative datum revision 94d3657a passed complete
+run 50150199331 (2,625 unit, 508 source integration, 539 tooling,
+7 architecture, 972 CAD). The prepared section-feature revision
+6b2ee71f is now the Draft PR head and undergoing its own gate.
