@@ -65,10 +65,13 @@ class SketchDimensionIR(AuthoredOperationIR):
         """Keep the existing conflicting driving dimension diagnostic."""
         return "Duplicate or conflicting driving dimensions."
 
-    @abstractmethod
     def to_dict(self) -> dict[str, object]:
-        """Serialize the original authored relationship."""
-        ...
+        """Retain the typed scalar expression and relative address."""
+        return {
+            "kind": self.kind,
+            "target": self.target.to_dict(),
+            "value": dimension_dict(self.value),
+        }
 
 
 @dataclass(frozen=True)
@@ -104,14 +107,6 @@ class SketchLengthDimensionIR(SketchDimensionIR):
             raise _invalid("Dimension kind is incompatible with its authored curve.")
         return "circular_size"
 
-    def to_dict(self) -> dict[str, object]:
-        """Retain the typed scalar expression and relative address."""
-        return {
-            "kind": self.kind,
-            "target": self.target.to_dict(),
-            "value": dimension_dict(self.value),
-        }
-
 
 @dataclass(frozen=True)
 class SketchAngleDimensionIR(SketchDimensionIR):
@@ -142,14 +137,6 @@ class SketchAngleDimensionIR(SketchDimensionIR):
         ):
             raise _invalid("Dimension kind is incompatible with its authored curve.")
         return self.kind
-
-    def to_dict(self) -> dict[str, object]:
-        """Retain the signed scalar expression and relative address."""
-        return {
-            "kind": self.kind,
-            "target": self.target.to_dict(),
-            "value": dimension_dict(self.value),
-        }
 
 
 @dataclass(frozen=True)
@@ -197,7 +184,7 @@ class SketchCoordinateDimensionIR(SketchDimensionIR):
 
 
 @dataclass(frozen=True)
-class SketchGeometricConstraintIR:
+class SketchGeometricConstraintIR(AuthoredOperationIR):
     """One explicit geometric relationship between authored references."""
 
     kind: Literal[
@@ -210,7 +197,7 @@ class SketchGeometricConstraintIR:
         "tangent",
         "point_on_curve",
     ]
-    operands: tuple[SketchReferenceIR | ProjectedCurveReferenceIR, ...]
+    references: tuple[SketchReferenceIR | ProjectedCurveReferenceIR, ...]
 
     def __post_init__(self) -> None:
         """Reject unknown kinds, invalid arity and repeated addresses."""
@@ -227,24 +214,30 @@ class SketchGeometricConstraintIR:
             raise _invalid("Unknown geometric constraint kind.")
         counts = (1, 2) if self.kind in ("horizontal", "vertical") else (2,)
         if (
-            not isinstance(self.operands, tuple)
-            or len(self.operands) not in counts
+            not isinstance(self.references, tuple)
+            or len(self.references) not in counts
             or not all(
                 isinstance(ref, (SketchReferenceIR, ProjectedCurveReferenceIR))
-                for ref in self.operands
+                for ref in self.references
             )
-            or len(set(self.operands)) != len(self.operands)
+            or len(set(self.references)) != len(self.references)
         ):
             raise _invalid("Expected distinct geometric constraint operands.")
 
+    def operands(self) -> OperandCollection:
+        """Expose the exact original references in relationship order."""
+        return OperandCollection(
+            tuple(OperandReference("reference", ref) for ref in self.references)
+        )
+
     def validate(self, sketch: SketchIR) -> None:
         """Validate point and curve roles against the actual sketch owner."""
-        if any(isinstance(ref, ProjectedCurveReferenceIR) for ref in self.operands):
-            if self.kind != "point_on_curve" or len(self.operands) != 2:
+        if any(isinstance(ref, ProjectedCurveReferenceIR) for ref in self.references):
+            if self.kind != "point_on_curve" or len(self.references) != 2:
                 raise _invalid(
                     "Projected curves require a point-on-curve relationship."
                 )
-            point, projected = self.operands
+            point, projected = self.references
             if (
                 not isinstance(point, SketchReferenceIR)
                 or point.kind not in ("vertex", "center")
@@ -257,7 +250,7 @@ class SketchGeometricConstraintIR:
             resolve_sketch_reference(sketch, point)
             return
         roles = []
-        for ref in self.operands:
+        for ref in self.references:
             if not isinstance(ref, SketchReferenceIR):
                 raise _invalid("Expected an original sketch reference.")
             if ref.kind in ("vertex", "center", "origin"):
@@ -285,7 +278,7 @@ class SketchGeometricConstraintIR:
         elif self.kind == "tangent":
             valid = roles in (["line", "round"], ["round", "line"], ["round", "round"])
             if valid:
-                a, b = self.operands
+                a, b = self.references
                 valid = (
                     isinstance(a, SketchReferenceIR)
                     and isinstance(b, SketchReferenceIR)
@@ -298,7 +291,7 @@ class SketchGeometricConstraintIR:
 
     def to_dict(self) -> dict[str, object]:
         """Retain the ordered authored references."""
-        return {"kind": self.kind, "operands": [ref.to_dict() for ref in self.operands]}
+        return {"kind": self.kind, "operands": [ref.to_dict() for ref in self.references]}
 
 
 @dataclass(frozen=True)
@@ -351,7 +344,7 @@ class SketchDimensionsIR:
         ] = set()
         for constraint in self.constraints:
             constraint.validate(sketch)
-            constraint_key = (constraint.kind, frozenset(constraint.operands))
+            constraint_key = (constraint.kind, frozenset(constraint.references))
             if constraint_key in seen_constraints:
                 raise _invalid("Duplicate geometric constraint.")
             seen_constraints.add(constraint_key)

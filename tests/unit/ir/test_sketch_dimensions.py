@@ -932,3 +932,36 @@ def test_sketch_relationships_share_authored_curve_classification():
             else:
                 with pytest.raises(ForgeError, match="Incompatible"):
                     constraint.validate(sketch)
+
+
+@pytest.mark.parametrize(
+    "kind, references, serialized",
+    [
+        (
+            "horizontal",
+            (SketchReferenceIR("curve", 0, 1),),
+            [{"kind": "curve", "entity": 0, "member": 1}],
+        ),
+        (
+            "coincident",
+            (SketchReferenceIR("vertex", 0, 0), SketchReferenceIR("origin")),
+            [{"kind": "vertex", "entity": 0, "member": 0}, {"kind": "origin"}],
+        ),
+        (
+            "point_on_curve",
+            (SketchReferenceIR("center", 0), ProjectedCurveReferenceIR(1)),
+            [{"kind": "center", "entity": 0}, {"kind": "projected_curve", "index": 1}],
+        ),
+    ],
+)
+def test_constraint_uses_common_operand_contract(kind, references, serialized):
+    """Given: Unary, paired and projected geometric constraint addresses.
+    When: Inspect the operation operands and serialized relationship.
+    Then: Preserve the original ordered references and existing wire layout.
+    """
+    constraint = SketchGeometricConstraintIR(kind, references)
+    assert constraint.references is references
+    operands = constraint.operands().by_role("reference")
+    assert len(operands) == len(references)
+    assert all(a is b for a, b in zip(operands, references, strict=True))
+    assert constraint.to_dict() == {"kind": kind, "operands": serialized}

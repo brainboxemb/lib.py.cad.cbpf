@@ -1327,3 +1327,10 @@ serialized addresses. Reuse existing independent solver and saved
 CAD evidence. The internal keyword operands= for direct constraint
 construction is replaced by references=; there is no public sketch
 constraint API expansion.
+
+The prepared correction removes the separate constraint operand field
+contract and the duplicate length and angle serializers. All three
+relationship families use the existing common operand view. The
+constraint retains a single typed reference tuple and the same wire
+representation. Three neutral tests verify unary, paired and projected
+operand identity and serialization. Full verification remains required.

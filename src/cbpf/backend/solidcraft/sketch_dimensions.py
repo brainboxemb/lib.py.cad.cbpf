@@ -147,7 +147,7 @@ def bind_constraints(
             projected[ref.index]
             if isinstance(ref, ProjectedCurveReferenceIR)
             else _bind(sketch, ref, boundaries, reversed_arcs or set())
-            for ref in constraint.operands
+            for ref in constraint.references
         )
         if len(set(refs)) != len(refs):
             raise _invalid("Repeated observed constraint operand.")

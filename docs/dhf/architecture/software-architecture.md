@@ -1198,7 +1198,7 @@ eligibility; they do not prove CAD support for additional operations.
 | Origin, center, frame and orientation | Operation-owned associative datum, PrimitiveGeometryIR, PrimitivePlacementIR and ShapeIR coordinate composition | Review remaining absolute-position and analytic frame guards; do not equate authored support with observed CAD geometry. |
 | Complete and selected material sets | SplitIR, SplitSideIR, JointCutIR and execution result keys | Audit identity, consumption, ownership and all multi-result paths. |
 | Backend planning | ShapeTranslator and operation-family translators; shared section planning and original receiver snapshots for stable source checks | Inspect remaining observed topology and solver binding decisions separately from neutral ownership. |
-| Sketch and Component | Common AuthoredOperationIR and OperationCollection views; sketch-local addresses; occurrence-owned chronology and shared owner poses | Geometric constraints retain their own operand tuple; solver binding and assembly realization remain adapter responsibilities. |
+| Sketch and Component | Common AuthoredOperationIR and OperationCollection views; sketch-local addresses; occurrence-owned chronology and shared owner poses | Geometric constraints use the common operand view; solver binding and assembly realization remain adapter responsibilities. |
 
 #### Cross-domain ownership comparison
 
@@ -1321,7 +1321,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Sketch | Positioned SketchEntityIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions and projection operands | Geometric constraint operand representation and observed solver binding remain distinct from the copy-operation history. |
+| Sketch | Positioned SketchEntityIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
 | Shape | Exact immutable result snapshots, OperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
 
@@ -1457,6 +1457,7 @@ SketchDimensionsIR --> "0..*" SketchReferenceIR : anchors
 SketchDimensionIR --> "1" SketchReferenceIR : original local target
 SketchGeometricConstraintIR --> "0..2" SketchReferenceIR : original operands
 SketchGeometricConstraintIR --> "0..1" ProjectedCurveReferenceIR : projected operand
+AuthoredOperationIR <|-- SketchGeometricConstraintIR
 AuthoredOperationIR <|-- SketchProjectionIR
 SketchIR --> "0..*" SketchProjectionIR : linked source curves
 SketchProjectionIR --> "1" ShapeIR : original source
@@ -1469,17 +1470,18 @@ class SketchDimensionIR {
 }
 class SketchGeometricConstraintIR {
     kind
-    operands : tuple
+    references : tuple
+    operands()
     validate(sketch)
 }
 ```
 
-The geometric constraint still stores one or two original references,
+The geometric constraint stores one or two original references,
 including at most one projected curve for the supported point-on-curve
-case. It is not a subclass of AuthoredOperationIR; the tuple field and
-the common operand-view method remain distinct. The projection and
-driving dimension objects do implement that method. None of these
-relationships is added to the existing sketch copy-operation chronology.
+case. Constraints, projections and driving dimensions implement the
+same AuthoredOperationIR operand view without storing a second copy
+of their typed inputs. None of these relationships is added to the
+existing sketch copy-operation chronology.
 
 The relationship collection validates shared seed and owner rules.
 Each driving dimension owns its target eligibility and conflict
