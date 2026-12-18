@@ -1488,3 +1488,21 @@ call sites, the redundant concrete partition checks, and adds a counted
 receiver-walk test covering both placement and occurrence datum refusal.
 The static retired-path check also guards the deleted helper. Exact-head
 qualification remains required.
+
+
+### Complete restricted-history consumer migration
+
+Draft run 50323168079 on a2567e524 failed before CAD execution.
+The Mitcad preflight still imports the removed Scale history helper,
+and the Scale composition test still asserts its old boolean view.
+Type checking, the retired-symbol architecture test and test collection
+identify these remaining consumers; API evidence consequently cannot
+be established. The previous green run is not evidence for this head.
+
+Use the existing restricted_material query in Mitcad preflight and
+compare its result to RestrictedMaterial.SCALED. Retain the existing
+direct Split refusal, supported Box/Hole/Fillet subset and diagnostic.
+Migrate the composition assertions to the same enum-valued query,
+checking the exact retained role and scaled classification independently
+of restricted_origin. Do not restore the retired helper or relax
+the architecture check. Re-run the complete candidate gate.
