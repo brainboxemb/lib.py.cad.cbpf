@@ -11,8 +11,8 @@ Updated 18 December 2026.
 
 **References:** #968, #972, #947, #948, #1127, [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128).
 Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
-PR comparison base: `ca889fd3`. Latest fully verified software:
-`c82c0464`, SolidCraft 0.61.0.
+PR comparison base: `ca889fd3`. Latest fully verified software and tests:
+`64e64ba4`, SolidCraft 0.61.0. Test review remains active.
 
 ## 1. Context and objective
 
@@ -402,24 +402,37 @@ coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
 The latest complete Draft verification is
-[run 50328604425](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50328604425),
-software revision `c82c0464`. It includes the section-plan alias
-removal and all preceding corrections:
+[run 50336437672](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50336437672),
+revision `64e64ba4`. All six generic named-ring cases passed,
+including the direct cut and repeated rim modifier. The two
+Draft evidence callers are corrected, and the previous edge-group
+console messages did not correspond to failed cases in the retained
+worker JUnit; both pass in the new full run.
 
-| Test layer | Passed |
-| --- | ---: |
-| Unit | 2,692 |
-| Source integration | 508 |
-| Tooling | 539 |
-| Architecture | 9 |
-| SolidCraft | 972 |
-| Total | 4,720 |
+| Test layer | Baseline c82c0464 | Verified 64e64ba4 |
+| --- | ---: | ---: |
+| Unit | 2,692 | 2,694 |
+| Source integration | 508 | 508 |
+| Tooling | 539 | 539 |
+| Architecture | 9 | 9 |
+| SolidCraft | 972 | 971 |
+| Total | 4,720 | 4,721 |
+| CAD phase (s) | 422.4 | 262.7 |
+| Full qualification (s) | 503.4 | 332.5 |
 
-Lint, formatting, type checking (349 source files), build,
-documentation and API evidence also passed. Previous intermediate
-failures, cancelled runs and their corrections remain traceable
-in the development record. A passing Draft run verifies that
-revision; it is not permanent DEV acceptance.
+The measured full qualification time decreased by 34%, and
+the CAD phase by 38%, with four workers in each run. These are
+single-run observations, not a controlled benchmark; CLI launches
+remained 1,061. The principal structural removal is the two
+complete catalog-model cases, replaced by one small analytic
+composition case. The common named-ring cases now measure both
+lower rings and keep their identities through edits and reopening.
+
+Lint, formatting, types, composition and API evidence passed.
+The new common transaction and occurrence persistence changes
+require their own exact-head qualification; they do not have
+observed speed or correctness evidence yet. Earlier failure
+records and the complete original design remain retained.
 
 Before Ready:
 
