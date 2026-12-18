@@ -6,8 +6,8 @@ import pytest
 
 from cbpf import (
     Axis,
-    Cylinder,
     Close,
+    Cylinder,
     Edges,
     Hole,
     LineTo,
