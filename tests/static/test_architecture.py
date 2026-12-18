@@ -664,7 +664,6 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "enum",
             "typing",
-            "cbpf.ir.primitives3d.hole",
             "cbpf.ir.shape",
             "cbpf.shared.diagnostics",
         },

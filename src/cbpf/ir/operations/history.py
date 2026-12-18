@@ -56,6 +56,15 @@ class MaterialUse(Enum):
     SCALE = "scale"
 
 
+class LegacyPatternRole(Enum):
+    """Existing legacy pattern-index participation on the receiver history."""
+
+    STOP = "stop"
+    SKIP = "skip"
+    CUT = "cut"
+    JOIN = "join"
+
+
 class RestrictedMaterial(Enum):
     """Current bounded continuation of an already authored material result."""
 
@@ -210,6 +219,10 @@ class OperationIR(AuthoredOperationIR):
         return lineage is not None and (
             lineage.is_material_application() or lineage.is_applied_repeat()
         )
+
+    def legacy_pattern_role(self) -> LegacyPatternRole:
+        """Declare participation in the bounded legacy pattern index groups."""
+        return LegacyPatternRole.STOP
 
     def allows_join_operand_reference(self) -> bool:
         """Declare eligibility as an independent authored join operand."""
@@ -555,18 +568,15 @@ def legacy_pattern_history(
     receiver: ShapeIR,
 ) -> tuple[tuple[ShapeIR, ...], tuple[ShapeIR, ...]]:
     """Retain the contiguous legacy cut and direct-revolve index groups."""
-    from cbpf.ir.primitives3d.hole import HoleIR
-    from cbpf.ir.shape import BooleanIR
-
     cuts: list[ShapeIR] = []
     joins: list[ShapeIR] = []
     for node in receiver_history(receiver):
-        geometry = node.geometry
-        if not isinstance(geometry, (BooleanIR, HoleIR)):
+        role = node.producer.legacy_pattern_role()
+        if role is LegacyPatternRole.STOP:
             break
-        if geometry.lineage().relation is Relation.CUT:
+        if role is LegacyPatternRole.CUT:
             cuts.append(node)
-        elif isinstance(geometry, BooleanIR) and geometry.is_direct_revolve_join():
+        elif role is LegacyPatternRole.JOIN:
             joins.append(node)
     return tuple(cuts), tuple(joins)
 

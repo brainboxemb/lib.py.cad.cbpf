@@ -5,6 +5,7 @@ import pytest
 from cbpf.ir.configuration import local_features
 from cbpf.ir.operations.history import (
     Continuity,
+    LegacyPatternRole,
     Lineage,
     OperationIR,
     Relation,
@@ -732,4 +733,55 @@ def test_join_operand_history_uses_the_producer_contract():
     final = ShapeIR(BooleanIR(joined, second, "join"))
     assert tuple(map(id, final.join_operands())) == tuple(
         map(id, (base, first, second))
+    )
+
+def test_legacy_pattern_history_preserves_transparent_booleans_and_holes():
+    """Only cuts contribute indices; ordinary joins and intersections are transparent."""
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    join = ShapeIR(BooleanIR(cut, tool, "join"))
+    intersect = ShapeIR(BooleanIR(join, tool, "intersect"))
+    hole = ShapeIR(HoleIR(intersect, 2, 4, (5, 0, 3), (0, 0, -1)))
+    assert join.producer.legacy_pattern_role() is LegacyPatternRole.SKIP
+    assert intersect.producer.legacy_pattern_role() is LegacyPatternRole.SKIP
+    assert tuple(map(id, hole.cut_history())) == (id(hole), id(cut))
+    assert tuple(map(id, hole.pattern_history())) == (id(hole), id(cut))
+    for index, expected in enumerate((hole, cut)):
+        pattern = BodyPatternIR(
+            hole, "linear", (2,), (5,), (1, 0, 0), source_step=index
+        )
+        assert pattern.feature_source() is expected
+        assert pattern.to_dict()["source_step"] == index
+
+
+def test_legacy_pattern_history_uses_declared_role_not_concrete_producer():
+    """A neutral cut must opt into legacy indexing independently of exact offsets."""
+
+    class OtherCut(OperationIR):
+        def __init__(self, source):
+            self.source = source
+
+        def to_dict(self):
+            return {"type": "other_cut"}
+
+        def lineage(self):
+            return Lineage(self.source, relation=Relation.CUT)
+
+    class LegacyCut(OtherCut):
+        def legacy_pattern_role(self):
+            return LegacyPatternRole.CUT
+
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    stop = ShapeIR(OtherCut(cut))
+    assert stop.pattern_history() == ()
+    assert is_pattern_source(stop)
+    assert at_history_offset(stop, 0, eligible=is_pattern_source) is stop
+    assert at_history_offset(stop, 1, eligible=is_pattern_source) is cut
+    participating = ShapeIR(LegacyCut(cut))
+    assert tuple(map(id, participating.pattern_history())) == (
+        id(participating),
+        id(cut),
     )

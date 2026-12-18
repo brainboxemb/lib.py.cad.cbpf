@@ -388,3 +388,14 @@ and other planner decisions. Keep existing measured restrictions
 until evidence supports a change. The original source maps remain
 a historical declaration baseline; do not treat them as complete
 semantic review or as a numerical architecture-closure percentage.
+
+## Legacy pattern history checkpoint
+
+The former concrete imports and family dispatch in legacy_pattern_history
+are replaced by operation-owned LegacyPatternRole decisions. The shared
+receiver walk and existing index groups are retained. The source-level
+witnesses cover transparent Boolean joins and intersections, hole indices,
+an unsupported legacy operation and explicit neutral participation.
+This does not change exact-offset pattern eligibility or backend support.
+The preceding d713b49c full Draft gate (50241491755) passed; the new
+source and regression delta still requires its own qualification.

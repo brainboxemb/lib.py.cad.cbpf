@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Literal
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.operations.history import (
+    LegacyPatternRole,
     Lineage,
     OperandReference,
     Relation,
@@ -181,6 +182,10 @@ class HoleThreadIR:
 @dataclass(frozen=True)
 class HoleIR(SourceOperationIR):
     """Ordered drilling operation on exactly one source body."""
+
+    def legacy_pattern_role(self) -> LegacyPatternRole:
+        """Retain the original drilling index in the legacy cut group."""
+        return LegacyPatternRole.CUT
 
     def provides_named_feature_faces(self) -> bool:
         """A named hole supplies its qualified generated face references."""

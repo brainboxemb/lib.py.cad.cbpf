@@ -30,6 +30,7 @@ from cbpf.ir.dimensions import (
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import (
     Continuity,
+    LegacyPatternRole,
     Lineage,
     MaterialUse,
     OperandCollection,
@@ -530,6 +531,14 @@ class BooleanIR(AuthoredOriginIR):
     def allows_feature_name(self) -> bool:
         """Permit existing named cuts and direct revolve joins."""
         return super().allows_feature_name() or self.is_direct_revolve_join()
+
+    def legacy_pattern_role(self) -> LegacyPatternRole:
+        """Retain the original Boolean cut, direct revolve join and skip rules."""
+        if self.operation == "cut":
+            return LegacyPatternRole.CUT
+        if self.is_direct_revolve_join():
+            return LegacyPatternRole.JOIN
+        return LegacyPatternRole.SKIP
 
     def provides_named_feature_faces(self) -> bool:
         """Recognize the qualified face-attached sketch cut."""

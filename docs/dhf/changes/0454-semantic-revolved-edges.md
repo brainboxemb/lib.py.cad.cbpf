@@ -831,3 +831,17 @@ descendant commits at d713b49c were advanced by a non-forced branch
 update after verifying ancestry and the exact prior head. Draft
 qualification 50241491755 is queued; do not supersede it solely for
 this next implementation.
+
+The implementation replaces the two concrete runtime imports and
+family tests with LegacyPatternRole on the original operation.
+BooleanIR and HoleIR retain the existing participation rules; the
+history function retains the two groups and traversal order. Two
+additional neutral tests exercise transparent Booleans, hole indices,
+the default stop behavior and an explicitly participating synthetic
+operation. The original revolve source-step regression is unchanged.
+The static import inventory removes the obsolete hole dependency.
+
+Full Draft run 50241491755 at d713b49c completed successfully.
+This verifies the preceding seed, projection and primitive-placement
+candidate, not the new legacy pattern correction. The latter requires
+its own exact-head gate.
