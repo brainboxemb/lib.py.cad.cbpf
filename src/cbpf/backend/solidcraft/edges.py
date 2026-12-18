@@ -286,23 +286,6 @@ def select_provenance_edges(
     return tuple(result)
 
 
-def _provenance_pairs(
-    edges: list[dict[str, Any]], names: set[str]
-) -> Iterator[tuple[int, frozenset[str]]]:
-    """Validate all observed edge indices and yield non-seam face pairs."""
-    observed: set[int] = set()
-    for edge in edges:
-        index, name = edge.get("index"), edge.get("name")
-        if type(index) is not int or index < 0 or index in observed:
-            raise _invalid("Invalid native edge index.")
-        observed.add(index)
-        pair = adjacent_faces(name, names) if isinstance(name, str) else None
-        if pair is None:
-            raise _invalid("Unresolved native edge adjacency.")
-        if len(pair) == 2:
-            yield index, pair
-
-
 def observe_join_inputs(
     target_faces: list[dict[str, Any]],
     tool_faces: list[dict[str, Any]],
@@ -380,6 +363,23 @@ def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
     if len(matches) != 1:
         return None
     return next(iter(matches))
+
+
+def _provenance_pairs(
+    edges: list[dict[str, Any]], names: set[str]
+) -> Iterator[tuple[int, frozenset[str]]]:
+    """Validate all observed edge indices and yield non-seam face pairs."""
+    observed: set[int] = set()
+    for edge in edges:
+        index, name = edge.get("index"), edge.get("name")
+        if type(index) is not int or index < 0 or index in observed:
+            raise _invalid("Invalid native edge index.")
+        observed.add(index)
+        pair = adjacent_faces(name, names) if isinstance(name, str) else None
+        if pair is None:
+            raise _invalid("Unresolved native edge adjacency.")
+        if len(pair) == 2:
+            yield index, pair
 
 
 def _face_records(faces: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:

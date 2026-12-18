@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from cbpf.backend.execution import BodyExecution
+from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.results import (
     ValidatedTransition,

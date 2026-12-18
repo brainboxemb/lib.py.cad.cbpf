@@ -1435,3 +1435,17 @@ separate exact-head gate. The maintainer requested productive independent
 work during qualification, including comparison with the latest SolidCraft
 version; this must not interrupt the active run or silently change its
 engine pin or approved API scope.
+
+### Correct forwarding-removal qualification
+
+Run 50288804936 on ff396f38 passed lint, format and types, but
+architecture found the private edge iterator before public
+functions and remaining old execution imports in three test modules.
+The source integration collection also found a test explicitly
+asserting the removed service aliases. Move the iterator after
+public definitions, migrate the ledger imports, and retain the
+identity assertions for the supported transport and SolidCraft
+package exports. The new retired-path test replaces the obsolete
+alias-identity assertions for the deleted modules. No geometry
+assertions or test cases are dropped. Full qualification is still
+required.
