@@ -1449,3 +1449,36 @@ package exports. The new retired-path test replaces the obsolete
 alias-identity assertions for the deleted modules. No geometry
 assertions or test cases are dropped. Full qualification is still
 required.
+
+
+### Full backend cleanup verification
+
+Full Draft run 50289581440 at 965f45de passed lint, format, types,
+nine architecture, 2,685 unit, 508 source integration, 539 tooling,
+972 SolidCraft cases, test contracts and API evidence. The five
+forwarding-module deletions and shared observed edge-pair validation
+are verified. Permanent acceptance and downstream catalog verification
+remain open. The focused SolidCraft 0.67.1 source comparison is
+recorded in docs/notes/research/solidcraft-0671-s185-delta.md; the
+pinned qualification runtime remains 0.61.0.
+
+### Remove redundant restricted-history lookups
+
+ShapeIR.positioned and OccurrenceDatumIR validation currently each
+query the same receiver history separately for Scale and Split.
+The existing restricted_material query already returns exactly one
+restriction or none. Use one query at each site and dispatch on
+the existing enum; remove the now-unused has_scale_history helper.
+The center_position and orientation_frame methods also check for
+concrete Split/SplitSide geometry before calling split_history, which
+already recognizes those exact original roles. Remove the redundant
+concrete checks without altering their separate direct-Scale and
+transformed-result frame behavior. Retain split_history where callers
+need the actual partition/role object. Do not change material
+continuation, anchor handling, public signatures, wire fields or
+backend capability.
+
+Verify direct and moved complete/retained/selected Split results and
+direct/moved/rotated Scale results, including exact diagnostic codes
+for absolute placement and occurrence datum, and independent ordinary
+placement. Existing frame and saved-edit tests remain unchanged.

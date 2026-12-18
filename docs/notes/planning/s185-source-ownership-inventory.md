@@ -542,3 +542,11 @@ separate exact-head gate. The maintainer requested productive independent
 work during qualification, including comparison with the latest SolidCraft
 version; this must not interrupt the active run or silently change its
 engine pin or approved API scope.
+
+Full Draft 50289581440 at 965f45de passed all source and CAD checks
+(2,685 unit, 508 source integration, 539 tooling, nine architecture,
+972 SolidCraft). The final forwarding-module and observed edge-pair
+cleanup is verified at this revision. Absolute placement and occurrence
+datum admission still call the same restricted receiver walk twice;
+the next correction removes the separate Scale helper and redundant
+concrete partition checks, without changing output role identity.

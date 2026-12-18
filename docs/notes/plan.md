@@ -84,19 +84,18 @@ The [S185 source ownership inventory](planning/s185-source-ownership-inventory.m
 records the exact baseline module list, actual inspected declarations
 and the additional ownership gaps under R6. The original functional
 evidence and subsequent full Draft runs do not close R6. The latest
-fully verified candidate is 0e05a28e, run 50287244268 (2,671 unit,
-508 source integration, 539 tooling, eight architecture and 972
-SolidCraft cases). It verifies the common sketch relationship operand
-contract, shared dimension serialization and single mixed-profile
-planning, in addition to the prior collection and pivot corrections.
-The next candidate removes five internal backend forwarding modules
-and shares observed provenance validation. Fourteen additional
-unit cases and a retired-module architecture check require full
-qualification. Downstream catalog verification remains open.
-During qualification, independently compare the latest published
-SolidCraft command reference with the pinned 0.61.0 reference and
-existing functional backlog; record evidence without changing the
-engine pin, public API or active Step.
+fully verified candidate is 965f45de, run 50289581440 (2,685 unit,
+508 source integration, 539 tooling, nine architecture and 972
+SolidCraft cases). It verifies the five backend forwarding-module
+deletions, common observed edge-pair validation and preceding
+relationship and placement corrections. The failed intermediate
+migration remains recorded in Change 0454. Downstream catalog
+verification and final R6 acceptance remain open.
+The [SolidCraft 0.61.0–0.67.1 focused source review](research/solidcraft-0671-s185-delta.md)
+records the latest stable command declaration changes, upgrade risks,
+and the existing S186 functional package dependencies. The engine
+pin remains 0.61.0. Next, remove the repeated restricted-history
+queries in absolute Shape placement and occurrence datum validation.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 
