@@ -950,3 +950,30 @@ bodies and all tests. The existing architecture check is unchanged.
 The source definition order and five new Given/When/Then descriptions
 were checked directly before preparing this descendant. Complete
 qualification is still outstanding.
+
+
+## R6 — shared sketch relationship curve classification
+
+The driving size and angle dimension objects already own their
+target rules, but both still identify concrete curve classes.
+SketchGeometricConstraintIR separately repeats the same distinction
+between a straight segment, circle and three-point arc. All three
+resolve the original curve through resolve_sketch_curve.
+
+Give the existing closed entity and segment objects one common
+solver_curve_kind query. The closed entity default is unsupported;
+the original line, circle and three-point arc declare their respective
+kinds. Tangent arcs remain unsupported in this relationship scope.
+The existing dimension and geometric constraint objects retain their
+own operand compatibility, conflict categories, arity and shared-joint
+rules. Do not equate every curved profile with a supported circular
+relationship or broaden projection eligibility, seed admission or
+SolidCraft binding. Shape and Component operations have no sketch-local
+curve operands; this query does not belong on their operation contract.
+
+Verify the independent size, angle, alignment and point-on-curve
+compatibility matrix on the exact authored line, circle, three-point
+arc, ellipse and tangent arc. Preserve their original relative
+addresses, existing diagnostics, serialization and runtime tests.
+This is a neutral ownership correction inside the approved R6 scope,
+not a new public sketch constraint API.
