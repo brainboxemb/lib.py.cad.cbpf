@@ -1229,3 +1229,8 @@ revision. The subsequent name-independent span diagnostic and
 collection-owned single-walk offset implementation require a
 separate full exact-head run. No permanent DEV acceptance or
 downstream catalog build is claimed.
+
+Run 50280947538 at 1891dfe8 passed lint, types, architecture,
+unit and source integration. The formatter rejected one new test
+line; dependent CAD and API evidence was blocked. The exact
+formatter correction is applied without changing test assertions.

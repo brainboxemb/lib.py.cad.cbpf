@@ -556,7 +556,9 @@ def test_feature_span_identity_is_independent_of_label(named, spans, accepted):
     if accepted:
         assert resolve_feature_spans(context, 2, (first, second)) == (spans, (1, 2))
     else:
-        with pytest.raises(ForgeError, match="Missing exact applied operation") as error:
+        with pytest.raises(
+            ForgeError, match="Missing exact applied operation"
+        ) as error:
             resolve_feature_spans(context, 2, (first, second))
         assert error.value.code == "INVALID_BODY_COPY"
         assert error.value.phase == "backend_translation"
