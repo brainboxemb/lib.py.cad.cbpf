@@ -115,7 +115,7 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
     calls = [(box, created), (seed, changed)]
     if fault is None:
         calls.append((pattern, {**changed, "feature": 43, "name": "Pattern"}))
-    fixture = Path(__file__).resolve().parents[3] / "examples/connector-fixture.json"
+    fixture = Path(__file__).resolve().parents[4] / "examples/connector-fixture.json"
     exchanges = json.loads(fixture.read_text(encoding="utf-8"))[:2]
     for index, (command, reply) in enumerate(calls, 2):
         exchanges.append(

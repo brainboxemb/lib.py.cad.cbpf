@@ -81,7 +81,7 @@ def test_direct_cut_mirror_uses_observed_feature_identity(fault):
     elif fault == "feature-id":
         reflected["feature"] = True
 
-    fixture = Path(__file__).resolve().parents[3] / "examples/connector-fixture.json"
+    fixture = Path(__file__).resolve().parents[4] / "examples/connector-fixture.json"
     exchanges = json.loads(fixture.read_text(encoding="utf-8"))[:2]
     for index, (command, reply) in enumerate(
         [(box, created), (seed, changed), (mirror, reflected)], 2
@@ -210,7 +210,7 @@ def test_recursive_mirror_binds_observed_repeat_name(prior, fault):
     calls = [(box, created), (seed, changed), (first, repeated)]
     if fault is None:
         calls.append((last, {**changed, "feature": 93, "name": "Final repeat 93"}))
-    fixture = Path(__file__).resolve().parents[3] / "examples/connector-fixture.json"
+    fixture = Path(__file__).resolve().parents[4] / "examples/connector-fixture.json"
     exchanges = json.loads(fixture.read_text(encoding="utf-8"))[:2]
     for index, (command, reply) in enumerate(calls, 2):
         exchanges.append(
@@ -345,7 +345,7 @@ def test_mirror_complete_logical_span_binds_all_observed_features(fault):
         )
     if fault is None:
         calls.append((mirror, {**changed, "feature": 32, "name": "Mirror"}))
-    fixture = Path(__file__).resolve().parents[3] / "examples/connector-fixture.json"
+    fixture = Path(__file__).resolve().parents[4] / "examples/connector-fixture.json"
     exchanges = json.loads(fixture.read_text(encoding="utf-8"))[:2]
     for index, (command, reply) in enumerate(calls, 2):
         exchanges.append(

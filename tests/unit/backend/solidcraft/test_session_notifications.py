@@ -14,7 +14,7 @@ from cbpf.backend.solidcraft import (
 from cbpf.ir import BoxIR, ModelIR, ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 
-STEP = Path(__file__).resolve().parents[3]
+STEP = Path(__file__).resolve().parents[4]
 NOTE = {"jsonrpc": "2.0", "method": "notifications/resources/list_changed"}
 
 

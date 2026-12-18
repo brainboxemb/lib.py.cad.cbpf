@@ -72,7 +72,7 @@ def test_ordinary_combine_does_not_query_join_provenance():
         _bodies([], ["Lip"], [], ["Base", "Lip"]),
         _bodies([], ["Base"], ["Lip"], ["Base"]),
     ]
-    path = Path(__file__).resolve().parents[3] / "examples/connector-fixture.json"
+    path = Path(__file__).resolve().parents[4] / "examples/connector-fixture.json"
     exchanges = json.loads(path.read_text(encoding="utf-8"))[:2]
     for index, (command, reply) in enumerate(zip(commands, replies, strict=True), 2):
         exchanges.append(

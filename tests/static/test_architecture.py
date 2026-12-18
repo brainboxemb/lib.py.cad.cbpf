@@ -2451,7 +2451,9 @@ def test_backend_test_adapter_boundaries() -> None:
                 for name in imports
                 if name.startswith("cbpf.backend.") and name.split(".")[2] in adapters
             }
-            owner = path.relative_to(root).parts[0]
+            relative = path.relative_to(root)
+            owner = relative.parts[0]
+            assert len(relative.parts) > 1 and owner in adapters | {"core"}, path
             assert len(used) <= 1, (path, used)
             if owner in adapters:
                 assert used <= {owner}, (path, used)

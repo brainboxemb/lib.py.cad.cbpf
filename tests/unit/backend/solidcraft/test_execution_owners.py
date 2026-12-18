@@ -31,7 +31,7 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
 from cbpf.shared.logging import get_logger
 
-EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
+EXAMPLES = Path(__file__).resolve().parents[4] / "examples"
 
 
 def test_sketch_executor_without_backend():
