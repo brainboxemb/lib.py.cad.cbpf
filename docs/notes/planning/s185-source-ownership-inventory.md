@@ -485,3 +485,13 @@ static regression checks the entire product tree for those retired
 identifiers. The remaining adapter replay checks are explicit
 capability constraints, not identity selection. Full qualification
 and downstream consumer verification remain open.
+
+Full Draft run 50279405402 at b95a5e5d verifies the obsolete Pattern
+history and selector removal, including all eight architecture tests,
+2,648 unit, 508 source integration, 539 tooling and 972 SolidCraft
+cases. The next prepared descendant removes the separate
+name-dependent span diagnostic and free singular/group offset helper
+functions, assigning both reference queries to the existing
+ShapeOperationCollection. No additional collection or history state
+is introduced; full exact-head qualification of this descendant
+and downstream catalog verification remain outstanding.

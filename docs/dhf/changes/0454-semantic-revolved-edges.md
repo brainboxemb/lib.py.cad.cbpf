@@ -1217,3 +1217,15 @@ Mirror and both IR classes use those methods directly. Existing
 identity and invalid-source tests are migrated, with an additional
 walk-count regression; the retired-path check includes the four
 removed function names. Full verification remains outstanding.
+
+### Completed removal verification
+
+Full Draft run 50279405402 at b95a5e5d passed lint, format, types,
+eight architecture, 2,648 unit, 508 source integration, 539 tooling,
+972 SolidCraft cases and API evidence. The source-wide retired-path
+test passed for the product and current tests. Thus the original
+filtered history and alternate selector removal is verified at this
+revision. The subsequent name-independent span diagnostic and
+collection-owned single-walk offset implementation require a
+separate full exact-head run. No permanent DEV acceptance or
+downstream catalog build is claimed.

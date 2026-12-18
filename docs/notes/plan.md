@@ -84,26 +84,19 @@ The [S185 source ownership inventory](planning/s185-source-ownership-inventory.m
 records the exact baseline module list, actual inspected declarations
 and the additional ownership gaps under R6. The original functional
 evidence and subsequent full Draft runs do not close R6. The latest
-fully verified candidate is a3f3b4b, run 50253661576 (2,648 unit,
-508 source integration, 539 tooling, seven architecture and 972
-SolidCraft cases), including shared adapter receiver snapshots.
-The maintainer clarified that replaced paths must be removed, not
-retained behind new contracts. The prepared product correction
-69b4511a deletes the old filtered history and selector fields.
-Pattern and Mirror now use one operation_refs collection, with
-source identity independent of public selection syntax. The
-subsequent test and fixture migration and architecture regression
-are included in the candidate. Existing backend restrictions
-are preserved by selected-operation and command-span checks.
-Run 50278113021 passed eight architecture and 508 source integration
-cases but failed formatting and 17 unmigrated unit cases. The
-remaining known fixtures and formatter changes are corrected. Run
-50278722891 passed 2,648 unit and 508 integration cases but the
-extended static test caught unmigrated SolidCraft fixtures. The
-three identified adapter fixtures are corrected and the guard now
-reports all remaining locations. Full qualification and downstream
-consumer verification remain outstanding. No compatibility layer or optional feature coverage.
-Change 0454 records the concrete source deletions.
+fully verified candidate is b95a5e5d, run 50279405402 (2,648 unit,
+508 source integration, 539 tooling, eight architecture and 972
+SolidCraft cases). It verifies deletion of the filtered pattern history
+and separate selectors, all migrated active tests and example IR,
+and the shared Pattern/Mirror reference collection. Both avoidable
+migration failures (50278113021 and 50278722891) are retained in
+Change 0454. The prepared descendant removes the remaining
+name-dependent span flag and four free offset helpers; the existing
+ShapeOperationCollection owns encoding and decoding with one receiver
+walk per query. Nine new source cases cover the common diagnostic,
+span ancestry and walk count. Exact-head qualification of this
+descendant and downstream catalog verification remain outstanding.
+No compatibility layer or optional feature coverage.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
 
