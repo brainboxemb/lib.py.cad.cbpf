@@ -1149,3 +1149,15 @@ geometry, exact command and unsupported-case assertions are preserved;
 the redundant joint history assertion is replaced by the already
 present receiver-history assertion. The next exact-head full run must
 verify the complete change.
+
+Run 50278722891 at 187c7668 passed formatting, lint, types, all
+2,648 unit cases and 508 source integration cases. The extended
+retired-path regression identified another unmigrated SolidCraft
+fixture in test_adapter_linear_extent.py before CAD execution;
+the dependent API evidence again remained unavailable. An
+exact-revision inspection of the related adapter tests also found
+the rectangular distances and symbolic cylinder repeat fixtures.
+All three are migrated without changing geometric assertions.
+The existing guard now reports every remaining source location in
+one result instead of stopping at the first file. This is a second
+avoidable migration cycle and is retained in the change record.

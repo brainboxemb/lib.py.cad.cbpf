@@ -211,7 +211,7 @@ def test_adapter_count_extent_applied_cut_replay(
             (1, 0, 0),
             alignment=("center" if centered else "start",),
             reversed=(centered,),
-            source_step=0,
+            operation_refs=(0,),
             extent=length,
         )
         executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
@@ -566,7 +566,7 @@ def test_adapter_linear_distance_replay(
                 () if n is None else (n,),
                 () if pitch is None else (pitch,),
                 (1, 0, 0),
-                source_step=0 if kind == "cut" else None,
+                operation_refs=(0,) if kind == "cut" else None,
                 suppress=(omitted,) if kind == "cut" else (),
                 **options,
             )

@@ -2471,12 +2471,17 @@ def test_retired_pattern_selection_paths_are_absent() -> None:
         r"cut_history|pattern_history|source_step|operation_ref|"
         r"direct_pattern_sources|is_direct_pattern_source)\b"
     )
+    remaining = []
     for root in (SOURCE, SOURCE.parents[1] / "tests"):
-        for path in root.rglob("*.py"):
+        for path in sorted(root.rglob("*.py")):
             if path == Path(__file__).resolve():
                 continue
-            match = retired.search(path.read_text(encoding="utf-8"))
-            assert match is None, (path, match)
+            for line, content in enumerate(
+                path.read_text(encoding="utf-8").splitlines(), start=1
+            ):
+                if match := retired.search(content):
+                    remaining.append((str(path), line, match.group()))
+    assert not remaining, remaining
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

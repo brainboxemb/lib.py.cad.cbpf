@@ -97,8 +97,12 @@ are included in the candidate. Existing backend restrictions
 are preserved by selected-operation and command-span checks.
 Run 50278113021 passed eight architecture and 508 source integration
 cases but failed formatting and 17 unmigrated unit cases. The
-remaining known fixtures and formatter changes are corrected; full
-qualification and downstream consumer verification remain outstanding. No compatibility layer or optional feature coverage.
+remaining known fixtures and formatter changes are corrected. Run
+50278722891 passed 2,648 unit and 508 integration cases but the
+extended static test caught unmigrated SolidCraft fixtures. The
+three identified adapter fixtures are corrected and the guard now
+reports all remaining locations. Full qualification and downstream
+consumer verification remain outstanding. No compatibility layer or optional feature coverage.
 Change 0454 records the concrete source deletions.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.

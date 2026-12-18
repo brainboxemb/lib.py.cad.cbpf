@@ -116,7 +116,7 @@ def test_adapter_independent_rectangular_replay(
             (0, 1, 0),
             alignment=alignment,
             reversed=reverse,
-            source_step=0 if kind == "cut" else None,
+            operation_refs=(0,) if kind == "cut" else None,
             suppress=omission if kind == "cut" else (),
             **options,
         )
