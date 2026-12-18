@@ -326,8 +326,6 @@ def resolve_feature_spans(
     context: PlanContext,
     receiver: int,
     sources: tuple[ShapeIR, ...],
-    *,
-    named: bool = False,
 ) -> tuple[tuple[tuple[int, ...], ...], tuple[int, ...]]:
     """Resolve exact applied spans on a single planned receiver history."""
     spans = tuple(context.feature_indices(node) for node in sources)
@@ -343,9 +341,7 @@ def resolve_feature_spans(
         or len(set(indices)) != len(indices)
         or not set(indices) <= ancestors
     ):
-        if named:
-            raise planning_error("Missing named feature in source history.")
-        raise planning_error("Missing exact applied operation in native history.")
+        raise planning_error("Missing exact applied operation in planned history.")
     return spans, indices
 
 

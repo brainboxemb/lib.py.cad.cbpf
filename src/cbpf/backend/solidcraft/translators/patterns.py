@@ -69,12 +69,7 @@ def plan_pattern(
     source = context.realize(geometry.source, parent)
     feature_indices: tuple[int, ...] = ()
     if geometry.has_feature_source:
-        _, feature_indices = resolve_feature_spans(
-            context,
-            source,
-            selected_sources,
-            named=any(node.feature_name is not None for node in selected_sources),
-        )
+        _, feature_indices = resolve_feature_spans(context, source, selected_sources)
         if singular and not cut_or_revolve:
             if len(feature_indices) != 1:
                 raise _unqualified_pattern()

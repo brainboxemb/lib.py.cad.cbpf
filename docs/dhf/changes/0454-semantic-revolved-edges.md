@@ -1176,3 +1176,10 @@ checks. Verify a missing span on both an unnamed and a named cut,
 plus a valid exact span and unrelated or overlapping spans. This does
 not change named Combine realization or configuration metadata.
 No additional history or planning abstraction is needed.
+
+The prepared correction deletes the named argument, its caller
+calculation and its diagnostic branch. Eight source test cases check
+the same planned ancestry, missing-span, overlap and unrelated-span
+decisions with and without a feature label. The generic error message
+now refers to the planned operation history. No geometry path or
+command eligibility is changed. Full verification remains required.

@@ -13,6 +13,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
     has_applied_feature_targets,
+    resolve_feature_spans,
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.extrude import ExtrudeIR
@@ -524,3 +525,38 @@ def test_applied_span_requires_exact_bound_target(
         has_applied_feature_targets(context, (1, 3), consuming_index=consuming_index)
         is expected
     )
+
+
+@pytest.mark.parametrize("named", [False, True])
+@pytest.mark.parametrize(
+    "spans, accepted",
+    [
+        (((1,), (2,)), True),
+        (((), (2,)), False),
+        (((3,), (2,)), False),
+        (((2,), (2,)), False),
+    ],
+)
+def test_feature_span_identity_is_independent_of_label(named, spans, accepted):
+    """Given: Two applied cuts and their planned receiver ancestry.
+    When: Resolve complete, missing, unrelated or overlapping feature spans.
+    Then: Admit only the exact nonoverlapping spans regardless of feature labels.
+    """
+    base = ShapeIR(BoxIR(60, 40, 8))
+    first = ShapeIR(
+        BooleanIR(base, ShapeIR(CylinderIR(5, 20)), "cut"),
+        feature_name="Bore" if named else None,
+    )
+    second = ShapeIR(BooleanIR(first, ShapeIR(CylinderIR(3, 20)), "cut"))
+    plan = ShapeTranslator().translate_shape(second)
+    context = Mock(spec=PlanContext)
+    context.step.side_effect = plan.__getitem__
+    by_identity = {id(first): spans[0], id(second): spans[1]}
+    context.feature_indices.side_effect = lambda node: by_identity[id(node)]
+    if accepted:
+        assert resolve_feature_spans(context, 2, (first, second)) == (spans, (1, 2))
+    else:
+        with pytest.raises(ForgeError, match="Missing exact applied operation") as error:
+            resolve_feature_spans(context, 2, (first, second))
+        assert error.value.code == "INVALID_BODY_COPY"
+        assert error.value.phase == "backend_translation"
