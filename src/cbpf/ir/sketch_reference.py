@@ -223,6 +223,20 @@ def resolve_sketch_reference(
     raise _invalid("Unsupported or absent sketch reference source.")
 
 
+def resolve_sketch_curve(
+    sketch: SketchIR, reference: SketchReferenceIR
+) -> SketchEntityIR | LineSegmentIR | ArcThroughSegmentIR | TangentArcSegmentIR:
+    """Resolve the actual original curve member rather than its containing path."""
+    if reference.kind != "curve":
+        raise _invalid("Expected an authored curve reference.")
+    source = resolve_sketch_reference(sketch, reference)
+    if isinstance(source, (ContourIR, OpenChainIR)):
+        assert reference.member is not None
+        return source.segments[reference.member]
+    assert source is not None
+    return source
+
+
 def endpoint_reference(
     sketch: SketchIR, curve: SketchReferenceIR, *, end: bool
 ) -> SketchReferenceIR:

@@ -1,6 +1,6 @@
 """Check exact driving dimension binding and fail-closed response validation."""
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 
 import pytest
 
@@ -23,6 +23,7 @@ from cbpf.backend.solidcraft.sketch_projection import (
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import (
@@ -37,6 +38,7 @@ from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
     SketchCoordinateDimensionIR,
+    SketchDimensionIR,
     SketchDimensionsIR,
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
@@ -45,6 +47,7 @@ from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
     SketchProjectionIR,
     SketchReferenceIR,
+    resolve_sketch_reference,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
@@ -677,3 +680,38 @@ def test_projection_command_and_inspection_are_exact():
     for projected in ((), ("own",), ("",)):
         with pytest.raises(ForgeError):
             bind_constraints(target, [["own"]], projected=projected)
+
+
+def test_unregistered_driving_dimension_refuses_native_binding():
+    """Given: A neutral driving relationship without a SolidCraft command mapping.
+    When: Bind its valid sketch owner to observed curve identities.
+    Then: Refuse the unknown operation instead of inventing a dimension command.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentDimension(SketchDimensionIR):
+        target: SketchReferenceIR
+        value: ScalarValue
+        kind: str = "independent"
+
+        def unit(self):
+            return "mm"
+
+        def validate_target(self, sketch):
+            resolve_sketch_reference(sketch, self.target)
+            return self.kind
+
+        def to_dict(self):
+            return {"kind": self.kind, "target": self.target.to_dict()}
+
+    dimension = IndependentDimension(SketchReferenceIR("curve", 0), 10)
+    sketch = SketchIR(
+        "Owner",
+        Plane.XY,
+        (Circle2DIR(10),),
+        dimensions=SketchDimensionsIR(
+            (0,), (SketchReferenceIR("center", 0),), (dimension,)
+        ),
+    )
+    with pytest.raises(ForgeError, match="Unsupported driving dimension binding."):
+        bind_dimensions(sketch, [["opaque"]])

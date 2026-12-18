@@ -23,6 +23,7 @@ from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
     SketchCoordinateDimensionIR,
     SketchDimensionIR,
+    SketchLengthDimensionIR,
 )
 from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
@@ -198,7 +199,12 @@ def verify_dimension(
     result: dict[str, Any],
 ) -> str:
     """Require a solved driving value, unit, kind and preserved expression."""
-    unit = "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm"
+    if not isinstance(
+        dimension,
+        (SketchLengthDimensionIR, SketchAngleDimensionIR, SketchCoordinateDimensionIR),
+    ):
+        raise _invalid("Unsupported driving dimension binding.")
+    unit = dimension.unit()
     kind = {
         "length": "LinearDimension",
         "radius": "RadialDimension",
@@ -309,13 +315,10 @@ def _bind_dimension(
         return SketchPointCoordinateCommand(
             target, dimension.axis, native_scalar(dimension.value, "mm")
         )
+    if not isinstance(dimension, (SketchLengthDimensionIR, SketchAngleDimensionIR)):
+        raise _invalid("Unsupported driving dimension binding.")
     return SketchDimensionCommand(
-        target,
-        dimension.kind,
-        native_scalar(
-            dimension.value,
-            "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm",
-        ),
+        target, dimension.kind, native_scalar(dimension.value, dimension.unit())
     )
 
 

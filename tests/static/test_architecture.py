@@ -1461,6 +1461,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch_dimensions.py": {
+            "abc",
+            "cbpf.ir.operations.history",
             "__future__",
             "math",
             "dataclasses",

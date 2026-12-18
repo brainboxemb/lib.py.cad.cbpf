@@ -1377,6 +1377,34 @@ also implement the operand contract: Boolean2DIR retains both original
 profiles and ProfileMoveIR its source expression. The diagrams
 describe the candidate code, not a new public modeling API.
 
+### Driving dimension ownership
+
+```mermaid
+classDiagram
+AuthoredOperationIR <|-- SketchDimensionIR
+SketchDimensionIR <|-- SketchLengthDimensionIR
+SketchDimensionIR <|-- SketchAngleDimensionIR
+SketchDimensionIR <|-- SketchCoordinateDimensionIR
+SketchIR --> "0..1" SketchDimensionsIR : relationships
+SketchDimensionsIR --> "0..*" SketchDimensionIR : exact ordered dimensions
+SketchDimensionIR --> "1" SketchReferenceIR : original local target
+class SketchDimensionIR {
+    operands()
+    unit()
+    validate_target(sketch)
+    register_target(sketch,seen)
+}
+```
+
+The relationship collection validates shared seed and owner rules.
+Each driving dimension owns its target eligibility and conflict
+category. Exact curve-member resolution is shared with geometric
+constraints; the reference retains its existing relative address.
+The native adapter retains explicit supported binding and observed
+solver validation. An unknown neutral dimension is not translated.
+Existing geometric relationship types and their solver restrictions
+are unchanged; this does not enable a new public constraint API.
+
 ### 7.2 Frontend solid creation and operation ownership
 
 Extrusion construction previously existed in both Sketch and Shape2D.

@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 import math
+from abc import abstractmethod
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.operations.history import (
+    AuthoredOperationIR,
+    OperandCollection,
+    OperandReference,
+)
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
@@ -16,6 +22,7 @@ from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
     SketchReferenceIR,
     endpoint_reference,
+    resolve_sketch_curve,
     resolve_sketch_reference,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -25,8 +32,48 @@ if TYPE_CHECKING:
     from cbpf.ir.sketch import SketchIR
 
 
+class SketchDimensionIR(AuthoredOperationIR):
+    """Driving relationship with an exact owner-local target and scalar value."""
+
+    target: SketchReferenceIR
+    kind: str
+    value: ScalarValue
+
+    def operands(self) -> OperandCollection:
+        """Expose the original local address without copying the target."""
+        return OperandCollection((OperandReference("target", self.target),))
+
+    @abstractmethod
+    def unit(self) -> Literal["mm", "deg"]:
+        """Return the driving scalar's authored unit."""
+        ...
+
+    @abstractmethod
+    def validate_target(self, sketch: SketchIR) -> str:
+        """Validate the exact owner target and return its conflict category."""
+        ...
+
+    def register_target(
+        self, sketch: SketchIR, seen: set[tuple[SketchReferenceIR, str]]
+    ) -> None:
+        """Register one driving relationship using its own conflict semantics."""
+        key = (self.target, self.validate_target(sketch))
+        if key in seen:
+            raise _invalid(self.duplicate_message())
+        seen.add(key)
+
+    def duplicate_message(self) -> str:
+        """Keep the existing conflicting driving dimension diagnostic."""
+        return "Duplicate or conflicting driving dimensions."
+
+    @abstractmethod
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the original authored relationship."""
+        ...
+
+
 @dataclass(frozen=True)
-class SketchLengthDimensionIR:
+class SketchLengthDimensionIR(SketchDimensionIR):
     """One driving straight length or circular size in millimeters."""
 
     target: SketchReferenceIR
@@ -41,6 +88,21 @@ class SketchLengthDimensionIR:
         if _number(self.value) <= 0:
             raise _invalid("A driving size must be positive.")
 
+    def unit(self) -> Literal["mm"]:
+        """A driving size is authored in millimeters."""
+        return "mm"
+
+    def validate_target(self, sketch: SketchIR) -> str:
+        """Validate the actual curve family and size-conflict category."""
+        curve = resolve_sketch_curve(sketch, self.target)
+        if self.kind == "length":
+            if not isinstance(curve, LineSegmentIR):
+                raise _invalid("Dimension kind is incompatible with its authored curve.")
+            return "length"
+        if not isinstance(curve, (Circle2DIR, ArcThroughSegmentIR)):
+            raise _invalid("Dimension kind is incompatible with its authored curve.")
+        return "circular_size"
+
     def to_dict(self) -> dict[str, object]:
         """Retain the typed scalar expression and relative address."""
         return {
@@ -51,7 +113,7 @@ class SketchLengthDimensionIR:
 
 
 @dataclass(frozen=True)
-class SketchAngleDimensionIR:
+class SketchAngleDimensionIR(SketchDimensionIR):
     """One driving line heading or signed nonclosed arc sweep in degrees."""
 
     target: SketchReferenceIR
@@ -67,6 +129,19 @@ class SketchAngleDimensionIR:
         if self.kind == "sweep" and not 0 < abs(value) < 360:
             raise _invalid("A signed arc sweep must be nonzero and below 360 degrees.")
 
+    def unit(self) -> Literal["deg"]:
+        """A heading or sweep is authored in degrees."""
+        return "deg"
+
+    def validate_target(self, sketch: SketchIR) -> str:
+        """Require a straight heading or an original three-point arc sweep."""
+        curve = resolve_sketch_curve(sketch, self.target)
+        if (self.kind == "angle" and not isinstance(curve, LineSegmentIR)) or (
+            self.kind == "sweep" and not isinstance(curve, ArcThroughSegmentIR)
+        ):
+            raise _invalid("Dimension kind is incompatible with its authored curve.")
+        return self.kind
+
     def to_dict(self) -> dict[str, object]:
         """Retain the signed scalar expression and relative address."""
         return {
@@ -77,7 +152,7 @@ class SketchAngleDimensionIR:
 
 
 @dataclass(frozen=True)
-class SketchCoordinateDimensionIR:
+class SketchCoordinateDimensionIR(SketchDimensionIR):
     """One driving positive local coordinate of an authored vertex."""
 
     target: SketchReferenceIR
@@ -97,6 +172,19 @@ class SketchCoordinateDimensionIR:
         if _number(self.value) <= 0:
             raise _invalid("A driving coordinate must be positive in this scope.")
 
+    def unit(self) -> Literal["mm"]:
+        """A driving point coordinate is authored in millimeters."""
+        return "mm"
+
+    def validate_target(self, sketch: SketchIR) -> str:
+        """Validate the exact vertex and distinguish its two coordinate axes."""
+        resolve_sketch_reference(sketch, self.target)
+        return f"coordinate_{self.axis}"
+
+    def duplicate_message(self) -> str:
+        """Retain the explicit coordinate conflict diagnostic."""
+        return "Duplicate driving point coordinate."
+
     def to_dict(self) -> dict[str, object]:
         """Retain the explicit coordinate component and driving expression."""
         return {
@@ -105,11 +193,6 @@ class SketchCoordinateDimensionIR:
             "axis": self.axis,
             "value": dimension_dict(self.value),
         }
-
-
-SketchDimensionIR = (
-    SketchLengthDimensionIR | SketchAngleDimensionIR | SketchCoordinateDimensionIR
-)
 
 
 @dataclass(frozen=True)
@@ -176,16 +259,11 @@ class SketchGeometricConstraintIR:
         for ref in self.operands:
             if not isinstance(ref, SketchReferenceIR):
                 raise _invalid("Expected an original sketch reference.")
-            source = resolve_sketch_reference(sketch, ref)
             if ref.kind in ("vertex", "center", "origin"):
+                resolve_sketch_reference(sketch, ref)
                 roles.append("point")
             elif ref.kind == "curve":
-                curve: object = source
-                if (
-                    isinstance(source, (ContourIR, OpenChainIR))
-                    and ref.member is not None
-                ):
-                    curve = source.segments[ref.member]
+                curve = resolve_sketch_curve(sketch, ref)
                 if isinstance(curve, LineSegmentIR):
                     roles.append("line")
                 elif isinstance(curve, (Circle2DIR, ArcThroughSegmentIR)):
@@ -193,6 +271,7 @@ class SketchGeometricConstraintIR:
                 else:
                     roles.append("unsupported")
             else:
+                resolve_sketch_reference(sketch, ref)
                 roles.append("unsupported")
         if self.kind in ("horizontal", "vertical"):
             valid = roles in (["line"], ["point", "point"])
@@ -294,45 +373,7 @@ class SketchDimensionsIR:
             raise _invalid("Expected immutable driving dimensions.")
         seen: set[tuple[SketchReferenceIR, str]] = set()
         for dimension in self.dimensions:
-            source = resolve_sketch_reference(sketch, dimension.target)
-            if isinstance(dimension, SketchCoordinateDimensionIR):
-                coordinate_key = (dimension.target, f"coordinate_{dimension.axis}")
-                if coordinate_key in seen:
-                    raise _invalid("Duplicate driving point coordinate.")
-                seen.add(coordinate_key)
-                continue
-            member = dimension.target.member
-            curve: object
-            if isinstance(source, (ContourIR, OpenChainIR)) and member is not None:
-                curve = source.segments[member]
-            else:
-                curve = source
-            if (
-                (
-                    dimension.kind in ("length", "angle")
-                    and not isinstance(curve, LineSegmentIR)
-                )
-                or (
-                    dimension.kind in ("radius", "diameter")
-                    and not isinstance(curve, (Circle2DIR, ArcThroughSegmentIR))
-                )
-                or (
-                    dimension.kind == "sweep"
-                    and not isinstance(curve, ArcThroughSegmentIR)
-                )
-            ):
-                raise _invalid(
-                    "Dimension kind is incompatible with its authored curve."
-                )
-            kind = (
-                "circular_size"
-                if dimension.kind in ("radius", "diameter")
-                else dimension.kind
-            )
-            key = (dimension.target, kind)
-            if key in seen:
-                raise _invalid("Duplicate or conflicting driving dimensions.")
-            seen.add(key)
+            dimension.register_target(sketch, seen)
 
     def to_dict(self) -> dict[str, object]:
         """Serialize seeds and relationships without engine identities."""

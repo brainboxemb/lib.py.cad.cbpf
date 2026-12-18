@@ -1,10 +1,11 @@
 """Verify the neutral driving dimension contract independently of a solver."""
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 
 import pytest
 
 from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.primitives2d.circle import Circle2DIR
@@ -20,6 +21,7 @@ from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
     SketchCoordinateDimensionIR,
+    SketchDimensionIR,
     SketchDimensionsIR,
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
@@ -28,6 +30,7 @@ from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
     SketchProjectionIR,
     SketchReferenceIR,
+    resolve_sketch_reference,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
@@ -741,3 +744,54 @@ def test_projection_rejects_transformed_source_and_dimension_roles():
                 (SketchLengthDimensionIR(reference, "radius", 2),),
             ),
         )
+
+
+def test_driving_dimension_owns_target_and_conflict_category():
+    """Given: A length and angular driving dimension on the same straight curve.
+    When: Inspect the original operands and owner-specific conflict keys.
+    Then: Preserve the target identity, distinct categories and authored units.
+    """
+    target = SketchReferenceIR("curve", 0, 1)
+    size = SketchLengthDimensionIR(target, "length", 10)
+    angle = SketchAngleDimensionIR(target, "angle", 45)
+    sketch = SketchIR("Section", Plane.XY, (_contour(),))
+    assert size.operands().by_role("target")[0] is target
+    assert angle.operands().by_role("target")[0] is target
+    assert size.validate_target(sketch) == "length"
+    assert angle.validate_target(sketch) == "angle"
+    assert (size.unit(), angle.unit()) == ("mm", "deg")
+
+
+def test_independent_dimension_uses_generic_owner_conflict_validation():
+    """Given: A neutral relationship with its own owner-local conflict category.
+    When: Add it to the existing relationship collection and repeat its target.
+    Then: Retain the exact object and reject conflicting membership generically.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentDimension(SketchDimensionIR):
+        target: SketchReferenceIR
+        value: ScalarValue
+        kind: str = "independent"
+
+        def unit(self):
+            return "mm"
+
+        def validate_target(self, sketch):
+            resolve_sketch_reference(sketch, self.target)
+            return self.kind
+
+        def to_dict(self):
+            return {"kind": self.kind, "target": self.target.to_dict()}
+
+    target = SketchReferenceIR("curve", 0)
+    dimension = IndependentDimension(target, 10)
+    relations = SketchDimensionsIR(
+        (0,), (SketchReferenceIR("center", 0),), (dimension,)
+    )
+    sketch = SketchIR("Owner", Plane.XY, (Circle2DIR(10),), dimensions=relations)
+    assert sketch.dimensions is relations
+    assert relations.dimensions[0] is dimension
+    assert dimension.operands().by_role("target")[0] is target
+    with pytest.raises(ForgeError, match="Duplicate or conflicting"):
+        replace(sketch, dimensions=replace(relations, dimensions=(dimension, dimension)))
