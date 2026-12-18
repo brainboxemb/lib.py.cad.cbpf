@@ -91,13 +91,14 @@ Then reconcile the remaining
 architecture impact analysis;
 the declaration inventory is not proof of method-level closure.
 
-The latest fully verified software and tests are `32a2d532`,
-Draft run 50364962655 (4,713 cases, including ten architecture
-checks and 971 SolidCraft cases, plus API evidence). All 49
-remaining flat backend unit modules now belong to SolidCraft;
-the backend owner boundary is verified. The current candidate
-consolidates observed grid binding and composite reference ownership
-and removes 30 repeated persistence rounds. R6 and downstream
+The latest fully verified software and tests are `21cded0a`,
+Draft run 50366395370 (4,713 cases, ten architecture checks,
+971 SolidCraft cases, plus API evidence). Grid binding,
+composite reference ownership and 30 fewer persistence rounds
+passed. The current candidate removes five further legacy unit
+modules, retaining Boolean, profile and plane contracts and
+testing component scope/factory behavior directly instead of
+compiling fifteen files. The test review, R6 and downstream
 catalog verification remain open.
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.

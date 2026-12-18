@@ -7,7 +7,7 @@ model removes competing source and feature history paths and
 preserves exact operand and result identity. Standard Star Knob
 replay verifies lower semantic selection and drill-point edits;
 Luxury upper-grip saved replay retains its independently reproduced
-existing limitation. Full Draft 50364962655 passed at 32a2d532 after replacing the
+existing limitation. Full Draft 50366395370 passed at 21cded0a after replacing the
 catalog model witness, consolidating test responsibilities and
 removing the mixed adapter imports. Complete the test efficiency review, then
 the remaining impact and removal review, downstream
