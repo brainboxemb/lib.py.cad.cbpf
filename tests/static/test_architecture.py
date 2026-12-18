@@ -1607,6 +1607,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "abc",
             "cbpf.ir.primitives3d.primitive",
             "cbpf.ir.pattern_quantities",
             "cbpf.shared.geometry.scale_pivot",

@@ -651,6 +651,35 @@ rules. SolidCraft supports the separately specified immediate modifier
 repeat and bounded grouped spans; neutral selection is broader than
 those qualified cases. See the [solid patterns specification](../specifications/features/solid-patterns.yml).
 
+### Primitive relative placement
+
+```mermaid
+classDiagram
+AuthoredOriginIR <|-- PrimitivePlacementIR
+PrimitivePlacementIR <|-- AttachmentIR
+PrimitivePlacementIR <|-- AlignmentIR
+PrimitivePlacementIR --> "2" Reference : exact participants
+ShapeIR --> PrimitivePlacementIR : authored frame
+Reference ..> PrimitivePlacementIR : original child geometry
+class PrimitivePlacementIR {
+    center_frame()
+    orientation_frame()
+    origin_position()
+    effective_geometry()
+    lineage()
+    auxiliary_operands()
+}
+```
+
+Attachment and alignment share their original participants, placement
+boundary lineage and authored frame contract. Their distinct mating
+and parallel displacement calculations remain in the concrete
+operations. ShapeIR and Reference no longer enumerate the two
+concrete relative-placement types. Reference resolves local cardinal
+supports using the original child geometry rather than the
+world-oriented effective primitive. SolidCraft retains explicit
+mappings and its observed-support restriction.
+
 ### Authored associative datum resolution
 
 A body reference delegates authored support resolution to the operation

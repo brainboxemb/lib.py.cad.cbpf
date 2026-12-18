@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import math
+from abc import abstractmethod
 from dataclasses import dataclass, field, replace
-from typing import Literal
+from typing import ClassVar, Literal
 
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import (
@@ -358,7 +359,7 @@ class ShapeIR:
                 *add_xyz(wanted, negate_xyz(self.origin_coordinates()))
             )
         if anchor is not None:
-            if not isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
+            if not isinstance(self.geometry, PrimitivePlacementIR):
                 raise ForgeError(
                     "UNSUPPORTED_PLACEMENT",
                     "Explicit composite anchors are deferred.",
@@ -384,8 +385,6 @@ class ShapeIR:
             raise _split_result_reference()
         if isinstance(geometry, JointCutIR):
             raise _joint_result_reference()
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
-            return add(geometry.origin_position(), self.position)
         if isinstance(geometry, AuthoredOriginIR):
             return add_xyz(geometry.origin_coordinates(), self.position)
         return self.position
@@ -401,7 +400,7 @@ class ShapeIR:
             raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
             raise _joint_result_reference()
-        if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(self.geometry, PrimitivePlacementIR):
             return self.local_frame().point
         if not isinstance(self.geometry, PrimitiveIR) or self.anchor is Anchor.CENTER:
             return self.position
@@ -466,7 +465,7 @@ class ShapeIR:
     def local_frame(self) -> Frame:
         """Return the primitive's numeric canonical center frame."""
         geometry = self.geometry
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, PrimitivePlacementIR):
             return geometry.center_frame().translated(self.position)
         return self.orientation_frame().translated(self.center_position())
 
@@ -480,7 +479,7 @@ class ShapeIR:
             or split_history(self) is not None
         ):
             raise _split_result_reference()
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, PrimitivePlacementIR):
             return geometry.orientation_frame()
         if not isinstance(geometry, PrimitiveIR):
             raise ForgeError(
@@ -493,7 +492,7 @@ class ShapeIR:
     def primitive_geometry(self) -> PrimitiveIR:
         """Resolve the primitive dimensions and orientation for lowering."""
         geometry = self.geometry
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, PrimitivePlacementIR):
             return geometry.effective_geometry()
         if isinstance(geometry, PrimitiveIR):
             return geometry
@@ -1669,7 +1668,7 @@ class Reference:
         if self.name == "center":
             return center
         geometry = self.owner.geometry
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, PrimitivePlacementIR):
             geometry = geometry.child.owner.geometry
         half = (
             geometry.local_cardinal_half_extents()
@@ -1697,9 +1696,12 @@ class Reference:
         return {"owner": self.owner.to_dict(), "name": self.name}
 
 
-@dataclass(frozen=True)
-class AttachmentIR(OperationIR):
-    """Position and orient a child primitive using two owned references."""
+class PrimitivePlacementIR(AuthoredOriginIR):
+    """Common relative placement of a primitive against an authored support."""
+
+    target: Reference
+    child: Reference
+    _relation: ClassVar[Relation]
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Keep exact reference identities distinct from material participants."""
@@ -1708,18 +1710,49 @@ class AttachmentIR(OperationIR):
             OperandReference("support_reference", self.target),
         )
 
-    target: Reference
-    child: Reference
-    surface_offset: tuple[ScalarValue, ScalarValue] | None = None
-
     def lineage(self) -> Lineage:
         """Retain child and support dependencies at a placement boundary."""
         return Lineage(
             self.child.owner,
             tools=(self.target.owner,),
-            relation=Relation.ATTACH,
+            relation=self._relation,
             continuity=Continuity.BOUNDARY,
         )
+
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Return the existing literal relative placement origin."""
+        return self.origin_position()
+
+    @abstractmethod
+    def origin_position(self) -> XYZ:
+        """Resolve the authored constructor origin after placement."""
+        ...
+
+    @abstractmethod
+    def center_frame(self) -> Frame:
+        """Resolve the placed child's canonical center frame."""
+        ...
+
+    @abstractmethod
+    def orientation_frame(self) -> Frame:
+        """Resolve the orientation independently of coordinates."""
+        ...
+
+    @abstractmethod
+    def effective_geometry(self) -> PrimitiveIR:
+        """Resolve the effective primitive for supported engine lowering."""
+        ...
+
+
+@dataclass(frozen=True)
+class AttachmentIR(PrimitivePlacementIR):
+    """Position and orient a child primitive using two owned references."""
+
+    _relation: ClassVar[Relation] = Relation.ATTACH
+
+    target: Reference
+    child: Reference
+    surface_offset: tuple[ScalarValue, ScalarValue] | None = None
 
     def __post_init__(self) -> None:
         """Reject self-attachment and unsupported repeated attachment."""
@@ -1737,7 +1770,7 @@ class AttachmentIR(OperationIR):
                 "Cannot attach an object to itself.",
                 "model_definition",
             )
-        if isinstance(self.child.owner.geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(self.child.owner.geometry, PrimitivePlacementIR):
             raise ForgeError(
                 "UNSUPPORTED_ATTACHMENT",
                 "Reattachment is deferred.",
@@ -1834,27 +1867,13 @@ class AttachmentIR(OperationIR):
 
 
 @dataclass(frozen=True)
-class AlignmentIR(OperationIR):
+class AlignmentIR(PrimitivePlacementIR):
     """Align two parallel datum planes without rotating the child."""
 
-    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
-        """Keep exact reference identities distinct from material participants."""
-        return (
-            OperandReference("child_reference", self.child),
-            OperandReference("support_reference", self.target),
-        )
+    _relation: ClassVar[Relation] = Relation.ALIGN
 
     target: Reference
     child: Reference
-
-    def lineage(self) -> Lineage:
-        """Retain child and support dependencies at a placement boundary."""
-        return Lineage(
-            self.child.owner,
-            tools=(self.target.owner,),
-            relation=Relation.ALIGN,
-            continuity=Continuity.BOUNDARY,
-        )
 
     def __post_init__(self) -> None:
         """Validate ownership, primitive scope and parallel normals."""
@@ -1870,7 +1889,7 @@ class AlignmentIR(OperationIR):
                 "Alignment requires two cardinal datums on distinct objects.",
                 "model_definition",
             )
-        if isinstance(self.child.owner.geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(self.child.owner.geometry, PrimitivePlacementIR):
             raise ForgeError(
                 "UNSUPPORTED_ALIGNMENT",
                 "Repeated relative placement is deferred.",
@@ -2228,7 +2247,7 @@ def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
 
 def _requires_ordered_literal_move(shape: ShapeIR) -> bool:
     """Keep ordered operations except direct analytic or attached placement."""
-    return not isinstance(shape.geometry, (PrimitiveIR, AttachmentIR, AlignmentIR))
+    return not isinstance(shape.geometry, (PrimitiveIR, PrimitivePlacementIR))
 
 
 def _move_partition(shape: ShapeIR) -> SplitIR | SplitSideIR | None:

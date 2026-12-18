@@ -783,3 +783,13 @@ Verify both existing operation families with the same exact operands,
 lineage boundaries, origin, center, cardinal frame and later Move.
 Keep the existing rotated cylinder, Cartesian box, sphere, parallel
 alignment and negative cases. No public modeling behavior is added.
+
+The prepared primitive-placement correction introduces one common
+PrimitivePlacementIR contract within the existing shape module.
+Attachment and Alignment share exact participant and boundary
+lineage construction. Their concrete frame calculations are
+unchanged. Neutral ShapeIR, Reference and literal Move handling
+use the shared contract; the SolidCraft supported-operation
+mapping remains unchanged. Two source test cases cover original
+participants, serialized payload, exact frames and subsequent Move.
+Full exact-head qualification remains outstanding.

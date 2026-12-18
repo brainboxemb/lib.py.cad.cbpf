@@ -4,11 +4,18 @@ from dataclasses import dataclass
 
 import pytest
 
+from cbpf.ir.operations.history import Continuity, Relation
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from cbpf.ir.scalar import BinaryIR, LiteralIR, scalar_value
-from cbpf.ir.shape import AttachmentIR, Reference, ShapeIR
+from cbpf.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
+    PrimitivePlacementIR,
+    Reference,
+    ShapeIR,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
 
@@ -134,3 +141,48 @@ def test_attachment_does_not_infer_a_mapping_for_an_unknown_primitive():
     support = ShapeIR(BoxIR(20, 20, 20))
     with pytest.raises(ForgeError, match="Relative attachment is not qualified"):
         AttachmentIR(Reference(support, "right"), Reference(body, "bottom"))
+
+
+@pytest.mark.parametrize(
+    ("operation_type", "relation", "kind"),
+    [
+        (AttachmentIR, Relation.ATTACH, "attachment"),
+        (AlignmentIR, Relation.ALIGN, "alignment"),
+    ],
+)
+def test_relative_primitive_placement_shares_exact_participants_and_frames(
+    operation_type, relation, kind
+):
+    """Given: A bottom-anchored child placed on a box's upper datum.
+    When: Apply the existing attachment or alignment and move the result.
+    Then: Preserve the same participant contract and authored datum coordinates.
+    """
+    child = ShapeIR(BoxIR(4, 6, 8), anchor=Anchor.BOTTOM)
+    support = ShapeIR(BoxIR(60, 40, 10))
+    child_ref = Reference(child, "bottom")
+    target_ref = Reference(support, "top")
+    operation = operation_type(target_ref, child_ref)
+    assert isinstance(operation, PrimitivePlacementIR)
+    operands = operation.operands()
+    assert operands.by_role("receiver")[0] is child
+    assert operands.by_role("support")[0] is support
+    assert operands.by_role("child_reference")[0] is child_ref
+    assert operands.by_role("support_reference")[0] is target_ref
+    assert operation.lineage().relation is relation
+    assert operation.lineage().continuity is Continuity.BOUNDARY
+    assert operation.to_dict() == {
+        "type": kind,
+        "target": target_ref.to_dict(),
+        "child": child_ref.to_dict(),
+    }
+
+    placed = ShapeIR(operation)
+    assert placed.origin_coordinates() == (0, 0, 5)
+    assert placed.center_position() == (0, 0, 9)
+    assert Reference(placed, "bottom").frame().point == (0, 0, 5)
+    assert Reference(placed, "top").frame().point == (0, 0, 13)
+    assert placed.primitive_geometry() == child.geometry
+    moved = placed.translated(2, 3, 4)
+    assert moved.geometry is operation
+    assert Reference(moved, "bottom").frame().point == (2, 3, 9)
+    assert child.origin_coordinates() == (0, 0, 0)
