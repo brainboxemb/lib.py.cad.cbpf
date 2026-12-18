@@ -43,7 +43,7 @@ verifications:
       - Noncoplanar revolve axes and unsupported loft and path-pattern combinations are rejected rather than silently changing the frame.
   - id: VER-FRAME-REUSABLE-INTENT
     verifies: [SPEC-FRAME-REUSABLE, SPEC-FRAME-REUSABLE-REFLECTION]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Construct immutable public plane values, inspect typed neutral frame and reflected datum.
     criteria:
       - "Owner axes, pivot, rotation order and immutable source are independently checked; exact symbolic dependencies and mm/deg roles survive."

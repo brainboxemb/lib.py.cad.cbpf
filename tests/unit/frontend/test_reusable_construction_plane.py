@@ -82,7 +82,7 @@ def test_reusable_plane_diagonal_mirror_origin(angle, expected):
 def test_invalid_reusable_plane_value(value):
     """Given: An invalid literal plane argument.
     When: Author a transformation.
-    Then: Reject it before native execution.
+    Then: Reject it during public model definition.
     """
     with pytest.raises(ForgeError):
         Plane.XY.rotate(x=value)

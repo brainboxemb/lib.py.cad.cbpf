@@ -3,6 +3,7 @@
 import pytest
 
 from cbpf import Box, Component, ForgeError, component
+from cbpf.frontend.authoring import collect_roots
 from cbpf.ir import ComponentIR
 
 
@@ -47,3 +48,77 @@ def test_invalid_class():
     """
     with pytest.raises(ForgeError, match="expects a class"):
         component(object)
+
+
+def test_declaration_does_not_author_geometry():
+    """Given: A collector and a decorated class declaring a Box.
+    When: Declare but do not instantiate the class.
+    Then: Only the explicitly created witness is registered.
+    """
+    with collect_roots() as roots:
+        @component
+        class Part:
+            def build(self):
+                Box(1, 2, 3)
+
+        assert not roots
+        assert callable(Part)
+        witness = Box(2, 3, 4)
+        assert tuple(roots.values()) == (witness,)
+
+
+@pytest.mark.parametrize(
+    "body",
+    ["scalar", "foreign", "mixed", "empty"],
+    ids=[
+        "return 123",
+        "return foreign",
+        "a = Box(1, 2, 3); Box(2, 3, 4); return a",
+        "pass",
+    ],
+)
+def test_invalid_build_restores_root(body):
+    """Given: A foreign body and a class with an invalid build result.
+    When: Invoke the factory and then create a fresh root.
+    Then: Reject the result without leaking or consuming any authored body.
+    """
+    with collect_roots() as roots:
+        foreign = Box(1, 1, 1)
+
+        @component
+        class Part:
+            def build(self):
+                if body == "scalar":
+                    return 123
+                if body == "foreign":
+                    return foreign
+                if body == "mixed":
+                    first = Box(1, 2, 3)
+                    Box(2, 3, 4)
+                    return first
+                return None
+
+        with pytest.raises(ForgeError):
+            Part()
+        assert tuple(roots.values()) == (foreign,)
+        witness = Box(2, 3, 4)
+        assert tuple(roots.values()) == (foreign, witness)
+
+
+def test_failed_build_restores_root():
+    """Given: A class that creates a body and raises a build exception.
+    When: Invoke the factory and author an unrelated body afterward.
+    Then: Propagate the original exception and discard the failed local scope.
+    """
+    with collect_roots() as roots:
+        @component
+        class Part:
+            def build(self):
+                Box(1, 2, 3)
+                raise ValueError("failed build")
+
+        with pytest.raises(ValueError, match="failed build"):
+            Part()
+        assert not roots
+        witness = Box(2, 3, 4)
+        assert tuple(roots.values()) == (witness,)
