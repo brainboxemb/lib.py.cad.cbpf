@@ -2,6 +2,7 @@
 
 import pytest
 
+from cbpf.ir.component import ComponentIR, OccurrenceDatum
 from cbpf.ir.configuration import local_features
 from cbpf.ir.operations.history import (
     Continuity,
@@ -49,6 +50,7 @@ from cbpf.ir.shape import (
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Faces, Keep, Plane
+from cbpf.shared.geometry.anchor import Anchor
 
 
 def test_receiver_spine_excludes_tool_history():
@@ -958,3 +960,62 @@ def test_group_offset_queries_each_walk_receiver_once(monkeypatch):
     earlier, later = bevel.operations.resolve_refs(refs, eligible=is_pattern_source)
     assert earlier is cut and later is bevel
     assert len(walks) == 2 and walks[1] is bevel
+
+
+def test_placement_and_occurrence_datum_use_one_restriction_walk(monkeypatch):
+    """Given: Restricted final results, their valid transforms and a free body.
+    When: Request absolute placement and a cardinal occurrence datum.
+    Then: Preserve the diagnostics and resolve each restriction only once.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    scaled = ShapeIR(ScaleIR(base, 2))
+    complete = ShapeIR(SplitIR(base, Plane.YZ))
+    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
+    other = ShapeIR(SplitSideIR(complete, Keep.POSITIVE))
+    cases = (
+        (scaled, (), "INVALID_SCALE"),
+        (scaled.translated(3, 0, 0), (), "INVALID_SCALE"),
+        (scaled.rotated(0, 0, 30), (), "INVALID_SCALE"),
+        (complete, (), "INVALID_SPLIT"),
+        (retained, (), "INVALID_SPLIT"),
+        (retained.translated(3, 0, 0), (), "INVALID_SPLIT"),
+        (side, (other,), "INVALID_SPLIT"),
+        (side.translated(3, 0, 0), (other,), "INVALID_SPLIT"),
+    )
+    owned = [
+        (shape, ComponentIR("Part", (shape, *siblings)), code)
+        for shape, siblings, code in cases
+    ]
+    ordinary = ComponentIR("Ordinary", (base,))
+    assert base.positioned(7, 8, 9).position == (7, 8, 9)
+    assert OccurrenceDatum((ordinary,), base, Anchor.TOP).shape is base
+
+    original = ShapeOperationCollection.restricted_origin
+    walks = []
+
+    def counted(collection):
+        walks.append(collection.result)
+        return original(collection)
+
+    monkeypatch.setattr(ShapeOperationCollection, "restricted_origin", counted)
+    for shape, component, code in owned:
+        walks.clear()
+        with pytest.raises(ForgeError) as placement:
+            shape.positioned(7, 8, 9)
+        assert placement.value.code == code
+        assert placement.value.phase == "model_definition"
+        assert len(walks) == 1 and walks[0] is shape
+
+        walks.clear()
+        with pytest.raises(ForgeError) as datum:
+            OccurrenceDatum((component,), shape, Anchor.TOP)
+        assert datum.value.code == "INVALID_OCCURRENCE_DATUM"
+        assert datum.value.phase == "model_definition"
+        assert len(walks) == 1 and walks[0] is shape
+
+        if code == "INVALID_SPLIT":
+            for query in (shape.center_position, shape.orientation_frame):
+                with pytest.raises(ForgeError) as frame:
+                    query()
+                assert frame.value.code == code

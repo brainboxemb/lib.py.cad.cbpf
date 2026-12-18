@@ -290,9 +290,13 @@ class ShapeIR:
         anchor: Anchor | str | None = None,
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
-        if has_scale_history(self):
+        restriction = restricted_material(self)
+        if restriction is RestrictedMaterial.SCALED:
             raise _scale_result_reference()
-        if split_history(self) is not None:
+        if restriction in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _split_result_reference()
         authored = scalar_coordinates(x, y, z)
         primitive = self
@@ -358,10 +362,7 @@ class ShapeIR:
         """Resolve the centered geometry position without backend knowledge."""
         if isinstance(self.geometry, ScaleIR):
             raise _scale_result_reference()
-        if (
-            isinstance(self.geometry, (SplitIR, SplitSideIR))
-            or split_history(self) is not None
-        ):
+        if split_history(self) is not None:
             raise _split_result_reference()
         if isinstance(self.geometry, JointCutIR):
             raise _joint_result_reference()
@@ -442,10 +443,7 @@ class ShapeIR:
         geometry = self.geometry
         if isinstance(geometry, ScaleIR):
             raise _scale_result_reference()
-        if (
-            isinstance(geometry, (SplitIR, SplitSideIR))
-            or split_history(self) is not None
-        ):
+        if split_history(self) is not None:
             raise _split_result_reference()
         if isinstance(geometry, PrimitivePlacementIR):
             return geometry.orientation_frame()
@@ -2194,11 +2192,6 @@ def split_history(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
         if isinstance(geometry, (SplitIR, SplitSideIR)):
             return geometry
     return None
-
-
-def has_scale_history(shape: ShapeIR) -> bool:
-    """Identify a scale within a contiguous same-receiver rigid transform chain."""
-    return restricted_material(shape) is RestrictedMaterial.SCALED
 
 
 def _anchor(value: Anchor | str) -> Anchor:

@@ -1464,7 +1464,7 @@ pinned qualification runtime remains 0.61.0.
 
 ### Remove redundant restricted-history lookups
 
-ShapeIR.positioned and OccurrenceDatumIR validation currently each
+ShapeIR.positioned and OccurrenceDatum validation currently each
 query the same receiver history separately for Scale and Split.
 The existing restricted_material query already returns exactly one
 restriction or none. Use one query at each site and dispatch on
@@ -1478,7 +1478,13 @@ need the actual partition/role object. Do not change material
 continuation, anchor handling, public signatures, wire fields or
 backend capability.
 
-Verify direct and moved complete/retained/selected Split results and
+Verify direct complete and direct/moved retained/selected Split results and
 direct/moved/rotated Scale results, including exact diagnostic codes
 for absolute placement and occurrence datum, and independent ordinary
 placement. Existing frame and saved-edit tests remain unchanged.
+
+The correction removes the separate Scale-history helper and its two
+call sites, the redundant concrete partition checks, and adds a counted
+receiver-walk test covering both placement and occurrence datum refusal.
+The static retired-path check also guards the deleted helper. Exact-head
+qualification remains required.

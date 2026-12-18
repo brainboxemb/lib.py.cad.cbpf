@@ -19,6 +19,7 @@ from cbpf.ir.operations.history import (
     lineage_of,
     material_closure,
     material_dependencies,
+    restricted_material,
 )
 from cbpf.ir.pattern_quantities import pattern_count, pattern_scalar
 from cbpf.ir.pose import OwnerPoses, Pose
@@ -29,7 +30,6 @@ from cbpf.ir.shape import (
     JointCutIR,
     ShapeIR,
     SplitSideIR,
-    has_scale_history,
     split_history,
 )
 from cbpf.ir.sketch import ProfileIR, SketchIR
@@ -307,9 +307,13 @@ class OccurrenceDatum:
             raise _invalid_datum("Datum must refer to an exact final owned body.")
         if isinstance(self.shape.geometry, JointCutIR):
             raise _invalid_datum("Joint material result has no single body datum.")
-        if has_scale_history(self.shape):
+        restriction = restricted_material(self.shape)
+        if restriction is RestrictedMaterial.SCALED:
             raise _invalid_datum("Scale history has no supported occurrence datum.")
-        if split_history(self.shape) is not None:
+        if restriction in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _invalid_datum("Split material result has no single body datum.")
 
     def _to_dict(self, indices: dict[int, int]) -> dict[str, object]:
