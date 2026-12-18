@@ -1131,3 +1131,21 @@ Full exact-head testing and downstream consumer verification remain
 outstanding. The public Pattern method signatures are unchanged;
 direct neutral IR consumers must use operation_refs=(offset,) or a
 tuple of several offsets. No compatibility alias is provided.
+
+### Removal verification correction
+
+Draft run 50278113021 at 22896488 passed lint, types, all eight
+architecture tests (including the retired product path check), test
+contracts, 508 source integration cases and API examples. Formatting
+failed on three files; 17 unit cases failed because four test modules
+still used removed selectors or history methods. CAD verification was
+blocked and dependent API evidence failed. This was an avoidable
+migration/preflight failure, not a reason to restore compatibility.
+
+The correction migrates those four unit modules and the corresponding
+SolidCraft drafted-tool replay fixture, applies the three formatter
+diffs, and extends the retired-path check to active tests. Existing
+geometry, exact command and unsupported-case assertions are preserved;
+the redundant joint history assertion is replaced by the already
+present receiver-history assertion. The next exact-head full run must
+verify the complete change.

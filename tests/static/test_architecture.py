@@ -2463,7 +2463,7 @@ def test_boundary_policy_examples() -> None:
 
 def test_retired_pattern_selection_paths_are_absent() -> None:
     """Given: The unified applied-operation selection contract.
-    When: Inspect the complete active production source tree.
+    When: Inspect the active production and test source trees.
     Then: No former filtered history, alternate selector or mode flag remains.
     """
     retired = re.compile(
@@ -2471,9 +2471,12 @@ def test_retired_pattern_selection_paths_are_absent() -> None:
         r"cut_history|pattern_history|source_step|operation_ref|"
         r"direct_pattern_sources|is_direct_pattern_source)\b"
     )
-    for path in SOURCE.rglob("*.py"):
-        match = retired.search(path.read_text(encoding="utf-8"))
-        assert match is None, (path, match)
+    for root in (SOURCE, SOURCE.parents[1] / "tests"):
+        for path in root.rglob("*.py"):
+            if path == Path(__file__).resolve():
+                continue
+            match = retired.search(path.read_text(encoding="utf-8"))
+            assert match is None, (path, match)
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

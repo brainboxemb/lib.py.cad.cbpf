@@ -95,8 +95,10 @@ source identity independent of public selection syntax. The
 subsequent test and fixture migration and architecture regression
 are included in the candidate. Existing backend restrictions
 are preserved by selected-operation and command-span checks.
-Full qualification and downstream consumer verification remain
-outstanding. No compatibility layer or optional feature coverage.
+Run 50278113021 passed eight architecture and 508 source integration
+cases but failed formatting and 17 unmigrated unit cases. The
+remaining known fixtures and formatter changes are corrected; full
+qualification and downstream consumer verification remain outstanding. No compatibility layer or optional feature coverage.
 Change 0454 records the concrete source deletions.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.
