@@ -5,7 +5,6 @@ import pytest
 from cbpf.ir.configuration import local_features
 from cbpf.ir.operations.history import (
     Continuity,
-    LegacyPatternRole,
     Lineage,
     MaterialUse,
     OperationIR,
@@ -42,6 +41,7 @@ from cbpf.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     Face,
+    FeatureMirrorIR,
     JointCutIR,
     Reference,
     ScaleIR,
@@ -83,9 +83,10 @@ def test_receiver_spine_excludes_tool_history():
     assert operation_matches(renamed, private_cutter) == ()
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         resolve_applied(renamed, private_cutter)
-    assert cut.cut_history() == (cut,)
-    assert shell.cut_history() == ()
-    assert renamed.pattern_history() == ()
+    assert history_offset(renamed, cut, eligible=is_pattern_source) == 2
+    assert at_history_offset(renamed, 2, eligible=is_pattern_source) is cut
+    with pytest.raises(ForgeError):
+        at_history_offset(renamed, 1, eligible=is_pattern_source)
 
 
 def test_equal_and_reused_boolean_tools_require_exact_identity():
@@ -108,7 +109,7 @@ def test_equal_and_reused_boolean_tools_require_exact_identity():
         assert caught.value.code == "INVALID_FEATURE"
     assert resolve_applied(second, cut) is cut
     assert resolve_applied(second, second) is second
-    assert tuple(map(id, second.pattern_history())) == (id(second), id(cut))
+    assert tuple(map(id, receiver_history(second))) == (id(second), id(cut))
 
 
 def test_native_applications_use_authored_keys_not_dimensions():
@@ -205,7 +206,7 @@ def test_feature_pattern_keeps_continuity_and_exact_repeat_identity():
     tool = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     pattern = ShapeIR(
-        BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), source_step=0)
+        BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
     )
     relation = lineage_of(pattern)
     assert relation is not None and relation.continuity is Continuity.SAME
@@ -272,16 +273,16 @@ def test_receiver_walk_rejects_cycles_by_identity():
 @pytest.mark.parametrize(
     "selectors",
     [
-        {"operation_ref": True},
-        {"operation_ref": -1},
-        {"operation_ref": 1},
-        {"operation_ref": 0, "source_step": 0},
-        {"operation_ref": 0, "feature": "Bore"},
+        {"operation_refs": (True,)},
+        {"operation_refs": (-1,)},
+        {"operation_refs": (1,)},
+        {"operation_refs": 0},
+        {"operation_refs": [0]},
     ],
 )
 def test_invalid_or_multiple_operation_selectors(selectors):
     """Given: An applied cut with a receiver-spine source.
-    When: Construct an invalid offset or multiple selectors directly in IR.
+    When: Construct an invalid offset or malformed reference collection in IR.
     Then: Reject the inconsistent authored intent before backend use.
     """
     base = ShapeIR(BoxIR(20, 20, 4))
@@ -347,10 +348,9 @@ def test_operation_identity_is_independent_of_feature_eligibility(kind):
     assert resolve_applied(moved, modifier, eligible=is_pattern_source) is modifier
     assert history_offset(moved, modifier, eligible=is_pattern_source) == 2
     assert at_history_offset(moved, 2, eligible=is_pattern_source) is modifier
-    pattern = BodyPatternIR(moved, "linear", (2,), (5,), (1, 0, 0), operation_ref=2)
+    pattern = BodyPatternIR(moved, "linear", (2,), (5,), (1, 0, 0), operation_refs=(2,))
     assert pattern.feature_source() is modifier
-    assert pattern.to_dict()["operation_ref"] == 2
-    assert "source_step" not in pattern.to_dict()
+    assert pattern.to_dict()["operation_refs"] == [2]
 
 
 def test_operation_matches_expose_ambiguous_operand_without_guessing():
@@ -391,12 +391,10 @@ def test_legacy_policy_filters_matches_before_rejecting_ambiguity():
     assert resolve_applied(intersect, tool) is cut
     assert can_suppress(cut)
     assert not can_suppress(intersect)
-    pattern = BodyPatternIR(intersect, "linear", (2,), (5,), (1, 0, 0), operation_ref=1)
+    pattern = BodyPatternIR(intersect, "linear", (2,), (5,), (1, 0, 0), operation_refs=(1,))
     assert pattern.feature_source() is cut
     serialized = pattern.to_dict()
-    assert serialized["operation_ref"] == 1
-    assert serialized["feature"] is None
-    assert "source_step" not in serialized
+    assert serialized["operation_refs"] == [1]
 
 
 def test_dual_role_result_and_operand_remains_ambiguous():
@@ -420,19 +418,18 @@ def test_dual_role_result_and_operand_remains_ambiguous():
     "selectors",
     [
         {"operation_refs": ()},
-        {"operation_refs": (0,)},
         {"operation_refs": (0, 0)},
         {"operation_refs": (True, 1)},
         {"operation_refs": (-1, 0)},
         {"operation_refs": (0, 2)},
-        {"operation_refs": (0, 1), "source_step": 0},
-        {"operation_refs": (0, 1), "operation_ref": 0},
-        {"operation_refs": (0, 1), "feature": "Bore"},
+        {"operation_refs": (0, "1")},
+        {"operation_refs": (1, 1)},
+        {"operation_refs": (0, 1, 2)},
     ],
 )
 def test_invalid_group_selectors(selectors):
     """Given: Two applied operations on the same receiver.
-    When: Construct invalid group offsets or conflicting selectors.
+    When: Construct invalid group offsets or repeated operations.
     Then: Reject the inconsistent intent before backend execution.
     """
     base = ShapeIR(BoxIR(20, 20, 4))
@@ -581,7 +578,7 @@ def test_shape_owns_original_operations_and_operands():
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     drill = ShapeIR(HoleIR(cut, 2, 4, (5, 0, 3), (0, 0, -1)))
     pattern = ShapeIR(
-        BodyPatternIR(drill, "linear", (2,), (5,), (1, 0, 0), operation_ref=0)
+        BodyPatternIR(drill, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
     )
     bevel = ShapeIR(EdgeModifierIR(pattern, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     moved = ShapeIR(BodyMoveIR(bevel, (2, 0, 0)))
@@ -740,13 +737,13 @@ def test_join_operand_history_uses_the_producer_contract():
     )
 
 
-def test_legacy_pattern_history_preserves_transparent_booleans_and_holes():
-    """Retain cut indices across ordinary joins and intersections.
+def test_pattern_references_include_intervening_operations_in_offsets():
+    """Resolve cuts and holes on the complete authored receiver history.
 
     Given: A Boolean cut, ordinary join, intersection and hole in one history.
-    When: Inspect legacy cut indices and resolve patterns by source_step.
-    Then: The hole is index zero, the earlier cut is index one and the
-          intervening operations contribute no index.
+    When: Select the original hole, join and earlier cut by receiver offset.
+    Then: Preserve the intervening operations and reject the intersection
+          as a pattern source without renumbering the eligible operations.
     """
     base = ShapeIR(BoxIR(20, 20, 6))
     tool = ShapeIR(BoxIR(2, 2, 8))
@@ -754,25 +751,28 @@ def test_legacy_pattern_history_preserves_transparent_booleans_and_holes():
     join = ShapeIR(BooleanIR(cut, tool, "join"))
     intersect = ShapeIR(BooleanIR(join, tool, "intersect"))
     hole = ShapeIR(HoleIR(intersect, 2, 4, (5, 0, 3), (0, 0, -1)))
-    assert join.producer.legacy_pattern_role() is LegacyPatternRole.SKIP
-    assert intersect.producer.legacy_pattern_role() is LegacyPatternRole.SKIP
-    assert tuple(map(id, hole.cut_history())) == (id(hole), id(cut))
-    assert tuple(map(id, hole.pattern_history())) == (id(hole), id(cut))
-    for index, expected in enumerate((hole, cut)):
+    assert tuple(map(id, receiver_history(hole))) == (
+        id(hole),
+        id(intersect),
+        id(join),
+        id(cut),
+    )
+    for index, expected in ((0, hole), (2, join), (3, cut)):
         pattern = BodyPatternIR(
-            hole, "linear", (2,), (5,), (1, 0, 0), source_step=index
+            hole, "linear", (2,), (5,), (1, 0, 0), operation_refs=(index,)
         )
         assert pattern.feature_source() is expected
-        assert pattern.to_dict()["source_step"] == index
+        assert pattern.to_dict()["operation_refs"] == [index]
+    with pytest.raises(ForgeError):
+        BodyPatternIR(hole, "linear", (2,), (5,), (1, 0, 0), operation_refs=(1,))
 
 
-def test_legacy_pattern_history_uses_declared_role_not_concrete_producer():
-    """Keep legacy indexing separate from exact operation offsets.
+def test_pattern_and_mirror_resolve_unknown_neutral_cut_by_same_reference():
+    """Resolve an original operation without a concrete producer registration.
 
-    Given: Two neutral cut types with different declared legacy roles.
-    When: Inspect pattern history and exact receiver offsets.
-    Then: The default cut stops legacy selection without hiding its exact
-          offset; the participating cut retains both cut indices.
+    Given: An otherwise unknown cut operation on an existing cut result.
+    When: Select both operations through the same receiver collection.
+    Then: Pattern and Mirror resolve the same exact ordered snapshots.
     """
 
     class OtherCut(OperationIR):
@@ -785,23 +785,18 @@ def test_legacy_pattern_history_uses_declared_role_not_concrete_producer():
         def lineage(self):
             return Lineage(self.source, relation=Relation.CUT)
 
-    class LegacyCut(OtherCut):
-        def legacy_pattern_role(self):
-            return LegacyPatternRole.CUT
-
     base = ShapeIR(BoxIR(20, 20, 6))
     tool = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    stop = ShapeIR(OtherCut(cut))
-    assert stop.pattern_history() == ()
-    assert is_pattern_source(stop)
-    assert at_history_offset(stop, 0, eligible=is_pattern_source) is stop
-    assert at_history_offset(stop, 1, eligible=is_pattern_source) is cut
-    participating = ShapeIR(LegacyCut(cut))
-    assert tuple(map(id, participating.pattern_history())) == (
-        id(participating),
-        id(cut),
+    result = ShapeIR(OtherCut(cut))
+    refs = operation_offsets(result, (result, cut), eligible=is_pattern_source)
+    pattern = BodyPatternIR(
+        result, "linear", (2,), (5,), (1, 0, 0), operation_refs=refs
     )
+    mirror = FeatureMirrorIR(result, Plane.YZ, refs)
+    assert refs == (1, 0)
+    assert tuple(map(id, pattern.feature_sources())) == (id(cut), id(result))
+    assert tuple(map(id, mirror.feature_sources())) == (id(cut), id(result))
 
 
 def test_reference_constructors_share_material_restriction_policy():

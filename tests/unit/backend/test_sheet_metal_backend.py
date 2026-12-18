@@ -449,7 +449,7 @@ def test_sheet_cut_pattern_fold_reuses_direct_feature_plan():
             (0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            source_step=0,
+            operation_refs=(0,),
         )
     )
     root = ShapeIR(SheetFoldIR(pattern, ((20, -60), (20, 60)), 90))

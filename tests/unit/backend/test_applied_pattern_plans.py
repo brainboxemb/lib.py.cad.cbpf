@@ -40,9 +40,9 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Faces, Plane
 
 
-def test_named_and_direct_pattern_select_same_exact_native_command():
+def test_named_pattern_binds_the_exact_earlier_command():
     """Given: A named earlier cut and an unrelated later cut.
-    When: Plan the same pattern by name or by the legacy exact source index.
+    When: Plan the pattern using the exact earlier operation reference.
     Then: Bind the same feature-producing command, not the later receiver result.
     """
     base = ShapeIR(BoxIR(60, 40, 8))
@@ -51,15 +51,9 @@ def test_named_and_direct_pattern_select_same_exact_native_command():
     other = ShapeIR(CylinderIR(3, 20), position=(10, 0, 0))
     receiver = ShapeIR(BooleanIR(earlier, other, "cut"))
     direct = ShapeIR(
-        BodyPatternIR(receiver, "linear", (2,), (12,), (1, 0, 0), source_step=1)
+        BodyPatternIR(receiver, "linear", (2,), (12,), (1, 0, 0), operation_refs=(1,))
     )
-    named = ShapeIR(
-        BodyPatternIR(receiver, "linear", (2,), (12,), (1, 0, 0), feature="Bore")
-    )
-
     direct_plan = ShapeTranslator().translate_shape(direct)
-    named_plan = ShapeTranslator().translate_shape(named)
-    assert direct_plan == named_plan
     assert len(direct_plan) == 4
     assert direct_plan[1].pattern_source
     assert direct_plan[1].feature_target is earlier
@@ -72,8 +66,8 @@ def test_named_and_direct_pattern_select_same_exact_native_command():
 
 def test_named_composite_cut_retains_existing_native_combine_plan():
     """Given: An explicitly named cut using a union of primitive tools.
-    When: Plan the named pattern and then try the legacy direct source mode.
-    Then: Preserve the named combine feature and the direct-mode rejection.
+    When: Plan the named cut and an unnamed composed cut using exact offsets.
+    Then: Preserve the named combine and refuse a linear multi-command cut span.
     """
     base = ShapeIR(BoxIR(60, 40, 8))
     first = ShapeIR(CylinderIR(5, 20), position=(-10, 0, 0))
@@ -81,7 +75,7 @@ def test_named_composite_cut_retains_existing_native_combine_plan():
     tool = ShapeIR(BooleanIR(first, second, "join"))
     cut = ShapeIR(BooleanIR(base, tool, "cut"), feature_name="Bore")
     named = ShapeIR(
-        BodyPatternIR(cut, "linear", (2,), (12,), (1, 0, 0), feature="Bore")
+        BodyPatternIR(cut, "linear", (2,), (12,), (1, 0, 0), operation_refs=(0,))
     )
 
     plan = ShapeTranslator().translate_shape(named)
@@ -94,10 +88,11 @@ def test_named_composite_cut_retains_existing_native_combine_plan():
     assert selected.pattern_source
     assert selected.feature_target is cut
 
+    unnamed = ShapeIR(BooleanIR(base, tool, "cut"))
     direct = ShapeIR(
-        BodyPatternIR(cut, "linear", (2,), (12,), (1, 0, 0), source_step=0)
+        BodyPatternIR(unnamed, "linear", (2,), (12,), (1, 0, 0), operation_refs=(0,))
     )
-    with pytest.raises(ForgeError, match="Patterned composite cuts"):
+    with pytest.raises(ForgeError, match="Composed cut patterns require"):
         ShapeTranslator().translate_shape(direct)
 
 
@@ -126,7 +121,7 @@ def test_additive_pattern_binds_one_native_join(kind):
             direction2=(0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            operation_ref=0,
+            operation_refs=(0,),
         )
     )
     plan = ShapeTranslator().translate_shape(patterned)
@@ -160,7 +155,7 @@ def test_modifier_pattern_binds_exact_feature(kind):
             direction2=(0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            source_step=0,
+            operation_refs=(0,),
         )
     )
     applied = ShapeIR(
@@ -176,7 +171,7 @@ def test_modifier_pattern_binds_exact_feature(kind):
             direction2=(0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            operation_ref=0,
+            operation_refs=(0,),
         )
     )
     plan = ShapeTranslator().translate_shape(patterned)
@@ -262,7 +257,7 @@ def test_pattern_omission_command_numbers(
     args = {
         "alignment": (alignment,),
         "reversed": (reverse,),
-        "source_step": 0,
+        "operation_refs": (0,),
         "suppress": indices,
     }
     counts = (quantity,)
@@ -332,7 +327,7 @@ def test_sheet_feature_pattern_rejects_omission_before_execution():
                 direction2=(0, 1, 0),
                 alignment=("start", "start"),
                 reversed=(False, False),
-                source_step=0,
+                operation_refs=(0,),
                 suppress=indices,
             )
         )
@@ -358,12 +353,12 @@ def test_recursive_repeat_plan_binds_prior_command(prior, later):
     tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     previous = ShapeIR(
-        BodyPatternIR(cut, "linear", (2,), (10,), (1, 0, 0), source_step=0)
+        BodyPatternIR(cut, "linear", (2,), (10,), (1, 0, 0), operation_refs=(0,))
         if prior == "pattern"
         else FeatureMirrorIR(cut, Plane.YZ, (0,))
     )
     root = ShapeIR(
-        BodyPatternIR(previous, "linear", (2,), (30,), (0, 1, 0), operation_ref=0)
+        BodyPatternIR(previous, "linear", (2,), (30,), (0, 1, 0), operation_refs=(0,))
         if later == "pattern"
         else FeatureMirrorIR(previous, Plane.XZ, (0,))
     )
@@ -422,7 +417,7 @@ def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     prior = ShapeIR(
         BodyPatternIR(
-            cut, "linear", (count,), (10,), (1, 0, 0), source_step=0, suppress=omit
+            cut, "linear", (count,), (10,), (1, 0, 0), operation_refs=(0,), suppress=omit
         )
     )
     copies = ShapeIR(FeatureMirrorIR(prior, Plane.YZ, (0,)))
@@ -483,7 +478,7 @@ def test_signed_pattern_omission_preserves_authored_wire(
         (0, 1, 0) if grid else None,
         alignment=align,
         reversed=reverse,
-        source_step=0,
+        operation_refs=(0,),
         suppress=indices,
     )
     command = ShapeTranslator().translate_shape(ShapeIR(pattern))[-1].command

@@ -88,7 +88,7 @@ def test_symbolic_ordinary_plan(operation, axis, multiple):
     assert repeat.target == 1 and repeat.result_role == "single"
     if operation == "join":
         applied = ShapeIR(BooleanIR(root.geometry.left, outer, operation))
-        explicit = ShapeIR(replace(tool.geometry, source=applied, operation_ref=0))
+        explicit = ShapeIR(replace(tool.geometry, source=applied, operation_refs=(0,)))
         assert plan == ShapeTranslator().translate_shape(explicit)
 
 
@@ -198,7 +198,7 @@ def test_symbolic_pattern_scope(fault):
     )
     if fault == "selected-cut":
         root = ShapeIR(
-            BodyPatternIR(root, "linear", (2,), (10,), (1, 0, 0), source_step=0)
+            BodyPatternIR(root, "linear", (2,), (10,), (1, 0, 0), operation_refs=(0,))
         )
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(root)

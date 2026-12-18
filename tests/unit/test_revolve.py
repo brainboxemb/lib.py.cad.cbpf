@@ -92,10 +92,10 @@ def test_direct_revolve_pattern_plans_one_applied_feature(join):
     assert plan[2].target == 1
 
 
-def test_legacy_revolve_history_indices_follow_cuts_before_joins():
+def test_revolve_and_cut_patterns_use_exact_receiver_offsets():
     """Given: A direct authored revolve join after an earlier Boolean cut.
     When: Select either exact applied operation for a pattern.
-    Then: Preserve the legacy cuts-first indices, not chronological offsets.
+    Then: Use the same newest-first receiver offsets for cuts and joins.
     """
     base = Box(80, 10, 80)
     cutter = Box(6, 20, 6).move(x=-20)
@@ -108,15 +108,15 @@ def test_legacy_revolve_history_indices_follow_cuts_before_joins():
     assert intent.geometry.is_direct_revolve_join()
     assert not (cut + tool.move(x=1)).to_ir().geometry.is_direct_revolve_join()
     assert not (cut + tool.rename("Tool")).to_ir().geometry.is_direct_revolve_join()
-    history = intent.pattern_history()
+    history = tuple(intent.operations.snapshots(include_creation=False))
     assert len(history) == 2
-    assert history[0] is cut.to_ir()
-    assert history[1] is intent
-    for source, expected, target in ((cutter, 0, cut), (tool, 1, joined)):
+    assert history[0] is intent
+    assert history[1] is cut.to_ir()
+    for source, expected, target in ((cutter, 1, cut), (tool, 0, joined)):
         pattern = joined.linear_pattern(source, count=2, spacing=20).to_ir().geometry
-        assert pattern.source_step == expected
+        assert pattern.operation_refs == (expected,)
         assert pattern.feature_source() is target.to_ir()
-        assert "operation_ref" not in pattern.to_dict()
+        assert pattern.to_dict()["operation_refs"] == [expected]
 
 
 @pytest.mark.parametrize("rotated", [False, True])

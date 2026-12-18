@@ -17,8 +17,8 @@ def test_exact_hole_not_geometrically_equal_new_operand():
     result = applied.rectangular_pattern(hole, count=(2, 2), spacing=(70, 30))
     pattern = result.to_ir().geometry
     assert pattern.feature_source() is applied.to_ir()
-    assert pattern.source_step == 0
-    assert pattern.to_dict()["feature"] is None
+    assert pattern.operation_refs == (0,)
+    assert pattern.to_dict()["operation_refs"] == [0]
     plan = ShapeTranslator().translate_shape(result.to_ir())
     assert plan[1].pattern_source and plan[1].named_feature is None
     assert plan[-1].command.feature_sources == (1,)
@@ -36,7 +36,7 @@ def test_earlier_cut_not_last_operation_and_explicit_cut_result():
     for source in (first, cut):
         result = applied.linear_pattern(source, count=2, spacing=20)
         pattern = result.to_ir().geometry
-        assert pattern.source_step == 1
+        assert pattern.operation_refs == (1,)
         assert pattern.feature_source() is cut.to_ir()
         plan = ShapeTranslator().translate_shape(result.to_ir())
         assert plan[1].pattern_source and not plan[2].pattern_source

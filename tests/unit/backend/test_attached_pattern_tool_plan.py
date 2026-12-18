@@ -61,7 +61,7 @@ def test_attached_pattern_equivalent_plan(kind, count):
     assert tool.geometry.source is seed
     assert not tool.geometry.has_feature_source
     applied = ShapeIR(BooleanIR(root.geometry.left, seed, "join"))
-    equivalent = ShapeIR(replace(tool.geometry, source=applied, operation_ref=0))
+    equivalent = ShapeIR(replace(tool.geometry, source=applied, operation_refs=(0,)))
     assert plan == ShapeTranslator().translate_shape(equivalent)
     assert len(plan) == 3
     assert isinstance(plan[1].command, ExtrudeCommand)

@@ -27,7 +27,7 @@ def test_new_selector_fails_closed_before_native_lowering(kind):
 
     if kind == "linear-cylinder":
         geometry = BodyPatternIR(
-            applied, "linear", (2,), (15,), (1, 0, 0), operation_ref=0
+            applied, "linear", (2,), (15,), (1, 0, 0), operation_refs=(0,)
         )
     else:
         receiver = (
@@ -44,7 +44,7 @@ def test_new_selector_fails_closed_before_native_lowering(kind):
             direction2=(0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            operation_ref=1 if kind == "earlier-cylinder" else 0,
+            operation_refs=(1,) if kind == "earlier-cylinder" else (0,),
         )
     pattern = ShapeIR(geometry)
     with pytest.raises(ForgeError) as caught:
@@ -69,7 +69,7 @@ def test_modifier_source_is_identified_but_not_realized(kind):
         (2,),
         (15,),
         (1, 0, 0),
-        operation_ref=1,
+        operation_refs=(1,),
     )
     assert geometry.feature_source() is applied
     with pytest.raises(ForgeError) as caught:

@@ -21,7 +21,7 @@ def test_operation_labels_and_plan_bind_exact_receiver():
     assert ir.name == "Plate"
     assert ir.operation_name == "cap"
     assert ir.feature_name is None
-    assert ir.cut_history() == ()
+    assert all(node.feature_name is None for node in ir.operations.snapshots())
     assert ir.to_dict()["operation_name"] == "cap"
     assert ir.geometry.source.operation_name == "outer"
     plan = ShapeTranslator().translate(ModelIR((ir,)))

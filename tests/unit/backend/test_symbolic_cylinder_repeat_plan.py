@@ -48,7 +48,7 @@ def _intent(axis=Axis.Z, multiple=False, x=None, count=None):
             direction2=(0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            operation_ref=0,
+            operation_refs=(0,),
         )
     )
     return root, tool, inner, cylinder
@@ -173,9 +173,7 @@ def test_symbolic_cylinder_repeat_limits(fault):
         pattern = replace(pattern, direction=(0, 1, 0), direction2=(1, 0, 0))
     else:
         cut = ShapeIR(BooleanIR(pattern.source, ShapeIR(CylinderIR(2, 8)), "cut"))
-        pattern = replace(
-            pattern, source=cut, operation_ref=None, operation_refs=(1, 0)
-        )
+        pattern = replace(pattern, source=cut, operation_refs=(1, 0))
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(replace(root, geometry=pattern))
     assert caught.value.phase == "backend_translation"

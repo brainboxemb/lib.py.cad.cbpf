@@ -60,7 +60,7 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
             (0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            source_step=0,
+            operation_refs=(0,),
         )
     )
     line = SketchIR(
@@ -654,7 +654,7 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
             (0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            source_step=0,
+            operation_refs=(0,),
         )
     )
     root = ShapeIR(
@@ -736,7 +736,7 @@ def test_adapter_sheet_components_saved_edits(
             (0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            source_step=0,
+            operation_refs=(0,),
         )
     )
     folded = ShapeIR(

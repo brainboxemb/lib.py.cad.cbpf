@@ -65,8 +65,7 @@ def test_ordinary_pattern_tool_exact_plan(operation, count):
         replace(
             tool.geometry,
             source=applied,
-            source_step=0 if operation == "cut" else None,
-            operation_ref=0 if operation == "join" else None,
+            operation_refs=(0,),
         )
     )
     assert plan == ShapeTranslator().translate_shape(equivalent)
@@ -223,7 +222,7 @@ def test_ordinary_pattern_tool_scope(fault):
         root = replace(root, feature_name="Pockets")
     if fault == "selected-cut":
         root = ShapeIR(
-            BodyPatternIR(root, "linear", (2,), (10,), (1, 0, 0), source_step=0)
+            BodyPatternIR(root, "linear", (2,), (10,), (1, 0, 0), operation_refs=(0,))
         )
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(root)
