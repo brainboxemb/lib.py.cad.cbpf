@@ -1183,3 +1183,29 @@ the same planned ancestry, missing-span, overlap and unrelated-span
 decisions with and without a feature label. The generic error message
 now refers to the planned operation history. No geometry path or
 command eligibility is changed. Full verification remains required.
+
+
+### Remove individual offset resolution paths
+
+The unified Pattern/Mirror selector uses operation_offsets and
+resolve_operation_refs, but these still call history_offset or
+at_history_offset separately for each selected operation. The
+individual helpers have no remaining product consumer outside those
+two collection queries. Multiple sources repeat the same receiver
+walk. The new ShapeOperationCollection already owns that traversal.
+
+Put both collection queries on the existing ShapeOperationCollection,
+with one original snapshot sequence per request. Preserve exact
+identity, newest-first offsets excluding the creation snapshot,
+oldest-first selected results, eligibility, empty/duplicate rejection
+and model-definition diagnostics. Remove the four free offset
+functions rather than retaining forwarding aliases. The existing
+receiver_history and material-application functions remain consumers
+of the same collection, not additional histories.
+
+Pattern and Mirror authoring and neutral decoding must call these
+same two owner methods. Migrate the singular and group tests to that
+interface, retaining independent expected offsets, foreign-source
+refusals and type checks. Add an exact walk-count regression for a
+group containing a non-feature intervening transform; do not cache
+new history state or alter public Pattern/Mirror signatures.
