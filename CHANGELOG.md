@@ -62,6 +62,11 @@ and API of the step in which they appear.
 
 ### Internal model and compatibility
 
+- **Changed:** Internal `SketchGeometricConstraintIR` uses `references`
+  for its typed address tuple and the common `operands()` inspection
+  method. Direct positional construction and serialized relationship
+  keys are unchanged. No public constraint API is introduced.
+
 - **Removed:** The internal `PrimitiveIR` alias. Use `PrimitiveGeometryIR`
   from `cbpf.ir.primitives3d.primitive` for the common analytic contract.
   Associated scale points are resolved by the original geometry and

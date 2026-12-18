@@ -100,6 +100,13 @@ but one formatting defect blocked CAD verification. The exact
 spacing correction is applied. Existing placement, pivot and
 SolidCraft capability restrictions remain unchanged. Exact-head
 qualification and downstream catalog verification remain open.
+The prepared sketch relationship correction replaces the separate
+constraint operand field with the common authored-operation view
+and removes duplicate dimension serialization. The internal direct
+constraint keyword is references; the serialized operands key and
+public authoring remain unchanged. Three source cases cover identity
+and order. This descendant is held separately until the active full
+qualification completes.
 No compatibility layer or optional feature coverage.
 The source declaration inventory is complete; method-level
 responsibility review and full R6 acceptance remain open.

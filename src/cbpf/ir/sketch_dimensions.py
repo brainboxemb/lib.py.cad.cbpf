@@ -291,7 +291,10 @@ class SketchGeometricConstraintIR(AuthoredOperationIR):
 
     def to_dict(self) -> dict[str, object]:
         """Retain the ordered authored references."""
-        return {"kind": self.kind, "operands": [ref.to_dict() for ref in self.references]}
+        return {
+            "kind": self.kind,
+            "operands": [ref.to_dict() for ref in self.references],
+        }
 
 
 @dataclass(frozen=True)

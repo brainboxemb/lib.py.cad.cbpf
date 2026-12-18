@@ -505,3 +505,12 @@ compatibility alias and its export are removed. Eleven neutral cases
 check anchored centers, ordered transforms and unsupported sources.
 The exact candidate must pass the full qualification, including saved
 CAD replay. No additional public feature coverage is introduced.
+
+## Sketch relationship operand completion
+
+Geometric constraints implement the existing AuthoredOperationIR
+operand view, derived from one ordered typed reference tuple. The
+separate field called operands is removed; the serialized key stays
+unchanged. Size and angle dimensions share one existing base serializer.
+Three tests preserve original identity and wire order for unary, paired
+and projected references. The prepared descendant awaits qualification.

@@ -1487,7 +1487,7 @@ The relationship collection validates shared seed and owner rules.
 Each driving dimension owns its target eligibility and conflict
 category. Exact curve-member resolution is shared with geometric
 constraints; the reference retains its existing relative address.
-The native adapter retains explicit supported binding and observed
+The SolidCraft adapter retains explicit supported binding and observed
 solver validation. An unknown neutral dimension is not translated.
 Existing geometric relationship types and their solver restrictions
 are unchanged; this does not enable a new public constraint API.
