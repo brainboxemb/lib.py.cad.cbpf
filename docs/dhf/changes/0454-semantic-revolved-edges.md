@@ -1352,3 +1352,9 @@ planner or geometry-specific path is needed.
 Extend the existing mixed operation/profile test for both operand
 orders to witness one translation of the original extrusion and
 unchanged independent cap and plan-index expectations.
+
+The prepared implementation reuses the already resolved boundary and
+operation-name collection. Both existing mixed-selector cases now
+assert one translation of the original section and cap extents 0/15 mm.
+The recursive planner re-entry is removed; no additional implementation
+or compatibility route remains. Full qualification is still required.

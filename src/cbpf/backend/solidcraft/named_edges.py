@@ -187,10 +187,11 @@ def plan_named_member(
 ) -> tuple[tuple[NamedPick, ...], tuple[str, ...]]:
     """Resolve named members and classify operation/profile face operands."""
     if selection.kind == "between":
+        operation_names = source.operation_names()
         operations = tuple(
             name
             for name in selection.names
-            if isinstance(name, str) and name in source.operation_names()
+            if isinstance(name, str) and name in operation_names
         )
         if operations:
             contour, boundary = _material_contour(source, position, translate)
@@ -215,11 +216,7 @@ def plan_named_member(
                         "Expected an exact profile face or receiver operation.",
                         "backend_translation",
                     )
-                picks.extend(
-                    plan_named_edges(
-                        source, Edges.from_profile(name), position, translate
-                    )
-                )
+                picks.extend(boundary.profile(name, selection.sides))
             return tuple(picks), operations
     if selection.kind in ("vertices", "profile", "between", "at_start", "at_end"):
         return plan_named_edges(source, selection, position, translate), ()
