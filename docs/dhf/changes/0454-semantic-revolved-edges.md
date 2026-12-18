@@ -992,3 +992,34 @@ SolidCraft cases, including all five preceding new regressions.
 Lint, formatting, types, test descriptions and API evidence passed.
 The preceding two failed gates are resolved at this exact revision.
 The new sketch relationship correction is not covered by that run.
+
+
+## R6 — adapter receiver history reuse
+
+The shell-relative face source, moved cylinder pattern tool, convex
+Split source, stable Split source and stable Scale source each
+implement their own receiver traversal. These repeat the neutral
+identity and boundary walk already owned by ShapeOperationCollection.
+The stable Split and Scale paths also repeat the same material
+metadata exclusions.
+
+Reuse the existing newest-first snapshots iterator for all five
+queries, including the original creation and boundary snapshot.
+Keep the adapter's operation-specific continuation and producer
+eligibility checks: shell rotation and applied pattern restrictions,
+the exclusive unannotated moved-cylinder chain, the Box-only selected
+Split roles, the bounded complete Split profiles and the stable
+analytic Scale families. Share the stable source selection and
+metadata checks between Split and Scale in the existing translator;
+the allowed transforms remain explicit adapter inputs. Do not
+change command planning, selected result keys, source annotations
+permitted by each policy, or observed topology checks. No new
+neutral operation API or producer registration is necessary.
+
+Verify exact shell identity across a same-receiver join and Move,
+refusal of a shell confined to a tool or independent copy, exact
+moved-cylinder snapshot order, and Scale/Split lowering from the same
+symbolically moved stock with unchanged rejection of source
+annotations. Existing saved-edit and CAD verification is required.
+This is a receiver-walk reuse correction, not proof of broader
+SolidCraft topology or material support.
