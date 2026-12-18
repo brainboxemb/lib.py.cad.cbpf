@@ -89,12 +89,15 @@ fully verified candidate is b95a5e5d, run 50279405402 (2,648 unit,
 SolidCraft cases). It verifies deletion of the filtered pattern history
 and separate selectors. The next candidate 1891dfe8 passed the
 source tests and architecture check but failed formatting, blocking CAD
-and dependent API evidence. The exact formatter correction at e065ab69
-is under full qualification. The prepared descendant removes the
+and dependent API evidence. The exact formatter correction at e065ab69 passed source checks
+but its full CAD run was interrupted by the next branch update. The prepared descendant removes the
 centralized ScalePivot type dispatcher and the PrimitiveIR alias.
 The original operation owns the relative vector; the symmetric
 primitive base shares center selection and Box supplies the material
-corner. Eleven neutral cases are added. Existing placement, pivot and
+corner. Eleven neutral cases are added. Run 50285062826 passed all 2,668
+unit, 508 integration, 539 tooling and eight architecture cases,
+but one formatting defect blocked CAD verification. The exact
+spacing correction is applied. Existing placement, pivot and
 SolidCraft capability restrictions remain unchanged. Exact-head
 qualification and downstream catalog verification remain open.
 No compatibility layer or optional feature coverage.

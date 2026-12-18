@@ -1287,3 +1287,15 @@ remaining ShapeIR uses to PrimitiveGeometryIR and extends the retired
 identifier check. The current architecture diagram shows the shared
 centrally symmetric primitive base. The exact-head qualification of
 these changes remains outstanding.
+
+Run 50283653979 at e065ab69 passed 2,657 unit, 508 source
+integration, 539 tooling and eight architecture cases. Three CAD
+shards passed (712 cases); the remaining shard was cancelled when
+92559c64 was published. This was an avoidable interruption of
+qualification. Run 50285062826 at 92559c64 passed 2,668 unit,
+508 source integration, 539 tooling and eight architecture cases,
+with lint and types passing. One blank line removed with the
+PrimitiveIR alias failed formatting, blocking CAD and dependent
+API evidence. Restore the exact formatter spacing without changing
+behavior. Do not advance the branch while the corrected full run
+is active; prepare any further source work separately.

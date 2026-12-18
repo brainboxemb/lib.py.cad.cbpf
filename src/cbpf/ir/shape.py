@@ -119,6 +119,7 @@ __all__ = [
     "body_label",
 ]
 
+
 @dataclass(frozen=True)
 class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
