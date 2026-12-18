@@ -899,3 +899,33 @@ The descriptions are corrected in all four new tests, including
 the prepared reference and naming cases. No assertions, verification
 criteria or qualification gates are weakened. The combined descendant
 now requires a complete exact-head run.
+
+
+## R6 — restricted result metadata
+
+At candidate 4d63c330, ShapeIR.__post_init__ repeats the same
+metadata field exclusions for partition and scaled results. Its
+scaled branch additionally enumerates ScaleIR, BodyMoveIR and
+BodyRotateIR, despite the existing restricted material history and
+exact Lineage.receiver contract used by all three.
+
+Keep one owner-level restricted metadata validation on ShapeIR.
+Complete and retained partitions admit no result name; scaled
+results must preserve the immediate authored receiver's name.
+Both reject feature and operation names, material, appearance,
+initial suppression and nonzero local position. Retain the
+existing diagnostics and validate before normalizing the name or
+position. Select the rule through RestrictedMaterial and the
+original operation lineage; do not introduce a second metadata
+object, duplicate receiver state or a new operation family list.
+An operation declaring a scaled result without a receiver is
+inconsistent with that material contract and must be refused.
+Joint result metadata and all other ordinary result behavior
+remain unchanged.
+
+Verify named Scale, Move, Rotate and selected Split roles through
+direct neutral construction. Reject each prohibited field with
+the correct diagnostic and confirm an otherwise unknown
+same-receiver transformation declaring the existing MOVE
+relationship receives the same restriction. Preserve the existing
+frontend and adapter boundaries and serialized intent.
