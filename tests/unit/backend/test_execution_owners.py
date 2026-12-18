@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from cbpf.backend.core.stub_connector import StubConnector
 from cbpf.backend.solidcraft.commands.box import BoxCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.executors.assembly import AssemblyExecutor
@@ -15,7 +16,6 @@ from cbpf.backend.solidcraft.executors.sketch import SketchExecutor
 from cbpf.backend.solidcraft.executors.solid import SolidExecutor
 from cbpf.backend.solidcraft.executors.topology import TopologyExecutor
 from cbpf.backend.solidcraft.session import SolidCraftSession
-from cbpf.backend.solidcraft.stub_connector import StubConnector
 from cbpf.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from cbpf.backend.solidcraft.translators.plan import PlannedCommand
 from cbpf.ir import BoxIR, ModelIR, ShapeIR

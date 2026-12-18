@@ -3,8 +3,8 @@
 import pytest
 
 from cbpf import Axis, Box, Cylinder, Faces, ForgeError, Hole, Parameter
+from cbpf.backend.core.references import ObservedFace, select_planar_face
 from cbpf.backend.mitcad.plan import Plan
-from cbpf.backend.references import ObservedFace, select_planar_face
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.translators import ShapeTranslator

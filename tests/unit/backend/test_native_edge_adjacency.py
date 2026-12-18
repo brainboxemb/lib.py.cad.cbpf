@@ -97,10 +97,8 @@ def test_provenance_consumers_validate_every_observed_edge(operation, extra, mes
     When: Bind operation or paired face provenance.
     Then: Reject invalid observations even after a match and ignore valid seams.
     """
-    faces = [
-        {"name": name, "exact": True}
-        for name in ("a", "b", "c", "a|b", "b|c", "selected")
-    ]
+    names = ("a", "b", "c", "a|b", "b|c", "selected")
+    faces = [{"name": name, "exact": True} for name in names]
     edges = [{"index": 4, "name": "a|selected"}, extra]
 
     def select():

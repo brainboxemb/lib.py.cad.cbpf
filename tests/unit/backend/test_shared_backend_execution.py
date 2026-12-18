@@ -2,8 +2,12 @@
 
 import pytest
 
-from cbpf.backend.core.execution import ResultRef, result_keys_overlap, result_producer
-from cbpf.backend.execution import BodyExecution
+from cbpf.backend.core.execution import (
+    BodyExecution,
+    ResultRef,
+    result_keys_overlap,
+    result_producer,
+)
 from cbpf.shared.diagnostics import ForgeError
 
 

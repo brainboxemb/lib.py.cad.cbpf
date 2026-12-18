@@ -3,7 +3,7 @@
 import pytest
 
 from cbpf import Box, Faces, ForgeError, Hole, Plane, Rectangle2D, Sketch
-from cbpf.backend.references import ObservedFace, select_planar_face
+from cbpf.backend.core.references import ObservedFace, select_planar_face
 
 
 def test_planar_policy_has_no_native_handle_assumptions():

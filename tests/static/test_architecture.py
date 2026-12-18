@@ -253,7 +253,6 @@ def test_layer_dependencies() -> None:
             "typing",
             "cbpf.shared.diagnostics",
         },
-        "backend/mcp_session.py": {"cbpf.backend.core.mcp_session"},
         "backend/core/mcp_session.py": {
             "json",
             "typing",
@@ -1643,14 +1642,12 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
             "cbpf.ir.primitives3d",
         },
-        "backend/execution.py": {"cbpf.backend.core.execution"},
         "backend/core/execution.py": {
             "dataclasses",
             "collections.abc",
             "typing",
             "cbpf.shared.diagnostics",
         },
-        "backend/references.py": {"cbpf.backend.core.references"},
         "backend/core/references.py": {
             "cbpf.shared.geometry.faces",
             "cbpf.ir.extrude",
@@ -1683,7 +1680,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.embedded_connector",
             "cbpf.backend.solidcraft.backend",
             "cbpf.backend.solidcraft.connector",
-            "cbpf.backend.solidcraft.stub_connector",
+            "cbpf.backend.core.stub_connector",
         },
         "backend/solidcraft/embedded_connector.py": {
             "json",
@@ -1704,8 +1701,6 @@ def test_layer_dependencies() -> None:
             "pathlib",
             "cbpf.backend.core.transport",
         },
-        "backend/solidcraft/stub_connector.py": {"cbpf.backend.core.stub_connector"},
-        "backend/stub_connector.py": {"cbpf.backend.core.stub_connector"},
         "backend/core/stub_connector.py": {
             "json",
             "copy",
@@ -2488,6 +2483,36 @@ def test_retired_pattern_selection_paths_are_absent() -> None:
                 path.read_text(encoding="utf-8").splitlines(), start=1
             ):
                 if match := retired.search(content):
+                    remaining.append((str(path), line, match.group()))
+    assert not remaining, remaining
+
+
+def test_retired_backend_forwarding_modules_are_absent() -> None:
+    """Given: The original backend core execution and transport owners.
+    When: Inspect the retired module paths and current source imports.
+    Then: No forwarding module or import of a retired path remains.
+    """
+    retired = (
+        "backend/execution.py",
+        "backend/references.py",
+        "backend/mcp_session.py",
+        "backend/stub_connector.py",
+        "backend/solidcraft/stub_connector.py",
+    )
+    assert all(not (SOURCE / path).exists() for path in retired)
+    imports = re.compile(
+        r"\bcbpf\.backend\.(?:execution|references|mcp_session|"
+        r"stub_connector|solidcraft\.stub_connector)\b"
+    )
+    remaining = []
+    for root in (SOURCE, SOURCE.parents[1] / "tests"):
+        for path in sorted(root.rglob("*.py")):
+            if path == Path(__file__).resolve():
+                continue
+            for line, content in enumerate(
+                path.read_text(encoding="utf-8").splitlines(), start=1
+            ):
+                if match := imports.search(content):
                     remaining.append((str(path), line, match.group()))
     assert not remaining, remaining
 
