@@ -56,15 +56,6 @@ class MaterialUse(Enum):
     SCALE = "scale"
 
 
-class LegacyPatternRole(Enum):
-    """Existing legacy pattern-index participation on the receiver history."""
-
-    STOP = "stop"
-    SKIP = "skip"
-    CUT = "cut"
-    JOIN = "join"
-
-
 class RestrictedMaterial(Enum):
     """Current bounded continuation of an already authored material result."""
 
@@ -223,10 +214,6 @@ class OperationIR(AuthoredOperationIR):
         return lineage is not None and (
             lineage.is_material_application() or lineage.is_applied_repeat()
         )
-
-    def legacy_pattern_role(self) -> LegacyPatternRole:
-        """Declare participation in the bounded legacy pattern index groups."""
-        return LegacyPatternRole.STOP
 
     def allows_join_operand_reference(self) -> bool:
         """Declare eligibility as an independent authored join operand."""
@@ -566,23 +553,6 @@ def can_suppress(node: ShapeIR) -> bool:
     """Only material cut operations are eligible for suppression."""
     lineage = lineage_of(node)
     return lineage is not None and lineage.relation is Relation.CUT
-
-
-def legacy_pattern_history(
-    receiver: ShapeIR,
-) -> tuple[tuple[ShapeIR, ...], tuple[ShapeIR, ...]]:
-    """Retain the contiguous legacy cut and direct-revolve index groups."""
-    cuts: list[ShapeIR] = []
-    joins: list[ShapeIR] = []
-    for node in receiver_history(receiver):
-        role = node.producer.legacy_pattern_role()
-        if role is LegacyPatternRole.STOP:
-            break
-        if role is LegacyPatternRole.CUT:
-            cuts.append(node)
-        elif role is LegacyPatternRole.JOIN:
-            joins.append(node)
-    return tuple(cuts), tuple(joins)
 
 
 def _invalid(message: str) -> ForgeError:

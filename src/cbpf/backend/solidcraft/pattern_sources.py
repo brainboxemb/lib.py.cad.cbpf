@@ -35,8 +35,31 @@ def is_empty_applied_repeat(node: ShapeIR) -> bool:
     return False
 
 
+def is_cut_or_revolve_pattern(pattern: BodyPatternIR) -> bool:
+    """Recognize the existing singular cut or direct revolve replay scope.
+
+    This checks adapter capability, not a separate source index.
+    Intervening rigid transforms and other feature families are outside
+    the existing singular cut/revolve replay coverage.
+    """
+    sources = pattern.feature_sources()
+    if len(sources) != 1:
+        return False
+    selected = sources[0]
+    for node in receiver_history(pattern.source):
+        geometry = node.geometry
+        if node is selected:
+            return isinstance(geometry, HoleIR) or (
+                isinstance(geometry, BooleanIR)
+                and (geometry.operation == "cut" or geometry.is_direct_revolve_join())
+            )
+        if not isinstance(geometry, (BooleanIR, HoleIR)):
+            return False
+    return False
+
+
 def is_immediate_feature_pattern(pattern: BodyPatternIR) -> bool:
-    """Recognize the supported exact immediate operation-reference subset."""
+    """Recognize the supported exact immediate applied-operation subset."""
     return pattern.feature_source() is pattern.source and (
         isinstance(pattern.source.geometry, EdgeModifierIR)
         or is_immediate_additive_pattern(pattern)
@@ -79,7 +102,7 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
 def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[ShapeIR, ...] | None:
     """Recognize only an immediate singular repeat of a relative cylinder move."""
     if (
-        pattern.operation_ref is None
+        len(pattern.operation_refs or ()) != 1
         or pattern.feature_source() is not pattern.source
         or pattern.kind != "rectangular"
         or pattern.direction != (1, 0, 0)
@@ -121,7 +144,7 @@ def moved_cylinder_chain(node: ShapeIR) -> tuple[ShapeIR, ...] | None:
 def is_drafted_join_pattern(pattern: BodyPatternIR) -> bool:
     """Admit one immediate linear join of a supported detached Draft tool."""
     return (
-        pattern.operation_ref is not None
+        len(pattern.operation_refs or ()) == 1
         and pattern.feature_source() is pattern.source
         and _drafted_linear_row(pattern)
         and _drafted_application(pattern.source, "join")

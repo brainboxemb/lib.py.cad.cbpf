@@ -78,13 +78,17 @@ def plan_boolean(
             translate,
             pattern_tool_chain,
         )
-    if geometry.operation == "cut" and context.is_direct_pattern_source(shape):
+    if (
+        geometry.operation == "cut"
+        and shape.feature_name is None
+        and context.is_pattern_source(shape)
+    ):
         tool = geometry.right
         while isinstance(tool.geometry, BodyMoveIR):
             tool = tool.geometry.source
         if isinstance(tool.geometry, BooleanIR):
             leaves = _composed_cut_leaves(geometry.right, position, context)
-            if leaves is None or len(leaves) < 2 or shape.feature_name is not None:
+            if leaves is None or len(leaves) < 2:
                 raise planning_error(
                     "Patterned composite cuts require an unnamed union of "
                     "placed cylinder or cone tools."

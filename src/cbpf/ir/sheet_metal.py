@@ -408,7 +408,7 @@ def valid_sheet_history(root: ShapeIR) -> bool:
             if (
                 geometry.kind != "rectangular"
                 or not geometry.has_feature_source
-                or geometry.operation_refs is not None
+                or len(geometry.operation_refs or ()) != 1
                 or geometry.suppress
                 or geometry.feature_source() is not geometry.source
                 or not isinstance(geometry.source.geometry, BooleanIR)

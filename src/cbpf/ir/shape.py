@@ -30,7 +30,6 @@ from cbpf.ir.dimensions import (
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import (
     Continuity,
-    LegacyPatternRole,
     Lineage,
     MaterialUse,
     OperandCollection,
@@ -40,11 +39,9 @@ from cbpf.ir.operations.history import (
     RestrictedMaterial,
     ShapeOperationCollection,
     SourceContinuity,
-    at_history_offset,
     can_name,
     can_suppress,
     is_pattern_source,
-    legacy_pattern_history,
     resolve_operation_refs,
     restricted_material,
     restricted_origin,
@@ -252,16 +249,6 @@ class ShapeIR:
                 "model_definition",
             )
         return names.index(second) - 1
-
-    def cut_history(self) -> tuple[ShapeIR, ...]:
-        """Return exact legacy applied cuts, newest first, on the receiver."""
-        cuts, _ = legacy_pattern_history(self)
-        return cuts
-
-    def pattern_history(self) -> tuple[ShapeIR, ...]:
-        """Retain existing cut indices; append direct native revolve joins."""
-        cuts, joins = legacy_pattern_history(self)
-        return (*cuts, *joins)
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
@@ -547,14 +534,6 @@ class BooleanIR(AuthoredOriginIR):
     def allows_feature_name(self) -> bool:
         """Permit existing named cuts and direct revolve joins."""
         return super().allows_feature_name() or self.is_direct_revolve_join()
-
-    def legacy_pattern_role(self) -> LegacyPatternRole:
-        """Retain the original Boolean cut, direct revolve join and skip rules."""
-        if self.operation == "cut":
-            return LegacyPatternRole.CUT
-        if self.is_direct_revolve_join():
-            return LegacyPatternRole.JOIN
-        return LegacyPatternRole.SKIP
 
     def provides_named_feature_faces(self) -> bool:
         """Recognize the qualified face-attached sketch cut."""
@@ -1267,10 +1246,7 @@ class BodyPatternIR(SourceOperationIR):
     angle: ScalarValue = field(default=360, metadata={"unit_role": "deg"})
     alignment: tuple[str, ...] = ("start",)
     reversed: tuple[bool, ...] = (False,)
-    feature: str | None = None
     path: SketchIR | None = None
-    source_step: int | None = None
-    operation_ref: int | None = None
     operation_refs: tuple[int, ...] | None = None
     suppress: tuple[int | tuple[int, int], ...] = ()
     extent: ScalarValue | None = None
@@ -1309,15 +1285,7 @@ class BodyPatternIR(SourceOperationIR):
     @property
     def has_feature_source(self) -> bool:
         """Distinguish a feature selector from a whole-body pattern."""
-        return any(
-            value is not None
-            for value in (
-                self.feature,
-                self.source_step,
-                self.operation_ref,
-                self.operation_refs,
-            )
-        )
+        return self.operation_refs is not None
 
     def lineage(self) -> Lineage:
         """Distinguish a feature repetition from a whole-body repetition."""
@@ -1442,58 +1410,21 @@ class BodyPatternIR(SourceOperationIR):
             )
 
     def feature_sources(self) -> tuple[ShapeIR, ...]:
-        """Resolve exact applied operations in timeline order."""
-        refs = self.operation_refs
-        if refs is None:
-            return (self.feature_source(),) if self.has_feature_source else ()
-        if (
-            any(
-                v is not None
-                for v in (self.feature, self.source_step, self.operation_ref)
-            )
-            or not isinstance(refs, tuple)
-            or len(refs) < 2
-        ):
-            raise ForgeError(
-                "INVALID_FEATURE",
-                "Expected distinct applied operation selectors.",
-                "model_definition",
-            )
-        return resolve_operation_refs(self.source, refs, eligible=is_pattern_source)
+        """Resolve the selected operations using the same offsets as FeatureMirrorIR."""
+        if self.operation_refs is None:
+            return ()
+        return resolve_operation_refs(
+            self.source, self.operation_refs, eligible=is_pattern_source
+        )
 
     def feature_source(self) -> ShapeIR:
-        """Resolve one exact operation from a legacy selector or spine offset."""
-        if self.operation_refs is not None:
+        """Return the sole selected operation when a command requires one."""
+        sources = self.feature_sources()
+        if len(sources) != 1:
             raise ForgeError(
                 "INVALID_FEATURE", "Expected one applied source.", "model_definition"
             )
-        if self.operation_ref is not None:
-            if self.feature is not None or self.source_step is not None:
-                raise ForgeError(
-                    "INVALID_FEATURE",
-                    "Expected one applied operation selector.",
-                    "model_definition",
-                )
-            return at_history_offset(
-                self.source, self.operation_ref, eligible=is_pattern_source
-            )
-        cuts = self.source.pattern_history()
-        if self.source_step is not None:
-            if (
-                self.feature is None
-                and type(self.source_step) is int
-                and 0 <= self.source_step < len(cuts)
-            ):
-                return cuts[self.source_step]
-        elif self.feature is not None:
-            matches = [cut for cut in cuts if cut.feature_name == self.feature]
-            if len(matches) == 1:
-                return matches[0]
-        raise ForgeError(
-            "INVALID_FEATURE",
-            "Expected one applied cut or native revolve join.",
-            "model_definition",
-        )
+        return sources[0]
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored pattern quantities, never native IDs."""
@@ -1508,12 +1439,7 @@ class BodyPatternIR(SourceOperationIR):
             "angle": dimension_dict(self.angle),
             "alignment": list(self.alignment),
             "reversed": list(self.reversed),
-            "feature": self.feature,
         }
-        if self.source_step is not None:
-            result["source_step"] = self.source_step
-        if self.operation_ref is not None:
-            result["operation_ref"] = self.operation_ref
         if self.operation_refs is not None:
             result["operation_refs"] = list(self.operation_refs)
         if self.suppress:

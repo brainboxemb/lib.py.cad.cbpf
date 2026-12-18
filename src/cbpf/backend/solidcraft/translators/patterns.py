@@ -12,6 +12,7 @@ from cbpf.backend.solidcraft.pattern_alignment import (
     native_grid_skips,
 )
 from cbpf.backend.solidcraft.pattern_sources import (
+    is_cut_or_revolve_pattern,
     is_drafted_join_pattern,
     is_eligible_additive_group,
     is_eligible_additive_source,
@@ -37,10 +38,16 @@ def plan_pattern(
     context: PlanContext,
 ) -> int:
     """Emit one native pattern with its exact qualified feature-source span."""
-    if geometry.operation_ref is not None:
-        _validate_operation_pattern(geometry)
-    if geometry.operation_refs is not None:
-        selected_sources = geometry.feature_sources()
+    selected_sources = geometry.feature_sources()
+    singular = len(selected_sources) == 1
+    cut_or_revolve = singular and is_cut_or_revolve_pattern(geometry)
+    if singular and not cut_or_revolve:
+        if not (
+            is_applied_repeat(selected_sources[0])
+            or is_immediate_feature_pattern(geometry)
+        ):
+            raise _unqualified_pattern()
+    elif len(selected_sources) > 1:
         for selected in selected_sources:
             applied = selected.geometry
             if (
@@ -65,10 +72,10 @@ def plan_pattern(
         _, feature_indices = resolve_feature_spans(
             context,
             source,
-            geometry.feature_sources(),
-            named=geometry.feature is not None,
+            selected_sources,
+            named=any(node.feature_name is not None for node in selected_sources),
         )
-        if geometry.operation_ref is not None:
+        if singular and not cut_or_revolve:
             if len(feature_indices) != 1:
                 raise _unqualified_pattern()
             seed = context.step(feature_indices[0])
@@ -89,7 +96,7 @@ def plan_pattern(
                 context, feature_indices, consuming_index=consuming_index
             ):
                 raise _unqualified_pattern()
-        if geometry.operation_refs is not None:
+        if len(selected_sources) > 1:
             if not has_applied_feature_targets(context, feature_indices):
                 raise _unqualified_pattern()
         elif len(feature_indices) > 1 and geometry.kind != "rectangular":
@@ -223,12 +230,3 @@ def _unqualified_pattern() -> ForgeError:
         "Native lowering for this applied pattern source is not qualified.",
         "backend_translation",
     )
-
-
-def _validate_operation_pattern(pattern: BodyPatternIR) -> None:
-    """Require a prior applied repeat or the existing immediate source subset."""
-    if not (
-        is_applied_repeat(pattern.feature_source())
-        or is_immediate_feature_pattern(pattern)
-    ):
-        raise _unqualified_pattern()

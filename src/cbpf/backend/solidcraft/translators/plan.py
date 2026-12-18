@@ -276,7 +276,7 @@ class PlanContext(Protocol):
         """Whether the exact operand must remain independently realizable."""
         ...
 
-    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
+    def is_pattern_source(self, node: ShapeIR) -> bool:
         """Whether an authored applied operation demands an exact native span."""
         ...
 

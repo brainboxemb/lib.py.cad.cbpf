@@ -1047,7 +1047,6 @@ class _CopyPlan:
     names: set[str] = field(default_factory=set)
     named_features: set[str] = field(default_factory=set)
     pattern_sources: set[int] = field(default_factory=set)
-    direct_pattern_sources: set[int] = field(default_factory=set)
     symbolic_cylinder_joins: dict[int, tuple[ShapeIR, ...]] = field(
         default_factory=dict
     )
@@ -1071,8 +1070,6 @@ class _CopyPlan:
             for source in geometry.feature_sources():
                 selected = id(source)
                 self.pattern_sources.add(selected)
-                if isinstance(geometry, FeatureMirrorIR) or geometry.feature is None:
-                    self.direct_pattern_sources.add(selected)
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         # Relative placement has its own support scheduling; do not treat its
@@ -1131,8 +1128,8 @@ class _PlanContext:
     def is_copy_dependency(self, node: ShapeIR) -> bool:
         return id(node) in self.copies.dependencies
 
-    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
-        return id(node) in self.copies.direct_pattern_sources
+    def is_pattern_source(self, node: ShapeIR) -> bool:
+        return id(node) in self.copies.pattern_sources
 
     def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
         self.copies.applied_results[id(node)] = indices
