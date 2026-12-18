@@ -270,6 +270,63 @@ CAD wall time against the baseline. Do not claim a complete review
 or improved runtime from a few refactors. Existing acceptance
 gates and historical snapshots remain unchanged.
 
+### Consumer model separation and shared test responsibility
+
+The maintainer directed test cleanup first and agreed that the
+complete Star Knob is a catalog acceptance model, not a permanent
+library regression. The current library test copies its source,
+builds coordinate-picked controls for both finishes, rebuilds Luxury
+at each size and repeats full-model saved edits. The complete model
+also tests a known interrupted upper grip limitation unrelated to
+the lower surviving circle contract. Its two cases took 158.43 s
+of summed case time in the verified baseline.
+
+The functional obligation remains unchanged. Keep the existing
+stepped annulus cases for each semantic selector, rigid history,
+applied hole pattern and saved geometry. Add one simple case using
+a direct cylindrical cut, its circular pattern, and a patterned
+rim modifier before selecting the original lower rings. This
+exercises the material and modifier repeat history without copying
+the knob or its crown. Check independent volume (three blind
+cylindrical cuts and their rim chamfers), bounds, both surviving
+lower ring identities and saved dimensional edits. In the existing
+annulus cases also measure the outer bevel ring directly, not just
+the total volume and unchanged inner ring.
+
+The dedicated Hole-family replay and pattern tests already check
+flat/pointed transitions, conical volume, target identity, and
+restoration. The modifier pattern suite independently checks
+grouped and separate fillet/chamfer repetition. Do not repeat
+those full matrices here. Replace the product-specific VER and
+TEST relationship with the existing named-ring VER and its
+generic composition case; preserve old evidence in the recorded
+verified revision, not in another executable library copy.
+
+Catalog DEV already owns Standard analytical geometry and saved
+edit checks, and independent Luxury nominal geometry checks.
+Luxury saved edit acceptance remains open there; its existing
+upper grip failure must not be interpreted as a successful edit.
+Do not claim catalog migration to the S185 selectors until the
+accepted dependency is available and the actual model is updated
+and verified in that repository. No catalog source is changed by
+this library-only correction.
+
+### Correction of the test evidence migration
+
+Run 50332475478 passed 2,694 unit, 508 source integration, 539
+tooling and nine architecture tests, lint, formatting and types.
+CAD qualification failed because the evidence writer's two Draft
+callers still passed a single BodyMeasurement. The initial search
+had returned an incomplete caller inventory. Read all 64 public
+CAD test files, 43 adapter files, 48 legacy CAD files and the
+11 extended/retired files at 0e34758a; only the two Draft calls
+still need the sequence argument. Correct them without a
+compatibility wrapper or altered assertions. The same run printed
+two edge-group failures from another worker; the root diagnostic
+must be examined separately and rechecked, not dismissed or fixed
+by changing expected geometry. API evidence is incomplete because
+qualification failed. The new exact head must pass.
+
 ## 6. Verification and acceptance
 
 The functional verification compares authored semantic selection

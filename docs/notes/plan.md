@@ -85,7 +85,9 @@ separates the architecture decision, known impact, remaining review
 and acceptance from the preserved chronological development record.
 The [S185 source ownership inventory](planning/s185-source-ownership-inventory.md)
 records the source baseline and method-level evidence. Complete the test design and efficiency review in Change 0454
-before additional product corrections, then reconcile the remaining
+before additional product corrections. Separate catalog product
+acceptance from library contract tests, starting with Star Knob.
+Then reconcile the remaining
 architecture impact analysis;
 the declaration inventory is not proof of method-level closure.
 
