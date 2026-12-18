@@ -84,8 +84,9 @@ The [current Change 0454](../dhf/changes/0454-semantic-revolved-edges.md)
 separates the architecture decision, known impact, remaining review
 and acceptance from the preserved chronological development record.
 The [S185 source ownership inventory](planning/s185-source-ownership-inventory.md)
-records the source baseline and method-level evidence. Complete the
-remaining impact analysis before additional product corrections;
+records the source baseline and method-level evidence. Complete the test design and efficiency review in Change 0454
+before additional product corrections, then reconcile the remaining
+architecture impact analysis;
 the declaration inventory is not proof of method-level closure.
 
 The latest fully verified software is `c82c0464`, Draft run

@@ -223,6 +223,53 @@ speculative abstractions or defer known design defects silently.
 The remaining implementation scope and its exit conditions must be
 explicit before Ready.
 
+### Test design and efficiency review — maintainer priority
+
+Before more product changes, review the entire active test suite.
+Incremental regression tests must be reconciled with the current
+object model just as production code is. Test count is not an
+acceptance target: a parameterized contract may exercise several
+operation types while preserving separate failure identities.
+
+The verified baseline (run 50328604425) contains 4,720 passing
+cases, not 4,720 separate test functions. Its qualification took
+503.4 seconds, of which the CAD phase used 422.4 seconds (84%).
+The 2,692 unit cases took 12.5 seconds, source integration 3.7,
+tooling 37.6 and architecture checks 1.7. Four CAD workers
+reported 1,061 CLI launches. Case durations include fixture time.
+The slowest case was Luxury Star Knob (147.58 seconds).
+The source tree contains 389 product test modules (including
+legacy, retired and extended) and 93 tooling test modules.
+These inventory counts do not establish redundancy.
+
+Review common contracts by behavior rather than by historical
+feature or step: Shape/Sketch/Occurrence quantities, operations
+and source identity, material roles, placement, and adapter
+binding. Inspect current source assertions and verification IDs,
+then choose the cheapest adequate layer. Preserve separate
+evidence for distinct geometry, ownership, errors, persistence
+and public-chain collaboration. A Cartesian parameter matrix is
+justified only where both dimensions can change the outcome.
+Do not reduce the count by hiding separate cases in a loop or
+by moving primary coverage to Extended.
+
+Initial reviewed changes (test-only):
+
+| Existing test responsibility | Intended correction | Preserved evidence |
+| --- | --- | --- |
+| Public Scale and Split examples repeat the same model/execution/measurement JSON writer eight times. The existing conftest writer accepts only one body. | Change that writer to accept the measured body sequence and migrate its existing callers and all eight examples; no second writer or compatibility wrapper. | Existing test IDs, model/command/geometry assertions, measured body order, artifact names and session traces. |
+| Retained-side Move test repeats identical complete-partition refusal for each sign and selection variant. | Separate the refusal from the eight positive cases; exercise it once for literal and once for symbolic offsets. | All eight exact retained-side identities and both direct/convenience refusal contracts. |
+| Standard Star Knob builds an identical literal reference before and after the drill-tip round trip. | Reuse that already measured independent reference at the final identical input state; still perform the actual saved edit, volume restoration and reopen. | All saved states, cone-volume check, ring identities and separate Luxury control and literal rebuilds. |
+
+The remaining review must map test responsibilities and actual
+independent assertions to their verification obligations, identify
+duplicates and expensive setup/replay, and record old-to-new
+identities before deleting or consolidating tests. Compare source
+size, case collection, verification relationships and comparable
+CAD wall time against the baseline. Do not claim a complete review
+or improved runtime from a few refactors. Existing acceptance
+gates and historical snapshots remain unchanged.
+
 ## 6. Verification and acceptance
 
 The functional verification compares authored semantic selection
