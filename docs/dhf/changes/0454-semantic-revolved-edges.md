@@ -12,7 +12,7 @@ Updated 18 December 2026.
 **References:** #968, #972, #947, #948, #1127, [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128).
 Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
 PR comparison base: `ca889fd3`. Latest fully verified software and tests:
-`47a49338`, SolidCraft 0.61.0. Test review remains active.
+`5bf3e93c`, SolidCraft 0.61.0. Test review remains active.
 
 ## 1. Context and objective
 
@@ -246,10 +246,10 @@ include retired/extended files and are not counts of redundant tests.
 | Semantic revolved edges | Replace the two full Star Knob cases with an analytic stepped annulus and a generic cut/repeat case. | Six named-ring cases passed; lower-ring identity, volume and saved edits retained. Dedicated Hole/Pattern tests cover their own contracts. Catalog migration is still open. |
 | Occurrence replay | Measure all ten edits in each of 30 initial cases; reopen at four independent persistence checkpoints rather than after every edit. | Passed; 180 save/reopen rounds removed. |
 | Adapter isolation | Remove MitCAD imports and refusals from seven SolidCraft-related unit modules. Preserve the four explicitly linked legacy refusal checks in the MitCAD planner owner. | Passed at 47a49338. Reviewed all 43 SolidCraft integration modules, none mentions MitCAD. |
-| Core material-result ledger | Keep direct BodyExecution checks under the existing shared execution owner, not inside the pattern and fixed-participant feature test files. Merge the two identical scalar stale-result setups into one test with both scalar and final-root refusal checks. | Implemented; seven lifetime TEST IDs, ten fixed-selection cases and both transfer/recreation variants retained. Qualification pending. |
-| Core execution and transport | The complete 55-module unit import review found three core-only modules and one core transport test importing the SolidCraft re-export. Merge the separate atomic-commit module into the shared execution tests, parameterizing the two colliding-body cases while keeping the staged-feature conflict distinct. Move the three remaining core files to `unit/backend/core` and import StubConnector from its actual owner. | Planned: no change to atomic assertions or case count. Adjust the connector fixture path and preserve the assembly and material lifetime TEST identities. No production API change. |
-| Adapter import boundaries | Extend the existing source architecture test owner to check concrete adapter imports in backend test modules. | Implemented: a backend module may use shared core and one adapter, never both. Explicit adapter directories cannot import the other adapter; an explicit core directory cannot import concrete adapters. No new framework or separate CI stage. |
-| Attached pattern replay | Eliminate no-change count edits in the four adapter geometry cases. Restore each dimension once; retain every distinct state, measurement and saved reopen. | Implemented: 14 redundant parameter calls and persistence cycles removed; no change to the public follow-up port witness or VER IDs. |
+| Core material-result ledger | Keep direct BodyExecution checks under the existing shared execution owner, not inside the pattern and fixed-participant feature test files. Merge the two identical scalar stale-result setups into one test with both scalar and final-root refusal checks. | Passed at 5bf3e93c; seven lifetime TEST IDs, ten fixed-selection cases and both transfer/recreation variants retained. |
+| Core execution and transport | The complete 55-module unit import review found three core-only modules and one core transport test importing the SolidCraft re-export. Merge the separate atomic-commit module into the shared execution tests, parameterizing the two colliding-body cases while keeping the staged-feature conflict distinct. Move the three remaining core files to `unit/backend/core` and import StubConnector from its actual owner. | Implemented, pending qualification: no change to case count. Adjust the connector fixture path and preserve the assembly and material lifetime TEST identities. No production API change. |
+| Adapter import boundaries | Extend the existing source architecture test owner to check concrete adapter imports in backend test modules. | Passed at 5bf3e93c: a backend module may use shared core and one adapter, never both. Explicit adapter directories cannot import the other adapter; an explicit core directory cannot import concrete adapters. No new framework or separate CI stage. |
+| Attached pattern replay | Eliminate no-change count edits in the four adapter geometry cases. Restore each dimension once; retain every distinct state, measurement and saved reopen. | Passed at 5bf3e93c: 14 redundant parameter calls and persistence cycles removed; no change to the public follow-up port witness or VER IDs. |
 
 Remaining review: inspect common placement and pattern quantity
 contracts, source and CAD replay matrices, and legacy product-like
@@ -279,32 +279,28 @@ coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
 The latest complete Draft verification is
-[run 50350264982](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50350264982),
-revision `47a49338`. All 4,721 cases, lint, formatting, types,
-composition and API evidence passed, including adapter isolation.
-The previous two complete runs also passed.
+[run 50351986561](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50351986561),
+revision `5bf3e93c`. All 4,720 cases, lint, formatting, types,
+composition and API evidence passed, including the consolidated
+ledger cases, adapter import boundary and attached pattern edits.
 
-| Test layer | Baseline c82c0464 | 64e64ba4 | 1b281ff1 | 47a49338 |
-| --- | ---: | ---: | ---: | ---: |
-| Unit | 2,692 | 2,694 | 2,694 | 2,694 |
-| Source integration | 508 | 508 | 508 | 508 |
-| Tooling | 539 | 539 | 539 | 539 |
-| Architecture | 9 | 9 | 9 | 9 |
-| SolidCraft | 972 | 971 | 971 | 971 |
-| Total | 4,720 | 4,721 | 4,721 | 4,721 |
-| CAD phase (s) | 422.4 | 262.7 | 310.9 | 347.2 |
-| Full qualification (s) | 503.4 | 332.5 | 397.6 | 429.3 |
+| Test layer | Baseline c82c0464 | 64e64ba4 | 1b281ff1 | 47a49338 | 5bf3e93c |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unit | 2,692 | 2,694 | 2,694 | 2,694 | 2,692 |
+| Source integration | 508 | 508 | 508 | 508 | 508 |
+| Tooling | 539 | 539 | 539 | 539 | 539 |
+| Architecture | 9 | 9 | 9 | 9 | 10 |
+| SolidCraft | 972 | 971 | 971 | 971 | 971 |
+| Total | 4,720 | 4,721 | 4,721 | 4,721 | 4,720 |
+| CAD phase (s) | 422.4 | 262.7 | 310.9 | 347.2 | 246.6 |
+| Full qualification (s) | 503.4 | 332.5 | 397.6 | 429.3 | 309.2 |
 
-These are separate runner observations, not controlled performance
+Separate runner observations are not controlled performance
 measurements. All runs used four workers and 1,061 CLI launches.
-The full catalog-model removal is verified; the later runtime
-variation does not establish a further speedup.
-
-The current candidate consolidates direct ledger tests, adds the
-adapter test boundary check and removes identical-value replay
-operations. Two duplicate scalar cases are consolidated, one
-architecture check added, and all other cases are expected to
-remain. The latest candidate requires exact-head qualification.
+The current candidate moves the remaining direct core modules to
+their own directory and consolidates atomic commit setup. This
+changes test paths but retains verification identities and the
+number of cases. Exact-head qualification remains required.
 
 Before Ready:
 

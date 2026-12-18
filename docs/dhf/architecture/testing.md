@@ -85,6 +85,7 @@ tests/
     ir/                         Neutral data and validation
     engine/                     Execution coordination
     backend/                    Shared backend and adapter unit tests
+      core/                     Adapter-independent backend unit tests
       solidcraft/               SolidCraft-specific unit tests
       mitcad/                   Experimental MitCAD unit tests
     shared/                     Geometry and diagnostics
