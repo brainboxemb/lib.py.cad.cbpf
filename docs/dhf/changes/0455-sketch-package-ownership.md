@@ -1,6 +1,6 @@
 # Change 0455 — Shape, Sketch and model construction
 
-**Status:** Proposed  
+**Status:** A01 approved for implementation; A02–A10 proposed  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`
@@ -11,7 +11,7 @@ The frontend has separate classes for 2D and 3D geometry. Shape currently repres
 
 ProfileIR is currently the base for planar expressions, although not all planar geometry is a closed profile. Moving a circle inside a sketch also produces a different IR structure from moving an independent circle.
 
-This change introduces a common model for 2D and 3D geometry, separates model construction from the public Python classes and keeps authored operations in the IR. There must be only one model definition: the IR.
+This change restructures the existing CBPF library. Introduce a common model for 2D and 3D geometry, separate model construction from the public Python classes and keep authored operations in the IR. Replace obsolete classes and code paths instead of adding a second implementation. Preserve existing modeling behavior, parameter relationships and verification unless a specific change is approved. The IR remains the only model definition.
 
 ## 2. Reference implementations
 
@@ -334,7 +334,7 @@ A mechanical rename or a global replacement of Shape checks would therefore be i
 
 ### 5.3 Implementation changes
 
-Each step specifies the classes and code to add, change or remove. The changes are proposed until approved and implemented.
+Each step specifies the classes and code to add, change or remove. A01 is approved for implementation. A02–A10 are not part of this approval.
 
 | Step | Change | Main result |
 | --- | --- | --- |
@@ -380,7 +380,9 @@ Shape is a fieldless abstract base. Shape2D remains a concrete geometry handle. 
 
 Move the existing concrete frontend modules to shapes/shape3d.py and shapes/shape2d.py in A01. Add shapes/shape.py. Move Sketch to sketches/sketch.py in A05. Update all imports instead of keeping forwarding files. Retain the current cut function, material result allocation and operation methods when moving the files; A04/A08 change their implementation. All solid checks, including Split and Component body validation, must use Shape3D rather than the common Shape. The compiler accepts Shape, Sketch and Component separately.
 
-The existing root-level modeling syntax (Box, Circle2D, Sketch, etc.) is unchanged. Replace the old internal class imports and the primitives3d.Shape export with the new names; do not introduce an alias that means 3D geometry in one package and general geometry in another. This is a proposed import compatibility decision. The 27 verified product callers are listed in 5.1; test, documentation and catalog imports still need a complete scan.
+The existing root-level modeling syntax (Box, Circle2D, Sketch, etc.) is unchanged. Replace the old internal class imports and the primitives3d.Shape export with the new names; do not introduce an alias that means 3D geometry in one package and general geometry in another. This is a proposed import compatibility decision. The 27 verified product callers are listed in 5.1. Update active API bindings, return and operand type declarations, source-loading tests and developer-context source references along with the class imports. Historical change records and accepted snapshots remain unchanged. The external catalog and other consumers must be checked before release.
+
+**Implementation status:** Approved, not yet verified. This is an internal class and import change within Change 0455, not a new numbered milestone. The old 3D class name and internal module paths are retired; existing model constructors and methods remain available. No IR or backend changes in A01.
 
 **Verification:** test_profiles.py:test_reject_mixed_dimensions and test_load_profile_expression; test_sketch_context.py:test_loader_accepts_sketch; test_component_authoring.py:test_invalid_component_context; test_split_authoring.py:TEST-SPLIT-INTENT. Add direct class hierarchy tests and a solid-side rejection of planar operands. The compiled IR and generated CAD commands do not change in A01.
 
