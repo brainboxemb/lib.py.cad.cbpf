@@ -600,6 +600,7 @@ corrections in the new tests; Draft 50537052071 reached 2,704 passing unit
 tests before the text test asserted the old flattened serialization. The
 text test now checks the Move and calculated Text2DIR separately. The
 SolidCraft Split source check also uses calculated sketch geometry.
+Draft 50537219576 stopped on formatting of that check; corrected here.
 
 Before this change, the frontend method Sketch._move() called Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR did not contain the individual moves.
 
@@ -622,6 +623,33 @@ flowchart LR
 The circle's history contains both Move objects; its calculated position is (5, 3) mm. In-place mirror retains its entity index. An independent copy receives a new entity index. Use the same IR calculations for standalone and sketch-owned geometry.
 
 `entity_source(index)` returns the current expression; `entity_geometry(index)` calculates the positioned entity when needed. A05 removes duplicate frontend geometry storage. Reject absent, foreign or ambiguous sources.
+
+##### Solid consumer review
+
+Reviewed the solid authoring and SolidCraft planning paths at `43bf82fa`.
+The outstanding issue is not a new operation family. The public Move
+method still chooses between explicit Move3DIR and a replacement position
+based on the current producer. This loses the original primitive or
+relative placement object for literal moves.
+
+| Source and use | Existing behavior | Required change or verification |
+| --- | --- | --- |
+| Shape3D.move / Shape3DIR.translated / Move3DIR | Literal moves of direct primitives and AttachmentIR/AlignmentIR change the position field; symbolic and composite moves retain an operation. | Use one Move3DIR constructor for nonzero displacements. Keep zero relative displacement as a no-op. Retain the source and its name. |
+| Shape3DIR.positioned / Shape3D.at | Direct literal placement may replace the initial position; other cases calculate a relative displacement from a chosen datum. | Review separately; a user-authored absolute placement is not a relative Move. Do not lose the absolute target or anchor. |
+| Shape3DIR.literal_primitive_placement and primitive datum methods | A03.06 already reads the original analytic primitive and the accumulated literal displacement; orientation and center use this result. | Retain and test for Box, Cylinder, Cone, Sphere and Torus. A relative placement source has a different frame and must preserve its support and child. |
+| SolidCraft ShapeTranslator._realize_geometry and _primitive_position | Literal analytic Move chains can emit a single primitive command if intermediate results are not needed. Direct AttachmentIR/AlignmentIR use the existing placement path. | Reuse the same eligibility for direct Boolean tools. Do not emit extra CAD Move or Combine commands solely because IR retains the source. |
+| SolidCraft plan_boolean / _apply / additive pattern sources | Direct primitive operands are emitted into the target; a moved cylinder has a separate qualified symbolic path. Some eligibility checks inspect the immediate producer. | Preserve direct literal tool planning, feature spans and copy dependencies for retained Move chains. Keep the existing symbolic pattern restrictions. |
+| Attachment and Alignment | Exact support and child references are already retained. Move3DIR rejects literal moves on these producers; frame methods currently inspect the immediate producer. | Admit the literal Move only with equivalent center, orientation, named datum and backend placement behavior. Preserve rejection of unsupported repeated placement and observed support cases. |
+| Scale, Split, joint targets | Their existing checks already walk supported Move histories in several paths. | Retain restrictions and verify original source identity, output roles and command arguments; no new material capability. |
+| Rotate, rename, copy, mirror, features and sheet metal | Explicit operation objects already keep exact typed sources. Material/appearance are result metadata. | Do not replace these operations. Review all direct consumers affected by the new primitive Move representation. |
+
+First implementation checkpoint: consolidate the existing literal primitive
+planning eligibility so both standalone creation and direct Boolean tools
+can use the same calculated primitive without losing intermediate
+dependencies. Keep public authoring unchanged for this checkpoint. The
+subsequent change to Shape3DIR.translated must update the public and
+backend tests and the affected example IR contracts. Absolute at() and
+relative placement are separate checkpoints within A03.12.
 
 #### A03.12 — Solid geometry operations
 
