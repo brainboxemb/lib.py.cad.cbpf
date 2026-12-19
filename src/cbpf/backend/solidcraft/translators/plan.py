@@ -1,6 +1,6 @@
 """Immutable native command plans and exact dependency metadata."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -248,14 +248,10 @@ def authored_source_path(
 ) -> tuple[int, ...]:
     """Map one resolved authored origin to its exact planned receiver path."""
     path: list[int] = []
-    while source not in path:
-        path.append(source)
-        step = context.step(source)
+    for index, step in _receiver_history(context, source):
+        path.append(index)
         if step.authored_result is origin:
             return tuple(path)
-        if not isinstance(step.target, int):
-            break
-        source = step.target
     raise ForgeError(
         "BACKEND_UNSUPPORTED_OPERATION",
         "Missing exact authored source in planned receiver history.",
@@ -271,14 +267,11 @@ def resolve_feature_spans(
     """Resolve exact applied spans on a single planned receiver history."""
     spans = tuple(context.feature_indices(node) for node in sources)
     indices = tuple(sorted(index for span in spans for index in span))
-    ancestors: set[int] = set()
-    ancestor: int | None = receiver
-    while ancestor is not None:
-        ancestors.add(ancestor)
-        target = context.step(ancestor).target
-        ancestor = target if isinstance(target, int) else None
+    history = tuple(_receiver_history(context, receiver))
+    ancestors = {index for index, _ in history}
     if (
-        any(not span for span in spans)
+        isinstance(history[-1][1].target, int)
+        or any(not span for span in spans)
         or len(set(indices)) != len(indices)
         or not set(indices) <= ancestors
     ):
@@ -303,3 +296,17 @@ def has_applied_feature_targets(
 def planning_error(message: str) -> ForgeError:
     """Preserve the existing owner/copy planning diagnostic."""
     return ForgeError("INVALID_BODY_COPY", message, "backend_translation")
+
+
+def _receiver_history(
+    context: PlanContext, source: int
+) -> Iterator[tuple[int, PlannedCommand]]:
+    """Visit scalar receiver steps in reverse order without flattening roles."""
+    seen: set[int] = set()
+    while source not in seen:
+        seen.add(source)
+        step = context.step(source)
+        yield source, step
+        if not isinstance(step.target, int):
+            return
+        source = step.target

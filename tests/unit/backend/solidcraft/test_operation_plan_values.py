@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 
 import pytest
 
+from cbpf.backend.core.execution import ResultRef
 from cbpf.backend.solidcraft.commands import BoxCommand, MoveCommand
 from cbpf.backend.solidcraft.commands.command import (
     BodyCommand,
@@ -368,3 +369,50 @@ def test_planned_result_role_delegates_to_command():
 
     assert plan.PlannedCommand(IndependentCommand()).result_role == "variable"
     assert MoveCommand.bind is BodyCommand.bind
+
+
+@pytest.mark.parametrize("boundary", ["root", "role", "cycle"])
+def test_planned_receiver_history_preserves_identity_and_role_boundary(boundary):
+    """Given: A receiver path, equal independent stock and a separate tool.
+    When: Resolve authored origins and applied spans along that path.
+    Then: Preserve exact identity and order without crossing roles or cycles.
+    """
+    stock = ShapeIR(BoxIR(10, 6, 4))
+    other = ShapeIR(BoxIR(10, 6, 4))
+    assert stock == other and stock is not other
+    applied = ShapeIR(BodyMoveIR(stock, (1, 0, 0)))
+    command = BoxCommand(10, 6, 4, (0, 0, 0), "Stock")
+    first_target = {"root": None, "role": ResultRef(1, "positive"), "cycle": 2}[
+        boundary
+    ]
+    steps = [
+        plan.PlannedCommand(command, target=first_target, authored_result=stock),
+        plan.PlannedCommand(command, authored_result=other),
+        plan.PlannedCommand(command, target=0, tool=1, authored_result=applied),
+    ]
+
+    class Context:
+        def step(self, index):
+            return steps[index]
+
+        def feature_indices(self, node):
+            if node is stock:
+                return (0,)
+            if node is applied:
+                return (2,)
+            return (1,)
+
+    context = Context()
+    assert plan.authored_source_path(context, 2, stock) == (2, 0)
+    with pytest.raises(ForgeError, match="Missing exact authored source"):
+        plan.authored_source_path(context, 2, other)
+    if boundary == "cycle":
+        with pytest.raises(ForgeError, match="Missing exact applied operation"):
+            plan.resolve_feature_spans(context, 2, (applied, stock))
+    else:
+        assert plan.resolve_feature_spans(context, 2, (applied, stock)) == (
+            ((2,), (0,)),
+            (0, 2),
+        )
+    with pytest.raises(ForgeError, match="Missing exact applied operation"):
+        plan.resolve_feature_spans(context, 2, (other,))
