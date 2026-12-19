@@ -1470,9 +1470,7 @@ class BodyPatternIR(SourceOperationIR):
                 or len(path.entities) != 1
                 or not isinstance(contour, ContourIR)
                 or path.patterns
-                or any(
-                    vertex.radius is not None for vertex in contour.vertices
-                )
+                or any(vertex.radius is not None for vertex in contour.vertices)
             ):
                 raise ForgeError(
                     "INVALID_SHAPE_PATTERN",

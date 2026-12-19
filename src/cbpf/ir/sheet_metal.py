@@ -581,9 +581,7 @@ def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
         or sketch.rotation is not None
         or sketch.patterns
         or len(sketch.entities) < 2
-        or any(
-            isinstance(entity, Text2DIR) for entity in sketch.entity_geometries()
-        )
+        or any(isinstance(entity, Text2DIR) for entity in sketch.entity_geometries())
     ):
         return False
     lower, upper = cut.authored_interval()

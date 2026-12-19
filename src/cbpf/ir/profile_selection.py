@@ -53,7 +53,9 @@ class PatternProfileSelectionIR:
         if (
             not isinstance(operation, RectangularPatternIR)
             or operation.source.pattern
-            or not isinstance(sketch.entity_geometry(operation.source.index), Circle2DIR)
+            or not isinstance(
+                sketch.entity_geometry(operation.source.index), Circle2DIR
+            )
         ):
             raise _invalid("Selection requires a rectangular single-circle grid.")
         shape = operation.initial_shape

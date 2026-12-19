@@ -97,7 +97,11 @@ def bind_relationships(
     relations = sketch.dimensions
     if relations is None:
         raise _invalid("Expected authored sketch dimensions.")
-    sources = (sketch.open_chain,) if sketch.open_chain is not None else sketch.entity_geometries()
+    sources = (
+        (sketch.open_chain,)
+        if sketch.open_chain is not None
+        else sketch.entity_geometries()
+    )
     if len(boundaries) != len(sources):
         raise _invalid("Missing observed dimension source.")
     seen: set[str] = set()

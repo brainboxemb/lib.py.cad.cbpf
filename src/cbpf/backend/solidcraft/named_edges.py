@@ -288,10 +288,7 @@ def plan_sheet_profile(
     if selection.kind != "profile":
         return ()
     contour = sketch.entity_geometry(0) if len(sketch.entities) == 1 else None
-    if (
-        not isinstance(contour, ContourIR)
-        or selection.sides not in ("top", "bottom")
-    ):
+    if not isinstance(contour, ContourIR) or selection.sides not in ("top", "bottom"):
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION",
             "Named sheet selection requires an exact straight base segment and one skin.",
@@ -472,9 +469,7 @@ def _material_contour(
     ):
         raise _unsupported()
     plan = translate(geometry)
-    contour = (
-        plan.sketch.entity_geometry(0) if len(plan.sketch.entities) == 1 else None
-    )
+    contour = plan.sketch.entity_geometry(0) if len(plan.sketch.entities) == 1 else None
     if (
         len(plan.sketch.entities) != 1
         or plan.sketch.patterns
