@@ -118,6 +118,8 @@ measured evidence handed to #374.
 
 Qualification was 39.7 s shorter; CAD was 18.2 s shorter. The CAD inventory changes by 2 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (21.1 s) and `test_composed_cut_pattern_saved_edits` (20.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 523 common cases: 457.4 → 407.0 summed case-seconds; 2 added identities (0.5 s), 0 removed (0.0 s). Median matched-case time ratio 0.90 across 520 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_exploded_view` (2 cases, 0.5 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0122/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0123/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 | UTC | Event |
 | --- | --- |
 | 20:06:41 | S123 PR opened |

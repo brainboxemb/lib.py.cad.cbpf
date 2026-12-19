@@ -84,6 +84,8 @@ No failed native geometry run.
 
 Qualification was 105.2 s longer; CAD was 67.1 s longer. The CAD inventory changes by 7 cases and 13 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (21.9 s) and `test_native_composed_seat_on_orthogonal_arms` (21.4 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 516 common cases: 281.4 → 446.8 summed case-seconds; 7 added identities (10.6 s), 0 removed (0.0 s). Median matched-case time ratio 1.46 across 499 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_sheet_continuation` (7 cases, 10.6 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0121/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0122/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 | UTC | Event |
 | --- | --- |
 | 17:30:47 | S122 PR opened |
