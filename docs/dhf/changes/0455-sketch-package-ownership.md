@@ -40,7 +40,7 @@ CBPF uses deferred model construction, not a geometric kernel. These examples in
 classDiagram
     Shape <|-- Shape2D
     Shape <|-- Shape3D
-    Sketch --> "0..*" Shape2D : construction scope
+    Shape2D --> "0..1" Sketch : owner and index
     Shape2D <|-- Circle2D
     Shape2D <|-- Rectangle2D
     Shape2D <|-- Path2D
@@ -328,7 +328,7 @@ classDiagram
     }
     Shape <|-- Shape2D
     Shape <|-- Shape3D
-    Sketch --> "0..*" Shape2D : construction scope
+    Shape2D --> "0..1" Sketch : owner and index
     Shape2D <|-- Circle2D
     Shape2D <|-- Rectangle2D
     Shape2D <|-- Path2D
@@ -465,8 +465,6 @@ Primitives2D/3D construction functions are internal. No generic dictionary of op
 ```mermaid
 classDiagram
     Shape <|-- Shape2D
-    Sketch --> "0..*" Shape2D : construction scope
-    Shape2D <|-- _PlanarValue
     Sketch --> "0..1" SketchBuilder : only while open
     Sketch --> "0..1" SketchIR : when completed
     Shape2D --> "0..1" Sketch : owner and index
@@ -484,6 +482,18 @@ classDiagram
 | Sketch.__exit__ | Validate and finish the draft, register the completed handle in one transaction, then release the draft and restore the context. A failure leaves the handle incomplete and the original model unchanged. |
 | Contour2D and named references | Use the shared entity lookup for move, copy, mirror, vertices and segments. Remove direct reads and writes to a second _entity slot. |
 
+The public usage remains unchanged:
+
+```python
+with Sketch("Plate") as sketch:
+    circle = Circle2D(d=20)
+    circle.move(x=5)
+
+body = sketch.extrude(10)
+```
+
+Circle2D is a Shape2D. Sketch is the work area in which its definition and operations are collected. Extrusion consumes the completed SketchIR and produces a Shape3D; it does not turn Sketch into a shape. The same extrusion construction function accepts independent Shape2DIR or completed SketchIR, with the appropriate validation for each.
+
 A sketch context is single-use and cannot nest, as today. A finished entity handle resolves the current expression at its original index; a read does not register or recreate geometry. Related sketches and explicit workplanes retain the existing IR restrictions. Component context remains separate from the sketch entity collection.
 
 **Verification:** test_sketch_context.py:test_sketch_collects_each_entity_once, test_context_restored_on_error, test_invalid_entity_does_not_register; test_contour_transformations.py:TEST-CMIRROR-OWNED-COPY, TEST-CMIRROR-INVALID-OWNER; test_parameter_sketch_move.py. Add a forced failure at final registration and exact identity checks before/after completion. The temporary builder must be released and the old duplicated entity storage absent.
@@ -492,7 +502,6 @@ A sketch context is single-use and cannot nest, as today. A finished entity hand
 
 ```mermaid
 classDiagram
-    Shape2D <|-- _PlanarValue
     Shape2D <|-- Path2D
     Path2D <|-- Polygon2D
     Path2D ..> PathIR
