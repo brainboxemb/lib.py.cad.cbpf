@@ -359,9 +359,7 @@ def test_pipe_invalid_wall_atomic(wall, native_case, native_session, native_quer
 
 @pytest.mark.parametrize("kind", ["sweep", "pipe", "hollow_pipe"])
 @pytest.mark.parametrize("lead", [0, 20])
-def test_quarter_arc_path_replay(
-    kind, lead, native_case, native_session, native_query
-):
+def test_quarter_arc_path_replay(kind, lead, native_case, native_session, native_query):
     """Given: A quarter-circle path with optional tangent straight lead.
     When: Sweep or pipe the exact original arc and edit its section size.
     Then: The curved solid retains its analytic volume, bore and path identity.
