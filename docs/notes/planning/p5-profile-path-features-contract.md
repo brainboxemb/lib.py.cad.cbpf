@@ -612,6 +612,6 @@ The actual fixed guide is not a radius-edit proof.
 A separate current-base research PR #1131 runs these 19 cases on
 merged S185 without changing product code, runtime or active step.
 The first focused run 50474882019 refused formatting; its exact
-correction is `1768315e`. Do not claim measured acceptance until
-the corresponding complete selected run passes. No research merge
-or publication is requested.
+correction is `1768315e`. Exact focused [run 50474966426](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50474966426) at `1768315e` passed **19/19** selected CAD cases (989 deselected; 14.83 s case execution, 15.1 s backend phase, 51.0 s focused qualification). This includes both original and three ordered tangent guide cases, and all three quantity pairs for both Coil section modes. No public model, join/cut expansion, editable bend radius or non-default axis is established by this research. The diagnostic remains separate from product acceptance; no research merge or publication is requested.
+
+S185 permanent primary run 50474387794 passed on DEV `65c25d96`; immutable snapshot `3177c3db` has the same source tree `eb8a4227`. The current design now has an accepted implementation baseline. Review the proposed public spelling before allocating the product change.
