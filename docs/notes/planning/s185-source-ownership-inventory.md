@@ -745,3 +745,13 @@ existing plan owner; do not introduce a graph, secondary history or
 new public contract. Test exact identity (including equal independent
 shapes), ordered spans, nonreceiver operands, selected role boundary
 and malformed cyclic history with an independent plan fixture.
+
+The Boolean translator still enumerates AttachmentIR and AlignmentIR
+in the join receiver ordering and direct primitive application checks.
+These are the same PrimitivePlacementIR eligibility paths already
+corrected in ShapeTranslator. Use the existing common type in both
+places; retain AttachmentIR's exact observed-support check. The
+explicit registered primitive translator remains responsible for
+physical capability; no new placement or Boolean operation is admitted
+merely by declaring the common neutral contract. Existing direct and
+applied primitive plans are the regression witnesses.
