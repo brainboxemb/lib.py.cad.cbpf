@@ -47,6 +47,8 @@ Accepted 2026-12-12. Issues #946/#947, PR #950, [Change 0408](../../changes/0408
 
 Qualification was 88.7 s shorter; CAD was 62.5 s shorter. The CAD inventory changes by 3 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (11.5 s) and `test_hub75_exact_seam_loft_and_saved_edits` (8.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 622 common cases: 671.7 → 421.8 summed case-seconds; 3 added identities (2.3 s), 0 removed (0.0 s). Median matched-case time ratio 0.67 across 609 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_feature_pattern` (2 cases, 1.9 s); `test_shape_patterns_native` (1 cases, 0.4 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0141/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0142/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 S142 cheap checks initially exposed import order, formatting, tuple typing,
 two explicit same-layer architecture imports and the missing exported IR
 concept mapping. All were corrected before measured geometry execution.

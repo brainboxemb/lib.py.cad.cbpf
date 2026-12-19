@@ -63,6 +63,8 @@ does not isolate an engine speedup. Later S155–S185 comparisons use
 the same 0.61.0 runtime. The earlier workflow summary below uses a
 slightly different elapsed boundary.
 
+**CAD workload by exact JUnit identity.** 547 common cases: 544.2 → 541.2 summed case-seconds; 32 added identities (27.3 s), 0 removed (0.0 s). Median matched-case time ratio 1.08 across 547 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_slot_edits` (19 cases, 17.1 s); `test_adapter_polygon_edits` (12 cases, 9.7 s); `test_adapter_parameter_edits` (1 cases, 0.5 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0137/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0138/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 Permanent qualification took 238.5 s, including 152.5 s for SolidCraft,
 40.0 s for tooling, 15.0 s for type checking, 10.3 s for unit tests and
 4.4 s for source integration. Overlapping phases must not be summed.

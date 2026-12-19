@@ -45,6 +45,8 @@ was requested.
 
 Qualification was 116.0 s longer; CAD was 85.6 s longer. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (19.4 s) and `test_hub75_exact_seam_loft_and_saved_edits` (13.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 622 common cases: 391.8 → 671.7 summed case-seconds; 0 added identities (0.0 s), 0 removed (0.0 s). Median matched-case time ratio 1.60 across 608 cases lasting at least 0.1 s in both reports. These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0140/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0141/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 First focused run 48964866793 stopped at formatting; the test expressions
 were reformatted without changing assertions. Corrected focused run was
 green. Ready verification ran all existing CAD cases. Permanent reuse
