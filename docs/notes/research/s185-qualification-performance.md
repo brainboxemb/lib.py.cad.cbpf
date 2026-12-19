@@ -249,3 +249,7 @@ but one Ruff formatting diff in component authoring. CAD was
 blocked and final API evidence was incomplete. Apply the reported
 formatting change before qualifying the next batch. Record actual
 observed results rather than attributing that failure to CAD.
+
+## 5. Final bounded test correction and architecture handoff
+
+The exact `de5c962a` Draft [50455620710](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50455620710) passed all layers: 4,714 cases, CAD 369.7 s and full qualification 464.6 s. The measured weight refresh and primitive-scale checkpoint change are present in the qualified source. Four workers executed 1,061 CLI launches; their reported test execution durations were 353.02, 353.94, 354.70 and 362.09 s. The more even worker allocation does not establish a controlled elapsed-time improvement. The historical review repair is separately accepted at `24f83b73`. Finish the 92 redundant persistence rounds specified in Change 0454 while preserving all live measurements and primary criteria. Resume the R6 architecture work rather than continue unbounded suite-wide optimization. The approximately 180 s objective remains a measured open performance problem; no gate or coverage reduction is authorized.

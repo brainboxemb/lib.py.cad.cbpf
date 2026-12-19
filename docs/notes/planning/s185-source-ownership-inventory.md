@@ -574,3 +574,7 @@ S184 predecessor verification: permanent run 50003789148 has
 successful qualification and archive jobs. The snapshot/step0184
 tag at eda3921b and accepted DEV f902da01 have identical tree
 56fe6aa066b4c8b5875ab83978f632f37d057a76.
+
+## R6 — result observation and primitive placement review (19 December)
+
+Exact review input `de5c962a`. Shape translator `_realize_geometry`, `_CopyPlan.collect` and `_primitive_position` duplicate the AttachmentIR/AlignmentIR type pair despite the existing PrimitivePlacementIR contract. Replace the pair only where behavior is already shared; retain the AttachmentIR-specific observed support route and explicit physical primitive translation. In `results.py`, the same no-create/no-remove and exact changed-body observation is repeated across seven result families. Make the existing BodyResponse own that predicate; keep the command-specific scope, result identities, feature handle, expected document inventory and owner checks outside it. Existing `BodyExecution` owns live identity and role commits; do not merge observation and ledger state. `PlannedCommand.result_role` remains distinct from observed cardinality because a variable or terminal result can contain one body initially without satisfying stable scalar eligibility. `OccurrenceDatum` retains owner-path validation and occurrence-specific diagnostics; reference admission and authored material ownership remain open for further source review. No new public contract or backend capability.

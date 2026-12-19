@@ -360,6 +360,15 @@ to complete the existing S185 decision. New physical mappings or
 engine capability changes require their own defined scope. S186
 remains the next functional package after the R6 acceptance gate.
 
+
+### 19 December — bounded test closeout and return to R6
+
+The historical reviews have been repaired separately in #1130, integrated on DEV `24f83b73` (78 Markdown paths, no software changes). Exact S185 Draft `de5c962a` passed run [50455620710](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50455620710): 2,678 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases, plus API evidence. The 152 primitive-scale persistence reductions and refreshed weights are included. Qualification was 464.6 s, CAD 369.7 s, 1,061 launches and four workers. The measured budget remains open; this is not a controlled speed comparison.
+
+Finish the bounded test correction with the affine-corner and repeated-pivot matrices. Keep every live edit, exact geometry, independent witness, ownership, timeline identities and initial reopened state. For the eight corner cases reopen after edits 3, 7, 9 and 11; for the four repeated-pivot cases reopen after edits 3, 7, 9, 12 and 14. These states cover signed orientation, combined dimensions, translated position, identity factor, later rotations and restored/changed factors as applicable. This eliminates 92 repeated save/open/measurement rounds without changing test identities or moving verification out of primary qualification. Do not remove the failed-edit and recovery checkpoints in Split replay as part of this bounded change.
+
+Resume R6 at the two already identified ownership boundaries. The SolidCraft shape translator still enumerates AttachmentIR and AlignmentIR in three common paths (primitive realization, copy dependency collection and numeric position), although both inherit PrimitivePlacementIR and ShapeIR already uses that owner. Use PrimitivePlacementIR in those paths; retain the distinct observed-support AttachmentIR eligibility and explicit primitive translator registration. The observed BodyResponse lists are also checked separately for the same exact changed-only effect in physical sheet cuts, alignment, Draft, sheet continuations, perforation, feature mirror and managed transforms. Give the existing immutable BodyResponse the exact effect predicate (changed names in order, no created or removed bodies). Preserve target/ownership checks, command-specific feature identity and inventory rules and the permitted identity-scale or empty-mirror no-change cases. Do not move physical observations into neutral IR or introduce another ledger. Check the existing adapter and neutral tests and add an independent direct response regression. Update the class diagrams to show PrimitivePlacementIR as the actual common owner.
+
 ## 7. Supporting records
 
 This change document contains the current decision, scope, impact

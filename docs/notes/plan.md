@@ -91,7 +91,7 @@ Then reconcile the remaining
 architecture impact analysis;
 the declaration inventory is not proof of method-level closure.
 
-The latest fully verified software and tests are `21cded0a`,
+The latest fully verified software and tests are `de5c962a` (Draft 50455620710, 4,714 cases; CAD 369.7 s, total 464.6 s). Earlier `21cded0a`,
 Draft run 50366395370 (4,713 cases, ten architecture checks,
 971 SolidCraft cases, plus API evidence). Grid binding,
 composite reference ownership and 30 fewer persistence rounds
@@ -101,10 +101,7 @@ testing component scope/factory behavior directly instead of
 compiling fifteen files. The [historical performance analysis](research/s185-qualification-performance.md)
 identifies the additional CAD case and command workload, stale module
 weights and hosted runner variation. Current target is approximately
-180 s fresh full qualification. Refresh measured weights and remove
-152 repeated primitive-scale persistence rounds; exact qualification
-is required. The test review, R6 and downstream catalog verification
-remain open.
+180 s fresh full qualification. The measured weights refresh and 152 primitive-scale persistence reductions passed. Finish the bounded affine-corner and repeated-pivot persistence correction recorded in Change 0454, then return to R6. The performance target, R6 and downstream catalog verification remain open.
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.
 
