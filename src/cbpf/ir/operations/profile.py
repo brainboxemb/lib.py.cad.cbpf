@@ -36,10 +36,6 @@ class Boolean2DIR(Shape2DIR, OperationIR):
         """Both operands must describe material regions."""
         return self.left.is_profile_expression() and self.right.is_profile_expression()
 
-    def _history_source(self) -> Shape2DIR:
-        """Continue the receiver history, not the independent tool history."""
-        return self.left
-
     def operands(self) -> OperandCollection:
         """Retain the exact planar Boolean operands and their roles."""
         return OperandCollection(
@@ -57,6 +53,11 @@ class Boolean2DIR(Shape2DIR, OperationIR):
             "left": self.left.to_dict(),
             "right": self.right.to_dict(),
         }
+
+
+    def _history_source(self) -> Shape2DIR:
+        """Continue the receiver history, not the independent tool history."""
+        return self.left
 
 
 @dataclass(frozen=True)
@@ -78,10 +79,6 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
         """A move preserves the source's planar material classification."""
         return self.source.is_profile_expression()
 
-    def _history_source(self) -> Shape2DIR:
-        """Continue the history of the translated shape."""
-        return self.source
-
     def operands(self) -> OperandCollection:
         """Retain the original planar expression without a second history."""
         return OperandCollection((OperandReference("source", self.source),))
@@ -93,3 +90,7 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
             "source": self.source.to_dict(),
             "offset": self.offset_dict(),
         }
+
+    def _history_source(self) -> Shape2DIR:
+        """Continue the history of the translated shape."""
+        return self.source

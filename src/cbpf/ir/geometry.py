@@ -40,11 +40,11 @@ class Shape2DIR(ShapeIR):
             current = current._history_source()
         return OrderedOperationCollection(tuple(reversed(operations)))
 
-    def _history_source(self) -> Shape2DIR | None:
-        """Return the previous expression of this shape, if any."""
-        return None
-
     @abstractmethod
     def is_profile_expression(self) -> bool:
         """Identify a material expression without evaluating CAD geometry."""
         ...
+
+    def _history_source(self) -> Shape2DIR | None:
+        """Return the previous expression of this shape, if any."""
+        return None
