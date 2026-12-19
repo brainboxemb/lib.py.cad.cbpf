@@ -1362,7 +1362,13 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/primitives2d/__init__.py": set(),
-        "ir/geometry.py": {"__future__", "abc", "cbpf.ir.operations.history"},
+        "ir/geometry.py": {
+            "__future__",
+            "abc",
+            "typing",
+            "cbpf.ir.operations.history",
+            "cbpf.ir.primitives2d.profile",
+        },
         "ir/primitives2d/profile.py": {
             "cbpf.ir.geometry",
             "typing",

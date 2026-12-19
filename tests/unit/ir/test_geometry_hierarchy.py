@@ -5,10 +5,12 @@ import pytest
 from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, Shape2DIR, Shape3DIR, ShapeIR
 from cbpf.ir.operations.history import MoveIR, OperationIR, Shape3DOperationIR
 from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.primitives2d.profile import Entity2DIR
+from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
@@ -112,3 +114,38 @@ def test_open_planar_geometry_exposes_its_own_operations():
     assert len(path.operations) == 0
     assert len(moved.operations) == 1
     assert moved.operations[0] is moved
+
+
+def test_entity_geometry_evaluates_moves_without_replacing_history():
+    """Given: A circle with one symbolic move and one literal move.
+    When: Calculate the final positioned entity directly in the IR.
+    Then: Keep the parameter, original circle and both operation objects.
+    """
+    offset = ParameterIR("offset_mm", LiteralIR(5), "mm")
+    original = Circle2DIR(20)
+    first = Move2DIR(original, (offset, 0))
+    second = Move2DIR(first, (0, 3))
+    before = second.to_dict()
+
+    assert original.entity_geometry() is original
+    evaluated = second.entity_geometry()
+    assert isinstance(evaluated, Circle2DIR)
+    assert evaluated.position[0] is offset
+    assert tuple(map(scalar_value, evaluated.position)) == (5, 3)
+    assert original.position == (0, 0)
+    assert second.to_dict() == before
+    assert second.operations[0] is first
+    assert second.operations[1] is second
+    assert first.source is original
+
+
+def test_entity_geometry_does_not_infer_unsupported_single_entities():
+    """Given: A planar Boolean result and an open path.
+    When: Ask for a single positioned closed entity.
+    Then: Do not invent a geometry result for the existing unsupported cases.
+    """
+    result = Boolean2DIR("cut", Circle2DIR(20), Circle2DIR(4))
+    path = OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),))
+    for expression in (result, path):
+        assert expression.entity_geometry() is None
+        assert Move2DIR(expression, (2, 3)).entity_geometry() is None

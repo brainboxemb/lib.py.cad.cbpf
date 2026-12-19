@@ -24,7 +24,7 @@ The public modeling methods and existing CAD capabilities must remain available.
 | --- | --- | --- |
 | [A01](#a01--frontend-shape-classes) | Frontend classes and API names | Implemented; Draft software, module and browser checks passed |
 | [A02](#a02--ir-geometry-classes) | IR geometry and operation classes | Implemented; Draft software checks passed |
-| [A03](#a03--operation-ownership-history-and-ir-evaluation) | Operation ownership, history and IR evaluation across all types | In progress; A03.01–A03.06 passed Draft software checks |
+| [A03](#a03--operation-ownership-history-and-ir-evaluation) | Operation ownership, history and IR evaluation across all types | In progress; A03.01–A03.07 passed Draft software checks |
 | [A04](#a04--builder-and-primitive-creation) | Primitive construction and result registration | Proposed |
 | [A05](#a05--sketch-construction) | Sketch construction and ownership | Proposed |
 | [A06](#a06--paths) | Open and closed paths | Proposed |
@@ -235,7 +235,7 @@ The tests cover class inheritance, closed/open profiles, original operand identi
 
 ### A03 — Operation ownership, history and IR evaluation
 
-**Status:** A03.01–A03.06 implemented and software tested. A03.07–A03.16 replace the earlier Move-focused plan with the proposed rules for all existing operation families. The earlier completed checkpoints retain their original scope and evidence.
+**Status:** A03.01–A03.07 implemented and software tested. A03.08 in progress; A03.09–A03.16 remain open. The earlier completed checkpoints retain their original scope and evidence.
 
 #### A03.01 — Remove AuthoredOriginIR
 
@@ -322,9 +322,9 @@ Implemented in [02abdc36](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/
 
 #### A03.07 — Operation history belongs to the object
 
-**Status:** open.
+**Status:** implemented for the current Shape2DIR and Shape3DIR classes; Draft software checks passed.
 
-Before migrating more Move implementations, establish the common rule for every geometry and operation type.
+Establish the common rule for every geometry and operation type.
 
 - ShapeIR exposes `operations` through the existing OperationCollection interface.
 - Shape2DIR obtains its operations from the original expression and its input references. A primitive without a producing operation has an empty history.
@@ -344,15 +344,19 @@ classDiagram
 
 SketchIR and ComponentIR are not shapes. Keep their existing responsibility for operations and relationships that involve objects in their respective work areas. Do not add a universal owner base merely to share a property name.
 
+Implementation: [8cb7c3ef](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/8cb7c3ef80f2375c7e84da97c591c80349977b8b). ShapeIR declares operations. Shape2DIR reads its existing expression history, following the original Move source or Boolean receiver. Shape3DIR retains its existing collection. Two new direct IR tests check exact identity, operation order, independent Boolean tools and open paths. No geometry or JSON format changes were needed. The first run failed the public/private method ordering check; the helper placement was corrected.
+
+[Draft 50532190412](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50532190412) passed in 40.5 s: 12 architecture tests and 2,716 unit tests.
+
 #### A03.08 — Calculate geometry properties in IR
 
-**Status:** open.
+**Status:** in progress; the first planar evaluation change is implemented, verification pending.
 
 The frontend creates and registers the IR operation. The IR calculates properties such as position, orientation and reference coordinates when requested. Preserve symbolic parameters and the original source objects. Do not change the stored history to calculate a property.
 
 Review every existing position, datum and geometry calculation in the frontend and backend. Move CAD-independent calculations to their IR owner where needed. Keep actual CAD topology, measured properties, solver results and engine-specific decisions in the backend.
 
-For example, the existing ExtrudeTranslator resolves Move2DIR by translating its source. Use the same IR calculation for standalone and sketch-owned entities instead.
+First implementation: Shape2DIR.entity_geometry() returns a calculated closed entity where supported. Entity2DIR returns itself; Move2DIR calculates the displaced entity through its source. ExtrudeTranslator now uses this calculation rather than handling Move2DIR itself. A Boolean or open path does not resolve to a single closed entity under the current contract. Tests check the original parameter, source and operation identities. Sketch-owned authoring and the remaining evaluation review are still open.
 
 The compiler collects and validates the original definitions. The backend may use the calculated position to create a primitive directly at its final location. No separate optimizer class or second model is required.
 

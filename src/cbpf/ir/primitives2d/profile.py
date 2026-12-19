@@ -12,6 +12,10 @@ from cbpf.shared.diagnostics import ForgeError
 class Entity2DIR(Shape2DIR):
     """Positioned closed entity with immutable local geometry."""
 
+    def entity_geometry(self) -> Self:
+        """Return this already positioned entity without copying it."""
+        return self
+
     def is_profile_expression(self) -> bool:
         """A closed planar entity defines a material expression."""
         return True

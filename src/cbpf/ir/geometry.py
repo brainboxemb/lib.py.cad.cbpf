@@ -3,12 +3,17 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING
 
 from cbpf.ir.operations.history import (
     OperationCollection,
     OperationIR,
     OrderedOperationCollection,
 )
+
+
+if TYPE_CHECKING:
+    from cbpf.ir.primitives2d.profile import Entity2DIR
 
 
 class ShapeIR(ABC):
@@ -39,6 +44,10 @@ class Shape2DIR(ShapeIR):
                 operations.append(current)
             current = current._history_source()
         return OrderedOperationCollection(tuple(reversed(operations)))
+
+    def entity_geometry(self) -> Entity2DIR | None:
+        """Return calculated closed entity geometry, if represented by one entity."""
+        return None
 
     @abstractmethod
     def is_profile_expression(self) -> bool:

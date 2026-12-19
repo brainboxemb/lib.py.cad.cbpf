@@ -9,7 +9,7 @@ from cbpf.ir.operations.history import (
     OperandReference,
     OperationIR,
 )
-from cbpf.ir.primitives2d.profile import validate_position
+from cbpf.ir.primitives2d.profile import Entity2DIR, validate_position
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
 
@@ -73,6 +73,13 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
                 "INVALID_TRANSLATION", "Expected planar geometry.", "model_definition"
             )
         validate_position(self.offset)
+
+    def entity_geometry(self) -> Entity2DIR | None:
+        """Calculate the translated entity without modifying the source or move."""
+        entity = self.source.entity_geometry()
+        if entity is None:
+            return None
+        return entity.translated(*self.offset)
 
     def is_profile_expression(self) -> bool:
         """A move preserves the source's planar material classification."""

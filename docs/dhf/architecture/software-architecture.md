@@ -325,10 +325,12 @@ class Shape3D {
 }
 class ShapeIR {
     <<abstract>>
+    operations : OperationCollection
     to_dict()
 }
 class Shape2DIR {
     <<abstract>>
+    entity_geometry()
     is_profile_expression()
 }
 class Shape3DIR {
@@ -468,7 +470,7 @@ Component and occurrence ownership remains distinct.
 
 | Class / relationship | Invariant |
 | --- | --- |
-| ShapeIR | Abstract geometry contract for inspection. Shape2DIR and Shape3DIR are its two domains; SketchIR remains a separate work-area definition. |
+| ShapeIR | Common geometry interface for inspection and operation history. Shape2DIR and Shape3DIR derive their ordered operations from the original expressions or receiver snapshots. SketchIR remains separate. |
 | OperationIR | Common abstract operand contract for explicit operations, independent of geometry dimensions and CAD backends. |
 | Origin resolution | Shape3DOperationIR provides an optional operand-derived origin. If absent, Shape3DIR uses its own position. SourceOperationIR follows its source by default; BooleanIR, ScaleIR and PrimitivePlacementIR retain their own origin calculation. |
 | Shape3DIR.geometry | Shape3DOperationIR or an explicit SplitSideIR output role. Construction, inspection, default center placement and ordered relative Move no longer enumerate concrete solid operations. Analytic primitive and attachment datum behavior remains specialized. |
@@ -1495,7 +1497,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Shape2D | Primitive geometry seeds implement Shape2DIR; explicit Boolean2DIR and Move2DIR expressions also implement OperationIR. Original operands are retained. | Open paths remain geometry but are not valid material profiles. |
+| Shape2D | Planar primitives have no operation history. Boolean2DIR and Move2DIR retain their original operands and expose their receiver history through OperationCollection. | Open paths remain geometry but are not valid material profiles. Sketch entity authoring still replaces positioned entities. |
 | Sketch | Positioned Entity2DIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
 | Shape3D | Exact immutable result snapshots, Shape3DOperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
@@ -1527,10 +1529,11 @@ closed entity classes implement it. The shared translation method
 computes symbolic coordinates and delegates immutable reconstruction to
 the concrete entity's typed with_position method. This preserves existing
 dataclass fields and constructor order without unchecked casts. Sketch
-authoring updates the existing owner slot; independent Move2DIR
-lowering uses the same entity translation without consuming the
-original expression. Boolean2DIR and Move2DIR remain independent
-material expressions. OpenChainIR is also a Shape2DIR, but its
+authoring currently replaces the entity in its owner slot. Independent
+Move2DIR calculates a positioned entity through entity_geometry() in the IR,
+without modifying the original expression or its operations. ExtrudeTranslator
+uses that result. Boolean2DIR does not resolve to one closed entity. Boolean2DIR
+and Move2DIR remain independent material expressions. OpenChainIR is also a Shape2DIR, but its
 is_profile_expression() returns false. Boolean and extrusion validation
 reject it as a material profile.
 
@@ -1602,8 +1605,11 @@ graph is introduced. Only the solid cut has a material receiver; the
 linked copy does not consume its definition, and the sketch address is
 resolved inside its exact owner. Explicit planar operations also implement the operand contract:
 Boolean2DIR retains both original profiles and Move2DIR its source
-expression. Primitive planar seeds remain geometry, not operations. The diagrams
-describe the candidate code, not a new public modeling API.
+expression. Shape2DIR.operations follows the Boolean receiver or Move source,
+not the independent Boolean tool. It returns the original operations in order,
+without another stored history. Primitive planar geometry remains geometry,
+not an operation. The diagrams describe the candidate code, not a new public
+modeling API.
 
 ### Related sketch seed and projection ownership
 
