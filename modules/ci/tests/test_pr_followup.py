@@ -1,0 +1,105 @@
+"""Verify the completion trigger without GitHub writes."""
+
+import copy
+import unittest
+from unittest.mock import patch
+
+from forge_dev_ci import pr_followup as followup
+
+
+class FollowupTests(unittest.TestCase):
+    def setUp(self):
+        self.repo = "owner/repo"
+        self.head, self.base, self.source = "a" * 40, "b" * 40, "c" * 40
+        self.record = {
+            "number": 45,
+            "head": {"sha": self.head, "ref": "issue/45-test"},
+            "base": {"sha": self.base, "ref": "dev"},
+        }
+        self.pr = {
+            **copy.deepcopy(self.record), "state": "open", "draft": True,
+            "merge_commit_sha": self.source,
+        }
+        for side in ("head", "base"):
+            self.pr[side]["repo"] = {"full_name": self.repo}
+        self.run = {
+            "id": 123, "run_attempt": 1, "run_number": 10,
+            "path": followup.CI_PATH, "event": "pull_request",
+            "status": "completed", "conclusion": "success",
+            "head_repository": {"full_name": self.repo},
+            "head_sha": self.head, "pull_requests": [self.record],
+        }
+        self.job = {
+            "name": "qualify-read-only", "conclusion": "success",
+            "steps": [{"name": followup.SIGNAL, "conclusion": "success"}],
+        }
+
+    def api(self, repo, path, *, paginate=False):
+        self.assertEqual(repo, self.repo)
+        if path == "actions/runs/123":
+            return self.run
+        if path == "pulls/45":
+            return self.pr
+        if path.startswith("actions/workflows/ci.yml/runs?"):
+            return [{"workflow_runs": [self.run]}]
+        if path == "actions/runs/123/attempts/1/jobs?per_page=100":
+            return [{"jobs": [self.job]}]
+        if path == f"git/commits/{self.source}":
+            return {"parents": [{"sha": self.base}, {"sha": self.head}]}
+        raise AssertionError(path)
+
+    def test_exact_current_pr_source(self):
+        with patch.object(followup, "api", side_effect=self.api):
+            context = followup.resolve(self.repo, "123:1")
+        self.assertEqual(context["source"], self.source)
+        self.assertEqual(context["head_ref"], "issue/45-test")
+        self.assertEqual(context["draft"], "true")
+
+    def test_failed_or_stale_parent_cannot_dispatch(self):
+        for target, key, value in (
+            (self.run, "conclusion", "failure"),
+            (self.run, "run_attempt", 2),
+            (self.pr, "state", "closed"),
+            (self.pr["head"], "sha", "d" * 40),
+            (self.job, "conclusion", "failure"),
+            (self.job, "steps", []),
+        ):
+            original = target[key]
+            with self.subTest(key=key, value=value):
+                target[key] = value
+                with patch.object(followup, "api", side_effect=self.api):
+                    with self.assertRaises(followup.NotEligible):
+                        followup.resolve(self.repo, "123:1")
+                target[key] = original
+
+    def test_dispatch_does_not_wait(self):
+        with patch.object(followup, "api", side_effect=self.api):
+            context = followup.resolve(self.repo, "123:1")
+        with patch.object(followup, "resolve", return_value=context):
+            with patch.object(followup, "pages_changed", return_value=True):
+                with patch.object(followup.subprocess, "run") as run:
+                    followup.dispatch(self.repo, context)
+        self.assertEqual(run.call_count, 2)
+        for call, workflow, option in zip(
+            run.call_args_list, ("ci.yml", "pages.yml"),
+            ("module=all", "lane=preview"),
+        ):
+            self.assertEqual(call.args[0], [
+                "gh", "workflow", "run", workflow, "--repo", self.repo,
+                "--ref", "issue/45-test", "-f", option, "-f", "parent_run=123:1",
+            ])
+            self.assertTrue(call.kwargs["check"])
+
+    def test_pages_path_filter_keeps_renames(self):
+        context = {"pr": "45"}
+        for row, expected in (
+            ({"filename": "src/cbpf/model.py"}, False),
+            ({"filename": "docs/x.md", "previous_filename": "site/x.html"}, True),
+            ({"filename": "modules/pages/src/render.py"}, True),
+        ):
+            with patch.object(followup, "api", return_value=[[row]]):
+                self.assertEqual(followup.pages_changed(self.repo, context), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
