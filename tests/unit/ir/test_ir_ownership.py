@@ -23,7 +23,7 @@ from cbpf.ir.operations.history import (
     RestrictedMaterial,
     Shape3DOperationIR,
 )
-from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
+from cbpf.ir.operations.origin import DatumPreservingOperationIR, SourceOperationIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.profile import Shape2DIR
@@ -93,10 +93,12 @@ def test_boolean_and_source_operations_own_authored_origins():
     offset = ParameterIR("offset_mm", LiteralIR(7), "mm")
     moved = Shape3DIR(BodyMoveIR(joined, (offset, 0, 0)))
 
-    assert isinstance(joined.geometry, AuthoredOriginIR)
-    assert joined.geometry.origin_coordinates() == (3, 4, 5)
-    assert isinstance(moved.geometry, AuthoredOriginIR)
-    xyz = moved.geometry.origin_coordinates()
+    assert left.producer.origin_coordinates() is None
+    assert left.origin_coordinates() == (3, 4, 5)
+    assert joined.producer.origin_coordinates() == (3, 4, 5)
+    assert isinstance(moved.producer, DatumPreservingOperationIR)
+    xyz = moved.producer.origin_coordinates()
+    assert xyz is not None
     assert tuple(scalar_value(v) for v in xyz) == (10, 4, 5)
     assert xyz[0].to_dict()["type"] != "literal"
     assert moved.origin_coordinates() == xyz

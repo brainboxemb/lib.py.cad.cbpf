@@ -347,6 +347,7 @@ class Shape3DOperationIR {
     operands() OperandCollection
     auxiliary_operands()
     material_dependencies()
+    origin_coordinates()
     has_associative_datum()
     associative_datum(owner,normal)
     scale_pivot_relative(anchor,pivot)
@@ -364,12 +365,10 @@ class PrimitiveGeometryIR {
     reoriented(frame)
     anchor_offset(anchor)
 }
-class AuthoredOriginIR {
-    origin_coordinates()
-}
 class SourceOperationIR {
     source : Shape3DIR
     lineage()
+    origin_coordinates()
 }
 class ExtrudeIR
 class RevolveIR
@@ -443,15 +442,14 @@ Shape3DOperationIR ..> RestrictedMaterial : declares restriction
 Lineage --> "1" Shape3DIR : receiver
 Lineage --> "0..*" Shape3DIR : tools
 Shape3DOperationIR <|-- PrimitiveGeometryIR
-Shape3DOperationIR <|-- AuthoredOriginIR
 Shape3DOperationIR <|-- ExtrudeIR
 Shape3DOperationIR <|-- RevolveIR
 Shape3DOperationIR <|-- LoftIR
 Shape3DOperationIR <|-- SheetBaseIR
 Shape3DOperationIR <|-- JointCutIR
 Shape3DOperationIR <|-- SplitIR
-AuthoredOriginIR <|-- SourceOperationIR
-AuthoredOriginIR <|-- BooleanIR
+Shape3DOperationIR <|-- SourceOperationIR
+Shape3DOperationIR <|-- BooleanIR
 SourceOperationIR <|-- EdgeModifierIR
 SourceOperationIR <|-- HoleIR
 SourceOperationIR <|-- BodyPatternIR
@@ -472,6 +470,7 @@ Component and occurrence ownership remains distinct.
 | --- | --- |
 | ShapeIR | Abstract geometry contract for inspection. Shape2DIR and Shape3DIR are its two domains; SketchIR remains a separate work-area definition. |
 | OperationIR | Common abstract operand contract for explicit operations, independent of geometry dimensions and CAD backends. |
+| Origin resolution | Shape3DOperationIR provides an optional operand-derived origin. If absent, Shape3DIR uses its own position. SourceOperationIR follows its source by default; BooleanIR, ScaleIR and PrimitivePlacementIR retain their own origin calculation. |
 | Shape3DIR.geometry | Shape3DOperationIR or an explicit SplitSideIR output role. Construction, inspection, default center placement and ordered relative Move no longer enumerate concrete solid operations. Analytic primitive and attachment datum behavior remains specialized. |
 | Shape3DIR.producer | Original operation object; resolves a selected partition role to its actual producer. No new operation is allocated on lookup. |
 | Shape3DOperationIR | Abstract inspection contract for actual solid producers. Creation defaults to no receiver; applied operations expose existing Lineage. Concrete fields and validation remain in their owners. Both producers and output roles expose lineage directly. |
@@ -524,8 +523,7 @@ Shape3DOperationIR <|-- SheetBaseIR
 Shape3DOperationIR <|-- SheetContourFlangeIR
 Shape3DOperationIR <|-- JointCutIR
 Shape3DOperationIR <|-- SplitIR
-Shape3DOperationIR <|-- AuthoredOriginIR
-AuthoredOriginIR <|-- PrimitivePlacementIR
+Shape3DOperationIR <|-- PrimitivePlacementIR
 PrimitivePlacementIR <|-- AttachmentIR
 PrimitivePlacementIR <|-- AlignmentIR
 ExtrudeIR --> "1" SketchIR : sketch or profile
@@ -550,14 +548,13 @@ remain fields of the actual operation.
 ```mermaid
 classDiagram
 direction LR
-Shape3DOperationIR <|-- AuthoredOriginIR
-AuthoredOriginIR <|-- BooleanIR
-AuthoredOriginIR <|-- ScaleIR
-AuthoredOriginIR <|-- SourceOperationIR
-SourceOperationIR <|-- RigidDatumOperationIR
-RigidDatumOperationIR <|-- BodyMoveIR
-RigidDatumOperationIR <|-- BodyRotateIR
-RigidDatumOperationIR <|-- BodyRenameIR
+Shape3DOperationIR <|-- BooleanIR
+Shape3DOperationIR <|-- ScaleIR
+Shape3DOperationIR <|-- SourceOperationIR
+SourceOperationIR <|-- DatumPreservingOperationIR
+DatumPreservingOperationIR <|-- BodyMoveIR
+DatumPreservingOperationIR <|-- BodyRotateIR
+DatumPreservingOperationIR <|-- BodyRenameIR
 SourceOperationIR <|-- BodyCopyIR
 SourceOperationIR <|-- BodyMirrorIR
 SourceOperationIR <|-- FeatureMirrorIR
@@ -790,7 +787,7 @@ those qualified cases. See the [solid patterns specification](../specifications/
 
 ```mermaid
 classDiagram
-AuthoredOriginIR <|-- PrimitivePlacementIR
+Shape3DOperationIR <|-- PrimitivePlacementIR
 PrimitivePlacementIR <|-- AttachmentIR
 PrimitivePlacementIR <|-- AlignmentIR
 PrimitivePlacementIR --> "2" Reference : exact participants
@@ -846,7 +843,7 @@ class Shape3DOperationIR {
     associative_datum(owner,normal)
     scale_pivot_relative(anchor,pivot)
 }
-class RigidDatumOperationIR {
+class DatumPreservingOperationIR {
     source : Shape3DIR
     transform_datum(point,basis)
 }
@@ -854,17 +851,16 @@ Reference --> "1" Shape3DIR : exact owner
 Shape3DIR --> "1" Shape3DOperationIR : delegates support
 Shape3DOperationIR <|-- ExtrudeIR
 Shape3DOperationIR <|-- LoftIR
-AuthoredOriginIR <|-- BooleanIR
+Shape3DOperationIR <|-- BooleanIR
 Shape3DOperationIR <|-- PrimitiveGeometryIR
 PrimitiveGeometryIR <|-- CentrallySymmetricPrimitiveIR
 CentrallySymmetricPrimitiveIR <|-- BoxIR
-Shape3DOperationIR <|-- AuthoredOriginIR
-AuthoredOriginIR <|-- SourceOperationIR
-SourceOperationIR <|-- RigidDatumOperationIR
-RigidDatumOperationIR <|-- BodyMoveIR
-RigidDatumOperationIR <|-- BodyRenameIR
-RigidDatumOperationIR <|-- BodyRotateIR
-RigidDatumOperationIR --> "1" Shape3DIR : source
+Shape3DOperationIR <|-- SourceOperationIR
+SourceOperationIR <|-- DatumPreservingOperationIR
+DatumPreservingOperationIR <|-- BodyMoveIR
+DatumPreservingOperationIR <|-- BodyRenameIR
+DatumPreservingOperationIR <|-- BodyRotateIR
+DatumPreservingOperationIR --> "1" Shape3DIR : source
 BooleanIR --> "2" Shape3DIR : join participants
 ExtrudeIR --> "0..1" SketchIR : source
 class SketchIR {
@@ -872,11 +868,10 @@ class SketchIR {
 }
 ```
 
-The rigid operation owns its transformation of the authored point and
-basis. Move changes the point symbolically; Rename preserves point and
-basis; Rotate uses the original source's authored origin as the pivot.
-The shared rigid source operation adds its owning shape's position
-once. BooleanIR computes the outermost support along matching normals.
+DatumPreservingOperationIR preserves the original associative datum.
+Move changes the point symbolically; Rename preserves point and basis;
+Rotate uses the original source's origin as the pivot. The shared
+implementation adds its owning shape's position once. BooleanIR computes the outermost support along matching normals.
 ExtrudeIR owns finite extent and profile support, LoftIR owns section
 support, and SketchIR resolves its existing allowed source plane.
 The generic Shape3DIR and Reference no longer classify these seven

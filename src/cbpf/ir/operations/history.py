@@ -187,6 +187,10 @@ class Shape3DOperationIR(OperationIR):
         """Creation has no earlier material receiver by default."""
         return None
 
+    def origin_coordinates(self) -> ScalarXYZ | None:
+        """Return an operand-derived origin, or use the result's own position."""
+        return None
+
     def has_associative_datum(self) -> bool:
         """Identify a producer or history initiating authored datum resolution."""
         return False

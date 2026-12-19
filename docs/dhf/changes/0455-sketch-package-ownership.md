@@ -577,9 +577,21 @@ Preserve the existing inspection JSON keys for unchanged definitions. Do not emi
 - Geometry hierarchy implemented; common geometry ownership and solid-specific checks migrated. Direct IR hierarchy and open-profile tests added. `ProfileMoveIR` and separate path types remain for A03/A06.
 - Updated the architecture description and IR inspection concept inventory. The first complete software gate passed source checks but stopped at the concept/export mismatch; the inventory now matches the exported geometry classes.
 - [Draft 50512213135](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50512213135), source commit [fa36c555](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/fa36c55541e5282303f55faa44b321804605242e): all eleven focused checks passed in 31.9 s, including 12 architecture tests and 2,712 unit tests.
-- Permanent qualification, source integration and CAD execution remain outstanding. A01 Body API category/ID migration remains separate and open. A03–A10 are not implemented.
+- Permanent qualification, source integration and CAD execution remain outstanding. A01 Body API category/ID migration remains separate and open. The A03 operation naming and origin ownership adjustment is separate from the remaining transformation/history implementation. A04–A10 are not implemented.
 
 #### A03 — Transformations and operation history
+
+##### Operation naming and origin ownership
+
+| Previous class | Decision | Responsibility |
+| --- | --- | --- |
+| RigidDatumOperationIR | Rename to DatumPreservingOperationIR | Preserve an existing associative datum, including its position and orientation relative to its source. Move and Rotate transform the datum; Rename leaves it unchanged. |
+| AuthoredOriginIR | Remove | Shape3DOperationIR provides optional origin_coordinates(). When no operand-derived origin is supplied, Shape3DIR uses its own position. |
+| SourceOperationIR | Retain | Provide the shared source origin and default receiver lineage for operations on an existing solid. |
+
+- Retain the existing datum eligibility and material restrictions.
+- Do not change serialized operation tags or public modeling signatures in this naming and ownership adjustment.
+- Keep Move history, planar copies and sketch operation ordering separate from this adjustment.
 
 ```mermaid
 classDiagram
@@ -590,11 +602,12 @@ classDiagram
     }
     OperationIR <|-- MoveIR
     OperationIR <|-- Shape3DOperationIR
-    Shape3DOperationIR <|-- RigidDatumOperationIR
+    Shape3DOperationIR <|-- SourceOperationIR
+    SourceOperationIR <|-- DatumPreservingOperationIR
     MoveIR <|-- Move2DIR
     MoveIR <|-- Move3DIR
     Shape2DIR <|-- Move2DIR
-    RigidDatumOperationIR <|-- Move3DIR
+    DatumPreservingOperationIR <|-- Move3DIR
     SketchIR --> Move2DIR : ordered operations
     Shape3DIR --> Move3DIR : producer
 ```

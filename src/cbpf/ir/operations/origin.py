@@ -1,8 +1,8 @@
-"""Authored origin semantics shared by body operations."""
+"""Shared source origin and associative datum behavior for solid operations."""
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarXYZ, add_xyz
@@ -13,15 +13,7 @@ if TYPE_CHECKING:
     from cbpf.shared.geometry.frame import XYZ, Frame
 
 
-class AuthoredOriginIR(Shape3DOperationIR, ABC):
-    """An operation that determines its authored origin from its operands."""
-
-    @abstractmethod
-    def origin_coordinates(self) -> ScalarXYZ:
-        """Return the authored origin without resolving native topology."""
-
-
-class SourceOperationIR(AuthoredOriginIR):
+class SourceOperationIR(Shape3DOperationIR):
     """An operation whose authored origin follows its source by default."""
 
     source: Shape3DIR
@@ -36,8 +28,8 @@ class SourceOperationIR(AuthoredOriginIR):
         return self.source.origin_coordinates()
 
 
-class RigidDatumOperationIR(SourceOperationIR):
-    """Source operation retaining associative datum identity through rigid motion."""
+class DatumPreservingOperationIR(SourceOperationIR):
+    """Preserve an associative datum through a source operation."""
 
     def has_associative_datum(self) -> bool:
         """Preserve the source's eligibility without classifying its producer."""

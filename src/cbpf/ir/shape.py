@@ -46,11 +46,7 @@ from cbpf.ir.operations.history import (
     restricted_material,
     restricted_origin,
 )
-from cbpf.ir.operations.origin import (
-    AuthoredOriginIR,
-    RigidDatumOperationIR,
-    SourceOperationIR,
-)
+from cbpf.ir.operations.origin import DatumPreservingOperationIR, SourceOperationIR
 from cbpf.ir.pattern_quantities import (
     grid_origin_index,
     linear_row,
@@ -360,8 +356,10 @@ class Shape3DIR(ShapeIR):
             raise _split_result_reference()
         if restriction is RestrictedMaterial.JOINT:
             raise _joint_result_reference()
-        if isinstance(geometry, AuthoredOriginIR):
-            return add_xyz(geometry.origin_coordinates(), self.position)
+        if isinstance(geometry, Shape3DOperationIR):
+            origin = geometry.origin_coordinates()
+            if origin is not None:
+                return add_xyz(origin, self.position)
         return self.position
 
     def center_position(self) -> tuple[float, float, float]:
@@ -548,7 +546,7 @@ class Shape3DIR(ShapeIR):
 
 
 @dataclass(frozen=True)
-class BooleanIR(AuthoredOriginIR):
+class BooleanIR(Shape3DOperationIR):
     """Composite geometry with an ordered target and tool Shape."""
 
     def allows_feature_name(self) -> bool:
@@ -818,7 +816,7 @@ class SplitSideIR:
 
 
 @dataclass(frozen=True)
-class ScaleIR(AuthoredOriginIR):
+class ScaleIR(Shape3DOperationIR):
     """Scale one material receiver about a fixed or associated point."""
 
     def material_restriction(self) -> RestrictedMaterial:
@@ -942,7 +940,7 @@ class ScaleIR(AuthoredOriginIR):
 
 
 @dataclass(frozen=True)
-class BodyMoveIR(RigidDatumOperationIR):
+class BodyMoveIR(DatumPreservingOperationIR):
     """An ordered relative translation of a previously constructed body."""
 
     source: Shape3DIR
@@ -1151,7 +1149,7 @@ class BodyCopyIR(SourceOperationIR):
 
 
 @dataclass(frozen=True)
-class BodyRenameIR(RigidDatumOperationIR):
+class BodyRenameIR(DatumPreservingOperationIR):
     """A native body rename retaining its source geometry."""
 
     source: Shape3DIR
@@ -1189,7 +1187,7 @@ class BodyRenameIR(RigidDatumOperationIR):
 
 
 @dataclass(frozen=True)
-class BodyRotateIR(RigidDatumOperationIR):
+class BodyRotateIR(DatumPreservingOperationIR):
     """Ordered rigid body rotation about the source's authored origin."""
 
     source: Shape3DIR
@@ -1674,7 +1672,7 @@ class Reference:
         return {"owner": self.owner.to_dict(), "name": self.name}
 
 
-class PrimitivePlacementIR(AuthoredOriginIR):
+class PrimitivePlacementIR(Shape3DOperationIR):
     """Common relative placement of a primitive against an authored support."""
 
     target: Reference

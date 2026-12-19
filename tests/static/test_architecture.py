@@ -2577,7 +2577,13 @@ def test_retired_frontend_shape_modules_are_absent() -> None:
 
 def test_retired_ir_geometry_and_operation_names_are_absent() -> None:
     """Reject obsolete type names in active product source."""
-    retired = {"ProfileIR", "SketchEntityIR", "AuthoredOperationIR"}
+    retired = {
+        "ProfileIR",
+        "SketchEntityIR",
+        "AuthoredOperationIR",
+        "AuthoredOriginIR",
+        "RigidDatumOperationIR",
+    }
     for path in SOURCE.rglob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         names = {

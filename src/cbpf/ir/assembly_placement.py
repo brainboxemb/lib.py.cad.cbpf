@@ -19,7 +19,7 @@ from cbpf.ir.coordinates import (
     scale_xyz,
     subtract_xyz,
 )
-from cbpf.ir.operations.origin import RigidDatumOperationIR
+from cbpf.ir.operations.origin import DatumPreservingOperationIR
 from cbpf.ir.parameter import same_scalar_expression
 from cbpf.ir.pose import OwnerPoses
 from cbpf.ir.shape import Reference
@@ -114,7 +114,7 @@ def _local_datum(datum: OccurrenceDatum) -> tuple[ScalarXYZ, Frame]:
     )
     reference = Reference(datum.shape, name)
     geometry = datum.shape.geometry
-    if reference.is_extrusion_datum or isinstance(geometry, RigidDatumOperationIR):
+    if reference.is_extrusion_datum or isinstance(geometry, DatumPreservingOperationIR):
         # Rigid history retains its existing qualified authored datum policy.
         return reference.extrusion_datum()
     support = reference.primitive_datum()
