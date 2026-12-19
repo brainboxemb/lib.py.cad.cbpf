@@ -9,11 +9,11 @@ from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ComponentIR, ModelIR, Shape3DIR
 from cbpf.ir.operations.history import (
-    lineage_of,
     MaterialUse,
+    RestrictedMaterial,
+    lineage_of,
     restricted_material,
     restricted_origin,
-    RestrictedMaterial,
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
@@ -23,9 +23,9 @@ from cbpf.ir.shape import (
     BooleanIR,
     Move3DIR,
     ScaleIR,
-    split_history,
     SplitIR,
     SplitSideIR,
+    split_history,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane

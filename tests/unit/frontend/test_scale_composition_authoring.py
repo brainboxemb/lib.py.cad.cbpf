@@ -7,7 +7,7 @@ from cbpf.frontend.authoring import collect_roots
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import parameter_references
 from cbpf.ir.parameter_units import resolve_parameters
-from cbpf.ir.scalar import scalar_value, ScalarIR
+from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.shape import BodyRotateIR, Move3DIR, ScaleIR
 
 
