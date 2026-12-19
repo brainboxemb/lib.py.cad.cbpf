@@ -190,7 +190,7 @@ flowchart LR
     Components["Component authoring"] --> Body
     Body --> Operand["Operand / Application"]
     Body --> Ownership["Authoring registration"]
-    Body --> IR["Neutral ShapeIR"]
+    Body --> IR["Neutral Shape3DIR"]
 ```
 
 The shared application commit in Shape3D registers the result
@@ -252,7 +252,7 @@ class Shape2D {
 class SketchIR
 class OpenChainIR
 class PatternProfileSelectionIR
-class SketchEntityIR
+class Entity2DIR
 class SketchOperationIR
 Sketch --> "0..1" SketchChain : current builder
 SketchChain --> "1" Sketch : exact owner
@@ -266,7 +266,7 @@ SketchPattern ..> SketchProfileSelection : select or exclude
 SketchProfileSelection --> "1" Sketch : exact owner
 SketchProfileSelection --> "1" PatternProfileSelectionIR
 Shape2D --> "0..1" Sketch : optional owner
-Sketch --> "0..*" SketchEntityIR : ordered entities
+Sketch --> "0..*" Entity2DIR : ordered entities
 Sketch --> "0..*" SketchOperationIR : ordered patterns
 Sketch --> "0..1" SketchIR : completed value
 ```
@@ -288,12 +288,12 @@ above. The current module combines scope, chain, pattern and selection
 responsibilities. This is an open source-organization defect tracked by
 [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842) and
 [Change 0455](../changes/0455-sketch-package-ownership.md); the proposed
-common frontend Shape base is implemented by A01. Sketch remains a separate work area. The remaining geometry and operation ownership changes are proposed.
+common frontend Shape base is implemented by A01. Sketch remains a separate work area. A02 defines the common IR geometry and operation contracts. The remaining ownership and construction changes are proposed in A03–A10.
 
 ## 3. Model intent, identity and history
 
 A Shape3D is an authored value, not a SolidCraft body handle. An operation
-returns a new Shape3D and retains its exact preceding ShapeIR and any
+returns a new Shape3D and retains its exact preceding Shape3DIR and any
 operands. Authoring registration identifies the owning component and
 the surviving roots. The existing operand contract prepares applications
 before committing authoring state; unrelated or invalid operands must
@@ -302,36 +302,46 @@ placement intent without becoming an independent solid.
 
 ### 3.0 Shape and Operation domain model (S185)
 
-The following detailed design describes accepted Change 0454 at DEV
-65c25d96, permanent qualification 50474387794 and immutable snapshot
-3177c3db. The [completion review](../history/reviews/step0185-semantic-revolved-edges.md)
+The current model builds on accepted Change 0454 at DEV 65c25d96,
+permanent qualification 50474387794 and immutable snapshot 3177c3db.
+Change 0455 A02 separates the geometry hierarchy from the operation
+hierarchy and clarifies the common and solid-specific contracts. The [completion review](../history/reviews/step0185-semantic-revolved-edges.md)
 records the reviewed scope and retained limitations. The prior [S185 object-model review](../../notes/planning/s185-object-model-review.md)
 records the defect and earlier architecture evidence. The actual
 source owners are [history.py](../../../src/cbpf/ir/operations/history.py),
 [origin.py](../../../src/cbpf/ir/operations/origin.py),
-[ShapeIR](../../../src/cbpf/ir/shape.py), and
+[ShapeIR and Shape2DIR](../../../src/cbpf/ir/geometry.py),
+[Shape3DIR](../../../src/cbpf/ir/shape.py), and
 [frontend Shape3D](../../../src/cbpf/frontend/shapes/shape3d.py).
 
 ```mermaid
 classDiagram
 direction TB
 class Shape3D {
-    _intent : ShapeIR
+    _intent : Shape3DIR
     fillet()
     chamfer()
     circular_pattern()
 }
 class ShapeIR {
+    <<abstract>>
+    to_dict()
+}
+class Shape2DIR {
+    <<abstract>>
+    is_profile_expression()
+}
+class Shape3DIR {
     geometry
     position
-    producer : OperationIR
+    producer : Shape3DOperationIR
     operations : ShapeOperationCollection
 }
-class AuthoredOperationIR {
+class OperationIR {
     <<abstract>>
     operands() OperandCollection
 }
-class OperationIR {
+class Shape3DOperationIR {
     to_dict()
     lineage()
     operands() OperandCollection
@@ -358,7 +368,7 @@ class AuthoredOriginIR {
     origin_coordinates()
 }
 class SourceOperationIR {
-    source : ShapeIR
+    source : Shape3DIR
     lineage()
 }
 class ExtrudeIR
@@ -381,7 +391,7 @@ class OperationCollection {
     __getitem__()
 }
 class ShapeOperationCollection {
-    result : ShapeIR
+    result : Shape3DIR
     snapshots()
     ordered()
     offsets(targets)
@@ -416,39 +426,41 @@ class RestrictedMaterial {
     accepts(use)
 }
 
-Shape3D --> "1" ShapeIR : immutable intent
-ShapeIR --> "1" OperationIR : resolved producer
-ShapeIR --> "0..1" SplitSideIR : selected output role
-ShapeIR ..> ShapeOperationCollection : derived view
+ShapeIR <|-- Shape2DIR
+ShapeIR <|-- Shape3DIR
+Shape3D --> "1" Shape3DIR : immutable intent
+Shape3DIR --> "1" Shape3DOperationIR : resolved producer
+Shape3DIR --> "0..1" SplitSideIR : selected output role
+Shape3DIR ..> ShapeOperationCollection : derived view
 OperationCollection <|-- ShapeOperationCollection
-ShapeOperationCollection --> "1" ShapeIR : result
-OperationCollection ..> AuthoredOperationIR : exact original instances
-AuthoredOperationIR <|-- OperationIR
-AuthoredOperationIR ..> OperandCollection : derived view
+ShapeOperationCollection --> "1" Shape3DIR : result
+OperationCollection ..> OperationIR : exact original instances
+OperationIR <|-- Shape3DOperationIR
+OperationIR ..> OperandCollection : derived view
 OperandCollection *-- "0..*" OperandReference
-OperationIR ..> Lineage : returns when applied
-OperationIR ..> RestrictedMaterial : declares restriction
-Lineage --> "1" ShapeIR : receiver
-Lineage --> "0..*" ShapeIR : tools
-OperationIR <|-- PrimitiveGeometryIR
-OperationIR <|-- AuthoredOriginIR
-OperationIR <|-- ExtrudeIR
-OperationIR <|-- RevolveIR
-OperationIR <|-- LoftIR
-OperationIR <|-- SheetBaseIR
-OperationIR <|-- JointCutIR
-OperationIR <|-- SplitIR
+Shape3DOperationIR ..> Lineage : returns when applied
+Shape3DOperationIR ..> RestrictedMaterial : declares restriction
+Lineage --> "1" Shape3DIR : receiver
+Lineage --> "0..*" Shape3DIR : tools
+Shape3DOperationIR <|-- PrimitiveGeometryIR
+Shape3DOperationIR <|-- AuthoredOriginIR
+Shape3DOperationIR <|-- ExtrudeIR
+Shape3DOperationIR <|-- RevolveIR
+Shape3DOperationIR <|-- LoftIR
+Shape3DOperationIR <|-- SheetBaseIR
+Shape3DOperationIR <|-- JointCutIR
+Shape3DOperationIR <|-- SplitIR
 AuthoredOriginIR <|-- SourceOperationIR
 AuthoredOriginIR <|-- BooleanIR
 SourceOperationIR <|-- EdgeModifierIR
 SourceOperationIR <|-- HoleIR
 SourceOperationIR <|-- BodyPatternIR
-SourceOperationIR --> "1" ShapeIR : source
-SplitSideIR --> "1" ShapeIR : exact split producer
+SourceOperationIR --> "1" Shape3DIR : source
+SplitSideIR --> "1" Shape3DIR : exact split producer
 ```
 
 The class diagram is deliberately not a family of public wrappers.
-An ordinary primitive and a composite solid both use ShapeIR. A
+An ordinary primitive and a composite solid both use Shape3DIR. A
 composite result is distinguished by its operation and operands, not
 a parallel CompositeShape implementation. SplitSideIR describes a
 selected output role, not another producing operation. Its producer
@@ -458,25 +470,28 @@ Component and occurrence ownership remains distinct.
 
 | Class / relationship | Invariant |
 | --- | --- |
-| ShapeIR.geometry | OperationIR or an explicit SplitSideIR output role. Construction, inspection, default center placement and ordered relative Move no longer enumerate concrete solid operations. Analytic primitive and attachment datum behavior remains specialized. |
-| ShapeIR.producer | Original operation object; resolves a selected partition role to its actual producer. No new operation is allocated on lookup. |
-| OperationIR | Abstract inspection contract for actual solid producers. Creation defaults to no receiver; applied operations expose existing Lineage. Concrete fields and validation remain in their owners. Both producers and output roles expose lineage directly. |
+| ShapeIR | Abstract geometry contract for inspection. Shape2DIR and Shape3DIR are its two domains; SketchIR remains a separate work-area definition. |
+| OperationIR | Common abstract operand contract for explicit operations, independent of geometry dimensions and CAD backends. |
+| Shape3DIR.geometry | Shape3DOperationIR or an explicit SplitSideIR output role. Construction, inspection, default center placement and ordered relative Move no longer enumerate concrete solid operations. Analytic primitive and attachment datum behavior remains specialized. |
+| Shape3DIR.producer | Original operation object; resolves a selected partition role to its actual producer. No new operation is allocated on lookup. |
+| Shape3DOperationIR | Abstract inspection contract for actual solid producers. Creation defaults to no receiver; applied operations expose existing Lineage. Concrete fields and validation remain in their owners. Both producers and output roles expose lineage directly. |
 | OperandCollection | Ordered, immutable tuple of references to original typed objects. Material receiver, tools, support, profile sections, guides, axes, selection and earlier operation roles are distinct. Not a second dependency graph. |
-| OperationCollection | Read-only view over an exact ShapeIR. One cycle-safe _walk owns traversal. ordered() returns actual operation objects oldest first; snapshots() returns exact ShapeIR objects newest first. |
+| OperationCollection | Shared read-only ordered view of original operation objects and exact identity lookup. |
+| ShapeOperationCollection | Solid receiver history. One cycle-safe _walk owns traversal; ordered() returns operations oldest first and snapshots() returns Shape3DIR results newest first. |
 | Receiver history view | `receiver_history` delegates to snapshots(include_creation=False) for existing material-application queries; it contains no separate history traversal or selector. |
-| Primitive placement | ShapeIR and the SolidCraft translator use PrimitivePlacementIR for common geometry, copy dependency collection and numeric placement. Attachment retains its exact observed-support route. |
+| Primitive placement | Shape3DIR and the SolidCraft translator use PrimitivePlacementIR for common geometry, copy dependency collection and numeric placement. Attachment retains its exact observed-support route. |
 | Adapter source history | Shell-relative face resolution, moved cylinder tool selection and stable Scale/Split source validation consume the same original snapshots. The SolidCraft adapter retains its separate eligibility and observed topology rules; Scale and Split share unannotated source validation. |
-| Operation names | The producer supplies the exact eligible receiver, or none. ShapeIR validates spelling and receiver-history uniqueness; feature-name policy stays separate. Only the existing edge modifier family supplies a receiver for operation names. |
+| Operation names | The producer supplies the exact eligible receiver, or none. Shape3DIR validates spelling and receiver-history uniqueness; feature-name policy stays separate. Only the existing edge modifier family supplies a receiver for operation names. |
 | Restricted material ownership | One identity closure and exclusivity validator in component material ownership; Split restrictions share the same membership set. Exact selected roles remain separately accounted for. |
 | Observed body effects | BodyResponse validates changed-only effects in the returned CAD inventory. Command-specific eligibility and exact BodyExecution result keys remain independent. |
 | Planned material continuation | ShapeTranslator keeps one exact-key restriction map and applies RestrictedMaterial.accepts. Stable scalar source and owner scope are shared; selected roles and command-specific constraints remain explicit. |
 | Command result and primitive lowering | Command declares result role and material demand; PlannedCommand retains fixed participation and independent text metadata. PrimitiveCommand owns creation/Boolean serialization, and BodyCommand shares optional receiver binding. Geometry fields remain on concrete commands; observed effect validation is independent. |
 | Source-result lifetime | CopyBodyCommand and MirrorCommand declare preservation of the original logical target result. The same declaration determines planned availability and observed independent creation/consumption; ordinary receiver operations advance the logical key. Exact name, ownership and dependent removal checks remain separate. |
 | Planned receiver history | One ordered scalar target traversal supplies exact authored source paths and applied feature spans. Tools, fixed participants and role-valued targets are not flattened into that path. Cyclic histories cannot be accepted as complete spans. |
-| Datum and positioning admission | ShapeIR uses the declared material restriction for datum availability and the shared operation collection for the primitive source of a Move. Ordinary and retained Move share lowering; the latter still requires owner-local positioning. |
+| Datum and positioning admission | Shape3DIR uses the declared material restriction for datum availability and the shared operation collection for the primitive source of a Move. Ordinary and retained Move share lowering; the latter still requires owner-local positioning. |
 | Observed sketch relationships | The SolidCraft relationship binder validates original and projected curve inventories once for anchors, dimensions and geometric constraints. The executor retains authored command order and independent solved identity/value checks. |
-| Restricted result metadata | ShapeIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver's name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata. |
-| Reference admission | Face and Reference use one ShapeIR check against the existing restricted material history. Analytic datum calculations and observed face binding retain their separate responsibilities. |
+| Restricted result metadata | Shape3DIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver's name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata. |
+| Reference admission | Face and Reference use one Shape3DIR check against the existing restricted material history. Analytic datum calculations and observed face binding retain their separate responsibilities. |
 | Relative Move | Retained and ordinary composite results use the same ordered BodyMoveIR construction. Both Move authoring paths consult the same material restriction guard. Selected-side activation and exact owner accounting remain separate from construction. |
 | Applied Pattern and Mirror sources | Both use the same exact receiver offsets and `ShapeOperationCollection.resolve_refs()`. Encoding and decoding walk the original receiver only once per selection. One or more original operations are stored as `operation_refs`; a named Feature handle resolves the same original operation as its applied operand. Backend eligibility is separate from identity. |
 | Source continuity | RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival. |
@@ -487,7 +502,7 @@ Component and occurrence ownership remains distinct.
 The overview above shows the shared structure. The following two class
 diagrams enumerate the currently implemented solid producers. They
 are separated to keep the diagrams readable; both use the same
-OperationIR base. PrimitiveGeometryIR is the sole analytic primitive contract. ShapeIR consumes it rather
+Shape3DOperationIR base. PrimitiveGeometryIR is the sole analytic primitive contract. Shape3DIR consumes it rather
 than enumerating concrete types. The primitives own their attachment
 orientation behavior; SolidCraft retains explicit translator
 registration and rejects unregistered geometry.
@@ -495,21 +510,21 @@ registration and rejects unregistered geometry.
 ```mermaid
 classDiagram
 direction LR
-OperationIR <|-- PrimitiveGeometryIR
+Shape3DOperationIR <|-- PrimitiveGeometryIR
 PrimitiveGeometryIR <|-- CentrallySymmetricPrimitiveIR
 CentrallySymmetricPrimitiveIR <|-- BoxIR
 CentrallySymmetricPrimitiveIR <|-- CylinderIR
 PrimitiveGeometryIR <|-- ConeIR
 CentrallySymmetricPrimitiveIR <|-- SphereIR
 CentrallySymmetricPrimitiveIR <|-- TorusIR
-OperationIR <|-- ExtrudeIR
-OperationIR <|-- RevolveIR
-OperationIR <|-- LoftIR
-OperationIR <|-- SheetBaseIR
-OperationIR <|-- SheetContourFlangeIR
-OperationIR <|-- JointCutIR
-OperationIR <|-- SplitIR
-OperationIR <|-- AuthoredOriginIR
+Shape3DOperationIR <|-- ExtrudeIR
+Shape3DOperationIR <|-- RevolveIR
+Shape3DOperationIR <|-- LoftIR
+Shape3DOperationIR <|-- SheetBaseIR
+Shape3DOperationIR <|-- SheetContourFlangeIR
+Shape3DOperationIR <|-- JointCutIR
+Shape3DOperationIR <|-- SplitIR
+Shape3DOperationIR <|-- AuthoredOriginIR
 AuthoredOriginIR <|-- PrimitivePlacementIR
 PrimitivePlacementIR <|-- AttachmentIR
 PrimitivePlacementIR <|-- AlignmentIR
@@ -520,12 +535,12 @@ SheetBaseIR --> "1" SheetRuleIR : rule
 SheetBaseIR --> "1" SketchIR : blank
 SheetContourFlangeIR --> "1" SketchIR : guide
 SheetContourFlangeIR --> "1" SheetRuleIR : rule
-JointCutIR --> "2..*" ShapeIR : targets
-JointCutIR --> "1" ShapeIR : tool
-SplitIR --> "1" ShapeIR : stock
+JointCutIR --> "2..*" Shape3DIR : targets
+JointCutIR --> "1" Shape3DIR : tool
+SplitIR --> "1" Shape3DIR : stock
 ```
 
-ExtrudeIR accepts either one SketchIR or one planar ProfileIR; the
+ExtrudeIR accepts either one SketchIR or one planar Shape2DIR; the
 diagram shows its sketch alternative. Loft currently accepts exactly
 two ordered sections; their identity and order remain explicit.
 The typed operands are existing objects, not generic parameter
@@ -535,7 +550,7 @@ remain fields of the actual operation.
 ```mermaid
 classDiagram
 direction LR
-OperationIR <|-- AuthoredOriginIR
+Shape3DOperationIR <|-- AuthoredOriginIR
 AuthoredOriginIR <|-- BooleanIR
 AuthoredOriginIR <|-- ScaleIR
 AuthoredOriginIR <|-- SourceOperationIR
@@ -557,10 +572,10 @@ SourceOperationIR <|-- SheetEdgeFlangeIR
 SourceOperationIR <|-- SheetHemIR
 SourceOperationIR <|-- SheetPathFlangeIR
 SourceOperationIR <|-- SheetPerforateIR
-BooleanIR --> "1" ShapeIR : left receiver
-BooleanIR --> "1" ShapeIR : right tool
-SourceOperationIR --> "1" ShapeIR : source
-ScaleIR --> "1" ShapeIR : source
+BooleanIR --> "1" Shape3DIR : left receiver
+BooleanIR --> "1" Shape3DIR : right tool
+SourceOperationIR --> "1" Shape3DIR : source
+ScaleIR --> "1" Shape3DIR : source
 ```
 
 The existing frontend Operand protocol and Application are the
@@ -581,14 +596,14 @@ class Application {
 class Shape3D
 class PlacedHole
 class PlacedPlasticFeature
-class ShapeIR
-class OperationIR
+class Shape3DIR
+class Shape3DOperationIR
 Operand <|.. Shape3D
 Operand <|.. PlacedHole
 Operand <|.. PlacedPlasticFeature
 Operand ..> Application : prepares
-Application --> "1..*" ShapeIR : exact prepared steps
-ShapeIR --> "1" OperationIR : resolved producer
+Application --> "1..*" Shape3DIR : exact prepared steps
+Shape3DIR --> "1" Shape3DOperationIR : resolved producer
 ```
 
 Application's consumed objects are original authoring roots, typed
@@ -603,14 +618,14 @@ and material-result roles remain separate from this protocol.
 
 ```mermaid
 flowchart TB
-    R3["final : ShapeIR"] --> C["chamfer : EdgeModifierIR"]
-    C -->|receiver| R2["repeated : ShapeIR"]
+    R3["final : Shape3DIR"] --> C["chamfer : EdgeModifierIR"]
+    C -->|receiver| R2["repeated : Shape3DIR"]
     R2 --> P["repeat : BodyPatternIR"]
-    P -->|receiver| R1["drilled : ShapeIR"]
+    P -->|receiver| R1["drilled : Shape3DIR"]
     P -. selected operation .-> H["drill : HoleIR"]
     R1 --> H
-    H -->|receiver| R0["blank : ShapeIR"]
-    R0 --> E["extrude or revolve : OperationIR"]
+    H -->|receiver| R0["blank : Shape3DIR"]
+    R0 --> E["extrude or revolve : Shape3DOperationIR"]
     E -->|profile| S["section : SketchIR"]
     R3 -. derived .-> O["operations : OperationCollection"]
     O -. original instances .-> E
@@ -632,7 +647,7 @@ observed CAD identities are kept separate from these authored objects.
 sequenceDiagram
     participant F as Shape3D / frontend
     participant C as OperationCollection
-    participant O as OperationIR
+    participant O as Shape3DOperationIR
     participant P as PlanContext
     participant T as TopologyExecutor
     F->>C: source_path(profile, definition discovery)
@@ -779,7 +794,7 @@ AuthoredOriginIR <|-- PrimitivePlacementIR
 PrimitivePlacementIR <|-- AttachmentIR
 PrimitivePlacementIR <|-- AlignmentIR
 PrimitivePlacementIR --> "2" Reference : exact participants
-ShapeIR --> PrimitivePlacementIR : authored frame
+Shape3DIR --> PrimitivePlacementIR : authored frame
 Reference ..> PrimitivePlacementIR : original child geometry
 class PrimitivePlacementIR {
     center_frame()
@@ -794,7 +809,7 @@ class PrimitivePlacementIR {
 Attachment and alignment share their original participants, placement
 boundary lineage and authored frame contract. Their distinct mating
 and parallel displacement calculations remain in the concrete
-operations. ShapeIR and Reference no longer enumerate the two
+operations. Shape3DIR and Reference no longer enumerate the two
 concrete relative-placement types. Reference resolves local cardinal
 supports using the original child geometry rather than the
 world-oriented effective primitive. SolidCraft retains explicit
@@ -803,7 +818,7 @@ mappings and its observed-support restriction.
 ### Authored associative datum resolution
 
 A body reference delegates authored support resolution to the operation
-that produced its exact ShapeIR snapshot. The operation declares
+that produced its exact Shape3DIR snapshot. The operation declares
 whether it initiates the associative path and separately resolves
 qualified support. Box contributes its analytic support when joining
 another eligible producer, but does not initiate the path by itself.
@@ -815,42 +830,42 @@ adapter responsibilities.
 classDiagram
 direction TB
 class Reference {
-    owner : ShapeIR
+    owner : Shape3DIR
     is_extrusion_datum
     extrusion_datum()
 }
-class ShapeIR {
+class Shape3DIR {
     geometry
     position
     has_associative_datum()
     associative_datum(normal)
     primitive_cardinal_datum(normal)
 }
-class OperationIR {
+class Shape3DOperationIR {
     has_associative_datum()
     associative_datum(owner,normal)
     scale_pivot_relative(anchor,pivot)
 }
 class RigidDatumOperationIR {
-    source : ShapeIR
+    source : Shape3DIR
     transform_datum(point,basis)
 }
-Reference --> "1" ShapeIR : exact owner
-ShapeIR --> "1" OperationIR : delegates support
-OperationIR <|-- ExtrudeIR
-OperationIR <|-- LoftIR
+Reference --> "1" Shape3DIR : exact owner
+Shape3DIR --> "1" Shape3DOperationIR : delegates support
+Shape3DOperationIR <|-- ExtrudeIR
+Shape3DOperationIR <|-- LoftIR
 AuthoredOriginIR <|-- BooleanIR
-OperationIR <|-- PrimitiveGeometryIR
+Shape3DOperationIR <|-- PrimitiveGeometryIR
 PrimitiveGeometryIR <|-- CentrallySymmetricPrimitiveIR
 CentrallySymmetricPrimitiveIR <|-- BoxIR
-OperationIR <|-- AuthoredOriginIR
+Shape3DOperationIR <|-- AuthoredOriginIR
 AuthoredOriginIR <|-- SourceOperationIR
 SourceOperationIR <|-- RigidDatumOperationIR
 RigidDatumOperationIR <|-- BodyMoveIR
 RigidDatumOperationIR <|-- BodyRenameIR
 RigidDatumOperationIR <|-- BodyRotateIR
-RigidDatumOperationIR --> "1" ShapeIR : source
-BooleanIR --> "2" ShapeIR : join participants
+RigidDatumOperationIR --> "1" Shape3DIR : source
+BooleanIR --> "2" Shape3DIR : join participants
 ExtrudeIR --> "0..1" SketchIR : source
 class SketchIR {
     associative_frame()
@@ -864,7 +879,7 @@ The shared rigid source operation adds its owning shape's position
 once. BooleanIR computes the outermost support along matching normals.
 ExtrudeIR owns finite extent and profile support, LoftIR owns section
 support, and SketchIR resolves its existing allowed source plane.
-The generic ShapeIR and Reference no longer classify these seven
+The generic Shape3DIR and Reference no longer classify these seven
 concrete operation families for associative datum resolution.
 
 ### 3.1 Applied-source selection
@@ -962,7 +977,7 @@ All executors --> ExecutionContext --> SolidCraft session
 
 The following class diagram connects the authored graph to planning
 and owner-local execution. The authored_result association is not a
-new result key; it is only the exact ShapeIR used to produce a plan
+new result key; it is only the exact Shape3DIR used to produce a plan
 step. ResultKey identifies current material in the execution ledger.
 
 ```mermaid
@@ -981,7 +996,7 @@ class PlannedCommand {
     target : ResultKey
     tool : ResultKey
     fixed_targets : tuple
-    authored_result : ShapeIR
+    authored_result : Shape3DIR
     target_demand
     result_role
     bind_material()
@@ -1008,7 +1023,7 @@ class PrimitiveCommand {
     creation_parameters()
     to_dict()
 }
-class ShapeIR
+class Shape3DIR
 class SolidExecutor {
     execute(model)
 }
@@ -1052,7 +1067,7 @@ PrimitiveCommand <|-- CylinderCommand
 PrimitiveCommand <|-- ConeCommand
 PrimitiveCommand <|-- SphereCommand
 PrimitiveCommand <|-- TorusCommand
-PlannedCommand --> "0..1" ShapeIR : authored result
+PlannedCommand --> "0..1" Shape3DIR : authored result
 PlannedCommand ..> ResultRef : role-valued key
 PlannedCommand --> "0..*" NamedPick : demands
 SolidExecutor --> ShapeTranslator : obtains plan
@@ -1174,7 +1189,7 @@ flowchart TD
     Validate --> Declare["Declare and verify model parameters"]
     Declare --> Kind{"Root kind?"}
     Kind -->|Single SketchIR| Sketch["Sketch execution"]
-    Kind -->|Independent ProfileIR| Reject["Unsupported operation"]
+    Kind -->|Independent Shape2DIR| Reject["Unsupported operation"]
     Kind -->|Components or placements| Assembly["AssemblyExecutor: definitions, occurrences, local plans"]
     Kind -->|Solids| Solid["SolidExecutor: ShapeTranslator.plan_model"]
     Assembly --> Local["Local solid execution where required"]
@@ -1349,31 +1364,32 @@ eligibility; they do not prove CAD support for additional operations.
 
 | Responsibility | Owner | Remaining review |
 | --- | --- | --- |
-| Material restriction and dependency | Exact operation or output role; OperationCollection traversal; ShapeIR reference and result metadata validation; component material ownership consumes the restriction | Distinguish remaining placement eligibility from material continuation and observed support. |
-| Authored feature naming and repeat eligibility | OperationIR and applicable overrides, including exact name-eligible receiver and common repeat eligibility | Retain separate SolidCraft command eligibility and observed feature identity. |
+| Material restriction and dependency | Exact operation or output role; OperationCollection traversal; Shape3DIR reference and result metadata validation; component material ownership consumes the restriction | Distinguish remaining placement eligibility from material continuation and observed support. |
+| Authored feature naming and repeat eligibility | Shape3DOperationIR and applicable overrides, including exact name-eligible receiver and common repeat eligibility | Retain separate SolidCraft command eligibility and observed feature identity. |
 | Named feature face availability and join sources | Producer declares eligibility; OperationCollection resolves exact named snapshots and ordered join operands | Observed topology remains a separate backend responsibility; mixed operation/profile selection reuses its resolved contour boundary. |
-| Origin, center, frame and orientation | Operation-owned associative datum, PrimitiveGeometryIR, PrimitivePlacementIR and ShapeIR coordinate composition | Review remaining absolute-position and analytic frame guards; do not equate authored support with observed CAD geometry. |
+| Origin, center, frame and orientation | Operation-owned associative datum, PrimitiveGeometryIR, PrimitivePlacementIR and Shape3DIR coordinate composition | Review remaining absolute-position and analytic frame guards; do not equate authored support with observed CAD geometry. |
 | Complete and selected material sets | SplitIR, SplitSideIR, JointCutIR and execution result keys | Audit identity, consumption, ownership and all multi-result paths. |
 | Backend planning | ShapeTranslator and operation-family translators; shared section planning and original receiver snapshots for stable source checks | Inspect remaining observed topology and solver binding decisions separately from neutral ownership. |
-| Sketch and Component | Common AuthoredOperationIR and OperationCollection views; sketch-local addresses; occurrence-owned chronology and shared owner poses | Geometric constraints use the common operand view; solver binding and assembly realization remain adapter responsibilities. |
+| Sketch and Component | Common OperationIR and OperationCollection views; sketch-local addresses; occurrence-owned chronology and shared owner poses | Geometric constraints use the common operand view; solver binding and assembly realization remain adapter responsibilities. |
 
 #### Cross-domain ownership comparison
 
 The solid domain now exposes original operation objects through one
 receiver-history view. The sketch and assembly domains already have
-different identity models. They now share AuthoredOperationIR and its
-OperandCollection contract, but only solid OperationIR has material
+different identity models. They now share OperationIR and its
+OperandCollection contract, but only solid Shape3DOperationIR has material
 receiver lineage. Sketch-local addresses and occurrence dependencies
 remain different typed operands.
 
 ```mermaid
 classDiagram
-class AuthoredOperationIR {
+class OperationIR {
     <<abstract>>
     operands() OperandCollection
 }
-class OperationIR
-class ProfileIR
+class Shape3DOperationIR
+class Boolean2DIR
+class ProfileMoveIR
 class OperandCollection
 class SketchIR {
     entities
@@ -1398,7 +1414,7 @@ class PatternSourceIR {
 class RectangularPatternIR
 class CircularPatternIR
 class SketchMirrorIR
-class ShapeIR
+class Shape3DIR
 class OperationCollection {
     <<abstract>>
     ordered()
@@ -1446,11 +1462,12 @@ class OccurrencePatternIR {
 }
 class PlacementIR
 class JointIR
-AuthoredOperationIR <|-- OperationIR
-AuthoredOperationIR <|-- ProfileIR
-AuthoredOperationIR <|-- SketchOperationIR
-AuthoredOperationIR <|-- OccurrenceOperationIR
-AuthoredOperationIR ..> OperandCollection : derived view
+OperationIR <|-- Shape3DOperationIR
+OperationIR <|-- Boolean2DIR
+OperationIR <|-- ProfileMoveIR
+OperationIR <|-- SketchOperationIR
+OperationIR <|-- OccurrenceOperationIR
+OperationIR ..> OperandCollection : derived view
 SketchIR --> "0..*" SketchOperationIR : exact ordered operations
 SketchOperationIR --> "1" PatternSourceIR : local source
 SketchOperationIR <|-- RectangularPatternIR
@@ -1458,10 +1475,10 @@ SketchOperationIR <|-- CircularPatternIR
 SketchOperationIR <|-- SketchMirrorIR
 OperationCollection <|-- ShapeOperationCollection
 OperationCollection <|-- OrderedOperationCollection
-ShapeIR ..> ShapeOperationCollection : receiver history
+Shape3DIR ..> ShapeOperationCollection : receiver history
 SketchIR ..> OrderedOperationCollection : existing copy operations
 ComponentIR ..> OrderedOperationCollection : existing occurrence actions
-ComponentIR --> "0..*" ShapeIR : owned solid roots
+ComponentIR --> "0..*" Shape3DIR : owned solid roots
 ComponentIR --> "0..*" ComponentIR : nested definitions
 ComponentIR --> "0..*" OccurrenceOperationIR : ordered actions
 OccurrenceOperationIR <|-- OccurrenceIR
@@ -1478,8 +1495,9 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Sketch | Positioned SketchEntityIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
-| Shape3D | Exact immutable result snapshots, OperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
+| Shape2D | Primitive geometry seeds implement Shape2DIR; explicit Boolean2DIR and ProfileMoveIR expressions also implement OperationIR. Original operands are retained. | Open paths remain geometry but are not valid material profiles. |
+| Sketch | Positioned Entity2DIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
+| Shape3D | Exact immutable result snapshots, Shape3DOperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
 
 The component material-ownership walk now uses the same declared
@@ -1503,8 +1521,8 @@ omitted grid. The SolidCraft translator explicitly refuses a neutral
 subtype without a supported command mapping. The existing public API
 and serialized sketch pattern sequence are unchanged.
 
-The closed entity contract is now an abstract subtype of ProfileIR.
-SketchIR validates membership through SketchEntityIR; all nine existing
+The closed entity contract is an abstract subtype of Shape2DIR, not an operation.
+SketchIR validates membership through Entity2DIR; all nine existing
 closed entity classes implement it. The shared translation method
 computes symbolic coordinates and delegates immutable reconstruction to
 the concrete entity's typed with_position method. This preserves existing
@@ -1512,29 +1530,35 @@ dataclass fields and constructor order without unchecked casts. Sketch
 authoring updates the existing owner slot; independent ProfileMoveIR
 lowering uses the same entity translation without consuming the
 original expression. Boolean2DIR and ProfileMoveIR remain independent
-material expressions; the open chain is not a closed profile.
+material expressions. OpenChainIR is also a Shape2DIR, but its
+is_profile_expression() returns false. Boolean and extrusion validation
+reject it as a material profile.
 
 ```mermaid
 classDiagram
 direction LR
-AuthoredOperationIR <|-- ProfileIR
-ProfileIR <|-- SketchEntityIR
-ProfileIR <|-- Boolean2DIR
-ProfileIR <|-- ProfileMoveIR
-SketchEntityIR <|-- Rectangle2DIR
-SketchEntityIR <|-- Circle2DIR
-SketchEntityIR <|-- ContourIR
-SketchEntityIR <|-- RoundedRectangle2DIR
-SketchEntityIR <|-- Ellipse2DIR
-SketchEntityIR <|-- RegularPolygon2DIR
-SketchEntityIR <|-- StraightSlot2DIR
-SketchEntityIR <|-- CurvedSlot2DIR
-SketchEntityIR <|-- Text2DIR
-SketchIR --> "0..*" SketchEntityIR : owned local entities
+ShapeIR <|-- Shape2DIR
+ShapeIR <|-- Shape3DIR
+Shape2DIR <|-- Entity2DIR
+Shape2DIR <|-- OpenChainIR
+OperationIR <|-- Boolean2DIR
+OperationIR <|-- ProfileMoveIR
+Shape2DIR <|-- Boolean2DIR
+Shape2DIR <|-- ProfileMoveIR
+Entity2DIR <|-- Rectangle2DIR
+Entity2DIR <|-- Circle2DIR
+Entity2DIR <|-- ContourIR
+Entity2DIR <|-- RoundedRectangle2DIR
+Entity2DIR <|-- Ellipse2DIR
+Entity2DIR <|-- RegularPolygon2DIR
+Entity2DIR <|-- StraightSlot2DIR
+Entity2DIR <|-- CurvedSlot2DIR
+Entity2DIR <|-- Text2DIR
+SketchIR --> "0..*" Entity2DIR : owned local entities
 SketchIR --> "0..1" OpenChainIR : separate path
-Boolean2DIR --> "2" ProfileIR : original operands
-ProfileMoveIR --> "1" ProfileIR : original source
-class SketchEntityIR {
+Boolean2DIR --> "2" Shape2DIR : original operands
+ProfileMoveIR --> "1" Shape2DIR : original source
+class Entity2DIR {
     <<abstract>>
     position
     with_position(position)
@@ -1553,10 +1577,10 @@ unknown neutral actions fail explicitly in assembly planning.
 
 ```mermaid
 flowchart LR
-    Part["part : ComponentIR"] --> Stock["stock : ShapeIR"]
+    Part["part : ComponentIR"] --> Stock["stock : Shape3DIR"]
     Stock --> Cut["cut : BooleanIR"]
-    Cut --> Receiver["receiver : ShapeIR"]
-    Cut --> Tool["tool : ShapeIR"]
+    Cut --> Receiver["receiver : Shape3DIR"]
+    Cut --> Tool["tool : Shape3DIR"]
     Assy["assembly : ComponentIR"] --> Part
     Assy --> Copy["copy : OccurrenceIR"]
     Assy --> Move["move : PlacementIR"]
@@ -1575,15 +1599,15 @@ collection derives its sequence from receiver history; the other two
 retain their existing ordered owner data. No second stored operation
 graph is introduced. Only the solid cut has a material receiver; the
 linked copy does not consume its definition, and the sketch address is
-resolved inside its exact owner. Independent planar ProfileIR values
-also implement the operand contract: Boolean2DIR retains both original
-profiles and ProfileMoveIR its source expression. The diagrams
+resolved inside its exact owner. Explicit planar operations also implement the operand contract:
+Boolean2DIR retains both original profiles and ProfileMoveIR its source
+expression. Primitive planar seeds remain geometry, not operations. The diagrams
 describe the candidate code, not a new public modeling API.
 
 ### Related sketch seed and projection ownership
 
 Closed sketch entities expose their original solver seed values
-through the existing SketchEntityIR contract; the default refuses
+through the existing Entity2DIR contract; the default refuses
 unsupported entities. Circle and Contour provide their original
 coordinates. OpenChain provides the corresponding open-path values.
 Straight and three-point arc segments supply only their own
@@ -1592,7 +1616,7 @@ contributed values are numeric, without evaluating away scalar
 dependencies. Generated corner fillets and tangent-arc seeds retain
 their existing refusal.
 
-SketchProjectionIR implements AuthoredOperationIR and exposes the
+SketchProjectionIR implements OperationIR and exposes the
 original source shape and curve address as operands. It reuses exact
 curve-member resolution with dimensions and geometric constraints.
 The existing projection source and curve restrictions remain;
@@ -1603,7 +1627,7 @@ still owns observed projection binding and verification.
 
 ```mermaid
 classDiagram
-AuthoredOperationIR <|-- SketchDimensionIR
+OperationIR <|-- SketchDimensionIR
 SketchDimensionIR <|-- SketchLengthDimensionIR
 SketchDimensionIR <|-- SketchAngleDimensionIR
 SketchDimensionIR <|-- SketchCoordinateDimensionIR
@@ -1614,10 +1638,10 @@ SketchDimensionsIR --> "0..*" SketchReferenceIR : anchors
 SketchDimensionIR --> "1" SketchReferenceIR : original local target
 SketchGeometricConstraintIR --> "0..2" SketchReferenceIR : original operands
 SketchGeometricConstraintIR --> "0..1" ProjectedCurveReferenceIR : projected operand
-AuthoredOperationIR <|-- SketchGeometricConstraintIR
-AuthoredOperationIR <|-- SketchProjectionIR
+OperationIR <|-- SketchGeometricConstraintIR
+OperationIR <|-- SketchProjectionIR
 SketchIR --> "0..*" SketchProjectionIR : linked source curves
-SketchProjectionIR --> "1" ShapeIR : original source
+SketchProjectionIR --> "1" Shape3DIR : original source
 SketchProjectionIR --> "1" SketchReferenceIR : original curve
 class SketchDimensionIR {
     operands()
@@ -1636,7 +1660,7 @@ class SketchGeometricConstraintIR {
 The geometric constraint stores one or two original references,
 including at most one projected curve for the supported point-on-curve
 case. Constraints, projections and driving dimensions implement the
-same AuthoredOperationIR operand view without storing a second copy
+same OperationIR operand view without storing a second copy
 of their typed inputs. None of these relationships is added to the
 existing sketch copy-operation chronology.
 
@@ -1665,14 +1689,14 @@ The frontend extent module converted inputs, but neither caller used a
 common operation constructor. Loft and the material application
 protocol also occupied unrelated root-level modules.
 
-The accepted S185 implementation groups these owners under frontend/operations/.
-The prepared OperationIR remains the operation object; there is no
+The S185 implementation groups operation-specific owners under frontend/operations/.
+The prepared Shape3DOperationIR remains the operation object; there is no
 second mutable frontend operation graph. Public Sketch.extrude(),
 Shape2D.extrude(), Sketch.revolve() and Loft() retain their signatures.
 Sketch sheet creation and contour flange also use the existing material
 commit path. The operation-specific code resolves authored inputs;
-creation.py wraps the original operation in ShapeIR and delegates to
-the already existing atomic material application commit. That commit
+create_solid() in frontend/shapes/shape3d.py wraps the original operation
+in Shape3DIR and delegates to the atomic material application commit. That commit
 owns root consumption, exact owner identity and feature capture.
 A new frontend factory does not bypass this transaction.
 
@@ -1681,13 +1705,13 @@ sequenceDiagram
     participant F as Public Sketch or Shape2D
     participant E as operations.extrusion
     participant O as ExtrudeIR
-    participant C as operations.creation
-    participant A as existing material commit
+    participant C as shape3d.create_solid
+    participant A as shape3d._commit_application
     F->>F: Check exact authored owner and public selection
     F->>E: Prepared source and normalized extent
     E->>O: Construct and validate operation
     E->>C: Original operation and participant
-    C->>A: ShapeIR and exact consumed roots
+    C->>A: Shape3DIR and exact consumed roots
     A->>A: Prepare capture and register atomically
     A-->>F: Shape3D with original producer
 ```
@@ -1695,7 +1719,7 @@ sequenceDiagram
 | Module | Responsibility |
 | --- | --- |
 | operations/application.py | Existing Operand protocol and prepared Application contract |
-| operations/creation.py | Adapt a prepared operation to the existing material commit |
+| shapes/shape3d.py | Adapt a prepared solid operation to the existing atomic material commit |
 | operations/extrusion.py | Shared creation of ExtrudeIR and public extent/reference conversion |
 | operations/loft.py | Existing public Loft factory and exact ordered section validation |
 
@@ -1711,7 +1735,7 @@ placement, sketch, component and backend work is open.
 
 The current architecture separates the major layers, but physical module
 ownership is not yet consistent within them. The frontend Shape3D
-implementation in bodies still has multiple responsibilities. The Sketch
+implementation in shapes/shape3d.py still has multiple responsibilities. The Sketch
 module also combines distinct owners and exposes private scope state to
 planar geometry; see [Sketch ownership](#24-sketch-ownership-current-implementation).
 The ir/shape.py module still combines body, operation, placement and
