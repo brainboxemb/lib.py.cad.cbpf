@@ -383,6 +383,7 @@ Component and occurrence ownership remains distinct.
 | Observed body effects | BodyResponse validates changed-only effects in the returned CAD inventory. Command-specific eligibility and exact BodyExecution result keys remain independent. |
 | Planned material continuation | ShapeTranslator keeps one exact-key restriction map and applies RestrictedMaterial.accepts. Stable scalar source and owner scope are shared; selected roles and command-specific constraints remain explicit. |
 | Command result and primitive lowering | Command declares result role and material demand; PlannedCommand retains fixed participation and independent text metadata. PrimitiveCommand owns creation/Boolean serialization, and BodyCommand shares optional receiver binding. Geometry fields remain on concrete commands; observed effect validation is independent. |
+| Source-result lifetime | CopyBodyCommand and MirrorCommand declare preservation of the original logical target result. The same declaration determines planned availability and observed independent creation/consumption; ordinary receiver operations advance the logical key. Exact name, ownership and dependent removal checks remain separate. |
 | Datum and positioning admission | ShapeIR uses the declared material restriction for datum availability and the shared operation collection for the primitive source of a Move. Ordinary and retained Move share lowering; the latter still requires owner-local positioning. |
 | Observed sketch relationships | The SolidCraft relationship binder validates original and projected curve inventories once for anchors, dimensions and geometric constraints. The executor retains authored command order and independent solved identity/value checks. |
 | Restricted result metadata | ShapeIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver's name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata. |
@@ -906,6 +907,7 @@ class ResultRef {
 class Command {
     result_role
     target_demand
+    preserves_target_result
     bind(target,tool)
     to_dict()
 }

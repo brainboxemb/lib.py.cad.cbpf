@@ -18,7 +18,6 @@ from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import (
     FeatureMirrorCommand,
-    MirrorCommand,
     RemoveCommand,
 )
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand

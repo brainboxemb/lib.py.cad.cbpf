@@ -728,3 +728,5 @@ consumption, and the dependent mirror removal check. Verify the same
 source-result lifetime through planned availability, observed transition
 and BodyExecution commits for both existing independent producers.
 No change to the authored operation contract or CAD command payloads.
+
+Draft 50468544127 at `62beb2d6` passed lint, format, types, 2,703 unit, 516 source integration and 539 tooling cases. The exact layer dependency test found the new direct Command import in plan.py. Replace the former package/concrete command dependency permissions with the direct common command owner; no layer boundary is relaxed. CAD and observed API evidence were blocked. The source-result lifetime correction follows this candidate and needs full qualification.

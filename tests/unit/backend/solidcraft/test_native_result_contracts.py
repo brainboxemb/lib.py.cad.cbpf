@@ -4,6 +4,7 @@ import pytest
 
 from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.backend.solidcraft.commands.box import BoxCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
@@ -424,8 +425,6 @@ def test_independent_creation_preserves_exact_source_result(command):
     When: Validate its observed creation and record the result.
     Then: Both original and independent material keys remain available.
     """
-    from cbpf.backend.solidcraft.commands.box import BoxCommand
-
     plan = [
         PlannedCommand(BoxCommand(10, 6, 4, (-5, -3, -2), "Source")),
         PlannedCommand(command, target=0),
