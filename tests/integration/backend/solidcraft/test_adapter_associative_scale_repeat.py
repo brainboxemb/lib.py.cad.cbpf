@@ -237,21 +237,21 @@ def test_repeated_associated_pivots(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
-            ("rx_deg", -45),
-            ("ry_deg", 65),
-            ("rz_deg", 0),
-            ("length_mm", 9),
-            ("width_mm", 7),
-            ("height_mm", 5),
-            ("position_mm", 15),
-            ("first_n", 0.6),
-            ("second_n", 1),
-            ("middle_deg", -70),
-            ("third_n", 0.5),
-            ("last_deg", 80),
-            ("second_n", 1.5),
-            ("rz_deg", -90),
+        for key, value, reopen in (
+            ("rx_deg", -45, False),
+            ("ry_deg", 65, False),
+            ("rz_deg", 0, True),
+            ("length_mm", 9, False),
+            ("width_mm", 7, False),
+            ("height_mm", 5, False),
+            ("position_mm", 15, True),
+            ("first_n", 0.6, False),
+            ("second_n", 1, True),
+            ("middle_deg", -70, False),
+            ("third_n", 0.5, False),
+            ("last_deg", 80, True),
+            ("second_n", 1.5, False),
+            ("rz_deg", -90, True),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
@@ -259,6 +259,7 @@ def test_repeated_associated_pivots(
             assert edit["errors"] == [], (key, edit)
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)

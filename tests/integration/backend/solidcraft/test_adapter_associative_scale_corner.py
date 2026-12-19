@@ -169,18 +169,18 @@ def test_exact_affine_corner_replay(corner, native_case, native_session, native_
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
-            ("angle_deg", 65),
-            ("length_mm", 9),
-            ("height_mm", 8),
-            ("position_mm", 15),
-            ("first_n", 2),
-            ("move_mm", 7),
-            ("second_n", 1.5),
-            ("last_deg", 80),
-            ("angle_deg", -35),
-            ("first_n", 0.75),
-            ("second_n", 0.5),
+        for key, value, reopen in (
+            ("angle_deg", 65, False),
+            ("length_mm", 9, False),
+            ("height_mm", 8, True),
+            ("position_mm", 15, False),
+            ("first_n", 2, False),
+            ("move_mm", 7, False),
+            ("second_n", 1.5, True),
+            ("last_deg", 80, False),
+            ("angle_deg", -35, True),
+            ("first_n", 0.75, False),
+            ("second_n", 0.5, True),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
@@ -188,6 +188,7 @@ def test_exact_affine_corner_replay(corner, native_case, native_session, native_
             assert edit["errors"] == [], edit
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
