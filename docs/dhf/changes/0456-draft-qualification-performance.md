@@ -122,43 +122,44 @@ All six executed jobs had distinct runner instances with the ubuntu-latest label
 
 The delay has two causes: module jobs wait for selection and their own runner allocation, and they perform installation and tests even after primary verification fails. The skipped publication jobs perform no work in this PR run.
 
-### 3.2 Design decisions
+### 3.2 Design decision — software first, then independent runs
 
-The software checks and the independent module tests do not need each other's results. Start them in parallel on separate GitHub runners. Do not make a module test wait for the primary software checks. A failed software check is visible immediately; other relevant checks may finish independently.
+Run the software checks first. If they fail, stop. Do not start the additional checks.
 
-The module matrix does need the list of affected modules. Keep the existing selection job and start it in parallel with the software checks. Start the selected module jobs as soon as the matrix is available. Starting every module runner before selection would also start machines for unaffected modules. Do not add a second selection job or wait for the software runner to finish.
+If the software checks pass, start the applicable follow-up Actions runs and finish the software run. Do not wait for those runs to finish. Each follow-up has its own result, log, duration and runner allocation. The module tests may run in parallel with one another. There is no final job that waits for all follow-up runs.
 
 ```mermaid
 flowchart LR
-    E["PR event"] --> P["Runner 1<br/>Software checks"]
-    E --> S["Runner 2<br/>Select affected modules"]
-    S --> B["Own runner<br/>Build tests"]
-    S --> D["Own runner<br/>Documentation tests"]
-    S --> V["Own runner<br/>Verification tests"]
-    S --> G["Own runner<br/>Pages tests"]
-    P --> R["Workflow result"]
-    B --> R
-    D --> R
-    V --> R
-    G --> R
+    E["PR event"] --> P["Software checks"]
+    P -->|Failed| F["Software run ends: failed"]
+    P -->|Passed| D["Request relevant follow-up runs"]
+    D --> R["Software run ends: passed"]
+    D -.-> B["Independent module test run"]
+    D -.-> G["Independent Pages preview run"]
+    B --> BR["Module result"]
+    G --> GR["Pages result"]
 ```
 
-The four module boxes illustrate the affected owners in the baseline run. Other changes may select fewer or different owners. Each owner gets its own runner. The selection-to-matrix dependency is required to know which jobs to start. No dependency is added between the independent test jobs.
+The dashed arrows mean start a separate Actions run, not call a reusable workflow and wait for its result. The software run waits only for confirmation that the requested dispatch was accepted, if it performs that dispatch itself. It never waits for a test result from a follow-up run. A failed dispatch is reported separately from the software test result.
 
-The separate Pages workflow remains separate. It is not a prerequisite for the software runner. Publication and archive jobs retain their existing dependencies and do not run on a Draft PR.
+Select affected modules in the follow-up run. Each selected module still has its own runner. Do not add a separate runner to the software run just to select modules or collect their results. Keep software and follow-up results visible separately; check the required results for the same source revision when reviewing the PR. Do not weaken existing acceptance requirements.
+
+The existing publication and archive sequence is outside this PR feedback change.
 
 ### 3.3 Code analysis
 
 | File and code | What it does today | Change |
 | --- | --- | --- |
-| `.github/workflows/ci.yml`: module-select, module-tests | Starts selection alongside the software job; starts the module matrix after selection. | Keep parallel execution. Add Ready selection and explicit test mode. |
+| `.github/workflows/ci.yml`: module-select, module-tests | Starts selection alongside the software job; starts the module matrix after selection. | Remove automatic PR module jobs from the software run. Keep the module matrix in a separate dispatched run. |
 | `modules/ci/src/forge_dev_ci/classify.py`: changed_paths() | Can inspect only the latest Draft commit; Ready uses the full PR diff. | Reuse this function in the module selector. No change to this file. |
-| `modules/ci/src/forge_dev_ci/module_selection.py`: main(), select_modules(), execution_matrix() | Always selects from the full PR diff; creates the installation closure for each owner. | Skip repeated module suites on a Markdown-only Draft update; retain full owner selection for software changes; add the test mode to the matrix. |
-| `modules/ci/src/forge_dev_ci/workflow.py`: run_module_tests() | Builds and installs every local package before testing. | Use the existing source setup for ordinary Drafts. Keep installed tests for Ready and explicit requests. |
+| `modules/ci/src/forge_dev_ci/module_selection.py`: main(), select_modules(), execution_matrix() | Selects from the PR diff or a manual request. | Select from the verified parent PR run in a separate module run. Keep manual selection. |
+| `modules/ci/src/forge_dev_ci/workflow.py`: request_workflow(), run_module_tests() | Already starts downstream workflows without waiting; module tests install local packages. | Reuse the dispatch pattern and add source-mode module execution. |
 | `modules/common/src/forge_dev_tools/source_setup.py`: main(), external_requirements(), source_path() | Installs external dependencies and returns explicit source roots without building local packages. | Reuse the existing command unchanged. |
 | `modules/build/src/forge_dev_tools/selection.py`: select() | Resolves the actual requested test layers and scope from build.yml and the event. | Keep this as the only software-test selection implementation. |
 | `modules/build/src/forge_dev_tools/runner.py`: main(), run() | Executes the selected tests and records their results. | Print the resolved run scope and layers at the start; keep the existing report. |
 | `modules/build/src/forge_dev_tools/qualification_plan.py`: _api_checks() | Validates the active API contract. | No change; keep the current API assertions. |
+
+| `.github/workflows/pages.yml`: PR preview jobs | Start directly on a matching PR event. | Make candidate preview a follow-up after successful software checks; retain permanent publication. |
 
 ### 3.4 Run types
 
@@ -176,7 +177,7 @@ The Actions run title must identify the request. The job output must identify th
 | Extended | Existing additional model tests | None | Yes |
 | Archive / agent / history | Existing publication or archive work | None | No new CAD execution by this Change |
 
-The actual scope of the software job comes from the existing RunSelection and report. Do not infer completion from a workflow title.
+The software run and each follow-up run have different Actions run IDs. The actual scope comes from the existing test selection and report. Do not infer completion from a workflow title.
 
 ## 4. Implementation
 
@@ -220,43 +221,45 @@ run-name: >-
 
 A Draft with an explicit request remains visibly a Draft; the software job prints the actual selected layers, and the module selector prints source or installed mode. This avoids claiming that a model was tested just because the run is named Ready.
 
-### C02 — Parallel job architecture
+### C02 — Start separate runs after software checks
 
-The current module job already has the correct data dependency:
+Change 0286 moved the independent module workflow into ci.yml. This caused the software run to remain open until all module jobs finished. Reverse that execution dependency without restoring a second copy of the test code.
+
+Current:
 
 ```yaml
+module-select:
+  if: <PR event or manual module request>
 module-tests:
   needs: module-select
-  if: needs.module-select.outputs.run == 'true'
 ```
 
-Keep these lines. Do not add a dependency on the software job. Keep `runs-on: ubuntu-latest` on every matrix job and keep the existing independent failure reporting.
+Proposed: keep the existing ci.yml workflow_dispatch entry point for independent module tests. Remove the PR-event condition from module-select. Add a dispatched PR-follow-up request that carries the successful parent run ID and attempt. Manual module requests remain supported. The module jobs are never part of the automatic software PR run. Keep the matrix in the independent run, with its current per-owner runners.
 
-The current module selector does not run on the Ready transition. Extend its existing event list:
+Use the existing request_workflow() pattern (gh workflow run, no watch or polling). Resolve the source from the successful parent run: same repository, PR number, exact head and base, tested merge SHA, attempt and successful primary check. Check out the tested source, not a moving branch tip. A stale or failed parent run does not start tests for a newer revision. Record the parent run ID in the follow-up run title and result.
 
-```yaml
-contains(fromJSON('["opened", "synchronize", "reopened",
-                    "ready_for_review"]'), github.event.action)
-```
-
-The existing manual module condition remains unchanged. This restores installed module checks on Ready after source-only Draft feedback. The existing required software check remains required; no new merge policy is proposed.
+The Pages preview follows the same architecture. Its existing PR-event preview jobs currently start before the software result. Route the preview as a separate follow-up; retain its existing path selection and preview checks. Do not change DEV publication or TEST claim handling.
 
 | File | Code to change | Modification |
 | --- | --- | --- |
-| `.github/workflows/ci.yml` | module-select | Add ready_for_review to the existing event list. |
-| `modules/ci/tests/test_workflow.py` | Workflow tests | Assert that the software job and selector can start independently; assert that the matrix depends only on selection; check Ready and manual routing. |
-| `docs/dhf/architecture/development.md` | Continuous integration (CI) | Document the run types and runner diagram from Section 3. |
+| `.github/workflows/ci.yml` | module-select, module-tests, workflow_dispatch | Remove module jobs from automatic PR runs; keep them for dispatched module requests. Add the parent-run input for PR follow-up. |
+| `.github/workflows/pages.yml` | PR trigger and candidate preview jobs | Replace direct PR preview start with the successful-software follow-up route. Keep publication unchanged. |
+| `modules/ci/src/forge_dev_ci/workflow.py` | request_workflow() | Reuse the existing non-waiting dispatch command for follow-up requests. |
+| `modules/ci/src/forge_dev_ci/module_selection.py` | main() | Read the verified parent PR context for a dispatched request. |
+| `modules/ci/tests/test_workflow.py` | workflow tests | Prove that the software run has no module-test jobs and that dispatch does not wait for test results. |
+| `modules/ci/tests/test_module_selection.py` | selection tests | Verify source identity and reject a stale, failed or mismatched parent. |
+| `docs/dhf/architecture/development.md` | CI section | Document the separate run types and their start conditions. |
 
-The trade-off is explicit: a relevant independent module test can still finish after a failed software job. Do not serialize independent tests or cancel the whole workflow to make the failing run appear faster. Reduce unnecessary work in C03.
+**Open implementation point — automatic dispatch on DEV.** The current PR software job has read-only Actions permissions. A workflow dispatch needs Actions write permission. GitHub's workflow_run completion trigger uses the default-branch workflow, so adding a completion listener only on DEV does not activate it. The existing ci.yml and pages.yml dispatch entry points can be used on a selected branch; the authorized automatic caller must still be resolved without broadening the candidate job's permissions or changing MAIN. The design above is the required behavior, not a claim that the trigger is already implemented. Resolve this point and the exact Pages preview input before editing the workflow triggers. Do not use a waiting job as a substitute.
 
 ### C03 — Remove the work that caused the delay
 
 #### C03.1 Select modules only when needed
 
-In `modules/ci/src/forge_dev_ci/module_selection.py`, change main() to reuse the existing verified comparisons in classify.py:
+In `modules/ci/src/forge_dev_ci/module_selection.py`, use the verified parent PR event and checkout to reuse the existing comparisons in classify.py. The independent dispatched run does not have a pull_request event of its own:
 
 ```python
-# Proposed structure inside main(); manual selection is unchanged.
+# After validating and restoring the parent PR context; manual selection is unchanged.
 paths = changed_paths(root, event)
 pr = event["pull_request"]
 if pr["draft"] and event.get("action") == "synchronize":
@@ -327,7 +330,8 @@ Use the existing 108-second run as the baseline. Compare the actual equivalent f
 
 | Case | Expected result |
 | --- | --- |
-| Failed Draft with mixed API/tooling changes | Failure remains visible; selected independent jobs run in parallel from source, without building local packages. Compare with 108 s. |
+| Failed Draft with mixed API/tooling changes | Software run fails and finishes. No follow-up tests are started. Compare with 108 s. |
+| Successful Draft with mixed API/tooling changes | Software run finishes after requesting independent checks. Module and Pages results arrive separately. Compare the software duration and each follow-up duration with the baseline. |
 | Markdown-only follow-up | No repeated module suites; no product tests unless the verified comparison falls back to a software change. |
 | Product-only Draft | No unrelated module tests. |
 | Ready | Installed module checks and the existing full software checks. |
@@ -343,6 +347,7 @@ These are the files planned for editing. All are existing files. The list exclud
 | Step | File |
 | --- | --- |
 | C01–C03 | `.github/workflows/ci.yml` |
+| C02 | `.github/workflows/pages.yml` |
 | C01 | `.github/actions/qualify/action.yml` |
 | C01 | `modules/build/src/forge_dev_tools/runner.py` |
 | C01 | `modules/build/tests/test_workflow.py` |
@@ -354,7 +359,7 @@ These are the files planned for editing. All are existing files. The list exclud
 | C02 | `docs/dhf/architecture/development-policy.md` |
 | C01–C03 | `docs/dhf/changes/0456-draft-qualification-performance.md` |
 
-No new files or deletions are planned. No CBPF product, IR, backend, MAIN, merge-policy, snapshot or active-step change. If a necessary implementation change falls outside this list, explain the reason in this Change before editing it.
+Reuse the existing workflow files and commands. The exact automatic caller and Pages preview input remain open; update this file list if their verified design requires another file. No CBPF product, IR, backend, MAIN, merge-policy, snapshot or active-step change. If a necessary implementation change falls outside this list, explain the reason in this Change before editing it.
 
 ## 6. Step review evidence
 
@@ -366,4 +371,4 @@ The review must retain the facts needed for later comparison, without relying on
 
 Review the three implementation steps. Implement and verify on PR #1135, then integrate into DEV through the existing merge policy. Verify the accepted DEV revision. Bring that revision into Change 0455 / PR #1133 and resume A01. No MAIN promotion.
 
-No CI implementation changes have been made yet.
+No CI implementation changes have been made yet. The software-first, non-waiting follow-up design supersedes the earlier parallel jobs in one run.
