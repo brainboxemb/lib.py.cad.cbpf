@@ -83,3 +83,20 @@ Do not equate visibility or captured moves with occurrence creation.
 The issue records the remaining proof gap, not an accepted API extension.
 S130 also owns the fundamental specification and verification audit.
 Coordinate with I006 before changing the active step.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S128](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0128/manifest.json) | [S129](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0129/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 184.6 | 182.9 |
+| CAD phase (s) | 116.8 | 116.4 |
+| CAD cases | 540 | 541 |
+| CAD workers | 4 | 4 |
+| CLI launches | 812 | 814 |
+| Tooling (s) | 22.0 | 21.9 |
+| Unit (s) | 8.3 | 8.3 |
+| Source integration (s) | 2.4 | 2.4 |
+
+Qualification was 1.7 s shorter; CAD was 0.5 s shorter. The CAD inventory changes by 1 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (20.2 s) and `test_hub75_exact_seam_loft_and_saved_edits` (11.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.

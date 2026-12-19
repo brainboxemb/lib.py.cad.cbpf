@@ -90,6 +90,23 @@ qualification. Improve next step by checking current change allocation,
 native history-name ownership and all source-only API inventories before
 expensive native qualification.
 
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S127](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0127/manifest.json) | [S128](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0128/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 146.2 | 184.6 |
+| CAD phase (s) | 92.2 | 116.8 |
+| CAD cases | 535 | 540 |
+| CAD workers | 4 | 4 |
+| CLI launches | 804 | 812 |
+| Tooling (s) | 17.1 | 22.0 |
+| Unit (s) | 6.5 | 8.3 |
+| Source integration (s) | 1.8 | 2.4 |
+
+Qualification was 38.5 s longer; CAD was 24.6 s longer. The CAD inventory changes by 5 cases and 8 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (18.7 s) and `test_hub75_exact_seam_loft_and_saved_edits` (11.3 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
 ## Remaining scope
 
 No MAIN promotion. The real MFT Rail Corner Insert has not been migrated

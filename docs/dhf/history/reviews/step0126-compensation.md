@@ -126,6 +126,23 @@ No speedup claimed; runner timing varies. Avoidable early feedback
 cycles should be reduced by formatting and source checks before native
 qualification.
 
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S125](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0125/manifest.json) | [S126](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0126/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 159.2 | 224.8 |
+| CAD phase (s) | 106.1 | 149.6 |
+| CAD cases | 525 | 530 |
+| CAD workers | 4 | 4 |
+| CLI launches | 821 | 830 |
+| Tooling (s) | 16.6 | 25.8 |
+| Unit (s) | 6.8 | 10.6 |
+| Source integration (s) | 1.9 | 2.9 |
+
+Qualification was 65.6 s longer; CAD was 43.6 s longer. The CAD inventory changes by 5 cases and 9 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (26.9 s) and `test_native_composed_seat_on_orthogonal_arms` (26.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
 ## Remaining scope
 
 MAIN remains S125; no promotion or consumer repin requested. S126
