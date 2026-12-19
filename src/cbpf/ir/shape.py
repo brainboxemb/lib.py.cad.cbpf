@@ -1711,7 +1711,9 @@ class Reference:
             if isinstance(geometry, PrimitivePlacementIR)
             else self.owner.literal_primitive_geometry()
         )
-        half = primitive.local_cardinal_half_extents() if primitive is not None else None
+        half = (
+            primitive.local_cardinal_half_extents() if primitive is not None else None
+        )
         if half is None:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
