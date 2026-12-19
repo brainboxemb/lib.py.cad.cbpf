@@ -199,11 +199,23 @@ def reflect_contour(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
     return entity.reflected(sx, sy)
 
 
-def _require_contour_source(source: Shape2DIR) -> None:
-    """Check the original definition without evaluating calculated geometry."""
+def contour_definition(source: object) -> ContourIR | None:
+    """Read the original contour and its member names without calculating geometry."""
     while isinstance(source, (Move2DIR, Copy2DIR, Mirror2DIR)):
         source = source.source
-    if not isinstance(source, ContourIR):
+    return source if isinstance(source, ContourIR) else None
+
+
+def contour_reference_source(source: Shape2DIR) -> Shape2DIR:
+    """Keep member identity across moves but not across copies or reflections."""
+    while isinstance(source, Move2DIR):
+        source = source.source
+    return source
+
+
+def _require_contour_source(source: Shape2DIR) -> None:
+    """Check the original definition without evaluating calculated geometry."""
+    if contour_definition(source) is None:
         raise ForgeError(
             "INVALID_CONTOUR", "Expected a closed contour.", "model_definition"
         )

@@ -6,6 +6,7 @@ from cbpf import (
     ArcTo,
     Axis,
     Close,
+    Edges,
     ForgeError,
     Parameter,
     Path2D,
@@ -13,6 +14,9 @@ from cbpf import (
     Sketch,
     Start,
 )
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, Move2DIR
 
@@ -61,15 +65,23 @@ def test_standalone_moved_arc_mirror_preserves_source_and_offset():
     mirrored = moved.copy().mirror(Axis.X)
     original, reflected = moved.to_ir(), mirrored.to_ir()
     assert isinstance(original, Move2DIR)
-    assert isinstance(reflected, Move2DIR)
+    assert isinstance(reflected, Mirror2DIR)
+    assert isinstance(reflected.source, Copy2DIR)
+    assert reflected.source.source is original
+    assert reflected.operations[0] is reflected.source
+    assert reflected.operations[1] is reflected
     assert original.offset == (12, 4)
-    assert reflected.offset == (12, -4)
-    assert isinstance(reflected.source, ContourIR)
-    arc = reflected.source.segments[0]
+    assert original.source is seed.to_ir()
+    geometry = reflected.entity_geometry()
+    assert geometry.position == (12, -4)
+    arc = geometry.segments[0]
     assert isinstance(arc, ArcThroughSegmentIR)
     assert arc.through == (5, -5)
     assert mirrored.segments.names == moved.segments.names
     assert seed.to_ir().to_dict()["position"] == [0, 0]
+    assert mirrored.segments["arc1"].source is reflected
+    plan = ExtrudeTranslator().translate(ExtrudeIR(reflected, 5))
+    assert plan.sketch.entities[0] == geometry
 
 
 @pytest.mark.verifies("VER-CMIRROR-INVALID-OWNER", id="TEST-CMIRROR-INVALID-OWNER")
@@ -92,3 +104,23 @@ def test_contour_transform_scope_is_explicit():
     with Sketch():
         with pytest.raises(ForgeError):
             owned.mirror(Axis.Y)
+
+
+def test_standalone_transformed_named_references():
+    """Given: A copied and reflected standalone named polygon.
+    When: Extrude it and select a vertex or straight segment.
+    Then: Preserve the new reference identity and refuse the original owner's reference.
+    """
+    seed = Polygon2D([("a", (0, 0)), ("b", (20, 0)), ("c", (0, 10))])
+    duplicate = seed.copy()
+    reflected = duplicate.mirror(Axis.Y)
+    reference = reflected.vertices["b"]
+    body = reflected.extrude(10)
+    assert reference.source is reflected.to_ir()
+    assert body.vertices["b"].source is reference.source
+    assert duplicate.vertices["b"].source is not reference.source
+    assert body.segments.names == reflected.segments.names
+    result = body.fillet(1, edges=Edges.from_vertices(reference))
+    assert result.to_ir().geometry.edges.names == ("b",)
+    with pytest.raises(ForgeError):
+        body.fillet(1, edges=Edges.from_vertices(seed.vertices["b"]))

@@ -363,6 +363,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
         },
         "frontend/named_references.py": {
+            "cbpf.ir.operations.profile",
             "collections.abc",
             "typing",
             "cbpf.ir.sketch",
@@ -370,6 +371,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.contour_reference",
         },
         "frontend/provenance.py": {
+            "cbpf.ir.operations.profile",
             "cbpf.ir.shape",
             "cbpf.ir.sketch",
         },
@@ -1627,6 +1629,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.ir.operations.profile",
             "cbpf.ir.geometry",
             "abc",
             "cbpf.ir.primitives3d.primitive",

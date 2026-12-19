@@ -1537,7 +1537,7 @@ solid material receiver lineage.
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Shape2D | Planar primitives have no operation history. Boolean2DIR, Move2DIR, Copy2DIR and Mirror2DIR retain original operands and expose their operation history through OperationCollection. Copy starts an independent history; Mirror continues its source history. | Open paths remain geometry but are not valid material profiles. Sketch entity authoring still replaces positioned entities; the frontend has not yet migrated contour copy and mirror to the new IR operations. |
+| Shape2D | Planar primitives have no operation history. Boolean2DIR, Move2DIR, Copy2DIR and Mirror2DIR retain original operands and expose their operation history through OperationCollection. Copy starts an independent history; Mirror continues its source history. | Open paths remain geometry but are not valid material profiles. Sketch entity authoring still replaces positioned entities; sketch-owned contour copy and mirror have not yet migrated to the new IR operations. Standalone contours retain Copy2DIR and Mirror2DIR. |
 | Sketch | Positioned Entity2DIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
 | Shape3D | Exact immutable result snapshots, Shape3DOperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
@@ -1573,7 +1573,7 @@ authoring currently replaces the entity in its owner slot. Independent
 Move2DIR calculates a positioned entity through entity_geometry() in the IR,
 without modifying the original expression or its operations. ExtrudeTranslator
 uses that result. Boolean2DIR does not resolve to one closed entity. Boolean2DIR
-and Move2DIR remain independent material expressions. Copy2DIR and Mirror2DIR retain the original closed contour expression and evaluate it through ContourIR's shared reflection calculation. The current frontend still uses the previous contour representation until its named-reference and sketch ownership consumers are migrated. OpenChainIR is also a Shape2DIR, but its
+and Move2DIR remain independent material expressions. Copy2DIR and Mirror2DIR retain the original closed contour expression and evaluate it through ContourIR's shared reflection calculation. Standalone contour copy and mirror create the explicit IR operations. Named references use the exact contour, copy or mirror operation as their owner and read member names from the original contour definition. A Move keeps that reference identity. Sketch-owned contours still use the previous representation until their entity collection is migrated. OpenChainIR is also a Shape2DIR, but its
 is_profile_expression() returns false. Boolean and extrusion validation
 reject it as a material profile.
 

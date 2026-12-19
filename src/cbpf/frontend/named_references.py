@@ -3,7 +3,8 @@
 from collections.abc import Iterator, Mapping
 from typing import TypeVar
 
-from cbpf.ir.sketch import ContourIR
+from cbpf.ir.operations.profile import contour_definition, contour_reference_source
+from cbpf.ir.sketch import ContourIR, Shape2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.contour_reference import SegmentReference, VertexReference
 
@@ -43,23 +44,33 @@ class NamedReferences(Mapping[str, T]):
         return len(self._references)
 
 
-def vertices(contours: tuple[ContourIR, ...]) -> NamedReferences[VertexReference]:
-    """Collect vertex references in contour order."""
+def vertices(contours: tuple[Shape2DIR, ...]) -> NamedReferences[VertexReference]:
+    """Collect vertex references from the original contour definitions."""
     return NamedReferences(
         tuple(
-            VertexReference(c, i, vertex.name)
-            for c in contours
-            for i, vertex in enumerate(c.vertices)
+            VertexReference(owner, i, vertex.name)
+            for owner, contour in _contours(contours)
+            for i, vertex in enumerate(contour.vertices)
         )
     )
 
 
-def segments(contours: tuple[ContourIR, ...]) -> NamedReferences[SegmentReference]:
-    """Collect segment references in contour order."""
+def segments(contours: tuple[Shape2DIR, ...]) -> NamedReferences[SegmentReference]:
+    """Collect segment references from the original contour definitions."""
     return NamedReferences(
         tuple(
-            SegmentReference(c, i, name)
-            for c in contours
-            for i, name in enumerate(c.segment_names())
+            SegmentReference(owner, i, name)
+            for owner, contour in _contours(contours)
+            for i, name in enumerate(contour.segment_names())
         )
     )
+
+
+def _contours(
+    contours: tuple[Shape2DIR, ...],
+) -> Iterator[tuple[Shape2DIR, ContourIR]]:
+    for source in contours:
+        owner = contour_reference_source(source)
+        definition = contour_definition(owner)
+        assert definition is not None
+        yield owner, definition

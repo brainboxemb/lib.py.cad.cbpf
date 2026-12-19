@@ -515,7 +515,7 @@ existing contour tests and add direct IR evaluation coverage.
 
 #### A03.10 — Planar geometry operations
 
-**Status:** direct IR implementation added; software verification and frontend migration open.
+**Status:** direct IR software checks passed; standalone contour migration implemented, verification open; sketch-owned migration open.
 
 Apply A03.07 and A03.08 to all supported planar operations, not just Move.
 
@@ -559,6 +559,15 @@ Direct IR verification: [Draft 50534606214](https://github.com/brainboxemb/lib.p
 passed (12 architecture tests and 2,720 unit tests). Run 50534494765
 stopped at a docstring formatting rule; corrected in `fabac325`.
 No measured CAD geometry was checked in these Draft runs.
+
+Standalone implementation: Contour2D creates Copy2DIR and Mirror2DIR
+outside Sketch. The named-reference collection and solid provenance now
+use the original contour definition for names and the exact operation
+that identifies the contour for ownership. Draft validation preserves
+its existing standalone restriction on moved profiles. The temporary
+coordinate reconstruction function remains only for sketch-owned
+authoring; remove it in A03.11. The new and updated frontend tests are
+not yet verified by CI.
 
 #### A03.11 — Sketch entity ownership
 

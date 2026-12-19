@@ -14,8 +14,8 @@ from cbpf.frontend.named_references import (
 )
 from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.sketch import _scope_error, active_sketch
-from cbpf.ir.operations.profile import reflect_contour
-from cbpf.ir.sketch import ContourIR, Move2DIR
+from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR, reflect_contour
+from cbpf.ir.sketch import ContourIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 
@@ -27,11 +27,12 @@ class Contour2D(Shape2D):
         """Create an independent authored contour, preserving scalar dependencies."""
         self._require_transform_scope()
         result = copy(self)
-        result._entity = reflect_contour(self._entity, 1, 1)
         if self._owner is not None:
+            result._entity = reflect_contour(self._entity, 1, 1)
             assert isinstance(result._entity, ContourIR)
             result._index = self._owner._append(result._entity)
         else:
+            result._entity = Copy2DIR(self._entity)
             register(result)
         return result
 
@@ -47,41 +48,34 @@ class Contour2D(Shape2D):
         self._require_transform_scope()
         if axis not in (Axis.X, Axis.Y):
             raise _invalid("Contour mirror requires Axis.X or Axis.Y.")
-        entity = reflect_contour(
-            self._entity, -1 if axis is Axis.Y else 1, -1 if axis is Axis.X else 1
-        )
         if self._owner is not None:
+            entity = reflect_contour(
+                self._entity, -1 if axis is Axis.Y else 1, -1 if axis is Axis.X else 1
+            )
             assert self._index is not None and isinstance(entity, ContourIR)
             self._owner._replace_entity(self._index, entity)
             self._entity = entity
             return self
         result = copy(self)
-        result._entity = entity
+        result._entity = Mirror2DIR(self._entity, axis)
         register(result, self)
         return result
 
     @property
     def vertices(self) -> NamedReferences[VertexReference]:
         """Return named theoretical profile vertices."""
-        return vertices((self._contour(),))
+        return vertices((self._entity,))
 
     @property
     def segments(self) -> NamedReferences[SegmentReference]:
         """Return named authored profile segments."""
-        return segments((self._contour(),))
+        return segments((self._entity,))
 
     def _require_transform_scope(self) -> None:
         if active_sketch() is not self._owner:
             raise _scope_error("Transform a contour only in its owning Sketch.")
         if self._owner is None:
             require_owned(self)
-
-    def _contour(self) -> ContourIR:
-        entity = self._entity
-        while isinstance(entity, Move2DIR):
-            entity = entity.source
-        assert isinstance(entity, ContourIR)
-        return entity
 
 
 def allocate_names(

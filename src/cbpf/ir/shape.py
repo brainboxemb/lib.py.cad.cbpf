@@ -48,6 +48,7 @@ from cbpf.ir.operations.history import (
     restricted_origin,
 )
 from cbpf.ir.operations.origin import DatumPreservingOperationIR, SourceOperationIR
+from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
 from cbpf.ir.pattern_quantities import (
     grid_origin_index,
     linear_row,
@@ -2212,6 +2213,8 @@ class DraftIR(SourceOperationIR):
                     "model_definition",
                 )
             profile = profile.entities[0]
+        while isinstance(profile, (Copy2DIR, Mirror2DIR)):
+            profile = profile.source
         if (
             not isinstance(profile, ContourIR)
             or any(vertex.radius is not None for vertex in profile.vertices)
