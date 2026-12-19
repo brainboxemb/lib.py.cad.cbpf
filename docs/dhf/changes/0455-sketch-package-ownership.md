@@ -79,6 +79,7 @@ class Rectangle2D
 class Box
 class Cylinder
 class Component
+class Occurrence
 class SketchIR
 class ProfileIR
 class ShapeIR
@@ -91,15 +92,16 @@ Profile2D <|-- Rectangle2D
 Profile2D <|-- Path2D
 Shape3D <|-- Box
 Shape3D <|-- Cylinder
-Sketch --> "0..*" Profile2D : authored entity handles
+Profile2D --> "0..1" Sketch : exact local owner
 Component --> "0..*" Shape3D : local solids
-Component --> "0..*" Component : definitions
+Component --> "0..*" Occurrence : local placements
+Occurrence ..> Component : definition
 Profile2D ..> ProfileIR : exposes
 Sketch ..> SketchIR : exposes
 Shape3D ..> ShapeIR : exposes
 ```
 
-The Profile2D link describes the frontend objects that register geometry with a Sketch; Sketch actually stores their typed IR values, not a duplicate collection of handles. Path2D in this diagram refers to the current closed-profile API. Its relationship to open paths requires the path design in Section 4.2.
+The Profile2D owner link represents the existing entity handle. Sketch stores typed IR values, not a duplicate collection of handles. Path2D in this diagram refers to the current closed-profile API. Its relationship to open paths requires the path design in Section 4.2.
 
 ### 3.2 Common and specialized operations
 
@@ -224,20 +226,58 @@ Do not promote SketchPattern to a universal result type merely because its name 
 
 The prior review verified ten actual product imports of the root sketch module, including the compiler, Loft, component context, planar shapes/contours/text, body facade, tapered box and tube. Its removal also requires checking API source metadata, tests, examples, tooling and catalog models.
 
-The current static architecture allowlist has multiple callers of the old 3D Shape and planar Shape2D paths. Those entries are candidate impact sites, not a verified list of actual imports. This expanded hierarchy requires a fresh caller-by-caller inventory. In particular, replacing every Shape type check with the new common base would introduce incorrect behavior in existing solid-only consumers.
+### 5.1 Verified product imports
 
-### Migration order
+All 28 candidate product modules listed for these three existing class paths in the static dependency inventory were inspected at the baseline revision. 27 contain at least one actual import; forge.py contains neither of its listed planar/sketch imports.
+
+| Existing caller | Required type or service |
+| --- | --- |
+| frontend/operations/extrusion.py, creation.py | Shape3D result, existing material commit |
+| frontend/operations/loft.py | Shape3D result; concrete completed Sketch sections |
+| compilation/compiler.py | Common Shape for geometry-root recognition; Shape3D for solid-only configuration, parameter edits and Split checks |
+| cbpf/__init__.py | Existing cut export, not the concrete Shape class |
+| frontend/__init__.py | Sketch and its four existing public handle classes |
+| frontend/components/component.py | Shape3D roots and build results; active sketch query |
+| frontend/sketch.py | Shape3D result, concrete owned profile source rather than every Shape2D |
+| frontend/primitives2d/__init__.py | Existing Shape2D export |
+| frontend/primitives2d/shape.py | Shape3D result, sketch context, current concrete profile constructor and Boolean operands |
+| frontend/primitives2d/contour.py | Concrete profile base; sketch context and diagnostic |
+| frontend/primitives2d/circle.py, ellipse.py, rectangle.py, rounded_rectangle.py, regular_polygon.py, slot.py, text.py | Concrete profile base; text also queries active sketch |
+| frontend/primitives3d/__init__.py | Existing Shape export |
+| frontend/primitives3d/box.py, cone.py, cylinder.py, sphere.py, torus.py | Shape3D base |
+| frontend/primitives3d/tapered_box.py, tube.py | Shape3D result, deferred Sketch construction |
+| frontend/bodies/shape.py | Solid operands and allocation; deferred Sketch and completed-chain recognition |
+| forge.py | No actual import; obsolete inventory permissions only |
+
+### 5.2 Type-sensitive migration
+
+| Existing expression | Required meaning after migration |
+| --- | --- |
+| compiler: isinstance(model, (Shape, Shape2D, Sketch, Component)) | General geometry Shape or Component. |
+| compiler: isinstance(obj, (Shape, Component)) for final metadata | Shape3D or Component, not arbitrary geometry. |
+| compiler: isinstance(model, Shape) and model.to_ir().geometry is a SplitIR | Shape3D only. |
+| Component root validation, configuration collection and build result validation | Shape3D only for material geometry; keep the existing occurrence and placement types. |
+| cut and Shape Boolean operators; material application consumed-root checks | Shape3D only. |
+| Shape.__new__(Shape) in Split and atomic material commit | Allocate Shape3D, never the abstract Shape base. |
+| Shape2D(Boolean2DIR(...)) | Construct the concrete planar expression implementation, not the abstract planar base. |
+| Shape2D._boolean(other) | Check the admissible planar material-expression subtype. A Sketch must not become an implicit Boolean operand. |
+| Sketch._pattern_source: isinstance(source, Shape2D) and source._owner is self | Check a concrete owned entity handle and its exact owner/index; a completed Sketch is not a local entity handle. |
+| Loft and Shape path-pattern/fold/path-flange source guards | Retain their existing source domain and completed identity until the common path contract is established. |
+
+A mechanical rename or a global replacement of Shape checks would therefore be incorrect. The compiler provides a concrete use for the common base; the material and planar-specific checks demonstrate where specialization is necessary. The verified product import inventory does not include tests, API metadata or external consumer source.
+
+### 5.3 Migration order
 
 1. Establish the common Shape and Shape2D contracts with the existing 3D and planar implementations. Demonstrate compiler root classification and exact 3D-only guards before changing unrelated operation owners.
 2. Integrate Sketch as a planar specialization without primitive constructor side effects; preserve its context and completed IR.
 3. Move shared path and operation input construction only after the open design decisions below identify their actual reuse. Retire the obsolete implementations rather than leave parallel paths.
 
-### Open design decisions
+### 5.4 Open design decisions
 
 | Question | Required technical evidence |
 | --- | --- |
 | Existing Shape import compatibility | Complete source and consumer scan; determine whether the former bodies.shape.Shape name needs a temporary alias to Shape3D or can be migrated directly. |
-| Shape2D implementation boundary | Verify direct constructors and subclasses, especially Boolean2DIR result construction, primitive registration and runtime Pattern source checks. |
+| Shape2D implementation boundary | The product constructor and subtype guards are identified in Section 5.2. Check test and consumer imports and settle the concrete profile implementation name. |
 | Common path representation | Map every existing segment and vertex field, names, rounding, tangent and parameter semantics; trace consumers for closed profile, fold line and contour flange. |
 | Operation-reference reuse | Identify actual common consumers of owner-local references, named solid features and occurrence results. |
 | Profile selection and pattern construction | Locate repeated conversion/identity logic and distinguish it from domain-specific selection and result rules. |
