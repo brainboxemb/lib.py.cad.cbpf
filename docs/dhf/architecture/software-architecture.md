@@ -203,6 +203,84 @@ capture. This is a Python authoring guarantee, not a CAD transaction.
 Further extraction must preserve these boundaries and exact source
 identity; moving a class alone does not resolve responsibility debt.
 
+### 2.4 Sketch ownership (current implementation)
+
+[Sketch](../../../src/cbpf/frontend/sketch.py) collects planar geometry and
+operations in one local coordinate system. Entering a Sketch sets the active
+context; on successful exit the sketch creates an immutable SketchIR and
+registers it with the current model owner. The context is restored in a
+finally block, including on an exception or an unfinished chain. A completed
+sketch can supply a profile or guide to a solid operation.
+
+```mermaid
+classDiagram
+direction TB
+class Sketch {
+    +chain()
+    +extrude()
+    +revolve()
+    +sheet_metal()
+    +to_ir()
+}
+class SketchChain {
+    +line_to()
+    +tangent_arc_to()
+    +finish()
+}
+class OpenSketchChain {
+    +contour_flange()
+}
+class SketchPattern {
+    +select()
+    +exclude()
+}
+class SketchProfileSelection
+class Shape2D {
+    +move()
+    +extrude()
+    +to_ir()
+}
+class SketchIR
+class OpenChainIR
+class PatternProfileSelectionIR
+class SketchEntityIR
+class SketchOperationIR
+Sketch --> "0..1" SketchChain : current builder
+SketchChain --> "1" Sketch : exact owner
+SketchChain --> "0..1" OpenChainIR : completed chain
+SketchChain ..> OpenSketchChain : finish creates
+OpenSketchChain --> "1" Sketch : exact owner
+OpenSketchChain --> "1" OpenChainIR : same completed chain
+Sketch ..> SketchPattern : creates handle
+SketchPattern --> "1" Sketch : exact owner
+SketchPattern ..> SketchProfileSelection : select or exclude
+SketchProfileSelection --> "1" Sketch : exact owner
+SketchProfileSelection --> "1" PatternProfileSelectionIR
+Shape2D --> "0..1" Sketch : optional owner
+Sketch --> "0..*" SketchEntityIR : ordered entities
+Sketch --> "0..*" SketchOperationIR : ordered patterns
+Sketch --> "0..1" SketchIR : completed value
+```
+
+All five Sketch-domain classes currently reside in frontend/sketch.py.
+[Shape2D](../../../src/cbpf/frontend/primitives2d/shape.py) represents either
+an independent planar value or an entity owned by an active sketch.
+A sketch-owned entity moves in place; independent planar transformations
+return a new value. The pattern and selection handles refer to their
+original sketch, rather than a second geometry object. See
+[Cross-domain ownership comparison](#cross-domain-ownership-comparison)
+for the neutral SketchIR and operation classes.
+
+The scope is one module-level ContextVar. Shape2D currently imports that
+private variable and the private context diagnostic; Sketch in turn uses
+a deferred Shape2D import to check pattern source identity. These module
+dependencies are distinct from the intentional object ownership links
+above. The current module combines scope, chain, pattern and selection
+responsibilities. This is an open source-organization defect tracked by
+[#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842) and
+[Change 0455](../changes/0455-sketch-package-ownership.md); the proposed
+common Shape hierarchy and geometry/operation ownership are not implemented.
+
 ## 3. Model intent, identity and history
 
 A Shape is an authored value, not a SolidCraft body handle. An operation
@@ -1578,7 +1656,7 @@ The frontend extent module converted inputs, but neither caller used a
 common operation constructor. Loft and the material application
 protocol also occupied unrelated root-level modules.
 
-The candidate groups these owners under frontend/operations/.
+The accepted S185 implementation groups these owners under frontend/operations/.
 The prepared OperationIR remains the operation object; there is no
 second mutable frontend operation graph. Public Sketch.extrude(),
 Shape2D.extrude(), Sketch.revolve() and Loft() retain their signatures.
@@ -1624,7 +1702,9 @@ placement, sketch, component and backend work is open.
 
 The current architecture separates the major layers, but physical module
 ownership is not yet consistent within them. The frontend Shape
-implementation in bodies still has multiple responsibilities.
+implementation in bodies still has multiple responsibilities. The Sketch
+module also combines distinct owners and exposes private scope state to
+planar geometry; see [Sketch ownership](#24-sketch-ownership-current-implementation).
 The ir/shape.py module still combines body, operation, placement and
 reference responsibilities. These are known structural debts, not evidence
 that the desired decomposition is already implemented.
