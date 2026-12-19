@@ -5,22 +5,22 @@ import pytest
 from cbpf.ir.component import ComponentIR, OccurrenceDatum
 from cbpf.ir.configuration import local_features
 from cbpf.ir.operations.history import (
-    can_name,
-    can_suppress,
     Continuity,
-    is_pattern_source,
-    lineage_of,
     Lineage,
-    material_dependencies,
     MaterialUse,
-    operation_matches,
-    receiver_history,
     Relation,
-    resolve_applied,
-    restricted_origin,
     RestrictedMaterial,
     Shape3DOperationIR,
     ShapeOperationCollection,
+    can_name,
+    can_suppress,
+    is_pattern_source,
+    lineage_of,
+    material_dependencies,
+    operation_matches,
+    receiver_history,
+    resolve_applied,
+    restricted_origin,
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.presentation import MaterialIR

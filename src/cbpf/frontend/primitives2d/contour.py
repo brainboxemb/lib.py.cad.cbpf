@@ -16,7 +16,7 @@ from cbpf.frontend.named_references import (
 from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.sketch import _scope_error, active_sketch
 from cbpf.ir.scalar import ScalarIR, scale_scalar
-from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, Shape2DIR, ProfileMoveIR
+from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileMoveIR, Shape2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 

@@ -30,10 +30,10 @@ from cbpf.ir.sketch_dimensions import (
 )
 from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
-    resolve_sketch_curve,
-    resolve_sketch_reference,
     SketchProjectionIR,
     SketchReferenceIR,
+    resolve_sketch_curve,
+    resolve_sketch_reference,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane

@@ -495,11 +495,11 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/sketch_pattern.py": {
+            "cbpf.ir.geometry",
             "cbpf.ir.operations.history",
             "__future__",
             "abc",
             "cbpf.ir.primitives2d.circle",
-            "cbpf.ir.primitives2d.profile",
             "cbpf.ir.pattern_quantities",
             "math",
             "dataclasses",

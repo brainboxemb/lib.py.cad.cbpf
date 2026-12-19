@@ -5,10 +5,10 @@ from dataclasses import dataclass
 
 from cbpf.ir.component import ComponentIR, PlacementIR
 from cbpf.ir.operations.history import (
+    Relation,
     can_suppress,
     lineage_of,
     receiver_history,
-    Relation,
 )
 from cbpf.ir.parameter import ParameterIR, parameter_references
 from cbpf.ir.primitives3d.box import BoxIR

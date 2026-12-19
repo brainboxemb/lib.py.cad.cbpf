@@ -7,8 +7,8 @@ from cbpf.ir.configuration import (
     Column,
     ConfigurationIR,
     DriveIR,
-    invalid_configuration,
     SuppressionSwitchIR,
+    invalid_configuration,
 )
 from cbpf.ir.parameter import ParameterIR, parameter_references
 from cbpf.ir.parameter_units import resolve_parameters

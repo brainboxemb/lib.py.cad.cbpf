@@ -7,11 +7,8 @@ from abc import abstractmethod
 from dataclasses import dataclass, field
 
 from cbpf.ir.dimensions import dimension_dict
-from cbpf.ir.operations.history import (
-    OperandCollection,
-    OperandReference,
-    OperationIR,
-)
+from cbpf.ir.geometry import Shape2DIR
+from cbpf.ir.operations.history import OperandCollection, OperandReference, OperationIR
 from cbpf.ir.pattern_quantities import (
     grid_origin_index,
     linear_row,
@@ -21,7 +18,6 @@ from cbpf.ir.pattern_quantities import (
     validate_grid_indices,
 )
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
 

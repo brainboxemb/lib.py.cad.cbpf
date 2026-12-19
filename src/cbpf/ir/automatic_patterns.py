@@ -5,8 +5,8 @@ from dataclasses import fields, is_dataclass
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.configuration import (
     ConfigurationIR,
-    invalid_configuration,
     SuppressionSwitchIR,
+    invalid_configuration,
 )
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import receiver_history

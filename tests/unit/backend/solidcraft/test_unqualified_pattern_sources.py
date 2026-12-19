@@ -5,7 +5,13 @@ import pytest
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.plastic import BossIR, PlasticIR
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, EdgeModifierIR, Shape3DIR
+from cbpf.ir.shape import (
+    BodyMoveIR,
+    BodyPatternIR,
+    BooleanIR,
+    EdgeModifierIR,
+    Shape3DIR,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges
 

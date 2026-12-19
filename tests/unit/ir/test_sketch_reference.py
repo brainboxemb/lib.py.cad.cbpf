@@ -20,10 +20,10 @@ from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.scalar import LiteralIR, ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_reference import (
+    SketchReferenceIR,
     endpoint_reference,
     resolve_sketch_reference,
     sketch_reference,
-    SketchReferenceIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
