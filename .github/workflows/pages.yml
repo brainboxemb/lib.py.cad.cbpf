@@ -1,5 +1,6 @@
 name: Pages
-run-name: ${{ inputs.lane == 'preview' && format('Pages preview after {0}', inputs.parent_run) || format('Pages: {0}', inputs.lane || github.event_name) }}
+run-name: >-
+  ${{ inputs.lane == 'preview' && format('Pages preview after {0}', inputs.parent_run) || format('Pages: {0}', inputs.lane || github.event_name) }}
 
 on:
   pull_request:

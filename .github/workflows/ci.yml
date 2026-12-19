@@ -201,7 +201,7 @@ jobs:
     if: >-
       always() && github.ref_name == 'dev' &&
       ((needs.qualify-and-publish.result == 'success' && needs.qualify-and-publish.outputs.accept_step == 'true' && needs.qualify-and-publish.outputs.evidence_sha != '') ||
-       (github.event_name == 'workflow_dispatch' && inputs.parent_run == '' && inputs.mode == 'archive' && (inputs.module == '' || inputs.module == 'none')))
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'archive' && inputs.parent_run == '' && (inputs.module == '' || inputs.module == 'none')))
     runs-on: ubuntu-latest
     permissions:
       contents: write
