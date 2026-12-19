@@ -177,7 +177,7 @@ flowchart TD
     INST --> RESULT
 ```
 
-Permanent verification remains on its existing route. The diagram describes execution requirements, not a new workflow engine. Preserve the existing job identities until the coordinated naming migration in C00. Reuse the existing selector and runner. Preserve separate runner instances for the primary checks and each independent module suite. A source-only run never produces full acceptance.
+Permanent verification remains on its existing route. The diagram describes execution requirements, not a new workflow engine. Preserve the required check identity described in C00. Reuse the existing selector and runner. Preserve separate runner instances for the primary checks and each independent module suite. A source-only run never produces full acceptance.
 
 ## 4. Implementation changes
 
@@ -195,11 +195,9 @@ The maintainer requires the existing Forge terminology for active workflows, job
 
 Use the applicable names for the work actually performed. A source-only Draft must not be called a model verification run. These names describe responsibilities; they do not require a separate runner for every check within a single existing test suite. Independent module jobs remain on their own runners.
 
-Replace the visible workflow title with **CBPF verification** and use clear job labels: **Verify PR**, **Verify and publish DEV/MAIN**, **Select affected modules**, and **Test module: <module>**. Keep the existing publication responsibilities separate. These labels are proposed for this repository; the five check names above follow the earlier Forge terminology.
+Use these terms in new descriptions, step labels and reports. The historical diagram retains the names recorded in the original run.
 
-The historical diagram and pinned references in Section 3.1 retain the exact names observed on 2026-12-19. Do not rewrite evidence to make it appear that the new names were already in use.
-
-**Migration dependency:** The existing required PR check is identified by its old workflow/job name. The trusted merge policy on MAIN explicitly looks up that name, and GitHub branch protection also uses required check identities. Review the current rules and the policy in `.github/merge-policy/README.md`, `modules/merge-policy/src/forge_dev_merge_policy/merge.py` and its tests before renaming any required check. Update the policy and required-check configuration through their existing approved transition, preserving exact head/base validation and failure rejection. Do not rename the live required check on DEV alone. The planned DEV-only integration does not itself authorize a MAIN policy activation. Record the necessary coordinated change rather than bypass protection or maintain two check systems indefinitely.
+This Change targets DEV only. Keep the existing required workflow/check identity (`Step qualification / qualify-read-only`) unchanged so that the current merge mechanism can still accept DEV PRs. The existing `require_primary_job()` function checks the exact job name. Renaming that required check is outside this Change. No change to MAIN, merge policy or branch protection is needed for C01–C04.
 
 ### C01 — Correct Draft routing
 
@@ -238,7 +236,7 @@ The new Draft targets are proposed, not accepted limits. Record actual observed 
 
 ## 5. Integration
 
-1. Review the use cases, implementation changes and naming migration. Keep this PR independent of Change 0455. Use the agreed terminology immediately in new documentation; coordinate any required-check identity changes separately from the DEV-only integration if necessary.
+1. Review the use cases and implementation changes. Keep this PR independent of Change 0455. Apply the agreed terminology in new descriptions, step labels and reports; retain the required check identity.
 2. Implement C01 and C02; verify the routing and the source/installed test routes. Perform C03 where assertion-level evidence permits a reduction.
 3. Verify C04 using existing CI evidence. Run independent CI tests and exact-head Ready verification. Record any unmet target and coverage limitation.
 4. Integrate into DEV through the existing owner-authorized merge policy after acceptance. Verify permanent DEV evidence.
