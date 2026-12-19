@@ -388,6 +388,15 @@ class Shape3DIR(ShapeIR):
             return current, displacement
         return None
 
+    def literal_primitive_geometry(self) -> PrimitiveGeometryIR | None:
+        """Read the analytic primitive through literal relative translations."""
+        placement = self.literal_primitive_placement()
+        if placement is None:
+            return None
+        geometry = placement[0].geometry
+        assert isinstance(geometry, PrimitiveGeometryIR)
+        return geometry
+
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
         if self.geometry.material_restriction() is RestrictedMaterial.SCALED:
@@ -1022,6 +1031,13 @@ class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
                 "INVALID_TRANSLATION", "Expected nonzero offset.", "model_definition"
             )
         object.__setattr__(self, "offset", offset)
+
+    def allows_feature_name(self) -> bool:
+        """Retain the naming rule for a literal initial primitive placement."""
+        if any(isinstance(value, ScalarIR) for value in self.offset):
+            return False
+        primitive = self.source.literal_primitive_geometry()
+        return primitive is not None and primitive.allows_feature_name()
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Translate the authored source datum without evaluating expressions."""
@@ -1829,6 +1845,7 @@ class AttachmentIR(PrimitivePlacementIR):
         return (
             self.surface_offset is not None
             and self.target.name == "top"
+            and self.target.owner.literal_primitive_geometry() is None
             and isinstance(
                 self.target.owner.geometry,
                 (
@@ -1843,7 +1860,9 @@ class AttachmentIR(PrimitivePlacementIR):
                     BodyCopyIR,
                 ),
             )
-            and isinstance(self.child.owner.geometry, (BoxIR, CylinderIR))
+            and isinstance(
+                self.child.owner.literal_primitive_geometry(), (BoxIR, CylinderIR)
+            )
         )
 
     def center_frame(self) -> Frame:

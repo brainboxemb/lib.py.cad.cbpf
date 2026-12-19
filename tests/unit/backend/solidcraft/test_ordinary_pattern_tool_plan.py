@@ -227,3 +227,23 @@ def test_ordinary_pattern_tool_scope(fault):
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(root)
     assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.parametrize("operation", ["join", "cut"])
+def test_literal_moved_cylinder_retains_nondefault_grid_plan(operation):
+    """Given: An ordinary cylinder pattern on a Y/X grid.
+    When: Retain the literal seed translation instead of flattening its position.
+    Then: Preserve the qualified plan and exact authored source chain.
+    """
+    root, tool, seed = _intent(operation)
+    pattern = replace(tool.geometry, direction=(0, 1, 0), direction2=(1, 0, 0))
+    direct = Shape3DIR(BooleanIR(root.geometry.left, Shape3DIR(pattern), operation))
+    original = replace(seed, position=(0, 0, 0))
+    moved = Shape3DIR(Move3DIR(original, seed.position))
+    retained = replace(pattern, source=moved)
+    result = Shape3DIR(BooleanIR(root.geometry.left, Shape3DIR(retained), operation))
+    assert retained.source is moved
+    assert moved.geometry.source is original
+    assert ShapeTranslator().translate_shape(result) == (
+        ShapeTranslator().translate_shape(direct)
+    )

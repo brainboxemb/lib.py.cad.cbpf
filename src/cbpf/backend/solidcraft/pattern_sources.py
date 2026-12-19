@@ -85,7 +85,7 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: Shape3DIR) -> 
     if symbolic_cylinder_join_chain(pattern) is not None:
         return True
     tool = applied.right.geometry
-    if isinstance(tool, CylinderIR):
+    if isinstance(applied.right.literal_primitive_geometry(), CylinderIR):
         return True
     if (
         isinstance(tool, ExtrudeIR)
@@ -182,7 +182,7 @@ def is_eligible_additive_group(
     if (
         not isinstance(geometry, BooleanIR)
         or geometry.operation != "join"
-        or not isinstance(geometry.right.geometry, CylinderIR)
+        or not isinstance(geometry.right.literal_primitive_geometry(), CylinderIR)
     ):
         return False
     members = {id(node) for node in sources}

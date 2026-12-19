@@ -574,8 +574,8 @@ class ShapeTranslator:
             return self._native_attachment(shape, support_index, commands, copies)
         if (
             support_index is None
-            or not isinstance(support.geometry, BoxIR)
-            or not isinstance(child.geometry, BoxIR)
+            or not isinstance(support.literal_primitive_geometry(), BoxIR)
+            or not isinstance(child.literal_primitive_geometry(), BoxIR)
             or geometry.target.name != "top"
             or geometry.child.name != "bottom"
             or shape.position != (0, 0, 0)
@@ -603,7 +603,7 @@ class ShapeTranslator:
             support, Faces.TOP, local=geometry.requires_observed_support
         )
         if geometry.requires_observed_support and (
-            not isinstance(child.geometry, (BoxIR, CylinderIR))
+            not isinstance(child.literal_primitive_geometry(), (BoxIR, CylinderIR))
             or shape.position != (0, 0, 0)
             or shape.name != child.name
             or id(child) in copies.dependencies

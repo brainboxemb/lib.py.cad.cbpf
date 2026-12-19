@@ -323,6 +323,7 @@ def _plan_pattern_tool(
         )
         or (
             chain is not None
+            and seed.literal_primitive_geometry() is None
             and (pattern.direction != (1, 0, 0) or pattern.direction2 != (0, 1, 0))
         )
         or any(

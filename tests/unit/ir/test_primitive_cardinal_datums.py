@@ -285,3 +285,28 @@ def test_literal_primitive_move_retains_seed_and_datums():
         moved.orientation_frame().cardinal((0, 0, 1)),
     )
     assert seed.origin_coordinates() == (1, 2, 3)
+
+
+def test_literal_move_preserves_analytic_attachment_and_naming():
+    """Given: A moved Box support and moved Box child with exact identities.
+    When: Attach the child to the support's top with a local offset.
+    Then: Resolve analytically and retain the original Box naming eligibility.
+    """
+    base = Shape3DIR(BoxIR(60, 40, 10))
+    support = Shape3DIR(Move3DIR(base, (2, 3, 4)))
+    child_seed = Shape3DIR(BoxIR(4, 6, 8))
+    child = Shape3DIR(Move3DIR(child_seed, (10, 0, 0)))
+    attachment = AttachmentIR(
+        Reference(support, "top"), Reference(child, "bottom"), (5, 6)
+    )
+    assert not attachment.requires_observed_support
+    assert attachment.target.owner is support
+    assert attachment.child.owner is child
+    assert support.literal_primitive_geometry() is base.geometry
+    assert child.literal_primitive_geometry() is child_seed.geometry
+    assert support.geometry.allows_feature_name()
+    moved_symbolic = Move3DIR(
+        base, (ParameterIR("shift_mm", LiteralIR(2), "mm"), 0, 0)
+    )
+    assert not moved_symbolic.allows_feature_name()
+    assert Reference(Shape3DIR(attachment), "bottom").frame().point == (7, 9, 9)

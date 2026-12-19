@@ -515,7 +515,7 @@ existing contour tests and add direct IR evaluation coverage.
 
 #### A03.10 — Planar geometry operations
 
-**Status:** direct IR software checks passed; standalone contour migration implemented and Draft passed; sketch-owned migration open.
+**Status:** direct IR software checks passed; standalone and sketch-owned contour migration implemented; Draft software checks passed.
 
 Apply A03.07 and A03.08 to all supported planar operations, not just Move.
 
@@ -572,7 +572,7 @@ unit tests, using direct IR inputs. Frontend tests only inspect authored IR.
 
 #### A03.11 — Sketch entity ownership
 
-**Status:** source storage and consumer migration implemented; verification open.
+**Status:** source storage and consumer migration implemented; Draft software checks passed.
 
 First checkpoint: introduce `entity_source`, `entity_geometry` and
 `entity_geometries` and migrate geometry consumers before changing the
@@ -600,7 +600,7 @@ corrections in the new tests; Draft 50537052071 reached 2,704 passing unit
 tests before the text test asserted the old flattened serialization. The
 text test now checks the Move and calculated Text2DIR separately. The
 SolidCraft Split source check also uses calculated sketch geometry.
-Draft 50537219576 stopped on formatting of that check; corrected here.
+Draft 50537219576 stopped on formatting of that check; corrected in 39c6fe91. Draft 50537337972 passed with 2,724 unit and 12 architecture tests. CAD execution remains open.
 
 Before this change, the frontend method Sketch._move() called Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR did not contain the individual moves.
 
@@ -643,17 +643,19 @@ relative placement object for literal moves.
 | Scale, Split, joint targets | Their existing checks already walk supported Move histories in several paths. | Retain restrictions and verify original source identity, output roles and command arguments; no new material capability. |
 | Rotate, rename, copy, mirror, features and sheet metal | Explicit operation objects already keep exact typed sources. Material/appearance are result metadata. | Do not replace these operations. Review all direct consumers affected by the new primitive Move representation. |
 
-First implementation checkpoint (implemented; verification open): consolidate the existing literal primitive
+First implementation checkpoint (implemented; Draft passed): consolidate the existing literal primitive
 planning eligibility so both standalone creation and direct Boolean tools
 can use the same calculated primitive without losing intermediate
 dependencies. The shared eligibility is owned by the SolidCraft plan's existing copy and
 feature dependency collection. Both standalone creation and direct
 Boolean tools use it; neither creates a replacement shape. Added direct
-IR tests for Join, Cut and Intersect with two retained literal moves.
+IR tests for Join, Cut and Intersect with two retained literal moves. Draft 50537470296 passed with 2,727 unit and 12 architecture tests.
 Public authoring remains unchanged for this checkpoint. The
 subsequent change to Shape3DIR.translated must update the public and
 backend tests and the affected example IR contracts. Absolute at() and
 relative placement are separate checkpoints within A03.12.
+
+Second consumer checkpoint: inspect the original analytic primitive through literal Move operations for attachment, naming and additive pattern eligibility. Keep the existing symbolic pattern restrictions and exact ownership checks. Verify direct IR attachment and a retained literal cylinder on a non-default rectangular grid before changing public Move authoring.
 
 #### A03.12 — Solid geometry operations
 
