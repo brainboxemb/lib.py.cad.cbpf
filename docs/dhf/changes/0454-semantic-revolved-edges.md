@@ -262,6 +262,14 @@ include retired/extended files and are not counts of redundant tests.
 | Reusable hole seats | Both integration tests construct and close Forge and SolidCraft manually although the existing session fixture owns that lifetime and trace. The bore-center assertions repeat the stricter per-radius center/axis check. | Passed at bb8816c7: reuse the session fixture, remove the duplicate bore assertions and local JSON writer. Retain all sixteen commands, four seats, eight edits, exact radius/axis/apex checks and evidence files. |
 | Combined Worktop witness | The source is already an analytic plate regression rather than a copied catalog model. Its exact recursive feature order, independent multi-face geometry and linked occurrence identity form a distinct collaboration obligation. | Retain pending the broader recursive-pattern review; do not remove based on its product-derived name or case duration. |
 
+The [historical qualification performance analysis](../../notes/research/s185-qualification-performance.md)
+reconstructs the 189.8 s S155 baseline and the present workload from
+retained JUnit and command evidence. Approximately 180 s is the
+maintainer's current intermediate goal; do not equate it with reused
+or partial feedback. Refresh the existing scheduling weights from
+two complete S185 samples and reduce redundant primitive-scale
+persistence rounds as specified there. No coverage or gate change.
+
 Remaining review: inspect common placement and pattern quantity
 contracts, source and CAD replay matrices, and legacy product-like
 witnesses. Retain distinct actual geometry, ownership, error and
