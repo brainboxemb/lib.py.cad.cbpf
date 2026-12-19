@@ -2,7 +2,7 @@
 
 Date: 2026-12-13 UTC. Change 0429, PR #1020, issue #483.
 
-## Accepted scope
+## Functional result and compatibility
 
 Preserve the authored ordinary rectangular pattern and Boolean, using
 one exclusive unannotated relative move chain ending in a cylinder.
@@ -15,7 +15,7 @@ evaluation, new public signature, neutral IR, runtime or production
 SCPF changes. Existing explicit and independent patterns and attached
 extrusion restrictions remain unchanged.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -43,7 +43,22 @@ The BusPrint oracle is unchanged: six bores, appearance and reference
 geometry at PCB lengths 64 and 68 mm through saved reopening; nominal
 volume 3003.0371434285585 mm³. No catalog source or acceptance migration.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S160](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0160/manifest.json) | [S161](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0161/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 349.5 | 333.9 |
+| CAD phase (s) | 265.2 | 256.3 |
+| CAD cases | 729 | 741 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1031 | 1039 |
+| Tooling (s) | 40.6 | 35.3 |
+| Unit (s) | 11.7 | 10.3 |
+| Source integration (s) | 4.2 | 3.8 |
+
+Qualification was 15.5 s shorter; CAD was 8.9 s shorter. The CAD inventory changes by 12 cases and 8 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (22.1 s) and `test_native_composed_seat_on_orthogonal_arms` (18.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Corrected lint/format and an architecture dependency failure by
 retaining recognition in the existing shape planner and passing the

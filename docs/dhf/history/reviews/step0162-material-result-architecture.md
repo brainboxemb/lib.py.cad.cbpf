@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 UTC. Change 0431, PR #1035, issue #947.
 
-## Accepted scope
+## Functional result and compatibility
 
 Close the already integrated P3a/P3b result ownership and bounded
 complete-set repetition work as one numbered milestone. The current
@@ -22,7 +22,7 @@ Persistent individual members, arbitrary set operations, component-local
 set repetition, joint cuts and occurrence-set operations are not
 included. No production SCPF changes or consumer migration.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -43,7 +43,22 @@ plan, change, design summary and user-facing behavior. They contain
 no changes to production code, existing tests, or runtime. The S161
 tag remains 4c3f37f4075fdd241a2285955d31d63e252ea568.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S161](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0161/manifest.json) | [S162](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0162/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 333.9 | 319.1 |
+| CAD phase (s) | 256.3 | 231.0 |
+| CAD cases | 741 | 750 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1039 | 1043 |
+| Tooling (s) | 35.3 | 38.4 |
+| Unit (s) | 10.3 | 10.2 |
+| Source integration (s) | 3.8 | 3.6 |
+
+Qualification was 14.8 s shorter; CAD was 25.3 s shorter. The CAD inventory changes by 9 cases and 4 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (18.8 s) and `test_native_composed_seat_on_orthogonal_arms` (14.8 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 The earlier ordinary integrations were not numbered at the time.
 The maintainer approved consolidating them into S162 at 12:53 UTC

@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 UTC. Change 0432, PR #1031, issue #947.
 
-## Accepted scope
+## Functional result and compatibility
 
 Public `cut(targets=(a, b), tool=cutter)` removes material from two
 or more distinct current shapes in the same owner, without fusing
@@ -24,7 +24,7 @@ Binary subtraction remains unchanged; pinned production SCPF
 contract. This is a CBPF extension, not production parity. MitCAD
 refuses the unsupported operation without modifying neutral intent.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -48,7 +48,22 @@ controls received explicit verification identities at activation:
 unsupported adapter, linked neutral ownership and external
 references to consumed material.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S162](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0162/manifest.json) | [S163](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0163/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 319.1 | 324.9 |
+| CAD phase (s) | 231.0 | 243.0 |
+| CAD cases | 750 | 772 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1043 | 1048 |
+| Tooling (s) | 38.4 | 37.6 |
+| Unit (s) | 10.2 | 9.9 |
+| Source integration (s) | 3.6 | 3.3 |
+
+Qualification was 5.8 s longer; CAD was 12.0 s longer. The CAD inventory changes by 22 cases and 5 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (17.6 s) and `test_native_composed_seat_on_orthogonal_arms` (14.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 S162 was archived before activating S163. Reconciled the earlier
 draft with current DEV and retained its executable behavior.
