@@ -1,6 +1,6 @@
 # Change 0456 — Restore fast PR feedback
 
-**Status:** Approved for implementation; C01 implementation started  
+**Status:** Implemented; live Draft verification passed; Ready verification pending  
 **Issue:** [#1134](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1134)  
 **Related:** [#622](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/622), [#374](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/374), [#1133](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1133)  
 **DEV baseline:** `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`, S185
@@ -152,7 +152,7 @@ flowchart LR
 
 Each outlined box is a separate Actions run. The trigger is outside the software run's jobs. Dashed arrows represent events or dispatch requests, not job dependencies. A successful software result triggers the applicable follow-up runs; a failed result does not trigger them. There is no return arrow, shared final job or wait for follow-up results.
 
-This diagram defines the required execution boundary, not the GitHub implementation of the trigger. If the software job sends the dispatch itself, it may wait only for acknowledgement of the request, never for a follow-up test result. Report dispatch failure separately from the software test result. The exact automatic trigger remains to be resolved in C02.
+The implemented workflow_run listener on MAIN receives the successful completion event. The software job neither dispatches nor waits for a follow-up. Dispatch failure is reported in the independent trigger run.
 
 Select affected modules in the follow-up run. Each selected module still has its own runner. Do not add a separate runner to the software run just to select modules or collect their results. Keep software and follow-up results visible separately; check the required results for the same source revision when reviewing the PR. Do not weaken existing acceptance requirements.
 
@@ -399,7 +399,7 @@ C01 implementation: the existing CI workflow now identifies PR and manual run ty
 
 Run [50492729947](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50492729947), head `079118f7d48daa65b702f5ab2eee94ecce9ae00a`, passed. The entire workflow took 114 s. Software checks finished at 81 s (57 s job); Pages finished at 113 s (72 s job). All eight independent module jobs passed, including 45 CI tests. The software run used static, unit and docs checks, with no CAD checks. This confirms C01 and the source-mode unit tests, not the source-mode workflow or asynchronous design. The two superseded runs 50492490218 and 50492641885 were cancelled after their primary format check failed. The new candidate activates source-mode module tests to measure the actual setup and verify isolation.
 
-The automatic completion listener remains blocked under the DEV-only constraint: [GitHub's workflow_run documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run) specifies the default-branch workflow. The existing MAIN listener in pages.yml only reconciles TEST claims; it does not dispatch module tests. The existing owner dispatch commands cannot request PR module tests. The PR job has read-only Actions permissions. No trust boundary or MAIN change is made. Do not remove the existing automatic checks until a working replacement is available.
+At this intermediate candidate, the automatic completion listener was blocked under the DEV-only constraint: [GitHub's workflow_run documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run) specifies the default-branch workflow. The existing MAIN listener in pages.yml only reconciles TEST claims; it does not dispatch module tests. The existing owner dispatch commands cannot request PR module tests. The PR job has read-only Actions permissions. No trust boundary or MAIN change is made. Do not remove the existing automatic checks until a working replacement is available.
 
 #### Source-mode result
 
@@ -428,7 +428,7 @@ C02 was blocked by the default-branch requirement. The maintainer subsequently a
 
 ### C02 implementation candidate
 
-The listener, standard-library resolver and tests are on the issue branch and in the separate MAIN activation PR [#1136](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1136). DEV-target PR module jobs are removed from the software run. The separate module request resolves the parent run and tests the exact merge revision. Pages preview now uses a dispatched preview request and read-only source resolution. Stable-target PRs retain the old direct route. The software run contains only a successful opt-in marker, not a dispatch or wait. Verify both PRs and the live completion event before acceptance. No MAIN product promotion is included.
+The listener, standard-library resolver and tests are on the issue branch and in the separate MAIN activation PR [#1136](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1136). For same-repository issue PRs into DEV, module jobs are removed from the software run. Other PRs retain the existing direct route. The separate module request resolves the parent run and tests the exact merge revision. Pages preview now uses a dispatched preview request and read-only source resolution. Stable-target PRs retain the old direct route. The software run contains only a successful opt-in marker, not a dispatch or wait. Verify both PRs and the live completion event before acceptance. No MAIN product promotion is included.
 
 ### Live asynchronous result and two reader defects
 
@@ -452,3 +452,20 @@ The dispatched Pages run reproduced the earlier failure on the CI-only candidate
 Render each canonical backend or verification record once in chapter order. In later families, show a link to that record within the same chapter. Keep separate family pages unchanged. In the audit, distinguish a duplicate source declaration (still an error) from two family relations to the same canonical record (valid set union). Retain exactly one HTML anchor for each required record and all existing provenance, example and navigation checks.
 
 Additional DEV files: `site/current/layouts/shortcodes/forge-specification-chapter.html` (shared-record rendering), `site/current/layouts/partials/forge/specification-family.html` (shared record links), `modules/pages/src/forge_dev_tools/pages/chapter_audit.py` (expected record union and unique source IDs), `modules/pages/tests/test_chapter_audit.py` (shared and duplicate-source cases). No specification, verification declaration or CAD code changes. Verify the actual Pages preview, not just Python unit tests.
+
+#### Verified repair and Draft result
+
+The shared-record correction and completion-identity guard are implemented on DEV candidate `a4405d928897f3a9bc38baf393cc89266d2e55c1`. Its complete live sequence passed:
+
+| Run | Start UTC | End UTC | Duration | Result |
+| --- | --- | --- | ---: | --- |
+| [Software 50495779283](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50495779283) | 13:56:28 | 13:57:28 | 60 s | Passed; no module jobs |
+| [Trigger 50495871491](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50495871491) | 13:57:29 | Before follow-up completion | See run | Passed |
+| [Module tests 50495889872](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50495889872) | 13:57:42 | 13:59:05 | 83 s | All eight owners passed; Pages 341 passed, 16 skipped |
+| [Pages preview 50495891562](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50495891562) | 13:57:43 | 14:00:34 | 171 s | Templates, publisher, target/candidate rendering and browser passed |
+
+The Pages audit verified 718 distinct controlled record anchors in five chapters, independently for DEV and candidate (260, 98, 211, 66, 83). The shared verification is represented by one chapter anchor and a link from the other family. No controlled record or test was deleted. The module and Pages run costs are separate; the software result is available after 60 seconds, not after all work ends. The 108-second failing baseline and successful new runs are different test workloads, not a controlled speed benchmark.
+
+The Markdown-only software run 50495630759 completed; external trigger 50495653452 logged no follow-up signal and sent no requests. The earlier failed software candidate 50494627345 stopped at formatting with every module job skipped. Live failed-result filtering is also covered by the listener job guard and resolver tests; no intentional failing product commit was added.
+
+The MAIN listener's permanent verification 50495168831 passed. Compatibility PR #1137 Draft software 50495448523 and Pages 50495448490 passed, and its Ready Pages run 50495805559 passed. Its required Ready software result is still pending at this checkpoint. The current DEV candidate is eligible for Ready verification; merge and permanent DEV checks are not yet claimed.
