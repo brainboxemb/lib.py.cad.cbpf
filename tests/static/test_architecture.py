@@ -2577,7 +2577,7 @@ def test_retired_frontend_shape_modules_are_absent() -> None:
 
 
 def test_retired_ir_geometry_and_operation_names_are_absent() -> None:
-    """Reject obsolete type names in active product source."""
+    """Reject obsolete type names in product source and unit tests."""
     retired = {
         "ProfileIR",
         "SketchEntityIR",
@@ -2587,7 +2587,8 @@ def test_retired_ir_geometry_and_operation_names_are_absent() -> None:
         "BodyMoveIR",
         "ProfileMoveIR",
     }
-    for path in (*SOURCE.rglob("*.py"), *(ROOT / "tests" / "unit").rglob("*.py")):
+    unit = Path(__file__).resolve().parents[1] / "unit"
+    for path in (*SOURCE.rglob("*.py"), *unit.rglob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         names = {
             node.id if isinstance(node, ast.Name) else node.name
