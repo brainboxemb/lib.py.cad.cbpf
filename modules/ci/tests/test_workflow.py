@@ -58,10 +58,35 @@ class WorkflowTests(unittest.TestCase):
         jobs = yaml.safe_load(
             (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         )["jobs"]
+        self.assertIn("github.event.pull_request.base.ref != 'dev'", jobs["module-select"]["if"])
         self.assertIn("ready_for_review", jobs["module-select"]["if"])
         self.assertIn("workflow_dispatch", jobs["module-select"]["if"])
         step = next(s for s in jobs["module-tests"]["steps"] if "run" in s)
         self.assertEqual(step["env"]["MODULE_MODE"], "${{ matrix.mode }}")
+
+    def test_dev_followup_is_a_separate_dispatch_with_exact_source(self):
+        root = Path(__file__).resolve().parents[3]
+        jobs = yaml.safe_load(
+            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        )["jobs"]
+        primary = jobs["qualify-read-only"]
+        self.assertNotIn("needs", primary)
+        signal = primary["steps"][-1]
+        self.assertEqual(signal["name"], "Follow-up enabled")
+        self.assertIn("success()", signal["if"])
+        self.assertIn("steps.changes.outputs.software == 'true'", signal["if"])
+        self.assertNotIn("gh workflow run", signal["run"])
+        select = jobs["module-select"]
+        self.assertIn("base.ref != 'dev'", select["if"])
+        self.assertIn("workflow_dispatch", select["if"])
+        self.assertEqual(select["outputs"]["source"], "${{ steps.context.outputs.source }}")
+        context = next(step for step in select["steps"] if step.get("id") == "context")
+        self.assertEqual(context["run"], "python3 modules/ci/src/forge_dev_ci/pr_followup.py context")
+        self.assertEqual(
+            jobs["module-tests"]["steps"][0]["with"]["ref"],
+            "${{ needs.module-select.outputs.source || github.sha }}",
+        )
+        self.assertEqual(jobs["module-tests"]["needs"], "module-select")
 
     def test_ordinary_ci_tools_use_source_roots_not_local_wheels(self):
         root = Path(__file__).resolve().parents[3]

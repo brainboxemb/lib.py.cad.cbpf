@@ -425,3 +425,7 @@ The 24-second elapsed reduction is an observation, not an isolated source-setup 
 Completion notifications from the existing default-branch Pages workflow still appeared after these runs ([50492915490](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50492915490), [50493554034](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50493554034)); both were skipped. This shows event delivery, not a successful TEST claim update. The API reports the new display title in the run name field; compatibility with the current exact-name guard must be verified before integration.
 
 C02 was blocked by the default-branch requirement. The maintainer subsequently approved the narrow MAIN listener PR; see C02. The source-mode candidate remains evidence of the intermediate combined workflow, not evidence of the final architecture.
+
+### C02 implementation candidate
+
+The listener, standard-library resolver and tests are on the issue branch and in the separate MAIN activation PR [#1136](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1136). DEV-target PR module jobs are removed from the software run. The separate module request resolves the parent run and tests the exact merge revision. Pages preview now uses a dispatched preview request and read-only source resolution. Stable-target PRs retain the old direct route. The software run contains only a successful opt-in marker, not a dispatch or wait. Verify both PRs and the live completion event before acceptance. No MAIN product promotion is included.

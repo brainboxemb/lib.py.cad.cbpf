@@ -32,7 +32,18 @@ def main() -> None:
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     event_name = os.environ["GITHUB_EVENT_NAME"]
     mode = "installed"
-    if event_name == "workflow_dispatch":
+    if event_name == "workflow_dispatch" and os.environ.get("PARENT_RUN"):
+        event = {"pull_request": {
+            "base": {"sha": os.environ["PR_BASE_SHA"]},
+            "head": {"sha": os.environ["PR_HEAD_SHA"]},
+        }}
+        paths = changed_paths(root, event)
+        mode = (
+            "source" if os.environ["PR_DRAFT"] == "true" and "build.yml" not in paths
+            else "installed"
+        )
+        selected = select_modules(modules, paths)
+    elif event_name == "workflow_dispatch":
         selected = manual_selection(modules, event.get("inputs", {}).get("module", "all"))
     else:
         paths = changed_paths(root, event) if event_name == "pull_request" else None

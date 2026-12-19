@@ -128,6 +128,7 @@ def test_publication_workflow_runs_lane_tools_without_write_authority():
         "dev",
         "test",
         "claim",
+        "preview",
     ]
     jobs = workflow["jobs"]
     for name in ("generate-documents", "render-lane"):
@@ -149,14 +150,38 @@ def test_pages_prs_keep_current_checks_without_history():
         "reopened",
         "ready_for_review",
     ]
+    assert workflow["on"]["pull_request"]["branches"] == ["main"]
     jobs = workflow["jobs"]
+    context = jobs["preview-context"]
+    assert context["permissions"] == {
+        "contents": "read",
+        "actions": "read",
+        "pull-requests": "read",
+    }
+    assert context["steps"][0]["with"]["ref"] == "${{ github.sha }}"
+    assert context["steps"][1]["run"].endswith("pr_followup.py context")
+    for name in (
+        "verify-current-templates",
+        "verify-publisher",
+        "render-preview",
+        "verify-workspace-browser",
+    ):
+        job = jobs[name]
+        assert "preview-context" in job["needs"]
+        assert job["steps"][0]["with"]["ref"] == (
+            "${{ needs.preview-context.outputs.source || github.sha }}"
+        )
+    for name in ("publish-documents", "publish-lane", "publish-test"):
+        assert "inputs.lane == 'preview'" not in jobs[name]["if"]
     render = jobs["render-preview"]
     proof = next(
         step
         for step in render["steps"]
         if step.get("name") == "Verify the target lane and candidate separately"
     )
-    assert proof["env"]["BASE_LANE"] == "${{ github.event.pull_request.base.ref }}"
+    assert proof["env"]["BASE_LANE"] == (
+        "${{ github.event.pull_request.base.ref || 'dev' }}"
+    )
     assert proof["run"] == "python -m forge_dev_tools.pages.preview_workflow target"
     assert render["permissions"] == {"contents": "read", "actions": "read"}
     assert not any("render-pages" in step.get("uses", "") for step in render["steps"])
@@ -171,8 +196,8 @@ def test_pages_prs_keep_current_checks_without_history():
     )
     assert publish["run"] == "python -m forge_dev_tools.pages.lane_workflow render"
     assert publish["env"]["DOC_SHA"] == "${{ needs.publish-documents.outputs.doc_sha }}"
-    assert (
-        jobs["verify-current-templates"]["if"] == "github.event_name == 'pull_request'"
+    assert "needs.preview-context.result == 'success'" in (
+        jobs["verify-current-templates"]["if"]
     )
     assert not (WORKFLOWS / "agent-docs.yml").exists()
     template_steps = jobs["verify-current-templates"]["steps"]
@@ -189,8 +214,8 @@ def test_pages_prs_keep_current_checks_without_history():
         for step in template_steps
     )
     browser = jobs["verify-workspace-browser"]
-    assert browser["if"] == "github.event_name == 'pull_request'"
-    assert browser["needs"] == "render-preview"
+    assert "needs.render-preview.result == 'success'" in browser["if"]
+    assert browser["needs"] == ["preview-context", "render-preview"]
     composite = yaml.load(
         (WORKFLOWS.parent / "actions/render-pages/action.yml").read_text(),
         Loader=yaml.BaseLoader,

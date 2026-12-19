@@ -228,6 +228,36 @@ class ModuleSelectionTests(unittest.TestCase):
         finally:
             os.chdir(old)
 
+    def test_followup_selects_affected_owners_not_all_requested_modules(self):
+        event = self.root / "event.json"
+        event.write_text(json.dumps({"inputs": {"module": "all"}}))
+        output = self.root / "github-output"
+        old = Path.cwd()
+        try:
+            os.chdir(self.root)
+            with patch.dict(os.environ, {
+                "GITHUB_EVENT_NAME": "workflow_dispatch",
+                "GITHUB_EVENT_PATH": str(event),
+                "GITHUB_OUTPUT": str(output),
+                "PARENT_RUN": "123:1",
+                "PR_BASE_SHA": "a" * 40,
+                "PR_HEAD_SHA": "b" * 40,
+                "PR_DRAFT": "true",
+            }):
+                with patch(
+                    "forge_dev_ci.module_selection.changed_paths",
+                    return_value=("modules/pages/source.py",),
+                ) as diff:
+                    main()
+                diff.assert_called_once_with(self.root, {"pull_request": {
+                    "base": {"sha": "a" * 40}, "head": {"sha": "b" * 40},
+                }})
+            matrix = json.loads(output.read_text().splitlines()[1][7:])
+            self.assertEqual([row["module"] for row in matrix["include"]], ["pages"])
+            self.assertEqual(matrix["include"][0]["mode"], "source")
+        finally:
+            os.chdir(old)
+
     def test_metadata_rejects_unknown_dependencies_and_cycles(self):
         self.owner("pages", "self", ["missing"])
         with self.assertRaisesRegex(ValueError, "Unknown local dependency"):
