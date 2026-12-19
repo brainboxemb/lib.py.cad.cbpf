@@ -59,8 +59,18 @@ classDiagram
     Shape3D <|-- Box
     Shape3D <|-- Cylinder
     Sketch --> Shape2D : collects
-    Component --> Shape3D : contains
-    Component --> Occurrence : contains
+```
+
+Component construction and assembly placement belong to a separate part of
+the model. A component owns solids and component placements; a sketch is
+a geometric construction source for a solid operation, not a component
+or an assembly member.
+
+```mermaid
+classDiagram
+    Component --> Shape3D : contains solids
+    Component --> Component : nested definitions
+    Component --> Occurrence : contains placements
     Occurrence --> Component : definition
 ```
 
@@ -339,10 +349,17 @@ classDiagram
     ShapeIR ..> OperationCollection : operations
     OperationCollection --> OperationIR : original operations
     SketchIR --> Shape2DIR : entities
-    ComponentIR --> Shape3DIR : owned solids
+    Shape3DIR --> Shape3DOperationIR : producer
+    Shape3DOperationIR <|-- ExtrudeIR
+    ExtrudeIR --> SketchIR : sketch source
 ```
 
-SketchIR and ComponentIR are not shapes. Keep their existing responsibility for operations and relationships that involve objects in their respective work areas. Do not add a universal owner base merely to share a property name.
+SketchIR is a geometric construction source; it is not an assembly member.
+ComponentIR belongs to the component and assembly model described in A03.14
+and A09. A component owns completed solid roots, nested component definitions
+and occurrence actions. It does not own SketchIR as an independent child.
+Both domains may use OperationCollection without sharing a common owner
+class or occupying the same place in the model.
 
 Implementation: [8cb7c3ef](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/8cb7c3ef80f2375c7e84da97c591c80349977b8b). ShapeIR declares operations. Shape2DIR reads its existing expression history, following the original Move source or Boolean receiver. Shape3DIR retains its existing collection. Two new direct IR tests check exact identity, operation order, independent Boolean tools and open paths. No geometry or JSON format changes were needed. The first run failed the public/private method ordering check; the helper placement was corrected.
 

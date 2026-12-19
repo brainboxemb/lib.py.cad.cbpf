@@ -1373,14 +1373,16 @@ eligibility; they do not prove CAD support for additional operations.
 | Backend planning | ShapeTranslator and operation-family translators; shared section planning and original receiver snapshots for stable source checks | Inspect remaining observed topology and solver binding decisions separately from neutral ownership. |
 | Sketch and Component | Common OperationIR and OperationCollection views; sketch-local addresses; occurrence-owned chronology and shared owner poses | Geometric constraints use the common operand view; solver binding and assembly realization remain adapter responsibilities. |
 
-#### Cross-domain ownership comparison
+#### Geometry and assembly operation ownership
 
-The solid domain now exposes original operation objects through one
-receiver-history view. The sketch and assembly domains already have
-different identity models. They now share OperationIR and its
-OperandCollection contract, but only solid Shape3DOperationIR has material
-receiver lineage. Sketch-local addresses and occurrence dependencies
-remain different typed operands.
+Geometry construction and assembly placement are separate responsibilities.
+A SketchIR contains local planar geometry and sketch relationships. A
+Shape3DIR retains its solid producer, which may refer to a SketchIR as
+a construction source. ComponentIR contains completed solid roots,
+nested component definitions and occurrence actions. It does not contain
+a SketchIR as an independent component member.
+
+**Geometry and sketch operations**
 
 ```mermaid
 classDiagram
@@ -1389,8 +1391,14 @@ class OperationIR {
     operands() OperandCollection
 }
 class Shape3DOperationIR
+class ExtrudeIR
+class ShapeIR
+class Shape2DIR
+class Shape3DIR
 class Boolean2DIR
 class Move2DIR
+class Copy2DIR
+class Mirror2DIR
 class OperandCollection
 class SketchIR {
     entities
@@ -1415,7 +1423,6 @@ class PatternSourceIR {
 class RectangularPatternIR
 class CircularPatternIR
 class SketchMirrorIR
-class Shape3DIR
 class OperationCollection {
     <<abstract>>
     ordered()
@@ -1430,9 +1437,50 @@ class OrderedOperationCollection {
     items
     ordered()
 }
+ShapeIR <|-- Shape2DIR
+ShapeIR <|-- Shape3DIR
+Shape2DIR <|-- Boolean2DIR
+Shape2DIR <|-- Move2DIR
+Shape2DIR <|-- Copy2DIR
+Shape2DIR <|-- Mirror2DIR
+Shape3DIR --> Shape3DOperationIR : producer
+Shape3DOperationIR <|-- ExtrudeIR
+ExtrudeIR --> "0..1" SketchIR : sketch source
+SketchIR --> "0..*" Shape2DIR : planar entities
+OperationIR <|-- Shape3DOperationIR
+OperationIR <|-- Boolean2DIR
+OperationIR <|-- MoveIR
+MoveIR <|-- Move2DIR
+OperationIR <|-- Copy2DIR
+OperationIR <|-- Mirror2DIR
+OperationIR <|-- SketchOperationIR
+OperationIR ..> OperandCollection : derived view
+SketchIR --> "0..*" SketchOperationIR : exact ordered operations
+SketchOperationIR --> "1" PatternSourceIR : local source
+SketchOperationIR <|-- RectangularPatternIR
+SketchOperationIR <|-- CircularPatternIR
+SketchOperationIR <|-- SketchMirrorIR
+OperationCollection <|-- ShapeOperationCollection
+OperationCollection <|-- OrderedOperationCollection
+Shape3DIR ..> ShapeOperationCollection : receiver history
+SketchIR ..> OrderedOperationCollection : existing copy operations
+```
+
+**Component definitions and assembly operations**
+
+```mermaid
+classDiagram
 class ComponentIR {
     objects
     operations
+}
+class Shape3DIR
+class OperationIR
+class OperandCollection
+class OperationCollection
+class OrderedOperationCollection {
+    items
+    ordered()
 }
 class OccurrenceOperationIR {
     <<abstract>>
@@ -1463,26 +1511,13 @@ class OccurrencePatternIR {
 }
 class PlacementIR
 class JointIR
-OperationIR <|-- Shape3DOperationIR
-OperationIR <|-- Boolean2DIR
-OperationIR <|-- MoveIR
-MoveIR <|-- Move2DIR
-OperationIR <|-- SketchOperationIR
-OperationIR <|-- OccurrenceOperationIR
-OperationIR ..> OperandCollection : derived view
-SketchIR --> "0..*" SketchOperationIR : exact ordered operations
-SketchOperationIR --> "1" PatternSourceIR : local source
-SketchOperationIR <|-- RectangularPatternIR
-SketchOperationIR <|-- CircularPatternIR
-SketchOperationIR <|-- SketchMirrorIR
-OperationCollection <|-- ShapeOperationCollection
-OperationCollection <|-- OrderedOperationCollection
-Shape3DIR ..> ShapeOperationCollection : receiver history
-SketchIR ..> OrderedOperationCollection : existing copy operations
-ComponentIR ..> OrderedOperationCollection : existing occurrence actions
 ComponentIR --> "0..*" Shape3DIR : owned solid roots
 ComponentIR --> "0..*" ComponentIR : nested definitions
 ComponentIR --> "0..*" OccurrenceOperationIR : ordered actions
+OperationIR <|-- OccurrenceOperationIR
+OperationIR ..> OperandCollection : derived view
+OperationCollection <|-- OrderedOperationCollection
+ComponentIR ..> OrderedOperationCollection : existing occurrence actions
 OccurrenceOperationIR <|-- OccurrenceIR
 OccurrenceOperationIR <|-- OccurrencePatternIR
 OccurrenceOperationIR <|-- PlacementIR
@@ -1494,6 +1529,11 @@ OccurrenceIR --> "0..1" OccurrenceIR : linked source
 OccurrencePatternIR ..> OccurrenceIR : may repeat occurrence
 OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 ```
+
+The two domains reuse OperationIR, OperandCollection and OperationCollection.
+These are shared interfaces for inspecting operations, not a shared
+geometry or assembly hierarchy. Only Shape3DOperationIR describes
+solid material receiver lineage.
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
