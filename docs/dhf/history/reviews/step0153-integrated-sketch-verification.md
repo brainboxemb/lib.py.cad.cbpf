@@ -2,7 +2,7 @@
 
 Date: 2026-12-12 UTC. Change 0419, PR #979.
 
-## Accepted scope
+## Functional result and compatibility
 
 Two independent measured integration cases exercise the existing bounded
 related-sketch implementation without changing product source, public signatures
@@ -28,7 +28,7 @@ curves l2/l3 from sketch 1 in the first case; one disk extrusion and one
 360-degree crown revolution in the second. There is no duplicate realization
 of the source body.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -42,7 +42,22 @@ of the source body.
 | Exact tested/accepted/snapshot tree | 6db06cb3d58871b5f5d2259f4a97970834ee0fd4 |
 | Independent Extended | 49014847517 passed |
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S152](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0152/manifest.json) | [S153](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0153/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 280.2 | 308.7 |
+| CAD phase (s) | 206.9 | 225.8 |
+| CAD cases | 684 | 686 |
+| CAD workers | 4 | 4 |
+| CLI launches | 999 | 1003 |
+| Tooling (s) | 32.4 | 40.0 |
+| Unit (s) | 9.0 | 10.8 |
+| Source integration (s) | 3.5 | 4.1 |
+
+Qualification was 28.5 s longer; CAD was 18.9 s longer. The CAD inventory changes by 2 cases and 4 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (25.1 s) and `test_native_composed_seat_on_orthogonal_arms` (20.1 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Focused verification took 59.2 s (CAD 8.2 s). Full Ready took 203.0 s
 (CAD 144.3 s); permanent primary took 309.7 s (CAD 225.6 s). Each full
