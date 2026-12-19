@@ -407,6 +407,41 @@ The following findings describe the current code, not completed CAD verification
 
 Next complete the method-to-IR inventory, including every public variant, its actual translator and verification references. The initial inspection is not evidence that every operation already complies.
 
+##### Planar consumer review
+
+Reviewed source revision `4daaa855`. The current planar authoring and backend
+paths use two different representations. Independent Move is an operation;
+a Move inside Sketch currently replaces a concrete entity.
+
+| Public operation or consumer | Current source and contract | Required change or verification |
+| --- | --- | --- |
+| Shape2D.move outside Sketch; Boolean operators | `frontend/shapes/shape2d.py` creates Move2DIR or Boolean2DIR and registers the result. `ir/operations/profile.py` retains the exact source or receiver and tool. | Retain. Check operation identity, history order and parameter expressions in direct IR and standalone extrusion tests. |
+| Contour2D.copy and mirror | `frontend/primitives2d/contour.py` reflects vertices, arc through points, position and any Move offsets using scalar expressions. Copy registers a separate root or appends a sketch entity; mirror replaces the current root or the same sketch entity index. | Move the existing coordinate calculation into IR in A03.08. A03.10 will replace the reconstructed source with explicit Copy2DIR and Mirror2DIR. Keep independent copy, names and the two supported mirror axes. |
+| Shape2D.move inside Sketch | `Sketch._move` replaces a concrete Entity2DIR. `SketchIR.entities` accepts only concrete entities and serializes them directly. | A03.11 must store the current expression and preserve the original local index. Do not retain both a calculated entity and an expression in SketchIR. |
+| Standalone extrusion | `ExtrudeTranslator._material` reads Boolean operands and calls `_entity`, which uses Shape2DIR.entity_geometry(). | Reuse that evaluation for Copy and Mirror; retain existing material and Boolean restrictions. |
+| Sketch extrusion, Revolve and Loft | `SketchTranslator` dispatches directly on the concrete type of each entity. ExtrudeIR, RevolveIR and LoftIR also inspect individual entity types for restrictions. | Evaluate the entity for geometric type checks and CAD translation; retain the exact authored SketchIR and its source expressions. Preserve text restrictions and the extrusion taper and side-datum checks. |
+| Associative sketch patterns | `PatternSourceIR.resolve` resolves the current entity or a preceding sketch operation. RectangularPatternIR validates the concrete circle source for suppression. | Preserve source addresses. Inspect the evaluated circle for the existing suppression restriction; do not make a Move or Copy an additional sketch-level pattern entry. |
+| Named contour members and sketch references | `Contour2D._contour` follows Move2DIR to its source. `sketch_reference` binds by exact object identity; `resolve_sketch_reference` and `resolve_sketch_curve` inspect concrete geometry. | Separate exact owned-expression lookup from calculated geometry. Keep member indices and names, ownership rejection and independent-copy behavior. |
+| Sketch relationships and SolidCraft binding | `SketchDimensionsIR.validate` reads concrete entities; SolidCraft `sketch_dimensions.py` uses concrete contours and their segments for curve counts and observed topology. | Keep relationship validation and member binding on the same evaluated geometry; retain symbolic coordinates and existing solver restrictions. |
+
+Existing regression anchors: `test_contour_transformations.py`
+(TEST-CMIRROR-OWNED-COPY, TEST-CMIRROR-STANDALONE, TEST-CMIRROR-INVALID-OWNER),
+`test_parameter_sketch_move.py`, `test_sketch_patterns.py`,
+`test_sketch_reference.py`, `test_sketch_dimensions.py`,
+`test_sketch_dimension_binding.py` and `test_detached_multi_profile_cut.py`.
+These tests have not been rerun for this review.
+
+**Next implementation checkpoint (A03.08):** relocate the current contour
+reflection calculation from the frontend to `ir/operations/profile.py`.
+Both contour copy and mirror will use that single function. Keep the existing
+input, result, scalar and registration contracts for this checkpoint; no JSON
+change is intended. This removes coordinate calculation from the frontend
+without changing sketch storage before its consumers are migrated. The
+calculation remains temporary in its current form: A03.10 must retain the
+original expression as an operand of Copy2DIR or Mirror2DIR instead of
+storing the reconstructed expression as the authored result. Verify the
+existing contour tests and add direct IR evaluation coverage.
+
 #### A03.10 — Planar geometry operations
 
 **Status:** open.
