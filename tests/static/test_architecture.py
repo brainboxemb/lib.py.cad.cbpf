@@ -10,7 +10,6 @@ def test_layer_dependencies() -> None:
         "frontend/operations/extrusion.py": {
             "dataclasses",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.frontend.operations.creation",
             "cbpf.ir.primitives2d.profile",
             "cbpf.ir.profile_selection",
             "cbpf.ir.sketch",
@@ -143,7 +142,6 @@ def test_layer_dependencies() -> None:
         "frontend/operations/loft.py": {
             "cbpf.frontend.authoring",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.frontend.operations.creation",
             "cbpf.frontend.sketch",
             "cbpf.ir.loft",
             "cbpf.shared.diagnostics",
@@ -643,11 +641,6 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.sketch",
         },
         "frontend/operations/__init__.py": {"cbpf.frontend.operations.application"},
-        "frontend/operations/creation.py": {
-            "cbpf.frontend.shapes.shape3d",
-            "cbpf.ir.operations.history",
-            "cbpf.ir.shape",
-        },
         "frontend/operations/application.py": {
             "__future__",
             "dataclasses",
@@ -855,7 +848,6 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "frontend/sketch.py": {
-            "cbpf.frontend.operations.creation",
             "cbpf.frontend.pattern_inputs",
             "cbpf.frontend.construction_plane",
             "cbpf.ir.construction_plane",
