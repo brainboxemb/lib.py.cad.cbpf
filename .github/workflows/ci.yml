@@ -75,7 +75,7 @@ jobs:
   qualify-read-only:
     if: >-
       github.event_name == 'pull_request' ||
-      (github.event_name == 'workflow_dispatch' &&
+      (github.event_name == 'workflow_dispatch' && inputs.parent_run == '' &&
       (inputs.module == '' ||
       inputs.module == 'none') &&
       inputs.mode != 'archive' &&
@@ -135,7 +135,7 @@ jobs:
   qualify-and-publish:
     if: >-
       (github.event_name == 'push' ||
-      (github.event_name == 'workflow_dispatch' &&
+      (github.event_name == 'workflow_dispatch' && inputs.parent_run == '' &&
       (inputs.module == '' ||
       inputs.module == 'none') &&
       inputs.mode == 'qualification')) &&
@@ -201,7 +201,7 @@ jobs:
     if: >-
       always() && github.ref_name == 'dev' &&
       ((needs.qualify-and-publish.result == 'success' && needs.qualify-and-publish.outputs.accept_step == 'true' && needs.qualify-and-publish.outputs.evidence_sha != '') ||
-       (github.event_name == 'workflow_dispatch' && inputs.mode == 'archive' && (inputs.module == '' || inputs.module == 'none')))
+       (github.event_name == 'workflow_dispatch' && inputs.parent_run == '' && inputs.mode == 'archive' && (inputs.module == '' || inputs.module == 'none')))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -305,10 +305,9 @@ jobs:
 
   module-select:
     if: >-
-      (github.event_name == 'pull_request' && github.event.pull_request.base.ref != 'dev' && contains(fromJSON('["opened", "synchronize", "reopened", "ready_for_review"]'), github.event.action)) ||
+      (github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/')) && contains(fromJSON('["opened", "synchronize", "reopened", "ready_for_review"]'), github.event.action)) ||
       (github.event_name == 'workflow_dispatch' &&
-      inputs.module != '' &&
-      inputs.module != 'none')
+      (inputs.parent_run != '' || (inputs.module != '' && inputs.module != 'none')))
     name: Select affected modules
     runs-on: ubuntu-latest
     permissions:

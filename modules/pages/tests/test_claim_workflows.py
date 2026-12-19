@@ -150,7 +150,7 @@ def test_pages_prs_keep_current_checks_without_history():
         "reopened",
         "ready_for_review",
     ]
-    assert workflow["on"]["pull_request"]["branches"] == ["main"]
+    assert workflow["on"]["pull_request"]["branches"] == ["main", "dev"]
     jobs = workflow["jobs"]
     context = jobs["preview-context"]
     assert context["permissions"] == {
@@ -196,8 +196,9 @@ def test_pages_prs_keep_current_checks_without_history():
     )
     assert publish["run"] == "python -m forge_dev_tools.pages.lane_workflow render"
     assert publish["env"]["DOC_SHA"] == "${{ needs.publish-documents.outputs.doc_sha }}"
-    assert "needs.preview-context.result == 'success'" in (
-        jobs["verify-current-templates"]["if"]
+    assert (
+        "needs.preview-context.result == 'success'"
+        in (jobs["verify-current-templates"]["if"])
     )
     assert not (WORKFLOWS / "agent-docs.yml").exists()
     template_steps = jobs["verify-current-templates"]["steps"]
