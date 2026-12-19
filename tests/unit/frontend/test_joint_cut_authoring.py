@@ -228,7 +228,7 @@ def test_joint_cut_rolls_back_failed_registration(monkeypatch):
         a, b, tool = Box(5, 5, 10), Box(6, 5, 10), Box(1, 2, 3)
         before = tuple(roots.values())
         with monkeypatch.context() as patch:
-            patch.setattr("cbpf.frontend.bodies.shape.register", fail)
+            patch.setattr("cbpf.frontend.shapes.shape3d.register", fail)
             with pytest.raises(RuntimeError, match="registration failed"):
                 cut(targets=(a, b), tool=tool)
         assert tuple(roots.values()) == before
