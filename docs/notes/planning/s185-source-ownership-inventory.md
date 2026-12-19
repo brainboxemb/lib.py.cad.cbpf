@@ -755,3 +755,7 @@ explicit registered primitive translator remains responsible for
 physical capability; no new placement or Boolean operation is admitted
 merely by declaring the common neutral contract. Existing direct and
 applied primitive plans are the regression witnesses.
+
+Full Draft [50468838552](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50468838552) at `5af960de` passed 2,705 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,741), plus API evidence. CAD 281.3 s, total 366.4 s, four workers and 1,061 CLI launches. This verifies common primitive serialization and binding, command-owned result role and material demand, and shared logical source-result lifetime. The exact dependency correction is accepted by the existing static gate. The successor shares planned scalar receiver traversal and the remaining two Boolean primitive-placement classifications; exact-head qualification is required.
+
+Exact catalog DEV `df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1`: 152/152 model CBPF Python files inspected; zero retired identifiers, removed backend import paths or direct neutral IR import statements matching the review patterns, no fetch failures. Source compatibility is not physical downstream qualification. Catalog verification/build tooling and actual model migration remain separate.

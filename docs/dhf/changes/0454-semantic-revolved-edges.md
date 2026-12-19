@@ -148,12 +148,13 @@ review coverage.
 | Solid creation and application | Use OperationIR and the existing atomic application transaction; remove separate frontend extrusion construction; group the operation modules. | Implemented and tested. |
 | Solid history and source identity | ShapeIR exposes its actual producer and OperationCollection. Replace separate frontend, adapter and command-history searches for authored origins. | Implemented and tested. |
 | Applied Pattern and Mirror | One exact operation reference tuple; remove filtered pattern history, legacy role classification, alternative singular and named selectors, and encoding-dependent planning. | Removed and tested; downstream migration check open. |
-| Primitive placement, reference and metadata | Use the actual primitive, placement and operation contracts; remove redundant primitive alias, ScalePivot dispatch, repeated restriction queries and separate retained-result Move construction. | Implemented and tested; remaining datum admission review open. |
-| Sketch operations and relationships | Common ordered operation view, original sketch-local addresses, entity-owned placement, typed dimension/constraint/projection operands and shared curve lookup. | Implemented and tested; solver-binding responsibility review open. |
-| Component and occurrence operations | Common action ownership, one authored pose fold, exact owner chronology and material role accounting. | Implemented and tested; complete material result and serialization review open. |
+| Primitive placement, reference and metadata | Use the actual primitive, placement and operation contracts; remove redundant primitive alias, ScalePivot dispatch, repeated restriction queries and separate retained-result Move construction. | Common datum and position admission verified at 59a7c0f; final Boolean placement reuse awaits verification. |
+| Sketch operations and relationships | Common ordered operation view, original sketch-local addresses, entity-owned placement, typed dimension/constraint/projection operands, shared curve lookup and one observed relationship binder. | Implemented and verified at ed880161 and later candidates. |
+| Component and occurrence operations | Common action ownership, one authored pose fold, exact owner chronology, shared restricted material exclusivity and exact role accounting. | Implemented and tested; remaining exact role serialization review open. |
 | Section-feature planning | Revolve and Loft share registered lowering, ordered sketch dependencies and command binding. Remove separate plan fields and the remaining inspection aliases. | Implemented and tested. |
+| Command and planned material semantics | Command owns result role, material demand and independent source lifetime; PrimitiveCommand shares operation/target serialization. One planned scalar receiver history supplies both authored path and feature spans. | Command semantics verified at 5af960de; planned history awaits qualification. |
 | Observed topology | Shared observation with physical linear/circular boundary mappings; remove repeated observed edge-pair validation. | Implemented and tested within the supported mapping. |
-| Backend module dependencies | Remove five forwarding modules and migrate consumers to their actual core owners. | Removed and tested; downstream import check open. |
+| Backend module dependencies | Remove five forwarding modules and migrate consumers to their actual core owners. | Removed and tested; no retired references in 152 inspected catalog model sources. Downstream execution remains open. |
 | Experimental MitCAD | Remove the redundant Scale, Split and occurrence-pattern refusals. Use existing supported-scope admission. | Implemented and tested without expanding MitCAD. |
 
 ### Removed and replaced interfaces
@@ -178,23 +179,35 @@ describe the change; they are not active implementation paths.
 
 ### Actual source impact
 
-The comparison from `ca889fd3` to `c82c0464` changes 69 product
-paths. The product delta is +2,891/-1,988 lines, including both
-functional Revolve mapping and the common object model.
+The comparison from current DEV `24f83b73` to prepared product
+revision `20e1e72e` changes 83 product paths. The documentation-only
+historical review repair is included in the comparison base.
 
-| Product area | Added | Removed | Net |
-| --- | ---: | ---: | ---: |
-| Frontend | 140 | 171 | -31 |
-| Neutral IR | 1,945 | 1,316 | +629 |
-| Backend | 804 | 499 | +305 |
-| Package exports | 2 | 2 | 0 |
-| Total | 2,891 | 1,988 | +903 |
+| Product area | Paths | Added | Removed | Net |
+| --- | ---: | ---: | ---: | ---: |
+| Frontend | 10 | 140 | 171 | -31 |
+| Neutral IR | 32 | 1,988 | 1,354 | +634 |
+| Backend | 40 | 1,097 | 835 | +262 |
+| Package exports | 1 | 2 | 2 | 0 |
+| Total | 83 | 3,227 | 2,362 | +865 |
 
-Within `ir/shape.py` the net change is -221 lines. These figures
-do not establish architectural quality. The new common contracts
-and physical edge mapping account for part of the growth; the
-final review must justify the retained and new responsibilities
-against the actual diff, not use a line-count target.
+Five product modules are deleted. The net change in `ir/shape.py` is
+-206 lines. The earlier c82c0464 comparison recorded +903 net lines;
+the current candidate is 38 lines below that checkpoint. The remaining
+growth includes the common authored contracts and Revolve mapping.
+The size figures do not substitute for the responsibility and
+composition checks.
+
+### Catalog source compatibility
+
+Exact catalog DEV `df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1`:
+all 152 Python files under model CBPF directories were read, with no
+fetch failures. No removed pattern/history identifiers, removed backend
+module paths or direct `from/import cbpf.ir` statements were found.
+This is source evidence only, not a build or complete repository-wide
+compatibility claim. Star Knob's lower shoulder selections remain
+coordinate-picked in this revision; its separate saved-edit acceptance
+and migration are open.
 
 ## 5. Remaining impact review and implementation plan
 
@@ -300,26 +313,26 @@ coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
 The latest complete Draft verification is
-[run 50467858840](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467858840), revision `59a7c0f`.
-All 4,733 primary cases, lint, formatting, types, composition and API
-evidence passed, including common datum admission, positioning and
-retained Move lowering.
+[run 50468838552](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50468838552), revision `5af960de`.
+All 4,741 primary cases, lint, formatting, types, composition and API
+evidence passed, including shared command result semantics, primitive
+serialization and logical source-result lifetime.
 
-| Test layer | Baseline c82c0464 | 21cded0a | 9548584f | ed880161 | 9160518c | 59a7c0f |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Unit | 2,692 | 2,679 | 2,690 | 2,690 | 2,693 | 2,697 |
-| Source integration | 508 | 514 | 516 | 516 | 516 | 516 |
-| Tooling | 539 | 539 | 539 | 539 | 539 | 539 |
-| Architecture | 9 | 10 | 10 | 10 | 10 | 10 |
-| SolidCraft | 972 | 971 | 971 | 971 | 971 | 971 |
-| Total | 4,720 | 4,713 | 4,726 | 4,726 | 4,729 | 4,733 |
-| CAD phase (s) | 422.4 | 378.7 | 228.4 | 273.5 | 234.5 | 293.8 |
-| Full qualification (s) | 503.4 | 470.4 | 296.0 | 349.0 | 298.3 | 375.8 |
+| Test layer | Baseline c82c0464 | 21cded0a | 9548584f | ed880161 | 9160518c | 59a7c0f | 5af960de |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unit | 2,692 | 2,679 | 2,690 | 2,690 | 2,693 | 2,697 | 2,705 |
+| Source integration | 508 | 514 | 516 | 516 | 516 | 516 | 516 |
+| Tooling | 539 | 539 | 539 | 539 | 539 | 539 | 539 |
+| Architecture | 9 | 10 | 10 | 10 | 10 | 10 | 10 |
+| SolidCraft | 972 | 971 | 971 | 971 | 971 | 971 | 971 |
+| Total | 4,720 | 4,713 | 4,726 | 4,726 | 4,729 | 4,733 | 4,741 |
+| CAD phase (s) | 422.4 | 378.7 | 228.4 | 273.5 | 234.5 | 293.8 | 281.3 |
+| Full qualification (s) | 503.4 | 470.4 | 296.0 | 349.0 | 298.3 | 375.8 | 366.4 |
 
 Separate runner observations are not controlled performance measurements.
 The 180 s objective remains open. The bounded test-efficiency work is
 implemented and qualified. The latest full review inventory reports
-1,323 documented functions and 311 pending legacy functions; these
+1,326 documented functions and 311 pending legacy functions; these
 counts are not counts of redundant cases. No acceptance gate has changed.
 
 The subsequent restricted-material planner change is in Draft. Run
@@ -328,7 +341,9 @@ requested a literal ordered Move of a direct primitive; the correction
 uses a symbolic displacement as the existing contract requires. CAD was
 blocked. Fresh run 50467076980 at `9160518c` passed the complete qualification.
 The following datum and positioning correction passed full qualification
-at `59a7c0f`. The command ownership correction remains a candidate.
+at `59a7c0f`. The command ownership and source lifetime corrections
+passed at `5af960de`. Planned receiver traversal and remaining Boolean
+placement reuse still require exact-head qualification.
 
 Before Ready:
 
@@ -529,6 +544,8 @@ explicit registered primitive translator remains responsible for
 physical capability; no new placement or Boolean operation is admitted
 merely by declaring the common neutral contract. Existing direct and
 applied primitive plans are the regression witnesses.
+
+Full Draft [50468838552](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50468838552) at `5af960de` passed 2,705 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,741), plus API evidence. CAD 281.3 s, total 366.4 s, four workers and 1,061 CLI launches. This verifies common primitive serialization and binding, command-owned result role and material demand, and shared logical source-result lifetime. The exact dependency correction is accepted by the existing static gate. The successor shares planned scalar receiver traversal and the remaining two Boolean primitive-placement classifications; exact-head qualification is required.
 
 ## 7. Supporting records
 
