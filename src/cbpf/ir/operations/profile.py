@@ -186,7 +186,6 @@ class Mirror2DIR(Shape2DIR, OperationIR):
 
 def reflect_contour(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
     """Preserve the current frontend representation until it stores operations."""
-
     if isinstance(entity, Move2DIR):
         return replace(
             entity,
