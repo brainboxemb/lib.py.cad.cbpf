@@ -187,6 +187,35 @@ The common frontend Shape and Shape2D contracts do not imply a corresponding bac
 
 The direct-IR [extrusion planning tests](../../../tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py) and [extrusion integration tests](../../../tests/integration/forge/test_extrude_native.py) provide execution-side regression evidence. Frontend [profile tests](../../../tests/unit/test_profiles.py) and [sketch context tests](../../../tests/unit/test_sketch_context.py) establish distinct authoring semantics. Compare compiled intent before and after the migration, including original source identity, and retain the independent backend regression cases.
 
+### 3.5 Model construction (Builder proposal)
+
+The common Shape hierarchy does not by itself simplify model construction. In the current source, construction is divided between the public objects, authoring.py and operation-specific functions.
+
+| Existing construction | Responsibility already present |
+| --- | --- |
+| [Box.__init__](../../../src/cbpf/frontend/primitives3d/box.py) | Converts public dimensions and constructs both BoxIR and ShapeIR. |
+| [Sketch.__init__ and __exit__](../../../src/cbpf/frontend/sketch.py) | Convert workplane arguments, maintain mutable entity and operation collections, construct SketchIR and register the completed object. |
+| [create_extrusion](../../../src/cbpf/frontend/operations/extrusion.py) | Constructs ExtrudeIR from a completed planar source and converted operation arguments. |
+| [create_solid](../../../src/cbpf/frontend/operations/creation.py) | Wraps an operation in ShapeIR and delegates to the existing atomic material commit. |
+| [authoring.py](../../../src/cbpf/frontend/authoring.py) | Tracks exact owner identities and current roots and provides registration rollback. |
+| [compiler.py](../../../src/cbpf/compilation/compiler.py) | Collects the completed model roots and constructs ModelIR. |
+
+The proposed Builder responsibility is to construct authored IR, not to execute CAD. The public geometry objects express the requested operation and retain or expose its completed definition. The construction code converts inputs, retains exact source dependencies, assembles the appropriate IR and commits the authored result. IR classes remain responsible for their own neutral invariants. The backend remains responsible for command planning and geometric execution.
+
+```mermaid
+flowchart LR
+    API["Shape / Shape2D / Shape3D / Sketch"] -->|typed request and source| Builder["Model construction"]
+    Builder -->|argument conversion and operation construction| IR["Typed IR"]
+    Builder -->|register or consume exact roots| Ownership["Existing authoring services"]
+    IR -->|completed definition| API
+    IR --> Model["ModelIR"]
+    Model --> Backend["Backend.execute"]
+```
+
+For example, the public extrusion method should provide the planar source and extrusion arguments; the construction owner should prepare the ExtrudeIR and ShapeIR and use the same material commit. It must not choose SolidCraft commands or construct an execution sketch on behalf of SolidCraft. A Sketch may use a stateful construction owner to collect entities and finish its SketchIR; an ordinary Box does not require that lifecycle.
+
+The proposal is to consolidate the existing construction paths rather than introduce a second mutable model, generic operation request dictionaries or another registration ledger. The term Builder names this responsibility at present. Whether one concrete class, existing operation functions, or a small number of specialized construction owners best implements it remains a design question. The existing public geometry objects need not inherit from Builder.
+
 ## 4. Design and reuse
 
 ### 4.1 Geometry ownership
@@ -207,7 +236,7 @@ frontend/
 
 The tree shows the principal owners, not a complete migration of the frontend. The existing concrete 3D Shape implementation becomes Shape3D. The shared Shape2D contract and its current profile implementation can reside together in shape2d.py until an independent responsibility warrants another module. Sketch keeps the only sketch-specific context. A context-only import must not load the complete geometry implementation through a package initializer.
 
-Shape2D owns the common planar source abstraction. Sketch-specific registration and constraints remain with Sketch; primitive registration and transformation behavior remain with the concrete profile owner. Existing [authoring.py](../../../src/cbpf/frontend/authoring.py) owns model/component root registration and cross-component identity. It is not replaced by a general Builder framework.
+Shape2D owns the common planar source abstraction. Sketch-specific registration and constraints remain with Sketch; primitive registration and transformation behavior remain with the concrete profile owner. Existing [authoring.py](../../../src/cbpf/frontend/authoring.py) owns model/component root registration and cross-component identity. A shared model-construction owner may use these services; it must not replace them with a second ownership ledger.
 
 ### 4.2 Paths
 
@@ -320,6 +349,7 @@ A mechanical rename or a global replacement of Shape checks would therefore be i
 | Operation-reference reuse | Identify actual common consumers of owner-local references, named solid features and occurrence results. |
 | Profile selection and pattern construction | Locate repeated conversion/identity logic and distinguish it from domain-specific selection and result rules. |
 | Scope interface | Preserve token restoration and component ownership; check the current failure behavior if final registration raises. |
+| Builder implementation boundary | Trace existing primitive, sketch, component and operation construction, then identify which conversion, IR assembly and commit behavior can use the same construction interface. Decide whether a class is necessary; retain one ownership ledger and no backend knowledge. |
 
 ## 6. Architecture consistency
 
