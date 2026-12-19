@@ -2,7 +2,7 @@
 
 Accepted 2026-12-12. Issues #946/#947, PR #950, [Change 0408](../../changes/0408-direct-applied-feature-mirror.md).
 
-## Accepted scope
+## Functional result and compatibility
 
 - `Shape.mirror(plane, source=...)` and `mirror(plane, feature=...)`
   select exact applied cuts and associated chamfers or fillets. The
@@ -30,7 +30,22 @@ Accepted 2026-12-12. Issues #946/#947, PR #950, [Change 0408](../../changes/0408
 | Immutable snapshot | snapshot/step0142, 08123fb9cb9cc9c48ad0fb32ad824ee7f4315d21 |
 | Exact source/snapshot tree | f0557b7898d6a54731bb8ecc755bd16180c157b6 |
 
-## Execution efficiency and follow-up
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S141](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0141/manifest.json) | [S142](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0142/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 285.0 | 196.3 |
+| CAD phase (s) | 201.7 | 139.2 |
+| CAD cases | 622 | 625 |
+| CAD workers | 4 | 4 |
+| CLI launches | 924 | 925 |
+| Tooling (s) | 38.2 | 23.8 |
+| Unit (s) | 10.1 | 6.0 |
+| Source integration (s) | 4.1 | 2.5 |
+
+Qualification was 88.7 s shorter; CAD was 62.5 s shorter. The CAD inventory changes by 3 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (11.5 s) and `test_hub75_exact_seam_loft_and_saved_edits` (8.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 S142 cheap checks initially exposed import order, formatting, tuple typing,
 two explicit same-layer architecture imports and the missing exported IR
