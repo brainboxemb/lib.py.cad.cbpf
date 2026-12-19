@@ -7,14 +7,14 @@ candidate verified; architecture impact review and acceptance open.
 Revolve results, and correct the shared object model within the same
 milestone. Functional scope selected on 16 December 2026; common
 Shape and Operation design subsequently directed by the maintainer.
-Updated 18 December 2026.
+Updated 19 December 2026.
 
 **References:** #968, #972, #947, #948, #1127, [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128).
 Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
 PR comparison base: `24f83b73` (historical review repair).
-Latest fully verified software and tests: `de5c962a`, SolidCraft 0.61.0.
-The bounded test correction is implemented; exact CAD verification and
-remaining architecture impact review are open.
+Latest fully verified software and tests: `bd9a9136`, SolidCraft 0.61.0.
+The bounded test correction and current architecture changes passed full
+Draft verification. Downstream execution and final acceptance remain open.
 
 ## 1. Context and objective
 
@@ -148,13 +148,13 @@ review coverage.
 | Solid creation and application | Use OperationIR and the existing atomic application transaction; remove separate frontend extrusion construction; group the operation modules. | Implemented and tested. |
 | Solid history and source identity | ShapeIR exposes its actual producer and OperationCollection. Replace separate frontend, adapter and command-history searches for authored origins. | Implemented and tested. |
 | Applied Pattern and Mirror | One exact operation reference tuple; remove filtered pattern history, legacy role classification, alternative singular and named selectors, and encoding-dependent planning. | Removed and tested; downstream migration check open. |
-| Primitive placement, reference and metadata | Use the actual primitive, placement and operation contracts; remove redundant primitive alias, ScalePivot dispatch, repeated restriction queries and separate retained-result Move construction. | Common datum and position admission verified at 59a7c0f; final Boolean placement reuse awaits verification. |
+| Primitive placement, reference and metadata | Use the actual primitive, placement and operation contracts; remove redundant primitive alias, ScalePivot dispatch, repeated restriction queries and separate retained-result Move construction. | Common datum and position admission verified at 59a7c0f; Boolean placement reuse verified at bd9a9136. |
 | Sketch operations and relationships | Common ordered operation view, original sketch-local addresses, entity-owned placement, typed dimension/constraint/projection operands, shared curve lookup and one observed relationship binder. | Implemented and verified at ed880161 and later candidates. |
-| Component and occurrence operations | Common action ownership, one authored pose fold, exact owner chronology, shared restricted material exclusivity and exact role accounting. | Implemented and tested; remaining exact role serialization review open. |
+| Component and occurrence operations | Common action ownership, one authored pose fold, exact owner chronology, shared restricted material exclusivity and exact role accounting. | Implemented and tested; exact role serialization retained with the documented existing schema and regression evidence. |
 | Section-feature planning | Revolve and Loft share registered lowering, ordered sketch dependencies and command binding. Remove separate plan fields and the remaining inspection aliases. | Implemented and tested. |
-| Command and planned material semantics | Command owns result role, material demand and independent source lifetime; PrimitiveCommand shares operation/target serialization. One planned scalar receiver history supplies both authored path and feature spans. | Command semantics verified at 5af960de; planned history awaits qualification. |
+| Command and planned material semantics | Command owns result role, material demand and independent source lifetime; PrimitiveCommand shares operation/target serialization. One planned scalar receiver history supplies both authored path and feature spans. | Command semantics verified at 5af960de; planned history verified at bd9a9136. |
 | Observed topology | Shared observation with physical linear/circular boundary mappings; remove repeated observed edge-pair validation. | Implemented and tested within the supported mapping. |
-| Backend module dependencies | Remove five forwarding modules and migrate consumers to their actual core owners. | Removed and tested; no retired references in 152 inspected catalog model sources. Downstream execution remains open. |
+| Backend module dependencies | Remove five forwarding modules and migrate consumers to their actual core owners. | Removed and tested; no retired references in 261 inspected catalog model, verification and build sources. Downstream execution remains open. |
 | Experimental MitCAD | Remove the redundant Scale, Split and occurrence-pattern refusals. Use existing supported-scope admission. | Implemented and tested without expanding MitCAD. |
 
 ### Removed and replaced interfaces
@@ -313,26 +313,27 @@ coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
 The latest complete Draft verification is
-[run 50468838552](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50468838552), revision `5af960de`.
-All 4,741 primary cases, lint, formatting, types, composition and API
+[run 50469791008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50469791008), revision `bd9a9136`.
+All 4,744 primary cases, lint, formatting, types, composition and API
 evidence passed, including shared command result semantics, primitive
-serialization and logical source-result lifetime.
+serialization, logical source-result lifetime, planned receiver traversal
+and Boolean primitive placement reuse.
 
-| Test layer | Baseline c82c0464 | 21cded0a | 9548584f | ed880161 | 9160518c | 59a7c0f | 5af960de |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Unit | 2,692 | 2,679 | 2,690 | 2,690 | 2,693 | 2,697 | 2,705 |
-| Source integration | 508 | 514 | 516 | 516 | 516 | 516 | 516 |
-| Tooling | 539 | 539 | 539 | 539 | 539 | 539 | 539 |
-| Architecture | 9 | 10 | 10 | 10 | 10 | 10 | 10 |
-| SolidCraft | 972 | 971 | 971 | 971 | 971 | 971 | 971 |
-| Total | 4,720 | 4,713 | 4,726 | 4,726 | 4,729 | 4,733 | 4,741 |
-| CAD phase (s) | 422.4 | 378.7 | 228.4 | 273.5 | 234.5 | 293.8 | 281.3 |
-| Full qualification (s) | 503.4 | 470.4 | 296.0 | 349.0 | 298.3 | 375.8 | 366.4 |
+| Test layer | Baseline c82c0464 | 21cded0a | 9548584f | ed880161 | 9160518c | 59a7c0f | 5af960de | bd9a9136 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unit | 2,692 | 2,679 | 2,690 | 2,690 | 2,693 | 2,697 | 2,705 | 2,708 |
+| Source integration | 508 | 514 | 516 | 516 | 516 | 516 | 516 | 516 |
+| Tooling | 539 | 539 | 539 | 539 | 539 | 539 | 539 | 539 |
+| Architecture | 9 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+| SolidCraft | 972 | 971 | 971 | 971 | 971 | 971 | 971 | 971 |
+| Total | 4,720 | 4,713 | 4,726 | 4,726 | 4,729 | 4,733 | 4,741 | 4,744 |
+| CAD phase (s) | 422.4 | 378.7 | 228.4 | 273.5 | 234.5 | 293.8 | 281.3 | 284.6 |
+| Full qualification (s) | 503.4 | 470.4 | 296.0 | 349.0 | 298.3 | 375.8 | 366.4 | 365.6 |
 
 Separate runner observations are not controlled performance measurements.
 The 180 s objective remains open. The bounded test-efficiency work is
 implemented and qualified. The latest full review inventory reports
-1,326 documented functions and 311 pending legacy functions; these
+1,327 documented functions and 311 pending legacy functions; these
 counts are not counts of redundant cases. No acceptance gate has changed.
 
 The subsequent restricted-material planner change is in Draft. Run
@@ -343,7 +344,7 @@ blocked. Fresh run 50467076980 at `9160518c` passed the complete qualification.
 The following datum and positioning correction passed full qualification
 at `59a7c0f`. The command ownership and source lifetime corrections
 passed at `5af960de`. Planned receiver traversal and remaining Boolean
-placement reuse still require exact-head qualification.
+placement reuse passed at `bd9a9136`.
 
 Before Ready:
 
@@ -587,6 +588,8 @@ lower rings and the documented upper-grip limitation), final source
 and diagram reconciliation, and controlled Ready/DEV/permanent/archive
 acceptance. The performance target remains open and no qualification
 gate is weakened.
+
+Full Draft [50469791008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50469791008) at `bd9a9136` passed 2,708 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,744), plus API evidence. CAD 284.6 s, total 365.6 s, four workers and 1,061 CLI launches. This verifies the common planned receiver traversal and remaining Boolean primitive placement reuse. No product or test changes follow this exact verified revision in the documentation checkpoint. The 180 s objective remains open.
 
 ## 7. Supporting records
 

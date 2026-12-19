@@ -8,11 +8,11 @@ Independent stepped-annulus, cut/repeat and saved-edit tests replace the
 catalog-specific library witness. Luxury upper-grip saved replay retains
 its independently reproduced limitation.
 
-Full Draft 50468838552 passed at `5af960de`: 4,741 primary tests,
+Full Draft 50469791008 passed at `bd9a9136`: 4,744 primary tests,
 including 971 SolidCraft cases, plus API evidence. The bounded test
-correction is complete; 366.4 s qualification is still above the 180 s
-objective. The successor shares the planned receiver path and remaining
-Boolean placement admission. The current catalog source review found no
+correction is complete; 365.6 s qualification is still above the 180 s
+objective. The common planned receiver path and remaining Boolean
+placement admission are verified. The current catalog source review found no
 retired references in 261 inspected Python files; actual model execution
 and Star Knob migration remain open. No new public selector or runtime
 change. Final Ready, controlled DEV integration, permanent evidence

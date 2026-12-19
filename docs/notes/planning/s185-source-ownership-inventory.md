@@ -800,3 +800,5 @@ lower rings and the documented upper-grip limitation), final source
 and diagram reconciliation, and controlled Ready/DEV/permanent/archive
 acceptance. The performance target remains open and no qualification
 gate is weakened.
+
+Full Draft [50469791008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50469791008) at `bd9a9136` passed 2,708 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,744), plus API evidence. CAD 284.6 s, total 365.6 s, four workers and 1,061 CLI launches. This verifies the common planned receiver traversal and remaining Boolean primitive placement reuse. No product or test changes follow this exact verified revision in the documentation checkpoint. The 180 s objective remains open.
