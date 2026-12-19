@@ -390,3 +390,28 @@ C01 implementation: the existing CI workflow now identifies PR and manual run ty
 Run [50492729947](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50492729947), head `079118f7d48daa65b702f5ab2eee94ecce9ae00a`, passed. The entire workflow took 114 s. Software checks finished at 81 s (57 s job); Pages finished at 113 s (72 s job). All eight independent module jobs passed, including 45 CI tests. The software run used static, unit and docs checks, with no CAD checks. This confirms C01 and the source-mode unit tests, not the source-mode workflow or asynchronous design. The two superseded runs 50492490218 and 50492641885 were cancelled after their primary format check failed. The new candidate activates source-mode module tests to measure the actual setup and verify isolation.
 
 The automatic completion listener remains blocked under the DEV-only constraint: [GitHub's workflow_run documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run) specifies the default-branch workflow. The existing MAIN listener in pages.yml only reconciles TEST claims; it does not dispatch module tests. The existing owner dispatch commands cannot request PR module tests. The PR job has read-only Actions permissions. No trust boundary or MAIN change is made. Do not remove the existing automatic checks until a working replacement is available.
+
+#### Source-mode result
+
+Run [50493402449](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50493402449), head `5a11b5259cc5e6b1da9d50b26765d7d234ea0e26`, passed. All eight module jobs ran from source. Pages installed only external dependencies; the log contains no local distribution build. The test inventory was retained. CI now has 47 passing tests.
+
+| Job | Installed candidate 50492729947 (s) | Source candidate 50493402449 (s) |
+| --- | ---: | ---: |
+| Software verification | 57 | 49 |
+| Module selection | 10 | 9 |
+| Build | 35 | 24 |
+| Documentation | 14 | 19 |
+| Verification | 40 | 30 |
+| Pages | 72 | 67 |
+| Archive | 17 | 17 |
+| Common | 14 | 16 |
+| CI | 12 | 13 |
+| Merge policy | 13 | 10 |
+| Total workflow elapsed | 114 | 90 |
+| Software result available at elapsed | 81 | 56 |
+
+The 24-second elapsed reduction is an observation, not an isolated source-setup benchmark: the first software runner started at elapsed 24 s in the installed run and 7 s in the source run. Pages retained 340 passing and 16 skipped tests; its test execution actually increased from 49.60 to 55.33 s. Build retained 408 passing tests (14.00 to 11.55 s), Verification 93 (17.39 to 17.60 s). The source route removes local builds, not the test workload. The remaining 34 seconds after the software result are caused by the combined workflow architecture.
+
+Completion notifications from the existing default-branch Pages workflow still appeared after these runs ([50492915490](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50492915490), [50493554034](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50493554034)); both were skipped. This shows event delivery, not a successful TEST claim update. The API reports the new display title in the run name field; compatibility with the current exact-name guard must be verified before integration.
+
+C02 remains blocked: a completion listener on the default branch (MAIN) or an independently authorized external dispatcher is required for the approved external-trigger design. A dispatch step in the PR job would require Actions write access and would move the trigger inside the job. Neither alternative has been authorized. Keep the current checks on the issue branch and do not accept this Change as complete.
