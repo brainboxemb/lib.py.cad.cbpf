@@ -1497,7 +1497,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Shape2D | Planar primitives have no operation history. Boolean2DIR and Move2DIR retain their original operands and expose their receiver history through OperationCollection. | Open paths remain geometry but are not valid material profiles. Sketch entity authoring still replaces positioned entities. |
+| Shape2D | Planar primitives have no operation history. Boolean2DIR, Move2DIR, Copy2DIR and Mirror2DIR retain original operands and expose their operation history through OperationCollection. Copy starts an independent history; Mirror continues its source history. | Open paths remain geometry but are not valid material profiles. Sketch entity authoring still replaces positioned entities; the frontend has not yet migrated contour copy and mirror to the new IR operations. |
 | Sketch | Positioned Entity2DIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
 | Shape3D | Exact immutable result snapshots, Shape3DOperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
@@ -1533,7 +1533,7 @@ authoring currently replaces the entity in its owner slot. Independent
 Move2DIR calculates a positioned entity through entity_geometry() in the IR,
 without modifying the original expression or its operations. ExtrudeTranslator
 uses that result. Boolean2DIR does not resolve to one closed entity. Boolean2DIR
-and Move2DIR remain independent material expressions. OpenChainIR is also a Shape2DIR, but its
+and Move2DIR remain independent material expressions. Copy2DIR and Mirror2DIR retain the original closed contour expression and evaluate it through ContourIR's shared reflection calculation. The current frontend still uses the previous contour representation until its named-reference and sketch ownership consumers are migrated. OpenChainIR is also a Shape2DIR, but its
 is_profile_expression() returns false. Boolean and extrusion validation
 reject it as a material profile.
 
@@ -1545,8 +1545,12 @@ ShapeIR <|-- Shape3DIR
 Shape2DIR <|-- Entity2DIR
 Shape2DIR <|-- OpenChainIR
 OperationIR <|-- Boolean2DIR
+OperationIR <|-- Copy2DIR
+OperationIR <|-- Mirror2DIR
 OperationIR <|-- MoveIR
 MoveIR <|-- Move2DIR
+Shape2DIR <|-- Copy2DIR
+Shape2DIR <|-- Mirror2DIR
 Shape2DIR <|-- Boolean2DIR
 Shape2DIR <|-- Move2DIR
 Entity2DIR <|-- Rectangle2DIR

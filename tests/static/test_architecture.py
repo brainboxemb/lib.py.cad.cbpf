@@ -1457,6 +1457,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/operations/profile.py": {
+            "cbpf.shared.geometry.axis",
             "cbpf.ir.primitives2d.contour",
             "cbpf.ir.geometry",
             "cbpf.ir.operations.history",

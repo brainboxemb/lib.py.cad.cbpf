@@ -444,7 +444,7 @@ existing contour tests and add direct IR evaluation coverage.
 
 #### A03.10 — Planar geometry operations
 
-**Status:** open.
+**Status:** direct IR implementation added; software verification and frontend migration open.
 
 Apply A03.07 and A03.08 to all supported planar operations, not just Move.
 
@@ -453,6 +453,23 @@ Apply A03.07 and A03.08 to all supported planar operations, not just Move.
 - Add Mirror2DIR(source, axis) and Copy2DIR(source) for existing contour reflection and independent copy. Preserve vertex and segment names, symbolic coordinates and current capability limits.
 - A copy refers to the source expression at the time of copying. Later changes to the original must not move the copy.
 - Check every planar primitive and supported path type. A06 handles the later path-class consolidation; it must follow the same history rules.
+
+The first implementation adds Copy2DIR and Mirror2DIR for the existing closed
+contour scope. Copy starts an independent operation history but keeps the
+exact source expression as an operand. Mirror continues that contour's
+history; its axis is stored explicitly. Neither calculates geometry when
+constructed. ContourIR owns the shared reflection calculation used by these
+operations and the temporary existing frontend path. Direct IR tests check
+source identity, independent history, symbolic coordinates, arc geometry,
+serialization and the existing scope restrictions.
+
+The frontend continues to use the previous representation until the sketch
+entity collection and named reference consumers can accept the new
+expressions. In particular, a calculated contour returned for inspection
+must not replace the exact authored reference owner. No public method has
+been added or changed. Draft 50534150424 stopped at formatting before
+typing and unit tests; the affected formatting is corrected in this
+implementation. The next software run must verify both checkpoints.
 
 #### A03.11 — Sketch entity ownership
 

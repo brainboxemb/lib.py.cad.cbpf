@@ -9,10 +9,11 @@ from cbpf.ir.operations.history import (
     OperandReference,
     OperationIR,
 )
-from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR
+from cbpf.ir.primitives2d.contour import ContourIR
 from cbpf.ir.primitives2d.profile import Entity2DIR, validate_position
 from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.axis import Axis
 
 
 @dataclass(frozen=True)
@@ -103,27 +104,107 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
         return self.source
 
 
-def reflect_contour(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
-    """Clone a contour and reflect coordinates without evaluating expressions."""
+@dataclass(frozen=True)
+class Copy2DIR(Shape2DIR, OperationIR):
+    """Independent copy retaining the original contour expression."""
 
-    def point(
-        value: tuple[float | ScalarIR, float | ScalarIR],
-    ) -> tuple[float | ScalarIR, float | ScalarIR]:
-        return scale_scalar(value[0], sx), scale_scalar(value[1], sy)
+    source: Shape2DIR
+
+    def __post_init__(self) -> None:
+        """Keep the existing closed-contour copy scope."""
+        _require_contour_source(self.source)
+
+    def entity_geometry(self) -> ContourIR:
+        """Calculate an independent contour without changing its source."""
+        entity = self.source.entity_geometry()
+        assert isinstance(entity, ContourIR)
+        return entity.reflected(1, 1)
+
+    def is_profile_expression(self) -> bool:
+        """A copied closed contour remains a material profile."""
+        return True
+
+    def operands(self) -> OperandCollection:
+        """Retain the source without inheriting its receiver history."""
+        return OperandCollection((OperandReference("source", self.source),))
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the authored copy and its original source."""
+        return {"type": "copy2d", "source": self.source.to_dict()}
+
+
+@dataclass(frozen=True)
+class Mirror2DIR(Shape2DIR, OperationIR):
+    """Reflect a closed contour about a local Cartesian axis."""
+
+    source: Shape2DIR
+    axis: Axis
+
+    def __post_init__(self) -> None:
+        """Validate the existing contour and planar-axis scope."""
+        _require_contour_source(self.source)
+        if not isinstance(self.axis, Axis) or self.axis is Axis.Z:
+            raise ForgeError(
+                "INVALID_CONTOUR",
+                "Contour mirror requires Axis.X or Axis.Y.",
+                "model_definition",
+            )
+
+    def entity_geometry(self) -> ContourIR:
+        """Calculate the reflected contour while retaining its authored source."""
+        entity = self.source.entity_geometry()
+        assert isinstance(entity, ContourIR)
+        return entity.reflected(
+            -1 if self.axis is Axis.Y else 1, -1 if self.axis is Axis.X else 1
+        )
+
+    def is_profile_expression(self) -> bool:
+        """Reflection preserves the closed material profile."""
+        return True
+
+    def operands(self) -> OperandCollection:
+        """Expose the exact source and mirror axis."""
+        return OperandCollection(
+            (
+                OperandReference("source", self.source),
+                OperandReference("axis", self.axis),
+            )
+        )
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the operation rather than calculated coordinates."""
+        return {
+            "type": "mirror2d",
+            "source": self.source.to_dict(),
+            "axis": self.axis.value,
+        }
+
+    def _history_source(self) -> Shape2DIR:
+        """Continue the history of the reflected contour."""
+        return self.source
+
+
+def reflect_contour(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
+    """Preserve the current frontend representation until it stores operations."""
 
     if isinstance(entity, Move2DIR):
         return replace(
-            entity, source=reflect_contour(entity.source, sx, sy), offset=point(entity.offset)
+            entity,
+            source=reflect_contour(entity.source, sx, sy),
+            offset=(
+                scale_scalar(entity.offset[0], sx),
+                scale_scalar(entity.offset[1], sy),
+            ),
         )
     assert isinstance(entity, ContourIR)
-    return replace(
-        entity,
-        vertices=tuple(replace(v, point=point(v.point)) for v in entity.vertices),
-        segments=tuple(
-            replace(s, through=point(s.through))
-            if isinstance(s, ArcThroughSegmentIR)
-            else s
-            for s in entity.segments
-        ),
-        position=point(entity.position),
-    )
+    return entity.reflected(sx, sy)
+
+
+def _require_contour_source(source: Shape2DIR) -> None:
+    """Check the original definition without evaluating calculated geometry."""
+    while isinstance(source, (Move2DIR, Copy2DIR, Mirror2DIR)):
+        source = source.source
+    if not isinstance(source, ContourIR):
+        raise ForgeError(
+            "INVALID_CONTOUR", "Expected a closed contour.", "model_definition"
+        )

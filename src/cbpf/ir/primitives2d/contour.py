@@ -13,7 +13,7 @@ from cbpf.ir.primitives2d.profile import (
     validate_label,
     validate_position,
 )
-from cbpf.ir.scalar import ScalarIR
+from cbpf.ir.scalar import ScalarIR, scale_scalar
 
 
 @dataclass(frozen=True)
@@ -178,6 +178,26 @@ class ContourIR(Entity2DIR):
     ) -> Self:
         """Reconstruct this entity with its existing validated constructor."""
         return replace(self, position=position)
+
+    def reflected(self, sx: int, sy: int) -> Self:
+        """Calculate reflected local coordinates without freezing parameters."""
+
+        def point(
+            value: tuple[float | ScalarIR, float | ScalarIR],
+        ) -> tuple[float | ScalarIR, float | ScalarIR]:
+            return scale_scalar(value[0], sx), scale_scalar(value[1], sy)
+
+        return replace(
+            self,
+            vertices=tuple(replace(v, point=point(v.point)) for v in self.vertices),
+            segments=tuple(
+                replace(s, through=point(s.through))
+                if isinstance(s, ArcThroughSegmentIR)
+                else s
+                for s in self.segments
+            ),
+            position=point(self.position),
+        )
 
     def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
         """Expose original closed-path coordinates, excluding generated fillets."""

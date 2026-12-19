@@ -4,15 +4,21 @@ import pytest
 
 from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, Shape2DIR, Shape3DIR, ShapeIR
 from cbpf.ir.operations.history import MoveIR, OperationIR, Shape3DOperationIR
-from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
+from cbpf.ir.operations.profile import Boolean2DIR, Copy2DIR, Mirror2DIR, Move2DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.contour import (
+    ArcThroughSegmentIR,
+    ContourIR,
+    ContourVertexIR,
+    LineSegmentIR,
+)
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.axis import Axis
 from cbpf.shared.geometry.plane import Plane
 
 
@@ -149,3 +155,72 @@ def test_entity_geometry_does_not_infer_unsupported_single_entities():
     for expression in (result, path):
         assert expression.entity_geometry() is None
         assert Move2DIR(expression, (2, 3)).entity_geometry() is None
+
+
+def test_contour_copy_and_mirror_retain_original_operations():
+    """Given: A symbolic closed arc contour with a relative move.
+    When: Copy and mirror the moved contour.
+    Then: Retain the source, separate copy history and symbolic reflection.
+    """
+    width = ParameterIR("width_mm", LiteralIR(10), "mm")
+    original = ContourIR(
+        (ContourVertexIR((0, 0), "a"), ContourVertexIR((width, 0), "b")),
+        (ArcThroughSegmentIR("arc", (5, 5)), LineSegmentIR("closing")),
+        (2, 0),
+    )
+    moved = Move2DIR(original, (width, 3))
+    duplicate = Copy2DIR(moved)
+    mirror = Mirror2DIR(duplicate, Axis.Y)
+    before = mirror.to_dict()
+
+    assert duplicate.operands().by_role("source")[0] is moved
+    assert mirror.operands().by_role("source")[0] is duplicate
+    assert mirror.operands().by_role("axis")[0] is Axis.Y
+    assert duplicate.operations[0] is duplicate
+    assert len(duplicate.operations) == 1
+    assert mirror.operations[0] is duplicate
+    assert mirror.operations[1] is mirror
+    assert moved.operations[0] is moved
+    assert moved.source is original
+
+    copied = duplicate.entity_geometry()
+    reflected = mirror.entity_geometry()
+    assert copied is not original
+    assert tuple(map(scalar_value, copied.position)) == (12, 3)
+    assert tuple(map(scalar_value, reflected.position)) == (-12, 3)
+    assert scalar_value(reflected.vertices[1].point[0]) == -10
+    assert original.vertices[1].point[0] is width
+    assert isinstance(reflected.segments[0], ArcThroughSegmentIR)
+    assert reflected.segments[0].through == (-5, 5)
+    assert reflected.segment_names() == original.segment_names()
+    assert original.position == (2, 0)
+    assert mirror.to_dict() == before
+    assert before == {
+        "type": "mirror2d",
+        "source": {"type": "copy2d", "source": moved.to_dict()},
+        "axis": "Y",
+    }
+
+
+def test_contour_operations_keep_existing_scope():
+    """Given: A circle and a closed contour.
+    When: Request unsupported copy or mirror operations.
+    Then: Refuse the new capability and the nonplanar axis.
+    """
+    circle = Circle2DIR(20)
+    contour = ContourIR(
+        (
+            ContourVertexIR((0, 0), "a"),
+            ContourVertexIR((2, 0), "b"),
+            ContourVertexIR((0, 2), "c"),
+        ),
+        (LineSegmentIR("ab"), LineSegmentIR("bc"), LineSegmentIR("ca")),
+    )
+    for operation in (
+        lambda: Copy2DIR(circle),
+        lambda: Mirror2DIR(circle, Axis.X),
+        lambda: Mirror2DIR(contour, Axis.Z),
+    ):
+        with pytest.raises(ForgeError) as caught:
+            operation()
+        assert caught.value.code == "INVALID_CONTOUR"
