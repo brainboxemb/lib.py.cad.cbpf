@@ -504,15 +504,70 @@ classDiagram
 | SketchOperationIR, OccurrenceOperationIR | Retain their domain-specific contracts and inherit the renamed general OperationIR. |
 | OperandCollection, OperationCollection | Retain ordered original operand and operation identity. General operation collections use OperationIR; solid-specific collections use Shape3DOperationIR. Do not copy operation history into the frontend. |
 
-Put common geometry bases in ir/geometry.py, keep the current solid implementation in ir/shape.py initially, and move planar coordinate helpers to the existing planar geometry owner. Keep both operation contracts in ir/operations/history.py initially. Remove ProfileIR, SketchEntityIR and AuthoredOperationIR from the target source and imports; migrate each use of the former solid OperationIR to Shape3DOperationIR. In A02 retain ProfileMoveIR as a planar operation expression until A03 replaces it; in A06 replace the separate path types. The diagrams include the planned A03/A06 names for context. Do not change class names alone and leave two meanings of ProfileIR or OperationIR.
+##### Source organization
 
-Audit each planar subclass and consumer of operands() before removing operation inheritance from the geometry base. Primitive definitions and sketch seeds must remain directly traversable for parameter, reference, serialization and backend processing. Do not invent a creation operation solely to satisfy the common interface. Explicit operation expressions must continue to expose their exact source operands. Preserve necessary geometry traversal behavior separately from operation classification. No new universal Node, Shape2DOperationIR base, additional producer tree or compatibility aliases are introduced by this naming change; a dedicated planar operation base requires a demonstrated shared contract.
+- `ir/geometry.py`: common geometry bases.
+- `ir/shape.py`: retain the solid implementation as `Shape3DIR`.
+- `ir/primitives2d/`: keep planar coordinate helpers with their geometry owner.
+- `ir/operations/history.py`: retain both operation contracts.
 
-Shape2DIR provides a semantic method is_profile_expression(): true for the existing standalone material expressions, false for an open path. SketchIR is a separate accepted source, not a Shape2DIR. Boolean2DIR derives its validity from its operands. This method describes the expression, not whether a backend can solve the region. A closed Sketch remains a valid explicit extrusion source through its sketch-specific rules. No unsupported CAD operation becomes valid merely through inheritance.
+##### Migration
 
-Update ir/component.py OwnerObject and owner_dict, ModelIR validation, ExtrudeIR.source, neutral references, parameter traversal, configuration and drawing consumers. Solid history and result references use Shape3DIR; solid producer annotations, subclasses, type checks, exports, translators and history collection bounds use Shape3DOperationIR. Cross-domain annotations, exports and collections use OperationIR. Scan all imports, runtime type checks and generic bounds for both former operation names. Preserve existing inspection JSON keys for unchanged definitions. The old Python names are removed, not emitted as alternate model types.
+- Remove `ProfileIR`, `SketchEntityIR` and `AuthoredOperationIR`.
+- Replace references to the former solid-specific `OperationIR` with `Shape3DOperationIR`.
+- Use `OperationIR` for the common operation contract.
+- Remove obsolete imports and aliases.
+- Retain `ProfileMoveIR` until A03 and the separate path types until A06. The diagram includes their proposed replacements for context.
 
-**Verification:** test_profiles.py:test_load_profile_expression, test_reject_mixed_dimensions; test_sketch_reference.py:TEST-SKREF-IDENTITY and TEST-SKREF-FOREIGN; test_sketch_dimensions.py:TEST-SKDIM-INTENT; test_extrude.py:TEST-EXTRUDE-SOURCE. Add direct IR tests for open/closed source restrictions and class identity. Verify that primitive geometry seeds are not OperationIR instances, planar Boolean and transformation expressions are OperationIR instances, and solid, sketch and occurrence operations implement the same operand contract. Assert exact original operand identity, ordered history and unchanged serialization for unaffected definitions. Retain direct IR construction and validation without importing the frontend.
+##### Geometry and operation boundaries
+
+- Primitive geometry and sketch seeds are not operations.
+- Preserve direct traversal of geometry, parameters and references, including serialization and backend processing.
+- Explicit operations retain their original operands.
+- Check every planar subclass and consumer of `operands()` before removing the operation contract from the geometry base.
+- Do not introduce a universal Node class, a primitive creation operation, a second producer tree or a `Shape2DOperationIR` base without a demonstrated shared contract.
+
+##### Profile validation
+
+`Shape2DIR.is_profile_expression()` identifies a planar material expression, not whether a backend can solve the region.
+
+- Standalone material expressions: valid.
+- Open paths: invalid.
+- `Boolean2DIR`: both operands must be valid profile expressions.
+- `SketchIR`: separate extrusion source with its existing sketch-specific validation.
+
+Retain the existing CAD capability restrictions.
+
+##### Affected consumers
+
+- Component ownership: `OwnerObject` and `owner_dict`.
+- Model validation: `ModelIR`.
+- Extrusion inputs: `ExtrudeIR.source`.
+- Neutral references, parameter traversal, configuration and drawing.
+- Solid history and result references: use `Shape3DIR`.
+- Solid producers, translators and history collection bounds: use `Shape3DOperationIR`.
+- Cross-domain operation consumers: use `OperationIR`.
+- Check imports, exports, subclasses, annotations, runtime type checks and generic bounds for both renamed operation contracts.
+
+Preserve the existing inspection JSON keys for unchanged definitions. Do not emit alternate model types.
+
+##### Verification
+
+**Existing tests**
+
+- `test_profiles.py`: `test_load_profile_expression`, `test_reject_mixed_dimensions`.
+- `test_sketch_reference.py`: TEST-SKREF-IDENTITY, TEST-SKREF-FOREIGN.
+- `test_sketch_dimensions.py`: TEST-SKDIM-INTENT.
+- `test_extrude.py`: TEST-EXTRUDE-SOURCE.
+
+**Additional IR tests**
+
+- Verify class inheritance and open/closed profile restrictions.
+- Verify that primitive geometry seeds do not inherit `OperationIR`.
+- Verify that planar Boolean and transformation expressions implement `OperationIR`.
+- Verify the common operand contract across solid, sketch and occurrence operations.
+- Verify original operand identity, ordered operation history and unchanged serialization for unaffected definitions.
+- Construct and validate IR objects without importing the frontend.
 
 #### A03 — Transformations and operation history
 
