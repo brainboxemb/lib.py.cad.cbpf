@@ -39,7 +39,7 @@ occurrence patterns are not claimed. R4 implementation is accepted;
 the bounded #1109 closing verification separately addresses signed
 Sketch saved replay and selected-profile evidence.
 
-## Exact acceptance
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -59,7 +59,22 @@ gates passed. Independently fetched source and snapshot trees match
 (36ba1e8ca0881849aadb65647b802149d04a1dd3); the archive links S178 and
 the accepted S179 source.
 
-## Efficiency and follow-up
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S178](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0178/manifest.json) | [S179](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0179/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 309.4 | 379.1 |
+| CAD phase (s) | 244.5 | 301.7 |
+| CAD cases | 894 | 910 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 29.1 | 34.8 |
+| Unit (s) | 9.6 | 12.0 |
+| Source integration (s) | 3.0 | 3.7 |
+
+Qualification was 69.7 s longer; CAD was 57.2 s longer. The CAD inventory changes by 16 cases and 0 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (20.2 s) and `test_native_composed_seat_on_orthogonal_arms` (15.9 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 The initial positive-only candidate was not accepted as a consistency
 correction. The renewed evidence identified the seed validation defect

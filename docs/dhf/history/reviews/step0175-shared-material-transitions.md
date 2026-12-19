@@ -2,7 +2,7 @@
 
 Date: 2026-12-15 UTC. Change 0444, PR #1091, issues #947/#948.
 
-## Implemented and merged
+## Implementation and architecture
 
 The executor and transition validator share the bound-command owner
 observation decision. Managed single-receiver operations share scope
@@ -19,7 +19,7 @@ Python files, +331/-445 (net -114). This is a source diagnostic, not a
 complexity measure. S164 active-source baseline 33250bc6 to S175 is
 still +1858/-274 (net +1584); the earlier feature work was not undone.
 
-## Qualification checkpoint
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -61,6 +61,23 @@ These witnesses verify exact stale/duplicate/foreign rejection, atomic
 root and role transfers, scalar versus complete result demand, both
 roles accounted for, symbolic payloads, and unaffected owners. Source
 checks alone do not prove all possible combinations.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S174](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0174/manifest.json) | [S175](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0175/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 444.9 | 358.3 |
+| CAD phase (s) | 349.4 | 278.1 |
+| CAD cases | 886 | 886 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 46.6 | 36.8 |
+| Unit (s) | 14.4 | 11.5 |
+| Source integration (s) | 4.7 | 3.6 |
+
+Qualification was 86.6 s shorter; CAD was 71.3 s shorter. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (18.0 s) and `test_native_composed_seat_on_orthogonal_arms` (14.9 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 ## Residual limitations and exit triggers
 

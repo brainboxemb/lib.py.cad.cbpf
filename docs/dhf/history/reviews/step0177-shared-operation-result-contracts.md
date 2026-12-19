@@ -5,7 +5,7 @@ Replacement architecture step; the former distance-mode draft #1097
 remains parked. No new public modeling operation, IR encoding, command
 schema, geometry capability or runtime revision.
 
-## Finding-level closure
+## Architecture result and compatibility
 
 **R1 closed for the existing supported scope.** Four caller/owner
 permission flags and the duplicate planner continuation whitelists are
@@ -42,7 +42,7 @@ Actual product diff: 12 Python files, +274/-137 (net 137).
 The executor no longer owns separate binding branches; the new shared
 rules are explicit rather than optimized for total line count.
 
-## Exact acceptance
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -63,6 +63,23 @@ candidate retries corrected formatter/lint and test description
 issues; existing assertions and qualification were preserved.
 No measured performance claim or full elapsed active duration recorded.
 The accepted snapshot is immutable.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S176](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0176/manifest.json) | [S177](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0177/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 307.8 | 316.6 |
+| CAD phase (s) | 242.3 | 247.8 |
+| CAD cases | 894 | 894 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 28.6 | 30.1 |
+| Unit (s) | 9.0 | 9.7 |
+| Source integration (s) | 2.9 | 3.1 |
+
+Qualification was 8.8 s longer; CAD was 5.4 s longer. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.9 s) and `test_native_composed_seat_on_orthogonal_arms` (12.6 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 ## Next step
 

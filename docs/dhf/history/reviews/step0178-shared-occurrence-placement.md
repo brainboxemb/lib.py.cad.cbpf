@@ -2,7 +2,7 @@
 
 2026-12-15 UTC. Change 0447, PR #1100, audit #1098 R3.
 
-## Finding-level closure
+## Architecture result and compatibility
 
 **R3 closed for the existing placement scope.** The nine equivalent
 methods copy, child, datum, attach, align, on, move, rotate and at
@@ -31,7 +31,7 @@ the known linked/nested editable pattern limitation is not removed.
 No generalized material/placement hierarchy or new pattern mode.
 R4 and R5 remain open.
 
-## Exact acceptance
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -51,7 +51,22 @@ merged source with all gates passed. The archive and source trees
 are identical (f18028ba4b9e5041919abe3bb25166c697eb8d30).
 No snapshot or evidence was altered for this review.
 
-## Efficiency and follow-up
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S177](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0177/manifest.json) | [S178](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0178/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 316.6 | 309.4 |
+| CAD phase (s) | 247.8 | 244.5 |
+| CAD cases | 894 | 894 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 30.1 | 29.1 |
+| Unit (s) | 9.7 | 9.6 |
+| Source integration (s) | 3.1 | 3.0 |
+
+Qualification was 7.3 s shorter; CAD was 3.3 s shorter. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.7 s) and `test_native_composed_seat_on_orthogonal_arms` (12.3 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Pages preview/current template failures predate S178's integration:
 one verification record legitimately relates to two families in the

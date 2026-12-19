@@ -26,7 +26,7 @@ Production comparison: SCPF 0baee90c provides count + spacing, not
 this extent option. CBPF retains its existing public syntax and result
 ownership; the added option is an extension, not a parity claim.
 
-## Qualification checkpoint
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -53,7 +53,22 @@ Existing source examples and spacing inspection encoding remain valid.
 The actual accepted changelog and API reference include both extent
 forms. The archive remains immutable.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S175](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0175/manifest.json) | [S176](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0176/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 358.3 | 307.8 |
+| CAD phase (s) | 278.1 | 242.3 |
+| CAD cases | 886 | 894 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 36.8 | 28.6 |
+| Unit (s) | 11.5 | 9.0 |
+| Source integration (s) | 3.6 | 2.9 |
+
+Qualification was 50.4 s shorter; CAD was 35.8 s shorter. The CAD inventory changes by 8 cases and 0 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.5 s) and `test_native_composed_seat_on_orthogonal_arms` (12.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Focused runs 49553352394 and 49553579483 failed import order and
 formatting respectively; 49554764410 also failed formatting of the
