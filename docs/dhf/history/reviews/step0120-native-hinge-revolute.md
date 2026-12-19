@@ -21,7 +21,7 @@ parity, not acceptance of all remaining #412 joint/assembly functionality.
 Actual catalog adoption remains separate. #620 fixed-expression correction
 is intentionally excluded from S120 product implementation.
 
-## Exact acceptance
+## Verification and release evidence
 
 - Accepted dev source: fe92281903b0824ee63eded6bce11b542b22b4f7.
 - Permanent evidence: 8340232d54abcb5f8d0c8a24545092fdee0f5134.
@@ -99,3 +99,20 @@ full acceptance and consumer reference oracles; #620 stays open until actual
 consumer success. Record actual activity checkpoints and distinguish CI
 overlap, necessary waits and avoidable idle in the next retrospective. Do not
 change shared CI policy, frozen S120, or the public API to mask the issue.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S119](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0119/manifest.json) | [S120](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0120/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 288.3 | 284.3 |
+| CAD phase (s) | 155.9 | 153.4 |
+| CAD cases | 514 | 516 |
+| CAD workers | 3 | 3 |
+| CLI launches | 802 | 806 |
+| Tooling (s) | 64.4 | 64.0 |
+| Unit (s) | 10.1 | 10.0 |
+| Source integration (s) | 2.5 | 2.6 |
+
+Qualification was 4.0 s shorter; CAD was 2.4 s shorter. The CAD inventory changes by 2 cases and 4 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (21.2 s) and `test_composed_cut_pattern_saved_edits` (20.9 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.

@@ -33,7 +33,7 @@ exchanges. This is binding evidence, not fresh physical geometry evidence
 for the complete Simple MFT. Actual catalog qualification remains
 outstanding; issue #620 remains open. Do not alter the historic STEP oracle.
 
-## Exact acceptance
+## Verification and release evidence
 
 - Accepted dev source: 378aacfef98f915b5409a44dd865249019ebe2f8.
 - Permanent evidence: 2b8c9329ac282cf53b0cca89448e35e714e49358.
@@ -122,3 +122,20 @@ geometry as proof of persistence. Record the real native and consumer
 results separately, preserve historical snapshots, and review formatting,
 request schema and dependency inventory in the same cheap preflight
 batch. Do not repeat native qualification to discover known source errors.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S120](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0120/manifest.json) | [S121](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0121/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 284.3 | 198.9 |
+| CAD phase (s) | 153.4 | 98.5 |
+| CAD cases | 516 | 516 |
+| CAD workers | 3 | 3 |
+| CLI launches | 806 | 806 |
+| Tooling (s) | 64.0 | 49.8 |
+| Unit (s) | 10.0 | 6.6 |
+| Source integration (s) | 2.6 | 1.8 |
+
+Qualification was 85.4 s shorter; CAD was 54.9 s shorter. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (12.1 s) and `test_composed_cut_pattern_saved_edits` (11.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.

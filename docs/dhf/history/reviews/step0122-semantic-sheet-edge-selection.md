@@ -34,7 +34,7 @@ and parameter identity. Pinned SolidCraft 0.57.0; production comparison
 SCPF 538faa7e999b5b40c111d1a7c105bbceb15c7ce5. This is a bounded
 extension to the CBPF selector contract, not arbitrary edge-name parity.
 
-## Exact acceptance
+## Verification and release evidence
 
 - DEV: 5964128dafd4466d9934df54b8532d75d43b7659.
 - Permanent evidence: 150031f464813fa390c56053c639afde61f7851f.
@@ -67,7 +67,22 @@ CI ownership. Same runtime image digest. Independent saved model
 readback confirms names and IDs across all seven named bracket states.
 No failed native geometry run.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S121](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0121/manifest.json) | [S122](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0122/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 198.9 | 304.1 |
+| CAD phase (s) | 98.5 | 165.6 |
+| CAD cases | 516 | 523 |
+| CAD workers | 3 | 3 |
+| CLI launches | 806 | 819 |
+| Tooling (s) | 49.8 | 65.6 |
+| Unit (s) | 6.6 | 10.1 |
+| Source integration (s) | 1.8 | 2.8 |
+
+Qualification was 105.2 s longer; CAD was 67.1 s longer. The CAD inventory changes by 7 cases and 13 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (21.9 s) and `test_native_composed_seat_on_orthogonal_arms` (21.4 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 | UTC | Event |
 | --- | --- |
