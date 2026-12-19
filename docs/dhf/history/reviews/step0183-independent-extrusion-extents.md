@@ -225,6 +225,24 @@ passed; final Pages rendering is not independently verified here.
 
 ## 7. Execution efficiency and interruption register
 
+### Historical performance comparison (19 December 2026)
+
+This retrospective uses the published permanent [S182 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0182/manifest.json) and [S183 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0183/manifest.json), with the corresponding backend JUnit inventories. It does not replace the original acceptance.
+
+| Measurement | S182 | S183 |
+| --- | ---: | ---: |
+| Full qualification (s) | 310.6 | 313.6 |
+| CAD phase (s) | 243.9 | 245.0 |
+| CAD cases | 937 | 955 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1061 |
+| Tooling (s) | 30.4 | 30.6 |
+| Unit (s) | 10.2 | 10.2 |
+| Source integration (s) | 2.9 | 2.8 |
+
+The permanent qualification changed by 3.0 s, of which the CAD phase changed by 1.1 s. The measured CAD inventory changed by 18 cases and the launch count by 4. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
+
+
 The first candidate run 49792598791 passed static and 2,587 unit
 cases but exposed a missing ToObject entry in the generated
 documentation type inventory. Commit 3f65c5be corrected that inventory.
@@ -280,22 +298,3 @@ Its proposed public vocabulary and additional relation roles require
 review before a numbered implementation is allocated. Associative
 references and Sweep/Pipe/Coil remain independent forward designs.
 No additional architecture program or runtime change is implied.
-
-## Execution efficiency and improvement
-
-### Historical performance comparison (19 December 2026)
-
-This retrospective uses the published permanent [S182 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0182/manifest.json) and [S183 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0183/manifest.json), with the corresponding backend JUnit inventories. It does not replace the original acceptance.
-
-| Measurement | S182 | S183 |
-| --- | ---: | ---: |
-| Full qualification (s) | 310.6 | 313.6 |
-| CAD phase (s) | 243.9 | 245.0 |
-| CAD cases | 937 | 955 |
-| CAD workers | 4 | 4 |
-| CLI launches | 1057 | 1061 |
-| Tooling (s) | 30.4 | 30.6 |
-| Unit (s) | 10.2 | 10.2 |
-| Source integration (s) | 2.9 | 2.8 |
-
-The permanent qualification changed by 3.0 s, of which the CAD phase changed by 1.1 s. The measured CAD inventory changed by 18 cases and the launch count by 4. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
