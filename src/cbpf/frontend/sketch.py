@@ -11,7 +11,6 @@ from cbpf.frontend.authoring import register, require_owned
 from cbpf.frontend.axis_line import AxisLine
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.coordinates import Point, point2d
-from cbpf.frontend.operations.creation import create_solid
 from cbpf.frontend.operations.extrusion import (
     ExtentSide,
     create_extrusion,
@@ -19,7 +18,7 @@ from cbpf.frontend.operations.extrusion import (
 )
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.pattern_inputs import rectangular_inputs
-from cbpf.frontend.shapes.shape3d import Shape3D
+from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR

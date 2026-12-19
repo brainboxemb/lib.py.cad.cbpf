@@ -2560,9 +2560,11 @@ def test_retired_frontend_shape_modules_are_absent() -> None:
     """Require the new geometry package without forwarding modules."""
     assert not (SOURCE / "frontend/bodies").exists()
     assert not (SOURCE / "frontend/primitives2d/shape.py").exists()
+    assert not (SOURCE / "frontend/operations/creation.py").exists()
     retired = (
         "cbpf.frontend." + "bodies.shape",
         "cbpf.frontend." + "primitives2d.shape",
+        "cbpf.frontend." + "operations.creation",
     )
     stale_paths = []
     for root in (SOURCE, SOURCE.parents[1] / "tests"):

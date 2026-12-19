@@ -4,7 +4,6 @@ from functools import partial
 
 import pytest
 
-import cbpf.frontend.operations.creation as creation
 import cbpf.frontend.shapes.shape3d as authoring
 from cbpf import (
     Axis,
@@ -49,7 +48,6 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
     with collect_roots() as roots:
         participants = ()
         if operation in ("profile", "sketch", "revolve", "loft"):
-            owner = creation
             witness = Box(1, 2, 3)
             remaining = (witness,)
             height = Parameter("height_mm", 10)
@@ -72,7 +70,6 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
                     action = partial(first.extrude, height, name="Result")
                     participants = (first,)
         else:
-            owner = authoring
             stock = Box(20, 8, 6)
             witness = Box(2, 2, 2)
             remaining = (witness,)
@@ -97,7 +94,7 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
                     remaining = ()
         before = tuple(roots.values())
         sources = tuple(participant.to_ir() for participant in participants)
-        commit = owner._commit_application
+        commit = authoring._commit_application
         calls = []
 
         def observe(steps, *operands):
@@ -109,7 +106,7 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
             if not isinstance(result.to_ir().geometry, SplitSideIR):
                 raise RuntimeError("registration failed")
 
-        monkeypatch.setattr(owner, "_commit_application", observe)
+        monkeypatch.setattr(authoring, "_commit_application", observe)
         with monkeypatch.context() as patch:
             patch.setattr(authoring, "register", fail)
             with pytest.raises(RuntimeError, match="registration failed"):

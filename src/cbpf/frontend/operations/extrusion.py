@@ -3,9 +3,8 @@
 from dataclasses import dataclass
 
 from cbpf.frontend.construction_plane import plane_intent
-from cbpf.frontend.operations.creation import create_solid
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.shapes.shape3d import Shape3D
+from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.extrude import ExtentSideIR, ExtrudeIR, ToObjectIR

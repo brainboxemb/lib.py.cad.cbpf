@@ -39,6 +39,7 @@ from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
     Continuity,
     MaterialUse,
+    OperationIR,
     Relation,
     RestrictedMaterial,
     is_pattern_source,
@@ -1532,6 +1533,13 @@ def _commit_exclusive(
         )
     )
     return _commit_application((intent,), *operands)
+
+
+def create_solid(
+    operation: OperationIR, *participants: object, name: str | None = None
+) -> Shape3D:
+    """Retain the prepared producer and consume its exact authored roots."""
+    return _commit_application((ShapeIR(operation, name=name),), *participants)
 
 
 def _commit_application(steps: tuple[ShapeIR, ...], *operands: object) -> Shape3D:
