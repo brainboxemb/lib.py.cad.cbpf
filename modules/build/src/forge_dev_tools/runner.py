@@ -110,6 +110,13 @@ def main() -> None:
             "extended",
             "selected",
         )
+    print(
+        f"Verification mode: {selection.mode}; scope: {selection.scope}; "
+        f"failure strategy: {selection.strategy}",
+        flush=True,
+    )
+    for step, layers in selection.steps.items():
+        print(f"Requested checks: {step}: {', '.join(layers)}", flush=True)
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if not run(root, selection, source, branch):
         raise SystemExit(1)

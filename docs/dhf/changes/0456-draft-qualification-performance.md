@@ -1,6 +1,6 @@
 # Change 0456 — Restore fast PR feedback
 
-**Status:** Proposed  
+**Status:** Approved for implementation; C01 implementation started  
 **Issue:** [#1134](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1134)  
 **Related:** [#622](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/622), [#374](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/374), [#1133](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1133)  
 **DEV baseline:** `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`, S185
@@ -383,4 +383,4 @@ The review must retain the facts needed for later comparison, without relying on
 
 Review the three implementation steps. Implement and verify on PR #1135, then integrate into DEV through the existing merge policy. Verify the accepted DEV revision. Bring that revision into Change 0455 / PR #1133 and resume A01. No MAIN promotion.
 
-No CI implementation changes have been made yet. The software-first, non-waiting follow-up design supersedes the earlier parallel jobs in one run.
+C01 implementation: the existing CI workflow now identifies PR and manual run types, the composite action describes the requested work and result collection, and the runner prints the resolved mode and layers. Required workflow and job identities are unchanged. Tests added for the run labels and resolved request. Verification pending. C02 automatic trigger is not implemented; C03 remains open.

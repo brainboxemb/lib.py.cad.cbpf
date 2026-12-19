@@ -39,6 +39,20 @@ class WorkflowTests(unittest.TestCase):
                         self.assertNotIn("python3 -c ", step["run"])
                         self.assertNotIn("python -c ", step["run"])
 
+    def test_run_names_distinguish_requests_without_renaming_required_check(self):
+        root = Path(__file__).resolve().parents[3]
+        config = yaml.safe_load(
+            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        )
+        self.assertEqual(config["name"], "Step qualification")
+        self.assertIn("qualify-read-only", config["jobs"])
+        title = config["run-name"]
+        for label in ("Draft", "Ready", "Manual module test",
+                      "Manual software test", "Archive recovery", "integration"):
+            self.assertIn(label, title)
+        steps = config["jobs"]["module-tests"]["steps"]
+        self.assertTrue(any("tool_test" in step.get("name", "") for step in steps))
+
     def test_ordinary_ci_tools_use_source_roots_not_local_wheels(self):
         root = Path(__file__).resolve().parents[3]
         jobs = yaml.safe_load(

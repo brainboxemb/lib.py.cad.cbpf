@@ -1,4 +1,14 @@
 name: Step qualification
+run-name: >-
+  ${{ github.event_name == 'pull_request' &&
+      format('{0} PR #{1}', github.event.pull_request.draft && 'Draft' || 'Ready', github.event.pull_request.number) ||
+      github.event_name == 'workflow_dispatch' && inputs.module != '' && inputs.module != 'none' &&
+      format('Manual module test: {0}', inputs.module) ||
+      github.event_name == 'workflow_dispatch' && inputs.mode == 'archive' &&
+      format('Archive recovery: {0}', github.ref_name) ||
+      github.event_name == 'workflow_dispatch' && inputs.mode == 'focused' &&
+      format('Manual software test: {0} ({1})', github.ref_name, inputs.layer) ||
+      format('{0} integration / verification', github.ref_name) }}
 
 on:
   pull_request:
@@ -9,12 +19,12 @@ on:
   workflow_dispatch:
     inputs:
       module:
-        description: Run independent module tests only (none runs qualification)
+        description: Run independent module tests only (none runs software verification)
         type: choice
         default: none
         options: [none, all, common, verification, documentation, build, archive, pages, ci, merge-policy]
       mode:
-        description: Full active qualification or focused work
+        description: Full software and model verification or focused tests
         type: choice
         options: [focused, qualification, archive]
         default: qualification
@@ -73,7 +83,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
-      - name: Validate PR branch roles before qualification
+      - name: Validate PR branch roles
         env:
           PYTHONPATH: modules/merge-policy/src
         run: python3 -m forge_dev_merge_policy.merge validate-pr-branch
@@ -90,7 +100,7 @@ jobs:
       - id: changes
         uses: ./.github/actions/software-changes
       # Reuse is eligible only on the Ready transition, not ordinary draft feedback.
-      - name: Locate previous exact qualification
+      - name: Locate previous exact verification
         id: reuse
         if: steps.changes.outputs.software == 'true' && github.event_name == 'pull_request' && github.event.action == 'ready_for_review'
         env:
@@ -148,7 +158,7 @@ jobs:
           step: ${{ inputs.step || '' }}
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
-      - name: Publish qualified evidence
+      - name: Publish verified results
         if: steps.changes.outputs.software == 'true'
         id: publish
         run: python -m forge_dev_tools.publish_evidence --integrated
@@ -163,7 +173,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           STEP: ${{ steps.publish.outputs.step }}
         run: python modules/ci/src/forge_dev_ci/workflow.py history main
-      - name: Request independent extended model qualification
+      - name: Request independent extended model verification
         if: steps.publish.outputs.evidence_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -294,7 +304,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
-      - name: Validate PR branch roles before qualification
+      - name: Validate PR branch roles
         env:
           PYTHONPATH: modules/merge-policy/src
         run: python3 -m forge_dev_merge_policy.merge validate-pr-branch
@@ -323,7 +333,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install and test the independent module
+      - name: tool_test — installed module
         env:
           MODULE: ${{ matrix.module }}
           PACKAGES: ${{ matrix.packages }}
