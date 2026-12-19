@@ -107,9 +107,7 @@ def test_runner_prints_actual_requested_layers(monkeypatch, capsys):
         "selected",
     )
     monkeypatch.setattr(runner, "select", Mock(return_value=selection))
-    monkeypatch.setattr(
-        runner.subprocess, "check_output", Mock(return_value="a" * 40)
-    )
+    monkeypatch.setattr(runner.subprocess, "check_output", Mock(return_value="a" * 40))
     execute = Mock(return_value=True)
     monkeypatch.setattr(runner, "run", execute)
     runner.main()

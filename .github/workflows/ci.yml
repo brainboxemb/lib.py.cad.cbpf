@@ -8,6 +8,8 @@ run-name: >-
       format('Archive recovery: {0}', github.ref_name) ||
       github.event_name == 'workflow_dispatch' && inputs.mode == 'focused' &&
       format('Manual software test: {0} ({1})', github.ref_name, inputs.layer) ||
+      github.event_name == 'workflow_dispatch' && github.ref_name != 'dev' && github.ref_name != 'main' &&
+      format('Manual software test: {0} (full)', github.ref_name) ||
       format('{0} integration / verification', github.ref_name) }}
 
 on:
