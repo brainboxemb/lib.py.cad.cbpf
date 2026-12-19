@@ -1,4 +1,4 @@
-# Change 0455 — Common shape model and Sketch ownership
+# Change 0455 — Shape, Sketch and model construction
 
 **Status:** Proposed  
 **Category:** Architecture  
@@ -7,300 +7,207 @@
 
 ## 1. Problem and objective
 
-The frontend currently has three unrelated geometry classes: Shape2D, Sketch and Shape (which represents 3D geometry). The compiler recognizes all three separately. Extrusion already accepts both a planar profile and a completed sketch, but the common source contract is not expressed in the frontend class model.
+The frontend has three unrelated geometry classes: Shape, Shape2D and Sketch. Shape currently represents only 3D geometry. Sketch contains code for paths, patterns, profile selection and solid creation, even though these functions are not all specific to sketches.
 
-[Sketch](../../../src/cbpf/frontend/sketch.py) additionally contains open-path construction, pattern handles and operation-specific input conversion. The 675-line module exposes its private context state to planar primitives. Moving these classes into a Sketch package would preserve the underlying duplication of responsibilities.
+The IR has a similar problem. ProfileIR is used as the base for planar expressions, but SketchIR is unrelated to it. Moving a circle inside a sketch also produces a different IR structure from moving an independent circle.
 
-The objective is a common Shape model with Shape2D and Shape3D as its geometric domains. Sketch is a specialization of Shape2D. Paths, operation construction and result references have owners independent of Sketch where their semantics permit reuse.
+This change introduces a common model for 2D and 3D geometry, separates model construction from the public Python classes and keeps authored operations in the IR. There must be only one model definition: the IR.
 
 ## 2. Reference implementations
 
-| Source | Relevant design | Application to CBPF |
-| --- | --- | --- |
-| build123d [shape_core.py](https://build123d.readthedocs.io/en/v0.13.0/_modules/topology/shape_core.html), [composite.py](https://github.com/gumyr/build123d/blob/dev/src/build123d/topology/composite.py) | Shape is the topology base; Curve, Sketch and Part are dimension-specific Compound subclasses. | Use a common geometry contract, without copying the kernel-backed topology hierarchy. CBPF retains Shape2D and Shape3D terminology. |
-| build123d [operations_generic.py](https://build123d.readthedocs.io/en/stable/_modules/operations_generic.html), [build_sketch.py](https://github.com/gumyr/build123d/blob/dev/src/build123d/build_sketch.py) | Shared operation entry points dispatch to appropriate geometric behavior. BuildSketch manages authoring separately from the result. | Keep reusable operation construction separate from the Sketch context. Do not equate dimension-specific algorithms. |
-| CadQuery [shapes.py](https://github.com/CadQuery/cadquery/blob/master/cadquery/occ_impl/shapes.py), [cq.py](https://github.com/CadQuery/cadquery/blob/master/cadquery/cq.py) | A geometry hierarchy is separate from the Workplane interface and Sketch. | Geometry identity and authoring scope are distinct responsibilities. |
-| PythonSCAD [pyopenscad.h](https://github.com/pythonscad/pythonscad/blob/6e9b9b930c230126c5866d85a808d16647ea3732/src/python/pyopenscad.h), [py_extrude.cc](https://github.com/pythonscad/pythonscad/blob/6e9b9b930c230126c5866d85a808d16647ea3732/src/python/py_extrude.cc) | The Python object holds an AbstractNode; extrusion constructs a new operation node containing its source. | Retain the original typed IR as the operation definition. No second frontend operation graph is necessary. |
-
-The libraries do not share CBPF's deferred, editable model representation. In particular build123d Curve is topologically 1D; Shape2D in CBPF means planar authored geometry and can contain curves as well as closed regions. The comparison is of source responsibilities, not geometric equivalence.
-
-## 3. Object model
-
-### 3.1 Class responsibilities
-
-| Object | Responsibility | IR |
-| --- | --- | --- |
-| Shape | Common contract for authored geometry, including retrieval of its typed IR. No registration side effects, coordinate assumptions or material operations in its base constructor. | Concrete subtype's IR |
-| Shape2D | Planar geometry contract; common input to supported planar-source operations. Distinguish a path from a closed material profile. | ProfileIR or SketchIR in the current model |
-| Profile2D (proposed internal owner) | Concrete planar value or sketch-owned entity handle. Contains the existing primitive registration, local index, movement and planar Boolean behavior where applicable. | ProfileIR |
-| Sketch | Named planar composition on a workplane. Owns ordered entities, local operation identity, relationships, and context lifetime. | SketchIR |
-| Shape3D | Authored solid geometry, including the existing material receiver, result identity, history and body composition. | ShapeIR |
-| Component | Owns independent solids and component placements. Assembly composition is not material Boolean composition. | ComponentIR |
-
-Profile2D is a proposed internal implementation name, not a new public modeling API. The existing concrete Shape2D implementation cannot be used unchanged as Sketch's base: its constructor registers one primitive and its to_ir method returns a profile entity. The shared Shape2D base must not perform either action.
-
-The Shape base is useful because the compiler can identify authored geometry through one contract. It need not contain a method simply because two subtypes have methods with the same name.
-
-```mermaid
-classDiagram
-direction TB
-class Shape {
-    <<abstract>>
-    +to_ir()
-}
-class Shape2D {
-    <<abstract>>
-    +to_ir()
-}
-class Profile2D {
-    -_entity
-    -_owner
-    -_index
-    +move()
-    +extrude()
-}
-class Sketch {
-    -_entities
-    -_operations
-    -_intent
-    +to_ir()
-    +__enter__()
-    +__exit__()
-}
-class Shape3D {
-    -_intent
-    +to_ir()
-    +move()
-    +rotate()
-}
-class Path2D
-class Circle2D
-class Rectangle2D
-class Box
-class Cylinder
-class Component
-class Occurrence
-class SketchIR
-class ProfileIR
-class ShapeIR
-Shape <|-- Shape2D
-Shape <|-- Shape3D
-Shape2D <|-- Profile2D
-Shape2D <|-- Sketch
-Profile2D <|-- Circle2D
-Profile2D <|-- Rectangle2D
-Profile2D <|-- Path2D
-Shape3D <|-- Box
-Shape3D <|-- Cylinder
-Profile2D --> "0..1" Sketch : exact local owner
-Component --> "0..*" Shape3D : local solids
-Component --> "0..*" Occurrence : local placements
-Occurrence ..> Component : definition
-Profile2D ..> ProfileIR : exposes
-Sketch ..> SketchIR : exposes
-Shape3D ..> ShapeIR : exposes
-```
-
-The Profile2D owner link represents the existing entity handle. Sketch stores typed IR values, not a duplicate collection of handles. Path2D in this diagram refers to the current closed-profile API. Its relationship to open paths requires the path design in Section 4.2.
-
-### 3.2 Common and specialized operations
-
-| Operation or capability | Common rule | Domain-specific behavior |
-| --- | --- | --- |
-| to_ir | Shape exposes its authored definition. Repeated reads preserve existing object identity semantics. | ProfileIR, SketchIR and ShapeIR remain distinct types. |
-| Move, rotate, scale | Shared argument conversion and coordinate rules where equivalent. | Planar entity moves, sketch frame placement, solid transformations and component occurrence placement have different results. |
-| Mirror and pattern | Shared parameter conversion, original-inclusive counts, spacing/extent and source identity rules where equivalent. | 2D entity copies, solid body or applied feature copies, linked occurrence copies. |
-| Boolean | Join, cut and intersect are material operations. | Closed planar regions and solid material require different IR. A Sketch context is not itself a Boolean material expression. |
-| Extrude | One operation construction from a supported closed planar source. | Sketch plane, selected profiles and extent restrictions are retained. |
-| Revolve, Loft, sheet creation | Operation owns its source and parameters and creates a Shape3D. | Each operation retains its actual admissible source geometry. |
-| Context management | Existing model-owner services in authoring.py. | Sketch collects entities; Component collects independent roots; Shape3D has no builder context. |
-
-A shared contract does not add unsupported operations to a class. Current signatures and behavior determine the first migration. No default methods that merely raise unsupported-operation errors are needed in Shape.
-
-### 3.3 IR relationship
-
-The existing IR already has a common operation model. [AuthoredOperationIR, OperandCollection and OperationCollection](../../../src/cbpf/ir/operations/history.py) describe original operands and ordered operation identity. ProfileIR, SketchOperationIR and solid OperationIR use that contract.
-
-```mermaid
-classDiagram
-class AuthoredOperationIR {
-    <<abstract>>
-    +operands()
-}
-class ProfileIR
-class SketchEntityIR
-class SketchOperationIR
-class OperationIR
-class SketchIR
-class ShapeIR
-class OperationCollection
-class OperandCollection
-AuthoredOperationIR <|-- ProfileIR
-ProfileIR <|-- SketchEntityIR
-AuthoredOperationIR <|-- SketchOperationIR
-AuthoredOperationIR <|-- OperationIR
-AuthoredOperationIR ..> OperandCollection
-SketchIR --> "0..*" SketchEntityIR
-SketchIR --> "0..*" SketchOperationIR
-SketchIR ..> OperationCollection
-ShapeIR --> OperationIR
-ShapeIR ..> OperationCollection
-```
-
-The frontend hierarchy does not require the IR classes to inherit from one another. SketchIR is a collection of authored geometry and operations; ProfileIR is a planar material expression. An IR restructuring requires a separate demonstrated benefit. The first proposed change preserves serialized IR and the exact operation operands.
-
-### 3.4 Frontend and backend boundary
-
-The frontend shape hierarchy describes authoring, not executed geometry. [compiler.py](../../../src/cbpf/compilation/compiler.py) collects the completed definitions into ModelIR. The existing [Backend](../../../src/cbpf/backend/core/contracts.py) contract accepts ModelIR and returns Design, containing observed execution identities. The backend does not receive frontend Shape instances.
-
-```mermaid
-flowchart TD
-    subgraph Frontend
-        P["Profile2D"] -->|to_ir| PI["ProfileIR"]
-        S["Sketch"] -->|to_ir| SI["SketchIR"]
-        B["Shape3D"] -->|to_ir| BI["ShapeIR"]
-    end
-    PI --> M["ModelIR"]
-    SI --> M
-    BI --> M
-    M --> BC["Backend.execute"]
-    BC --> SC["SolidCraftBackend"]
-    SC --> ST["SketchTranslator / SketchExecutor"]
-    SC --> BT["ShapeTranslator / SolidExecutor"]
-    BT --> ET["ExtrudeTranslator"]
-    ET --> ST
-    ST --> Runtime["SolidCraft commands / runtime"]
-    BT --> Runtime
-    Runtime --> D["Design: observed result identities"]
-```
-
-| Frontend | Neutral representation | Existing SolidCraft execution path |
-| --- | --- | --- |
-| Profile2D (e.g. Circle2D) | ProfileIR subtype | As an extrusion source, ExtrudeTranslator constructs the required sketch plan. An independent ProfileIR root is currently rejected. |
-| Sketch | SketchIR | SketchTranslator creates the sketch and translates entities and sketch operations; SketchExecutor realizes the plan. |
-| Shape3D (currently Shape) | ShapeIR containing its producing OperationIR | ShapeTranslator plans the operation dependencies; SolidExecutor executes the plan. |
-| Component | ComponentIR | AssemblyExecutor realizes definitions, solids and occurrences. |
-
-[ExtrudeTranslator.translate](../../../src/cbpf/backend/solidcraft/translators/extrude.py) already accepts either ProfileIR or SketchIR through ExtrudeIR.source. An explicit SketchIR is retained; a planar expression is lowered to a sketch on Plane.XY with selected boundaries. This is a SolidCraft realization choice, not a reason to require an explicit frontend Sketch for every planar shape.
-
-The common frontend Shape and Shape2D contracts do not imply a corresponding backend class hierarchy or a universal backend geometry object. The first migration leaves the IR schema, operation identities, backend contract, translators and executors unchanged. Any proposed common IR path or operation representation must subsequently demonstrate its effect on all relevant translation and execution consumers. A frontend abstraction must not silently expand the backend's accepted geometry.
-
-The direct-IR [extrusion planning tests](../../../tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py) and [extrusion integration tests](../../../tests/integration/forge/test_extrude_native.py) provide execution-side regression evidence. Frontend [profile tests](../../../tests/unit/test_profiles.py) and [sketch context tests](../../../tests/unit/test_sketch_context.py) establish distinct authoring semantics. Compare compiled intent before and after the migration, including original source identity, and retain the independent backend regression cases.
-
-### 3.5 Model construction (Builder proposal)
-
-#### One model, one definition of each authored object
-
-The IR is the authoritative model representation. Frontend objects are handles that expose modeling operations and refer to authored IR; they are not a second geometry or operation tree. Construction creates IR directly as the Python model runs. to_ir() returns the existing completed definition, rather than translating a separate frontend graph.
-
-The existing Shape.to_ir() already follows this rule. The current issue is not that all frontend objects are a second model, but that several objects also implement IR construction and retain overlapping authoring state.
-
-| Existing source | Current state or construction | Target responsibility |
-| --- | --- | --- |
-| [Box.__init__](../../../src/cbpf/frontend/primitives3d/box.py) | Converts dimensions and constructs BoxIR inside ShapeIR. | Typed primitive construction returns the completed IR directly. The public Box exposes the resulting handle. |
-| [Shape2D](../../../src/cbpf/frontend/primitives2d/shape.py) | Stores _entity even when _owner and _index locate the same entity in Sketch._entities. move updates both references. | A standalone profile holds its IR; an owned profile resolves its current IR through the owning sketch collection. Do not retain a second mutable slot for the same entity. |
-| [Contour2D](../../../src/cbpf/frontend/primitives2d/contour.py) | copy, mirror and named vertex/segment queries read _entity directly; mirror updates both slots. | Use the same current-entity lookup for all operations and inspections. Preserve active-scope inspection, copying, semantic names and post-completion reads. |
-| [Sketch](../../../src/cbpf/frontend/sketch.py) | Holds workplane arguments, lists of typed entities/operations, an open-chain builder and the completed SketchIR. | A temporary sketch construction scope collects typed IR values. Completion freezes them into SketchIR and transfers authority to that definition. Retain owner/index handles, not a second editable geometry collection. |
-| [SketchChain](../../../src/cbpf/frontend/sketch.py) | Collects typed points and segments, freezes OpenChainIR, returns a handle to that same completed chain. | Shared path construction; preserve a single authoritative path after completion. |
-| [Component](../../../src/cbpf/frontend/components/component.py) | Collects independent roots through authoring.py and builds ComponentIR; retains configuration, edit and presentation declarations. | Reuse the root scope; assemble the completed definition from those exact IR objects. Model-level declarations remain typed until incorporated into ModelIR. Do not create another component hierarchy. |
-| [Shape](../../../src/cbpf/frontend/bodies/shape.py) | Holds completed ShapeIR; _commit_application prepares exact intermediate and final results and commits their ownership. | Retain immutable operation snapshots and the existing atomic commit as the construction mechanism. |
-| [compiler.py](../../../src/cbpf/compilation/compiler.py) | Selects model roots and gathers typed final-model declarations into ModelIR. | Assemble ModelIR from existing references; do not walk and translate a frontend geometry tree. |
-
-An owner-local index or an authoring root is a reference, not a competing model. An earlier immutable ShapeIR retained by a later operation is part of the authored history, not a duplicate representation. Temporary lists of typed IR objects are necessary during an unfinished sketch or path; they must not remain an independent editable model after completion. This does not require globally interning IR or making all values mutable.
-
-#### Builder contract
-
-| Concern | Responsible owner |
+| Source | Relevant design |
 | --- | --- |
-| Public operation name, arguments, chaining and result handle | Frontend |
-| Public-to-neutral argument conversion, reference resolution and construction of typed IR | Model construction (Builder responsibility) |
-| Current roots, exact source ownership, feature capture and atomic registration | Existing authoring and commit services used by construction |
-| Neutral data fields, invariants, operation relationships and serialization | IR |
-| Collection of final roots and model-level declarations | Compiler |
-| Runtime capability, CAD command translation and observed geometry | Backend |
+| build123d [composite.py](https://github.com/gumyr/build123d/blob/dev/src/build123d/topology/composite.py), [build_sketch.py](https://github.com/gumyr/build123d/blob/dev/src/build123d/build_sketch.py), [build_common.py](https://github.com/gumyr/build123d/blob/dev/src/build123d/build_common.py) | Curve, Sketch and Part use common geometry classes. BuildSketch manages construction. |
+| build123d [operations_generic.py](https://build123d.readthedocs.io/en/stable/_modules/operations_generic.html) | Common operation functions select the appropriate geometric implementation. |
+| CadQuery [shapes.py](https://github.com/CadQuery/cadquery/blob/master/cadquery/occ_impl/shapes.py), [sketch.py](https://github.com/CadQuery/cadquery/blob/master/cadquery/sketch.py), [cq.py](https://github.com/CadQuery/cadquery/blob/master/cadquery/cq.py) | Geometry classes are separate from the Sketch and Workplane construction interfaces. |
+| PythonSCAD [pyopenscad.h](https://github.com/pythonscad/pythonscad/blob/6e9b9b930c230126c5866d85a808d16647ea3732/src/python/pyopenscad.h), [py_extrude.cc](https://github.com/pythonscad/pythonscad/blob/6e9b9b930c230126c5866d85a808d16647ea3732/src/python/py_extrude.cc) | The Python object refers to a construction node. Extrusion creates a new node referring to its source. |
 
-A primitive constructor provides its dimensions once. A geometry method provides its source handle and typed operation arguments once. Construction owns the choice and composition of IR classes; the frontend does not assemble nested IR nodes as arguments to a nominal builder. IR constructors still enforce neutral invariants because direct IR consumers must receive the same validation.
+CBPF uses deferred model construction, not a geometric kernel. These examples inform the division of responsibilities; their class hierarchies need not be copied. In build123d, Curve represents 1D topology. CBPF's Shape2D describes geometry in a plane, including curves and closed regions.
 
-The Builder does not perform CAD computation or decide how SolidCraft realizes a profile. It is an internal frontend responsibility, not a second backend and not a persistent intermediary data model.
+## 3. Proposed architecture
+
+### 3.1 Frontend classes
+
+| Class | Purpose |
+| --- | --- |
+| Shape | Base class for 2D and 3D geometry. Provides access to the existing IR definition. |
+| Shape2D | Geometry in a plane. Provides operations that are valid for the particular 2D geometry. |
+| Shape3D | Solid geometry. Provides solid creation, modification and composition operations. |
+| Sketch | A Shape2D containing geometry, operations and relationships on a workplane. |
+| Component | A collection of independent solids and component placements. It is not a Shape. |
 
 ```mermaid
-flowchart LR
-    API["Public Shape handle"] -->|typed operation request| Build["Model construction"]
-    API -->|reference to existing definition| IR["Authoritative typed IR"]
-    Build -->|create new IR or complete draft| IR
-    Build -->|atomic registration| Owners["Existing authoring scope"]
-    Owners -->|references to selected roots| Compiler["Compiler"]
-    Compiler --> Model["ModelIR"]
-    IR -->|same IR objects| Model
-    Model --> Backend["Backend"]
+classDiagram
+    Shape <|-- Shape2D
+    Shape <|-- Shape3D
+    Shape2D <|-- Sketch
+    Shape2D <|-- Circle2D
+    Shape2D <|-- Rectangle2D
+    Shape2D <|-- Path2D
+    Shape3D <|-- Box
+    Shape3D <|-- Cylinder
+    Component --> "0..*" Shape3D
+    Component --> "0..*" Occurrence
+    Occurrence ..> Component : definition
 ```
 
-#### Construction forms
+This diagram shows the intended public geometry classes. The current Shape2D constructor also registers individual sketch entities. That code must be separated from the base class before Sketch can inherit from it. The exact internal class or helper that holds an independent planar expression or an entity reference remains to be decided.
 
-| Form | Advantage | Risk or limitation |
-| --- | --- | --- |
-| One Builder class containing all primitive, sketch, solid and component operations | One visible entry point. | No common instance state for all those operations; likely replaces the current large Sketch and Shape classes with a large dispatcher and broad imports. |
-| A family of builders derived from a common Builder base | May share lifecycle and commit behavior where those contracts genuinely match. | Primitive construction has no open scope; sketch entity collection is not component root collection. Inheritance can create unsupported methods or duplicate authoring state. |
-| Typed construction functions, using a stateful scope only where required | Reuses existing operation-specific functions and authoring services; makes the lifetime of mutable state explicit. | Requires consistent entry points and a clear result/commit boundary. |
+The earlier proposed name Profile2D is not a general 2D base class. A profile means a closed region used by operations such as extrusion. An open path is also 2D geometry but is not a profile.
 
-The working proposal is the third form, with shared context or construction classes only when their state and lifecycle are demonstrated to be equivalent. This is not a decision to expose a public Builder or create a class per operation. The existing functions create_extrusion and create_solid already demonstrate immediate construction. Existing sketch/path scopes demonstrate where temporary state is useful. Compare those implementations before settling module names or introducing a new base class.
+### 3.2 IR classes and terminology
 
-#### Worked example: sketch, circle and extrusion
+| Current IR class | Proposed change |
+| --- | --- |
+| ProfileIR | Replace its role as a general planar base with Shape2DIR. Use the term profile only where a closed region is required. |
+| SketchIR | Specialize the common Shape2DIR contract; retain the workplane, geometry, relationships and operations. |
+| ShapeIR | Currently represents a 3D result. Separate its solid-specific responsibilities from any common IR geometry interface. Shape3DIR is the proposed name for the 3D result class; the exact common base and import migration remain open. |
+| SketchEntityIR | Review its role as the base for positioned sketch entities. A primitive must not become sketch-specific merely because it can be used inside a sketch. |
+| ProfileMoveIR and BodyMoveIR | Replace the separate definitions of common translation behavior with a shared Move operation contract. Retain the source, displacement, coordinate system and order. The concrete result representation is still open. |
+
+```mermaid
+classDiagram
+    class Shape2DIR
+    class SketchIR
+    class Shape3DIR
+    class AuthoredOperationIR
+    class MoveIR
+    class OperationCollection
+    class OperandCollection
+    Shape2DIR <|-- SketchIR
+    Shape2DIR <|-- Circle2DIR
+    Shape2DIR <|-- Rectangle2DIR
+    AuthoredOperationIR <|-- MoveIR
+    AuthoredOperationIR ..> OperandCollection
+    SketchIR ..> OperationCollection
+    Shape3DIR ..> OperationCollection
+```
+
+MoveIR and Shape3DIR are proposed names. The diagram does not yet define the result of every operation or introduce a new common IR base solely to mirror the frontend hierarchy.
+
+The current [AuthoredOperationIR, OperandCollection and OperationCollection](../../../src/cbpf/ir/operations/history.py) already describe operation inputs and ordered history. Reuse these contracts instead of adding another operation tree.
+
+### 3.3 Keep the operations in the IR
+
+The existing code handles Move differently depending on its source.
+
+| Source | Current IR behavior |
+| --- | --- |
+| Independent Shape2D | [ProfileMoveIR](../../../src/cbpf/ir/operations/profile.py) stores the original geometry and XY offset. |
+| Entity in Sketch | [Sketch._move](../../../src/cbpf/frontend/sketch.py) replaces the entity with a translated value. The original Move operation is not retained. |
+| Shape3D | [Shape.move](../../../src/cbpf/frontend/bodies/shape.py) and [BodyMoveIR](../../../src/cbpf/ir/shape.py) distinguish initial placement of a primitive from a relative move of a composite body. |
+| Component or Occurrence | [PlacementIR](../../../src/cbpf/ir/component.py) stores an ordered placement action on an existing definition or occurrence. |
+
+A call to move() must retain its source and displacement in the IR. The frontend and Builder must not discard that operation by replacing only the coordinates. This is a change to the IR, not just a rename of ProfileMoveIR.
+
+For example, consider:
 
 ```python
 with Sketch("Plate") as sketch:
     circle = Circle2D(d=20)
     circle.move(x=5)
+    circle.move(y=3)
 
 body = sketch.extrude(10)
 ```
 
-| Action | Construction | Authoritative result |
-| --- | --- | --- |
-| Enter Sketch | Open the local sketch construction scope with its plane and name. | Temporary collection of typed IR values, not a frontend geometry tree. |
-| Construct Circle2D | Convert the diameter and append Circle2DIR once. Return an owner/index handle. | Entity at that index in the open sketch collection. |
-| Move circle | Resolve the existing entity by owner/index, construct its translated IR and replace that slot. | Updated IR at the same local address. |
-| Exit Sketch | Construct SketchIR from the completed collection and register its handle. | SketchIR, with no second editable collection. The entity handle resolves the corresponding completed entity. |
-| Extrude | Validate the completed source and operation arguments, create ExtrudeIR referring to that exact SketchIR, wrap in ShapeIR and commit the material result. | ShapeIR containing ExtrudeIR and its original source. |
-| Compile | Select registered roots and assemble ModelIR. | ModelIR containing the same ShapeIR object, with dependencies retained. |
+Today the sketch stores a circle with position (5, 3). The proposed model retains the following information:
 
-```mermaid
-sequenceDiagram
-    participant U as Python model
-    participant H as Frontend handles
-    participant B as Construction
-    participant S as Authoring scope
-    participant I as IR
-    U->>H: Circle2D(d=20)
-    H->>B: create circle
-    B->>I: construct Circle2DIR
-    B->>S: append entity
-    B-->>H: owner and index
-    U->>H: move(x=5)
-    H->>B: move owned entity
-    B->>S: resolve and replace same slot
-    U->>H: exit Sketch
-    H->>B: complete sketch
-    B->>I: construct SketchIR
-    B->>S: register completed sketch
-    U->>H: extrude(10)
-    H->>B: extrude source and arguments
-    B->>I: ExtrudeIR and ShapeIR
-    B->>S: commit result, consume sketch root
-    B-->>H: completed solid handle
+```text
+Circle: diameter = 20
+    Move: x = 5, y = 0
+        Move: x = 0, y = 3
 ```
 
-The example is an existing public modeling sequence. The proposed internal calls are illustrative, not new API signatures. Independent Circle2D construction follows the same primitive conversion but retains its own IR and registers an independent root. Its move returns a new planar expression; an owned circle move retains its handle and local index. These are different existing semantics, not two copies of the same model.
+The completed SketchIR refers to the resulting entity and its operation history. ExtrudeIR refers to that completed SketchIR.
 
-#### Result construction and lifetime
+The exact storage of sketch operations must preserve the order of moves, patterns and references to their source entities. In particular, a pattern made before a move must retain its intended source according to the agreed pattern behavior. The current sketch stores entities and patterns separately; the design must resolve this before implementation.
 
-Construction of a solid must remain one atomic operation: prepare and validate the neutral definition, allocate the appropriate result handle, preserve feature identity and register consumed and produced roots. A shared builder must not register an IR root and then independently register a frontend root. Reuse the current _commit_application and atomic_registration semantics. The exact allocation interface must avoid a circular dependency between public geometry types and operation construction; a small result factory or existing deferred type access can be considered after tracing the current callers.
+A backend may combine both moves into the circle's initial position when creating the CAD model. It does not have to create two separate CAD features. Initial primitive placement and occurrence placement also have different execution semantics. A shared Move contract must preserve those differences.
 
-The Sketch completion path currently assigns _intent before calling register. The target must publish the completed definition only when final validation and registration succeed, or roll back both. A failed operation must not leave a completed handle, alter the prior model or leak an active scope. This is a proposed invariant; the current registration-failure case still needs a focused test.
+### 3.4 Frontend, Builder, IR and Backend
 
-## 4. Design and reuse
+```mermaid
+flowchart TD
+    API["Frontend: Shape / Sketch / Component"]
+    Build["Builder: model construction"]
+    IR["IR: geometry, parameters and operations"]
+    Compiler["Compiler: collect model roots"]
+    Model["ModelIR"]
+    Backend["Backend: translate and execute"]
+    API -->|operation and arguments| Build
+    Build -->|create or extend| IR
+    API -.->|reference| IR
+    IR --> Compiler
+    Compiler --> Model
+    Model --> Backend
+```
 
-### 4.1 Geometry ownership
+| Owner | Responsibility |
+| --- | --- |
+| Frontend | Accept modeling arguments, expose methods and refer to the IR. |
+| Builder | Convert arguments, construct the appropriate IR, and register the result using the existing ownership services. |
+| IR | Store geometry, parameters, references and operation history. Validate the model independently of the frontend. |
+| Compiler | Collect the completed objects into ModelIR. Do not rebuild a geometry tree. |
+| Backend | Accept ModelIR, plan CAD commands, execute them and return observed results. |
+
+The existing [Backend.execute](../../../src/cbpf/backend/core/contracts.py) accepts ModelIR and returns Design. The backend must not depend on frontend classes.
+
+| IR input | Current SolidCraft implementation |
+| --- | --- |
+| Independent planar expression | [ExtrudeTranslator](../../../src/cbpf/backend/solidcraft/translators/extrude.py) creates the required sketch plan when used as an extrusion source. A standalone planar root is currently rejected. |
+| SketchIR | [SketchTranslator](../../../src/cbpf/backend/solidcraft/translators/sketch.py) and SketchExecutor create the sketch. |
+| ShapeIR | [ShapeTranslator](../../../src/cbpf/backend/solidcraft/translators/shape.py) and SolidExecutor plan and execute the solid operations. |
+| ComponentIR | AssemblyExecutor creates components and occurrences. |
+
+The backend contract remains ModelIR. The proposed IR changes require corresponding changes to translators and other IR consumers; they do not require a second backend geometry hierarchy. No additional CAD capabilities are proposed here.
+
+### 3.5 Builder design
+
+The current construction code is distributed across several files.
+
+| Current code | Proposed responsibility |
+| --- | --- |
+| Box.__init__ | Move construction of BoxIR and the solid result into model construction. |
+| Sketch.__init__ and __exit__ | Use temporary construction state containing typed IR values; complete SketchIR when the context closes. |
+| create_extrusion and create_solid | Reuse the existing operation construction and result creation functions. |
+| authoring.py and _commit_application | Reuse root ownership, feature capture and atomic registration. |
+| Component.__exit__ | Assemble ComponentIR from the existing registered objects. |
+| compiler.py | Retain final ModelIR assembly. |
+
+A frontend method should provide the source and user arguments, not construct a hierarchy of IR classes before calling the Builder.
+
+For example, the following internal calls illustrate the proposed separation:
+
+```python
+# Public geometry object
+def extrude(self, distance):
+    return builder.extrude(self, distance)
+```
+
+The Builder creates the extrusion operation and result, retains the original source IR, and registers the resulting object. These are illustrative internal signatures, not a public API proposal.
+
+| Builder form | Assessment |
+| --- | --- |
+| One class for all operations | Simple entry point, but risks a large class containing unrelated methods. |
+| Several builders with a common base | Useful only if they actually share state or lifecycle behavior. |
+| Typed construction functions, with temporary state for Sketch, Path and Component | Preferred starting point. Reuses existing functions without requiring a Builder class for every operation. |
+
+The final choice of classes and functions is open. The Builder must not maintain a second model, a second operation history or a second registration system.
+
+### 3.6 Store each definition once
+
+[Shape2D](../../../src/cbpf/frontend/primitives2d/shape.py) currently stores _entity, _owner and _index. Sketch stores the same entity in _entities. A move updates both references. [Contour2D](../../../src/cbpf/frontend/primitives2d/contour.py) also reads and updates its own _entity.
+
+An independent Shape2D should hold its IR. A sketch-owned entity should hold a reference to its owner and local identity, and obtain its current definition from that owner. The original entity and subsequent operations remain part of the IR history.
+
+During construction, a Sketch needs a temporary collection of IR objects. When completed, SketchIR becomes the authoritative definition. The temporary collection must not remain a second editable model. The same principle applies to paths and components. The final ModelIR contains references to the completed objects, not reconstructed copies.
+
+The current Sketch completion code sets _intent before calling register(). Check the failure path and ensure that a failed registration cannot leave a completed handle or a changed model. Reuse the existing registration transaction.
+
+## 4. Code organization
+
+### 4.1 Geometry
 
 ```text
 frontend/
@@ -316,49 +223,25 @@ frontend/
   authoring.py
 ```
 
-The tree shows the principal owners, not a complete migration of the frontend. The existing concrete 3D Shape implementation becomes Shape3D. The shared Shape2D contract and its current profile implementation can reside together in shape2d.py until an independent responsibility warrants another module. Sketch keeps the only sketch-specific context. A context-only import must not load the complete geometry implementation through a package initializer.
-
-Shape2D owns the common planar source abstraction. Sketch exposes its context and relationship API; model construction owns the creation, mutation and completion of its typed IR collection. The concrete profile handle delegates registration and transformation to the relevant construction owner. Existing [authoring.py](../../../src/cbpf/frontend/authoring.py) owns model/component root registration and cross-component identity. A shared model-construction owner may use these services; it must not replace them with a second ownership ledger.
+This is the proposed layout of the main classes. The precise location of Builder functions and shared path and reference code follows from their responsibilities. Sketch must not become the package for all 2D geometry and operations.
 
 ### 4.2 Paths
 
-The existing code has two construction paths:
+[Path2D](../../../src/cbpf/frontend/primitives2d/path.py) constructs a closed path. SketchChain constructs an open path. Both process connected line and arc segments. Share that construction code rather than keep it under Sketch.
 
-| Source | Current behavior | Common responsibility |
-| --- | --- | --- |
-| [Path2D](../../../src/cbpf/frontend/primitives2d/path.py) and [path_elements.py](../../../src/cbpf/frontend/primitives2d/path_elements.py) | Declarative line/arc elements and required Close; normalizes coordinates and names into ContourIR. | Ordered connected segments, endpoint normalization, names and parameter expressions. |
-| [SketchChain and OpenSketchChain](../../../src/cbpf/frontend/sketch.py) | Incremental line/tangent-arc construction tied to one active Sketch; finishes as OpenChainIR. | Ordered connected segments, endpoint validation, names and completed path identity. |
-
-The target is shared path construction outside Sketch. A path is geometry, not an operation on a Sketch. Open/closed connectivity is a geometric property; it determines which consuming operations are valid. Both existing input forms can use a common normalizer instead of implementing coordinate and segment construction separately.
-
-The closed and open IR representations currently differ: ContourIR carries named vertices, radii and position; OpenChainIR carries explicit points and permits tangent arcs with additional restrictions. Preserve both until a common representation can express their fields and validation without losing information. A path builder and a completed path value are different lifecycle roles; generalizing their owners does not mean merging mutable and immutable objects.
-
-The proposed shared path owner can live with the existing planar path code. The exact reusable segment representation, the disposition of SketchChain/OpenSketchChain public names and the support for standalone open paths remain design questions. The existing public chain and closed Path2D behavior must not be changed by assumption.
+The current ContourIR has named vertices, radii and position. OpenChainIR has explicit points and supports tangent arcs under specific conditions. Before combining these representations, map their fields and the consumers for Extrude, Fold and Contour Flange. Preserve names, parameter expressions and the distinction between open and closed paths.
 
 ### 4.3 Operations and references
 
-| Current code | Proposed shared ownership |
+| Current implementation | Proposed change |
 | --- | --- |
-| Sketch and Shape2D both normalize extrusion arguments | Existing operations/extrusion.py is the common entry for the supported closed planar inputs. The concrete receiver still supplies exact ownership and profile selection. |
-| Sketch.revolve constructs RevolveIR; Sketch.sheet_metal and OpenSketchChain.contour_flange construct sheet rules | Operation-specific conversion belongs with the respective solid operations, using existing create_solid. |
-| Sketch and Shape construct rectangular and linear patterns separately | Existing [pattern_inputs.py](../../../src/cbpf/frontend/pattern_inputs.py) and [pattern_quantities.py](../../../src/cbpf/ir/pattern_quantities.py) are already shared. Compare and consolidate duplicated public input conversion in one operation owner; keep domain-specific operands and return values. |
-| SketchPattern stores owner/index and is also returned by mirror | It refers to an operation in an owner, rather than only a pattern. Compare with Feature (exact solid history snapshot) and OccurrencePattern (terminal occurrence producer) before introducing a shared operation-reference contract. |
-| SketchProfileSelection stores owner and PatternProfileSelectionIR | Selection is an independent concern. Preserve the existing point and grid selection definitions in profile_selection.py; separate owner binding from selection-specific rules. |
+| Sketch and Shape2D construct extrusion arguments separately | Use one extrusion construction function for supported planar sources. |
+| Sketch constructs RevolveIR and sheet creation IR | Move construction to the respective operation functions. |
+| Sketch and Shape construct patterns | Reuse [pattern_inputs.py](../../../src/cbpf/frontend/pattern_inputs.py) and [pattern_quantities.py](../../../src/cbpf/ir/pattern_quantities.py); identify remaining duplicated input conversion. |
+| SketchPattern also represents mirror results | Review the name and compare its owner/index reference with Feature and OccurrencePattern before defining a common operation reference. |
+| SketchProfileSelection | Keep profile selection separate from Sketch construction. The selection rules and owner identity must remain explicit. |
 
-```mermaid
-flowchart LR
-    Profile["Profile2D"] --> Planar["Shape2D contract"]
-    Sketch["Sketch"] --> Planar
-    Planar -->|completed source| Ops["Solid operation construction"]
-    Ops -->|typed operation and participants| Creation["create_solid"]
-    Creation --> Shape3D["Shape3D"]
-    Sketch -->|local source| Local["Shared pattern input conversion"]
-    Shape3D --> Local
-    Local -->|domain-specific operation| Sketch
-    Local -->|domain-specific operation| Shape3D
-```
-
-Do not promote SketchPattern to a universal result type merely because its name is too narrow. The three current kinds of handle refer to different entities: an owner-local address, a solid history snapshot and an occurrence result set. A common reference abstraction is justified only by a shared consumer and identical identity rules. The existing IR operand and operation-collection contracts are the starting point.
+Do not add a universal result class merely to replace several names. Determine what the consumers actually share.
 
 ## 5. Impact and migration
 
@@ -415,18 +298,23 @@ All 28 candidate product modules listed for these three existing class paths in 
 
 A mechanical rename or a global replacement of Shape checks would therefore be incorrect. The compiler provides a concrete use for the common base; the material and planar-specific checks demonstrate where specialization is necessary. The verified product import inventory does not include tests, API metadata or external consumer source.
 
-### 5.3 Migration order
+### 5.3 Proposed implementation order
 
-1. Establish the common Shape and Shape2D contracts with the existing 3D and planar implementations. Demonstrate compiler root classification and exact 3D-only guards before changing unrelated operation owners.
-2. Integrate Sketch as a planar specialization without primitive constructor side effects; preserve its context and completed IR.
-3. Move shared path and operation input construction only after the open design decisions below identify their actual reuse. Retire the obsolete implementations rather than leave parallel paths.
+1. Rename the existing frontend Shape class to Shape3D. Add Shape as the base class of Shape2D and Shape3D. Make the compiler accept both through Shape. Keep solid-only operations restricted to Shape3D.
+2. Make Sketch inherit from Shape2D. Move primitive registration out of the base class so creating a Sketch does not register a primitive.
+3. Replace the general ProfileIR base with Shape2DIR and update the code that uses it. Define how the IR stores Move operations in independent geometry and sketches; preserve the original source and arguments. Update the affected backend translation and validation code.
+4. Move IR construction from public classes into the agreed Builder functions or classes. Remove duplicate entity storage and reuse existing registration.
+5. Share path and operation construction where the remaining design analysis demonstrates common behavior. Remove the replaced code.
 
-### 5.4 Open design decisions
+This order is provisional; the IR and Builder design must be completed before implementation.
+
+### 5.4 Questions to resolve before implementation
 
 | Question | Required technical evidence |
 | --- | --- |
 | Existing Shape import compatibility | Complete source and consumer scan; determine whether the former bodies.shape.Shape name needs a temporary alias to Shape3D or can be migrated directly. |
-| Shape2D implementation boundary | The product constructor and subtype guards are identified in Section 5.2. Check test and consumer imports and settle the concrete profile implementation name. |
+| Shape2D implementation | Check tests and external imports. Decide how to separate primitive registration from the common base without adding unnecessary classes. |
+| IR geometry and Move | Identify all consumers of ProfileIR, SketchEntityIR, ProfileMoveIR and BodyMoveIR. Define the common types, operation ordering, coordinate frames and result references. Check sketch patterns, projections, constraints, profile selection, serialization and backend translation. Decide how existing serialized IR is handled. |
 | Common path representation | Map every existing segment and vertex field, names, rounding, tangent and parameter semantics; trace consumers for closed profile, fold line and contour flange. |
 | Operation-reference reuse | Identify actual common consumers of owner-local references, named solid features and occurrence results. |
 | Profile selection and pattern construction | Locate repeated conversion/identity logic and distinguish it from domain-specific selection and result rules. |
@@ -448,12 +336,13 @@ The [software architecture](../architecture/software-architecture.md) describes 
 
 | Technical criterion | Existing test reference and additional evidence |
 | --- | --- |
-| Common geometry classification preserves planar, sketch and solid roots; solid-only checks reject planar geometry. | [test_sketch_context.py](../../../tests/unit/test_sketch_context.py): `test_loader_accepts_sketch`; [test_extrude.py](../../../tests/unit/frontend/test_extrude.py): `TEST-EXTRUDE-SOURCE`, `TEST-EXTRUDE-SKETCH`. New targeted hierarchy and compiler assertions required. |
-| Sketch registration, entity indices, parameters and context restoration are unchanged. | [test_sketch_context.py](../../../tests/unit/test_sketch_context.py): `test_sketch_collects_each_entity_once`, `test_context_restored_on_error`; [test_parameter_sketch_move.py](../../../tests/unit/test_parameter_sketch_move.py): `test_parametric_sketch_entity_move`. |
+| The compiler accepts 2D shapes, sketches and 3D shapes through Shape. Solid-only operations still reject 2D geometry. | [test_sketch_context.py](../../../tests/unit/test_sketch_context.py): `test_loader_accepts_sketch`; [test_extrude.py](../../../tests/unit/frontend/test_extrude.py): `TEST-EXTRUDE-SOURCE`, `TEST-EXTRUDE-SKETCH`. New targeted hierarchy and compiler assertions required. |
+| Sketch entities keep their local identity and parameter dependencies. The active context is restored after failure. | [test_sketch_context.py](../../../tests/unit/test_sketch_context.py): `test_sketch_collects_each_entity_once`, `test_context_restored_on_error`; [test_parameter_sketch_move.py](../../../tests/unit/test_parameter_sketch_move.py): `test_parametric_sketch_entity_move`. |
 | Component scope and independent solid ownership are unchanged. | [test_component_authoring.py](../../../tests/unit/frontend/test_component_authoring.py): `test_component_direct_context`, `test_failed_scope_restores_root`, `test_invalid_component_context`. |
 | Shared path construction preserves names, connectivity, closure, original parameters and completed path identity. | [test_path.py](../../../tests/unit/test_path.py): `test_equivalent_absolute_relative_and_polygon`, `test_symbolic_coincident_closure_preserves_exact_parameter_identity`; [test_sheet_metal_frontend.py](../../../tests/unit/frontend/test_sheet_metal_frontend.py): `test_open_chain_consumption_and_symbolic_identity`, `test_open_chain_must_finish_and_remain_open`. Add equivalence assertions for the shared path portion; explicit unfinished-chain root absence is not covered by the inspected case. |
-| One authoritative IR definition per object; owned profile reads resolve the current entity, and completed handles and ModelIR preserve exact IR identity. | [test_profiles.py](../../../tests/unit/test_profiles.py): `test_independent_move_returns_new_value`, `test_boolean_is_not_contour_collection`; [test_sketch_context.py](../../../tests/unit/test_sketch_context.py): `test_sketch_collects_each_entity_once`. Add exact identity and no duplicate mutable slot checks, including active contour reads and registration failure. |
-| Independent and owned profile transformations retain their semantics. | [test_contour_transformations.py](../../../tests/unit/frontend/test_contour_transformations.py): `TEST-CMIRROR-OWNED-COPY`, `TEST-CMIRROR-STANDALONE`, `TEST-CMIRROR-INVALID-OWNER`. |
+| Frontend handles refer to the same IR definitions used by ModelIR. Sketch-owned entities have one current definition. | [test_profiles.py](../../../tests/unit/test_profiles.py): `test_independent_move_returns_new_value`, `test_boolean_is_not_contour_collection`; [test_sketch_context.py](../../../tests/unit/test_sketch_context.py): `test_sketch_collects_each_entity_once`. Add exact identity and no duplicate mutable slot checks, including active contour reads and registration failure. |
+| Each authored Move retains its original source, displacement and order in IR, including moves inside a sketch. | [test_parameter_sketch_move.py](../../../tests/unit/test_parameter_sketch_move.py): `test_parametric_sketch_entity_move`, `test_independent_rectangle_move_retains_corner_dependency`. Add tests for two successive moves and pattern composition; compare resulting CAD commands and measured geometry. Existing assertions about flattened IR must be updated to test the new representation without losing geometry or parameter checks. |
+| Independent and sketch-owned contour transformations retain their behavior. | [test_contour_transformations.py](../../../tests/unit/frontend/test_contour_transformations.py): `TEST-CMIRROR-OWNED-COPY`, `TEST-CMIRROR-STANDALONE`, `TEST-CMIRROR-INVALID-OWNER`. |
 | Pattern quantities and exact sources remain correct in each domain. | [test_pattern_quantities.py](../../../tests/unit/ir/test_pattern_quantities.py): `test_original_inclusive_count_is_shared`, `test_signed_pitch_is_shared`, `test_symbolic_quantities_preserve_units_and_identity`; [test_generic_pattern_source.py](../../../tests/unit/frontend/test_generic_pattern_source.py): `TEST-SOLPAT-GENERIC-SOURCE`; [test_sketch_pattern_validation.py](../../../tests/unit/frontend/test_sketch_pattern_validation.py): `TEST-SKPAT-INVALID-OWNER`; [test_occurrence_pattern.py](../../../tests/unit/frontend/test_occurrence_pattern.py): `TEST-OCCURRENCE-PATTERN-INTENT`. |
 | Profile selection retains owner and exact grid index. | [test_profile_selection.py](../../../tests/unit/test_profile_selection.py): `TEST-PROFSEL-GRID-INTENT`, `TEST-PROFSEL-FOREIGN-GRID`; [test_profile_selection_validation.py](../../../tests/unit/frontend/test_profile_selection_validation.py): `TEST-PROFSEL-INVALID-GRID`. |
 | Solid creation retains original operands, root consumption and history. | [test_extrude.py](../../../tests/unit/frontend/test_extrude.py): `TEST-EXTRUDE-SOURCE`; [test_revolve.py](../../../tests/unit/test_revolve.py): `TEST-REVOLVE-INTENT`; [test_loft.py](../../../tests/unit/test_loft.py): `TEST-LOFT-INTENT`; [test_sheet_metal_frontend.py](../../../tests/unit/frontend/test_sheet_metal_frontend.py): `test_sheet_base_replaces_sketch_root`, `test_fold_line_consumes_exact_sketch_and_sheet_roots`. |
@@ -461,4 +350,4 @@ The [software architecture](../architecture/software-architecture.md) describes 
 
 Existing geometry regression references: [pattern and mirror](../../../tests/integration/forge/test_sketch_patterns_native.py), [sheet creation](../../../tests/integration/forge/test_sheet_metal_native.py), [Revolve](../../../tests/integration/forge/test_revolve_native.py), [Loft](../../../tests/integration/forge/test_loft_native.py). These are baseline test references, not results from an implementation of this Change.
 
-The current proposal defines the geometry hierarchy and responsibility boundaries. The remaining questions in Section 5 prevent a final migration design for paths and references.
+The proposed class model, Builder responsibility and IR changes are described above. The questions in Section 5.4 must be resolved before production code is changed.
