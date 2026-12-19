@@ -1,5 +1,7 @@
 """Neutral IR owns support dimensions and authored origins without frontend."""
 
+from dataclasses import dataclass
+
 import pytest
 
 from cbpf.ir import (
@@ -14,6 +16,7 @@ from cbpf.ir import (
     SphereIR,
     TorusIR,
 )
+from cbpf.ir.operations.history import OperationIR, RestrictedMaterial
 from cbpf.ir.operations.origin import AuthoredOriginIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
@@ -21,7 +24,7 @@ from cbpf.ir.primitives2d.profile import ProfileIR
 from cbpf.ir.primitives2d.slot import StraightSlot2DIR
 from cbpf.ir.primitives3d import PrimitiveGeometryIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
-from cbpf.ir.shape import JointCutIR, ScaleIR, SplitIR
+from cbpf.ir.shape import JointCutIR, Reference, ScaleIR, SplitIR
 from cbpf.ir.sketch import Circle2DIR as LegacyCircle2DIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -155,3 +158,49 @@ def test_exclusive_material_ownership_by_exact_identity(family, code):
         with pytest.raises(ForgeError, match="exclusive material dependencies") as err:
             ModelIR(roots)
         assert err.value.code == code
+
+
+@pytest.mark.parametrize(
+    ("restriction", "datum_code"),
+    [
+        (RestrictedMaterial.JOINT, "UNSUPPORTED_REFERENCE"),
+        (RestrictedMaterial.COMPLETE_SPLIT, "INVALID_SPLIT"),
+        (RestrictedMaterial.RETAINED_SPLIT, "INVALID_SPLIT"),
+    ],
+)
+def test_result_datum_admission_uses_declared_restriction(restriction, datum_code):
+    """Given: A neutral operation declaring a non-scalar datum result.
+    When: Resolve datums or use the result as a new Scale or Split source.
+    Then: Apply the declared restriction, not a concrete producer type.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentRestrictedIR(OperationIR):
+        kind: RestrictedMaterial
+
+        def material_restriction(self):
+            return self.kind
+
+        def to_dict(self):
+            return {"type": "independent", "restriction": self.kind.value}
+
+    shape = ShapeIR(IndependentRestrictedIR(restriction))
+    for datum in (
+        shape.origin_coordinates,
+        shape.center_position,
+        shape.orientation_frame,
+        lambda: Reference(shape, "origin"),
+    ):
+        with pytest.raises(ForgeError) as err:
+            datum()
+        assert err.value.code == datum_code
+    with pytest.raises(ForgeError) as err:
+        SplitIR(shape, Plane.YZ)
+    assert err.value.code == "INVALID_SPLIT"
+    with pytest.raises(ForgeError) as err:
+        ScaleIR(shape, 2)
+    assert err.value.code == "INVALID_SCALE"
+    if restriction is not RestrictedMaterial.JOINT:
+        with pytest.raises(ForgeError) as err:
+            shape.rotated(0, 0, 10)
+        assert err.value.code == "INVALID_SPLIT"

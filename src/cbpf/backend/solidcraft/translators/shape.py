@@ -79,6 +79,7 @@ from cbpf.ir.operations.history import (
     RestrictedMaterial,
     material_closure,
     material_dependencies,
+    restricted_material,
 )
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
@@ -108,7 +109,6 @@ from cbpf.ir.shape import (
     ShellIR,
     SplitIR,
     SplitSideIR,
-    split_history,
 )
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
@@ -897,7 +897,10 @@ class ShapeTranslator:
                 PlannedCommand(SplitCommand(geometry.plane, keep=geometry.keep), source)
             )
             return len(commands) - 1
-        if isinstance(geometry, BodyMoveIR) and split_history(shape) is not None:
+        if (
+            isinstance(geometry, BodyMoveIR)
+            and restricted_material(shape) is RestrictedMaterial.RETAINED_SPLIT
+        ):
             if parent != (0, 0, 0):
                 raise _copy_error("Retained Split requires an owner-local Move.")
             return plan_transform(

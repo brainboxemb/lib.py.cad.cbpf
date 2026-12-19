@@ -271,7 +271,10 @@ class ShapeIR:
 
     def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
-        if split_history(self) is not None:
+        if restricted_material(self) in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _split_result_reference()
         angles = scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
@@ -346,9 +349,13 @@ class ShapeIR:
     def origin_coordinates(self) -> ScalarXYZ:
         """Preserve the authored origin through ordered symbolic body moves."""
         geometry = self.geometry
-        if split_history(self) is not None:
+        restriction = restricted_material(self)
+        if restriction in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _split_result_reference()
-        if isinstance(geometry, JointCutIR):
+        if restriction is RestrictedMaterial.JOINT:
             raise _joint_result_reference()
         if isinstance(geometry, AuthoredOriginIR):
             return add_xyz(geometry.origin_coordinates(), self.position)
@@ -356,11 +363,15 @@ class ShapeIR:
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
-        if isinstance(self.geometry, ScaleIR):
+        if self.geometry.material_restriction() is RestrictedMaterial.SCALED:
             raise _scale_result_reference()
-        if split_history(self) is not None:
+        restriction = restricted_material(self)
+        if restriction in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _split_result_reference()
-        if isinstance(self.geometry, JointCutIR):
+        if restriction is RestrictedMaterial.JOINT:
             raise _joint_result_reference()
         if isinstance(self.geometry, PrimitivePlacementIR):
             return self.local_frame().point
@@ -437,9 +448,12 @@ class ShapeIR:
     def orientation_frame(self) -> Frame:
         """Resolve orientation without evaluating symbolic lengths or position."""
         geometry = self.geometry
-        if isinstance(geometry, ScaleIR):
+        if geometry.material_restriction() is RestrictedMaterial.SCALED:
             raise _scale_result_reference()
-        if split_history(self) is not None:
+        if restricted_material(self) in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _split_result_reference()
         if isinstance(geometry, PrimitivePlacementIR):
             return geometry.orientation_frame()
@@ -729,9 +743,10 @@ class SplitIR(OperationIR):
             raise ForgeError(
                 "INVALID_SPLIT", "Expected a Keep value.", "model_definition"
             )
-        if (
-            isinstance(self.source.geometry, JointCutIR)
-            or split_history(self.source) is not None
+        if restricted_material(self.source) in (
+            RestrictedMaterial.JOINT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
         ):
             raise _split_result_reference()
 
@@ -816,10 +831,8 @@ class ScaleIR(AuthoredOriginIR):
         """Validate positive factors and the selected pivot."""
         if not isinstance(self.source, ShapeIR):
             raise _invalid_scale("Expected one material source.")
-        if (
-            isinstance(self.source.geometry, JointCutIR)
-            or split_history(self.source) is not None
-        ):
+        restriction = restricted_material(self.source)
+        if restriction is not None and not restriction.accepts(MaterialUse.SCALE):
             raise _invalid_scale("Expected a continuable material source.")
         try:
             if isinstance(self.factor, tuple):
