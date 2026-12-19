@@ -2,11 +2,7 @@
 
 from dataclasses import dataclass, replace
 
-from cbpf.backend.solidcraft.commands.command import (
-    Command,
-    ResultRole,
-    TargetDemand,
-)
+from cbpf.backend.solidcraft.commands.command import Command, ResultRole, TargetDemand
 
 
 @dataclass(frozen=True)

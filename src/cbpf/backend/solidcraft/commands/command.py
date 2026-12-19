@@ -8,7 +8,6 @@ from typing import ClassVar, Literal
 
 from cbpf.ir.operations.history import MaterialUse
 
-
 ResultRole = Literal[
     "single",
     "terminal_text",
@@ -76,9 +75,7 @@ class PrimitiveCommand(BodyCommand):
     def to_dict(self) -> dict[str, object]:
         """Serialize geometry and the exact creation or Boolean target."""
         if not self.body_name:
-            raise ValueError(
-                f"Native {self.primitive_name} target has not been bound."
-            )
+            raise ValueError(f"Native {self.primitive_name} target has not been bound.")
         params = self.geometry_parameters()
         params["operation"] = self.operation
         if self.operation == "new":

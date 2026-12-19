@@ -13,14 +13,14 @@ class BoxCommand(PrimitiveCommand):
     this object represents a concrete SolidCraft operation.
 
     Attributes:
-        primitive_name = "box"
-
-    length: Dimension along X.
+        length: Dimension along X.
         width: Dimension along Y.
         height: Dimension along Z.
         corner: Minimum XYZ coordinates in millimeters.
         body_name: Requested native body name.
     """
+
+    primitive_name = "box"
 
     length: float | str
     width: float | str

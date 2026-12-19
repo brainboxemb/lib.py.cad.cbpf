@@ -5,8 +5,18 @@ from dataclasses import dataclass, replace
 import pytest
 
 from cbpf.backend.solidcraft.commands import BoxCommand, MoveCommand
+from cbpf.backend.solidcraft.commands.command import (
+    BodyCommand,
+    Command,
+    PrimitiveCommand,
+    ResultRole,
+)
+from cbpf.backend.solidcraft.commands.cone import ConeCommand
+from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
 from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
+from cbpf.backend.solidcraft.commands.sphere import SphereCommand
+from cbpf.backend.solidcraft.commands.torus import TorusCommand
 from cbpf.backend.solidcraft.translators import plan, shape
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.ir import ModelIR
@@ -271,3 +281,90 @@ def test_section_feature_shares_standalone_applied_and_binding_path(kind):
     assert applied_steps[1].expected_name == "Joined"
     with pytest.raises(ForgeError, match=f"Direct {kind} requires"):
         translator.translate(ModelIR((ShapeIR(BooleanIR(stock, tool, "intersect")),)))
+
+
+@pytest.mark.parametrize(
+    ("command", "kind", "geometry"),
+    [
+        (
+            BoxCommand(10, 6, 4, (-5, -3, -2), None, feature_name="Stock"),
+            "box",
+            {"length": 10, "width": 6, "height": 4, "corner": [-5, -3, -2]},
+        ),
+        (
+            CylinderCommand(4, 8, (1, 2, 3), "z", None),
+            "cylinder",
+            {"diameter": 4, "height": 8, "base": [1, 2, 3], "axis": "z"},
+        ),
+        (
+            ConeCommand(4, 8, 2, (1, 2, 3), (0, 0, 1), None),
+            "cone",
+            {
+                "diameter": 4,
+                "height": 8,
+                "top_diameter": 2,
+                "base": [1, 2, 3],
+                "axis": [0, 0, 1],
+            },
+        ),
+        (
+            SphereCommand(5, (1, 2, 3), None),
+            "sphere",
+            {"radius": 5, "center": [1, 2, 3]},
+        ),
+        (
+            TorusCommand(8, 2, (1, 2, 3), None),
+            "torus",
+            {"major": 8, "minor": 2, "center": [1, 2, 3]},
+        ),
+    ],
+)
+def test_primitive_commands_share_material_binding(command, kind, geometry):
+    """Given: Each analytic primitive command with unbound body input.
+    When: Bind a new body or an exact Boolean receiver and inspect its wire data.
+    Then: Share binding and role policy while retaining all geometry fields.
+    """
+    assert isinstance(command, PrimitiveCommand)
+    assert type(command).bind is BodyCommand.bind
+    assert type(command).to_dict is PrimitiveCommand.to_dict
+    assert command.bind(None, None) is command
+    with pytest.raises(ValueError, match=f"{kind} target has not been bound"):
+        command.to_dict()
+    with pytest.raises(ValueError, match="cannot consume a tool"):
+        command.bind("Receiver", "Tool")
+    for operation in ("new", "join", "cut", "intersect"):
+        original = replace(command, operation=operation)
+        step = plan.PlannedCommand(original, target=None if operation == "new" else 0)
+        bound = original.bind("Receiver", None)
+        assert type(bound) is type(original)
+        assert original.body_name is None
+        assert step.result_role == ("single" if operation == "new" else "variable")
+        expected = {**geometry, "operation": operation}
+        if operation == "new":
+            expected["body_name"] = "Receiver"
+            if kind == "box":
+                expected["name"] = "Stock"
+        else:
+            expected["targets"] = ["Receiver"]
+        assert bound.to_dict() == {"command": f"solid.{kind}", "params": expected}
+    invalid = replace(command, operation="invalid").bind("Receiver", None)
+    with pytest.raises(ValueError, match=f"Unsupported {kind} operation: invalid"):
+        invalid.to_dict()
+
+
+def test_planned_result_role_delegates_to_command():
+    """Given: A command declaring its result without a concrete planner type.
+    When: Inspect the command plan.
+    Then: Read the declared material role instead of rebuilding type policy.
+    """
+
+    class IndependentCommand(Command):
+        @property
+        def result_role(self) -> ResultRole:
+            return "variable"
+
+        def to_dict(self) -> dict[str, object]:
+            return {"command": "independent"}
+
+    assert plan.PlannedCommand(IndependentCommand()).result_role == "variable"
+    assert MoveCommand.bind is BodyCommand.bind
