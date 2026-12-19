@@ -8,7 +8,7 @@ specifications:
   - id: SPEC-SOLPAT-PATH
     statement: A path pattern uses a completed principal-plane sketch with one unrounded closed Polygon2D or Path2D contour in authored order. Copies keep identical orientation.
   - id: SPEC-SOLPAT-SOURCE
-    statement: Select one or more distinct previously applied material cuts, joins or exact fillet or chamfer results on the current receiver. Use the authored operand or exact applied result; retain legacy named feature selection. Reject unrelated equal objects, unapplied or multiply applied sources, and sources across independent body boundaries. Shell, sheet forming, intersection, transforms and independent body repetition results are not eligible seeds. Selection does not imply backend support.
+    statement: Select one or more distinct previously applied material cuts, joins or exact fillet or chamfer results on the current receiver. Use the authored operand, exact applied result or completed named Feature handle; all resolve the same exact receiver operations. Reject unrelated equal objects, unapplied or multiply applied sources, and sources across independent body boundaries. Shell, sheet forming, intersection, transforms and independent body repetition results are not eligible seeds. Selection does not imply backend support.
   - id: SPEC-SOLPAT-COMPOSED
     statement: A selected unnamed union of relatively moved Cylinder and Cone cutters supports standalone rectangular feature patterns as an ordered set of applied cuts. In explicit groups, retain its entire span when repeating the cut and associated operations.
   - id: SPEC-SOLPAT-EDIT

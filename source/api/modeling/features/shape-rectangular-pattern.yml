@@ -104,7 +104,7 @@ parameters:
   - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Grid plane in the owning component.}
   - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Reverse direction.}
-  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
+  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional completed named Feature reference; mutually exclusive with source.}
   - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial physical grid positions to omit.}
 returns: Shape
 return_description: Pattern result.

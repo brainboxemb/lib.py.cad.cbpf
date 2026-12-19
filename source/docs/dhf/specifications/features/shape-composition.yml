@@ -193,3 +193,12 @@ specifications:
       shared stock, overlapping aggregate roots, incomplete accounting,
       other consumers and scalar datums. Preserve independent producers
       even when their authored geometry is equal.
+  - id: SPEC-SHAPE-OPERATION-MODEL
+    title: Preserve one common authored operation graph
+    statement: >-
+      A material result identifies its actual producer and exposes an ordered
+      read-only operation collection. Each operation exposes exact ordered
+      operands with their semantic roles. Receiver history excludes the private
+      history of tools, stops at independent material boundaries and preserves
+      one producing operation for all output roles. A source-definition link
+      does not establish a surviving evaluated topology identity.

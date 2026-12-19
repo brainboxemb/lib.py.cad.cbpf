@@ -25,6 +25,7 @@ Engineering text is English; user interaction follows the user's language.
 - Follow [test architecture and review guidance](testing.md) for new tests. A backend integration test consumes neutral IR/native commands, not frontend constructors or the Forge engine. Describe the test contract in code before adding expensive native coverage.
 - Work on issue branches and PRs into dev; promote dev to main after review. Current governance, plans, handoff and accepted development state belong on dev (or the explicitly selected working track). Main is the stable release lane and points agents to the active track; do not maintain a second live plan on main. Never invent merge automation before policy exists.
 - Reuse shared CI/template ownership; do not modify production Forge or external repositories without a separate approved change.
+- MitCAD remains an experimental initial adapter slice, not an active feature target. Preserve its existing supported paths and shared backend contract; do not add frontend, IR, shared infrastructure or feature-specific refusal paths solely for MitCAD. Reject unsupported inputs through the adapter's existing supported-scope checks before CAD mutation. Expansion requires an explicit maintainer decision.
 
 ## Architecture quality and composition
 
