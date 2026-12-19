@@ -653,3 +653,23 @@ remain unchanged. No public API or MitCAD changes.
 Full Draft [50466280134](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50466280134) at `ed880161` passed all primary checks, including the unified sketch relationship binding: 2,690 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases, plus API evidence. CAD 273.5 s, total 349.0 s, four workers, 1,061 CLI launches. This is the latest fully verified candidate before the planned restricted-material continuation correction. Runner elapsed time varies; the 180 s objective remains open.
 
 Draft 50466913727 at `b799e335` passed lint, format, types and 2,692 unit cases. The new mixed-root regression constructed a literal ordered Move of a direct Box, which the existing neutral contract rejects (literal primitive displacement is placement). Correct the test to use one symbolic offset for all three roots; retain the exact plan and retained-role assertions. CAD was blocked; this run is not acceptance evidence.
+
+### R6 — datum admission through the existing material restriction
+
+ShapeIR still uses split_history (returning a concrete partition object)
+for simple material eligibility, and explicitly tests JointCutIR and
+ScaleIR when resolving authored datums. SplitIR and ScaleIR also repeat
+the concrete Joint/partition source check. Use RestrictedMaterial for
+these decisions, including the direct scaled center/orientation refusal;
+retain the existing distinction between direct scaled geometry and a
+rigid transform of it. Rotation continues to reject partition history;
+origin coordinates remain available for Scale. A complete partition and
+its selected roles still have no scalar datum. The neutral construction
+check continues to admit a Scale source for Split; owner/planner scope
+validation is unchanged. Keep split_history only where its returned
+exact SplitIR/SplitSideIR identity is used (role registration and owner
+serialization), not for a boolean classification. SolidCraft still
+owns measured Box/relative-Move eligibility and distinct role lowering.
+Verify with a neutral operation declaring the same restriction without
+inheriting a concrete Split or Joint type; existing physical cases,
+error codes, direct/continued datum behavior and serialization remain.

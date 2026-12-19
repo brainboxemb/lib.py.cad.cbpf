@@ -299,44 +299,34 @@ The Luxury variant has a separate existing interrupted upper
 coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
-The latest complete Draft verification is
-[run 50366395370](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50366395370),
-revision `21cded0a`. All 4,713 cases, lint, formatting, types,
-composition and API evidence passed, including grid binding,
-composite reference ownership and the reduced persistence rounds.
+The latest complete Draft verification before the restricted-material
+planner correction is [run 50466280134](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50466280134), revision `ed880161`.
+All 4,726 primary cases, lint, formatting, types, composition and API
+evidence passed, including the unified sketch relationship binding.
 
-| Test layer | Baseline c82c0464 | 32a2d532 | 21cded0a |
-| --- | ---: | ---: | ---: |
-| Unit | 2,692 | 2,685 | 2,679 |
-| Source integration | 508 | 508 | 514 |
-| Tooling | 539 | 539 | 539 |
-| Architecture | 9 | 10 | 10 |
-| SolidCraft | 972 | 971 | 971 |
-| Total | 4,720 | 4,713 | 4,713 |
-| CAD phase (s) | 422.4 | 254.5 | 378.7 |
-| Full qualification (s) | 503.4 | 323.6 | 470.4 |
+| Test layer | Baseline c82c0464 | 21cded0a | 9548584f | ed880161 |
+| --- | ---: | ---: | ---: | ---: |
+| Unit | 2,692 | 2,679 | 2,690 | 2,690 |
+| Source integration | 508 | 514 | 516 | 516 |
+| Tooling | 539 | 539 | 539 | 539 |
+| Architecture | 9 | 10 | 10 | 10 |
+| SolidCraft | 972 | 971 | 971 | 971 |
+| Total | 4,720 | 4,713 | 4,726 | 4,726 |
+| CAD phase (s) | 422.4 | 378.7 | 228.4 | 273.5 |
+| Full qualification (s) | 503.4 | 470.4 | 296.0 | 349.0 |
 
-Separate runner observations are not controlled performance
-measurements. Unit, tooling and CAD times all increased on the
-latest runner despite fewer persistence commands. Do not infer a
-regression or speedup from one run. The review inventory reports
-1,301 documented functions and 327 pending legacy functions;
-these counts are not counts of redundant cases.
+Separate runner observations are not controlled performance measurements.
+The 180 s objective remains open. The bounded test-efficiency work is
+implemented and qualified. The latest full review inventory reports
+1,320 documented functions and 311 pending legacy functions; these
+counts are not counts of redundant cases. No acceptance gate has changed.
 
-The current candidate removes five flat legacy unit modules,
-reuses existing owners, and replaces fifteen file compilations
-with direct public component tests. Keep source loading and
-fresh-process import evidence in source integration. Splitting
-the invalid Boolean operand check by its actual owner adds one
-collected case, not an additional modeling scenario. Expect
-2,678 unit and 516 source integration cases, 4,714 total.
-Exact-head qualification remains required. Run 50368116326 passed
-unit and source integration but failed the reported Ruff formatting
-check; CAD was blocked and the final API evidence was incomplete.
-The current candidate applies the exact formatter correction, the
-measured scheduling weight refresh and the primitive-scale
-persistence checkpoint correction. No new measured speedup is
-claimed before full qualification.
+The subsequent restricted-material planner change is in Draft. Run
+50466913727 at `b799e335` failed one newly added unit fixture because it
+requested a literal ordered Move of a direct primitive; the correction
+uses a symbolic displacement as the existing contract requires. CAD was
+blocked. Fresh run 50467076980 at `9160518c` is the verification of that
+correction; do not claim acceptance from the earlier partial results.
 
 Before Ready:
 
@@ -439,6 +429,26 @@ state. Existing complete/retained role, scalar and saved-edit matrices
 remain unchanged. No public API or MitCAD changes.
 
 Full Draft [50466280134](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50466280134) at `ed880161` passed all primary checks, including the unified sketch relationship binding: 2,690 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases, plus API evidence. CAD 273.5 s, total 349.0 s, four workers, 1,061 CLI launches. This is the latest fully verified candidate before the planned restricted-material continuation correction. Runner elapsed time varies; the 180 s objective remains open.
+
+### R6 — datum admission through the existing material restriction
+
+ShapeIR still uses split_history (returning a concrete partition object)
+for simple material eligibility, and explicitly tests JointCutIR and
+ScaleIR when resolving authored datums. SplitIR and ScaleIR also repeat
+the concrete Joint/partition source check. Use RestrictedMaterial for
+these decisions, including the direct scaled center/orientation refusal;
+retain the existing distinction between direct scaled geometry and a
+rigid transform of it. Rotation continues to reject partition history;
+origin coordinates remain available for Scale. A complete partition and
+its selected roles still have no scalar datum. The neutral construction
+check continues to admit a Scale source for Split; owner/planner scope
+validation is unchanged. Keep split_history only where its returned
+exact SplitIR/SplitSideIR identity is used (role registration and owner
+serialization), not for a boolean classification. SolidCraft still
+owns measured Box/relative-Move eligibility and distinct role lowering.
+Verify with a neutral operation declaring the same restriction without
+inheriting a concrete Split or Joint type; existing physical cases,
+error codes, direct/continued datum behavior and serialization remain.
 
 ## 7. Supporting records
 
