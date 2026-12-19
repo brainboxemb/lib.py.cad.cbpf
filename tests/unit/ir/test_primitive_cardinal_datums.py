@@ -305,8 +305,6 @@ def test_literal_move_preserves_analytic_attachment_and_naming():
     assert support.literal_primitive_geometry() is base.geometry
     assert child.literal_primitive_geometry() is child_seed.geometry
     assert support.geometry.allows_feature_name()
-    moved_symbolic = Move3DIR(
-        base, (ParameterIR("shift_mm", LiteralIR(2), "mm"), 0, 0)
-    )
+    moved_symbolic = Move3DIR(base, (ParameterIR("shift_mm", LiteralIR(2), "mm"), 0, 0))
     assert not moved_symbolic.allows_feature_name()
     assert Reference(Shape3DIR(attachment), "bottom").frame().point == (7, 9, 9)
