@@ -273,28 +273,33 @@ def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
 
     offset = ParameterIR("offset_mm", LiteralIR(8), "mm")
     original = IndependentEntity((2, 3))
-    moved = original.translated(offset, 4)
+    moved = Move2DIR(original, (offset, 4))
     sketch = SketchIR("Owner", Plane.XY, (original, moved))
-    assert sketch.entities[0] is original
-    assert sketch.entities[1] is moved
+    assert sketch.entity_source(0) is original
+    assert sketch.entity_source(1) is moved
+    assert moved.source is original
+    assert moved.operations[0] is moved
     assert original.position == (2, 3)
-    assert scalar_value(moved.position[0]) == 10
-    assert moved.position[1] == 7
-    assert isinstance(moved.position[0], ScalarIR)
-    assert isinstance(moved, IndependentEntity)
+    evaluated = sketch.entity_geometry(1)
+    assert isinstance(evaluated, IndependentEntity)
+    assert scalar_value(evaluated.position[0]) == 10
+    assert evaluated.position[1] == 7
+    assert isinstance(evaluated.position[0], ScalarIR)
 
 
 @pytest.mark.parametrize(
     "profile",
     [
         Boolean2DIR("cut", Circle2DIR(8), Circle2DIR(3)),
-        Move2DIR(Circle2DIR(8), (2, 3)),
+        Move2DIR(
+            OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),)), (2, 3)
+        ),
     ],
 )
 def test_independent_planar_expression_is_not_a_sketch_entity(profile):
-    """Given: An independent planar Boolean or Move expression.
+    """Given: An independent planar Boolean or moved open path.
     When: Use it as a directly authored closed sketch entity.
-    Then: Reject that membership without expanding the sketch contract.
+    Then: Reject expressions that do not evaluate to one closed entity.
     """
     assert not isinstance(profile, Entity2DIR)
     with pytest.raises(ForgeError, match="Expected typed entities"):
@@ -315,3 +320,23 @@ def test_sketch_entity_translation_preserves_positional_constructor_and_payload(
         "width": 6,
         "position": [4, 6],
     }
+
+
+def test_transformed_sketch_reference_uses_exact_expression():
+    """Given: A contour with a retained Move operation.
+    When: Bind a named curve and evaluate the owned geometry.
+    Then: The current expression identifies the owner, not its calculated contour.
+    """
+    original = _path()
+    moved = Move2DIR(original, (5, 3))
+    sketch = SketchIR("Owner", Plane.XY, (moved,))
+    reference = sketch_reference(sketch, moved, "curve", "round")
+    assert reference.entity == 0
+    assert reference.member == 1
+    geometry = resolve_sketch_reference(sketch, reference)
+    assert isinstance(geometry, ContourIR)
+    assert geometry.position == (5, 3)
+    assert sketch.entity_source(0) is moved
+    for other in (original, geometry, Move2DIR(original, (5, 3))):
+        with pytest.raises(ForgeError, match="exactly one owned"):
+            sketch_reference(sketch, other, "curve", "round")

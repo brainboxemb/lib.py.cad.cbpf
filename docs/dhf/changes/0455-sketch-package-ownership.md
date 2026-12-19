@@ -566,7 +566,7 @@ use the original contour definition for names and the exact operation
 that identifies the contour for ownership. Draft validation preserves
 its existing standalone restriction on moved profiles. The temporary
 coordinate reconstruction function remains only for sketch-owned
-authoring; remove it in A03.11. The new and updated frontend tests passed in Draft 50535971359. Draft 50535503537 rejected a backend import in a
+authoring; remove it in A03.11. The new and updated frontend tests passed in [Draft 50535971359](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50535971359). Draft 50535503537 rejected a backend import in a
 frontend test. The translation assertion has been moved to the SolidCraft
 unit tests, using direct IR inputs. Frontend tests only inspect authored IR.
 
@@ -584,14 +584,20 @@ one closed entity. Move, independent contour Copy and in-place contour
 Mirror use the same operation classes inside and outside Sketch. The
 old contour reconstruction function is removed. Existing entity indices
 and pattern source indices are unchanged. Tests now inspect the original
-operations separately from calculated geometry. Eleven affected example IR contracts now record the original operations.
+operations separately from calculated geometry. Twelve affected example IR contracts now record the original operations.
 The example source files and intended geometry are unchanged. More
 contracts, if reported by verification, must be migrated in the same way.
 The consumer-only checkpoint passed Draft 50536435092 after corrections
 to import indentation and formatting. Draft 50536537193 found one
-remaining Entity2DIR annotation in the frontend; corrected here.
+remaining Entity2DIR annotation in the frontend; corrected in 37882f48.
+Draft 50536704818 passed the static checks but stopped at the OvalTube
+frontend test, which still inspected a calculated position directly on
+an authored expression. Updated the assertion to use entity_geometry;
+added direct reference and associative pattern tests. The centered
+OvalTube factory explicitly calls Move with zero offsets, so its example
+also retains that operation.
 
-Currently, the frontend method Sketch._move() calls Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR does not contain the individual moves.
+Before this change, the frontend method Sketch._move() called Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR did not contain the individual moves.
 
 Keep each entity's existing local index. The frontend creates an IR operation and updates that index to refer to the current expression. The expression retains its own history. SketchIR stores the current expressions and sketch-level relationships. It does not keep a second list of the individual entity operations or a separate collection of original primitives.
 

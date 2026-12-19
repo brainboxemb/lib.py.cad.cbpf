@@ -252,7 +252,7 @@ class Shape2D {
 class SketchIR
 class OpenChainIR
 class PatternProfileSelectionIR
-class Entity2DIR
+class Shape2DIR
 class SketchOperationIR
 Sketch --> "0..1" SketchChain : current builder
 SketchChain --> "1" Sketch : exact owner
@@ -266,7 +266,7 @@ SketchPattern ..> SketchProfileSelection : select or exclude
 SketchProfileSelection --> "1" Sketch : exact owner
 SketchProfileSelection --> "1" PatternProfileSelectionIR
 Shape2D --> "0..1" Sketch : optional owner
-Sketch --> "0..*" Entity2DIR : ordered entities
+Sketch --> "0..*" Shape2DIR : ordered entity expressions
 Sketch --> "0..*" SketchOperationIR : ordered patterns
 Sketch --> "0..1" SketchIR : completed value
 ```
@@ -277,7 +277,7 @@ an independent planar value or an entity owned by an active sketch.
 A sketch-owned entity moves in place; independent planar transformations
 return a new value. The pattern and selection handles refer to their
 original sketch, rather than a second geometry object. See
-[Cross-domain ownership comparison](#cross-domain-ownership-comparison)
+[Geometry and assembly operation ownership](#geometry-and-assembly-operation-ownership)
 for the neutral SketchIR and operation classes.
 
 The scope is one module-level ContextVar. Shape2D currently imports that
@@ -1537,8 +1537,8 @@ solid material receiver lineage.
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Shape2D | Planar primitives have no operation history. Boolean2DIR, Move2DIR, Copy2DIR and Mirror2DIR retain original operands and expose their operation history through OperationCollection. Copy starts an independent history; Mirror continues its source history. | Open paths remain geometry but are not valid material profiles. Sketch entity authoring still replaces positioned entities; sketch-owned contour copy and mirror have not yet migrated to the new IR operations. Standalone contours retain Copy2DIR and Mirror2DIR. |
-| Sketch | Positioned Entity2DIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
+| Shape2D | Planar primitives have no operation history. Boolean2DIR, Move2DIR, Copy2DIR and Mirror2DIR retain original operands and expose their operation history through OperationCollection. Copy starts an independent history; Mirror continues its source history. | Open paths remain geometry but are not valid material profiles. Both standalone and sketch-owned contours retain the same operation classes. CAD regression verification remains open. |
+| Sketch | Current Shape2DIR expression per local index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
 | Shape3D | Exact immutable result snapshots, Shape3DOperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
 
@@ -1563,19 +1563,32 @@ omitted grid. The SolidCraft translator explicitly refuses a neutral
 subtype without a supported command mapping. The existing public API
 and serialized sketch pattern sequence are unchanged.
 
-The closed entity contract is an abstract subtype of Shape2DIR, not an operation.
-SketchIR validates membership through Entity2DIR; all nine existing
-closed entity classes implement it. The shared translation method
-computes symbolic coordinates and delegates immutable reconstruction to
-the concrete entity's typed with_position method. This preserves existing
-dataclass fields and constructor order without unchecked casts. Sketch
-authoring currently replaces the entity in its owner slot. Independent
-Move2DIR calculates a positioned entity through entity_geometry() in the IR,
-without modifying the original expression or its operations. ExtrudeTranslator
-uses that result. Boolean2DIR does not resolve to one closed entity. Boolean2DIR
-and Move2DIR remain independent material expressions. Copy2DIR and Mirror2DIR retain the original closed contour expression and evaluate it through ContourIR's shared reflection calculation. Standalone contour copy and mirror create the explicit IR operations. Named references use the exact contour, copy or mirror operation as their owner and read member names from the original contour definition. A Move keeps that reference identity. Sketch-owned contours still use the previous representation until their entity collection is migrated. OpenChainIR is also a Shape2DIR, but its
-is_profile_expression() returns false. Boolean and extrusion validation
-reject it as a material profile.
+The closed entity contract is an abstract subtype of Shape2DIR, not an
+operation. All nine existing closed entity classes implement it.
+SketchIR stores current Shape2DIR expressions at stable local indices.
+It accepts expressions that calculate one closed entity and rejects
+Boolean results and open paths in this collection. The separate open
+chain contract is unchanged.
+
+Move2DIR retains the original source and displacement. It calculates
+coordinates through the entity's typed with_position method. Copy2DIR
+and Mirror2DIR retain their source contour and use the shared reflection
+calculation in ContourIR. The same operations are used inside and outside
+a sketch. Copy allocates a separate owner slot; in-place Mirror and
+Move update the current expression in the existing slot. Each expression
+has its own history. SketchIR.operations contains only sketch-level
+operations, including associative patterns and mirrors.
+
+SketchIR.entity_source(index) returns the exact current expression.
+SketchIR.entity_geometry(index) calculates the positioned entity when
+needed by relationship validation or a CAD translator. No second stored
+geometry collection is maintained. Named references use the exact contour,
+copy or mirror operation as their owner and obtain names from its
+original contour definition. Move preserves that named-reference identity.
+The current frontend still holds the expression on its handle; A05
+addresses that duplicate reference. OpenChainIR is a Shape2DIR whose
+is_profile_expression() returns false, so it remains ineligible for
+Boolean and extrusion material operations.
 
 ```mermaid
 classDiagram
@@ -1602,10 +1615,12 @@ Entity2DIR <|-- RegularPolygon2DIR
 Entity2DIR <|-- StraightSlot2DIR
 Entity2DIR <|-- CurvedSlot2DIR
 Entity2DIR <|-- Text2DIR
-SketchIR --> "0..*" Entity2DIR : owned local entities
+SketchIR --> "0..*" Shape2DIR : current closed entity expressions
 SketchIR --> "0..1" OpenChainIR : separate path
 Boolean2DIR --> "2" Shape2DIR : original operands
 Move2DIR --> "1" Shape2DIR : original source
+Copy2DIR --> "1" Shape2DIR : original source
+Mirror2DIR --> "1" Shape2DIR : original source
 class Entity2DIR {
     <<abstract>>
     position

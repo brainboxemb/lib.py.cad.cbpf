@@ -4,6 +4,8 @@ import pytest
 
 from cbpf import Axis, Box, Circle2D, ForgeError, Hole, Parameter, Sketch, Vector
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.profile import Move2DIR
+from cbpf.ir.primitives2d.circle import Circle2DIR
 
 
 @pytest.mark.parametrize("count", [0, -1, 2.5, True, 501])
@@ -260,3 +262,26 @@ def test_generated_position_remains_authorable(domain):
                 circle, count=(4, 3), spacing=12, alignment="center", suppress=[(2, 1)]
             )
         assert sketch.to_ir().patterns[0].suppress == ((2, 1),)
+
+
+def test_pattern_retains_local_address_after_source_move():
+    """Given: A circle and an associative grid with one omitted position.
+    When: Move the circle after authoring the grid.
+    Then: The grid resolves the current expression and its evaluated circle.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.rectangular_pattern(
+            seed, count=(3, 3), spacing=20, suppress=[(1, 1)]
+        )
+        seed.move(x=5)
+        seed.move(y=3)
+    intent = sketch.to_ir()
+    (pattern,) = intent.operations
+    moved = intent.entity_source(0)
+    assert isinstance(moved, Move2DIR)
+    assert isinstance(moved.source, Move2DIR)
+    assert intent.operation_source(pattern) is moved
+    assert pattern.source.index == 0
+    assert not pattern.source.pattern
+    assert intent.entity_geometry(0) == Circle2DIR(8, (5, 3))
