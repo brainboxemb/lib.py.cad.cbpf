@@ -416,6 +416,8 @@ and newly created geometric constraint checks. Existing VER/TEST IDs and
 all negative matrices remain unchanged. The projection tests must prove
 that missing original boundaries fail before a projected constraint binds.
 
+Full Draft [50465618647](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50465618647) at `9548584f` passed all primary layers: 2,690 unit, 516 source integration, 539 tooling, ten architecture and 971 CAD cases (4,726), plus API evidence. CAD elapsed 228.4 s, full qualification 296.0 s, four workers and 1,061 observed CLI launches. This verifies the bounded corner/pivot persistence correction (92 fewer repeated rounds), following the earlier verified 152-round primitive correction, and the placement, observed-effect and material ownership changes. The elapsed difference from 464.6 s is observed, not a controlled attribution to these changes; the 180 s objective remains open. The next sketch relationship binding correction is implemented on this successor and awaits exact-head qualification.
+
 ## 7. Supporting records
 
 This change document contains the current decision, scope, impact

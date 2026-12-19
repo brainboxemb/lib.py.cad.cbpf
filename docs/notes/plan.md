@@ -91,23 +91,9 @@ Then reconcile the remaining
 architecture impact analysis;
 the declaration inventory is not proof of method-level closure.
 
-The latest fully verified software and tests are `de5c962a` (Draft
-50455620710, 4,714 cases; CAD 369.7 s, total 464.6 s). The measured
-weight refresh and 152 primitive-scale persistence reductions passed.
-The bounded test-efficiency implementation is now complete with 92
-further repeated corner/pivot persistence rounds removed; full CAD
-verification of that change remains open. The
-[historical performance analysis](research/s185-qualification-performance.md)
-records the additional CAD workload, stale weights and runner variation.
-The approximately 180 s fresh qualification target is not met.
+Full Draft [50465618647](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50465618647) at `9548584f` passed all primary layers: 2,690 unit, 516 source integration, 539 tooling, ten architecture and 971 CAD cases (4,726), plus API evidence. CAD elapsed 228.4 s, full qualification 296.0 s, four workers and 1,061 observed CLI launches. This verifies the bounded corner/pivot persistence correction (92 fewer repeated rounds), following the earlier verified 152-round primitive correction, and the placement, observed-effect and material ownership changes. The elapsed difference from 464.6 s is observed, not a controlled attribution to these changes; the 180 s objective remains open. The next sketch relationship binding correction is implemented on this successor and awaits exact-head qualification.
 
-R6 implementation has resumed. The shared primitive placement, observed
-body effect and exclusive material ownership corrections are in the
-candidate. Draft 50465366055 at `78be35e9` passed 2,690 unit,
-516 source integration, 539 tooling and ten architecture tests, but
-two formatter changes blocked CAD and observed API evidence. Apply the
-reported formatting and qualify the complete candidate. The remaining
-R6 impact review and downstream catalog verification are open.
+The bounded test-efficiency implementation and its qualification are complete. R6 implementation continues with the remaining method-level impact review; final acceptance and separate consumer migration remain open.
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.
 
