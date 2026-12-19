@@ -350,7 +350,7 @@ Implementation: [8cb7c3ef](https://github.com/brainboxemb/lib.py.cad.cbpf/commit
 
 #### A03.08 — Calculate geometry properties in IR
 
-**Status:** in progress; the first planar evaluation change is implemented, verification pending.
+**Status:** in progress; the first planar evaluation change passed Draft software verification.
 
 The frontend creates and registers the IR operation. The IR calculates properties such as position, orientation and reference coordinates when requested. Preserve symbolic parameters and the original source objects. Do not change the stored history to calculate a property.
 
@@ -358,11 +358,13 @@ Review every existing position, datum and geometry calculation in the frontend a
 
 First implementation: Shape2DIR.entity_geometry() returns a calculated closed entity where supported. Entity2DIR returns itself; Move2DIR calculates the displaced entity through its source. ExtrudeTranslator now uses this calculation rather than handling Move2DIR itself. A Boolean or open path does not resolve to a single closed entity under the current contract. Tests check the original parameter, source and operation identities. Sketch-owned authoring and the remaining evaluation review are still open.
 
+Implementation: [61bfa25a](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/61bfa25ab4b6e82dd00479e5a2b5b744c7d4389e). [Draft 50532526682](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50532526682) passed in 42.3 s (12 architecture tests and 2,718 unit tests). The preceding run found an import formatting error, corrected in `9c593539`. Existing extrusion planning tests pass; no actual CAD execution was performed.
+
 The compiler collects and validates the original definitions. The backend may use the calculated position to create a primitive directly at its final location. No separate optimizer class or second model is required.
 
 #### A03.09 — Review all existing operation types
 
-**Status:** open. The following inventory identifies the current operation families; the detailed method and consumer audit remains to be performed.
+**Status:** in progress. The current IR classes and their operand contracts have been inspected. The method, serialization, consumer and test review is not complete.
 
 | Existing family | Required review |
 | --- | --- |
@@ -382,6 +384,28 @@ The compiler collects and validates the original definitions. The backend may us
 | Configuration, parameter edits, material, appearance and drawing references | Preserve their existing metadata and exact target relationships. Do not classify all metadata as geometry operations. |
 
 For each family record its public methods, IR type, owner, original operands, history access, any calculated properties, serialization, backend consumers and tests. Mark the existing behavior as correct or identify a concrete change. Include all existing variants and supported types; an operation that already meets the rule does not need to be rewritten.
+
+##### First source review
+
+The following findings describe the current code, not completed CAD verification.
+
+| Source inspected | Finding | Action |
+| --- | --- | --- |
+| `Shape2D.move`, `Shape2D._boolean` and `operations/profile.py` | Independent Move and Boolean already keep the original operands. A03.07 exposes the receiver's history and A03.08 calculates a moved entity in IR. | Retain; extend regression checks. |
+| `Contour2D.copy`, `Contour2D.mirror`, `_reflect` | The frontend clones or reflects the contour, including a moved contour, instead of creating a Copy or Mirror operation. | A03.10: create explicit operations and move the geometry calculations into IR. |
+| `Sketch._move`, `_append`, `_replace_entity`, `Shape2D.to_ir` and `SketchIR.entities` | Sketch movement replaces an entity with calculated geometry. Shape2D and Sketch also store the entity separately during construction. | A03.11/A05: keep the current expression and its own history; use one owner lookup. |
+| `Shape3DIR.translated`, `positioned`, `rotated` | Composite/symbolic Move and Rotate retain their source. Literal primitive/attached Move replaces position; direct literal `at()` can also replace position. | A03.12: finish Move migration and determine how absolute placement should retain the authored operation. Do not equate `at()` with relative Move. |
+| `Shape3D.scale`, `mirror`, `copy`, `rename` | Explicit ScaleIR, BodyMirrorIR/FeatureMirrorIR, BodyCopyIR and BodyRenameIR keep exact source or receiver references. Copy and whole-body mirror have independent history boundaries. | Retain existing histories; review consistent naming, metadata and backend evaluation. |
+| `Shape3D.attach`, `on`, `align` and `PrimitivePlacementIR` | AttachmentIR and AlignmentIR retain exact child and support references. Their placement is calculated in IR. | Retain; verify subsequent moves and anchor handling. |
+| `BooleanIR`, `JointCutIR`, `SplitIR`, `SplitSideIR` | Boolean distinguishes receiver and tool. JointCut has equal-status targets. Split uses a partition boundary and selected sides refer to the same producer. | Retain the distinct operand and result rules; do not merge tool history or invent a primary joint receiver. |
+| `ExtrudeIR`, `RevolveIR`, `LoftIR` | Producers retain the original profiles, axis, ordered sections and extrusion start/termination references. | Retain; check creation and applied variants with existing tests. |
+| `BodyPatternIR`, `FeatureMirrorIR` | Operations retain source, exact earlier applied operations and optional guide. | Retain feature versus whole-body history boundaries; review all pattern modes. |
+| `EdgeModifierIR`, `ShellIR`, `DraftIR`, `HoleIR`, `PlasticIR` and sheet-metal producers | These use the existing solid operation and source contracts; selected edges/faces, guides and feature definitions are kept in the typed operation. | Review each variant's source, calculation and serialized fields; no replacement history needed. |
+| `SketchOperationIR`, `SketchDimensionIR`, `SketchGeometricConstraintIR`, `SketchProjectionIR` | Sketch patterns and mirrors use local source addresses; dimensions, constraints and projections have their own typed operands. | A03.13/A07: keep sketch-level addresses independent of entity Move history. |
+| `plane_intent` and `ConstructionPlaneIR` | The frontend adds the individual plane moves into one origin. Rotations remain ordered. The original displacement calls are not retained in the plane IR. | Review explicitly in A03.08/A03.09; a construction plane is a reference definition, not ShapeIR. No automatic new Shape subclass. |
+| `ComponentIR.operations`, `OccurrenceIR`, `OccurrencePatternIR`, `PlacementIR`, `JointIR` | Component derives ordered actions from its stored objects; each action retains the exact source, target or joint endpoints. | Retain definition identity and assembly-level ordering. Review per-occurrence access and CAD-independent pose calculation in A03.14. |
+
+Next complete the method-to-IR inventory, including every public variant, its actual translator and verification references. The initial inspection is not evidence that every operation already complies.
 
 #### A03.10 — Planar geometry operations
 
