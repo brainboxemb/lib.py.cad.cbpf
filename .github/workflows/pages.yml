@@ -480,7 +480,7 @@ jobs:
         ((github.event.workflow_run.name == 'PR claim change' &&
           github.event.workflow_run.event == 'pull_request' &&
           github.event.workflow_run.conclusion == 'success') ||
-         (github.event.workflow_run.name == 'Step qualification' &&
+         (github.event.workflow_run.path == '.github/workflows/ci.yml' &&
           (github.event.workflow_run.event == 'pull_request' ||
            (github.event.workflow_run.conclusion == 'success' &&
             (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
