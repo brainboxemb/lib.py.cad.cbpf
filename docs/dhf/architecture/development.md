@@ -138,7 +138,7 @@ public and direct IR rejection matrices explicit (30 cases each).
 | Public construction and dimension validation | [test_box.py](../../../tests/unit/frontend/test_box.py) | `test_box_intent`, `test_invalid_dimensions` | Explicit |
 | Direct IR dimension validation | [test_box_dimensions.py](../../../tests/unit/ir/test_box_dimensions.py) | `test_invalid_dimensions` | Family-related |
 | Anchor selection | [test_anchors.py](../../../tests/unit/frontend/test_anchors.py) | `test_all_named_anchors_and_compositions` | Family-related |
-| SolidCraft command translation | [test_translation.py](../../../tests/unit/backend/test_translation.py) | `test_box_translation` | Family-related |
+| SolidCraft command translation | [test_translation.py](../../../tests/unit/backend/solidcraft/test_translation.py) | `test_box_translation` | Family-related |
 | Measured SolidCraft geometry | [test_adapter_box.py](../../../tests/integration/backend/solidcraft/test_adapter_box.py) | `test_adapter_box_geometry` | Family-related |
 | Saved bottom-anchor parameter edits | [test_parametric_placement_native.py](../../../tests/native_legacy/test_parametric_placement_native.py) | `test_unmodified_consumer_bottom_box` | Family-related |
 

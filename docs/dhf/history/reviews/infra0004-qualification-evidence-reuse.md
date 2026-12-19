@@ -2,6 +2,12 @@
 
 Date: 2026-12-08. Change 0323; issue [#685](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/685). This is the retrospective for the accepted infrastructure iteration, not a new modeling step or a stable product release.
 
+## Result and engineering significance
+
+Exact evidence reuse was demonstrated in a live DEV integration: 153.79 s of original full qualification was followed by 38.05 s of validation with zero repeated tests. That is a reduction in duplicate work, not a faster fresh suite. The Pages reader issue was later resolved in [I008](infra0008-native-ray-batching.md); the original failure remains part of this review.
+
+*Retrospective reading note — 19 December 2026.*
+
 ## Scope and accepted revisions
 
 - [#686](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/686), DEV squash `2d59404dd9aadac72399598fad10d478fa90ac44`: validate and reuse exact Ready evidence on ordinary issue-to-DEV squash integration. Preserve original execution evidence and record accepted applicability separately in adoption.json.
@@ -10,7 +16,7 @@ Date: 2026-12-08. Change 0323; issue [#685](https://github.com/brainboxemb/lib.p
 
 No new workflow, relaxed gate, functional step or historical snapshot was introduced by I004. Promotion, direct push, milestone acceptance, resolved merges and chained adoption remain on the fresh qualification path. Missing or mismatched proof also requires fresh qualification.
 
-## Qualification results
+## Verification and release evidence
 
 | Check | Result | Run |
 | --- | --- | --- |

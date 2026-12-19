@@ -1,11 +1,13 @@
 """Ordered contours, vertices and exact segments."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Literal, Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
-    ProfileIR,
+    SketchEntityIR,
     invalid_contour,
+    invalid_solver_seed,
     numeric_point,
     validate_arc_points,
     validate_label,
@@ -52,6 +54,14 @@ class LineSegmentIR:
         """Validate the semantic segment name."""
         validate_label(self.name)
 
+    def solver_curve_kind(self) -> Literal["line"]:
+        """Identify a straight curve for sketch relationships."""
+        return "line"
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """A straight segment has no additional authored seed coordinates."""
+        return ()
+
     def to_dict(self) -> dict[str, object]:
         """Serialize the authored segment."""
         return {"type": "line", "name": self.name}
@@ -69,6 +79,14 @@ class ArcThroughSegmentIR:
         validate_label(self.name)
         validate_position(self.through)
 
+    def solver_curve_kind(self) -> Literal["arc"]:
+        """Identify an original three-point arc for sketch relationships."""
+        return "arc"
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Retain the exact authored intermediate point."""
+        return self.through
+
     def to_dict(self) -> dict[str, object]:
         """Serialize exact arc intent, not a polyline approximation."""
         return {
@@ -79,7 +97,7 @@ class ArcThroughSegmentIR:
 
 
 @dataclass(frozen=True)
-class ContourIR(ProfileIR):
+class ContourIR(SketchEntityIR):
     """One closed ordered contour, with names local to this owner."""
 
     vertices: tuple[ContourVertexIR, ...]
@@ -154,6 +172,28 @@ class ContourIR(ProfileIR):
                 names.append(f"fillet_{vertex.name}")
             names.append(segment.name)
         return tuple(names)
+
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Expose original closed-path coordinates, excluding generated fillets."""
+        if any(vertex.radius is not None for vertex in self.vertices):
+            raise invalid_solver_seed(
+                "Generated corner fillets are not yet related seeds."
+            )
+        return (
+            *self.position,
+            *(value for vertex in self.vertices for value in vertex.point),
+            *(
+                value
+                for segment in self.segments
+                for value in segment.solver_seed_values()
+            ),
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Preserve authored topology, names and local placement."""

@@ -23,7 +23,7 @@ neutral material graph accounting, inspection serialization and shared
 effect validation. Backend incoming-reference checks and observed
 ownership remain adapter responsibilities.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -41,7 +41,24 @@ Ready and permanent: 2245 unit, 504 source integration, 539 tooling,
 and archive all have tree cab2235021861a70c26bf55ee9c964095822755c.
 Archive and agent publication succeeded.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S172](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0172/manifest.json) | [S173](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0173/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 299.1 | 298.7 |
+| CAD phase (s) | 234.2 | 232.8 |
+| CAD cases | 886 | 886 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 28.4 | 28.6 |
+| Unit (s) | 9.0 | 9.1 |
+| Source integration (s) | 3.0 | 2.9 |
+
+Qualification was 0.4 s shorter; CAD was 1.5 s shorter. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.4 s) and `test_native_composed_seat_on_orthogonal_arms` (12.5 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 886 common cases: 808.7 → 804.9 summed case-seconds; 0 added identities (0.0 s), 0 removed (0.0 s). Median matched-case time ratio 1.00 across 871 cases lasting at least 0.1 s in both reports. These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0172/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0173/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 Focused 49534525598 failed formatting; 49534801266 failed type narrowing
 between ResultKey and int. Both corrected without weakening checks.

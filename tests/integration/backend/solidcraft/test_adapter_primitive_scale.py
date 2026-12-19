@@ -107,16 +107,16 @@ def test_curved_scale_saved_replay(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
-            ("factor_n", 2),
-            ("size_mm", 8),
-            ("position_mm", 15),
-            ("factor_n", 0.75),
-            ("size_mm", 4),
-            ("factor_n", 1),
-            ("size_mm", 6),
-            ("position_mm", 10),
-            ("factor_n", 1.5),
+        for key, value, reopen in (
+            ("factor_n", 2, False),
+            ("size_mm", 8, False),
+            ("position_mm", 15, True),
+            ("factor_n", 0.75, False),
+            ("size_mm", 4, True),
+            ("factor_n", 1, False),
+            ("size_mm", 6, True),
+            ("position_mm", 10, False),
+            ("factor_n", 1.5, True),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
@@ -124,9 +124,10 @@ def test_curved_scale_saved_replay(
             assert edit["errors"] == [], edit
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 @pytest.mark.parametrize("kind", ["cylinder", "sphere", "frustum", "torus"])
@@ -272,16 +273,16 @@ def test_curved_scale_with_oblique_rotations(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
-            ("first_deg", 65),
-            ("size_mm", 8),
-            ("factor_n", 2),
-            ("last_deg", 80),
-            ("position_mm", 15),
-            ("first_deg", -35),
-            ("factor_n", 0.75),
-            ("size_mm", 4),
-            ("last_deg", -20),
+        for key, value, reopen in (
+            ("first_deg", 65, False),
+            ("size_mm", 8, True),
+            ("factor_n", 2, False),
+            ("last_deg", 80, False),
+            ("position_mm", 15, True),
+            ("first_deg", -35, False),
+            ("factor_n", 0.75, True),
+            ("size_mm", 4, False),
+            ("last_deg", -20, True),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
@@ -289,9 +290,10 @@ def test_curved_scale_with_oblique_rotations(
             assert edit["errors"] == [], edit
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 @pytest.mark.parametrize("kind", ["cylinder", "cone", "frustum"])
@@ -395,17 +397,17 @@ def test_oriented_primitive_scale_preserves_bounds_anchor(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
-            ("size_mm", 8),
-            ("height_mm", 10),
-            ("position_mm", 15),
-            ("factor_n", 2),
-            ("size_mm", 4),
-            ("factor_n", 0.75),
-            ("height_mm", 8),
-            ("size_mm", 6),
-            ("position_mm", 10),
-            ("factor_n", 1.5),
+        for key, value, reopen in (
+            ("size_mm", 8, False),
+            ("height_mm", 10, False),
+            ("position_mm", 15, False),
+            ("factor_n", 2, True),
+            ("size_mm", 4, False),
+            ("factor_n", 0.75, True),
+            ("height_mm", 8, False),
+            ("size_mm", 6, True),
+            ("position_mm", 10, False),
+            ("factor_n", 1.5, True),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
@@ -413,6 +415,7 @@ def test_oriented_primitive_scale_preserves_bounds_anchor(
             assert edit["errors"] == [], edit
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)

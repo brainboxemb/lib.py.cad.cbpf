@@ -2,24 +2,28 @@
 
 import pytest
 
+from cbpf.ir.component import ComponentIR, OccurrenceDatum
 from cbpf.ir.configuration import local_features
 from cbpf.ir.operations.history import (
     Continuity,
+    Lineage,
+    MaterialUse,
+    OperationIR,
     Relation,
-    at_history_offset,
+    RestrictedMaterial,
+    ShapeOperationCollection,
     can_name,
     can_suppress,
-    history_offset,
     is_pattern_source,
     lineage_of,
     material_dependencies,
     operation_matches,
-    operation_offsets,
     receiver_history,
     resolve_applied,
-    resolve_operation_refs,
+    restricted_origin,
 )
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.primitives3d.plastic import BossIR, PlasticIR
@@ -34,12 +38,19 @@ from cbpf.ir.shape import (
     BodyRenameIR,
     BooleanIR,
     EdgeModifierIR,
+    Face,
+    FeatureMirrorIR,
+    JointCutIR,
     Reference,
+    ScaleIR,
     ShapeIR,
     ShellIR,
+    SplitIR,
+    SplitSideIR,
 )
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Edges, Faces, Plane
+from cbpf.shared.geometry import Edges, Faces, Keep, Plane
+from cbpf.shared.geometry.anchor import Anchor
 
 
 def test_receiver_spine_excludes_tool_history():
@@ -71,9 +82,10 @@ def test_receiver_spine_excludes_tool_history():
     assert operation_matches(renamed, private_cutter) == ()
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         resolve_applied(renamed, private_cutter)
-    assert cut.cut_history() == (cut,)
-    assert shell.cut_history() == ()
-    assert renamed.pattern_history() == ()
+    assert renamed.operations.offsets((cut,), eligible=is_pattern_source) == (2,)
+    assert renamed.operations.resolve_refs((2,), eligible=is_pattern_source)[0] is cut
+    with pytest.raises(ForgeError):
+        renamed.operations.resolve_refs((1,), eligible=is_pattern_source)
 
 
 def test_equal_and_reused_boolean_tools_require_exact_identity():
@@ -96,7 +108,7 @@ def test_equal_and_reused_boolean_tools_require_exact_identity():
         assert caught.value.code == "INVALID_FEATURE"
     assert resolve_applied(second, cut) is cut
     assert resolve_applied(second, second) is second
-    assert tuple(map(id, second.pattern_history())) == (id(second), id(cut))
+    assert tuple(map(id, receiver_history(second))) == (id(second), id(cut))
 
 
 def test_native_applications_use_authored_keys_not_dimensions():
@@ -193,24 +205,25 @@ def test_feature_pattern_keeps_continuity_and_exact_repeat_identity():
     tool = ShapeIR(BoxIR(2, 2, 8))
     cut = ShapeIR(BooleanIR(base, tool, "cut"))
     pattern = ShapeIR(
-        BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), source_step=0)
+        BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
     )
     relation = lineage_of(pattern)
     assert relation is not None and relation.continuity is Continuity.SAME
     assert resolve_applied(pattern, tool) is cut
-    assert history_offset(pattern, cut) == 1
-    assert at_history_offset(pattern, 1) is cut
+    assert pattern.operations.offsets((cut,)) == (1,)
+    assert pattern.operations.resolve_refs((1,))[0] is cut
     (matched_pattern,) = operation_matches(pattern, pattern)
     assert matched_pattern is pattern
     assert is_pattern_source(pattern)
     assert resolve_applied(pattern, pattern, eligible=is_pattern_source) is pattern
-    assert history_offset(pattern, pattern, eligible=is_pattern_source) == 0
-    assert at_history_offset(pattern, 0, eligible=is_pattern_source) is pattern
+    assert pattern.operations.offsets((pattern,), eligible=is_pattern_source) == (0,)
+    (resolved,) = pattern.operations.resolve_refs((0,), eligible=is_pattern_source)
+    assert resolved is pattern
     with pytest.raises(ForgeError):
         resolve_applied(pattern, pattern)
     for offset in (0, -1, True, 2):
         with pytest.raises(ForgeError):
-            at_history_offset(pattern, offset)
+            pattern.operations.resolve_refs((offset,))
 
 
 def test_intersection_is_ancestry_not_an_applied_feature_seed():
@@ -225,8 +238,8 @@ def test_intersection_is_ancestry_not_an_applied_feature_seed():
     intersect = ShapeIR(BooleanIR(cut, mask, "intersect"))
     moved = ShapeIR(BodyMoveIR(intersect, (1, 0, 0)))
     assert resolve_applied(moved, tool) is cut
-    assert history_offset(moved, cut) == 2
-    assert at_history_offset(moved, 2) is cut
+    assert moved.operations.offsets((cut,)) == (2,)
+    assert moved.operations.resolve_refs((2,))[0] is cut
     (matched_intersection,) = operation_matches(moved, mask)
     assert matched_intersection is intersect
     (matched_move,) = operation_matches(moved, moved)
@@ -239,7 +252,7 @@ def test_intersection_is_ancestry_not_an_applied_feature_seed():
             resolve_applied(moved, selected)
     for offset in (0, 1, 3):
         with pytest.raises(ForgeError):
-            at_history_offset(moved, offset)
+            moved.operations.resolve_refs((offset,))
 
 
 def test_receiver_walk_rejects_cycles_by_identity():
@@ -260,16 +273,16 @@ def test_receiver_walk_rejects_cycles_by_identity():
 @pytest.mark.parametrize(
     "selectors",
     [
-        {"operation_ref": True},
-        {"operation_ref": -1},
-        {"operation_ref": 1},
-        {"operation_ref": 0, "source_step": 0},
-        {"operation_ref": 0, "feature": "Bore"},
+        {"operation_refs": (True,)},
+        {"operation_refs": (-1,)},
+        {"operation_refs": (1,)},
+        {"operation_refs": 0},
+        {"operation_refs": [0]},
     ],
 )
 def test_invalid_or_multiple_operation_selectors(selectors):
     """Given: An applied cut with a receiver-spine source.
-    When: Construct an invalid offset or multiple selectors directly in IR.
+    When: Construct an invalid offset or malformed reference collection in IR.
     Then: Reject the inconsistent authored intent before backend use.
     """
     base = ShapeIR(BoxIR(20, 20, 4))
@@ -325,20 +338,20 @@ def test_operation_identity_is_independent_of_feature_eligibility(kind):
     with pytest.raises(ForgeError, match="exactly one applied cut"):
         resolve_applied(moved, modifier)
     with pytest.raises(ForgeError):
-        history_offset(moved, modifier)
+        moved.operations.offsets((modifier,))
     with pytest.raises(ForgeError):
-        at_history_offset(moved, 2)
-    assert history_offset(moved, cut) == 1
-    assert at_history_offset(moved, 1) is cut
+        moved.operations.resolve_refs((2,))
+    assert moved.operations.offsets((cut,)) == (1,)
+    assert moved.operations.resolve_refs((1,))[0] is cut
     assert operation_matches(ShapeIR(BodyCopyIR(moved)), modifier) == ()
     assert is_pattern_source(modifier)
     assert resolve_applied(moved, modifier, eligible=is_pattern_source) is modifier
-    assert history_offset(moved, modifier, eligible=is_pattern_source) == 2
-    assert at_history_offset(moved, 2, eligible=is_pattern_source) is modifier
-    pattern = BodyPatternIR(moved, "linear", (2,), (5,), (1, 0, 0), operation_ref=2)
+    assert moved.operations.offsets((modifier,), eligible=is_pattern_source) == (2,)
+    (resolved,) = moved.operations.resolve_refs((2,), eligible=is_pattern_source)
+    assert resolved is modifier
+    pattern = BodyPatternIR(moved, "linear", (2,), (5,), (1, 0, 0), operation_refs=(2,))
     assert pattern.feature_source() is modifier
-    assert pattern.to_dict()["operation_ref"] == 2
-    assert "source_step" not in pattern.to_dict()
+    assert pattern.to_dict()["operation_refs"] == [2]
 
 
 def test_operation_matches_expose_ambiguous_operand_without_guessing():
@@ -379,12 +392,12 @@ def test_legacy_policy_filters_matches_before_rejecting_ambiguity():
     assert resolve_applied(intersect, tool) is cut
     assert can_suppress(cut)
     assert not can_suppress(intersect)
-    pattern = BodyPatternIR(intersect, "linear", (2,), (5,), (1, 0, 0), operation_ref=1)
+    pattern = BodyPatternIR(
+        intersect, "linear", (2,), (5,), (1, 0, 0), operation_refs=(1,)
+    )
     assert pattern.feature_source() is cut
     serialized = pattern.to_dict()
-    assert serialized["operation_ref"] == 1
-    assert serialized["feature"] is None
-    assert "source_step" not in serialized
+    assert serialized["operation_refs"] == [1]
 
 
 def test_dual_role_result_and_operand_remains_ambiguous():
@@ -408,19 +421,18 @@ def test_dual_role_result_and_operand_remains_ambiguous():
     "selectors",
     [
         {"operation_refs": ()},
-        {"operation_refs": (0,)},
         {"operation_refs": (0, 0)},
         {"operation_refs": (True, 1)},
         {"operation_refs": (-1, 0)},
         {"operation_refs": (0, 2)},
-        {"operation_refs": (0, 1), "source_step": 0},
-        {"operation_refs": (0, 1), "operation_ref": 0},
-        {"operation_refs": (0, 1), "feature": "Bore"},
+        {"operation_refs": (0, "1")},
+        {"operation_refs": (1, 1)},
+        {"operation_refs": (0, 1, 2)},
     ],
 )
 def test_invalid_group_selectors(selectors):
     """Given: Two applied operations on the same receiver.
-    When: Construct invalid group offsets or conflicting selectors.
+    When: Construct invalid group offsets or repeated operations.
     Then: Reject the inconsistent intent before backend execution.
     """
     base = ShapeIR(BoxIR(20, 20, 4))
@@ -445,14 +457,14 @@ def test_shared_operation_refs_round_trip(reverse):
     moved = ShapeIR(BodyMoveIR(bevel, (1, 0, 0)))
     selected = (bevel, cut) if reverse else (cut, bevel)
 
-    refs = operation_offsets(moved, selected, eligible=is_pattern_source)
+    refs = moved.operations.offsets(selected, eligible=is_pattern_source)
     assert refs == (2, 1)
-    first, second = resolve_operation_refs(moved, refs, eligible=is_pattern_source)
+    first, second = moved.operations.resolve_refs(refs, eligible=is_pattern_source)
     assert first is cut
     assert second is bevel
-    assert resolve_operation_refs(moved, (1, 2), eligible=is_pattern_source)[0] is cut
-    assert operation_offsets(moved, (bevel,), eligible=is_pattern_source) == (1,)
-    assert resolve_operation_refs(moved, (1,), eligible=is_pattern_source)[0] is bevel
+    assert moved.operations.resolve_refs((1, 2), eligible=is_pattern_source)[0] is cut
+    assert moved.operations.offsets((bevel,), eligible=is_pattern_source) == (1,)
+    assert moved.operations.resolve_refs((1,), eligible=is_pattern_source)[0] is bevel
 
 
 @pytest.mark.parametrize("refs", [(), (0, 0), (True,), (-1,), (2,), (0.0,)])
@@ -465,7 +477,7 @@ def test_shared_operation_refs_reject_invalid_offsets(refs):
     cut = ShapeIR(BooleanIR(base, ShapeIR(BoxIR(2, 2, 8)), "cut"))
     bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     with pytest.raises(ForgeError) as caught:
-        resolve_operation_refs(bevel, refs, eligible=is_pattern_source)
+        bevel.operations.resolve_refs(refs, eligible=is_pattern_source)
     assert caught.value.code == "INVALID_FEATURE"
     assert caught.value.phase == "model_definition"
 
@@ -492,9 +504,9 @@ def test_shared_operation_offsets_reject_invalid_identity(case):
     assert equal == cut and equal is not cut
     with pytest.raises(ForgeError) as caught:
         if case == "policy":
-            operation_offsets(receiver, targets)
+            receiver.operations.offsets(targets)
         else:
-            operation_offsets(receiver, targets, eligible=is_pattern_source)
+            receiver.operations.offsets(targets, eligible=is_pattern_source)
     assert caught.value.code == "INVALID_FEATURE"
 
 
@@ -508,10 +520,10 @@ def test_shared_operation_refs_respect_policy_and_body_boundary():
     bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     copied = ShapeIR(BodyCopyIR(bevel))
     with pytest.raises(ForgeError):
-        resolve_operation_refs(bevel, (0,))
+        bevel.operations.resolve_refs((0,))
     with pytest.raises(ForgeError):
-        resolve_operation_refs(copied, (1,), eligible=is_pattern_source)
-    assert resolve_operation_refs(bevel, (0,), eligible=is_pattern_source)[0] is bevel
+        copied.operations.resolve_refs((1,), eligible=is_pattern_source)
+    assert bevel.operations.resolve_refs((0,), eligible=is_pattern_source)[0] is bevel
 
 
 @pytest.mark.parametrize("kind", ["primitive", "attachment", "alignment", "cut"])
@@ -556,3 +568,454 @@ def test_move_authoring_preserves_existing_placement_boundary(kind):
         ForgeError, match="Expected nonzero offset|Expected a composite body"
     ):
         BodyMoveIR(owner, (0, 0, 0))
+
+
+@pytest.mark.verifies("VER-SHAPE-OPERATION-OBJECTS", id="TEST-SHAPE-OPERATION-OBJECTS")
+def test_shape_owns_original_operations_and_operands():
+    """Given: A composed shape and independently constructed tool.
+    When: Inspect the operation collection and exact participants.
+    Then: Retain the original objects, ordered receiver history and tool boundary.
+    """
+    base = ShapeIR(BoxIR(30, 20, 6))
+    tool = ShapeIR(BoxIR(3, 3, 10))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    drill = ShapeIR(HoleIR(cut, 2, 4, (5, 0, 3), (0, 0, -1)))
+    pattern = ShapeIR(
+        BodyPatternIR(drill, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
+    )
+    bevel = ShapeIR(EdgeModifierIR(pattern, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    moved = ShapeIR(BodyMoveIR(bevel, (2, 0, 0)))
+    expected = (base, cut, drill, pattern, bevel, moved)
+    operations = moved.operations.ordered()
+    assert len(operations) == len(expected)
+    assert all(
+        operation is node.geometry
+        for operation, node in zip(operations, expected, strict=True)
+    )
+    assert all(isinstance(operation, OperationIR) for operation in operations)
+    assert tuple(map(id, moved.operations.snapshots())) == tuple(
+        map(id, reversed(expected))
+    )
+    assert tuple(map(id, receiver_history(moved))) == tuple(
+        map(id, reversed(expected[1:]))
+    )
+    assert base.producer.operands().items == ()
+    assert cut.producer.operands().by_role("receiver")[0] is base
+    assert cut.producer.operands().by_role("tool")[0] is tool
+    assert drill.producer.operands().by_role("receiver")[0] is cut
+    assert pattern.producer.operands().by_role("operation")[0] is drill
+    assert bevel.producer.operands().by_role("selection")[0] is bevel.geometry.edges
+    assert all(operation is not tool.producer for operation in operations)
+    copied = ShapeIR(BodyCopyIR(moved))
+    assert copied.operations.ordered() == (copied.producer,)
+    assert copied.producer.operands().by_role("receiver")[0] is moved
+    assert len(base.operations.ordered()) == 1
+    assert "operations" not in moved.to_dict()
+
+
+@pytest.mark.verifies("VER-SHAPE-OPERATION-ROLES", id="TEST-SHAPE-OPERATION-ROLES")
+def test_operation_roles_do_not_duplicate_partition_producer():
+    """Given: A joint cut and both selected roles of a separate partition.
+    When: Inspect operand and producer identities.
+    Then: Keep target order and one shared partition operation, not two copies.
+    """
+    first = ShapeIR(BoxIR(20, 20, 4))
+    second = ShapeIR(BoxIR(20, 20, 4))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    joint = ShapeIR(JointCutIR((first, second), tool))
+    operands = joint.producer.operands()
+    assert tuple(map(id, operands.by_role("target"))) == (id(first), id(second))
+    assert operands.by_role("tool")[0] is tool
+    assert operands.by_role("receiver") == ()
+    assert tuple(map(id, material_dependencies(joint))) == (
+        id(first),
+        id(second),
+        id(tool),
+    )
+    split = ShapeIR(SplitIR(first, Plane.YZ))
+    positive = ShapeIR(SplitSideIR(split, Keep.POSITIVE))
+    negative = ShapeIR(SplitSideIR(split, Keep.NEGATIVE))
+    assert positive.producer is negative.producer is split.geometry
+    assert positive.operations.ordered() == (split.geometry,)
+    assert negative.operations.ordered() == (split.geometry,)
+    assert material_dependencies(positive)[0] is split
+
+
+@pytest.mark.verifies("VER-SHAPE-GENERIC-PRODUCER", id="TEST-SHAPE-GENERIC-PRODUCER")
+def test_shape_accepts_a_new_operation_without_a_concrete_type_list():
+    """Given: A neutral producer outside the existing concrete operation families.
+    When: Construct and translate its authored ShapeIR and inspect placement.
+    Then: The common contract works without changing ShapeIR's type dispatch.
+    """
+
+    class IndependentProducer(OperationIR):
+        def to_dict(self):
+            return {"type": "independent_producer"}
+
+    operation = IndependentProducer()
+    body = ShapeIR(operation)
+    assert body.producer is operation
+    assert body.operations.ordered() == (operation,)
+    assert body.to_dict()["geometry"] == {"type": "independent_producer"}
+    assert body.center_position() == (0, 0, 0)
+    moved = body.translated(1, 2, 3)
+    assert isinstance(moved.geometry, BodyMoveIR)
+    assert moved.geometry.source is body
+    with pytest.raises(ForgeError, match="Composite references"):
+        body.orientation_frame()
+    with pytest.raises(ForgeError, match="Expected typed geometry"):
+        ShapeIR(object())
+
+
+def test_operation_policies_dispatch_without_concrete_family_checks():
+    """Given: A new neutral producer declaring its own feature policies.
+    When: Query the common capability helpers.
+    Then: Dispatch to the original object without expanding type lists.
+    """
+
+    class IndependentOperation(OperationIR):
+        def __init__(self, source):
+            self.source = source
+
+        def to_dict(self):
+            return {"type": "independent_operation"}
+
+        def lineage(self):
+            return Lineage(self.source)
+
+        def allows_feature_name(self):
+            return True
+
+        def allows_feature_pattern(self):
+            return True
+
+    base = ShapeIR(BoxIR(20, 20, 4))
+    body = ShapeIR(IndependentOperation(base), feature_name="Custom")
+    assert can_name(body)
+    assert is_pattern_source(body)
+    assert not can_suppress(body)
+    assert resolve_applied(body, body, eligible=is_pattern_source) is body
+
+
+def test_restricted_origin_retains_exact_selected_partition_role():
+    """Given: A complete partition and an independently selected role.
+    When: Move the role and query its continuation restriction.
+    Then: Resolve the selected snapshot, not the complete producer.
+    """
+    base = ShapeIR(BoxIR(20, 20, 4))
+    split = ShapeIR(SplitIR(base, Plane.YZ))
+    side = ShapeIR(SplitSideIR(split, Keep.POSITIVE))
+    moved = ShapeIR(BodyMoveIR(side, (2, 0, 0)))
+    complete = restricted_origin(split)
+    retained = restricted_origin(moved)
+    assert complete is not None
+    assert complete[0] is RestrictedMaterial.COMPLETE_SPLIT
+    assert complete[1] is split
+    assert retained is not None
+    assert retained[0] is RestrictedMaterial.RETAINED_SPLIT
+    assert retained[1] is side
+    assert material_dependencies(side)[0] is split
+
+
+def test_join_operand_history_uses_the_producer_contract():
+    """Given: A new eligible independent producer and two original join tools.
+    When: Resolve the join operands through a copied and moved definition.
+    Then: Preserve exact operand identities and order without a family list.
+    """
+
+    class IndependentProducer(OperationIR):
+        def to_dict(self):
+            return {"type": "independent_producer"}
+
+        def allows_join_operand_reference(self):
+            return True
+
+    base = ShapeIR(IndependentProducer())
+    first = ShapeIR(BoxIR(2, 2, 8))
+    second = ShapeIR(BodyMoveIR(ShapeIR(BodyCopyIR(base)), (3, 0, 0)))
+    joined = ShapeIR(BooleanIR(base, first, "join"))
+    final = ShapeIR(BooleanIR(joined, second, "join"))
+    assert tuple(map(id, final.join_operands())) == tuple(
+        map(id, (base, first, second))
+    )
+
+
+def test_pattern_references_include_intervening_operations_in_offsets():
+    """Resolve cuts and holes on the complete authored receiver history.
+
+    Given: A Boolean cut, ordinary join, intersection and hole in one history.
+    When: Select the original hole, join and earlier cut by receiver offset.
+    Then: Preserve the intervening operations and reject the intersection
+          as a pattern source without renumbering the eligible operations.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    join = ShapeIR(BooleanIR(cut, tool, "join"))
+    intersect = ShapeIR(BooleanIR(join, tool, "intersect"))
+    hole = ShapeIR(HoleIR(intersect, 2, 4, (5, 0, 3), (0, 0, -1)))
+    assert tuple(map(id, receiver_history(hole))) == (
+        id(hole),
+        id(intersect),
+        id(join),
+        id(cut),
+    )
+    for index, expected in ((0, hole), (2, join), (3, cut)):
+        pattern = BodyPatternIR(
+            hole, "linear", (2,), (5,), (1, 0, 0), operation_refs=(index,)
+        )
+        assert pattern.feature_source() is expected
+        assert pattern.to_dict()["operation_refs"] == [index]
+    with pytest.raises(ForgeError):
+        BodyPatternIR(hole, "linear", (2,), (5,), (1, 0, 0), operation_refs=(1,))
+
+
+def test_pattern_and_mirror_resolve_unknown_neutral_cut_by_same_reference():
+    """Resolve an original operation without a concrete producer registration.
+
+    Given: An otherwise unknown cut operation on an existing cut result.
+    When: Select both operations through the same receiver collection.
+    Then: Pattern and Mirror resolve the same exact ordered snapshots.
+    """
+
+    class OtherCut(OperationIR):
+        def __init__(self, source):
+            self.source = source
+
+        def to_dict(self):
+            return {"type": "other_cut"}
+
+        def lineage(self):
+            return Lineage(self.source, relation=Relation.CUT)
+
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    result = ShapeIR(OtherCut(cut))
+    refs = result.operations.offsets((result, cut), eligible=is_pattern_source)
+    pattern = BodyPatternIR(
+        result, "linear", (2,), (5,), (1, 0, 0), operation_refs=refs
+    )
+    mirror = FeatureMirrorIR(result, Plane.YZ, refs)
+    assert refs == (1, 0)
+    assert tuple(map(id, pattern.feature_sources())) == (id(cut), id(result))
+    assert tuple(map(id, mirror.feature_sources())) == (id(cut), id(result))
+
+
+def test_reference_constructors_share_material_restriction_policy():
+    """Retain the same material restrictions for face and datum references.
+
+    Given: Ordinary, scaled, partitioned and joint material results.
+    When: Construct a Face and a Reference on each original or moved owner.
+    Then: Both retain the exact ordinary owner or report the same expected
+          scale, split or joint diagnostic.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    for owner in (base, cut):
+        assert Face(owner, Faces.TOP).owner is owner
+        assert Reference(owner, "top").owner is owner
+
+    scaled = ShapeIR(ScaleIR(base, 2))
+    complete = ShapeIR(SplitIR(base, Plane.YZ))
+    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
+    joint = ShapeIR(JointCutIR((base, cut), tool))
+    cases = (
+        (scaled, "INVALID_SCALE"),
+        (scaled.translated(3, 0, 0), "INVALID_SCALE"),
+        (scaled.rotated(0, 0, 30), "INVALID_SCALE"),
+        (complete, "INVALID_SPLIT"),
+        (retained, "INVALID_SPLIT"),
+        (side, "INVALID_SPLIT"),
+        (side.translated(3, 0, 0), "INVALID_SPLIT"),
+        (joint, "UNSUPPORTED_REFERENCE"),
+    )
+    for owner, code in cases:
+        with pytest.raises(ForgeError) as face:
+            Face(owner, Faces.TOP)
+        with pytest.raises(ForgeError) as datum:
+            Reference(owner, "top")
+        assert face.value.code == code
+        assert face.value.phase == "model_definition"
+        assert face.value.to_dict() == datum.value.to_dict()
+
+
+def test_operation_name_uses_the_declared_exact_receiver():
+    """Keep naming eligibility and uniqueness independent of concrete types.
+
+    Given: A named edge modifier and a neutral operation declaring its receiver.
+    When: Assign distinct or repeated operation names on that history.
+    Then: The original named snapshots remain addressable, a duplicate
+          name fails and an independent primitive cannot receive a name.
+    """
+
+    class NamedOperation(OperationIR):
+        def __init__(self, source):
+            self.source = source
+
+        def to_dict(self):
+            return {"type": "named_operation"}
+
+        def lineage(self):
+            return Lineage(self.source)
+
+        def operation_name_receiver(self):
+            return self.source
+
+    base = ShapeIR(BoxIR(20, 20, 6))
+    modifier = EdgeModifierIR(base, 1, Edges.VERTICAL)
+    first = ShapeIR(modifier, operation_name="First")
+    assert modifier.operation_name_receiver() is base
+    named = NamedOperation(first)
+    second = ShapeIR(named, operation_name="Second")
+    assert second.producer is named
+    assert second.named_operations()[0][1] is second
+    assert second.named_operations()[1][1] is first
+    assert second.to_dict()["operation_name"] == "Second"
+    with pytest.raises(ForgeError, match="Duplicate operation name"):
+        ShapeIR(named, operation_name="First")
+    with pytest.raises(ForgeError, match="exact nonempty modifier operation name"):
+        ShapeIR(base.geometry, operation_name="Invalid")
+
+
+def test_restricted_result_metadata_uses_exact_receiver_and_role():
+    """Validate metadata for scaled and partitioned material results.
+
+    Given: Named scaled results, their transforms and independent Split roles.
+    When: Construct the same result with its allowed name or extra metadata.
+    Then: Preserve the scaled receiver's name and the unnamed partition
+          roles; reject each extra field with the original diagnostic.
+    """
+
+    class OtherMove(OperationIR):
+        def __init__(self, source):
+            self.source = source
+
+        def to_dict(self):
+            return {"type": "other_move"}
+
+        def lineage(self):
+            return Lineage(
+                self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE
+            )
+
+    base = ShapeIR(BoxIR(20, 20, 6), name="Stock")
+    scaled = ShapeIR(ScaleIR(base, 2), name="Stock")
+    complete = ShapeIR(SplitIR(base, Plane.YZ))
+    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
+    cases = (
+        (scaled, "Stock", "INVALID_SCALE"),
+        (scaled.translated(3, 0, 0), "Stock", "INVALID_SCALE"),
+        (scaled.rotated(0, 0, 30), "Stock", "INVALID_SCALE"),
+        (ShapeIR(OtherMove(scaled), name="Stock"), "Stock", "INVALID_SCALE"),
+        (complete, None, "INVALID_SPLIT"),
+        (retained, None, "INVALID_SPLIT"),
+        (side, None, "INVALID_SPLIT"),
+        (side.translated(3, 0, 0), None, "INVALID_SPLIT"),
+    )
+    for owner, name, code in cases:
+        assert owner.name == name
+        assert ShapeIR(owner.geometry, name=name).geometry is owner.geometry
+        with pytest.raises(ForgeError) as renamed:
+            ShapeIR(owner.geometry, name="Other")
+        assert renamed.value.code == code
+        for fields in (
+            {"feature_name": "Feature"},
+            {"operation_name": "Operation"},
+            {"material": MaterialIR("PETG", 1.27)},
+            {"appearance": "#AABBCC"},
+            {"feature_suppressed": True},
+            {"position": (1, 0, 0)},
+        ):
+            with pytest.raises(ForgeError) as extra:
+                ShapeIR(owner.geometry, name=name, **fields)
+            assert extra.value.code == code
+            assert extra.value.phase == "model_definition"
+
+
+def test_group_offset_queries_each_walk_receiver_once(monkeypatch):
+    """Given: A cut and chamfer separated by a non-feature Move.
+    When: Encode and decode the two original operation snapshots.
+    Then: Walk the exact receiver only once per query and retain both identities.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    tool = ShapeIR(BoxIR(2, 2, 8))
+    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    moved = ShapeIR(BodyMoveIR(cut, (2, 0, 0)))
+    bevel = ShapeIR(EdgeModifierIR(moved, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    original = ShapeOperationCollection.snapshots
+    walks = []
+
+    def counted(collection, *, include_creation=True):
+        walks.append(collection.result)
+        return original(collection, include_creation=include_creation)
+
+    monkeypatch.setattr(ShapeOperationCollection, "snapshots", counted)
+    refs = bevel.operations.offsets((bevel, cut), eligible=is_pattern_source)
+    assert refs == (2, 0)
+    assert len(walks) == 1 and walks[0] is bevel
+    earlier, later = bevel.operations.resolve_refs(refs, eligible=is_pattern_source)
+    assert earlier is cut and later is bevel
+    assert len(walks) == 2 and walks[1] is bevel
+
+
+def test_placement_and_occurrence_datum_use_one_restriction_walk(monkeypatch):
+    """Given: Restricted final results, their valid transforms and a free body.
+    When: Request absolute placement and a cardinal occurrence datum.
+    Then: Preserve the diagnostics and resolve each restriction only once.
+    """
+    base = ShapeIR(BoxIR(20, 20, 6))
+    scaled = ShapeIR(ScaleIR(base, 2))
+    complete = ShapeIR(SplitIR(base, Plane.YZ))
+    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
+    other = ShapeIR(SplitSideIR(complete, Keep.POSITIVE))
+    cases = (
+        (scaled, (), "INVALID_SCALE"),
+        (scaled.translated(3, 0, 0), (), "INVALID_SCALE"),
+        (scaled.rotated(0, 0, 30), (), "INVALID_SCALE"),
+        (complete, (), "INVALID_SPLIT"),
+        (retained, (), "INVALID_SPLIT"),
+        (retained.translated(3, 0, 0), (), "INVALID_SPLIT"),
+        (side, (other,), "INVALID_SPLIT"),
+        (side.translated(3, 0, 0), (other,), "INVALID_SPLIT"),
+    )
+    owned = [
+        (shape, ComponentIR("Part", (shape, *siblings)), code)
+        for shape, siblings, code in cases
+    ]
+    ordinary = ComponentIR("Ordinary", (base,))
+    assert base.positioned(7, 8, 9).position == (7, 8, 9)
+    assert OccurrenceDatum((ordinary,), base, Anchor.TOP).shape is base
+
+    original = ShapeOperationCollection.restricted_origin
+    walks = []
+
+    def counted(collection):
+        walks.append(collection.result)
+        return original(collection)
+
+    monkeypatch.setattr(ShapeOperationCollection, "restricted_origin", counted)
+    for shape, component, code in owned:
+        walks.clear()
+        with pytest.raises(ForgeError) as placement:
+            shape.positioned(7, 8, 9)
+        assert placement.value.code == code
+        assert placement.value.phase == "model_definition"
+        assert len(walks) == 1 and walks[0] is shape
+
+        walks.clear()
+        with pytest.raises(ForgeError) as datum:
+            OccurrenceDatum((component,), shape, Anchor.TOP)
+        assert datum.value.code == "INVALID_OCCURRENCE_DATUM"
+        assert datum.value.phase == "model_definition"
+        assert len(walks) == 1 and walks[0] is shape
+
+        if code == "INVALID_SPLIT":
+            for query in (shape.center_position, shape.orientation_frame):
+                with pytest.raises(ForgeError) as frame:
+                    query()
+                assert frame.value.code == code

@@ -49,6 +49,10 @@ class BodyResponse:
     changed: tuple[str, ...]
     removed: tuple[str, ...]
 
+    def changes_only(self, *bodies: str | None) -> bool:
+        """Check exact ordered changes without creating or removing bodies."""
+        return self.changed == bodies and not self.created and not self.removed
+
 
 @dataclass(frozen=True)
 class ValidatedTransition:
@@ -172,7 +176,7 @@ def validate_transition(
         ):
             raise _invalid("Invalid body rename identity.")
         identities = (command.name,)
-    elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
+    elif command.preserves_target_result:
         observed = normalize_response(response)
         identities = _body_result(observed, None, None, live, False)
         if isinstance(command, CopyBodyCommand) and (
@@ -206,20 +210,13 @@ def validate_transition(
             or target is None
             or tool is not None
             or identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Physical sheet cut must change only its exact receiver.")
         feature_identity(response, "Missing native sheet cut feature identity.")
     if isinstance(command, AlignCommand):
         assert observed is not None
-        if (
-            identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
-        ):
+        if identities != (target,) or not observed.changes_only(target):
             raise _invalid("Alignment must preserve both live bodies.")
         feature = feature_identity(
             response, "Missing native alignment feature identity."
@@ -238,9 +235,7 @@ def validate_transition(
             or tool is not None
             or command.body != target
             or identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Draft must change only its exact receiver.")
         feature = feature_identity(response, "Missing Draft feature identity.")
@@ -269,9 +264,7 @@ def validate_transition(
             target is None
             or tool is not None
             or identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Sheet continuation must change only its exact receiver.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
@@ -283,9 +276,7 @@ def validate_transition(
             or target not in live
             or tool is not None
             or identities != (target,)
-            or observed.changed
-            or observed.created
-            or observed.removed
+            or not observed.changes_only()
             or set(observed.bodies) != live | completed
         ):
             raise _invalid("Perforation must preserve the exact body inventory.")
@@ -299,9 +290,7 @@ def validate_transition(
             or target not in live
             or tool is not None
             or identities != (target,)
-            or observed.changed != changed
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(*changed)
             or set(observed.bodies) != live | completed
         ):
             raise _invalid(
@@ -331,7 +320,7 @@ def validate_transition(
     if expected is not None and identities != (expected,):
         if native_owner is None:
             raise _invalid("Native body did not preserve requested name.")
-        if isinstance(command, (MirrorCommand, CopyBodyCommand)) or target is None:
+        if command.preserves_target_result or target is None:
             if len(identities) != 1:
                 raise _invalid("Expected one observed named body.")
             owner_check = identities[0]
@@ -352,7 +341,7 @@ def validate_transition(
     consumed = tuple(
         handle
         for handle in (
-            None if isinstance(command, (MirrorCommand, CopyBodyCommand)) else target,
+            None if command.preserves_target_result else target,
             tool,
         )
         if handle is not None
@@ -688,14 +677,12 @@ def _managed_transform_transition(
     if (
         target not in live
         or live & completed
-        or observed.created
-        or observed.removed
-        or (
-            observed.changed != (target,)
-            and not (
+        or not (
+            observed.changes_only(target)
+            or (
                 isinstance(command, ScaleCommand)
                 and command.identity
-                and not observed.changed
+                and observed.changes_only()
             )
         )
         or set(observed.bodies) != live | completed

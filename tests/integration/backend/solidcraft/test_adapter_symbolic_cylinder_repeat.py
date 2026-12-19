@@ -73,7 +73,7 @@ def test_symbolic_cylinder_repeat(axis, native_case, native_session, native_quer
             direction2=(0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            operation_ref=0,
+            operation_refs=(0,),
         )
     )
     model = ModelIR((root,))

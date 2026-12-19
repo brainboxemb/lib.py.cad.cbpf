@@ -52,15 +52,8 @@ class Feature:
     def _configuration_target(self) -> ShapeIR:
         """Return the exact completed history operation for internal authoring."""
         if self._intent is None or self._token is not None:
-            raise _invalid("Complete the feature context before configuring it.")
+            raise _invalid("Complete the feature context before using it.")
         return self._intent
-
-    def _reference(self, source: ShapeIR) -> str:
-        """Resolve this exact authored operation on the source's left history."""
-        if self._intent is not None and self._token is None:
-            if any(operation is self._intent for operation in source.pattern_history()):
-                return self._name
-        raise _invalid("Feature must be a completed operation in this body history.")
 
 
 _ACTIVE: ContextVar[Feature | None] = ContextVar("feature", default=None)

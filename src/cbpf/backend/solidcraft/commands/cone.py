@@ -1,13 +1,15 @@
 """Native SolidCraft cone command."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
-from cbpf.backend.solidcraft.commands.command import BodyCommand
+from cbpf.backend.solidcraft.commands.command import PrimitiveCommand
 
 
 @dataclass(frozen=True)
-class ConeCommand(BodyCommand):
+class ConeCommand(PrimitiveCommand):
     """Create or combine a native cone using millimeter coordinates."""
+
+    primitive_name = "cone"
 
     diameter: float | str
     height: float | str
@@ -17,28 +19,12 @@ class ConeCommand(BodyCommand):
     body_name: str | None
     operation: str = "new"
 
-    def bind(self, target: str | None, tool: str | None) -> BodyCommand:
-        """Bind the observed target while preserving this command's fields."""
-        if tool is not None:
-            raise ValueError("A single-body command cannot consume a tool.")
-        return replace(self, body_name=target) if target is not None else self
-
-    def to_dict(self) -> dict[str, object]:
-        """Return the native command with an explicit target or new body name."""
-        if not self.body_name:
-            raise ValueError("Native cone target has not been bound.")
-        params: dict[str, object] = {
+    def geometry_parameters(self) -> dict[str, object]:
+        """Return the authored cone geometry fields."""
+        return {
             "diameter": self.diameter,
             "height": self.height,
             "top_diameter": self.top_diameter,
             "base": list(self.base),
             "axis": self.axis if isinstance(self.axis, str) else list(self.axis),
-            "operation": self.operation,
         }
-        if self.operation == "new":
-            params["body_name"] = self.body_name
-        elif self.operation in {"join", "cut", "intersect"}:
-            params["targets"] = [self.body_name]
-        else:
-            raise ValueError(f"Unsupported cone operation: {self.operation}")
-        return {"command": "solid.cone", "params": params}

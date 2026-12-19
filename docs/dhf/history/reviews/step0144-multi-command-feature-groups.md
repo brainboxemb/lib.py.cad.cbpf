@@ -2,7 +2,7 @@
 
 Accepted 2026-12-12. Issue #947, PR #953, [Change 0410](../../changes/0410-multi-command-feature-groups.md).
 
-## Accepted scope
+## Functional result and compatibility
 
 Explicit feature groups retain the complete ordered command span of a
 supported unnamed cylinder/cone cutter union. All four existing pattern
@@ -16,7 +16,7 @@ The existing exact span resolver and observed feature binding are
 reused; no second registry or new test framework. Twelve plan cases,
 four controlled response cases and seven measured geometry cases added.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -55,3 +55,22 @@ started after the exact snapshot check. The named-cut rim extension is
 a bounded step before actual catalog acceptance (proposed S146).
 No MAIN promotion or catalog change. Exact productive elapsed and idle
 time are not independently measured.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S143](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0143/manifest.json) | [S144](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0144/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 255.0 | 285.2 |
+| CAD phase (s) | 182.0 | 200.6 |
+| CAD cases | 639 | 646 |
+| CAD workers | 4 | 4 |
+| CLI launches | 925 | 925 |
+| Tooling (s) | 31.6 | 40.1 |
+| Unit (s) | 8.6 | 10.9 |
+| Source integration (s) | 3.6 | 4.2 |
+
+Qualification was 30.2 s longer; CAD was 18.6 s longer. The CAD inventory changes by 7 cases and 0 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (18.7 s) and `test_hub75_exact_seam_loft_and_saved_edits` (9.9 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 639 common cases: 594.2 → 675.9 summed case-seconds; 7 added identities (11.9 s), 0 removed (0.0 s). Median matched-case time ratio 1.17 across 635 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_feature_spans` (7 cases, 11.9 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0143/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0144/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.

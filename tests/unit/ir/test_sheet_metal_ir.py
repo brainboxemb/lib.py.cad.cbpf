@@ -257,3 +257,30 @@ def test_sheet_path_flange_identity_does_not_imply_pattern_eligibility():
     (matched,) = operation_matches(flange, flange)
     assert matched is flange
     assert not is_pattern_source(flange)
+
+
+@pytest.mark.verifies("VER-SHAPE-SHEET-ROLES", id="TEST-SHAPE-SHEET-ROLES")
+def test_sheet_origin_uses_common_operation_collection():
+    """Given: A sheet blank, fold, flange, hem and perforation.
+    When: Resolve the original profile and inspect the operation roles.
+    Then: Preserve the exact blank, rule, selection and receiver identities.
+    """
+    profile = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
+    rule = SheetRuleIR("Rule", 2, 2)
+    blank = ShapeIR(SheetBaseIR(profile, rule))
+    folded = ShapeIR(SheetFoldIR(blank, ((20, -20), (20, 20)), 90))
+    edges = Edges.from_anchor(Anchor.TOP + Anchor.RIGHT)
+    flange = ShapeIR(SheetEdgeFlangeIR(folded, edges, 20))
+    hem = ShapeIR(SheetHemIR(flange, edges, 12))
+    result = ShapeIR(SheetPerforateIR(hem, 5, 10))
+    snapshots = (blank, folded, flange, hem, result)
+    assert tuple(map(id, result.operations.source_path("profile"))) == tuple(
+        map(id, reversed(snapshots))
+    )
+    assert tuple(map(id, result.operations.ordered())) == tuple(
+        id(node.producer) for node in snapshots
+    )
+    assert blank.producer.operands().by_role("profile")[0] is profile
+    assert blank.producer.operands().by_role("rule")[0] is rule
+    assert flange.producer.operands().by_role("receiver")[0] is folded
+    assert flange.producer.operands().by_role("selection")[0] is edges

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from contextvars import ContextVar, Token
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from types import TracebackType
 from typing import TYPE_CHECKING
 
@@ -12,11 +12,15 @@ from cbpf.frontend.axis_line import AxisLine
 from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.coordinates import Point, point2d
-from cbpf.frontend.extrusion import ExtentSide, extrusion_distance, reference_plane
+from cbpf.frontend.operations.creation import create_solid
+from cbpf.frontend.operations.extrusion import (
+    ExtentSide,
+    create_extrusion,
+    extrusion_distance,
+)
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.pattern_inputs import rectangular_inputs
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives2d.profile import numeric_point
@@ -26,8 +30,8 @@ from cbpf.ir.profile_selection import (
     ProfileSelectionIR,
 )
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
-from cbpf.ir.scalar import ScalarIR, add_scalar
-from cbpf.ir.shape import Face, Reference, ShapeIR
+from cbpf.ir.scalar import ScalarIR
+from cbpf.ir.shape import Face, Reference
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
 from cbpf.ir.sketch import SketchEntityIR, SketchIR
 from cbpf.ir.sketch_pattern import (
@@ -211,9 +215,7 @@ class Sketch:
             dimension_value(bend_radius),
             dimension_value(k_factor),
         )
-        result = Shape(ShapeIR(SheetBaseIR(blank, rule)))
-        register(result, self)
-        return result
+        return create_solid(SheetBaseIR(blank, rule), self)
 
     def extrude(
         self,
@@ -270,28 +272,19 @@ class Sketch:
                     "Expected a list of profile points or grid selection."
                 )
             selection = PointProfileSelectionIR(tuple(profiles))
-        result = Shape(
-            ShapeIR(
-                ExtrudeIR(
-                    self.to_ir(),
-                    extent,
-                    dir,
-                    through_all,
-                    selection,
-                    dimension_value(taper_deg),
-                    start_offset=dimension_value(start_offset),
-                    from_object=(
-                        reference_plane(from_object)
-                        if from_object is not None
-                        else None
-                    ),
-                    to_next=to_next,
-                ),
-                name=name,
-            )
+        return create_extrusion(
+            self.to_ir(),
+            self,
+            extent,
+            dir=dir,
+            name=name,
+            through_all=through_all,
+            selection=selection,
+            taper_deg=taper_deg,
+            start_offset=start_offset,
+            from_object=from_object,
+            to_next=to_next,
         )
-        register(result, self)
-        return result
 
     def revolve(
         self,
@@ -329,14 +322,9 @@ class Sketch:
             raise ForgeError(
                 "INVALID_REVOLVE", "Expected Axis or AxisLine.", "model_definition"
             )
-        result = Shape(
-            ShapeIR(
-                RevolveIR(source, line, dimension_value(angle), sym),
-                name=name,
-            )
+        return create_solid(
+            RevolveIR(source, line, dimension_value(angle), sym), self, name=name
         )
-        register(result, self)
-        return result
 
     def linear_pattern(
         self,
@@ -544,12 +532,9 @@ class Sketch:
                 "Expected numeric XY offsets.",
                 "model_definition",
             )
-        entity = self._entities[index]
-        px, py = entity.position
-        self._entities[index] = replace(
-            entity, position=(add_scalar(px, x), add_scalar(py, y))
-        )
-        return self._entities[index]
+        entity = self._entities[index].translated(x, y)
+        self._entities[index] = entity
+        return entity
 
 
 class SketchChain:
@@ -634,15 +619,12 @@ class OpenSketchChain:
             dimension_value(bend_radius),
             dimension_value(k_factor),
         )
-        result = Shape(
-            ShapeIR(
-                SheetContourFlangeIR(
-                    sketch, rule, dimension_value(distance), flip, reverse
-                )
-            )
+        return create_solid(
+            SheetContourFlangeIR(
+                sketch, rule, dimension_value(distance), flip, reverse
+            ),
+            self._owner,
         )
-        register(result, self._owner)
-        return result
 
 
 @dataclass(frozen=True, eq=False)

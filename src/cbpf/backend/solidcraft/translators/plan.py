@@ -1,8 +1,8 @@
 """Immutable native command plans and exact dependency metadata."""
 
-from collections.abc import Callable
-from dataclasses import dataclass
-from typing import Literal, Protocol
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass, field
+from typing import Protocol
 
 from cbpf.backend.core.execution import (
     ResultKey,
@@ -10,23 +10,12 @@ from cbpf.backend.core.execution import (
     result_producer,
     valid_result_key,
 )
-from cbpf.backend.solidcraft.commands import (
-    BoxCommand,
-    CombineCommand,
-    Command,
-    CylinderCommand,
-    SphereCommand,
-)
-from cbpf.backend.solidcraft.commands.cone import ConeCommand
+from cbpf.backend.solidcraft.commands.command import Command, ResultRole, TargetDemand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
-from cbpf.backend.solidcraft.commands.mirror import RemoveCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
-from cbpf.backend.solidcraft.commands.split import SplitCommand
-from cbpf.backend.solidcraft.commands.torus import TorusCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
-from cbpf.backend.solidcraft.translators.loft import LoftPlan
-from cbpf.backend.solidcraft.translators.revolve import RevolvePlan
+from cbpf.backend.solidcraft.translators.section_feature import SectionFeaturePlan
 from cbpf.backend.solidcraft.translators.sheet_metal import SheetPlan
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.shape import Face, ScalarXYZ, ShapeIR, ShellIR
@@ -80,8 +69,7 @@ class PlannedCommand:
     material: MaterialIR | None = None
     appearance: str | None = None
     presentation_owner: int | None = None
-    revolution: RevolvePlan | None = None
-    loft: LoftPlan | None = None
+    section_feature: SectionFeaturePlan | None = None
     shell: ShellIR | None = None
     edge_owner: ShapeIR | None = None
     join_edges: tuple[JoinEdgePlan | None, ...] = ()
@@ -91,6 +79,7 @@ class PlannedCommand:
     sheet_continuation_sketch: SketchIR | None = None
     projection_sources: tuple[int, ...] = ()
     fixed_targets: tuple[ResultKey, ...] = ()
+    authored_result: ShapeIR | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         """Keep fixed participation distinct from a single material input."""
@@ -119,55 +108,20 @@ class PlannedCommand:
         return None if self.tool is None else result_producer(self.tool)
 
     @property
-    def target_demand(self) -> Literal["single", "complete_set", "fixed"]:
+    def target_demand(self) -> TargetDemand:
         """Distinguish scalar, complete-set and fixed material operands."""
         if self.fixed_targets:
             return "fixed"
-        if isinstance(self.command, PatternCommand) and self.command.complete_set:
-            return "complete_set"
-        return "single"
+        return self.command.target_demand
 
     @property
-    def result_role(
-        self,
-    ) -> Literal[
-        "single",
-        "terminal_text",
-        "terminal_pattern",
-        "terminal_joint",
-        "terminal_split",
-        "variable",
-        "none",
-    ]:
+    def result_role(self) -> ResultRole:
         """Describe the planned material result, not an observed body count."""
         if self.fixed_targets:
             return "terminal_joint"
         if self.extrusion is not None and self.extrusion.independent_text:
             return "terminal_text"
-        command = self.command
-        if isinstance(command, SplitCommand):
-            return "terminal_split"
-        if isinstance(command, PatternCommand) and (
-            command.complete_set or not command.feature_sources
-        ):
-            return "terminal_pattern"
-        if isinstance(command, RemoveCommand):
-            return "none"
-        if isinstance(command, CombineCommand) or (
-            isinstance(
-                command,
-                (
-                    BoxCommand,
-                    CylinderCommand,
-                    ConeCommand,
-                    SphereCommand,
-                    TorusCommand,
-                ),
-            )
-            and command.operation != "new"
-        ):
-            return "variable"
-        return "single"
+        return self.command.result_role
 
     def bind_material(
         self,
@@ -263,7 +217,7 @@ class PlanContext(Protocol):
         """Whether the exact operand must remain independently realizable."""
         ...
 
-    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
+    def is_pattern_source(self, node: ShapeIR) -> bool:
         """Whether an authored applied operation demands an exact native span."""
         ...
 
@@ -289,30 +243,39 @@ class PlanContext(Protocol):
         ...
 
 
+def authored_source_path(
+    context: PlanContext, source: int, origin: ShapeIR
+) -> tuple[int, ...]:
+    """Map one resolved authored origin to its exact planned receiver path."""
+    path: list[int] = []
+    for index, step in _receiver_history(context, source):
+        path.append(index)
+        if step.authored_result is origin:
+            return tuple(path)
+    raise ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Missing exact authored source in planned receiver history.",
+        "backend_translation",
+    )
+
+
 def resolve_feature_spans(
     context: PlanContext,
     receiver: int,
     sources: tuple[ShapeIR, ...],
-    *,
-    named: bool = False,
 ) -> tuple[tuple[tuple[int, ...], ...], tuple[int, ...]]:
     """Resolve exact applied spans on a single planned receiver history."""
     spans = tuple(context.feature_indices(node) for node in sources)
     indices = tuple(sorted(index for span in spans for index in span))
-    ancestors: set[int] = set()
-    ancestor: int | None = receiver
-    while ancestor is not None:
-        ancestors.add(ancestor)
-        target = context.step(ancestor).target
-        ancestor = target if isinstance(target, int) else None
+    history = tuple(_receiver_history(context, receiver))
+    ancestors = {index for index, _ in history}
     if (
-        any(not span for span in spans)
+        isinstance(history[-1][1].target, int)
+        or any(not span for span in spans)
         or len(set(indices)) != len(indices)
         or not set(indices) <= ancestors
     ):
-        if named:
-            raise planning_error("Missing named feature in source history.")
-        raise planning_error("Missing exact applied operation in native history.")
+        raise planning_error("Missing exact applied operation in planned history.")
     return spans, indices
 
 
@@ -333,3 +296,17 @@ def has_applied_feature_targets(
 def planning_error(message: str) -> ForgeError:
     """Preserve the existing owner/copy planning diagnostic."""
     return ForgeError("INVALID_BODY_COPY", message, "backend_translation")
+
+
+def _receiver_history(
+    context: PlanContext, source: int
+) -> Iterator[tuple[int, PlannedCommand]]:
+    """Visit scalar receiver steps in reverse order without flattening roles."""
+    seen: set[int] = set()
+    while source not in seen:
+        seen.add(source)
+        step = context.step(source)
+        yield source, step
+        if not isinstance(step.target, int):
+            return
+        source = step.target

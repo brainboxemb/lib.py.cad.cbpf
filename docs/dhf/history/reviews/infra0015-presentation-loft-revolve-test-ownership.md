@@ -2,11 +2,17 @@
 
 Accepted on DEV on 2026-12-09. Issue [#733](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/733), [PR #735](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/735), Change 0341, parent #374 (T04/T09). No modeling milestone advancement.
 
-## Delivered
+## Result and engineering significance
+
+The eleven relocated CAD cases retain their geometry, persistence and verification obligations. All 544 cases have identical four-worker partitions; the common-case median duration rose 35.0%. This is historical evidence of broad runner variation well before S185, rather than a local test-ownership regression.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 Three whole public Forge integration modules moved from tests/native_legacy to tests/integration/forge: test_presentation_native.py, test_loft_native.py and test_revolve_native.py. Nine existing functions and eleven collected primary cases, all nine exclusive TEST/VER relationships, and all 39 original assertion statements retained. Shared workspace, query and example fixtures replace cross-test imports and file-depth paths. Explicit independent Forge sessions, saved model edits, trace writing and named evidence workspaces are unchanged. Only the three legacy inventory entries are removed; the primary, Extended and retired lists remain intact. Nine VER owner labels now identify integration.forge; criteria, identifiers and relationships unchanged. The S132 direct path selection change is inherited unchanged, with the old model group registry absent.
 
-## Qualification
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

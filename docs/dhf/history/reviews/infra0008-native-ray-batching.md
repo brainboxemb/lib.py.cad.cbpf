@@ -2,11 +2,17 @@
 
 Accepted on DEV on 2026-12-08. Issue [#709](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/709), [PR #713](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/713), Change 0331. No modeling step advancement.
 
-## Delivered
+## Result and engineering significance
+
+This is a demonstrated workload correction: 80 to 10 flange pick requests with all 160 rays and ten verified states retained. The complete candidate was slower than the baseline, so the evidence supports fewer commands, not a measured wall-clock speedup. Compare the 35.2 s adoption validation separately.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 In the existing Bolted Flange library regression, collect all opposing clear-axis rays for each unchanged model state and submit them in one native view.pick request. Retain exact frame, no warnings, hit cardinality and a null result for each ray. All ten physical states, eight individual cumulative edits, 160 independent ray vectors, geometric expectations, command assertions, model saves, previews and original test identities remain. The only other changed file is the change record. No new framework, runtime change, primary/Extended scope reduction, or product/cross-repository edit.
 
-## Qualification
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

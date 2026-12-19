@@ -280,3 +280,31 @@ def test_import_paths_refuse_core_module_shadowing(tmp_path):
     with pytest.raises(ForgeError, match="Reserved Python module name"):
         forge.load_model("from cbpf import Box\nmodel = Box(1, 2, 3)")
     assert sys.modules["cbpf"] is original
+
+
+def test_model_authoring_csg_root_does_not_require_model_variable():
+    """Given: A CSG script with no explicit model variable.
+    When: Load the source through Forge.
+    Then: Discover one final named body and its three authored parameters.
+    """
+    model = Forge().load_model(
+        """
+from cbpf import Axis, Box, Cylinder, Sphere
+
+size_mm = 50
+sphere_radius_mm = size_mm / 1.5
+bore_radius_mm = size_mm / 3
+
+body = Sphere(r=sphere_radius_mm, name="CsgCube") & Box(
+    size_mm, size_mm, size_mm
+)
+hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X)
+hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y)
+hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
+body = body - (hole_x + hole_y + hole_z)
+"""
+    )
+    (root,) = model.objects
+    assert root.name == "CsgCube"
+    assert root.geometry.operation == "cut"
+    assert [parameter.name for parameter in model.parameters] == ["size_mm"]

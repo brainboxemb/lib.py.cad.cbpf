@@ -2,7 +2,7 @@
 
 Date: 2026-12-13 UTC. Change 0424, PR #1006, issue #999.
 
-## Accepted scope
+## Functional result and compatibility
 
 Extend the existing `Shape.draft(..., faces=...)` argument with exact
 straight authored contour segment references. The existing cardinal
@@ -16,7 +16,7 @@ validation. No geometric classifier, new public selector class,
 catalog migration, SCPF or runtime change. Pinned SCPF
 bd9f4a4749c72be115eec78637ebf75667770cb1 has no selected-face Draft.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -38,7 +38,24 @@ unrelated body, exact selected faces, angle/length/plane edits and
 reopen. Mixed distinct cardinal/named sides succeed and duplicate
 actual faces fail. The documented public example executes.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S155](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0155/manifest.json) | [S156](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0156/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 301.7 | 335.1 |
+| CAD phase (s) | 219.5 | 252.4 |
+| CAD cases | 698 | 703 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1013 | 1015 |
+| Tooling (s) | 39.7 | 39.8 |
+| Unit (s) | 11.0 | 11.1 |
+| Source integration (s) | 4.1 | 4.2 |
+
+Qualification was 33.4 s longer; CAD was 32.9 s longer. The CAD inventory changes by 5 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.1 s) and `test_native_composed_seat_on_orthogonal_arms` (16.3 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 698 common cases: 795.1 → 740.9 summed case-seconds; 5 added identities (3.0 s), 0 removed (0.0 s). Median matched-case time ratio 0.99 across 698 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_draft` (4 cases, 2.4 s); `test_public_draft` (1 cases, 0.6 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0155/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0156/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 Focused source check 49084924033 took 34.8 s; focused Draft/public
 49085051379 passed 11 cases in 41.1 s. Initial import ordering,

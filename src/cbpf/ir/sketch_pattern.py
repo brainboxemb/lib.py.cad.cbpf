@@ -1,9 +1,17 @@
 """Neutral sketch copy operations, with owner-local source references."""
 
+from __future__ import annotations
+
 import math
+from abc import abstractmethod
 from dataclasses import dataclass, field
 
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.operations.history import (
+    AuthoredOperationIR,
+    OperandCollection,
+    OperandReference,
+)
 from cbpf.ir.pattern_quantities import (
     grid_origin_index,
     linear_row,
@@ -12,6 +20,8 @@ from cbpf.ir.pattern_quantities import (
     pattern_scalar,
     validate_grid_indices,
 )
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.primitives2d.profile import ProfileIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
 
@@ -32,13 +42,50 @@ class PatternSourceIR:
         ):
             raise _invalid("Expected a nonnegative local source index.")
 
+    def resolve(
+        self,
+        entities: tuple[ProfileIR, ...],
+        operations: tuple[SketchOperationIR, ...],
+        *,
+        before: int,
+    ) -> ProfileIR | SketchOperationIR:
+        """Resolve the exact entity or an earlier operation in this owner."""
+        limit = before if self.pattern else len(entities)
+        if self.index >= limit:
+            raise _invalid("Pattern source must precede operation.")
+        return operations[self.index] if self.pattern else entities[self.index]
+
     def to_dict(self) -> dict[str, object]:
         """Serialize the semantic reference, never native curve IDs."""
         return {"kind": "pattern" if self.pattern else "entity", "index": self.index}
 
 
+class SketchOperationIR(AuthoredOperationIR):
+    """Common contract for authored sketch-local copy operations."""
+
+    source: PatternSourceIR
+
+    def operands(self) -> OperandCollection:
+        """Expose the local source address retained by the authored operation."""
+        return OperandCollection((OperandReference("source", self.source),))
+
+    def allows_copy_as_source(self) -> bool:
+        """Retain the existing eligibility for a subsequent copy operation."""
+        return True
+
+    def validate_source(self, source: ProfileIR | SketchOperationIR) -> None:
+        """Validate the source resolved by the owning sketch."""
+        if isinstance(source, SketchOperationIR) and not source.allows_copy_as_source():
+            raise _invalid("Copying a suppressed grid is not yet supported.")
+
+    @abstractmethod
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the authored operation and its local source."""
+        ...
+
+
 @dataclass(frozen=True)
-class RectangularPatternIR:
+class RectangularPatternIR(SketchOperationIR):
     """Associative grid, including its original source."""
 
     source: PatternSourceIR
@@ -60,6 +107,18 @@ class RectangularPatternIR:
     extent2: float | ScalarIR | None = None
     spacing_list2: tuple[float | ScalarIR, ...] | None = None
     copy_at_end2: bool = False
+
+    def allows_copy_as_source(self) -> bool:
+        """A grid with omitted positions is not an eligible copy source."""
+        return not self.suppress
+
+    def validate_source(self, source: ProfileIR | SketchOperationIR) -> None:
+        """Keep the existing circle-only seed rule for omitted positions."""
+        if self.suppress and (
+            self.source.pattern or not isinstance(source, Circle2DIR)
+        ):
+            raise _invalid("Suppression currently requires one circle seed.")
+        super().validate_source(source)
 
     @property
     def initial_row(self) -> tuple[tuple[float, ...], float | None]:
@@ -200,7 +259,7 @@ class RectangularPatternIR:
 
 
 @dataclass(frozen=True)
-class CircularPatternIR:
+class CircularPatternIR(SketchOperationIR):
     """Associative angular copies around a fixed sketch-local center."""
 
     source: PatternSourceIR
@@ -239,7 +298,7 @@ class CircularPatternIR:
 
 
 @dataclass(frozen=True)
-class SketchMirrorIR:
+class SketchMirrorIR(SketchOperationIR):
     """Constrained copies across one sketch-local principal axis."""
 
     source: PatternSourceIR
@@ -257,9 +316,6 @@ class SketchMirrorIR:
             "source": self.source.to_dict(),
             "axis": self.axis,
         }
-
-
-SketchOperationIR = RectangularPatternIR | CircularPatternIR | SketchMirrorIR
 
 
 def _finite(value: object) -> bool:

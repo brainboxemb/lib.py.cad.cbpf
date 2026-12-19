@@ -62,6 +62,25 @@ and the accepted S180 source. Neither snapshot nor evidence is changed.
 
 ## Efficiency and follow-up
 
+### Historical performance comparison (19 December 2026)
+
+This retrospective uses the published permanent [S179 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0179/manifest.json) and [S180 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0180/manifest.json), with the corresponding backend JUnit inventories. It does not replace the original acceptance.
+
+| Measurement | S179 | S180 |
+| --- | ---: | ---: |
+| Full qualification (s) | 379.1 | 427.0 |
+| CAD phase (s) | 301.7 | 342.6 |
+| CAD cases | 910 | 910 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 34.8 | 38.5 |
+| Unit (s) | 12.0 | 13.2 |
+| Source integration (s) | 3.7 | 4.1 |
+
+The permanent qualification changed by 47.9 s, of which the CAD phase changed by 40.9 s. The measured CAD inventory changed by 0 cases and the launch count by 0. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
+
+**CAD workload by exact JUnit identity.** 910 common cases: 1033.3 → 1171.6 summed case-seconds; 0 added identities (0.0 s), 0 removed (0.0 s). Median matched-case time ratio 1.14 across 899 cases lasting at least 0.1 s in both reports. These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0179/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0180/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 S180 started from merged S179 while its permanent qualification ran,
 and Ready was requested only after the S179 archive was verified.
 The initial source run 49741723199 stopped at formatting; the correction

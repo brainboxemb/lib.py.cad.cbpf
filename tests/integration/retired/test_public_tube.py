@@ -46,7 +46,7 @@ def test_documented_tube_family(
         assert commands.count("solid.shell") == 1
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    write_model_evidence(output, model, result, body, backend)
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.parametrize(

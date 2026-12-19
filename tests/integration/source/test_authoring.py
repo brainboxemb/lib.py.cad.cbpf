@@ -135,3 +135,17 @@ joint = cut(targets=(a, b), tool=tool)
     (root,) = fresh.objects
     assert isinstance(root, ShapeIR)
     assert root.to_dict()["geometry"]["length"] == 1
+
+
+def test_explicit_component_selection(tmp_path: Path):
+    """Given: A file with an unrelated body and an explicitly selected component.
+    When: Load the file through Forge.
+    Then: Return only the selected component definition.
+    """
+    model = tmp_path / "model.py"
+    model.write_text(
+        "from cbpf import Box, Component\nBox(1, 1, 1)\n"
+        'with Component("Part") as model:\n    Box(1, 2, 3)\n'
+    )
+    (part,) = Forge().load_file_model(model).objects
+    assert isinstance(part, ComponentIR)

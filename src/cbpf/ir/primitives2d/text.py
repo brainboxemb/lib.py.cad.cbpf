@@ -1,15 +1,16 @@
 """Native-independent editable sketch text intent."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives2d.profile import ProfileIR, validate_position
+from cbpf.ir.primitives2d.profile import SketchEntityIR, validate_position
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
-class Text2DIR(ProfileIR):
+class Text2DIR(SketchEntityIR):
     """Literal lettering with scalar capital height and baseline position."""
 
     text: str
@@ -40,6 +41,12 @@ class Text2DIR(ProfileIR):
             )
         object.__setattr__(self, "height", height)
         validate_position(self.position)
+
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
 
     def to_dict(self) -> dict[str, object]:
         """Retain semantic text without storing generated glyph outlines."""

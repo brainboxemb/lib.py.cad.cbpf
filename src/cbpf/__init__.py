@@ -51,9 +51,9 @@ from cbpf.frontend.components.component import (
     component,
 )
 from cbpf.frontend.components.properties import ComponentProperties
-from cbpf.frontend.extrusion import ToObject
 from cbpf.frontend.features.feature import Feature, feature
-from cbpf.frontend.loft import Loft
+from cbpf.frontend.operations.extrusion import ToObject
+from cbpf.frontend.operations.loft import Loft
 from cbpf.frontend.parameters import Parameter, cadmath, half, midpoint, num
 from cbpf.frontend.parameters.compensation import Compensation, grow, shrink
 from cbpf.frontend.presentation import Material

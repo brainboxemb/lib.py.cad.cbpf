@@ -23,6 +23,7 @@ from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
     SketchCoordinateDimensionIR,
     SketchDimensionIR,
+    SketchLengthDimensionIR,
 )
 from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
@@ -82,12 +83,17 @@ def observe_arc_order(
     return reverse
 
 
-def bind_dimensions(
+def bind_relationships(
     sketch: SketchIR,
     boundaries: list[list[str]],
     reversed_arcs: set[str] | None = None,
-) -> tuple[SketchFixPointsCommand, tuple[BoundDimensionCommand, ...]]:
-    """Bind the existing boundary order, never guessed engine identifiers."""
+    projected: tuple[str, ...] = (),
+) -> tuple[
+    SketchFixPointsCommand,
+    tuple[BoundDimensionCommand, ...],
+    tuple[SketchAlignmentCommand | SketchPairConstraintCommand, ...],
+]:
+    """Bind all authored relationships to one validated observed inventory."""
     relations = sketch.dimensions
     if relations is None:
         raise _invalid("Expected authored sketch dimensions.")
@@ -113,40 +119,24 @@ def bind_dimensions(
     )
     if len(set(anchors)) != len(anchors):
         raise _invalid("Duplicate observed point anchors.")
-    return (
-        SketchFixPointsCommand(anchors),
-        tuple(
-            _bind_dimension(sketch, dimension, boundaries, reversed_arcs)
-            for dimension in relations.dimensions
-        ),
+    dimensions = tuple(
+        _bind_dimension(sketch, dimension, boundaries, reversed_arcs)
+        for dimension in relations.dimensions
     )
-
-
-def bind_constraints(
-    sketch: SketchIR,
-    boundaries: list[list[str]],
-    reversed_arcs: set[str] | None = None,
-    projected: tuple[str, ...] = (),
-) -> tuple[SketchAlignmentCommand | SketchPairConstraintCommand, ...]:
-    """Bind geometric operands after the observed boundary inventory is validated."""
-    if sketch.dimensions is None:
-        raise _invalid("Expected authored sketch relationships.")
     if (
         len(projected) != len(sketch.projections)
         or not all(isinstance(curve, str) and curve for curve in projected)
         or len(set(projected)) != len(projected)
-        or set(projected).intersection(
-            curve for boundary in boundaries for curve in boundary
-        )
+        or seen.intersection(projected)
     ):
         raise _invalid("Invalid observed projected curve inventory.")
     commands: list[SketchAlignmentCommand | SketchPairConstraintCommand] = []
-    for constraint in sketch.dimensions.constraints:
+    for constraint in relations.constraints:
         refs = tuple(
             projected[ref.index]
             if isinstance(ref, ProjectedCurveReferenceIR)
-            else _bind(sketch, ref, boundaries, reversed_arcs or set())
-            for ref in constraint.operands
+            else _bind(sketch, ref, boundaries, reversed_arcs)
+            for ref in constraint.references
         )
         if len(set(refs)) != len(refs):
             raise _invalid("Repeated observed constraint operand.")
@@ -169,24 +159,19 @@ def bind_constraints(
             commands.append(
                 SketchPairConstraintCommand(constraint.kind, refs[0], refs[1])
             )
-    return tuple(commands)
+    return SketchFixPointsCommand(anchors), dimensions, tuple(commands)
 
 
 def verify_constraint(result: dict[str, Any]) -> str:
     """Require a newly added explicit geometric constraint and a valid solve."""
     identity = result.get("constraint")
-    solve = result.get("sketch")
     if (
         not isinstance(identity, str)
         or not identity
-        or result.get("redundant", False) is not False
         or result.get("existing", False) is not False
         or "point" in result
         or "constraints" in result
-        or not isinstance(solve, dict)
-        or solve.get("solved") is not True
-        or type(solve.get("dof")) is not int
-        or solve["dof"] < 0
+        or not _valid_relationship_solve(result)
     ):
         raise _invalid("Invalid new geometric constraint or solve evidence.")
     return identity
@@ -198,7 +183,12 @@ def verify_dimension(
     result: dict[str, Any],
 ) -> str:
     """Require a solved driving value, unit, kind and preserved expression."""
-    unit = "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm"
+    if not isinstance(
+        dimension,
+        (SketchLengthDimensionIR, SketchAngleDimensionIR, SketchCoordinateDimensionIR),
+    ):
+        raise _invalid("Unsupported driving dimension binding.")
+    unit = dimension.unit()
     kind = {
         "length": "LinearDimension",
         "radius": "RadialDimension",
@@ -210,24 +200,19 @@ def verify_dimension(
     name = result.get("param")
     expression = result.get("expression")
     measured = result.get("measured")
-    solve = result.get("sketch")
     if (
         not isinstance(name, str)
         or not name
         or not isinstance(expression, str)
         or not expression.strip()
         or result.get("driven", False) is not False
-        or result.get("redundant", False) is not False
         or result.get("type") != kind
         or result.get("unit") != unit
         or not isinstance(measured, (int, float))
         or isinstance(measured, bool)
         or not math.isfinite(measured)
         or not math.isclose(measured, scalar_value(dimension.value), abs_tol=1e-6)
-        or not isinstance(solve, dict)
-        or solve.get("solved") is not True
-        or type(solve.get("dof")) is not int
-        or solve["dof"] < 0
+        or not _valid_relationship_solve(result)
     ):
         raise _invalid("Invalid driving dimension or solve evidence.")
     if isinstance(command.value, str) and (
@@ -298,6 +283,18 @@ def verify_coordinate_positions(
             raise _invalid("Solved point coordinate differs from authored value.")
 
 
+def _valid_relationship_solve(result: dict[str, Any]) -> bool:
+    """Check the shared nonredundant relationship and solver evidence."""
+    solve = result.get("sketch")
+    return (
+        result.get("redundant", False) is False
+        and isinstance(solve, dict)
+        and solve.get("solved") is True
+        and type(solve.get("dof")) is int
+        and solve["dof"] >= 0
+    )
+
+
 def _bind_dimension(
     sketch: SketchIR,
     dimension: SketchDimensionIR,
@@ -309,13 +306,10 @@ def _bind_dimension(
         return SketchPointCoordinateCommand(
             target, dimension.axis, native_scalar(dimension.value, "mm")
         )
+    if not isinstance(dimension, (SketchLengthDimensionIR, SketchAngleDimensionIR)):
+        raise _invalid("Unsupported driving dimension binding.")
     return SketchDimensionCommand(
-        target,
-        dimension.kind,
-        native_scalar(
-            dimension.value,
-            "deg" if isinstance(dimension, SketchAngleDimensionIR) else "mm",
-        ),
+        target, dimension.kind, native_scalar(dimension.value, dimension.unit())
     )
 
 

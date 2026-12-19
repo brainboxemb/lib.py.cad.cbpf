@@ -48,7 +48,7 @@ def test_adapter_parameter_edit_save_reopen(
         if kind == "symbolic":
             assert rows["length_mm"]["uses"] == ["target_length_mm"]
         backend.save(design)
-        write_model_evidence(output, model, executed, body, backend)
+        write_model_evidence(output, model, executed, (body,), backend)
     with native_session(
         output, command, "reopen-session.json", role="verify"
     ) as backend:

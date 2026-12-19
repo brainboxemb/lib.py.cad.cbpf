@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarValue, coordinate
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
+from cbpf.ir.operations.history import OperandReference, OperationIR, SourceContinuity
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
@@ -62,8 +63,15 @@ class SheetRuleIR:
 
 
 @dataclass(frozen=True)
-class SheetBaseIR:
+class SheetBaseIR(OperationIR):
     """One closed sketch blank and its native sheet rule intent."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored profile and rule without duplicating them."""
+        return (
+            OperandReference("profile", self.blank),
+            OperandReference("rule", self.rule),
+        )
 
     blank: SketchIR
     rule: SheetRuleIR
@@ -94,8 +102,15 @@ class SheetBaseIR:
 
 
 @dataclass(frozen=True)
-class SheetContourFlangeIR:
+class SheetContourFlangeIR(OperationIR):
     """Native sheet swept along a connected open sketch chain."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored guide and rule without duplicating them."""
+        return (
+            OperandReference("guide", self.contour),
+            OperandReference("rule", self.rule),
+        )
 
     contour: SketchIR
     rule: SheetRuleIR
@@ -130,6 +145,12 @@ class SheetContourFlangeIR:
 @dataclass(frozen=True)
 class SheetFoldIR(SourceOperationIR):
     """Fold one existing sheet along an exact sketch line or fixed point pair."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact authored guide."""
+        return (OperandReference("guide", self.line),)
+
+    _source_continuity = SourceContinuity.RETAIN
 
     source: ShapeIR
     line: SketchIR | FoldPoints
@@ -186,6 +207,12 @@ class SheetFoldIR(SourceOperationIR):
 class SheetEdgeFlangeIR(SourceOperationIR):
     """Add native flanges on authored edge picks of an existing sheet."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact authored selection."""
+        return (OperandReference("selection", self.edges),)
+
+    _source_continuity = SourceContinuity.RETAIN
+
     source: ShapeIR
     edges: tuple[XYZ, ...] | Edges
     height: ScalarValue
@@ -238,6 +265,12 @@ class SheetEdgeFlangeIR(SourceOperationIR):
 class SheetHemIR(SourceOperationIR):
     """Fold existing sheet edges back through 180 degrees."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact authored selection."""
+        return (OperandReference("selection", self.edges),)
+
+    _source_continuity = SourceContinuity.RETAIN
+
     source: ShapeIR
     edges: tuple[XYZ, ...] | Edges
     length: ScalarValue
@@ -275,6 +308,12 @@ class SheetHemIR(SourceOperationIR):
 @dataclass(frozen=True)
 class SheetPathFlangeIR(SourceOperationIR):
     """A native flange along one completed line-only sketch chain."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact authored guide."""
+        return (OperandReference("guide", self.path),)
+
+    _source_continuity = SourceContinuity.RETAIN
 
     source: ShapeIR
     edge: XYZ
@@ -314,6 +353,8 @@ class SheetPathFlangeIR(SourceOperationIR):
 @dataclass(frozen=True)
 class SheetPerforateIR(SourceOperationIR):
     """Native manufacturing perforation intent, not physical Boolean holes."""
+
+    _source_continuity = SourceContinuity.RETAIN
 
     source: ShapeIR
     diameter: ScalarValue
@@ -367,7 +408,7 @@ def valid_sheet_history(root: ShapeIR) -> bool:
             if (
                 geometry.kind != "rectangular"
                 or not geometry.has_feature_source
-                or geometry.operation_refs is not None
+                or len(geometry.operation_refs or ()) != 1
                 or geometry.suppress
                 or geometry.feature_source() is not geometry.source
                 or not isinstance(geometry.source.geometry, BooleanIR)

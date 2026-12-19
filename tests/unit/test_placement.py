@@ -87,55 +87,6 @@ def test_outside_scope_and_forward_target():
         ModelIR((action, part.to_ir()))
 
 
-@pytest.mark.parametrize("target", ["part", "copy"])
-@pytest.mark.parametrize("axis", ["X", "Y", "Z"])
-def test_equivalent_placement_rotation_forms(tmp_path: Path, target, axis):
-    path = tmp_path / "model.py"
-    prefix = (
-        "from cbpf import Axis, Box, Component\n"
-        "with Component('Part') as part:\n    Box(1, 2, 3)\n"
-        "copy = part.copy()\n"
-    )
-    intents = []
-    for call in (
-        f"{target}.rotate(Axis.{axis}, 45)",
-        f"{target}.rotate(axis=Axis.{axis}, angle=45)",
-        f"{target}.rotate({axis.lower()}=45)",
-    ):
-        path.write_text(prefix + f"assert {call} is {target}\n")
-        intents.append(Forge().load_file_model(path).to_dict())
-    assert intents[0] == intents[1] == intents[2]
-    action = intents[0]["objects"][-1]
-    assert action["operation"] == "rotate"
-    assert action["xyz"] == [45 if key == axis else 0 for key in "XYZ"]
-
-
-@pytest.mark.parametrize("target", ["part", "copy"])
-@pytest.mark.parametrize(
-    "arguments",
-    [
-        "Axis.Z",
-        "angle=45",
-        "Axis.Z, 45, x=0",
-        "axis=Axis.Z, angle=45, z=0",
-        "45, 0",
-        "'Z', 45",
-        "Axis.Z, True",
-        "z=float('nan')",
-    ],
-)
-def test_invalid_placement_rotation_forms(tmp_path: Path, target, arguments):
-    path = tmp_path / "model.py"
-    path.write_text(
-        "from cbpf import Axis, Box, Component\n"
-        "with Component('Part') as part:\n    Box(1, 2, 3)\n"
-        "copy = part.copy()\n"
-        f"{target}.rotate({arguments})\n"
-    )
-    with pytest.raises(ForgeError):
-        Forge().load_file_model(path)
-
-
 @pytest.mark.verifies("VER-OCCURRENCE-EDITABLE-IR", id="TEST-OCCURRENCE-EDITABLE-IR")
 def test_symbolic_occurrence_position_intent():
     """Given: A length parameter and a first absolute occurrence placement.

@@ -8,9 +8,10 @@ from cbpf.backend.solidcraft.edges import (
     select_operation_edges,
     select_provenance_edges,
 )
-from cbpf.backend.solidcraft.named_edges import NamedPick, ObservedPick, profile_faces
+from cbpf.backend.solidcraft.named_edges import ObservedPick, ProfilePick, profile_faces
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.history import is_material_application
 
 
 def test_operation_labels_and_plan_bind_exact_receiver():
@@ -21,13 +22,15 @@ def test_operation_labels_and_plan_bind_exact_receiver():
     assert ir.name == "Plate"
     assert ir.operation_name == "cap"
     assert ir.feature_name is None
-    assert ir.cut_history() == ()
+    assert not any(is_material_application(node) for node in ir.operations.snapshots())
     assert ir.to_dict()["operation_name"] == "cap"
     assert ir.geometry.source.operation_name == "outer"
     plan = ShapeTranslator().translate(ModelIR((ir,)))
     assert plan[-1].operation_sources == (1, 1)
     assert plan[1].command.name == "outer"
     assert plan[1].named_feature is None
+    assert ir.named_operations()[1][1] is body.to_ir()
+    assert plan[1].authored_result is body.to_ir()
 
 
 @pytest.mark.parametrize("name", ["", " ", " padded", 5])
@@ -100,8 +103,8 @@ def test_operation_filter_requires_each_face_and_exact_lineage():
 
 
 def test_profile_face_from_two_exact_cap_observations():
-    a = NamedPick("inner", "profile", "inner", "", -10, 10, -10)
-    b = NamedPick("inner", "profile", "inner", "", -10, 10, 10)
+    a = ProfilePick("inner", "profile", "inner", "", -10)
+    b = ProfilePick("inner", "profile", "inner", "", 10)
     origin = (0, 0, 0)
     observed = {
         a: ObservedPick("inner", origin, origin, adjacency=frozenset({"side", "cap1"})),
@@ -165,6 +168,7 @@ def test_named_hole_cap_binds_the_exact_prior_cut():
     assert plan[-1].operation_sources == (1,)
     assert plan[1].named_feature == "Bore"
     assert plan[2].named_feature is None
+    assert plate.to_ir().named_operations()[0][1] is plan[1].authored_result
 
 
 def test_suppressed_and_ambiguous_named_holes_are_rejected():

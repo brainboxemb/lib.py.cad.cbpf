@@ -58,3 +58,25 @@ def test_cli_import_path_patterns(tmp_path):
         "width": 40,
         "height": 3,
     }
+
+
+def test_common_body_identity_in_fresh_process() -> None:
+    """Given: The normal public modeling import in a new Python process.
+    When: Construct and combine two primitive bodies.
+    Then: The common body facade and the existing package export are identical.
+    """
+    script = """
+from cbpf import *
+from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.primitives3d import Shape as PrimitiveExport
+
+body = Box(20, 20, 10)
+tool = Cylinder(d=4, h=20)
+result = body - tool
+assert Shape is PrimitiveExport
+assert isinstance(body, Shape)
+assert type(result) is Shape
+assert result.to_ir().geometry.left is body.to_ir()
+assert result.to_ir().geometry.right is tool.to_ir()
+"""
+    subprocess.run([sys.executable, "-c", script], check=True)

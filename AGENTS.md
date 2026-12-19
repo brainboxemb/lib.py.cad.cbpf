@@ -50,6 +50,7 @@ live issues/PRs; resume only the assigned workstream.
   findings without an explicit maintainer roadmap decision. At Ready,
   reconcile the exact source diff and executable regression evidence
   with that finding; qualification alone does not close it.
+- Keep MitCAD at its experimental initial scope. Do not add feature-specific support solely for MitCAD; preserve the existing supported paths and general capability refusal. Expand only by explicit maintainer decision.
 - Keep frontend and IR backend-independent. Use independent expected
   behavior and the cheapest reliable test layer; backend integration tests
   consume neutral IR, not public frontend constructors.

@@ -78,6 +78,23 @@ The following table is the active finding-level progress record.
 | R3 — Component/Occurrence placement | Closed — S178 | Both concrete classes inherit the same `_Placement` operations; `test_placement_methods_have_one_implementation`, `test_shared_placement_preserves_action_and_reference_identity`, and exact child/joint endpoint tests. Permanent 49599187217. | Definition configuration and feature lookup remain distinct. Managed linked/nested patterns are not supported by the measured backend path (#1033); other root pattern limits are current qualified scope. |
 | R4 — Common pattern quantity semantics | Closed — S179 and #1109 | `ir/pattern_quantities.py` owns count, pitch, grid indices, original location and physical reversal. Shared `rectangular_row_fields` preserves domain wire fields. Cross-domain quantity/seed tests and saved body/applied/occurrence edits passed permanent 49741309881. #1109 full draft 49746610182 adds the remaining signed Sketch replay/profile evidence. | Positive extent is the existing upstream requirement; positive path spacing and the 500 solid count ceiling are current CBPF scope, not established upstream limits. Sketch circular expression count one is refused by the measured backend; body and sketch literal count-one probes passed. Sketch omission does not persist across retirement of a curve slot. Occurrence extent and extra distance modes not added. |
 | R5 — Residual planner/reference duplication | Closed — S180 | Shared `_requires_ordered_literal_move`, `_move_partition`, `_rigid_datum_operation` and `has_applied_feature_targets`. Sixteen new unit cases include both Move authoring paths, exact retained side, rigid datum coordinates and applied span target/tool checks. Permanent 49745636036. | Exact source eligibility, unsupported symbolic datum angles and separately validated consuming exceptions retained. No generalized topology or dispatcher rewrite. |
+| R6 — Common solid producer and source identity (missed in original audit) | Candidate — S185 / #1128; Ready review complete | Change 0454 removes the concrete ShapeIR operation union, introduces the shared OperationIR/OperationCollection and replaces separate frontend, named-edge, named-operation and sheet origin walks with exact authored identity. Full Draft 50469791008 at bd9a9136 passed 4,744 cases and API evidence. Catalog diagnostic 50471002480 passed Standard and Luxury, including 12 Standard saved edits. | Full exact-head acceptance and archive open. Loft ordered operands are represented, but multi-section physical mapping, partial/interrupted rings, unrestricted body-copy/mirror/scale binding and unqualified generated topology remain distinct capabilities. Luxury upper grip saved replay requires its own evidence; do not claim closure from lower rings. |
+
+The [current Change 0454](../dhf/changes/0454-semantic-revolved-edges.md)
+separates the architecture decision, known impact, remaining review
+and acceptance from the preserved chronological development record.
+The [S185 source ownership inventory](planning/s185-source-ownership-inventory.md)
+records the source baseline and method-level evidence. The bounded test design and efficiency review is complete. Library contract
+tests and the catalog diagnostic are separate. The method-level impact
+review is reconciled for Ready; do not infer acceptance from the original
+declaration inventory alone.
+
+Full Draft [50469791008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50469791008) at `bd9a9136` passed 2,708 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,744), plus API evidence. CAD 284.6 s, total 365.6 s, four workers and 1,061 CLI launches. This verifies the common planned receiver traversal and remaining Boolean primitive placement reuse. No product or test changes follow this exact verified revision in the documentation checkpoint. The 180 s objective remains open.
+
+The bounded test-efficiency work is complete and verified. Qualification remains above the 180 s objective. Current method-level review and catalog evidence are recorded in Change 0454 and the ownership inventory; do not infer acceptance from the earlier successful runs. The 261 Python model, verification and build source files at exact catalog DEV `df53812f` have no retired identifiers/imports or direct neutral IR imports under the inspected patterns. The separate Star Knob diagnostic passed both variants and all 12 existing Standard saved edits at the verified S185 revision. Permanent catalog pin adoption remains separate. The bounded R6 impact review is complete for Ready; exact Ready, controlled DEV integration and archive are still open.
+
+The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
+identifies future simplification opportunities; S185 retains 0.61.0.
 
 S177 resolved repeated continuation and asymmetric exact material
 binding in the existing implementation; see the
@@ -153,6 +170,72 @@ S181 is accepted and archived; see the [S181 review](../dhf/history/reviews/step
 
 S182 is accepted and archived. Permanent primary qualification 49772872640 passed all five gates; accepted DEV 8794bff5 and snapshot 4408399e have no changed files. See the [S182 completion review](../dhf/history/reviews/step0182-rectangular-distance-modes.md) for functional examples, measured behavior, exact acceptance evidence and execution interruptions. The maintainer approved the S183 extrusion extent API on 2026-12-16 at 11:40 UTC. [Change 0452](../dhf/changes/0452-independent-extrusion-extents.md) is accepted on DEV ef0fb26c. Permanent qualification 49806091904 passed all five gates; evidence 69bebb5b and snapshot 4889fe35 are verified against the accepted source. Extended 49807411203 passed four cases. See the [S183 completion review](../dhf/history/reviews/step0183-independent-extrusion-extents.md). Public sketch relations (#1115), associative references (#1118) and sweep/pipe/coil (#1119) remain separately prepared, unallocated candidates.
 
+## Consumer-led priority correction — 2026-12-16
+
+Maintainer direction at 15:28 UTC: park public sketch-relation authoring
+(#1115). Python already expresses dimensions, placement and dependencies
+directly; no current consumer limitation has been presented that justifies
+exposing a second constraint-driven authoring style now. Retain the accepted
+S147–S153 internals, all regression evidence, and the draft design. Do not
+allocate S184 to this work or implement its proposed API.
+
+The previous functional order above is historical planning, not the current
+priority queue. The original matrix #948/#1106 remains the capability
+inventory; missing upstream commands are not by themselves a priority.
+Preserve existing architecture and one-to-one semantic contracts.
+
+The following triage is proposed, not new implementation authorization.
+First verify that historical consumer issues are still reproducible on
+current accepted CBPF and the actual catalog source, without changing
+catalog geometry or dependencies. Separate wrong geometry, genuinely missing
+geometry and authoring conveniences.
+
+| Priority class | Existing evidence / candidate | Disposition |
+| --- | --- | --- |
+| Correctness of existing operations | #1055 NRK mixed Path2D saved width edit reported 38.8047 mm³ volume deficit despite correct slot walls | Reconcile current source and reproduce a minimal witness; determine library vs engine vs consumer before fixing. |
+| Concrete manufacturing capability | #1034 CNC dogbone reliefs (NRK), #1082 support-free FDM pockets (maintainer request), #967 blind drill points | Review actual current consumer needs and existing upstream support; present useful coherent packages before allocating a step. |
+| Existing operations and composition | #968/#972 named revolved edges, #975 grouped cut/fillet pattern, #988 applied loft repetition, #999 selective draft | Historical consumer reports, not verified current blockers. Check whether accepted S147–S183 behavior or changed consumer requirements already resolve them. |
+| Text and model input | #1029 actual ink sizing/centering, #985 character input | Retain consumer evidence; distinguish geometry correctness from source rebuild or saved-model parameter capability. |
+| Engine-limited persistence | #1030 logical pattern member, #1032 changing participants, #1033 linked occurrence repetition | Keep measured limitations visible. No new architecture or speculative workaround; revisit when required and engine capability is established. |
+| Optional new authoring and geometry | #1115 sketch relations; #1118 associative references; #1119 sweep/pipe/coil | #1115 explicitly parked. Other designs remain unallocated review candidates; neither is automatically next, and no new public API or implementation is approved. A missing geometry operation may justify priority when an actual use case is identified. |
+
+The initial catalog issue inspection also found that the historical
+plastic enclosure in-plane association request (catalog #51) is explicitly
+deferred after acceptance of fixed XY behavior. Do not promote it into a
+current blocker. Current open MFT modeling requests are largely geometry
+design and fit questions; do not infer missing library features merely
+from an unfinished model.
+
+Do not launch a second audit of all commands or a new architecture
+program. Use the existing concrete evidence and current consumers to
+select the next substantive functional package. S184 remains unallocated
+until its actual value and scope are reviewed. No runtime, MAIN, existing
+snapshot, or production source change in this roadmap correction.
+
+### Maintainer-selected next functional packages — 15:31 UTC
+
+The maintainer selects blind-hole drill points (#967) as the first
+practical extension, and identifies named revolved-edge selection
+(#968/#972), selected-face Draft (#999) and Sweep/Pipe/Coil (#1119)
+as valuable. Public sketch relations remain parked.
+
+The maintainer approved the public drill-point API at 15:44 UTC.
+S184 blind-hole drill points (Change 0453, #1126) is accepted on DEV
+f902da01, permanent 50003789148, archive eda3921b verified, Extended
+50004938551 passed. [Completion review](../dhf/history/reviews/step0184-blind-hole-drill-points.md).
+S185 semantic revolved-edge selection and the newly identified R6
+common producer/source-identity correction are in implementation,
+Change 0454 / #1128. S186 Sweep/Pipe/Coil remains the next approved
+functional package, but must reuse the implemented operation contracts
+and cannot be accepted ahead of R6 closure. No new solver-authoring API
+or speculative selector syntax.
+
+Selected-face Draft is **already accepted** in S155 (cardinal faces),
+S156 (named contour flanks) and S157 (bounded applied repetition).
+Do not reimplement it merely because #999 remains open. Check the
+existing public API and current consumer needs for any genuine remaining
+gap before proposing another step. Preserve accepted Draft scope.
+
 ## Accepted milestone history — numbered sequence (maintainer direction 2026-12-14)
 
 The maintainer approved the numbered milestone sequence at 12:53 UTC.
@@ -186,6 +269,7 @@ Ready 49292045898, permanent 49293564272 and exact snapshot
 | S181 | P4 — Remaining one-direction distance modes | Accepted; permanent 49760495303 and exact archive bcbf6ba3 verified |
 | S182 | P4 — Independent rectangular distance modes | Accepted; permanent 49772872640 and exact archive 4408399e verified; [completion review](../dhf/history/reviews/step0182-rectangular-distance-modes.md) |
 | S183 | P4 — Independent extrusion extents | Accepted; permanent 49806091904 and exact archive 4889fe35 verified; [completion review](../dhf/history/reviews/step0183-independent-extrusion-extents.md) |
+| S184 | Blind-hole drill points | Accepted; permanent 50003789148 and exact archive eda3921b verified; [completion review](../dhf/history/reviews/step0184-blind-hole-drill-points.md) |
 
 [Change 0431](../dhf/changes/0431-material-result-architecture.md)
 and the [S162 review](../dhf/history/reviews/step0162-material-result-architecture.md)

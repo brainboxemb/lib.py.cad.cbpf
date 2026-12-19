@@ -2,10 +2,12 @@
 
 import math
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.coordinates import ScalarValue
+from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, add_xyz, scale_xyz
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.operations.history import OperandReference, OperationIR
 from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
@@ -23,6 +25,9 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.direction import Direction
 from cbpf.shared.geometry.frame import XYZ, Frame, dot
 from cbpf.shared.geometry.plane import Plane
+
+if TYPE_CHECKING:
+    from cbpf.ir.shape import ShapeIR
 
 
 @dataclass(frozen=True)
@@ -56,8 +61,63 @@ ExtentSideIR = ScalarValue | ToObjectIR | None
 
 
 @dataclass(frozen=True)
-class ExtrudeIR:
+class ExtrudeIR(OperationIR):
     """One solid extrusion from an immutable sketch or planar expression."""
+
+    def has_associative_datum(self) -> bool:
+        """Keep the existing authored extrusion reference eligibility."""
+        return True
+
+    def associative_datum(
+        self, owner: "ShapeIR", normal: XYZ
+    ) -> tuple[ScalarXYZ, Frame] | None:
+        """Resolve the supported authored cardinal extent in owner coordinates."""
+        if self.is_unbounded or self.has_reference_extent:
+            return None
+        origin: ScalarXYZ = owner.position
+        if isinstance(self.source, SketchIR):
+            source_origin, sketch_frame = self.source.associative_frame()
+            origin = add_xyz(origin, source_origin)
+        else:
+            sketch_frame = Frame()
+        axis = sketch_frame.z
+        projection = dot(normal, axis)
+        if abs(projection) == 1:
+            lower, upper = self.authored_interval()
+            extent = upper if projection > 0 else lower
+            point = add_xyz(origin, scale_xyz(extent, axis, snap=False))
+        elif projection == 0 and (
+            abs(dot(normal, sketch_frame.x)) == 1
+            or abs(dot(normal, sketch_frame.y)) == 1
+        ):
+            extent = self.profile_side_extent(sketch_frame, normal)
+            point = add_xyz(origin, scale_xyz(extent, normal, snap=False))
+        else:
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Oblique profile support is not qualified.",
+                "model_definition",
+            )
+        return point, Frame().cardinal(normal)
+
+    def allows_join_operand_reference(self) -> bool:
+        """Retain this family's existing independent join-reference eligibility."""
+        return True
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact profile and authored termination references."""
+        result = [OperandReference("profile", self.source)]
+        if self.profiles is not None:
+            result.append(OperandReference("selection", self.profiles))
+        if self.from_object is not None:
+            result.append(OperandReference("start", self.from_object))
+        if isinstance(self.distance, tuple):
+            result.extend(
+                OperandReference("termination", side.reference)
+                for side in self.distance
+                if isinstance(side, ToObjectIR)
+            )
+        return tuple(result)
 
     source: SketchIR | ProfileIR
     distance: ScalarValue | tuple[ExtentSideIR, ExtentSideIR] | None

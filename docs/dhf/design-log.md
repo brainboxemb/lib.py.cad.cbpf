@@ -1,3 +1,23 @@
+# Step0185 — Semantic revolved edges (Candidate)
+
+[Change 0454](changes/0454-semantic-revolved-edges.md), #968/#972.
+Extend existing selectors to surviving full-turn revolved rings. The
+common authored operation, receiver history, material result and command
+contracts remove competing selectors and preserve exact identities.
+Independent stepped-annulus, cut/repeat and saved-edit tests replace the
+catalog-specific library witness. Luxury upper-grip saved replay retains
+its independently reproduced limitation.
+
+Full Draft 50469791008 passed at `bd9a9136`: 4,744 primary tests,
+including 971 SolidCraft cases, plus API evidence. The bounded test
+correction is complete; 365.6 s qualification is still above the 180 s
+objective. The common planned receiver path and remaining Boolean
+placement admission are verified. The catalog source review found no retired references in 261 inspected
+Python files. Diagnostic 50471002480 passed both Star Knob variants and
+12 Standard saved edits; permanent catalog adoption remains separate. No new public selector or runtime
+change. Final Ready, controlled DEV integration, permanent evidence
+and immutable snapshot remain outstanding.
+
 # Step0184 — Blind-hole drill points (Candidate)
 
 [Change 0453](changes/0453-blind-hole-drill-points.md), #967.

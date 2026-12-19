@@ -10,7 +10,7 @@ verifications:
   - id: VER-SHAPE-JOIN-INTENT
     title: Preserve operands and authored join grouping
     verifies: [SPEC-SHAPE-JOIN]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Compose three Boxes with both join operators and two grouping orders.
     criteria:
       - The original first operand is unchanged.
@@ -18,7 +18,7 @@ verifications:
   - id: VER-SHAPE-CUT-INTERSECT-INTENT
     title: Preserve cut and intersection order
     verifies: [SPEC-SHAPE-CUT-INTERSECT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Construct ordered cut and intersection expressions with three Boxes.
     criteria:
       - The IR records the respective operators, exact operand order and grouping.
@@ -43,7 +43,7 @@ verifications:
   - id: VER-SHAPE-TOP-PROJECTION
     title: Distinguish local top and explicit directional face
     verifies: [SPEC-SHAPE-COMPOSITE-TOP, BKS-SC-SHAPE-TOP-SELECTION]
-    owner: unit.legacy
+    owner: integration.source
     method: Supply a rotated owner's local top with observed matching planes at X 5 and X 12 mm.
     criteria:
       - Select the plane at X 12, irrespective of its Z coordinate.
@@ -475,7 +475,7 @@ verifications:
   - id: VER-SC-SHAPE-SPLIT-RETENTION-PLAN
     verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
     owner: unit.backend
-    method: Plan each retention mode and reject unqualified source or adapter.
+    method: Plan each retention mode and reject unqualified SolidCraft source geometry.
     criteria:
       - Preserve exact terminal binding, mode and wire command without executing unsupported geometry.
   - id: VER-SHAPE-SPLIT-RETENTION-SOURCE
@@ -558,3 +558,45 @@ verifications:
     method: Execute the documented independent side moves.
     criteria:
       - Two closed 480 mm³ bodies, one partition and two independent moves without removal.
+  - id: VER-SHAPE-OPERATION-OBJECTS
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Inspect one primitive through cut, Hole, applied repeat, Chamfer and Move.
+    criteria:
+      - Original operation identities, receiver order, tool isolation, exact operands and copy boundary agree without serialized duplicate history.
+  - id: VER-SHAPE-OPERATION-ROLES
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Inspect an equal-status joint cut and the two roles of a separate partition.
+    criteria:
+      - Target identities and order remain distinct; both partition roles reference the same producing operation.
+  - id: VER-SHAPE-PROFILE-ORIGIN
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.frontend
+    method: Inspect Extrude, Revolve and Loft through Hole, applied repeat, named modifier and copy using the common source collection.
+    criteria:
+      - Exact ordered profile sources and receiver path survive; definition discovery is separate from binding across the copy boundary.
+  - id: VER-SHAPE-PROFILE-AMBIGUITY
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.frontend
+    method: Inspect distinct Loft sections sharing local names and request a bare named modifier.
+    criteria:
+      - The exact sections remain separate and the ambiguous name is rejected.
+  - id: VER-SHAPE-PROFILE-REPLAY
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: integration.forge
+    method: Chamfer the original vertical edge of a named extrusion after an applied blind-hole repeat, save and edit height, bevel and bore dimensions.
+    criteria:
+      - One closed receiver has independently calculated volume and bounds after each edit and reopening.
+  - id: VER-SHAPE-GENERIC-PRODUCER
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Construct an otherwise independent producer implementing the common operation contract, inspect its ShapeIR and apply a relative Move.
+    criteria:
+      - No list of concrete geometry types is needed for construction, history, inspection or ordered Move; unsupported orientation and non-operation input are rejected.
+  - id: VER-SHAPE-SHEET-ROLES
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Inspect one sheet blank through fold, flange, hem and perforation with the common operation collection.
+    criteria:
+      - Exact original profile, sheet rule, receiver and selection identities agree with the authored operations; the collection preserves their order without an independent sheet history.

@@ -3,13 +3,13 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
+from cbpf.ir.primitives3d.primitive import CentrallySymmetricPrimitiveIR, ScalarXYZ
 from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
 from cbpf.shared.diagnostics import invalid_dimension
 
 
 @dataclass(frozen=True)
-class TorusIR(PrimitiveGeometryIR):
+class TorusIR(CentrallySymmetricPrimitiveIR):
     """A ring torus centered around its local Z axis."""
 
     major: float | ScalarIR

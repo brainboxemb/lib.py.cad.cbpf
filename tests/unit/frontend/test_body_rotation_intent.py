@@ -1,10 +1,10 @@
-"""Offline public body rotation intent and argument validation."""
+"""Public body and occurrence rotation intent and shared call forms."""
 
 import pytest
 
-from cbpf import Anchor, Axis, Box, ForgeError
+from cbpf import Anchor, Axis, Box, Component, ForgeError
 from cbpf.frontend.authoring import collect_roots
-from cbpf.ir import BodyRotateIR
+from cbpf.ir import BodyRotateIR, ModelIR, PlacementIR
 
 
 def test_rotation_preserves_authored_origin_and_name():
@@ -42,6 +42,7 @@ def test_invalid_angles(value):
         Box(10, 20, 30).rotate(x=value)
 
 
+@pytest.mark.parametrize("kind", ["shape", "component", "occurrence"])
 @pytest.mark.parametrize(
     ("args", "kwargs"),
     [
@@ -53,13 +54,18 @@ def test_invalid_angles(value):
         (("Z", 45), {}),
     ],
 )
-def test_invalid_rotation_call_forms(args, kwargs):
-    """Given: A box and incomplete, conflicting or invalid axis-angle arguments.
+def test_invalid_rotation_call_forms(kind, args, kwargs):
+    """Given: A body, definition or linked occurrence and malformed rotation arguments.
     When: Call the rotation API with each argument combination.
-    Then: Reject each call with the axis-and-angle diagnostic.
+    Then: Reject with the shared diagnostic without changing the owner.
     """
-    with pytest.raises(ForgeError, match="axis and angle together"):
-        Box(10, 20, 30).rotate(*args, **kwargs)
+    with collect_roots() as roots:
+        receiver = _rotation_receiver(kind)
+        before = tuple(map(id, roots.values()))
+        with pytest.raises(ForgeError, match="axis and angle together") as caught:
+            receiver.rotate(*args, **kwargs)
+        assert caught.value.code == "INVALID_ROTATION"
+        assert tuple(map(id, roots.values())) == before
 
 
 def test_positional_xyz_is_not_accepted():
@@ -69,3 +75,57 @@ def test_positional_xyz_is_not_accepted():
     """
     with pytest.raises(TypeError):
         Box(10, 20, 30).rotate(30, 45, 90)
+
+
+def _rotation_receiver(kind):
+    if kind == "shape":
+        return Box(10, 20, 30)
+    with Component("Part") as part:
+        Box(1, 2, 3)
+    linked = part.copy()
+    return part if kind == "component" else linked
+
+
+@pytest.mark.parametrize("kind", ["component", "occurrence"])
+@pytest.mark.parametrize("axis", [Axis.X, Axis.Y, Axis.Z])
+def test_equivalent_placement_rotation_forms(kind, axis):
+    """Given: A completed definition or linked occurrence and a principal axis.
+    When: Author equivalent positional, named axis-angle and XYZ rotations.
+    Then: Retain the same receiver, exact action and serialized model.
+    """
+    intents = []
+    coordinate = axis.name.lower()
+    for args, kwargs in (
+        ((axis, 45), {}),
+        ((), {"axis": axis, "angle": 45}),
+        ((), {coordinate: 45}),
+    ):
+        with collect_roots() as roots:
+            receiver = _rotation_receiver(kind)
+            assert receiver.rotate(*args, **kwargs) is receiver
+            *objects, action = roots.values()
+            assert isinstance(action, PlacementIR)
+            assert action.target is receiver.to_ir()
+            assert action.operation == "rotate"
+            assert action.xyz == tuple(45 if key == coordinate else 0 for key in "xyz")
+            model = ModelIR(tuple(obj.to_ir() for obj in objects) + (action,))
+            intents.append(model.to_dict())
+    assert intents[0] == intents[1] == intents[2]
+    assert intents[0]["objects"][-1]["target"] == (0 if kind == "component" else 1)
+
+
+@pytest.mark.parametrize("kind", ["component", "occurrence"])
+@pytest.mark.parametrize(
+    ("args", "kwargs"), [((Axis.Z, True), {}), ((), {"z": float("nan")})]
+)
+def test_invalid_placement_rotation_angles(kind, args, kwargs):
+    """Given: A completed definition or occurrence and an invalid literal angle.
+    When: Request a rigid rotation.
+    Then: Reject the angle without registering any action.
+    """
+    with collect_roots() as roots:
+        receiver = _rotation_receiver(kind)
+        before = tuple(map(id, roots.values()))
+        with pytest.raises(ForgeError):
+            receiver.rotate(*args, **kwargs)
+        assert tuple(map(id, roots.values())) == before

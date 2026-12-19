@@ -9,6 +9,8 @@ from cbpf.backend.solidcraft.commands.command import BodyCommand
 class CopyBodyCommand(BodyCommand):
     """Copy one existing native body without modifying its source."""
 
+    preserves_target_result = True
+
     name: str | None = None
     body_name: str | None = None
 
