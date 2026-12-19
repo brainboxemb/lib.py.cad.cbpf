@@ -204,6 +204,25 @@ the desired sustained development pace. The next comparison must
 demonstrate a reduced delivery gap and fewer avoidable retries,
 rather than rely on a promise of improvement.
 
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+This retrospective uses the published permanent [S183 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0183/manifest.json) and [S184 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0184/manifest.json), with the corresponding backend JUnit inventories. It does not replace the original acceptance.
+
+| Measurement | S183 | S184 |
+| --- | ---: | ---: |
+| Full qualification (s) | 313.6 | 368.9 |
+| CAD phase (s) | 245.0 | 292.4 |
+| CAD cases | 955 | 964 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1061 | 1061 |
+| Tooling (s) | 30.6 | 36.4 |
+| Unit (s) | 10.2 | 11.9 |
+| Source integration (s) | 2.8 | 3.6 |
+
+The permanent qualification changed by 55.2 s, of which the CAD phase changed by 47.4 s. The measured CAD inventory changed by 9 cases and the launch count by 0. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
+
 ## Remaining scope
 
 The initial measured public scope is blind drilling including simple,

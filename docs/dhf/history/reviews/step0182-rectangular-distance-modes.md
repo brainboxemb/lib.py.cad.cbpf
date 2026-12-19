@@ -414,3 +414,22 @@ including the exact public representation of independent symbolic finite,
 through-all and supported reference-based sides. Larger future packages
 should follow the concrete missing functional behavior, rather than
 repeat previously completed architecture or reopen entire feature families.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+This retrospective uses the published permanent [S181 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0181/manifest.json) and [S182 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0182/manifest.json), with the corresponding backend JUnit inventories. It does not replace the original acceptance.
+
+| Measurement | S181 | S182 |
+| --- | ---: | ---: |
+| Full qualification (s) | 412.5 | 310.6 |
+| CAD phase (s) | 329.9 | 243.9 |
+| CAD cases | 927 | 937 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 37.8 | 30.4 |
+| Unit (s) | 13.3 | 10.2 |
+| Source integration (s) | 4.0 | 2.9 |
+
+The permanent qualification changed by -101.8 s, of which the CAD phase changed by -86.0 s. The measured CAD inventory changed by 10 cases and the launch count by 0. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.

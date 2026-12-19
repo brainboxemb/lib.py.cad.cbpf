@@ -1,6 +1,10 @@
 # S181 — Complete linear distance modes
 
-Accepted 2026-12-16. Change 0450, #1111. The four SolidCraft distance
+Accepted 2026-12-16. Change 0450, #1111.
+
+## Functional result and compatibility
+
+The four SolidCraft distance
 choices are now exposed through the existing Shape and Sketch linear
 pattern methods. The ordinary signed count-spacing and count-extent
 forms remain compatible. Applied feature omission retains its logical
@@ -35,6 +39,23 @@ DEV/Ready tree; the archive parents link S180 and accepted S181.
 All publication jobs passed.
 
 ## Efficiency and follow-up
+
+### Historical performance comparison (19 December 2026)
+
+This retrospective uses the published permanent [S180 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0180/manifest.json) and [S181 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0181/manifest.json), with the corresponding backend JUnit inventories. It does not replace the original acceptance.
+
+| Measurement | S180 | S181 |
+| --- | ---: | ---: |
+| Full qualification (s) | 427.0 | 412.5 |
+| CAD phase (s) | 342.6 | 329.9 |
+| CAD cases | 910 | 927 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 38.5 | 37.8 |
+| Unit (s) | 13.2 | 13.3 |
+| Source integration (s) | 4.1 | 4.0 |
+
+The permanent qualification changed by -14.6 s, of which the CAD phase changed by -12.7 s. The measured CAD inventory changed by 17 cases and the launch count by 0. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
 
 Early runs failed formatting; one strict layer inventory assertion
 identified the new shared neutral import. Corrections retained the
