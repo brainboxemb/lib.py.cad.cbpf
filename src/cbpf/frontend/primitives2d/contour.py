@@ -14,8 +14,7 @@ from cbpf.frontend.named_references import (
 )
 from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.sketch import _scope_error, active_sketch
-from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR, reflect_contour
-from cbpf.ir.sketch import ContourIR
+from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 
@@ -27,12 +26,10 @@ class Contour2D(Shape2D):
         """Create an independent authored contour, preserving scalar dependencies."""
         self._require_transform_scope()
         result = copy(self)
+        result._entity = Copy2DIR(self._entity)
         if self._owner is not None:
-            result._entity = reflect_contour(self._entity, 1, 1)
-            assert isinstance(result._entity, ContourIR)
             result._index = self._owner._append(result._entity)
         else:
-            result._entity = Copy2DIR(self._entity)
             register(result)
         return result
 
@@ -48,16 +45,14 @@ class Contour2D(Shape2D):
         self._require_transform_scope()
         if axis not in (Axis.X, Axis.Y):
             raise _invalid("Contour mirror requires Axis.X or Axis.Y.")
+        entity = Mirror2DIR(self._entity, axis)
         if self._owner is not None:
-            entity = reflect_contour(
-                self._entity, -1 if axis is Axis.Y else 1, -1 if axis is Axis.X else 1
-            )
-            assert self._index is not None and isinstance(entity, ContourIR)
+            assert self._index is not None
             self._owner._replace_entity(self._index, entity)
             self._entity = entity
             return self
         result = copy(self)
-        result._entity = Mirror2DIR(self._entity, axis)
+        result._entity = entity
         register(result, self)
         return result
 

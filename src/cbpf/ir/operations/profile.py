@@ -1,6 +1,6 @@
 """Authored planar operations and their coordinate calculations."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.operations.history import (
@@ -11,7 +11,7 @@ from cbpf.ir.operations.history import (
 )
 from cbpf.ir.primitives2d.contour import ContourIR
 from cbpf.ir.primitives2d.profile import Entity2DIR, validate_position
-from cbpf.ir.scalar import ScalarIR, scale_scalar
+from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 
@@ -182,21 +182,6 @@ class Mirror2DIR(Shape2DIR, OperationIR):
     def _history_source(self) -> Shape2DIR:
         """Continue the history of the reflected contour."""
         return self.source
-
-
-def reflect_contour(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
-    """Preserve the current frontend representation until it stores operations."""
-    if isinstance(entity, Move2DIR):
-        return replace(
-            entity,
-            source=reflect_contour(entity.source, sx, sy),
-            offset=(
-                scale_scalar(entity.offset[0], sx),
-                scale_scalar(entity.offset[1], sy),
-            ),
-        )
-    assert isinstance(entity, ContourIR)
-    return entity.reflected(sx, sy)
 
 
 def contour_definition(source: object) -> ContourIR | None:

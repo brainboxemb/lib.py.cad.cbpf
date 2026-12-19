@@ -68,7 +68,7 @@ class SketchIR:
 
     name: str
     plane: Plane | ConstructionPlaneIR | Reference | Face
-    entities: tuple[Entity2DIR, ...]
+    entities: tuple[Shape2DIR, ...]
     patterns: tuple[SketchOperationIR, ...] = ()
     offset: ScalarValue = 0
     origin: ScalarXYZ | None = None
@@ -124,7 +124,8 @@ class SketchIR:
                 (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
             )
         if not isinstance(self.entities, tuple) or not all(
-            isinstance(entity, Entity2DIR) for entity in self.entities
+            isinstance(entity, Shape2DIR) and entity.entity_geometry() is not None
+            for entity in self.entities
         ):
             raise ForgeError(
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
@@ -191,7 +192,7 @@ class SketchIR:
                 or self.patterns
                 or self.open_chain is not None
                 or len(self.entities) != 1
-                or not isinstance(self.entities[0], Circle2DIR)
+                or not isinstance(self.entity_geometry(0), Circle2DIR)
                 or any(item.sketch.plane is not self.plane for item in self.projections)
             ):
                 raise ForgeError(

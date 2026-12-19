@@ -37,7 +37,22 @@ def test_independent_owned_copy_and_mirror():
         mirrored = seed.copy().mirror(Axis.Y)
         seed.move(0, 7)
         assert mirrored.segments.names == seed.segments.names
-    first, second, third = sketch.to_ir().entities
+    intent = sketch.to_ir()
+    moved_seed, moved_copy, mirrored_copy = intent.entities
+    assert isinstance(moved_seed, Move2DIR)
+    assert isinstance(moved_copy, Move2DIR)
+    assert isinstance(moved_copy.source, Copy2DIR)
+    assert isinstance(mirrored_copy, Mirror2DIR)
+    assert isinstance(mirrored_copy.source, Copy2DIR)
+    assert moved_copy.source.source is moved_seed.source
+    assert mirrored_copy.source.source is moved_seed.source
+    assert tuple(moved_copy.operations) == (moved_copy.source, moved_copy)
+    assert tuple(mirrored_copy.operations) == (
+        mirrored_copy.source,
+        mirrored_copy,
+    )
+    assert tuple(intent.operations) == ()
+    first, second, third = intent.entity_geometries()
     assert isinstance(first, ContourIR)
     assert isinstance(second, ContourIR)
     assert isinstance(third, ContourIR)

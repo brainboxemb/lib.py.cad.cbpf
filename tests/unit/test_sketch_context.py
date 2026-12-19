@@ -5,6 +5,7 @@ import pytest
 from cbpf import Circle2D, ForgeError, Plane, Rectangle2D, Sketch
 from cbpf.forge import Forge
 from cbpf.ir import Circle2DIR, Rectangle2DIR, SketchIR
+from cbpf.ir.operations.profile import Move2DIR
 
 
 def test_sketch_collects_each_entity_once() -> None:
@@ -13,8 +14,19 @@ def test_sketch_collects_each_entity_once() -> None:
         circle = Circle2D(d=8)
         assert circle.move(x=-20) is circle
         circle.move(y=3)
-    assert sketch.to_ir() == SketchIR(
-        "Plate", Plane.XZ, (Rectangle2DIR(60, 40), Circle2DIR(8, (-20, 3)))
+    intent = sketch.to_ir()
+    moved = intent.entity_source(1)
+    assert isinstance(moved, Move2DIR)
+    assert isinstance(moved.source, Move2DIR)
+    assert moved.source.source == Circle2DIR(8)
+    assert moved.source.offset == (-20, 0)
+    assert moved.offset == (0, 3)
+    assert moved.operations[0] is moved.source
+    assert moved.operations[1] is moved
+    assert circle.to_ir() is moved
+    assert intent.entity_geometries() == (
+        Rectangle2DIR(60, 40),
+        Circle2DIR(8, (-20, 3)),
     )
     with pytest.raises(ForgeError, match="active owner"):
         circle.move(x=1)

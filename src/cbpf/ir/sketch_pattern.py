@@ -111,7 +111,9 @@ class RectangularPatternIR(SketchOperationIR):
     def validate_source(self, source: Shape2DIR | SketchOperationIR) -> None:
         """Keep the existing circle-only seed rule for omitted positions."""
         if self.suppress and (
-            self.source.pattern or not isinstance(source, Circle2DIR)
+            self.source.pattern
+            or not isinstance(source, Shape2DIR)
+            or not isinstance(source.entity_geometry(), Circle2DIR)
         ):
             raise _invalid("Suppression currently requires one circle seed.")
         super().validate_source(source)

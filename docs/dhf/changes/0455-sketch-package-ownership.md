@@ -572,15 +572,21 @@ unit tests, using direct IR inputs. Frontend tests only inspect authored IR.
 
 #### A03.11 — Sketch entity ownership
 
-**Status:** consumer migration in progress.
+**Status:** source storage and consumer migration implemented; verification open.
 
 First checkpoint: introduce `entity_source`, `entity_geometry` and
 `entity_geometries` and migrate geometry consumers before changing the
 stored entities. This keeps the current serialization unchanged during
 consumer migration. The geometry accessors calculate on demand; no
-second entity collection is stored. The subsequent checkpoint changes
-frontend registration to retain the operations and updates serialization
-and tests.
+second entity collection is stored. The second checkpoint changes frontend registration to retain operations.
+SketchIR stores Shape2DIR expressions and validates that each evaluates to
+one closed entity. Move, independent contour Copy and in-place contour
+Mirror use the same operation classes inside and outside Sketch. The
+old contour reconstruction function is removed. Existing entity indices
+and pattern source indices are unchanged. Tests now inspect the original
+operations separately from calculated geometry. Example IR contracts must
+be updated to record the operations rather than only the calculated
+coordinates.
 
 Currently, the frontend method Sketch._move() calls Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR does not contain the individual moves.
 

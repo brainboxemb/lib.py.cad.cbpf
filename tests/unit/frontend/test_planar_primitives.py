@@ -49,7 +49,7 @@ def test_shape2d_collection_and_validation():
         Ellipse2D(20, 10)
         RegularPolygon2D(sides=6, across_flats=13)
     assert len(sketch.to_ir().entities) == 3
-    assert sketch.to_ir().entities[0].position == (2, 3)
+    assert sketch.to_ir().entity_geometry(0).position == (2, 3)
     contour = Polygon2D([(0, 0), (10, 0), (0, 10)])
     assert contour.segments.names == ("line1", "line2", "line3")
     assert not hasattr(contour, "segment_names")
