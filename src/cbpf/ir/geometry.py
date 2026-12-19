@@ -11,7 +11,6 @@ from cbpf.ir.operations.history import (
     OrderedOperationCollection,
 )
 
-
 if TYPE_CHECKING:
     from cbpf.ir.primitives2d.profile import Entity2DIR
 
