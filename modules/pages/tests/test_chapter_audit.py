@@ -39,6 +39,44 @@ def test_expected_records_use_canonical_relations() -> None:
     assert expected_records(SPECS, ["features/loft"]) is None
 
 
+def test_shared_relations_require_one_chapter_anchor_per_record() -> None:
+    specs = {
+        **SPECS,
+        "families": [
+            *SPECS["families"],
+            {
+                "key": "features/loft",
+                "api": ["features.loft"],
+                "specifications": [{"id": "SPEC-LOFT"}],
+            },
+        ],
+        "backends": [
+            {"id": "BKS-SC-BOX", "realizes": ["SPEC-BOX", "SPEC-LOFT"]},
+        ],
+        "verifications": [
+            *SPECS["verifications"],
+            {"id": "VER-LOFT", "verifies": ["SPEC-LOFT", "SPEC-BOX"]},
+        ],
+    }
+    keys = ["primitives3d/box", "features/loft"]
+    assert expected_records(specs, keys) == {
+        "SPEC-BOX",
+        "SPEC-LOFT",
+        "BKS-SC-BOX",
+        "VER-BOX",
+        "VER-API",
+        "VER-LOFT",
+    }
+    with pytest.raises(ValueError, match="Duplicate controlled source record"):
+        expected_records(
+            {
+                **specs,
+                "verifications": [*specs["verifications"], specs["verifications"][0]],
+            },
+            keys,
+        )
+
+
 def test_primary_example_preserves_family_api_order_and_guide() -> None:
     family = {**SPECS["families"][0], "api": ["second", "first"]}
     operations = [

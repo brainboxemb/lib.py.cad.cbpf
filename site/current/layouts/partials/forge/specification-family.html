@@ -60,8 +60,19 @@
     </div>
   </details>
   {{ end }}
+  {{ with .sharedBackends }}
+    <p>Backend records also apply from earlier in this chapter:
+      {{ range . }}<a href="#{{ lower .id }}"><code>{{ .id }}</code></a> {{ end }}
+    </p>
+  {{ end }}
   <h3 id="{{ replace $family.key "/" "-" }}-verification">Verification evidence</h3>
-  <p>{{ len .verifications }} obligations. A declaration is not proof of completeness.</p>
+  {{ $sharedVerifications := default (slice) .sharedVerifications }}
+  <p>{{ add (len .verifications) (len $sharedVerifications) }} obligations. A declaration is not proof of completeness.</p>
+  {{ with $sharedVerifications }}
+    <p>Shared verification records:
+      {{ range . }}<a href="#{{ lower .id }}"><code>{{ .id }}</code></a> {{ end }}
+    </p>
+  {{ end }}
   {{ range .verifications }}
     {{ partial "forge/verification-record.html" (dict "data" $data "record" .) }}
   {{ end }}

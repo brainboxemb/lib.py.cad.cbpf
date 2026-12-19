@@ -242,6 +242,7 @@ identity and stale flag before treating a record as current.
 | Workflow | Purpose | Writes |
 | --- | --- | --- |
 | [ci.yml](../../../.github/workflows/ci.yml) | Candidate checks, affected-module tests, permanent qualification, archive request | Permanent evidence and accepted archive only on trusted routes |
+| [pr-follow-up.yml](../../../.github/workflows/pr-follow-up.yml) | Start independent checks after a successful DEV PR software run | Actions dispatch only; no candidate checkout |
 | [merge-policy.yml](../../../.github/workflows/merge-policy.yml) | Owner commands, exact qualification validation, integration and temporary branch retirement | Reviewed source refs and explicit workflow requests |
 | [extended-models.yml](../../../.github/workflows/extended-models.yml) | Separately selected expensive regression tests | Extended evidence, not primary acceptance |
 | [pages.yml](../../../.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
@@ -249,6 +250,29 @@ identity and stale flag before treating a record as current.
 | [maintenance.yml](../../../.github/workflows/maintenance.yml) | Explicit historical verification, requalification or publication; developer diagnostics | Only the requested maintenance scope |
 | [branch-cleanup.yml](../../../.github/workflows/branch-cleanup.yml) | Owner requests conservative cleanup or explicit exact-SHA retirement of individually reviewed superseded branches | Same shared released tool; preserves active and permanent refs; unique work is never retired automatically |
 | [pr-claim-change.yml](../../../.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
+
+### DEV PR follow-up runs
+
+```mermaid
+flowchart LR
+    subgraph SW["Software run"]
+        S["Requested software/model checks"] --> E["Run ends"]
+    end
+    E -.->|Successful and opted in| T{{"Completion trigger on MAIN"}}
+    T -.-> M["Separate module test run"]
+    T -.-> P["Separate Pages preview run, if relevant"]
+```
+
+The software run reports its own result and ends. The trusted completion
+trigger starts the applicable independent runs; it does not wait for them.
+The trigger validates the current PR head, base and tested merge revision
+before dispatch. Each follow-up has separate runners, results and artifacts.
+Failed software checks and Markdown-only updates do not start these runs.
+Draft module tests use source imports; Ready and manual module tests use
+installed packages. The existing required software check and independent
+review of affected module results remain unchanged. The new route applies
+to same-repository issue PRs into DEV. Stable PR and permanent publication
+routes are unchanged.
 
 ### CI implementation and ownership
 

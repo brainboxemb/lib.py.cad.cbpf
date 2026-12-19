@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import venv
 from pathlib import Path
 
@@ -75,9 +76,12 @@ def request_extended(root: Path) -> None:
 
 
 def run_module_tests(root: Path) -> None:
-    """Install exactly the matrix closure and run its owned tests without CAD."""
+    """Prepare the matrix closure and run its owned tests without CAD."""
     module = os.environ["MODULE"]
     runner = os.environ["RUNNER"]
+    mode = os.environ.get("MODULE_MODE", "installed")
+    if mode not in {"source", "installed"}:
+        raise ValueError(f"Unknown module test mode: {mode}")
     if not re.fullmatch(r"[a-z][a-z0-9-]*", module):
         raise ValueError("Invalid module name")
     if runner not in {"pytest", "unittest"}:
@@ -90,9 +94,42 @@ def run_module_tests(root: Path) -> None:
         raise ValueError("Missing module installation closure")
     env = {**os.environ, "VIRTUAL_ENV": str(prefix)}
     env["PATH"] = str(Path(python).parent) + os.pathsep + env["PATH"]
-    subprocess.run(
-        [python, "-m", "pip", "install", *packages], cwd=root, env=env, check=True
-    )
+    print(f"tool_test: {module} ({mode})", flush=True)
+    env.pop("PYTHONPATH", None)
+    if mode == "installed":
+        subprocess.run(
+            [python, "-m", "pip", "install", *packages],
+            cwd=root,
+            env=env,
+            check=True,
+        )
+    else:
+        paths = []
+        for package in packages:
+            if not re.fullmatch(r"\./modules/[a-z][a-z0-9-]*(\[test\])?", package):
+                raise ValueError(f"Invalid source module path: {package}")
+            paths.append(package.removesuffix("[test]"))
+        if len(set(paths)) != len(paths) or paths[-1] != f"./modules/{module}":
+            raise ValueError("Invalid source module closure")
+        with tempfile.TemporaryDirectory(prefix="module-source-") as directory:
+            output = Path(directory) / "source.env"
+            subprocess.run(
+                [
+                    python, "-I", "modules/common/src/forge_dev_tools/source_setup.py",
+                    "--test", "--github-env", str(output), *paths,
+                ],
+                cwd=root,
+                env=env,
+                check=True,
+            )
+            expected = os.pathsep.join(
+                str((root / path / "src").resolve()) for path in paths
+            )
+            if output.read_text(encoding="utf-8").splitlines() != [
+                f"PYTHONPATH={expected}"
+            ]:
+                raise ValueError("Unexpected module source roots")
+            env["PYTHONPATH"] = expected
     subprocess.run([python, "-m", "pip", "check"], cwd=root, env=env, check=True)
     if module == "pages":
         subprocess.run(
