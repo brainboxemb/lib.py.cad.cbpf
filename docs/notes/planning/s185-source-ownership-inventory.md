@@ -686,3 +686,27 @@ lowering call as ordinary Move.
 Full Draft [50467076980](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467076980) at `9160518c` passed 2,693 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,729), plus API evidence. CAD 234.5 s, total 298.3 s, four workers and 1,061 CLI launches. This verifies the shared planned restriction map, stable-scalar/owner eligibility and the corrected mixed-root regression. The 180 s objective remains open. The next candidate removes concrete result-type admission in ShapeIR, shares retained Move lowering and reuses the operation collection for absolute primitive positioning; it requires fresh exact-head qualification.
 
 Draft 50467675647 at `fb897141` passed lint, types, 2,697 unit, 516 source integration, 539 tooling and ten architecture tests. One Ruff formatting change in the independent Move regression blocked CAD and observed API evidence (51.8 s). Apply its exact reported diff. The architecture diagrams have also been reconciled with the actual BooleanIR base, Lineage use and restricted result semantics, PlannedCommand fixed keys and material demands, BodyResponse, ValidatedTransition and BodyExecution. No production change is needed for the format failure.
+
+### R6 — command-owned result semantics and primitive lowering
+
+At `59a7c0f`, PlannedCommand derives result_role by enumerating five
+analytic primitive commands, Combine, Split, Pattern and Remove. Move
+these command-dependent decisions to the existing Command contract;
+fixed-participant and independent-text results remain plan metadata.
+Pattern also owns its complete-set demand. Preserve the existing role
+strings, list inspection behavior and exact operand keys. Observed
+cardinality and command-specific response validation remain independent.
+
+Box, Cylinder, Cone, Sphere and Torus duplicate body binding, creation
+versus Boolean target selection, command construction and operation
+validation. Use one PrimitiveCommand owner for these fields, with each
+concrete primitive supplying only its geometric parameters and command
+name. Box retains its optional creation feature name. The existing
+BodyCommand can supply the identical optional-target binding shared
+by the five primitives and Move; commands with different admission or
+diagnostics retain their overrides. Keep all dataclass constructors,
+wire keys, error text and physical capability checks unchanged. Verify
+all five primitive families over new/join/cut/intersect, missing target,
+invalid operation, tool rejection and immutable rebinding. Prove the
+planner delegates result classification to the command using an
+independent command witness. No frontend or neutral IR changes.
