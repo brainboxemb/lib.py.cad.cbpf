@@ -54,7 +54,6 @@ class Boolean2DIR(Shape2DIR, OperationIR):
             "right": self.right.to_dict(),
         }
 
-
     def _history_source(self) -> Shape2DIR:
         """Continue the receiver history, not the independent tool history."""
         return self.left
