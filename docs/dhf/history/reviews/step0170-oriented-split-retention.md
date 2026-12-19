@@ -2,7 +2,7 @@
 
 Date: 2026-12-15 UTC. Change 0439, PR #1077, issue #1044.
 
-## Accepted scope
+## Functional result and compatibility
 
 The existing Shape.split accepts keyword-only keep=Keep.BOTH,
 Keep.POSITIVE or Keep.NEGATIVE relative to the oriented plane normal.
@@ -19,7 +19,7 @@ feature, and commits the retained material through the existing execution
 ledger. No extra registry or engine-specific neutral selector. No change
 to MAIN, production Forge, runtime or consumer models.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -38,7 +38,22 @@ The tested merge, accepted source and archive trees are identical:
 eaf3933aba6182708d6f8b5e9832507e4f65d583. The archive explicitly records
 the accepted source and evidence revision.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S169](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0169/manifest.json) | [S170](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0170/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 446.9 | 458.4 |
+| CAD phase (s) | 356.1 | 367.1 |
+| CAD cases | 864 | 871 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1054 | 1055 |
+| Tooling (s) | 44.2 | 45.5 |
+| Unit (s) | 13.4 | 14.3 |
+| Source integration (s) | 4.3 | 4.5 |
+
+Qualification was 11.5 s longer; CAD was 11.0 s longer. The CAD inventory changes by 7 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (25.1 s) and `test_native_composed_seat_on_orthogonal_arms` (19.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Corrected format, symbolic API default, dependency inventory and
 generated public geometry inventory errors during candidate qualification.

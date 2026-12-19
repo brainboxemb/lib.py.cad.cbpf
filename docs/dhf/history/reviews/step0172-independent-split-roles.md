@@ -2,7 +2,7 @@
 
 Date: 2026-12-15 UTC. Change 0441, PR #1084, issue #1044.
 
-## Accepted scope
+## Functional result and compatibility
 
 Two oriented roles of one complete exclusive Box partition are independently
 addressable and support ordered relative Move. A single consuming operation
@@ -14,7 +14,7 @@ partition, Keep modes, positive/negative orientation and public parameter
 semantics are unchanged. Other role consumers, dynamic concave membership
 and cross-group scheduling remain outside the qualified scope.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -48,3 +48,20 @@ in #1085 supersede the earlier feature-by-feature extension priority.
 No test execution was performed for this retrospective. The existing
 qualification results were inspected through GitHub Actions. No production
 Forge, runtime, MAIN, active_step or historical snapshot change.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S171](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0171/manifest.json) | [S172](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0172/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 284.3 | 299.1 |
+| CAD phase (s) | 219.2 | 234.2 |
+| CAD cases | 876 | 886 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1056 | 1057 |
+| Tooling (s) | 28.0 | 28.4 |
+| Unit (s) | 8.8 | 9.0 |
+| Source integration (s) | 2.9 | 3.0 |
+
+Qualification was 14.9 s longer; CAD was 15.0 s longer. The CAD inventory changes by 10 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.2 s) and `test_native_composed_seat_on_orthogonal_arms` (12.4 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.

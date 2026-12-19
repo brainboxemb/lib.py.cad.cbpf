@@ -58,3 +58,20 @@ Continue the existing P3 effect validation obligation. Review the
 remaining history-specific restrictions against actual neutral
 invariants and qualified backend evidence at package exit. No new
 architecture program or feature-by-feature Scale extension.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S173](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0173/manifest.json) | [S174](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0174/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 298.7 | 444.9 |
+| CAD phase (s) | 232.8 | 349.4 |
+| CAD cases | 886 | 886 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 28.6 | 46.6 |
+| Unit (s) | 9.1 | 14.4 |
+| Source integration (s) | 2.9 | 4.7 |
+
+Qualification was 146.1 s longer; CAD was 116.6 s longer. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.1 s) and `test_native_composed_seat_on_orthogonal_arms` (20.0 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
