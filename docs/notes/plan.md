@@ -78,7 +78,7 @@ The following table is the active finding-level progress record.
 | R3 — Component/Occurrence placement | Closed — S178 | Both concrete classes inherit the same `_Placement` operations; `test_placement_methods_have_one_implementation`, `test_shared_placement_preserves_action_and_reference_identity`, and exact child/joint endpoint tests. Permanent 49599187217. | Definition configuration and feature lookup remain distinct. Managed linked/nested patterns are not supported by the measured backend path (#1033); other root pattern limits are current qualified scope. |
 | R4 — Common pattern quantity semantics | Closed — S179 and #1109 | `ir/pattern_quantities.py` owns count, pitch, grid indices, original location and physical reversal. Shared `rectangular_row_fields` preserves domain wire fields. Cross-domain quantity/seed tests and saved body/applied/occurrence edits passed permanent 49741309881. #1109 full draft 49746610182 adds the remaining signed Sketch replay/profile evidence. | Positive extent is the existing upstream requirement; positive path spacing and the 500 solid count ceiling are current CBPF scope, not established upstream limits. Sketch circular expression count one is refused by the measured backend; body and sketch literal count-one probes passed. Sketch omission does not persist across retirement of a curve slot. Occurrence extent and extra distance modes not added. |
 | R5 — Residual planner/reference duplication | Closed — S180 | Shared `_requires_ordered_literal_move`, `_move_partition`, `_rigid_datum_operation` and `has_applied_feature_targets`. Sixteen new unit cases include both Move authoring paths, exact retained side, rigid datum coordinates and applied span target/tool checks. Permanent 49745636036. | Exact source eligibility, unsupported symbolic datum angles and separately validated consuming exceptions retained. No generalized topology or dispatcher rewrite. |
-| R6 — Common solid producer and source identity (missed in original audit) | Candidate — S185 / #1128; Ready review complete | Change 0454 removes the concrete ShapeIR operation union, introduces the shared OperationIR/OperationCollection and replaces separate frontend, named-edge, named-operation and sheet origin walks with exact authored identity. Full Draft 50469791008 at bd9a9136 passed 4,744 cases and API evidence. Catalog diagnostic 50471002480 passed Standard and Luxury, including 12 Standard saved edits. | Full exact-head acceptance and archive open. Loft ordered operands are represented, but multi-section physical mapping, partial/interrupted rings, unrestricted body-copy/mirror/scale binding and unqualified generated topology remain distinct capabilities. Luxury upper grip saved replay requires its own evidence; do not claim closure from lower rings. |
+| R6 — Common solid producer and source identity (missed in original audit) | Closed — S185 | Change 0454 and [completion review](../dhf/history/reviews/step0185-semantic-revolved-edges.md): common OperationIR/OperationCollection, exact operands, shared source and receiver paths, command-owned material semantics and static removal regressions. Permanent 50474387794 at 65c25d96 passed 4,744 primary cases; exact snapshot 3177c3db. Catalog diagnostic 50471002480 passed nominal Standard/Luxury and 12 Standard saved edits. | Loft multi-section mapping, partial/interrupted rings, arbitrary copy/mirror/scale bindings and unqualified generated topology remain separate capabilities. Luxury upper-grip saved replay and permanent catalog adoption remain open. |
 
 The [current Change 0454](../dhf/changes/0454-semantic-revolved-edges.md)
 separates the architecture decision, known impact, remaining review
@@ -89,9 +89,7 @@ tests and the catalog diagnostic are separate. The method-level impact
 review is reconciled for Ready; do not infer acceptance from the original
 declaration inventory alone.
 
-Full Draft [50469791008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50469791008) at `bd9a9136` passed 2,708 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,744), plus API evidence. CAD 284.6 s, total 365.6 s, four workers and 1,061 CLI launches. This verifies the common planned receiver traversal and remaining Boolean primitive placement reuse. No product or test changes follow this exact verified revision in the documentation checkpoint. The 180 s objective remains open.
-
-The bounded test-efficiency work is complete and verified. Qualification remains above the 180 s objective. Current method-level review and catalog evidence are recorded in Change 0454 and the ownership inventory; do not infer acceptance from the earlier successful runs. The 261 Python model, verification and build source files at exact catalog DEV `df53812f` have no retired identifiers/imports or direct neutral IR imports under the inspected patterns. The separate Star Knob diagnostic passed both variants and all 12 existing Standard saved edits at the verified S185 revision. Permanent catalog pin adoption remains separate. The bounded R6 impact review is complete for Ready; exact Ready, controlled DEV integration and archive are still open.
+S185 is accepted on DEV `65c25d96600187ce6a81e39b4b70af350705b545`. Ready 50471787020 and permanent [50474387794](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50474387794) passed all five primary gates (4,744 cases, including 971 SolidCraft cases, plus API evidence); exact snapshot `3177c3db440c8f46563b26f11a132bf37f90311f` matches source tree eb8a4227. Extended 50475106507 passed four cases. The [completion review](../dhf/history/reviews/step0185-semantic-revolved-edges.md) reconciles R6 source impact, independent catalog diagnostic and historical performance: 360.8 s archived qualification, 280.6 s CAD, four workers and 1,061 launches. R1–R6 are closed within their recorded scopes. The 180 s objective and permanent catalog pin adoption remain open. No new architecture program.
 
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.
@@ -223,12 +221,16 @@ The maintainer approved the public drill-point API at 15:44 UTC.
 S184 blind-hole drill points (Change 0453, #1126) is accepted on DEV
 f902da01, permanent 50003789148, archive eda3921b verified, Extended
 50004938551 passed. [Completion review](../dhf/history/reviews/step0184-blind-hole-drill-points.md).
-S185 semantic revolved-edge selection and the newly identified R6
-common producer/source-identity correction are in implementation,
-Change 0454 / #1128. S186 Sweep/Pipe/Coil remains the next approved
-functional package, but must reuse the implemented operation contracts
-and cannot be accepted ahead of R6 closure. No new solver-authoring API
-or speculative selector syntax.
+S185 semantic revolved edges and R6 common producer/source identity
+(Change 0454 / #1128) are accepted and archived. S186 Sweep/Pipe/Coil
+remains the next functional package, reusing the accepted operation
+contracts. The [design PR #1119](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1119)
+is reconciled with exact S185 DEV. Independent [research #1131](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50474966426)
+passed 19/19 direct cases, including ordered tangent guides and all
+three Coil quantity pairs for both measured section modes. Review the
+proposed public spelling and physical composition scope before
+allocating the product change. No new solver-authoring API or
+speculative selector syntax.
 
 Selected-face Draft is **already accepted** in S155 (cardinal faces),
 S156 (named contour flanks) and S157 (bounded applied repetition).

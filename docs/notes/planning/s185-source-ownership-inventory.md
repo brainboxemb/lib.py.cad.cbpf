@@ -1,5 +1,7 @@
 # S185 — Source ownership inventory
 
+Accepted S185: DEV `65c25d96`, permanent 50474387794, exact archive `3177c3db`. The [completion review](../../dhf/history/reviews/step0185-semantic-revolved-edges.md) closes the bounded R6 findings. The inventory below retains its original source baseline and chronological evidence; inventory-only rows are not retroactively called method reviews.
+
 Exact inspected source: `b6a9b811e4464b18ee81b1c7fb37347bd023be1a`. Working annex of Change 0454 and existing R6 audit finding. Scope: the entire product package, 248 Python modules. Every path is inventoried against the immutable Git tree. Only rows marked inspected have been read for their declared classes, entry points and imports in this inventory pass. A listed path is not a reviewed or closed architecture finding.
 
 ## First inspected modules

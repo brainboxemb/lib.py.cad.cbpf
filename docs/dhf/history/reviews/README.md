@@ -35,6 +35,7 @@ fresh full qualification.
 | [S155 archived qualification](step0155-selected-face-draft.md) | 301.7 | 219.5 | Same 698 cases and runtime; different hosted execution |
 | [S174 archived qualification](step0174-shared-material-authoring-ownership.md) | 444.9 | 349.4 | Same 886 CAD identities as S173; matched-case median 1.46 |
 | [S184 archived qualification](step0184-blind-hole-drill-points.md) | 368.9 | 292.4 | 964 cases; nine new drill-point identities |
+| [S185 archived qualification](step0185-semantic-revolved-edges.md) | 360.8 | 280.6 | 971 cases; 962 common, matched median 1.03 |
 
 The history shows two different problems: accumulated test workload and
 large changes in the speed of matching tests. For example, S168 added
@@ -49,9 +50,8 @@ For any later performance correction, record the changed CAD command
 workload, exact case identities and observed durations before and after;
 separate real workload reduction from host variation, scheduling and
 reuse. Do not remove independent geometry or persistence obligations
-to achieve a time target. The detailed S185 investigation is ongoing
-in [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128); this index is not its
-premature final report.
+to achieve a time target. The [S185 completion review](step0185-semantic-revolved-edges.md)
+records the accepted permanent comparison and the open 180 s objective.
 
 ### How to interpret the table
 
@@ -144,6 +144,7 @@ premature final report.
 | [S182 — rectangular distance modes](step0182-rectangular-distance-modes.md) | 310.6 | 243.9 | 937 | -101.9 | 0.76 |
 | [S183 — independent extrusion extents](step0183-independent-extrusion-extents.md) | 313.6 | 245.0 | 955 | +3.0 | 0.98 |
 | [S184 — blind hole drill points](step0184-blind-hole-drill-points.md) | 368.9 | 292.4 | 964 | +55.3 | 1.18 |
+| [S185 — semantic revolved edges](step0185-semantic-revolved-edges.md) | 360.8 | 280.6 | 971 | -8.1 | 1.03 |
 
 ## Infrastructure reviews
 

@@ -213,11 +213,12 @@ before committing authoring state; unrelated or invalid operands must
 not partly update the roots. A Hole or plastic operation can represent
 placement intent without becoming an independent solid.
 
-### 3.0 Shape and Operation domain model (S185 candidate)
+### 3.0 Shape and Operation domain model (S185)
 
-The following detailed design describes the implementation candidate
-of Change 0454, not accepted DEV until exact full qualification and
-archive. The prior [S185 object-model review](../../notes/planning/s185-object-model-review.md)
+The following detailed design describes accepted Change 0454 at DEV
+65c25d96, permanent qualification 50474387794 and immutable snapshot
+3177c3db. The [completion review](../history/reviews/step0185-semantic-revolved-edges.md)
+records the reviewed scope and retained limitations. The prior [S185 object-model review](../../notes/planning/s185-object-model-review.md)
 records the defect and earlier architecture evidence. The actual
 source owners are [history.py](../../../src/cbpf/ir/operations/history.py),
 [origin.py](../../../src/cbpf/ir/operations/origin.py),
