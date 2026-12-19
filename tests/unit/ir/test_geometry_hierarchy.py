@@ -50,6 +50,8 @@ def test_geometry_and_operation_contracts_are_distinct() -> None:
     assert isinstance(translated.producer, MoveIR)
     assert translated.producer.source is solid
     assert translated.producer.offset == (2, 3, 4)
+    assert translated.producer.to_dict()["type"] == "move3d"
+    assert moved.to_dict()["type"] == "move2d"
 
 
 def test_open_planar_geometry_is_not_a_material_profile() -> None:

@@ -6,7 +6,7 @@ from cbpf.backend.mitcad.plan import Plan
 from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, Rectangle2DIR, Shape3DIR, SketchIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, JointCutIR, ScaleIR, SplitIR
+from cbpf.ir.shape import JointCutIR, Move3DIR, ScaleIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
@@ -73,7 +73,7 @@ def test_scale_chain_refused_by_mitcad():
     Then: Refuse the unsupported scale without changing the model.
     """
     scaled = Shape3DIR(ScaleIR(Shape3DIR(BoxIR(6, 4, 6)), 2))
-    moved = Shape3DIR(BodyMoveIR(scaled, (1, 0, 0)))
+    moved = Shape3DIR(Move3DIR(scaled, (1, 0, 0)))
     model = ModelIR((moved,))
     authored = model.to_dict()
     with pytest.raises(ForgeError) as caught:

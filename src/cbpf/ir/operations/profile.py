@@ -81,7 +81,7 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
     def to_dict(self) -> dict[str, object]:
         """Serialize the independent placement."""
         return {
-            "type": "profile_move",
+            "type": "move2d",
             "source": self.source.to_dict(),
             "offset": self.offset_dict(),
         }

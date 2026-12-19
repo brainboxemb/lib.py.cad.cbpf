@@ -114,7 +114,7 @@ operations:
     evidence_case: attach_side
   transformations.at:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.at]
-    evidence: cbpf.ir.ShapeIR
+    evidence: cbpf.ir.Shape3DIR
     evidence_case: absolute_composite
   transformations.mirror:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.mirror]
@@ -132,7 +132,7 @@ operations:
     stub: not verified
   transformations.move:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.move]
-    evidence: cbpf.ir.BodyMoveIR
+    evidence: cbpf.ir.Move3DIR
     evidence_case: moved_join
   booleans.add:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.__add__]
@@ -501,27 +501,27 @@ operations:
     stub: not verified
   body.with-material:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.with_material]
-    evidence: cbpf.ir.ShapeIR
+    evidence: cbpf.ir.Shape3DIR
     evidence_case: presentation
     stub: not verified
   body.with-appearance:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.with_appearance]
-    evidence: cbpf.ir.ShapeIR
+    evidence: cbpf.ir.Shape3DIR
     evidence_case: presentation
     stub: not verified
   body.feature-suppress-when:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.feature_suppress_when]
-    evidence: cbpf.ir.ShapeIR
+    evidence: cbpf.ir.Shape3DIR
     evidence_case: optional_cut_set
     stub: not verified
   body.set:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.set]
-    evidence: cbpf.ir.ShapeIR
+    evidence: cbpf.ir.Shape3DIR
     evidence_case: model_set_literal
     stub: not verified
   body.configure:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.configure]
-    evidence: cbpf.ir.ShapeIR
+    evidence: cbpf.ir.Shape3DIR
     evidence_case: configured_body
     stub: not verified
   body.copy:
@@ -534,7 +534,7 @@ operations:
     evidence_case: body_copy
   body.name:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.name]
-    evidence: cbpf.ir.ShapeIR
+    evidence: cbpf.ir.Shape3DIR
     evidence_case: body_copy
   transformations.rotate:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.rotate]

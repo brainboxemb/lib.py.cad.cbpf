@@ -998,7 +998,7 @@ class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
     def to_dict(self) -> dict[str, object]:
         """Retain the source history and relative displacement."""
         return {
-            "type": "body_move",
+            "type": "move3d",
             "source": self.source.to_dict(),
             "offset": self.offset_dict(),
         }
