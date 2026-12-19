@@ -269,7 +269,7 @@ def plan_joint_cut(
         or intent.source.dimensions is not None
         or not all(
             isinstance(entity, (Rectangle2DIR, Circle2DIR))
-            for entity in intent.source.entities
+            for entity in intent.source.entity_geometries()
         )
         or not all(_stable_joint_target(target) for target in geometry.targets)
     ):
@@ -423,7 +423,7 @@ def _attached_pattern_seed(
         or sketch.offset != 0
     ):
         return False
-    entities = sketch.entities
+    entities = sketch.entity_geometries()
     if len(entities) == 1 and isinstance(entities[0], Rectangle2DIR):
         rectangle = entities[0]
         return not any(

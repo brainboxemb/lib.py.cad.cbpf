@@ -515,7 +515,7 @@ existing contour tests and add direct IR evaluation coverage.
 
 #### A03.10 — Planar geometry operations
 
-**Status:** direct IR software checks passed; standalone contour migration implemented, verification open; sketch-owned migration open.
+**Status:** direct IR software checks passed; standalone contour migration implemented and Draft passed; sketch-owned migration open.
 
 Apply A03.07 and A03.08 to all supported planar operations, not just Move.
 
@@ -566,14 +566,21 @@ use the original contour definition for names and the exact operation
 that identifies the contour for ownership. Draft validation preserves
 its existing standalone restriction on moved profiles. The temporary
 coordinate reconstruction function remains only for sketch-owned
-authoring; remove it in A03.11. The new and updated frontend tests are
-not yet verified by CI. Draft 50535503537 rejected a backend import in a
+authoring; remove it in A03.11. The new and updated frontend tests passed in Draft 50535971359. Draft 50535503537 rejected a backend import in a
 frontend test. The translation assertion has been moved to the SolidCraft
 unit tests, using direct IR inputs. Frontend tests only inspect authored IR.
 
 #### A03.11 — Sketch entity ownership
 
-**Status:** open.
+**Status:** consumer migration in progress.
+
+First checkpoint: introduce `entity_source`, `entity_geometry` and
+`entity_geometries` and migrate geometry consumers before changing the
+stored entities. This keeps the current serialization unchanged during
+consumer migration. The geometry accessors calculate on demand; no
+second entity collection is stored. The subsequent checkpoint changes
+frontend registration to retain the operations and updates serialization
+and tests.
 
 Currently, the frontend method Sketch._move() calls Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR does not contain the individual moves.
 

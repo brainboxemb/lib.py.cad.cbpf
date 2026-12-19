@@ -336,7 +336,7 @@ class SketchDimensionsIR:
             raise _invalid("Explicitly declare every initial source as a numeric seed.")
         if sketch.open_chain is not None:
             _validate_seed_values(sketch.open_chain.solver_seed_values())
-        for entity in sketch.entities:
+        for entity in sketch.entity_geometries():
             _validate_seed_values(entity.solver_seed_values())
         if not isinstance(self.constraints, tuple) or not all(
             isinstance(c, SketchGeometricConstraintIR) for c in self.constraints

@@ -168,7 +168,7 @@ class ExtrudeIR(Shape3DOperationIR):
                     or len(profile.entities) != 1
                 ):
                     raise _invalid_taper()
-                profile = profile.entities[0]
+                profile = profile.entity_geometry(0)
             if (
                 not isinstance(profile, (Rectangle2DIR, Circle2DIR))
                 or self.profiles is not None
@@ -361,7 +361,7 @@ class ExtrudeIR(Shape3DOperationIR):
                 or len(source.entities) != 1
             ):
                 raise _unsupported_side_datum()
-            profile = source.entities[0]
+            profile = source.entity_geometry(0)
         else:
             profile = source
         if isinstance(profile, (Rectangle2DIR, RoundedRectangle2DIR)):

@@ -150,7 +150,7 @@ class SketchTranslator:
         commands: list[Command] = [create]
         if sketch.open_chain is not None:
             commands.extend(_translate_open_chain(sketch.open_chain))
-        for entity in sketch.entities:
+        for entity in sketch.entity_geometries():
             translator = self._translators.get(type(entity))
             if translator is None:
                 raise ForgeError(

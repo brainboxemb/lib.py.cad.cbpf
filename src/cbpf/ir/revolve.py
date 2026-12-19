@@ -61,7 +61,7 @@ class RevolveIR(Shape3DOperationIR):
             or not isinstance(self.source.plane, (Plane, ConstructionPlaneIR))
             or len(self.source.entities) != 1
             or self.source.patterns
-            or isinstance(self.source.entities[0], Text2DIR)
+            or isinstance(self.source.entity_geometry(0), Text2DIR)
         ):
             raise _invalid("Expected one standalone closed sketch profile.")
         if not isinstance(self.axis, AxisLineIR) or type(self.sym) is not bool:

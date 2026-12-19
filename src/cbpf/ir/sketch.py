@@ -220,6 +220,29 @@ class SketchIR:
         """Expose the exact ordered authored sketch operations."""
         return OrderedOperationCollection(self.patterns)
 
+    def entity_source(self, index: int) -> Shape2DIR:
+        """Return the exact current expression at a local entity index."""
+        if type(index) is not int or not 0 <= index < len(self.entities):
+            raise ForgeError(
+                "INVALID_SKETCH_REFERENCE",
+                "Unknown sketch entity index.",
+                "model_definition",
+            )
+        return self.entities[index]
+
+    def entity_geometry(self, index: int) -> Entity2DIR:
+        """Calculate one closed entity without changing its authored expression."""
+        entity = self.entity_source(index).entity_geometry()
+        if entity is None:
+            raise ForgeError(
+                "INVALID_SKETCH", "Expected one closed entity.", "model_definition"
+            )
+        return entity
+
+    def entity_geometries(self) -> tuple[Entity2DIR, ...]:
+        """Calculate the closed entities in their existing owner order."""
+        return tuple(self.entity_geometry(i) for i in range(len(self.entities)))
+
     def operation_source(
         self, operation: SketchOperationIR
     ) -> Shape2DIR | SketchOperationIR:

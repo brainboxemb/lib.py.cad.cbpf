@@ -287,9 +287,9 @@ def plan_sheet_profile(
     """Plan a single original skin of straight named blank segments."""
     if selection.kind != "profile":
         return ()
+    contour = sketch.entity_geometry(0) if len(sketch.entities) == 1 else None
     if (
-        len(sketch.entities) != 1
-        or not isinstance(sketch.entities[0], ContourIR)
+        not isinstance(contour, ContourIR)
         or selection.sides not in ("top", "bottom")
     ):
         raise ForgeError(
@@ -297,7 +297,6 @@ def plan_sheet_profile(
             "Named sheet selection requires an exact straight base segment and one skin.",
             "backend_translation",
         )
-    contour = sketch.entities[0]
     result = []
     for name in selection.names:
         if not isinstance(name, str):
@@ -447,6 +446,7 @@ def _material_contour(
     geometry = source.geometry
     if isinstance(geometry, RevolveIR):
         sketch = geometry.source
+        contour = sketch.entity_geometry(0) if len(sketch.entities) == 1 else None
         if (
             scalar_value(geometry.angle) != 360
             or isinstance(geometry.angle, ScalarIR)
@@ -456,10 +456,10 @@ def _material_contour(
             or not isinstance(sketch.plane, Plane)
             or sketch.patterns
             or len(sketch.entities) != 1
-            or not isinstance(sketch.entities[0], ContourIR)
+            or not isinstance(contour, ContourIR)
         ):
             raise _unsupported()
-        return sketch.entities[0], CircularBoundary(
+        return contour, CircularBoundary(
             _axis_origin(geometry), geometry.axis.direction
         )
     if (
@@ -472,14 +472,17 @@ def _material_contour(
     ):
         raise _unsupported()
     plan = translate(geometry)
+    contour = (
+        plan.sketch.entity_geometry(0) if len(plan.sketch.entities) == 1 else None
+    )
     if (
         len(plan.sketch.entities) != 1
         or plan.sketch.patterns
         or not isinstance(plan.sketch.plane, Plane)
-        or not isinstance(plan.sketch.entities[0], ContourIR)
+        or not isinstance(contour, ContourIR)
     ):
         raise _unsupported()
-    return plan.sketch.entities[0], LinearBoundary(*geometry.bounds())
+    return contour, LinearBoundary(*geometry.bounds())
 
 
 def _axis_origin(geometry: RevolveIR) -> XYZ:

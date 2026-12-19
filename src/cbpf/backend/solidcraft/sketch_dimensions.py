@@ -48,7 +48,7 @@ def bind_seed_topology(
     source = (
         sketch.open_chain
         if sketch.open_chain is not None
-        else sketch.entities[len(boundaries) - 1]
+        else sketch.entity_geometry(len(boundaries) - 1)
     )
     if not isinstance(source, (ContourIR, OpenChainIR)):
         raise _invalid("Expected an authored seed boundary.")
@@ -97,7 +97,7 @@ def bind_relationships(
     relations = sketch.dimensions
     if relations is None:
         raise _invalid("Expected authored sketch dimensions.")
-    sources = (sketch.open_chain,) if sketch.open_chain is not None else sketch.entities
+    sources = (sketch.open_chain,) if sketch.open_chain is not None else sketch.entity_geometries()
     if len(boundaries) != len(sources):
         raise _invalid("Missing observed dimension source.")
     seen: set[str] = set()

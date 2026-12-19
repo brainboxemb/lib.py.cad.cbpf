@@ -18,6 +18,7 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
+    from cbpf.ir.geometry import Shape2DIR
     from cbpf.ir.shape import Shape3DIR
     from cbpf.ir.sketch import Entity2DIR, SketchIR
 
@@ -70,7 +71,8 @@ class SketchProjectionIR(OperationIR):
     def __post_init__(self) -> None:
         """Refuse source geometry outside the initial one-curve projection scope."""
         from cbpf.ir.extrude import ExtrudeIR
-        from cbpf.ir.shape import Shape3DIR
+        from cbpf.ir.geometry import Shape2DIR
+    from cbpf.ir.shape import Shape3DIR
         from cbpf.ir.sketch import SketchIR
 
         if (
@@ -163,7 +165,7 @@ class ProjectedCurveReferenceIR:
 
 def sketch_reference(
     sketch: SketchIR,
-    source: Entity2DIR | OpenChainIR | None,
+    source: Shape2DIR | None,
     kind: ReferenceKind,
     member: int | str | None = None,
 ) -> SketchReferenceIR:
@@ -174,6 +176,7 @@ def sketch_reference(
         if len(matches) != 1:
             raise _invalid("Expected exactly one owned sketch entity.")
         entity = matches[0]
+        source = sketch.entity_geometry(entity)
     if (source is None) != (kind in _DATUMS):
         raise _invalid("Expected a sketch datum or an owned geometric source.")
     if isinstance(member, str):
@@ -202,7 +205,7 @@ def resolve_sketch_reference(
     if reference.entity is None:
         source = sketch.open_chain
     elif reference.entity < len(sketch.entities):
-        source = sketch.entities[reference.entity]
+        source = sketch.entity_geometry(reference.entity)
     else:
         raise _invalid("Unknown sketch entity index.")
     member = reference.member

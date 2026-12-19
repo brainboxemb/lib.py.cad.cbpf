@@ -60,7 +60,7 @@ class LoftIR(Shape3DOperationIR):
                 or s.rotation is not None
                 or len(s.entities) != 1
                 or s.patterns
-                or isinstance(s.entities[0], Text2DIR)
+                or isinstance(s.entity_geometry(0), Text2DIR)
                 for s in self.sections
             )
         ):

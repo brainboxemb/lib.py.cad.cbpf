@@ -1457,16 +1457,21 @@ class BodyPatternIR(SourceOperationIR):
             )
         if self.kind == "path":
             path = self.path
+            contour = (
+                path.entity_geometry(0)
+                if isinstance(path, SketchIR) and len(path.entities) == 1
+                else None
+            )
             if (
                 not isinstance(path, SketchIR)
                 or not isinstance(path.plane, Plane)
                 or path.origin is not None
                 or path.rotation is not None
                 or len(path.entities) != 1
-                or not isinstance(path.entities[0], ContourIR)
+                or not isinstance(contour, ContourIR)
                 or path.patterns
                 or any(
-                    vertex.radius is not None for vertex in path.entities[0].vertices
+                    vertex.radius is not None for vertex in contour.vertices
                 )
             ):
                 raise ForgeError(
@@ -2212,7 +2217,7 @@ class DraftIR(SourceOperationIR):
                     "Named Draft requires one contour on a standard or offset sketch plane.",
                     "model_definition",
                 )
-            profile = profile.entities[0]
+            profile = profile.entity_geometry(0)
         while isinstance(profile, (Copy2DIR, Mirror2DIR)):
             profile = profile.source
         if (

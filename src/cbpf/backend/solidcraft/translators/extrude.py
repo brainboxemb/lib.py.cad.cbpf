@@ -80,7 +80,7 @@ class ExtrudePlan:
     def independent_text(self) -> bool:
         """Identify the independent lettering result from the authored sketch."""
         return isinstance(self.sketch.plane, Plane) and any(
-            isinstance(entity, Text2DIR) for entity in self.sketch.entities
+            isinstance(entity, Text2DIR) for entity in self.sketch.entity_geometries()
         )
 
 

@@ -90,7 +90,7 @@ class SheetBaseIR(Shape3DOperationIR):
             or self.blank.rotation is not None
             or self.blank.patterns
             or len(self.blank.entities) != 1
-            or isinstance(self.blank.entities[0], Text2DIR)
+            or isinstance(self.blank.entity_geometry(0), Text2DIR)
         ):
             raise _invalid("Sheet base requires one standalone closed XY profile.")
         if not isinstance(self.rule, SheetRuleIR):
@@ -480,7 +480,9 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         and sketch.origin is None
         and sketch.rotation is None
         and bool(sketch.entities)
-        and not any(isinstance(entity, Text2DIR) for entity in sketch.entities)
+        and not any(
+            isinstance(entity, Text2DIR) for entity in sketch.entity_geometries()
+        )
     ):
         return False
     if not sketch.patterns:
@@ -579,7 +581,9 @@ def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
         or sketch.rotation is not None
         or sketch.patterns
         or len(sketch.entities) < 2
-        or any(isinstance(entity, Text2DIR) for entity in sketch.entities)
+        or any(
+            isinstance(entity, Text2DIR) for entity in sketch.entity_geometries()
+        )
     ):
         return False
     lower, upper = cut.authored_interval()
