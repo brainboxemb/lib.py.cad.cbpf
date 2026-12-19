@@ -8,6 +8,9 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import TYPE_CHECKING, Generic, TypeVar, overload
 
+from cbpf.ir.coordinates import ScalarValue
+from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.geometry import ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 
 if TYPE_CHECKING:
@@ -125,6 +128,21 @@ class OperationIR(ABC):
     def operands(self) -> OperandCollection:
         """Expose the operation's original typed participants or local addresses."""
         ...
+
+
+MoveSourceT = TypeVar("MoveSourceT", bound=ShapeIR)
+MoveOffsetT = TypeVar("MoveOffsetT", bound=tuple[ScalarValue, ...])
+
+
+class MoveIR(OperationIR, Generic[MoveSourceT, MoveOffsetT]):
+    """Relative translation retaining the exact source and displacement."""
+
+    source: MoveSourceT
+    offset: MoveOffsetT
+
+    def offset_dict(self) -> list[float | dict[str, object]]:
+        """Inspect the original displacement without evaluating parameters."""
+        return [dimension_dict(value) for value in self.offset]
 
 
 OperationT = TypeVar("OperationT", bound=OperationIR, covariant=True)

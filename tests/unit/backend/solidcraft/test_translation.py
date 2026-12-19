@@ -7,11 +7,11 @@ from cbpf.backend.solidcraft.translators import SketchTranslator
 from cbpf.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import (
-    BodyMoveIR,
     BooleanIR,
     BoxIR,
     Circle2DIR,
     ModelIR,
+    Move3DIR,
     Rectangle2DIR,
     Shape3DIR,
     SketchIR,
@@ -56,8 +56,8 @@ def test_nested_placement() -> None:
     right_join = Shape3DIR(BooleanIR(a, Shape3DIR(BooleanIR(b, c))))
 
     translator = ShapeTranslator()
-    left = translator.translate_shape(Shape3DIR(BodyMoveIR(left_join, (2, 0, 0))))
-    right = translator.translate_shape(Shape3DIR(BodyMoveIR(right_join, (2, 0, 0))))
+    left = translator.translate_shape(Shape3DIR(Move3DIR(left_join, (2, 0, 0))))
+    right = translator.translate_shape(Shape3DIR(Move3DIR(right_join, (2, 0, 0))))
     for commands in (left, right):
         assert [step.command.operation for step in commands[:3]] == [
             "new",
@@ -89,8 +89,8 @@ def test_repeated_body_moves_preserve_history() -> None:
     """
     a, b = Shape3DIR(BoxIR(30, 30, 5)), Shape3DIR(BoxIR(20, 20, 5))
     joined = Shape3DIR(BooleanIR(a, b))
-    moved_x = Shape3DIR(BodyMoveIR(joined, (2, 0, 0)))
-    moved_y = Shape3DIR(BodyMoveIR(moved_x, (0, 3, 0)))
+    moved_x = Shape3DIR(Move3DIR(joined, (2, 0, 0)))
+    moved_y = Shape3DIR(Move3DIR(moved_x, (0, 3, 0)))
 
     plan = ShapeTranslator().translate_shape(moved_y)
     assert [step.target for step in plan] == [None, 0, 1, 2]

@@ -1,7 +1,7 @@
 """Read authored contour definitions through the shared operation history."""
 
 from cbpf.ir.shape import Shape3DIR
-from cbpf.ir.sketch import ContourIR, ProfileMoveIR, SketchIR
+from cbpf.ir.sketch import ContourIR, Move2DIR, SketchIR
 
 
 def contours(shape: Shape3DIR) -> tuple[ContourIR, ...]:
@@ -16,7 +16,7 @@ def contours(shape: Shape3DIR) -> tuple[ContourIR, ...]:
                 item for item in source.entities if isinstance(item, ContourIR)
             )
         else:
-            while isinstance(source, ProfileMoveIR):
+            while isinstance(source, Move2DIR):
                 source = source.source
             if isinstance(source, ContourIR):
                 result.append(source)

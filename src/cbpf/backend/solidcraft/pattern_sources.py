@@ -7,13 +7,13 @@ from cbpf.ir.operations.history import receiver_history
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.shape import (
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     DraftIR,
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
+    Move3DIR,
     Shape3DIR,
 )
 from cbpf.ir.sketch import SketchIR
@@ -122,7 +122,7 @@ def symbolic_cylinder_join_chain(
 
 def moved_cylinder_chain(node: Shape3DIR) -> tuple[Shape3DIR, ...] | None:
     """Recognize an unannotated relative move chain ending in a cylinder."""
-    if not isinstance(node.geometry, BodyMoveIR):
+    if not isinstance(node.geometry, Move3DIR):
         return None
     chain = []
     for snapshot in node.operations.snapshots():
@@ -135,7 +135,7 @@ def moved_cylinder_chain(node: Shape3DIR) -> tuple[Shape3DIR, ...] | None:
         ):
             return None
         chain.append(snapshot)
-        if isinstance(snapshot.geometry, BodyMoveIR):
+        if isinstance(snapshot.geometry, Move3DIR):
             continue
         if isinstance(snapshot.geometry, CylinderIR):
             return tuple(chain)

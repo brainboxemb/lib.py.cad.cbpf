@@ -27,7 +27,7 @@ from cbpf.ir.pose import OwnerPoses, Pose
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
-    BodyMoveIR,
+    Move3DIR,
     Shape3DIR,
     SplitSideIR,
     split_history,
@@ -833,7 +833,7 @@ def _bind_role_payload(
         if first:
             bound["producer"] = payload["producer"]
         result["geometry"] = bound
-    elif isinstance(geometry, BodyMoveIR):
+    elif isinstance(geometry, Move3DIR):
         source = payload["source"]
         assert isinstance(source, dict)
         _bind_role_payload(geometry.source, source, producers)

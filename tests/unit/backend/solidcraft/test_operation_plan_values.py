@@ -31,10 +31,10 @@ from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyCopyIR,
     BodyMirrorIR,
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     FeatureMirrorIR,
+    Move3DIR,
     Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, Text2DIR
@@ -60,7 +60,7 @@ def test_named_mirror_plan_preserves_exact_source_and_survivor():
     """
     source = Shape3DIR(BoxIR(10, 6, 4), name="Part")
     mirrored = Shape3DIR(BodyMirrorIR(source, Plane.YZ), name="Part")
-    moved = Shape3DIR(BodyMoveIR(mirrored, (20, 0, 0)))
+    moved = Shape3DIR(Move3DIR(mirrored, (20, 0, 0)))
     actual = shape.ShapeTranslator().translate_shape(moved)
     expected = [
         plan.PlannedCommand(
@@ -107,10 +107,10 @@ def test_planned_pattern_results_distinguish_intent(count):
         "single",
     ]
     assert applied_plan[-1].command.feature_sources == (1,)
-    moved = Shape3DIR(BodyMoveIR(applied, (2, 0, 0)))
+    moved = Shape3DIR(Move3DIR(applied, (2, 0, 0)))
     assert translator.translate_shape(moved)[-1].result_role == "single"
     with pytest.raises(ForgeError) as caught:
-        translator.translate_shape(Shape3DIR(BodyMoveIR(whole, (2, 0, 0))))
+        translator.translate_shape(Shape3DIR(Move3DIR(whole, (2, 0, 0))))
     assert caught.value.code == "INVALID_BODY_COPY"
     assert caught.value.phase == "backend_translation"
     assert str(caught.value) == (
@@ -135,7 +135,7 @@ def test_planned_text_result_does_not_predict_glyph_count(letters):
     assert translator.translate_shape(normal)[-1].result_role == "single"
     assert translator.translate_shape(text)[-1].result_role == "terminal_text"
     with pytest.raises(ForgeError) as caught:
-        translator.translate_shape(Shape3DIR(BodyMoveIR(text, (2, 0, 0))))
+        translator.translate_shape(Shape3DIR(Move3DIR(text, (2, 0, 0))))
     assert caught.value.code == "INVALID_BODY_COPY"
     assert caught.value.phase == "backend_translation"
     assert str(caught.value) == (

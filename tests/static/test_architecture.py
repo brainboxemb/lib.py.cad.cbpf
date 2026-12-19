@@ -650,6 +650,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.shape",
         },
         "ir/operations/history.py": {
+            "cbpf.ir.dimensions",
+            "cbpf.ir.geometry",
             "cbpf.shared.geometry",
             "cbpf.shared.geometry.scale_pivot",
             "cbpf.ir.coordinates",
@@ -1453,7 +1455,6 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.geometry",
             "cbpf.ir.operations.history",
             "dataclasses",
-            "cbpf.ir.dimensions",
             "cbpf.ir.primitives2d.profile",
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
@@ -2399,7 +2400,7 @@ def test_engine_has_no_concrete_geometry_dependency() -> None:
                 "BoxCommand",
                 "BooleanShape",
                 "BooleanIR",
-                "BodyMoveIR",
+                "Move3DIR",
                 "Cylinder",
                 "CylinderIR",
                 "Sphere",
@@ -2583,6 +2584,8 @@ def test_retired_ir_geometry_and_operation_names_are_absent() -> None:
         "AuthoredOperationIR",
         "AuthoredOriginIR",
         "RigidDatumOperationIR",
+        "BodyMoveIR",
+        "ProfileMoveIR",
     }
     for path in SOURCE.rglob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"))

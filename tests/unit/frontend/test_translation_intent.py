@@ -4,7 +4,7 @@ import pytest
 
 from cbpf import Box, ForgeError
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import BodyMoveIR, BooleanIR, BoxIR, Shape3DIR
+from cbpf.ir import BooleanIR, BoxIR, Move3DIR, Shape3DIR
 
 
 @pytest.mark.parametrize("offsets", [(0, 0, 0), (1, -2, 3.5), (-1, 0, -5)])
@@ -35,10 +35,10 @@ def test_move_preserves_composition_order() -> None:
     stacked = lower | upper.move(z=6.5)
     expected = BooleanIR(lower.to_ir(), upper.move(z=6.5).to_ir())
     assert stacked.to_ir() == Shape3DIR(expected)
-    moved = Shape3DIR(BodyMoveIR(Shape3DIR(expected), (2, 0, 0)))
+    moved = Shape3DIR(Move3DIR(Shape3DIR(expected), (2, 0, 0)))
     assert stacked.move(x=2).to_ir() == moved
     assert stacked.move(x=2).move(y=4).to_ir() == Shape3DIR(
-        BodyMoveIR(moved, (0, 4, 0))
+        Move3DIR(moved, (0, 4, 0))
     )
     assert stacked.move().to_ir() == stacked.to_ir()
     assert upper.move(z=5).move(z=-1).to_ir() == Shape3DIR(BoxIR(20, 20, 8), (0, 0, 4))

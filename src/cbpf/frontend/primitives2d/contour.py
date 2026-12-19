@@ -16,7 +16,7 @@ from cbpf.frontend.named_references import (
 from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.sketch import _scope_error, active_sketch
 from cbpf.ir.scalar import ScalarIR, scale_scalar
-from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileMoveIR, Shape2DIR
+from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, Move2DIR, Shape2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 
@@ -79,7 +79,7 @@ class Contour2D(Shape2D):
 
     def _contour(self) -> ContourIR:
         entity = self._entity
-        while isinstance(entity, ProfileMoveIR):
+        while isinstance(entity, Move2DIR):
             entity = entity.source
         assert isinstance(entity, ContourIR)
         return entity
@@ -121,7 +121,7 @@ def _reflect(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
     ) -> tuple[float | ScalarIR, float | ScalarIR]:
         return scale_scalar(value[0], sx), scale_scalar(value[1], sy)
 
-    if isinstance(entity, ProfileMoveIR):
+    if isinstance(entity, Move2DIR):
         return replace(
             entity, source=_reflect(entity.source, sx, sy), offset=point(entity.offset)
         )

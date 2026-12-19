@@ -5,13 +5,13 @@ from dataclasses import dataclass
 import pytest
 
 from cbpf.ir import (
-    BodyMoveIR,
     BooleanIR,
     BoxIR,
     ComponentIR,
     ConeIR,
     CylinderIR,
     ModelIR,
+    Move3DIR,
     Shape3DIR,
     SphereIR,
     TorusIR,
@@ -91,7 +91,7 @@ def test_boolean_and_source_operations_own_authored_origins():
     right = Shape3DIR(BoxIR(8, 8, 8), position=(2, 1, 0))
     joined = Shape3DIR(BooleanIR(left, right))
     offset = ParameterIR("offset_mm", LiteralIR(7), "mm")
-    moved = Shape3DIR(BodyMoveIR(joined, (offset, 0, 0)))
+    moved = Shape3DIR(Move3DIR(joined, (offset, 0, 0)))
 
     assert left.producer.origin_coordinates() is None
     assert left.origin_coordinates() == (3, 4, 5)
@@ -241,7 +241,7 @@ def test_absolute_primitive_placement_uses_declared_move_lineage():
     stock = Shape3DIR(BoxIR(20, 8, 6), position=(1, 2, 3), anchor=Anchor.BOTTOM)
     moved = Shape3DIR(IndependentMoveIR(stock))
     placed = moved.positioned(10, 20, 30, Anchor.TOP)
-    assert isinstance(placed.geometry, BodyMoveIR)
+    assert isinstance(placed.geometry, Move3DIR)
     assert placed.geometry.source is moved
     assert placed.geometry.offset == (5, 18, 21)
     assert placed.origin_coordinates() == (10, 20, 24)

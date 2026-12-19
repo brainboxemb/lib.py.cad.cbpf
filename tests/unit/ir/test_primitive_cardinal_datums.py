@@ -12,9 +12,9 @@ from cbpf.ir.scalar import BinaryIR, LiteralIR, scalar_value
 from cbpf.ir.shape import (
     AlignmentIR,
     AttachmentIR,
-    BodyMoveIR,
     BodyRenameIR,
     BodyRotateIR,
+    Move3DIR,
     PrimitivePlacementIR,
     Reference,
     ScaleIR,
@@ -230,7 +230,7 @@ def test_scale_pivot_relative_vector_through_ordered_transforms():
     """
     stock = Shape3DIR(BoxIR(6, 4, 8), anchor=Anchor.FRONT_BOTTOM_LEFT)
     shift = ParameterIR("shift_mm", LiteralIR(10), "mm")
-    moved = Shape3DIR(BodyMoveIR(stock, (shift, 20, 30)))
+    moved = Shape3DIR(Move3DIR(stock, (shift, 20, 30)))
     rotated = Shape3DIR(BodyRotateIR(moved, (0, 0, 90)))
     scaled = Shape3DIR(ScaleIR(rotated, (2, 3, 1), (10, 20, 30)))
     point = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)

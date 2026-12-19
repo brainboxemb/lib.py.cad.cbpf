@@ -24,7 +24,7 @@ from cbpf.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
     Entity2DIR,
-    ProfileMoveIR,
+    Move2DIR,
     Rectangle2DIR,
     Shape2DIR,
     SketchIR,
@@ -244,7 +244,7 @@ def _interval_command(
 def _entity(source: Shape2DIR) -> Entity:
     if isinstance(source, Entity2DIR):
         return source
-    if isinstance(source, ProfileMoveIR):
+    if isinstance(source, Move2DIR):
         return _entity(source.source).translated(*source.offset)
     raise _unsupported()
 

@@ -4,7 +4,7 @@ import pytest
 
 from cbpf import Box, Component, ForgeError, Plane
 from cbpf.frontend.authoring import collect_roots
-from cbpf.ir import BodyMirrorIR, BodyMoveIR, Shape3DIR
+from cbpf.ir import BodyMirrorIR, Move3DIR, Shape3DIR
 
 
 @pytest.mark.parametrize(
@@ -25,7 +25,7 @@ def test_mirror_origin_and_immutable_source(plane, expected) -> None:
     assert mirrored.to_ir().origin_position() == expected
     assert source.to_ir().origin_position() == (2, 3, 4)
     assert mirrored.move(x=1).to_ir() == Shape3DIR(
-        BodyMoveIR(mirrored.to_ir(), (1, 0, 0))
+        Move3DIR(mirrored.to_ir(), (1, 0, 0))
     )
 
 

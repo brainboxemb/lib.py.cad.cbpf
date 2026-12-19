@@ -33,7 +33,6 @@ from cbpf.ir.shape import (
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
@@ -41,6 +40,7 @@ from cbpf.ir.shape import (
     Face,
     FeatureMirrorIR,
     JointCutIR,
+    Move3DIR,
     Reference,
     ScaleIR,
     Shape3DIR,
@@ -154,7 +154,7 @@ def test_independent_body_history_stops_at_boundary(kind):
     else:
         geometry = BodyPatternIR(cut, "linear", (2,), (30,), (1, 0, 0))
     boundary = Shape3DIR(geometry)
-    moved = Shape3DIR(BodyMoveIR(boundary, (2, 0, 0)))
+    moved = Shape3DIR(Move3DIR(boundary, (2, 0, 0)))
     relation = lineage_of(boundary)
     assert relation is not None and relation.continuity is Continuity.BOUNDARY
     assert tuple(map(id, receiver_history(moved))) == (id(moved), id(boundary))
@@ -238,7 +238,7 @@ def test_intersection_is_ancestry_not_an_applied_feature_seed():
     cut = Shape3DIR(BooleanIR(base, tool, "cut"))
     mask = Shape3DIR(BoxIR(10, 10, 10))
     intersect = Shape3DIR(BooleanIR(cut, mask, "intersect"))
-    moved = Shape3DIR(BodyMoveIR(intersect, (1, 0, 0)))
+    moved = Shape3DIR(Move3DIR(intersect, (1, 0, 0)))
     assert resolve_applied(moved, tool) is cut
     assert moved.operations.offsets((cut,)) == (2,)
     assert moved.operations.resolve_refs((2,))[0] is cut
@@ -265,7 +265,7 @@ def test_receiver_walk_rejects_cycles_by_identity():
     base = Shape3DIR(BoxIR(20, 20, 4))
     tool = Shape3DIR(BoxIR(2, 2, 8))
     cut = Shape3DIR(BooleanIR(base, tool, "cut"))
-    geometry = BodyMoveIR(cut, (1, 0, 0))
+    geometry = Move3DIR(cut, (1, 0, 0))
     moved = Shape3DIR(geometry)
     object.__setattr__(geometry, "source", moved)
     with pytest.raises(ForgeError, match="Cyclic receiver history"):
@@ -332,7 +332,7 @@ def test_operation_identity_is_independent_of_feature_eligibility(kind):
     equal = Shape3DIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
     tool = Shape3DIR(BoxIR(2, 2, 8))
     cut = Shape3DIR(BooleanIR(modifier, tool, "cut"))
-    moved = Shape3DIR(BodyMoveIR(cut, (1, 0, 0)))
+    moved = Shape3DIR(Move3DIR(cut, (1, 0, 0)))
 
     (matched,) = operation_matches(moved, modifier)
     assert matched is modifier
@@ -458,7 +458,7 @@ def test_shared_operation_refs_round_trip(reverse):
     cutter = Shape3DIR(BoxIR(2, 2, 8))
     cut = Shape3DIR(BooleanIR(base, cutter, "cut"))
     bevel = Shape3DIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
-    moved = Shape3DIR(BodyMoveIR(bevel, (1, 0, 0)))
+    moved = Shape3DIR(Move3DIR(bevel, (1, 0, 0)))
     selected = (bevel, cut) if reverse else (cut, bevel)
 
     refs = moved.operations.offsets(selected, eligible=is_pattern_source)
@@ -553,25 +553,25 @@ def test_move_authoring_preserves_existing_placement_boundary(kind):
         owner = Shape3DIR(geometry)
     literal = owner.translated(3, -2, 4)
     if kind == "cut":
-        assert isinstance(literal.geometry, BodyMoveIR)
+        assert isinstance(literal.geometry, Move3DIR)
         assert literal.geometry.source is owner
-        assert literal.geometry == BodyMoveIR(owner, (3, -2, 4))
+        assert literal.geometry == Move3DIR(owner, (3, -2, 4))
         assert owner.translated(0, 0, 0) is owner
     else:
         assert literal.geometry is owner.geometry
         assert literal.position == (3, -2, 4)
         with pytest.raises(ForgeError, match="Expected a composite body"):
-            BodyMoveIR(owner, (3, -2, 4))
+            Move3DIR(owner, (3, -2, 4))
     offset = ParameterIR("offset_mm", LiteralIR(-5), "mm")
     symbolic = owner.translated(offset, 0, 0)
-    assert isinstance(symbolic.geometry, BodyMoveIR)
+    assert isinstance(symbolic.geometry, Move3DIR)
     assert symbolic.geometry.source is owner
     assert symbolic.geometry.offset[0] is offset
-    assert symbolic.geometry == BodyMoveIR(owner, (offset, 0, 0))
+    assert symbolic.geometry == Move3DIR(owner, (offset, 0, 0))
     with pytest.raises(
         ForgeError, match="Expected nonzero offset|Expected a composite body"
     ):
-        BodyMoveIR(owner, (0, 0, 0))
+        Move3DIR(owner, (0, 0, 0))
 
 
 @pytest.mark.verifies("VER-SHAPE-OPERATION-OBJECTS", id="TEST-SHAPE-OPERATION-OBJECTS")
@@ -588,7 +588,7 @@ def test_shape_owns_original_operations_and_operands():
         BodyPatternIR(drill, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
     )
     bevel = Shape3DIR(EdgeModifierIR(pattern, 0.5, Edges.HORIZONTAL, kind="chamfer"))
-    moved = Shape3DIR(BodyMoveIR(bevel, (2, 0, 0)))
+    moved = Shape3DIR(Move3DIR(bevel, (2, 0, 0)))
     expected = (base, cut, drill, pattern, bevel, moved)
     operations = moved.operations.ordered()
     assert len(operations) == len(expected)
@@ -663,7 +663,7 @@ def test_shape_accepts_a_new_operation_without_a_concrete_type_list():
     assert body.to_dict()["geometry"] == {"type": "independent_producer"}
     assert body.center_position() == (0, 0, 0)
     moved = body.translated(1, 2, 3)
-    assert isinstance(moved.geometry, BodyMoveIR)
+    assert isinstance(moved.geometry, Move3DIR)
     assert moved.geometry.source is body
     with pytest.raises(ForgeError, match="Composite references"):
         body.orientation_frame()
@@ -709,7 +709,7 @@ def test_restricted_origin_retains_exact_selected_partition_role():
     base = Shape3DIR(BoxIR(20, 20, 4))
     split = Shape3DIR(SplitIR(base, Plane.YZ))
     side = Shape3DIR(SplitSideIR(split, Keep.POSITIVE))
-    moved = Shape3DIR(BodyMoveIR(side, (2, 0, 0)))
+    moved = Shape3DIR(Move3DIR(side, (2, 0, 0)))
     complete = restricted_origin(split)
     retained = restricted_origin(moved)
     assert complete is not None
@@ -736,7 +736,7 @@ def test_join_operand_history_uses_the_producer_contract():
 
     base = Shape3DIR(IndependentProducer())
     first = Shape3DIR(BoxIR(2, 2, 8))
-    second = Shape3DIR(BodyMoveIR(Shape3DIR(BodyCopyIR(base)), (3, 0, 0)))
+    second = Shape3DIR(Move3DIR(Shape3DIR(BodyCopyIR(base)), (3, 0, 0)))
     joined = Shape3DIR(BooleanIR(base, first, "join"))
     final = Shape3DIR(BooleanIR(joined, second, "join"))
     assert tuple(map(id, final.join_operands())) == tuple(
@@ -948,7 +948,7 @@ def test_group_offset_queries_each_walk_receiver_once(monkeypatch):
     base = Shape3DIR(BoxIR(20, 20, 6))
     tool = Shape3DIR(BoxIR(2, 2, 8))
     cut = Shape3DIR(BooleanIR(base, tool, "cut"))
-    moved = Shape3DIR(BodyMoveIR(cut, (2, 0, 0)))
+    moved = Shape3DIR(Move3DIR(cut, (2, 0, 0)))
     bevel = Shape3DIR(EdgeModifierIR(moved, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     original = ShapeOperationCollection.snapshots
     walks = []

@@ -491,7 +491,7 @@ Component and occurrence ownership remains distinct.
 | Observed sketch relationships | The SolidCraft relationship binder validates original and projected curve inventories once for anchors, dimensions and geometric constraints. The executor retains authored command order and independent solved identity/value checks. |
 | Restricted result metadata | Shape3DIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver's name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata. |
 | Reference admission | Face and Reference use one Shape3DIR check against the existing restricted material history. Analytic datum calculations and observed face binding retain their separate responsibilities. |
-| Relative Move | Retained and ordinary composite results use the same ordered BodyMoveIR construction. Both Move authoring paths consult the same material restriction guard. Selected-side activation and exact owner accounting remain separate from construction. |
+| Relative Move | Move2DIR and Move3DIR share MoveIR, the original source and displacement contract. Retained and ordinary composite results use the same ordered Move3DIR construction. Both Move authoring paths consult the same material restriction guard. Selected-side activation and exact owner accounting remain separate from construction. |
 | Applied Pattern and Mirror sources | Both use the same exact receiver offsets and `ShapeOperationCollection.resolve_refs()`. Encoding and decoding walk the original receiver only once per selection. One or more original operations are stored as `operation_refs`; a named Feature handle resolves the same original operation as its applied operand. Backend eligibility is separate from identity. |
 | Source continuity | RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival. |
 | Application | Existing Operand/Application prepares exact ordered receiver snapshots. Validation uses lineage receiver identity and SAME continuity, then commits through existing atomic registration. |
@@ -552,7 +552,9 @@ Shape3DOperationIR <|-- BooleanIR
 Shape3DOperationIR <|-- ScaleIR
 Shape3DOperationIR <|-- SourceOperationIR
 SourceOperationIR <|-- DatumPreservingOperationIR
-DatumPreservingOperationIR <|-- BodyMoveIR
+OperationIR <|-- MoveIR
+MoveIR <|-- Move3DIR
+DatumPreservingOperationIR <|-- Move3DIR
 DatumPreservingOperationIR <|-- BodyRotateIR
 DatumPreservingOperationIR <|-- BodyRenameIR
 SourceOperationIR <|-- BodyCopyIR
@@ -857,7 +859,9 @@ PrimitiveGeometryIR <|-- CentrallySymmetricPrimitiveIR
 CentrallySymmetricPrimitiveIR <|-- BoxIR
 Shape3DOperationIR <|-- SourceOperationIR
 SourceOperationIR <|-- DatumPreservingOperationIR
-DatumPreservingOperationIR <|-- BodyMoveIR
+OperationIR <|-- MoveIR
+MoveIR <|-- Move3DIR
+DatumPreservingOperationIR <|-- Move3DIR
 DatumPreservingOperationIR <|-- BodyRenameIR
 DatumPreservingOperationIR <|-- BodyRotateIR
 DatumPreservingOperationIR --> "1" Shape3DIR : source
@@ -1384,7 +1388,7 @@ class OperationIR {
 }
 class Shape3DOperationIR
 class Boolean2DIR
-class ProfileMoveIR
+class Move2DIR
 class OperandCollection
 class SketchIR {
     entities
@@ -1459,7 +1463,8 @@ class PlacementIR
 class JointIR
 OperationIR <|-- Shape3DOperationIR
 OperationIR <|-- Boolean2DIR
-OperationIR <|-- ProfileMoveIR
+OperationIR <|-- MoveIR
+MoveIR <|-- Move2DIR
 OperationIR <|-- SketchOperationIR
 OperationIR <|-- OccurrenceOperationIR
 OperationIR ..> OperandCollection : derived view
@@ -1490,7 +1495,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
-| Shape2D | Primitive geometry seeds implement Shape2DIR; explicit Boolean2DIR and ProfileMoveIR expressions also implement OperationIR. Original operands are retained. | Open paths remain geometry but are not valid material profiles. |
+| Shape2D | Primitive geometry seeds implement Shape2DIR; explicit Boolean2DIR and Move2DIR expressions also implement OperationIR. Original operands are retained. | Open paths remain geometry but are not valid material profiles. |
 | Sketch | Positioned Entity2DIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
 | Shape3D | Exact immutable result snapshots, Shape3DOperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
@@ -1522,9 +1527,9 @@ closed entity classes implement it. The shared translation method
 computes symbolic coordinates and delegates immutable reconstruction to
 the concrete entity's typed with_position method. This preserves existing
 dataclass fields and constructor order without unchecked casts. Sketch
-authoring updates the existing owner slot; independent ProfileMoveIR
+authoring updates the existing owner slot; independent Move2DIR
 lowering uses the same entity translation without consuming the
-original expression. Boolean2DIR and ProfileMoveIR remain independent
+original expression. Boolean2DIR and Move2DIR remain independent
 material expressions. OpenChainIR is also a Shape2DIR, but its
 is_profile_expression() returns false. Boolean and extrusion validation
 reject it as a material profile.
@@ -1537,9 +1542,10 @@ ShapeIR <|-- Shape3DIR
 Shape2DIR <|-- Entity2DIR
 Shape2DIR <|-- OpenChainIR
 OperationIR <|-- Boolean2DIR
-OperationIR <|-- ProfileMoveIR
+OperationIR <|-- MoveIR
+MoveIR <|-- Move2DIR
 Shape2DIR <|-- Boolean2DIR
-Shape2DIR <|-- ProfileMoveIR
+Shape2DIR <|-- Move2DIR
 Entity2DIR <|-- Rectangle2DIR
 Entity2DIR <|-- Circle2DIR
 Entity2DIR <|-- ContourIR
@@ -1552,7 +1558,7 @@ Entity2DIR <|-- Text2DIR
 SketchIR --> "0..*" Entity2DIR : owned local entities
 SketchIR --> "0..1" OpenChainIR : separate path
 Boolean2DIR --> "2" Shape2DIR : original operands
-ProfileMoveIR --> "1" Shape2DIR : original source
+Move2DIR --> "1" Shape2DIR : original source
 class Entity2DIR {
     <<abstract>>
     position
@@ -1595,7 +1601,7 @@ retain their existing ordered owner data. No second stored operation
 graph is introduced. Only the solid cut has a material receiver; the
 linked copy does not consume its definition, and the sketch address is
 resolved inside its exact owner. Explicit planar operations also implement the operand contract:
-Boolean2DIR retains both original profiles and ProfileMoveIR its source
+Boolean2DIR retains both original profiles and Move2DIR its source
 expression. Primitive planar seeds remain geometry, not operations. The diagrams
 describe the candidate code, not a new public modeling API.
 

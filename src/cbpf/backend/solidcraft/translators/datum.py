@@ -8,7 +8,7 @@ from cbpf.backend.solidcraft.faces import NativeFace
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
-from cbpf.ir.shape import BodyMoveIR, BooleanIR, Face, Reference, ScalarXYZ, Shape3DIR
+from cbpf.ir.shape import BooleanIR, Face, Move3DIR, Reference, ScalarXYZ, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
 from cbpf.shared.geometry.frame import Frame, dot, sub
@@ -107,7 +107,7 @@ def _box_center(owner: Shape3DIR) -> tuple[ScalarXYZ, BoxIR]:
     geometry = owner.geometry
     if isinstance(geometry, BoxIR):
         return owner.primitive_center_coordinates(), geometry
-    if isinstance(geometry, BodyMoveIR):
+    if isinstance(geometry, Move3DIR):
         center, box = _box_center(geometry.source)
         x, y, z = center
         dx, dy, dz = geometry.offset

@@ -6,10 +6,10 @@ from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.plastic import BossIR, PlasticIR
 from cbpf.ir.shape import (
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     EdgeModifierIR,
+    Move3DIR,
     Shape3DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -37,7 +37,7 @@ def test_new_selector_fails_closed_before_native_lowering(kind):
         )
     else:
         receiver = (
-            Shape3DIR(BodyMoveIR(applied, (1, 0, 0)))
+            Shape3DIR(Move3DIR(applied, (1, 0, 0)))
             if kind == "earlier-cylinder"
             else applied
         )
@@ -68,7 +68,7 @@ def test_modifier_source_is_identified_but_not_realized(kind):
     """
     base = Shape3DIR(BoxIR(30, 20, 6))
     applied = Shape3DIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
-    receiver = Shape3DIR(BodyMoveIR(applied, (1, 0, 0)))
+    receiver = Shape3DIR(Move3DIR(applied, (1, 0, 0)))
     geometry = BodyPatternIR(
         receiver,
         "linear",

@@ -2,9 +2,13 @@
 
 from dataclasses import dataclass
 
-from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.geometry import Shape2DIR
-from cbpf.ir.operations.history import OperandCollection, OperandReference, OperationIR
+from cbpf.ir.operations.history import (
+    MoveIR,
+    OperandCollection,
+    OperandReference,
+    OperationIR,
+)
 from cbpf.ir.primitives2d.profile import validate_position
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
@@ -52,7 +56,7 @@ class Boolean2DIR(Shape2DIR, OperationIR):
 
 
 @dataclass(frozen=True)
-class ProfileMoveIR(Shape2DIR, OperationIR):
+class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | ScalarIR]]):
     """Translate a planar expression without changing either operand."""
 
     source: Shape2DIR
@@ -60,6 +64,10 @@ class ProfileMoveIR(Shape2DIR, OperationIR):
 
     def __post_init__(self) -> None:
         """Validate local displacement."""
+        if not isinstance(self.source, Shape2DIR):
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected planar geometry.", "model_definition"
+            )
         validate_position(self.offset)
 
     def is_profile_expression(self) -> bool:
@@ -75,5 +83,5 @@ class ProfileMoveIR(Shape2DIR, OperationIR):
         return {
             "type": "profile_move",
             "source": self.source.to_dict(),
-            "offset": [dimension_dict(value) for value in self.offset],
+            "offset": self.offset_dict(),
         }

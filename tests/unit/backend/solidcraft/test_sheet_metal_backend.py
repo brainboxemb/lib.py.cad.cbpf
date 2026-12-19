@@ -20,7 +20,7 @@ from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR, Shape3DIR
+from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, BooleanIR, Move3DIR, Shape3DIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -664,7 +664,7 @@ def test_component_independent_sheet_and_solid_roots():
         name="Spring",
     )
     rotated = Shape3DIR(BodyRotateIR(second, (180, 0, 0)), name="Spring")
-    placed = Shape3DIR(BodyMoveIR(rotated, (0, 60, 0)), name="Spring")
+    placed = Shape3DIR(Move3DIR(rotated, (0, 60, 0)), name="Spring")
     pin = Shape3DIR(CylinderIR(4, 8), name="Pin")
     owner = ComponentIR("Base", (first, placed, pin))
     translator = ShapeTranslator()

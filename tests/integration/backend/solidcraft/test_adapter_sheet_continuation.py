@@ -15,7 +15,7 @@ from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR
+from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, BooleanIR, Move3DIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -1307,7 +1307,7 @@ def test_adapter_grouped_sheet_bodies_saved_edits(
         name="Spring",
     )
     rotated = Shape3DIR(BodyRotateIR(spring, (180, 0, 0)), name="Spring")
-    placed = Shape3DIR(BodyMoveIR(rotated, (0, 100, 0)), name="Spring")
+    placed = Shape3DIR(Move3DIR(rotated, (0, 100, 0)), name="Spring")
     pin = Shape3DIR(CylinderIR(4, 8), position=(60, 100, 0), name="Pin")
     part = ComponentIR("Base", (foot, placed, pin))
     linked = OccurrenceIR(part, "Linked")

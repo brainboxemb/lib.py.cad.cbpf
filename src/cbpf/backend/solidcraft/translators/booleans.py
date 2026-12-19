@@ -19,7 +19,6 @@ from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import (
     AttachmentIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
@@ -27,6 +26,7 @@ from cbpf.ir.shape import (
     Face,
     HoleIR,
     JointCutIR,
+    Move3DIR,
     PlasticIR,
     PrimitivePlacementIR,
     Reference,
@@ -84,7 +84,7 @@ def plan_boolean(
         and context.is_pattern_source(shape)
     ):
         tool = geometry.right
-        while isinstance(tool.geometry, BodyMoveIR):
+        while isinstance(tool.geometry, Move3DIR):
             tool = tool.geometry.source
         if isinstance(tool.geometry, BooleanIR):
             leaves = _composed_cut_leaves(geometry.right, position, context)
@@ -293,7 +293,7 @@ def _stable_joint_target(node: Shape3DIR) -> bool:
         or node.operation_name is not None
     ):
         return False
-    if isinstance(node.geometry, BodyMoveIR):
+    if isinstance(node.geometry, Move3DIR):
         return _stable_joint_target(node.geometry.source)
     return isinstance(node.geometry, BoxIR) or (
         isinstance(node.geometry, CylinderIR) and node.geometry.axis is Axis.Z
@@ -378,7 +378,7 @@ def _moved_cylinder_center(
     offset: ScalarXYZ = position
     for node in chain[:-1]:
         move = node.geometry
-        assert isinstance(move, BodyMoveIR)
+        assert isinstance(move, Move3DIR)
         x, y, z = offset
         px, py, pz = node.position
         dx, dy, dz = move.offset
@@ -511,7 +511,7 @@ def _composed_cut_leaves(
         return [(shape, (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz)))]
     px, py, pz = shape.position
     offset = (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
-    if isinstance(geometry, BodyMoveIR):
+    if isinstance(geometry, Move3DIR):
         dx, dy, dz = geometry.offset
         x, y, z = offset
         return _composed_cut_leaves(

@@ -9,7 +9,7 @@ from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, Shape3DIR, ShellIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyRotateIR, BooleanIR, Face
+from cbpf.ir.shape import BodyCopyIR, BodyRotateIR, BooleanIR, Face, Move3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
 
@@ -145,7 +145,7 @@ def test_shell_face_provenance_preserves_native_history_boundaries():
     shell = ShellIR(source, 2, (Faces.TOP,))
     owner = Shape3DIR(shell)
     observed = {id(shell): {Faces.INNER_BOTTOM: ("F2:floor",)}}
-    moved = Shape3DIR(BodyMoveIR(owner, (5, 0, 0)))
+    moved = Shape3DIR(Move3DIR(owner, (5, 0, 0)))
     assert shell_face_name(Face(moved, Faces.INNER_BOTTOM), observed) == "F2:floor"
     for geometry in (BodyCopyIR(owner), BodyRotateIR(owner, (0, 0, 90))):
         with pytest.raises(ForgeError) as caught:
@@ -166,7 +166,7 @@ def test_shell_lineage_follows_only_the_exact_receiver():
     observed = {id(shell): {Faces.INNER_BOTTOM: ("F2:floor",)}}
     tool = Shape3DIR(BoxIR(5, 5, 5))
     joined = Shape3DIR(BooleanIR(owner, tool, "join"))
-    moved = Shape3DIR(BodyMoveIR(joined, (5, 0, 0)))
+    moved = Shape3DIR(Move3DIR(joined, (5, 0, 0)))
     assert shell_face_name(Face(moved, Faces.INNER_BOTTOM), observed) == "F2:floor"
 
     other = Shape3DIR(ShellIR(base, 2, (Faces.TOP,)))

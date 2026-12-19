@@ -14,7 +14,7 @@ from cbpf import (
     Start,
 )
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileMoveIR
+from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, Move2DIR
 
 
 @pytest.mark.verifies("VER-CMIRROR-OWNED-COPY", id="TEST-CMIRROR-OWNED-COPY")
@@ -60,8 +60,8 @@ def test_standalone_moved_arc_mirror_preserves_source_and_offset():
     moved = seed.move(12, 4)
     mirrored = moved.copy().mirror(Axis.X)
     original, reflected = moved.to_ir(), mirrored.to_ir()
-    assert isinstance(original, ProfileMoveIR)
-    assert isinstance(reflected, ProfileMoveIR)
+    assert isinstance(original, Move2DIR)
+    assert isinstance(reflected, Move2DIR)
     assert original.offset == (12, 4)
     assert reflected.offset == (12, -4)
     assert isinstance(reflected.source, ContourIR)

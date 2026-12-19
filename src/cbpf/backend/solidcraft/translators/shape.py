@@ -88,7 +88,6 @@ from cbpf.ir.shape import (
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BodyRotateIR,
@@ -99,6 +98,7 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     HoleIR,
     JointCutIR,
+    Move3DIR,
     PlasticIR,
     PrimitivePlacementIR,
     Reference,
@@ -897,7 +897,7 @@ class ShapeTranslator:
             )
             return len(commands) - 1
         if (
-            isinstance(geometry, BodyMoveIR)
+            isinstance(geometry, Move3DIR)
             and restricted_material(shape) is RestrictedMaterial.RETAINED_SPLIT
         ):
             if parent != (0, 0, 0):
@@ -911,7 +911,7 @@ class ShapeTranslator:
             )
         if isinstance(
             geometry,
-            (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR, FeatureMirrorIR),
+            (BodyMirrorIR, Move3DIR, BodyRenameIR, BodyRotateIR, FeatureMirrorIR),
         ):
             return plan_transform(
                 shape, geometry, position, _PlanContext(self, commands, copies)
@@ -1223,7 +1223,7 @@ def _validate_sheet_owner(objects: tuple[object, ...], *, local: bool = False) -
 def _valid_final_sheet_root(root: Shape3DIR) -> bool:
     """Allow rigid placement only after the completed native sheet history."""
     current = root
-    while isinstance(current.geometry, (BodyMoveIR, BodyRotateIR)):
+    while isinstance(current.geometry, (Move3DIR, BodyRotateIR)):
         if current.position != (0, 0, 0):
             return False
         current = current.geometry.source
@@ -1443,14 +1443,14 @@ def _primitive_position(
 def _box_split_source(shape: Shape3DIR) -> bool:
     """Recognize the bounded convex family independently of initial result count."""
     for snapshot in shape.operations.snapshots():
-        if not isinstance(snapshot.geometry, BodyMoveIR):
+        if not isinstance(snapshot.geometry, Move3DIR):
             return isinstance(snapshot.geometry, BoxIR)
     return False
 
 
 def _stable_split_source(shape: Shape3DIR) -> bool:
     """Bound initial material participation independently of observed body count."""
-    source = _stable_source_root(shape, (BodyMoveIR,))
+    source = _stable_source_root(shape, (Move3DIR,))
     if source is None:
         return False
     geometry = source.geometry
@@ -1482,7 +1482,7 @@ def _stable_split_source(shape: Shape3DIR) -> bool:
 
 def _stable_scale_source(shape: Shape3DIR) -> bool:
     """Require a stable analytic primitive history, not an observed singleton."""
-    source = _stable_source_root(shape, (BodyMoveIR, BodyRotateIR, ScaleIR))
+    source = _stable_source_root(shape, (Move3DIR, BodyRotateIR, ScaleIR))
     return source is not None and type(source.geometry) in (
         BoxIR,
         CylinderIR,

@@ -33,6 +33,7 @@ from cbpf.ir.operations.history import (
     Continuity,
     Lineage,
     MaterialUse,
+    MoveIR,
     OperandCollection,
     OperandReference,
     Relation,
@@ -90,7 +91,7 @@ __all__ = [
     "BodyCopyIR",
     "BodyMirrorIR",
     "FeatureMirrorIR",
-    "BodyMoveIR",
+    "Move3DIR",
     "BodyPatternIR",
     "BodyRenameIR",
     "BodyRotateIR",
@@ -255,7 +256,7 @@ class Shape3DIR(ShapeIR):
         ):
             if offset == (0, 0, 0):
                 return self
-            return Shape3DIR(BodyMoveIR(self, offset), name=self.name)
+            return Shape3DIR(Move3DIR(self, offset), name=self.name)
         px, py, pz = self.position
         return replace(
             self,
@@ -940,7 +941,7 @@ class ScaleIR(Shape3DOperationIR):
 
 
 @dataclass(frozen=True)
-class BodyMoveIR(DatumPreservingOperationIR):
+class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
     """An ordered relative translation of a previously constructed body."""
 
     source: Shape3DIR
@@ -999,7 +1000,7 @@ class BodyMoveIR(DatumPreservingOperationIR):
         return {
             "type": "body_move",
             "source": self.source.to_dict(),
-            "offset": [dimension_dict(value) for value in self.offset],
+            "offset": self.offset_dict(),
         }
 
 
@@ -1789,7 +1790,7 @@ class AttachmentIR(PrimitivePlacementIR):
                     BodyPatternIR,
                     EdgeModifierIR,
                     ShellIR,
-                    BodyMoveIR,
+                    Move3DIR,
                     BodyRenameIR,
                     BodyCopyIR,
                 ),

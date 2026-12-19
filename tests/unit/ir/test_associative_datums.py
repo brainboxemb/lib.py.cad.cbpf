@@ -11,10 +11,10 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d.box import BoxIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.shape import (
-    BodyMoveIR,
     BodyRenameIR,
     BodyRotateIR,
     BooleanIR,
+    Move3DIR,
     Reference,
     Shape3DIR,
 )
@@ -46,7 +46,7 @@ def test_associative_datum_follows_original_rigid_operation_objects():
     Then: Preserve the point, basis and original operation history without type cases.
     """
     base = Shape3DIR(IndependentDatumIR(), position=(2, 3, 4))
-    moved = Shape3DIR(BodyMoveIR(base, (1, 0, 0)), position=(0, 0, 2))
+    moved = Shape3DIR(Move3DIR(base, (1, 0, 0)), position=(0, 0, 2))
     named = Shape3DIR(BodyRenameIR(moved, "Named"))
     rotated = Shape3DIR(BodyRotateIR(named, (90, 0, 0)))
 

@@ -1,6 +1,6 @@
 # Change 0455 — Shape, Sketch and model construction
 
-**Status:** A01 source checks passed; API ownership migration remains approved; A02 implemented; Draft source verification passed; permanent qualification pending; A03–A10 proposed  
+**Status:** A01 source checks passed; API ownership migration remains approved; A02 implemented; Draft source verification passed; permanent qualification pending; A03 implementation in progress; A04–A10 proposed  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`
@@ -633,6 +633,14 @@ The inspection output for changed transformation/history definitions uses explic
 **Consumers:** ir/sketch.py, sketch_pattern.py, sketch_reference.py, sketch_dimensions.py, profile_selection.py, automatic_patterns.py, parameter traversal, named_references.py, ExtrudeTranslator, SketchTranslator, SketchExecutor, ShapeTranslator, plan_transform and their tests. Shape placement and datum code must be checked for its existing leading-move handling, especially primitive at(), Split and material restrictions.
 
 **Verification:** test_parameter_sketch_move.py:test_parametric_sketch_entity_move and test_independent_rectangle_move_retains_corner_dependency; test_sketch_patterns.py:TEST-SKPAT-CHAIN-SOURCE; test_placement.py:test_pose_order_and_absolute_position; test_split_roles_authoring.py. Add exact original-source and offset assertions for two moves, a pattern before and after a seed move, independent and owned copies and mirrors, and literal primitive moves. Use test_contour_transformations.py:TEST-CMIRROR-OWNED-COPY and TEST-CMIRROR-STANDALONE to retain named vertices, symbolic reflection and copy independence. Compare the CAD command parameters, measured bounds and volume, named datum references and parameter edits with the existing behavior. The IR format changes; do not simply remove previous geometry assertions.
+
+##### Implementation checkpoints
+
+- [35e37d82](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/35e37d82b29b72e4137cd21600edbe80678efb0c): rename the datum-preserving operation and consolidate origin ownership.
+- [Draft 50515141917](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50515141917): all focused checks passed in 26.1 s (12 architecture tests and 2,712 unit tests).
+- Introduce the common `MoveIR` source/displacement contract and rename the existing concrete operations to `Move2DIR` and `Move3DIR`. Keep the existing operand roles, validation and serialized tags at this checkpoint.
+- Migrate product references, tests, inspection API concepts and architecture diagrams. Verify the removed names are absent from product source.
+- Remaining: retain literal primitive moves, implement sketch-local transformation/copy history and stable references, migrate serialization and verify CAD lowering. No new modeling capability is claimed.
 
 #### A04 — Builder and primitive creation
 

@@ -14,7 +14,7 @@ from cbpf.frontend.sketch import _ACTIVE, _scope_error
 from cbpf.ir.sketch import (
     Boolean2DIR,
     Entity2DIR,
-    ProfileMoveIR,
+    Move2DIR,
     Shape2DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -55,7 +55,7 @@ class Shape2D(Shape):
             self._entity = self._owner._move(self._index, dx, dy)
             return self
         require_owned(self)
-        moved = ProfileMoveIR(self._entity, (dx, dy))
+        moved = Move2DIR(self._entity, (dx, dy))
         result = copy(self)
         result._entity = moved
         register(result, self)

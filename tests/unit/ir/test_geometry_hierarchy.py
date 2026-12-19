@@ -3,8 +3,8 @@
 import pytest
 
 from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, Shape2DIR, Shape3DIR, ShapeIR
-from cbpf.ir.operations.history import OperationIR, Shape3DOperationIR
-from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
+from cbpf.ir.operations.history import MoveIR, OperationIR, Shape3DOperationIR
+from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
@@ -20,7 +20,7 @@ def test_geometry_and_operation_contracts_are_distinct() -> None:
     Then: Share the geometry base without classifying every shape as an operation.
     """
     circle = Circle2DIR(10)
-    moved = ProfileMoveIR(circle, (2, 3))
+    moved = Move2DIR(circle, (2, 3))
     sketch = SketchIR("Section", Plane.XY, (circle,))
     producer = ExtrudeIR(sketch, 5)
     solid = Shape3DIR(producer)
@@ -33,6 +33,8 @@ def test_geometry_and_operation_contracts_are_distinct() -> None:
     assert not isinstance(circle, OperationIR)
     assert not isinstance(solid, OperationIR)
     assert isinstance(moved, Shape2DIR) and isinstance(moved, OperationIR)
+    assert isinstance(moved, MoveIR)
+    assert moved.source is circle
     assert isinstance(producer, Shape3DOperationIR)
     assert isinstance(producer, OperationIR)
     assert solid.producer is producer
@@ -44,6 +46,10 @@ def test_geometry_and_operation_contracts_are_distinct() -> None:
     box = Shape3DIR(BoxIR(2, 3, 4))
     assert isinstance(box, ShapeIR)
     assert box.producer.operands().items == ()
+    translated = solid.translated(2, 3, 4)
+    assert isinstance(translated.producer, MoveIR)
+    assert translated.producer.source is solid
+    assert translated.producer.offset == (2, 3, 4)
 
 
 def test_open_planar_geometry_is_not_a_material_profile() -> None:
@@ -56,7 +62,7 @@ def test_open_planar_geometry_is_not_a_material_profile() -> None:
     assert isinstance(chain, Shape2DIR)
     assert not isinstance(chain, OperationIR)
     assert not chain.is_profile_expression()
-    assert not ProfileMoveIR(chain, (2, 3)).is_profile_expression()
+    assert not Move2DIR(chain, (2, 3)).is_profile_expression()
     assert Boolean2DIR("cut", circle, Circle2DIR(4)).is_profile_expression()
 
     for left, right in ((circle, chain), (chain, circle)):

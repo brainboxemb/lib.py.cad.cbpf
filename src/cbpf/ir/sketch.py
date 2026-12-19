@@ -10,7 +10,7 @@ from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, coordinate, scalar_coord
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.operations.history import OperationCollection, OrderedOperationCollection
-from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
+from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import (
     ArcThroughSegmentIR,
@@ -48,7 +48,7 @@ __all__ = [
     "Ellipse2DIR",
     "LineSegmentIR",
     "Shape2DIR",
-    "ProfileMoveIR",
+    "Move2DIR",
     "Rectangle2DIR",
     "RegularPolygon2DIR",
     "RoundedRectangle2DIR",
