@@ -24,7 +24,7 @@ The public modeling methods and existing CAD capabilities must remain available.
 | --- | --- | --- |
 | [A01](#a01--frontend-shape-classes) | Frontend classes and API names | Implemented; Draft software, module and browser checks passed |
 | [A02](#a02--ir-geometry-classes) | IR geometry and operation classes | Implemented; Draft software checks passed |
-| [A03](#a03--transformations-and-operation-history) | Move, mirror, copy and sketch history | In progress; A03.01–A03.06 passed Draft software checks |
+| [A03](#a03--operation-ownership-history-and-ir-evaluation) | Operation ownership, history and IR evaluation across all types | In progress; A03.01–A03.06 passed Draft software checks |
 | [A04](#a04--builder-and-primitive-creation) | Primitive construction and result registration | Proposed |
 | [A05](#a05--sketch-construction) | Sketch construction and ownership | Proposed |
 | [A06](#a06--paths) | Open and closed paths | Proposed |
@@ -233,9 +233,9 @@ An A01 definition-order error was corrected in `1a540460`. The API concept inven
 
 The tests cover class inheritance, closed/open profiles, original operand identity, ordered solid operations and retired class names. A02 requires no new CAD operation. Permanent verification remains open.
 
-### A03 — Transformations and operation history
+### A03 — Operation ownership, history and IR evaluation
 
-**Status:** A03.01–A03.06 implemented and software tested; A03.07–A03.16 open.
+**Status:** A03.01–A03.06 implemented and software tested. A03.07–A03.16 replace the earlier Move-focused plan with the proposed rules for all existing operation families. The earlier completed checkpoints retain their original scope and evidence.
 
 #### A03.01 — Remove AuthoredOriginIR
 
@@ -320,41 +320,84 @@ Implemented in [02abdc36](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/
 
 [Draft 50527457540](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50527457540) passed in 28.4 s: 12 architecture tests and 2,714 unit tests. No actual CAD model was built in this Draft.
 
-#### A03.07 — Public primitive Move
+#### A03.07 — Operation history belongs to the object
 
 **Status:** open.
 
-Change `Shape3D.move()` and `Shape3DIR.translated()` so a nonzero literal primitive move creates a Move3DIR. Currently these calls still update only the position. Keep an exact zero move as a no-op where required by the existing contract.
+Before migrating more Move implementations, establish the common rule for every geometry and operation type.
 
-Update the affected examples, IR expectations and CAD translation tests. Verify anchors, absolute at(), Boolean tools, feature naming, material, appearance, patterns and copies. Retain the existing restrictions for Split and joint results.
+- ShapeIR exposes `operations` through the existing OperationCollection interface.
+- Shape2DIR obtains its operations from the original expression and its input references. A primitive without a producing operation has an empty history.
+- Shape3DIR already has an operation collection. Retain its exact receiver history and the existing rules for creation operations, independent copies, Split results and feature selection.
+- An operation retains its original operands through OperationIR.operands(). A Boolean has a receiver and tool; a Move has a source. Do not mix the independent tool history into the receiver's history.
+- The collection returns the original operation objects. It must not store another copy of the history.
 
-#### A03.08 — Move after Attach or Align
+```mermaid
+classDiagram
+    ShapeIR <|-- Shape2DIR
+    ShapeIR <|-- Shape3DIR
+    ShapeIR ..> OperationCollection : operations
+    OperationCollection --> OperationIR : original operations
+    SketchIR --> Shape2DIR : entities
+    ComponentIR --> Shape3DIR : owned solids
+```
 
-**Status:** open.
+SketchIR and ComponentIR are not shapes. Keep their existing responsibility for operations and relationships that involve objects in their respective work areas. Do not add a universal owner base merely to share a property name.
 
-A Move of an attached or aligned primitive must keep the original Attach or Align operation and the later Move. Check both reference points, orientation and the resulting position. Preserve existing restrictions on repeated attachment.
-
-#### A03.09 — Keep the current IR expression for each sketch entity
-
-**Status:** open; revised design proposal.
-
-The current frontend method `Sketch._move()` calls `Entity2DIR.translated()` and replaces the entry in `Sketch._entities` with a new entity at the calculated position. The completed SketchIR therefore does not contain the individual Move operations.
-
-Keep the existing entity index. Change its stored value from a positioned Entity2DIR to the current Shape2DIR expression. Each Move2DIR refers to the previous expression through `source`. The original Circle2DIR remains reachable through that reference. A separate `seeds` collection is not required.
-
-#### A03.10 — Store sketch operations in call order
-
-**Status:** open; requires the local reference rules in A07.
-
-Keep one `SketchIR.operations` collection for the order of transformations, patterns and associative mirrors. Refer to the same operation objects used in the entity expressions; do not create a second set of operations. Remove the separate stored pattern history.
-
-For example, after creating a circle, moving it, creating a pattern and moving the circle again, the collection contains those three operations in that order. The pattern continues to follow the current circle, as it does today. Operation references use their index in this collection.
-
-#### A03.11 — Move inside a sketch
+#### A03.08 — Calculate geometry properties in IR
 
 **Status:** open.
 
-Use Move2DIR for both standalone planar geometry and sketch entities. The frontend creates `Move2DIR(current_expression, (dx, dy))`, updates the entity entry at its existing index and records the same operation in call order. It does not calculate the new circle position. Reject a source that is missing or ambiguous in that sketch.
+The frontend creates and registers the IR operation. The IR calculates properties such as position, orientation and reference coordinates when requested. Preserve symbolic parameters and the original source objects. Do not change the stored history to calculate a property.
+
+Review every existing position, datum and geometry calculation in the frontend and backend. Move CAD-independent calculations to their IR owner where needed. Keep actual CAD topology, measured properties, solver results and engine-specific decisions in the backend.
+
+For example, the existing ExtrudeTranslator resolves Move2DIR by translating its source. Use the same IR calculation for standalone and sketch-owned entities instead.
+
+The compiler collects and validates the original definitions. The backend may use the calculated position to create a primitive directly at its final location. No separate optimizer class or second model is required.
+
+#### A03.09 — Review all existing operation types
+
+**Status:** open. The following inventory identifies the current operation families; the detailed method and consumer audit remains to be performed.
+
+| Existing family | Required review |
+| --- | --- |
+| Planar primitives, contours, open paths and text | Original definitions, position, dimensions, names and parameter references. |
+| Boolean2DIR, Move2DIR; contour copy and mirror | Exact operands and original operations; replace eager copy/reflection where necessary. |
+| PrimitiveGeometryIR and concrete 3D primitives | Original geometry, creation, anchor and position. |
+| ExtrudeIR, RevolveIR, LoftIR | Exact source geometry, sketch, axis and section references. |
+| BooleanIR, JointCutIR, SplitIR and SplitSideIR | Receiver, independent tools, result identity and material restrictions. |
+| Move3DIR, BodyRotateIR, ScaleIR, BodyMirrorIR, FeatureMirrorIR, BodyCopyIR, BodyRenameIR | Original source, transformation arguments, datum and copy boundaries. |
+| AttachmentIR, AlignmentIR | Exact child and support references, placement and orientation. |
+| BodyPatternIR | Original source and applied-operation references; preserve pattern quantity rules. |
+| EdgeModifierIR, ShellIR, DraftIR, HoleIR, PlasticIR | Original receiver, selected features/references and operation arguments. |
+| SheetBaseIR, SheetContourFlangeIR, SheetFoldIR, SheetEdgeFlangeIR, SheetHemIR, SheetPathFlangeIR, SheetPerforateIR | Original sources, receiver, sheet rules and reference identity. |
+| RectangularPatternIR, CircularPatternIR, SketchMirrorIR | Sketch-owned associative operations and their local entity/operation references. |
+| ConstructionPlaneIR, sketch dimensions and projections | Original support and parameter relationships; do not turn reference definitions into geometry operations. |
+| OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR | Definition identity, exact target, ordered placement actions and both joint endpoints. |
+| Configuration, parameter edits, material, appearance and drawing references | Preserve their existing metadata and exact target relationships. Do not classify all metadata as geometry operations. |
+
+For each family record its public methods, IR type, owner, original operands, history access, any calculated properties, serialization, backend consumers and tests. Mark the existing behavior as correct or identify a concrete change. Include all existing variants and supported types; an operation that already meets the rule does not need to be rewritten.
+
+#### A03.10 — Planar geometry operations
+
+**Status:** open.
+
+Apply A03.07 and A03.08 to all supported planar operations, not just Move.
+
+- Retain the original operands of Boolean2DIR. Keep open-path rejection and the restriction on Booleans inside a sketch.
+- Use Move2DIR for relative moves without calculating new coordinates in the frontend.
+- Add Mirror2DIR(source, axis) and Copy2DIR(source) for existing contour reflection and independent copy. Preserve vertex and segment names, symbolic coordinates and current capability limits.
+- A copy refers to the source expression at the time of copying. Later changes to the original must not move the copy.
+- Check every planar primitive and supported path type. A06 handles the later path-class consolidation; it must follow the same history rules.
+
+#### A03.11 — Sketch entity ownership
+
+**Status:** open.
+
+Currently, the frontend method Sketch._move() calls Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR does not contain the individual moves.
+
+Keep each entity's existing local index. The frontend creates an IR operation and updates that index to refer to the current expression. The expression retains its own history. SketchIR stores the current expressions and sketch-level relationships. It does not keep a second list of the individual entity operations or a separate collection of original primitives.
 
 ```python
 with Sketch("Plate") as sketch:
@@ -363,66 +406,60 @@ with Sketch("Plate") as sketch:
     circle.move(y=3)
 ```
 
-The expected history is:
+```mermaid
+flowchart LR
+    S["SketchIR.entities[0]"] --> M2["Move2DIR (0, 3)"]
+    M2 --> M1["Move2DIR (5, 0)"]
+    M1 --> C["Circle2DIR"]
+```
 
-| Item | Definition |
-| --- | --- |
-| Original object | Circle2DIR, diameter 20 mm, position (0, 0) |
-| Operation 0 | Move2DIR(source=original circle, offset=(5, 0)) |
-| Operation 1 | Move2DIR(source=operation 0, offset=(0, 3)) |
-| Sketch entity 0 | Reference to operation 1 |
-| Calculated position | (5, 3) mm |
+The circle's history contains both Move objects; its calculated position is (5, 3) mm. In-place mirror retains its entity index. An independent copy receives a new entity index. Use the same IR calculations for standalone and sketch-owned geometry.
 
-The backend may create the circle directly at (5, 3). The IR must retain both Move2DIR objects and the original parameter expressions. Extrusion uses the completed SketchIR.
+`entity_source(index)` returns the current expression; `entity_geometry(index)` calculates the positioned entity when needed. A05 removes duplicate frontend geometry storage. Reject absent, foreign or ambiguous sources.
 
-#### A03.12 — Mirror2DIR
+#### A03.12 — Solid geometry operations
 
-**Status:** open.
+**Status:** open. The explicit literal primitive Move checkpoint in A03.06 is already tested at IR and backend-plan level.
 
-Replace immediate contour reflection with Mirror2DIR(source, axis). Use it for standalone and sketch-owned contours. An in-place mirror updates the same entity index. An associative sketch mirror remains linked to its current source. Preserve existing vertex names and symbolic coordinates.
+Apply the reviewed rule to all solid operation families from A03.09. Finish the public primitive Move migration and retain Moves after Attach or Align. Keep an exact zero move as a no-op where the existing contract requires it.
 
-#### A03.13 — Copy2DIR
+Check rotation, scaling, absolute at(), mirror, copy, rename, Boolean tools, features, patterns, holes, sheet metal, Split and joint results. Retain anchors, datums, parameter expressions, exact receivers, feature naming, material and appearance. Preserve each supported operation's existing result and restriction rules.
 
-**Status:** open.
+Reuse the existing Shape3DIR operation collection. Do not replace working solid operations simply to make their classes look like the planar classes. Update only the differences identified in A03.09.
 
-Replace immediate independent contour copying with Copy2DIR(source). It refers to the exact source expression when copy() is called. A sketch copy receives a new entity index and its own creation expression. Later edits to the original must not move the copy.
+#### A03.13 — Sketch operations and relationships
 
-Do not change associative pattern or mirror behavior into independent copying.
+**Status:** open; coordinate with A07.
 
-#### A03.14 — Calculate entity geometry in the IR
+SketchIR.operations contains operations that belong to the sketch, such as associative patterns and mirrors. The individual Move, Mirror or Copy history of an entity belongs to that entity.
 
-**Status:** open; coordinate with A05.
+A sketch pattern references the current source entity by its stable local index, or an earlier sketch-level operation. Moving the source later must update the associated pattern as today. Retain constraints, dimensions and projections with their actual owners. Do not insert entity Move operations into the pattern index or keep a second copy of the entity history.
 
-- `entity_source(index)` returns the stored current expression without evaluating it.
-- `entity_geometry(index)` uses the IR to calculate the positioned entity when needed. A Move2DIR resolves its source and adds its displacement using the existing scalar arithmetic. Preserve parameter expressions.
-- Use the same IR calculation for standalone and sketch-owned entities. Move the current Move2DIR calculation out of ExtrudeTranslator. Do not change the stored source or operation objects.
+#### A03.14 — Component and occurrence operations
 
-The compiler collects and validates the original IR. CAD-specific decisions, such as creating a primitive directly at its final position instead of issuing separate Move commands, remain in backend translation.
+**Status:** open; coordinate with A09.
 
-A sketch-owned frontend handle keeps the sketch owner and local index. A05 removes its duplicate geometry field. The evaluated entity is a calculated result, not a second editable definition.
+Review ComponentIR.operations, OccurrenceIR, OccurrencePatternIR, PlacementIR and JointIR against the same ownership rule. A placement must refer to the exact component or occurrence it moves. A joint keeps both endpoints. A component definition is not copied when an occurrence moves.
 
-#### A03.15 — Sketch JSON
+Preserve ordered occurrence actions and exact target identity. Keep assembly-level ordering where required by the existing behavior. Do not impose a ShapeIR history or a geometry transformation on a component. Reuse existing collections where they already meet the rule.
 
-**Status:** open.
-
-Serialize the original geometry and operations once, with references to the current entity expressions and the operation order. Use move2d, move3d, mirror2d and copy2d as applicable. Do not serialize a second list of calculated geometry. Agree the exact JSON reference format with A07 before implementation.
-
-Update sketch references, dimensions, profile selection, parameter traversal, automatic patterns, named references and the SolidCraft sketch/extrusion translators.
-
-#### A03.16 — Transformation verification
+#### A03.15 — IR serialization and consumers
 
 **Status:** open.
 
-| Case | Required result |
-| --- | --- |
-| Two primitive or sketch moves | Both source objects and offsets retained; final position correct. |
-| Symbolic displacement | Original parameter identity and editable CAD dimensions retained. |
-| Pattern before or after a seed move | Correct operation order and current associative source. |
-| Independent copy and mirror | Existing vertex names, reflection and copy independence retained. |
-| Anchor, Attach, Align, Split | Same supported behavior and existing rejection rules. |
-| CAD execution | Expected command arguments, measured bounds, volume and references. |
+Review the JSON representation of every affected type, not just Move. Retain existing fields and tags when their meaning is unchanged; migrate names that no longer match their concrete types. Serialize the original operands and operations without a duplicate editable history or calculated geometry. Use move2d, move3d, mirror2d and copy2d as applicable. Define any necessary owner-local JSON references together with A07; do not introduce a general graph serialization format without a concrete requirement.
 
-Retain the existing tests in test_parameter_sketch_move.py, test_sketch_patterns.py (TEST-SKPAT-CHAIN-SOURCE), test_placement.py, test_split_roles_authoring.py and test_contour_transformations.py (TEST-CMIRROR-OWNED-COPY, TEST-CMIRROR-STANDALONE). Update old flattened-IR assertions without removing geometry or parameter checks.
+Update affected inspection metadata, examples, parameters, references, profile selection, compiler and CAD translators as each operation family changes.
+
+#### A03.16 — Verify all operation families
+
+**Status:** open.
+
+For every family in A03.09, identify an existing test or add a new one. Check the original operation and operand identities, operation order, parameter expressions, ownership boundaries, serialization and calculated geometry. Verify that the frontend does not discard an authored operation.
+
+Use the same geometry and supported-operation regression tests before and after the change. Compare command arguments, measured bounds and volume, feature and reference identity, parameter edits and save/reopen results. Check associative patterns before and after changing their source, independent copies and mirrors, Attach/Align and component placement.
+
+Retain the existing tests in test_parameter_sketch_move.py, test_sketch_patterns.py (TEST-SKPAT-CHAIN-SOURCE), test_placement.py, test_split_roles_authoring.py and test_contour_transformations.py (TEST-CMIRROR-OWNED-COPY, TEST-CMIRROR-STANDALONE). Update old flattened-IR assertions without removing geometry or parameter checks. The remaining test references for paths, solid operations, assemblies and backend execution are in A06–A10.
 
 ### A04 — Builder and primitive creation
 
@@ -446,7 +483,7 @@ Do not add a public Builder API or one class containing every CAD operation. Ske
 | Step | Proposed change |
 | --- | --- |
 | A05.01 | Move Sketch into frontend/sketches/sketch.py. Keep its public workplane arguments, context manager, chain/pattern methods and solid operation methods. |
-| A05.02 | Add SketchBuilder in construction/sketch.py. While the context is open, it stores the workplane, current entity IR references, ordered operations and unfinished path if present. Provide append_entity(), resolve_entity(), append_operation() and finish(). |
+| A05.02 | Add SketchBuilder in construction/sketch.py. While the context is open, it stores the workplane, current entity IR references, sketch-level operations and unfinished path if present. Provide append_entity(), resolve_entity(), append_operation() and finish(). |
 | A05.03 | Independent Shape2D holds its IR. A sketch-owned Shape2D holds only the owner and entity index. Contour2D and named references use the same lookup for vertices, segments, copy, mirror and move. |
 | A05.04 | Move active sketch ContextVar and token handling to construction/sketch.py. Primitive constructors and Component query the same active scope through an accessor. |
 | A05.05 | On successful exit, finish SketchIR and register it in one transaction. Release the temporary builder. If validation or registration fails, leave the handle incomplete, keep the previous model unchanged and restore the context. |
@@ -488,11 +525,11 @@ Review the contour/open_chain JSON tags when implementing the common class; the 
 
 ### A07 — Patterns and references
 
-**Status:** proposed; local address rules are required by A03.10.
+**Status:** proposed; local address rules are required by A03.13.
 
 | Step | Proposed change |
 | --- | --- |
-| A07.01 | Replace PatternSourceIR(index, pattern) with LocalSourceIR(kind, index). Kind is entity or operation. Resolve entity references by local index and operation references in the ordered collection. Reject foreign, out-of-range and forward operation references. |
+| A07.01 | Replace PatternSourceIR(index, pattern) with LocalSourceIR(kind, index). Kind is entity or operation. Resolve entity references by local index and operation references in the ordered sketch-level collection. Do not include an entity's own history in that index. Reject foreign, out-of-range and forward operation references. |
 | A07.02 | Replace SketchPattern with OperationReference(owner, index). A mirror can return this handle. select()/exclude() apply only to a selectable grid. |
 | A07.03 | Rename SketchProfileSelection to ProfileSelection. Keep the owner and the typed PointProfileSelectionIR or PatternProfileSelectionIR, not copied geometry. Pattern selection uses the index in SketchIR.operations. |
 | A07.04 | Keep Feature as a named solid operation reference and OccurrencePattern as the result of linked occurrence placement. They have different purposes; no common frontend reference base is required. |
@@ -500,7 +537,7 @@ Review the contour/open_chain JSON tags when implementing the common class; the 
 
 Preserve original-inclusive count, independent spacing/extent modes, signed spacing, suppression, complement selection and parameter identity. A backend derives command indices from the same ordered collection.
 
-**Verification:** test_sketch_patterns.py, test_sketch_pattern_validation.py, test_profile_selection.py, test_generic_pattern_source.py, test_occurrence_pattern.py and test_pattern_quantities.py. Add mixed Move/pattern indices and rejection of selection references to non-copy operations.
+**Verification:** test_sketch_patterns.py, test_sketch_pattern_validation.py, test_profile_selection.py, test_generic_pattern_source.py, test_occurrence_pattern.py and test_pattern_quantities.py. Check that an entity Move does not change sketch-level pattern indices. Retain rejection of invalid selection references.
 
 ### A08 — Solid operations
 
@@ -571,7 +608,7 @@ The following remain required before acceptance:
 | External consumers | Check the catalog, tooling and external imports or changed JSON consumers before release. |
 | Permanent verification | Ready/permanent qualification and DEV integration according to the existing process. |
 
-A03 and the local reference part of A07 must agree before the ordered sketch history is implemented. A04/A05 share the result and sketch construction rules. A06 changes both the path representation and its consumers. A10 verifies the completed work; it does not postpone required fixes from earlier steps.
+A03 and the local reference part of A07 must agree before sketch-level operation references are migrated. A04/A05 share the result and sketch construction rules. A06 changes both the path representation and its consumers. A10 verifies the completed work; it does not postpone required fixes from earlier steps.
 
 Historical snapshots and accepted change records remain unchanged. The current IR has one representation for each definition. Preserve unaffected JSON fields and migrate changed names, references and tests together.
 
