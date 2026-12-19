@@ -99,7 +99,9 @@ def test_adapter_independent_rectangular_replay(
                 if kind == "select"
                 else None
             )
-            tool = Shape3DIR(ExtrudeIR(sketch, None, through_all=True, profiles=profiles))
+            tool = Shape3DIR(
+                ExtrudeIR(sketch, None, through_all=True, profiles=profiles)
+            )
             model = ModelIR((witness, Shape3DIR(BooleanIR(stock, tool, "cut"))))
         else:
             model = ModelIR((sketch,))

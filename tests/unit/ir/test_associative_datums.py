@@ -30,7 +30,9 @@ class IndependentDatumIR(Shape3DOperationIR):
     def has_associative_datum(self) -> bool:
         return True
 
-    def associative_datum(self, owner: Shape3DIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
+    def associative_datum(
+        self, owner: Shape3DIR, normal: XYZ
+    ) -> tuple[ScalarXYZ, Frame]:
         point = add_xyz(owner.position, scale_xyz(4, normal))
         return point, Frame().cardinal(normal)
 

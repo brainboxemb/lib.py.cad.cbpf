@@ -1207,7 +1207,8 @@ def _validate_sheet_owner(objects: tuple[object, ...], *, local: bool = False) -
         (not local and len(objects) != 1)
         or not all(isinstance(obj, Shape3DIR) for obj in objects)
         or not all(
-            isinstance(obj, Shape3DIR) and _valid_final_sheet_root(obj) for obj in sheets
+            isinstance(obj, Shape3DIR) and _valid_final_sheet_root(obj)
+            for obj in sheets
         )
     ):
         raise _copy_error(

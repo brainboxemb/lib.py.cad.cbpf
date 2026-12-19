@@ -148,7 +148,9 @@ def test_exclusive_material_ownership_by_exact_identity(family, code):
     independent = Shape3DIR(BoxIR(20, 8, 6))
     assert stock == independent and stock is not independent
     if family == "joint":
-        geometry = JointCutIR((stock, Shape3DIR(BoxIR(5, 5, 5))), Shape3DIR(BoxIR(2, 2, 2)))
+        geometry = JointCutIR(
+            (stock, Shape3DIR(BoxIR(5, 5, 5))), Shape3DIR(BoxIR(2, 2, 2))
+        )
     elif family == "scale":
         geometry = ScaleIR(stock, 2)
     else:

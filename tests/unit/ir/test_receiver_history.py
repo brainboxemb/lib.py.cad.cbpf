@@ -118,7 +118,9 @@ def test_native_applications_use_authored_keys_not_dimensions():
     """
     base = Shape3DIR(BoxIR(20, 20, 4))
     drill_key, boss_key = object(), object()
-    hole = Shape3DIR(HoleIR(base, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key))
+    hole = Shape3DIR(
+        HoleIR(base, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
+    )
     boss = Shape3DIR(PlasticIR(hole, BossIR(6, 3), (5, 0, 2), authored_source=boss_key))
     repeated = Shape3DIR(
         HoleIR(boss, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
@@ -300,7 +302,9 @@ def test_named_operation_policy_does_not_expand_with_generic_selection():
     Then: Keep naming and suppression rules independent of pattern selection.
     """
     base = Shape3DIR(BoxIR(20, 20, 6))
-    modifier = Shape3DIR(EdgeModifierIR(base, 1, Edges.VERTICAL), operation_name="Round")
+    modifier = Shape3DIR(
+        EdgeModifierIR(base, 1, Edges.VERTICAL), operation_name="Round"
+    )
     tool = Shape3DIR(BoxIR(2, 2, 8))
     cut = Shape3DIR(BooleanIR(modifier, tool, "cut"), feature_name="Bore")
     join = Shape3DIR(BooleanIR(cut, Shape3DIR(BoxIR(3, 3, 3)), "join"))

@@ -515,9 +515,7 @@ class Sketch:
             raise _scope_error("Entity can only change in its active owner Sketch.")
         self._entities[index] = entity
 
-    def _move(
-        self, index: int, x: float | ScalarIR, y: float | ScalarIR
-    ) -> Entity2DIR:
+    def _move(self, index: int, x: float | ScalarIR, y: float | ScalarIR) -> Entity2DIR:
         if _ACTIVE.get() is not self:
             raise _scope_error("Entity can only move in its active owner Sketch.")
         if (

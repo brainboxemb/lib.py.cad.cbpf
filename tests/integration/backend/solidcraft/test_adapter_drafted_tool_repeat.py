@@ -45,7 +45,9 @@ def _verify_repeat(operation, initial_count, native_case, native_session, native
     design = output / "model.sc"
     cut = operation == "cut"
     stock = Shape3DIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
-    blank = Shape3DIR(BoxIR(20, 8, 6), position=(12, -15, 7 if cut else 14), name="Tool")
+    blank = Shape3DIR(
+        BoxIR(20, 8, 6), position=(12, -15, 7 if cut else 14), name="Tool"
+    )
     angle = ParameterIR("draft_deg", LiteralIR(3), "deg")
     tool = Shape3DIR(
         DraftIR(
@@ -65,7 +67,9 @@ def _verify_repeat(operation, initial_count, native_case, native_session, native
         BodyPatternIR(combined, "linear", (count,), (pitch,), (0, 1, 0), **selector),
         name="Stock",
     )
-    root = Shape3DIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)), name="Stock") if cut else row
+    root = (
+        Shape3DIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)), name="Stock") if cut else row
+    )
     other = Shape3DIR(BoxIR(5, 5, 5), position=(50, 0, 0), name="Other")
 
     def verify(backend, angle, count, mirrored, pitch=15):

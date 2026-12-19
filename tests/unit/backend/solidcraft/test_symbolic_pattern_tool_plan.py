@@ -88,7 +88,9 @@ def test_symbolic_ordinary_plan(operation, axis, multiple):
     assert repeat.target == 1 and repeat.result_role == "single"
     if operation == "join":
         applied = Shape3DIR(BooleanIR(root.geometry.left, outer, operation))
-        explicit = Shape3DIR(replace(tool.geometry, source=applied, operation_refs=(0,)))
+        explicit = Shape3DIR(
+            replace(tool.geometry, source=applied, operation_refs=(0,))
+        )
         assert plan == ShapeTranslator().translate_shape(explicit)
 
 

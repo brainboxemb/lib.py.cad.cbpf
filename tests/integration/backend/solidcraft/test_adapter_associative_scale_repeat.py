@@ -67,7 +67,9 @@ def test_repeated_associated_pivots(
     vertex = ScalePivot.vertex(Anchor.FRONT_TOP_RIGHT)
     first_pivot, second_pivot = (vertex, center) if first_vertex else (center, vertex)
     associated_a = Shape3DIR(ScaleIR(scaled, p["second_n"], first_pivot), name="Stock")
-    middle = Shape3DIR(BodyRotateIR(associated_a, (0, p["middle_deg"], 0)), name="Stock")
+    middle = Shape3DIR(
+        BodyRotateIR(associated_a, (0, p["middle_deg"], 0)), name="Stock"
+    )
     associated_b = Shape3DIR(
         ScaleIR(middle, (0.8, p["third_n"], 1.25), second_pivot), name="Stock"
     )

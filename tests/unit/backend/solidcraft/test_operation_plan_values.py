@@ -154,10 +154,14 @@ def test_planned_boolean_result_retains_variable_material_domain(operation):
     base = Shape3DIR(BoxIR(60, 40, 8))
     primitive = Shape3DIR(CylinderIR(4, 20))
     extrude = Shape3DIR(ExtrudeIR(SketchIR("Tool", Plane.XY, (Circle2DIR(4),)), 20))
-    direct = translator.translate_shape(Shape3DIR(BooleanIR(base, primitive, operation)))
+    direct = translator.translate_shape(
+        Shape3DIR(BooleanIR(base, primitive, operation))
+    )
     assert [step.result_role for step in direct] == ["single", "variable"]
     assert direct[-1].target == 0 and direct[-1].tool is None
-    separate = translator.translate_shape(Shape3DIR(BooleanIR(base, extrude, operation)))
+    separate = translator.translate_shape(
+        Shape3DIR(BooleanIR(base, extrude, operation))
+    )
     assert [step.result_role for step in separate] == ["single", "single", "variable"]
     assert separate[-1].target == 0 and separate[-1].tool == 1
 

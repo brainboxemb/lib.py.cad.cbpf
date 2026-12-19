@@ -26,7 +26,11 @@ def test_draft_binds_exact_receiver_faces_and_plane():
     angle = ParameterIR("draft_deg", LiteralIR(5), "deg")
     plane = ConstructionPlaneIR(Plane.YZ, (-10, 0, 0))
     model = ModelIR(
-        (Shape3DIR(DraftIR(source, angle, (Faces.FRONT, Faces.BACK), plane, (1, 0, 0))),)
+        (
+            Shape3DIR(
+                DraftIR(source, angle, (Faces.FRONT, Faces.BACK), plane, (1, 0, 0))
+            ),
+        )
     )
     command = ShapeTranslator().translate(model)[-1].command
     assert isinstance(command, DraftCommand)
@@ -72,7 +76,9 @@ def test_named_draft_plans_exact_cap_observations():
         offset=24,
     )
     source = Shape3DIR(ExtrudeIR(sketch, 12, direction=Direction.NEGATIVE))
-    model = ModelIR((Shape3DIR(DraftIR(source, -5, ("s1", "s3"), Plane.YZ, (-1, 0, 0))),))
+    model = ModelIR(
+        (Shape3DIR(DraftIR(source, -5, ("s1", "s3"), Plane.YZ, (-1, 0, 0))),)
+    )
     plan = ShapeTranslator().translate(model)
     step = plan[-1]
     assert isinstance(step.command, DraftCommand)

@@ -64,7 +64,9 @@ def test_exact_affine_corner_replay(corner, native_case, native_session, native_
         anchor="bottom",
         name="Stock",
     )
-    shifted = Shape3DIR(BodyMoveIR(stock, (parameter("position_mm"), 0, 0)), name="Stock")
+    shifted = Shape3DIR(
+        BodyMoveIR(stock, (parameter("position_mm"), 0, 0)), name="Stock"
+    )
     rotated = Shape3DIR(
         BodyRotateIR(shifted, (0, 0, parameter("angle_deg"))), name="Stock"
     )

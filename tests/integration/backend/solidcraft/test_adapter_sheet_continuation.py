@@ -1552,7 +1552,9 @@ def test_adapter_independent_sheet_switches_saved_edits(
     switches = []
     for index, depth in enumerate(drivers):
         required = SketchIR("Required", Plane.XY, (Circle2DIR(4, (-15, 0)),), offset=2)
-        cut = Shape3DIR(BooleanIR(_blank(depth), Shape3DIR(ExtrudeIR(required, -4)), "cut"))
+        cut = Shape3DIR(
+            BooleanIR(_blank(depth), Shape3DIR(ExtrudeIR(required, -4)), "cut")
+        )
         optional = SketchIR("Optional", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2)
         switched = Shape3DIR(BooleanIR(cut, Shape3DIR(ExtrudeIR(optional, -4)), "cut"))
         line = SketchIR(

@@ -230,7 +230,9 @@ def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
     path = output / "model.sc"
     query = native_query
     near = _parameter("near_mm", 20)
-    slab = Shape3DIR(BoxIR(20, 20, 2), name="Near").translated(0, 0, add_scalar(near, 1))
+    slab = Shape3DIR(BoxIR(20, 20, 2), name="Near").translated(
+        0, 0, add_scalar(near, 1)
+    )
     far = Shape3DIR(BoxIR(20, 20, 2), position=(0, 0, 41), name="Far")
     cylinder = Shape3DIR(ExtrudeIR(_profile(), None, to_next=True), name="Cylinder")
 
@@ -281,7 +283,9 @@ def test_reference_join_keeps_stop_independent(
     query = native_query
     reach = _parameter("reach_mm", 30)
     stock = Shape3DIR(BoxIR(40, 40, 10), position=(0, 0, 5), name="Stock")
-    stop = Shape3DIR(BoxIR(20, 20, 2), name="Stop").translated(0, 0, add_scalar(reach, 1))
+    stop = Shape3DIR(BoxIR(20, 20, 2), name="Stop").translated(
+        0, 0, add_scalar(reach, 1)
+    )
     plane = ConstructionPlaneIR(Plane.XY, origin=(0, 0, reach))
     tool = Shape3DIR(
         ExtrudeIR(_profile("Boss", Face(stock, Faces.TOP)), (0, ToObjectIR(plane)))

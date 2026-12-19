@@ -99,7 +99,9 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: Shape3DIR) -> 
     return False
 
 
-def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[Shape3DIR, ...] | None:
+def symbolic_cylinder_join_chain(
+    pattern: BodyPatternIR,
+) -> tuple[Shape3DIR, ...] | None:
     """Recognize only an immediate singular repeat of a relative cylinder move."""
     if (
         len(pattern.operation_refs or ()) != 1

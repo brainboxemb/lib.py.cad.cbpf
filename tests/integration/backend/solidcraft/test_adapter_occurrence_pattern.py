@@ -224,7 +224,9 @@ def test_root_subassembly_pattern_preserves_nested_definitions(
     a = ComponentIR(
         "PartA", (Shape3DIR(BoxIR(6, 4, height), anchor="bottom", name="BlockA"),)
     )
-    b = ComponentIR("PartB", (Shape3DIR(BoxIR(3, 5, 2), anchor="bottom", name="BlockB"),))
+    b = ComponentIR(
+        "PartB", (Shape3DIR(BoxIR(3, 5, 2), anchor="bottom", name="BlockB"),)
+    )
     group = ComponentIR(
         "Group", (a, b, PlacementIR(b, "at", (12, 0, 0))), assembly=True
     )

@@ -46,7 +46,10 @@ class SectionFeaturePlanner:
         return type(geometry) in self._translators
 
     def standalone(
-        self, shape: Shape3DIR, position: tuple[float, float, float], context: PlanContext
+        self,
+        shape: Shape3DIR,
+        position: tuple[float, float, float],
+        context: PlanContext,
     ) -> int:
         """Emit one native feature followed by the shared optional translation."""
         translator = self._translators.get(type(shape.geometry))

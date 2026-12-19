@@ -17,7 +17,9 @@ def test_native_notifications_preserve_reply_and_body_identity(
     """
     output, command = native_case("native_session_notifications")
     with native_session(output, command) as backend:
-        (name,) = backend.execute(ModelIR((Shape3DIR(BoxIR(60, 40, 10)),))).created_bodies
+        (name,) = backend.execute(
+            ModelIR((Shape3DIR(BoxIR(60, 40, 10)),))
+        ).created_bodies
         (body,) = backend.measure()
         assert body.name == name and body.closed
         assert body.volume_mm3 == pytest.approx(24000)

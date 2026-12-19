@@ -561,7 +561,9 @@ def test_adapter_linear_distance_replay(
         else:
             source = Shape3DIR(BoxIR(4, 3, 2), name="Seed")
             if kind == "cut":
-                source = Shape3DIR(BooleanIR(stock, Shape3DIR(CylinderIR(4, 20)), "cut"))
+                source = Shape3DIR(
+                    BooleanIR(stock, Shape3DIR(CylinderIR(4, 20)), "cut")
+                )
             pattern = BodyPatternIR(
                 source,
                 "linear",

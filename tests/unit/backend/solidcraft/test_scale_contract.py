@@ -59,7 +59,9 @@ def test_scale_adapter_rejects_unverified_source():
     When: Plan with the first bounded adapter.
     Then: Explicitly refuse the unverified source history.
     """
-    source = Shape3DIR(BooleanIR(Shape3DIR(BoxIR(8, 8, 8)), Shape3DIR(BoxIR(2, 2, 2)), "cut"))
+    source = Shape3DIR(
+        BooleanIR(Shape3DIR(BoxIR(8, 8, 8)), Shape3DIR(BoxIR(2, 2, 2)), "cut")
+    )
     result = Shape3DIR(ScaleIR(source, 2))
     with pytest.raises(ForgeError, match="stable unannotated analytic primitive"):
         ShapeTranslator().plan_model(ModelIR((result,)))

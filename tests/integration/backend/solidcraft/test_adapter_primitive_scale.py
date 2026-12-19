@@ -321,7 +321,9 @@ def test_oriented_primitive_scale_preserves_bounds_anchor(
         if kind == "cylinder"
         else ConeIR(size, height, 0 if kind == "cone" else 2, axis)
     )
-    source = Shape3DIR(geometry, position=(0, 3, 0), anchor="back_top_left", name="Stock")
+    source = Shape3DIR(
+        geometry, position=(0, 3, 0), anchor="back_top_left", name="Stock"
+    )
     moved = Shape3DIR(BodyMoveIR(source, (position, 0, 0)), name="Stock")
     pivot = (2, -1, 1)
     result_shape = Shape3DIR(

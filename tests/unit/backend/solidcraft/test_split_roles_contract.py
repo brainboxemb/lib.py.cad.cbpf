@@ -122,7 +122,9 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
                 execution.operand, execution.operands, execution.fixed_operands
             )
         ordinary = (
-            Shape3DIR(BoxIR(20, 8, 6)).rotated(0, 0, 10).translated(distances[role], 0, 0)
+            Shape3DIR(BoxIR(20, 8, 6))
+            .rotated(0, 0, 10)
+            .translated(distances[role], 0, 0)
         )
         ordinary_plan, ordinary_roots = ShapeTranslator().plan_model(
             ModelIR((ordinary,))

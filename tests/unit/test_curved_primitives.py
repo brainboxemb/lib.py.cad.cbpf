@@ -10,7 +10,9 @@ from cbpf.ir import CylinderIR, Shape3DIR, SphereIR
 
 def test_neutral_primitives() -> None:
     assert Cylinder(d=10, h=20).to_ir() == Shape3DIR(CylinderIR(10, 20))
-    assert Cylinder(d=10, h=20, axis="X").to_ir() == Shape3DIR(CylinderIR(10, 20, Axis.X))
+    assert Cylinder(d=10, h=20, axis="X").to_ir() == Shape3DIR(
+        CylinderIR(10, 20, Axis.X)
+    )
     assert Sphere(10).to_ir() == Shape3DIR(SphereIR(10))
     assert Sphere(10).move(x=3).to_ir() == Shape3DIR(SphereIR(10), (3, 0, 0))
     assert Axis.X.value == "X"

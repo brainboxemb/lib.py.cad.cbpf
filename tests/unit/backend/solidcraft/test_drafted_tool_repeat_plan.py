@@ -42,7 +42,9 @@ def test_drafted_repeat_uses_exact_consuming_feature(operation):
     """
     applied = _applied(operation)
     selector = {"operation_refs": (0,)}
-    row = Shape3DIR(BodyPatternIR(applied, "linear", (3,), (15,), (0, 1, 0), **selector))
+    row = Shape3DIR(
+        BodyPatternIR(applied, "linear", (3,), (15,), (0, 1, 0), **selector)
+    )
     root = row
     if operation == "cut":
         root = Shape3DIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)))
