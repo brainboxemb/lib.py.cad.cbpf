@@ -1,7 +1,7 @@
 """Public circle primitive."""
 
 from cbpf.frontend.parameters import Scalar, round_dimension
-from cbpf.frontend.primitives2d.shape import Shape2D
+from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.ir.sketch import Circle2DIR
 
 

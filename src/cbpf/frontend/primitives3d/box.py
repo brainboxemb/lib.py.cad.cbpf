@@ -1,12 +1,12 @@
 """Public CAD primitives."""
 
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.ir import BoxIR, ShapeIR
 from cbpf.shared.geometry import Anchor
 
 
-class Box(Shape):
+class Box(Shape3D):
     """A rectangular solid intent, centered by default.
 
     Dimensions are in millimeters. Construction does not execute geometry.

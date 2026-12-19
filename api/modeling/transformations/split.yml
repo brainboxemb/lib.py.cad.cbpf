@@ -21,7 +21,7 @@ usage:
 parameters:
   - {name: plane, type: "Plane | ConstructionPlane", description: Standard or transformed plane in the owning coordinate system.}
   - {name: keep, type: Keep, kind: keyword-only, default: Keep.BOTH, default_kind: symbol, description: Retain both sides or one supported oriented side.}
-returns: Shape
+returns: Shape3D
 return_description: The retained material partition. A retained side or an explicitly referenced oriented side supports relative moves.
 examples:
   - name: Partition a rectangular solid

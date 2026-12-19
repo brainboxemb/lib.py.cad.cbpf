@@ -19,7 +19,7 @@ from cbpf.frontend.primitives2d.polygon import Polygon2D
 from cbpf.frontend.primitives2d.rectangle import Rectangle2D
 from cbpf.frontend.primitives2d.regular_polygon import RegularPolygon2D
 from cbpf.frontend.primitives2d.rounded_rectangle import RoundedRectangle2D
-from cbpf.frontend.primitives2d.shape import Shape2D
+from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.primitives2d.slot import (
     SlotArcCenter2D,
     SlotArcThreePoint2D,

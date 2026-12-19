@@ -3,7 +3,7 @@
 import pytest
 
 from cbpf import Box, ForgeError
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir import BodyMoveIR, BooleanIR, BoxIR, ShapeIR
 
 
@@ -17,7 +17,7 @@ def test_relative_move_is_immutable(offsets) -> None:
     """
     box = Box(10, 10, 5)
     moved = box.move(*offsets)
-    assert type(moved) is Shape
+    assert type(moved) is Shape3D
     assert moved.to_ir() == ShapeIR(BoxIR(10, 10, 5), offsets)
     assert moved.to_ir().geometry is box.to_ir().geometry
     assert box.to_ir() == ShapeIR(BoxIR(10, 10, 5))

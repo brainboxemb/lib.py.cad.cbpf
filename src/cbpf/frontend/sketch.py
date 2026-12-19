@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from cbpf.frontend.authoring import register, require_owned
 from cbpf.frontend.axis_line import AxisLine
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.coordinates import Point, point2d
 from cbpf.frontend.operations.creation import create_solid
@@ -48,7 +48,7 @@ from cbpf.shared.geometry.plane import ConstructionPlane, Plane
 from cbpf.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
-    from cbpf.frontend.primitives2d.shape import Shape2D
+    from cbpf.frontend.shapes.shape2d import Shape2D
 
 
 _ACTIVE: ContextVar[Sketch | None] = ContextVar("active_sketch", default=None)
@@ -195,7 +195,7 @@ class Sketch:
         bend_radius: Scalar,
         k_factor: Scalar = 0.5,
         rule_name: str = "Forge Sheet",
-    ) -> Shape:
+    ) -> Shape3D:
         """Create a native sheet from one completed standalone XY blank.
 
         Args:
@@ -229,7 +229,7 @@ class Sketch:
         start_offset: Scalar = 0,
         from_object: Plane | ConstructionPlane | None = None,
         to_next: bool = False,
-    ) -> Shape:
+    ) -> Shape3D:
         """Extrude a completed sketch into solid geometry.
 
         Args:
@@ -247,7 +247,7 @@ class Sketch:
                 rectangle or circle without pattern or region selection.
 
         Returns:
-            An extrusion Shape, including separate independent text solids,
+            An extrusion Shape3D, including separate independent text solids,
             or a deferred through-all tool for subtraction.
         """
         require_owned(self)
@@ -293,7 +293,7 @@ class Sketch:
         angle: Scalar = 360,
         sym: bool = False,
         name: str | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Revolve a completed closed profile around a coplanar axis.
 
         Args:
@@ -304,7 +304,7 @@ class Sketch:
             name: Optional name of a new standalone body.
 
         Returns:
-            A Shape, usable directly in an explicit join or cut.
+            A Shape3D, usable directly in an explicit join or cut.
         """
         require_owned(self)
         source = self.to_ir()
@@ -489,7 +489,7 @@ class Sketch:
         )
 
     def _pattern_source(self, source: Shape2D | SketchPattern) -> PatternSourceIR:
-        from cbpf.frontend.primitives2d.shape import Shape2D
+        from cbpf.frontend.shapes.shape2d import Shape2D
 
         if _ACTIVE.get() is not self:
             raise _scope_error("Patterns must be authored inside the owning Sketch.")
@@ -607,7 +607,7 @@ class OpenSketchChain:
         rule_name: str = "Forge Sheet",
         flip: bool = False,
         reverse: bool = False,
-    ) -> Shape:
+    ) -> Shape3D:
         """Create a native sheet along the open chain."""
         require_owned(self._owner)
         sketch = self._owner.to_ir()

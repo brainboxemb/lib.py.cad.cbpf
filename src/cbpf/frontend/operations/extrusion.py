@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.operations.creation import create_solid
 from cbpf.frontend.parameters import Scalar, dimension_value
@@ -71,7 +71,7 @@ def create_extrusion(
     start_offset: Scalar = 0,
     from_object: Plane | ConstructionPlane | None = None,
     to_next: bool = False,
-) -> Shape:
+) -> Shape3D:
     """Construct one extrusion operation and consume its authored source."""
     operation = ExtrudeIR(
         source,

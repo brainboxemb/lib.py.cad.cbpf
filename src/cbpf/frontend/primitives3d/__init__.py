@@ -1,6 +1,6 @@
 """Frontend geometry objects and their common contract."""
 
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.primitives3d.box import Box
 from cbpf.frontend.primitives3d.cone import Cone
 from cbpf.frontend.primitives3d.cylinder import Cylinder
@@ -24,7 +24,7 @@ __all__ = [
     "Cylinder",
     "Hole",
     "PlacedHole",
-    "Shape",
+    "Shape3D",
     "Sphere",
     "TaperedBox",
     "ThreadedHole",

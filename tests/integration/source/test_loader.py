@@ -69,10 +69,10 @@ def test_shape_substitution(tmp_path: Path) -> None:
     """
     script = tmp_path / "model.py"
     script.write_text(
-        "from cbpf.frontend.bodies.shape import Shape\n"
+        "from cbpf.frontend.shapes.shape3d import Shape3D\n"
         "from cbpf.ir.shape import ShapeIR\n"
         "from cbpf.ir import BoxIR\n"
-        "class Other(Shape):\n"
+        "class Other(Shape3D):\n"
         "    pass\n"
         "model = Other(ShapeIR(BoxIR(2, 3, 4)))\n",
         encoding="utf-8",

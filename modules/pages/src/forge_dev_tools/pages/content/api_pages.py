@@ -443,8 +443,18 @@ def _modeling_guide(
 def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
     """Index operations by documented implementation owner, without duplicating them."""
     overviews = {}
+    solid_name = (
+        "Shape3D"
+        if any(
+            item["symbol"].split(".")[-2] == "Shape3D"
+            for op in data["operations"]
+            for item in op.get("implementation", [])
+            if "." in item["symbol"]
+        )
+        else "Shape"
+    )
     for name, slug, primitive in (
-        ("Shape", "shape", "primitives3d"),
+        (solid_name, "shape", "primitives3d"),
         ("Shape2D", "shape2d", "primitives2d"),
     ):
         operations = [
@@ -466,7 +476,7 @@ def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
         description = (
             "Common 3D geometry interface. Primitives and the results of solid "
             "modeling operations are shapes."
-            if name == "Shape"
+            if name == solid_name
             else "Common planar geometry interface. Sketch entities and independent "
             "planar values share operations; their ownership semantics can differ."
         )

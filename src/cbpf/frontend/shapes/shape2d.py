@@ -6,7 +6,8 @@ from copy import copy
 from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.operations.extrusion import create_extrusion, extrusion_distance
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.sketch import _ACTIVE, _scope_error
@@ -20,7 +21,7 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.direction import Direction
 
 
-class Shape2D:
+class Shape2D(Shape):
     """Independent planar value or handle owned by an explicit sketch.
 
     Outside a sketch, transformations return new values. Inside an active
@@ -83,7 +84,7 @@ class Shape2D:
         dir: Direction | None = None,
         name: str | None = None,
         taper_deg: Scalar = 0,
-    ) -> Shape:
+    ) -> Shape3D:
         """Extrude this completed planar source into a solid.
 
         Args:

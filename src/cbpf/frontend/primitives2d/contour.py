@@ -13,7 +13,7 @@ from cbpf.frontend.named_references import (
     segments,
     vertices,
 )
-from cbpf.frontend.primitives2d.shape import Shape2D
+from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.sketch import _scope_error, active_sketch
 from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileIR, ProfileMoveIR

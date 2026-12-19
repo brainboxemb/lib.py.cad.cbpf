@@ -32,6 +32,7 @@ from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.edits import parameter_edit
 from cbpf.frontend.pattern_inputs import rectangular_inputs
 from cbpf.frontend.provenance import contours
+from cbpf.frontend.shapes.shape import Shape
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.component import validate_owner
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
@@ -93,10 +94,10 @@ if TYPE_CHECKING:
     from cbpf.frontend.sketch import OpenSketchChain, Sketch
 
 
-__all__ = ["Shape"]
+__all__ = ["Shape3D"]
 
 
-def cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape:
+def cut(*, targets: tuple[Shape3D, ...], tool: Shape3D) -> Shape3D:
     """Remove material from several distinct shapes with one cutting tool.
 
     Args:
@@ -112,8 +113,8 @@ def cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape:
     if (
         not isinstance(targets, tuple)
         or len(targets) < 2
-        or not all(isinstance(target, Shape) for target in targets)
-        or not isinstance(tool, Shape)
+        or not all(isinstance(target, Shape3D) for target in targets)
+        or not isinstance(tool, Shape3D)
         or len({id(target) for target in targets}) != len(targets)
         or any(target is tool for target in targets)
     ):
@@ -134,11 +135,11 @@ def cut(*, targets: tuple[Shape, ...], tool: Shape) -> Shape:
     return _commit_exclusive(intent, remaining, *operands)
 
 
-class Shape:
+class Shape3D(Shape):
     """A geometry object with shared placement and composition operations."""
 
-    _split_views: tuple[Shape, Shape] | None = None
-    _split_parent: Shape | None = None
+    _split_views: tuple[Shape3D, Shape3D] | None = None
+    _split_parent: Shape3D | None = None
 
     def __init__(self, intent: ShapeIR) -> None:
         """Own one immutable backend-neutral shape definition."""
@@ -147,7 +148,7 @@ class Shape:
         self._intent = capture_feature(intent)
         register(self, intent=self._intent)
 
-    def set(self, **changes: Scalar) -> Shape:
+    def set(self, **changes: Scalar) -> Shape3D:
         """Change existing model parameters after native construction.
 
         Args:
@@ -162,11 +163,11 @@ class Shape:
 
     def feature_suppress_when(
         self,
-        source: Shape | PlacedHole,
+        source: Shape3D | PlacedHole,
         parameter: Scalar,
         *,
         below: float,
-    ) -> Shape:
+    ) -> Shape3D:
         """Switch the final applied cut below an existing parameter threshold.
 
         Args:
@@ -201,7 +202,7 @@ class Shape:
         columns: tuple[Parameter | Feature, ...],
         rows: dict[str, tuple[Cell, ...]],
         drives: dict[str, tuple[Parameter, Cell]] | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Attach one native-editable configuration to the final body.
 
         Args:
@@ -233,27 +234,27 @@ class Shape:
         return segments(contours(self._intent))
 
     def __add__(
-        self, other: Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature
-    ) -> Shape:
+        self, other: Shape3D | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature
+    ) -> Shape3D:
         """Join a shape or apply a placed native feature."""
         return self._apply_operand(other, Relation.JOIN)
 
-    def __or__(self, other: Shape) -> Shape:
+    def __or__(self, other: Shape3D) -> Shape3D:
         """Form a Boolean union of two shapes."""
-        if not isinstance(other, Shape):
+        if not isinstance(other, Shape3D):
             return NotImplemented
         return self._apply_operand(other, Relation.JOIN)
 
-    def __sub__(self, other: Shape) -> Shape:
+    def __sub__(self, other: Shape3D) -> Shape3D:
         """Subtract a solid shape; apply native holes using + instead."""
         return self._apply_operand(other, Relation.CUT)
 
-    def __and__(self, other: Shape) -> Shape:
+    def __and__(self, other: Shape3D) -> Shape3D:
         """Keep the geometry shared by both shapes."""
         return self._apply_operand(other, Relation.INTERSECT)
 
-    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape:
-        """Return a new Shape at a relative XYZ displacement in mm.
+    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape3D:
+        """Return a new Shape3D at a relative XYZ displacement in mm.
 
         Primitive moves set initial placement; composite moves preserve
         an ordered body operation in history.
@@ -288,10 +289,10 @@ class Shape:
         return _commit_application((intent,), self)
 
     @overload
-    def rotate(self, axis: Axis, angle: Scalar) -> Shape: ...
+    def rotate(self, axis: Axis, angle: Scalar) -> Shape3D: ...
 
     @overload
-    def rotate(self, *, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape: ...
+    def rotate(self, *, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape3D: ...
 
     def rotate(
         self,
@@ -301,7 +302,7 @@ class Shape:
         x: Scalar | None = None,
         y: Scalar | None = None,
         z: Scalar | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Rotate around the authored origin, using axis-angle or keyword XYZ.
 
         Args:
@@ -320,7 +321,7 @@ class Shape:
         self._require_scalar_result(MaterialUse.ROTATE)
         require_owned(self)
         angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
-        result = Shape(
+        result = Shape3D(
             self._intent.rotated(
                 dimension_value(angles[0]),
                 dimension_value(angles[1]),
@@ -335,7 +336,7 @@ class Shape:
         factor: Scalar | tuple[Scalar, Scalar, Scalar],
         *,
         origin: XYZ | ScalePivot = (0, 0, 0),
-    ) -> Shape:
+    ) -> Shape3D:
         """Scale material uniformly or along owner-local XYZ axes.
 
         Args:
@@ -364,7 +365,7 @@ class Shape:
 
     def split(
         self, plane: Plane | ConstructionPlane, *, keep: Keep = Keep.BOTH
-    ) -> Shape:
+    ) -> Shape3D:
         """Partition the current shape with an editable owner-local plane.
 
         Args:
@@ -386,12 +387,12 @@ class Shape:
         return _commit_exclusive(intent, remaining, self)
 
     @property
-    def positive(self) -> Shape:
+    def positive(self) -> Shape3D:
         """Reference the side of a complete split pointed to by the plane normal."""
         return self._split_side(Keep.POSITIVE)
 
     @property
-    def negative(self) -> Shape:
+    def negative(self) -> Shape3D:
         """Reference the opposite oriented side of a complete split."""
         return self._split_side(Keep.NEGATIVE)
 
@@ -399,13 +400,13 @@ class Shape:
         self,
         plane: Plane | ConstructionPlane,
         *,
-        source: Shape
+        source: Shape3D
         | PlacedHole
         | PlacedPlasticFeature
-        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
         | None = None,
         feature: Feature | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Reflect a body or exact applied operations in its owning component.
 
         Args:
@@ -439,7 +440,7 @@ class Shape:
             intent = ShapeIR(
                 FeatureMirrorIR(self._intent, support, refs), name=self.name
             )
-        result = Shape(intent)
+        result = Shape3D(intent)
         register(result, self)
         return result
 
@@ -448,7 +449,7 @@ class Shape:
         """Return the authored body name, or None before an explicit name."""
         return self._intent.name
 
-    def rename(self, name: str) -> Shape:
+    def rename(self, name: str) -> Shape3D:
         """Return an immutable handle with a new authored body name.
 
         Args:
@@ -464,13 +465,13 @@ class Shape:
             raise ForgeError(
                 "INVALID_BODY_NAME", "Expected a body name.", "model_definition"
             )
-        result = Shape(ShapeIR(BodyRenameIR(self._intent, label), name=label))
+        result = Shape3D(ShapeIR(BodyRenameIR(self._intent, label), name=label))
         register(result, self)
         return result
 
     def with_material(
         self, name: str, *, density_g_cm3: float, color: str | None = None
-    ) -> Shape:
+    ) -> Shape3D:
         """Assign physical material intent to the final body.
 
         Args:
@@ -483,13 +484,13 @@ class Shape:
         """
         self._require_scalar_result()
         require_owned(self)
-        result = Shape(
+        result = Shape3D(
             replace(self._intent, material=MaterialIR(name, density_g_cm3, color))
         )
         register(result, self)
         return result
 
-    def with_appearance(self, color: str) -> Shape:
+    def with_appearance(self, color: str) -> Shape3D:
         """Override the final body's display color independently of material.
 
         Args:
@@ -500,11 +501,11 @@ class Shape:
         """
         self._require_scalar_result()
         require_owned(self)
-        result = Shape(replace(self._intent, appearance=rgb_color(color)))
+        result = Shape3D(replace(self._intent, appearance=rgb_color(color)))
         register(result, self)
         return result
 
-    def copy(self, *, name: str | None = None) -> Shape:
+    def copy(self, *, name: str | None = None) -> Shape3D:
         """Return an independent copy without consuming the source body.
 
         Args:
@@ -515,7 +516,7 @@ class Shape:
         """
         self._require_scalar_result()
         require_body_copy_source(self)
-        return Shape(ShapeIR(BodyCopyIR(self._intent), name=name))
+        return Shape3D(ShapeIR(BodyCopyIR(self._intent), name=name))
 
     def at(
         self,
@@ -524,7 +525,7 @@ class Shape:
         z: Scalar = 0,
         *,
         anchor: Anchor | str | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Return a shape positioned at absolute XYZ coordinates in mm.
 
         Args:
@@ -541,7 +542,7 @@ class Shape:
         """
         self._require_scalar_result()
         require_owned(self)
-        result = Shape(
+        result = Shape3D(
             self._intent.positioned(
                 dimension_value(x), dimension_value(y), dimension_value(z), anchor
             )
@@ -549,7 +550,7 @@ class Shape:
         register(result, self)
         return result
 
-    def attach(self, target: Reference, child: Reference) -> Shape:
+    def attach(self, target: Reference, child: Reference) -> Shape3D:
         """Mate two object-owned datums, returning a new positioned child.
 
         Args:
@@ -572,11 +573,11 @@ class Shape:
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape(ShapeIR(AttachmentIR(target, child), name=self.name))
+        result = Shape3D(ShapeIR(AttachmentIR(target, child), name=self.name))
         register(result, self)
         return result
 
-    def on(self, target: Reference, *, x: Scalar = 0, y: Scalar = 0) -> Shape:
+    def on(self, target: Reference, *, x: Scalar = 0, y: Scalar = 0) -> Shape3D:
         """Place the local bottom on a target datum with local XY offsets.
 
         Args:
@@ -591,7 +592,7 @@ class Shape:
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape(
+        result = Shape3D(
             ShapeIR(
                 AttachmentIR(
                     target, self.bottom, (dimension_value(x), dimension_value(y))
@@ -602,7 +603,7 @@ class Shape:
         register(result, self)
         return result
 
-    def align(self, target: Reference, child: Reference) -> Shape:
+    def align(self, target: Reference, child: Reference) -> Shape3D:
         """Align parallel datum planes while retaining child orientation.
 
         Args:
@@ -625,7 +626,7 @@ class Shape:
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape(ShapeIR(AlignmentIR(target, child), name=self.name))
+        result = Shape3D(ShapeIR(AlignmentIR(target, child), name=self.name))
         register(result, self)
         return result
 
@@ -684,10 +685,10 @@ class Shape:
 
     def linear_pattern(
         self,
-        source: Shape
+        source: Shape3D
         | PlacedHole
         | PlacedPlasticFeature
-        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
         | None = None,
         *,
         count: Scalar | None = None,
@@ -700,7 +701,7 @@ class Shape:
         reversed: bool = False,
         feature: Feature | None = None,
         suppress: list[int] | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Repeat the body or an applied operation along one local direction.
 
         Specify count and spacing, count and extent, count and a list of gaps,
@@ -735,10 +736,10 @@ class Shape:
 
     def rectangular_pattern(
         self,
-        source: Shape
+        source: Shape3D
         | PlacedHole
         | PlacedPlasticFeature
-        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
         | None = None,
         *,
         count: tuple[Scalar | None, Scalar | None] | None = None,
@@ -751,7 +752,7 @@ class Shape:
         reversed: bool | tuple[bool, bool] = False,
         feature: Feature | None = None,
         suppress: list[tuple[int, int]] | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Repeat the body or an applied operation on two local plane axes."""
         if not isinstance(plane, Plane):
             raise ForgeError(
@@ -797,10 +798,10 @@ class Shape:
 
     def circular_pattern(
         self,
-        source: Shape
+        source: Shape3D
         | PlacedHole
         | PlacedPlasticFeature
-        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
         | None = None,
         *,
         count: Scalar,
@@ -810,7 +811,7 @@ class Shape:
         reversed: bool = False,
         feature: Feature | None = None,
         suppress: list[int] | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Repeat the body or an applied operation around the owner origin."""
         operation_refs = self._pattern_source(source, feature)
         return self._pattern(
@@ -830,10 +831,10 @@ class Shape:
 
     def path_pattern(
         self,
-        source: Shape
+        source: Shape3D
         | PlacedHole
         | PlacedPlasticFeature
-        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
         | None = None,
         *,
         path: Sketch,
@@ -841,7 +842,7 @@ class Shape:
         spacing: Scalar,
         feature: Feature | None = None,
         suppress: list[int] | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Repeat a body or applied operation along one completed contour sketch.
 
         The original is included. Spacing is measured along the path.
@@ -869,7 +870,7 @@ class Shape:
             suppress=() if suppress is None else tuple(suppress),
             path=path.to_ir(),
         )
-        result = Shape(ShapeIR(intent))
+        result = Shape3D(ShapeIR(intent))
         register(result, self, path)
         return result
 
@@ -880,7 +881,7 @@ class Shape:
         edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
         tangent_chain: bool = False,
         name: str | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Round selected edges with one exact radius in mm.
 
         Combine named or semantic selections with +. Set tangent_chain=True
@@ -902,7 +903,7 @@ class Shape:
         edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
         tangent_chain: bool = False,
         name: str | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Bevel selected edges with equal or two independent setbacks in mm.
 
         With distance2, flip requests reversed native adjacent-face order.
@@ -927,7 +928,7 @@ class Shape:
         ),
         neutral_plane: Plane | ConstructionPlane,
         pull: Axis | Vector | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Tilt selected planar faces about a neutral plane.
 
         Args:
@@ -985,7 +986,7 @@ class Shape:
             if isinstance(neutral_plane, ConstructionPlane)
             else neutral_plane
         )
-        result = Shape(
+        result = Shape3D(
             ShapeIR(
                 DraftIR(
                     self._intent,
@@ -1005,7 +1006,7 @@ class Shape:
         thickness: Scalar,
         *,
         open: Faces | list[Faces] | tuple[Faces, ...] = Faces.TOP,
-    ) -> Shape:
+    ) -> Shape3D:
         """Create a native inward shell with the selected faces removed.
 
         Args:
@@ -1026,7 +1027,7 @@ class Shape:
             raise ForgeError(
                 "INVALID_SHELL", "Expected cardinal Faces.", "model_definition"
             )
-        result = Shape(
+        result = Shape3D(
             ShapeIR(
                 ShellIR(self._intent, dimension_value(thickness), openings),
                 name=self.name,
@@ -1043,7 +1044,7 @@ class Shape:
         fixed: FixedPoint | None = None,
         position: str = "centerline",
         flip: bool = False,
-    ) -> Shape:
+    ) -> Shape3D:
         """Fold existing sheet material along a straight line.
 
         Args:
@@ -1073,7 +1074,7 @@ class Shape:
             intent = SheetFoldIR(
                 self._intent, sketch, dimension_value(angle), fixed, position, flip
             )
-            result = Shape(ShapeIR(intent, name=self.name))
+            result = Shape3D(ShapeIR(intent, name=self.name))
             register(result, self, owner)
             return result
         if not isinstance(line, (list, tuple)) or len(line) != 2:
@@ -1090,7 +1091,7 @@ class Shape:
             position,
             flip,
         )
-        result = Shape(ShapeIR(intent, name=self.name))
+        result = Shape3D(ShapeIR(intent, name=self.name))
         register(result, self)
         return result
 
@@ -1103,7 +1104,7 @@ class Shape:
         height_from: str | None = None,
         position: str | None = None,
         flip: bool = False,
-    ) -> Shape:
+    ) -> Shape3D:
         """Add native edge flanges to existing sheet material.
 
         Args:
@@ -1131,7 +1132,7 @@ class Shape:
             position,
             flip,
         )
-        result = Shape(ShapeIR(intent, name=self.name))
+        result = Shape3D(ShapeIR(intent, name=self.name))
         register(result, self)
         return result
 
@@ -1142,7 +1143,7 @@ class Shape:
         length: Scalar,
         gap: Scalar | None = None,
         flip: bool = False,
-    ) -> Shape:
+    ) -> Shape3D:
         """Fold native sheet edges back through 180 degrees.
 
         Args:
@@ -1166,7 +1167,7 @@ class Shape:
             None if gap is None else dimension_value(gap),
             flip,
         )
-        result = Shape(ShapeIR(intent, name=self.name))
+        result = Shape3D(ShapeIR(intent, name=self.name))
         register(result, self)
         return result
 
@@ -1176,7 +1177,7 @@ class Shape:
         edge: XYZ,
         path: OpenSketchChain,
         radius: Scalar | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         """Add a native flange along a completed straight-segment path.
 
         Args:
@@ -1212,7 +1213,7 @@ class Shape:
             sketch,
             None if radius is None else dimension_value(radius),
         )
-        result = Shape(ShapeIR(intent, name=self.name))
+        result = Shape3D(ShapeIR(intent, name=self.name))
         register(result, self, owner)
         return result
 
@@ -1223,7 +1224,7 @@ class Shape:
         pitch: Scalar,
         margin: Scalar | None = None,
         pattern: str = "staggered",
-    ) -> Shape:
+    ) -> Shape3D:
         """Add native sheet manufacturing perforation metadata.
 
         Args:
@@ -1245,7 +1246,7 @@ class Shape:
             None if margin is None else dimension_value(margin),
             pattern,
         )
-        result = Shape(ShapeIR(intent, name=self.name))
+        result = Shape3D(ShapeIR(intent, name=self.name))
         register(result, self)
         return result
 
@@ -1253,7 +1254,7 @@ class Shape:
         """Return the immutable intent; no second tree is built."""
         return self._intent
 
-    def _split_side(self, keep: Keep) -> Shape:
+    def _split_side(self, keep: Keep) -> Shape3D:
         """Resolve the same semantic view without registering geometry on read."""
         require_owned(self)
         geometry = self._intent.geometry
@@ -1266,7 +1267,7 @@ class Shape:
         if self._split_views is None:
             views = []
             for role in (Keep.POSITIVE, Keep.NEGATIVE):
-                view = Shape.__new__(Shape)
+                view = Shape3D.__new__(Shape3D)
                 view._configuration = None
                 view._parameter_edits = ()
                 view._intent = ShapeIR(SplitSideIR(self._intent, role))
@@ -1325,7 +1326,7 @@ class Shape:
         flip: bool = False,
         tangent_chain: bool = False,
         name: str | None = None,
-    ) -> Shape:
+    ) -> Shape3D:
         self._require_scalar_result()
         require_owned(self)
         if isinstance(edges, list):
@@ -1336,7 +1337,7 @@ class Shape:
             selection = edges
         if isinstance(selection, Edges):
             selection = self._normalize_edges(selection)
-        result = Shape(
+        result = Shape3D(
             ShapeIR(
                 EdgeModifierIR(
                     self._intent,
@@ -1417,7 +1418,7 @@ class Shape:
         )
         return Application((intent,), (self,))
 
-    def _apply_operand(self, other: object, relation: Relation) -> Shape:
+    def _apply_operand(self, other: object, relation: Relation) -> Shape3D:
         if not isinstance(other, Operand) or not other._accepts_relation(relation):
             return NotImplemented
         self._require_scalar_result()
@@ -1429,7 +1430,7 @@ class Shape:
             or not application.steps
             or not all(isinstance(step, ShapeIR) for step in application.steps)
             or not isinstance(application.consumed, tuple)
-            or not all(isinstance(root, Shape) for root in application.consumed)
+            or not all(isinstance(root, Shape3D) for root in application.consumed)
         ):
             raise ForgeError(
                 "INVALID_FEATURE", "Invalid prepared application.", "model_definition"
@@ -1453,10 +1454,10 @@ class Shape:
 
     def _pattern_source(
         self,
-        source: Shape
+        source: Shape3D
         | PlacedHole
         | PlacedPlasticFeature
-        | Sequence[Shape | PlacedHole | PlacedPlasticFeature]
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
         | None,
         feature: Feature | None,
     ) -> tuple[int, ...] | None:
@@ -1496,16 +1497,16 @@ class Shape:
         require_owned(self, key)
         return resolve_applied(self._intent, key, eligible=is_pattern_source)
 
-    def _pattern(self, intent: BodyPatternIR) -> Shape:
+    def _pattern(self, intent: BodyPatternIR) -> Shape3D:
         self._require_scalar_result()
         require_owned(self)
-        result = Shape(ShapeIR(intent))
+        result = Shape3D(ShapeIR(intent))
         register(result, self)
         return result
 
 
 def _require_exclusive_roots(
-    *operands: Shape, operation: str, code: str
+    *operands: Shape3D, operation: str, code: str
 ) -> tuple[object, ...]:
     """Preflight exact roots and metadata even without an active collector."""
     remaining = require_material_roots(*operands, operation=operation, code=code)
@@ -1521,21 +1522,21 @@ def _require_exclusive_roots(
 
 
 def _commit_exclusive(
-    intent: ShapeIR, remaining: tuple[object, ...], *operands: Shape
-) -> Shape:
+    intent: ShapeIR, remaining: tuple[object, ...], *operands: Shape3D
+) -> Shape3D:
     """Check prospective exclusive material ownership before committing."""
     validate_owner(
-        (*tuple(root.to_ir() for root in remaining if isinstance(root, Shape)), intent)
+        (*tuple(root.to_ir() for root in remaining if isinstance(root, Shape3D)), intent)
     )
     return _commit_application((intent,), *operands)
 
 
-def _commit_application(steps: tuple[ShapeIR, ...], *operands: object) -> Shape:
+def _commit_application(steps: tuple[ShapeIR, ...], *operands: object) -> Shape3D:
     """Commit prepared material intent and feature capture atomically."""
     intents, scope = prepare_capture(steps)
     results = []
     for intent in intents:
-        result = Shape.__new__(Shape)
+        result = Shape3D.__new__(Shape3D)
         result._configuration = None
         result._parameter_edits = ()
         result._intent = intent

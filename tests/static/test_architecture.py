@@ -9,7 +9,7 @@ def test_layer_dependencies() -> None:
     allowed = {
         "frontend/operations/extrusion.py": {
             "dataclasses",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.frontend.operations.creation",
             "cbpf.ir.primitives2d.profile",
             "cbpf.ir.profile_selection",
@@ -142,7 +142,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/operations/loft.py": {
             "cbpf.frontend.authoring",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.frontend.operations.creation",
             "cbpf.frontend.sketch",
             "cbpf.ir.loft",
@@ -431,6 +431,7 @@ def test_layer_dependencies() -> None:
         },
         "compilation/__init__.py": set(),
         "compilation/compiler.py": {
+            "cbpf.frontend.shapes.shape",
             "cbpf.ir.shape",
             "cbpf.ir.exploded_view",
             "cbpf.frontend.parameters",
@@ -442,8 +443,7 @@ def test_layer_dependencies() -> None:
             "re",
             "cbpf.frontend.authoring",
             "cbpf.frontend.components.component",
-            "cbpf.frontend.primitives2d.shape",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.frontend.sketch",
             "cbpf.ir.component",
             "cbpf.ir.model",
@@ -566,7 +566,7 @@ def test_layer_dependencies() -> None:
         },
         "__init__.py": {
             "cbpf.shared.geometry.scale_pivot",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.shared.geometry.plane",
             "cbpf.frontend.parameters.compensation",
             "cbpf.frontend.components.properties",
@@ -621,7 +621,7 @@ def test_layer_dependencies() -> None:
             "types",
             "pathlib",
             "cbpf.frontend.sketch",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.backend",
             "cbpf.ir.model",
             "cbpf.shared.diagnostics",
@@ -644,7 +644,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/operations/__init__.py": {"cbpf.frontend.operations.application"},
         "frontend/operations/creation.py": {
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.ir.operations.history",
             "cbpf.ir.shape",
         },
@@ -728,7 +728,7 @@ def test_layer_dependencies() -> None:
             "contextlib",
             "types",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.frontend.sketch",
             "cbpf.ir.component",
             "cbpf.shared.diagnostics",
@@ -864,13 +864,13 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.vector",
             "cbpf.ir.profile_selection",
             "typing",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.ir.sketch_pattern",
             "cbpf.shared.geometry.axis",
             "cbpf.ir.scalar",
             "cbpf.frontend.parameters",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.shared.geometry.direction",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
@@ -899,20 +899,21 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives2d.path",
             "cbpf.frontend.primitives2d.path_elements",
             "cbpf.frontend.primitives2d.rectangle",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
         },
         "frontend/primitives2d/slot.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.ir.sketch",
         },
-        "frontend/primitives2d/shape.py": {
+        "frontend/shapes/shape2d.py": {
+            "cbpf.frontend.shapes.shape",
             "cbpf.frontend.parameters",
             "__future__",
             "copy",
             "typing",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.frontend.sketch",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
@@ -932,7 +933,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.named_references",
             "collections.abc",
             "cbpf.shared.diagnostics",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.ir.sketch",
         },
         "frontend/primitives2d/path.py": {
@@ -963,17 +964,17 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives2d/rounded_rectangle.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.ir.sketch",
         },
         "frontend/primitives2d/ellipse.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.ir.sketch",
         },
         "frontend/primitives2d/regular_polygon.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.ir.sketch",
         },
         "backend/solidcraft/translators/primitives2d/rounded_rectangle.py": {
@@ -1001,12 +1002,12 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives2d/rectangle.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.ir.sketch",
         },
         "frontend/primitives2d/circle.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.ir.sketch",
         },
         "frontend/primitives3d/__init__.py": {
@@ -1017,17 +1018,19 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives3d.cone",
             "cbpf.frontend.primitives3d.torus",
             "cbpf.frontend.primitives3d.sphere",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.frontend.primitives3d.hole",
         },
         "frontend/primitives3d/box.py": {
             "cbpf.frontend.parameters",
             "cbpf.ir",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.shared.geometry",
         },
-        "frontend/bodies/__init__.py": set(),
-        "frontend/bodies/shape.py": {
+        "frontend/shapes/__init__.py": set(),
+        "frontend/shapes/shape.py": {"__future__", "abc", "typing", "cbpf.ir.shape", "cbpf.ir.primitives2d.profile"},
+        "frontend/shapes/shape3d.py": {
+            "cbpf.frontend.shapes.shape",
             "cbpf.frontend.pattern_inputs",
             "cbpf.shared.geometry.scale_pivot",
             "cbpf.ir.component",
@@ -1061,7 +1064,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives3d/cone.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
@@ -1069,7 +1072,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.parameters.cadmath",
             "cbpf.frontend.parameters",
             "cbpf.frontend.primitives2d.rectangle",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.frontend.sketch",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -1081,7 +1084,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives2d.ellipse",
             "cbpf.frontend.primitives3d.box",
             "cbpf.frontend.primitives3d.cylinder",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.frontend.sketch",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
@@ -1090,20 +1093,20 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives3d/torus.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/cylinder.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.shared.geometry",
             "cbpf.ir",
         },
         "frontend/primitives3d/sphere.py": {
             "cbpf.shared.diagnostics",
             "cbpf.frontend.parameters",
-            "cbpf.frontend.bodies.shape",
+            "cbpf.frontend.shapes.shape3d",
             "cbpf.ir",
             "cbpf.shared.geometry",
         },
@@ -1395,7 +1398,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives2d/text.py": {
             "cbpf.frontend.parameters",
-            "cbpf.frontend.primitives2d.shape",
+            "cbpf.frontend.shapes.shape2d",
             "cbpf.frontend.sketch",
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",
@@ -2280,7 +2283,7 @@ def test_layer_dependencies() -> None:
 
 def test_body_facade_has_no_runtime_primitive_imports() -> None:
     """The common body facade cannot initialize concrete primitive packages."""
-    tree = ast.parse((SOURCE / "frontend/bodies/shape.py").read_text(encoding="utf-8"))
+    tree = ast.parse((SOURCE / "frontend/shapes/shape3d.py").read_text(encoding="utf-8"))
     prefix = "cbpf.frontend.primitives3d"
     for statement in tree.body:
         if (
@@ -2463,7 +2466,7 @@ def test_boundary_policy_examples() -> None:
     assert _allowed_boundary("cbpf.backend.core.contracts", "cbpf.ir.model")
     assert _allowed_boundary("cbpf.backend.solidcraft.backend", "cbpf.backend.core")
     assert _allowed_boundary("cbpf.backend.mitcad.backend", "cbpf.backend")
-    assert _allowed_boundary("cbpf.frontend.bodies.shape", "cbpf.ir.shape")
+    assert _allowed_boundary("cbpf.frontend.shapes.shape3d", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.backend.core.execution", "cbpf.backend.mitcad")
     assert not _allowed_boundary("cbpf.backend.core.transport", "cbpf.ir.shape")
     assert not _allowed_boundary("cbpf.backend.core.contracts", "cbpf")
@@ -2477,7 +2480,7 @@ def test_boundary_policy_examples() -> None:
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.frontend")
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.backend")
     assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.ir.shape")
-    assert not _allowed_boundary("cbpf.frontend.bodies.shape", "cbpf.backend")
+    assert not _allowed_boundary("cbpf.frontend.shapes.shape3d", "cbpf.backend")
     assert not _allowed_boundary("cbpf.frontend.parameters.cadmath", "cbpf")
     assert _allowed_boundary("cbpf.compilation.compiler", "cbpf.frontend.authoring")
     assert _allowed_boundary("cbpf.compilation.loader", "cbpf.ir.model")
@@ -2486,7 +2489,7 @@ def test_boundary_policy_examples() -> None:
     assert not _allowed_boundary("cbpf.ir.shape", "cbpf.compilation.parser")
     assert not _allowed_boundary("cbpf.shared.geometry", "cbpf.compilation.loader")
     assert not _allowed_boundary(
-        "cbpf.frontend.bodies.shape", "cbpf.compilation.loader"
+        "cbpf.frontend.shapes.shape3d", "cbpf.compilation.loader"
     )
 
 
@@ -2543,6 +2546,18 @@ def test_retired_backend_forwarding_modules_are_absent() -> None:
                 if match := imports.search(content):
                     remaining.append((str(path), line, match.group()))
     assert not remaining, remaining
+
+
+def test_retired_frontend_shape_modules_are_absent() -> None:
+    """Require the new geometry package without forwarding modules."""
+    assert not (SOURCE / "frontend/bodies").exists()
+    assert not (SOURCE / "frontend/primitives2d/shape.py").exists()
+    retired = ("cbpf.frontend." + "bodies.shape", "cbpf.frontend." + "primitives2d.shape")
+    for root in (SOURCE, SOURCE.parents[1] / "tests"):
+        for path in root.rglob("*.py"):
+            if path == Path(__file__).resolve():
+                continue
+            assert not any(name in path.read_text(encoding="utf-8") for name in retired), path
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

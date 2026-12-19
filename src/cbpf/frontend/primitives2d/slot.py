@@ -1,7 +1,7 @@
 """Public production-compatible straight slot constructors."""
 
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives2d.shape import Shape2D
+from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.ir.sketch import CurvedSlot2DIR, StraightSlot2DIR
 
 

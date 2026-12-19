@@ -68,7 +68,7 @@ implementation: it exports the frontend module itself.
 | Owner | Actual source | Responsibility |
 | --- | --- | --- |
 | Public modeling | [frontend/](../../../src/cbpf/frontend/) | Public objects, operation authoring, exact ownership and root registration |
-| Common body facade | [frontend/bodies/shape.py](../../../src/cbpf/frontend/bodies/shape.py) | Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class |
+| Common body facade | [frontend/shapes/shape3d.py](../../../src/cbpf/frontend/shapes/shape3d.py) | Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class |
 | Scalar authoring | [frontend/parameters/](../../../src/cbpf/frontend/parameters/) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
 | Neutral model | [ir/](../../../src/cbpf/ir/) | Immutable geometry and operation descriptions, parameters, references and component relations |
 | Shared values | [shared/](../../../src/cbpf/shared/) | Geometry vocabulary, frames and diagnostics |
@@ -175,17 +175,17 @@ The return value retains declared dependencies, not runtime body handles.
 
 ### 2.3 Body ownership
 
-The single common Shape facade lives under `frontend/bodies/`, not
+The Shape3D class lives under `frontend/shapes/`, not
 `primitives3d/`. Primitive constructors, sketch extrusion, loft and
-components use the same body type. Shape depends on the existing
+components use the same body type. Shape3D depends on the existing
 Operand/Application protocol, ownership registration and neutral intent;
 it does not initialize concrete primitive packages. The placed Hole and
 plastic types appear in annotations only. Existing primitive package
-exports refer directly to the same Shape object.
+exports refer directly to the same Shape3D class.
 
 ```mermaid
 flowchart LR
-    Primitive["Primitive constructors"] --> Body["bodies/shape.py: Shape"]
+    Primitive["Primitive constructors"] --> Body["shapes/shape3d.py: Shape3D"]
     Sketch["Sketch / loft"] --> Body
     Components["Component authoring"] --> Body
     Body --> Operand["Operand / Application"]
@@ -193,7 +193,7 @@ flowchart LR
     Body --> IR["Neutral ShapeIR"]
 ```
 
-The shared application commit in the Shape owner registers the result
+The shared application commit in Shape3D registers the result
 and any intermediate authored identities atomically. Boolean applications,
 Move, Scale, Split and joint cut use this commit; exclusive operations
 add their existing current-root and metadata preflight. Selecting a
@@ -202,6 +202,15 @@ A failed authoring commit restores root/owner registration and feature
 capture. This is a Python authoring guarantee, not a CAD transaction.
 Further extraction must preserve these boundaries and exact source
 identity; moving a class alone does not resolve responsibility debt.
+
+The common frontend Shape class only declares to_ir(). It has no geometry fields or registration behavior. Shape2D and Shape3D implement it. Sketch and Component remain separate classes. The compiler recognizes both geometry dimensions through Shape while solid-only operations continue to require Shape3D.
+
+```mermaid
+classDiagram
+    Shape <|-- Shape2D
+    Shape <|-- Shape3D
+    Shape2D --> "0..1" Sketch : owner and index
+```
 
 ### 2.4 Sketch ownership (current implementation)
 
@@ -263,7 +272,7 @@ Sketch --> "0..1" SketchIR : completed value
 ```
 
 All five Sketch-domain classes currently reside in frontend/sketch.py.
-[Shape2D](../../../src/cbpf/frontend/primitives2d/shape.py) represents either
+[Shape2D](../../../src/cbpf/frontend/shapes/shape2d.py) represents either
 an independent planar value or an entity owned by an active sketch.
 A sketch-owned entity moves in place; independent planar transformations
 return a new value. The pattern and selection handles refer to their
@@ -279,12 +288,12 @@ above. The current module combines scope, chain, pattern and selection
 responsibilities. This is an open source-organization defect tracked by
 [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842) and
 [Change 0455](../changes/0455-sketch-package-ownership.md); the proposed
-common Shape hierarchy and geometry/operation ownership are not implemented.
+common frontend Shape base is implemented by A01. Sketch remains a separate work area. The remaining geometry and operation ownership changes are proposed.
 
 ## 3. Model intent, identity and history
 
-A Shape is an authored value, not a SolidCraft body handle. An operation
-returns a new Shape and retains its exact preceding ShapeIR and any
+A Shape3D is an authored value, not a SolidCraft body handle. An operation
+returns a new Shape3D and retains its exact preceding ShapeIR and any
 operands. Authoring registration identifies the owning component and
 the surviving roots. The existing operand contract prepares applications
 before committing authoring state; unrelated or invalid operands must
@@ -301,12 +310,12 @@ records the defect and earlier architecture evidence. The actual
 source owners are [history.py](../../../src/cbpf/ir/operations/history.py),
 [origin.py](../../../src/cbpf/ir/operations/origin.py),
 [ShapeIR](../../../src/cbpf/ir/shape.py), and
-[frontend Shape](../../../src/cbpf/frontend/bodies/shape.py).
+[frontend Shape3D](../../../src/cbpf/frontend/shapes/shape3d.py).
 
 ```mermaid
 classDiagram
 direction TB
-class Shape {
+class Shape3D {
     _intent : ShapeIR
     fillet()
     chamfer()
@@ -407,7 +416,7 @@ class RestrictedMaterial {
     accepts(use)
 }
 
-Shape --> "1" ShapeIR : immutable intent
+Shape3D --> "1" ShapeIR : immutable intent
 ShapeIR --> "1" OperationIR : resolved producer
 ShapeIR --> "0..1" SplitSideIR : selected output role
 ShapeIR ..> ShapeOperationCollection : derived view
@@ -569,12 +578,12 @@ class Application {
     steps : tuple
     consumed : tuple
 }
-class Shape
+class Shape3D
 class PlacedHole
 class PlacedPlasticFeature
 class ShapeIR
 class OperationIR
-Operand <|.. Shape
+Operand <|.. Shape3D
 Operand <|.. PlacedHole
 Operand <|.. PlacedPlasticFeature
 Operand ..> Application : prepares
@@ -587,7 +596,7 @@ as objects because not every consumed root has the same frontend
 class. The existing authoring owner validates them before registration.
 Each prepared step must retain the exact preceding receiver and SAME
 continuity. A failed preparation must not partly consume roots or
-capture a named feature. The owner-local Shape/Component boundary
+capture a named feature. The owner-local Shape3D/Component boundary
 and material-result roles remain separate from this protocol.
 
 ### Concrete object instance
@@ -621,7 +630,7 @@ observed CAD identities are kept separate from these authored objects.
 
 ```mermaid
 sequenceDiagram
-    participant F as Shape / frontend
+    participant F as Shape3D / frontend
     participant C as OperationCollection
     participant O as OperationIR
     participant P as PlanContext
@@ -861,7 +870,7 @@ concrete operation families for associative datum resolution.
 ### 3.1 Applied-source selection
 
 The frontend selection path in
-[Shape._pattern_source](../../../src/cbpf/frontend/bodies/shape.py)
+[Shape3D._pattern_source](../../../src/cbpf/frontend/shapes/shape3d.py)
 and the neutral history owner are separate from backend realization.
 
 ```mermaid
@@ -896,7 +905,7 @@ derived scalar expressions retain their declaration identity and units.
 Field-owned unit roles and the shared parameter traversal determine which
 inputs must be published; evaluated values do not replace dependencies.
 
-A Face or Reference identifies its exact owning Shape snapshot.
+A Face or Reference identifies its exact owning Shape3D snapshot.
 Named sketch vertices and segments refer to authored geometry, not
 unconditionally surviving CAD topology. The SolidCraft topology executor
 observes current geometry when a selector requires it. It binds exact
@@ -1470,7 +1479,7 @@ OccurrencePatternIR ..> ComponentIR : may repeat identity occurrence
 | Domain | Identity and operation scope | Open consistency work |
 | --- | --- | --- |
 | Sketch | Positioned SketchEntityIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
-| Shape | Exact immutable result snapshots, OperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
+| Shape3D | Exact immutable result snapshots, OperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
 | Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
 
 The component material-ownership walk now uses the same declared
@@ -1680,7 +1689,7 @@ sequenceDiagram
     E->>C: Original operation and participant
     C->>A: ShapeIR and exact consumed roots
     A->>A: Prepare capture and register atomically
-    A-->>F: Shape with original producer
+    A-->>F: Shape3D with original producer
 ```
 
 | Module | Responsibility |
@@ -1701,7 +1710,7 @@ placement, sketch, component and backend work is open.
 ## 8. Source organization improvement program
 
 The current architecture separates the major layers, but physical module
-ownership is not yet consistent within them. The frontend Shape
+ownership is not yet consistent within them. The frontend Shape3D
 implementation in bodies still has multiple responsibilities. The Sketch
 module also combines distinct owners and exposes private scope state to
 planar geometry; see [Sketch ownership](#24-sketch-ownership-current-implementation).

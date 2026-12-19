@@ -25,7 +25,7 @@ from cbpf.frontend.authoring import (
     require_final_exploded,
     require_root_occurrence_pattern,
 )
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.components.parameters import (
     Declaration,
     instance_arguments,
@@ -270,7 +270,7 @@ class Component(_Placement):
                 switches = [
                     obj._configuration
                     for obj in objects
-                    if isinstance(obj, (Shape, Component))
+                    if isinstance(obj, (Shape3D, Component))
                     and obj._configuration is not None
                 ]
                 if switches:
@@ -292,7 +292,7 @@ class Component(_Placement):
                         obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
                         for obj in objects
                         if isinstance(
-                            obj, (Shape, Component, Occurrence, PlacementIR, JointIR)
+                            obj, (Shape3D, Component, Occurrence, PlacementIR, JointIR)
                         )
                     ),
                     self._occurrence_name,
@@ -511,7 +511,7 @@ class Component(_Placement):
 
     def _validate_roots(self, objects: tuple[object, ...]) -> None:
         if not all(
-            isinstance(obj, (Shape, Component, Occurrence, PlacementIR, JointIR))
+            isinstance(obj, (Shape3D, Component, Occurrence, PlacementIR, JointIR))
             for obj in objects
         ):
             raise ForgeError(
@@ -522,13 +522,13 @@ class Component(_Placement):
 
     def _validate_build_result(self, result: object) -> None:
         if result is not None and (
-            not isinstance(result, Shape)
+            not isinstance(result, Shape3D)
             or len(self._roots) != 1
             or self._roots.get(id(result)) is not result
         ):
             raise ForgeError(
                 "INVALID_COMPONENT_BUILD",
-                "Return None or the single locally authored final Shape.",
+                "Return None or the single locally authored final Shape3D.",
                 "model_definition",
             )
 

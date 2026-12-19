@@ -1,13 +1,13 @@
 """Public sphere primitive."""
 
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.parameters import Scalar, round_dimension
 from cbpf.ir import ShapeIR, SphereIR
 from cbpf.shared.diagnostics import invalid_dimension
 from cbpf.shared.geometry import Anchor
 
 
-class Sphere(Shape):
+class Sphere(Shape3D):
     """A sphere centered by default, with a bounds anchor."""
 
     def __init__(

@@ -28,7 +28,7 @@ parameters:
   - {name: fixed, type: "FixedPoint | None", kind: keyword-only, default: null, description: "Fixed-side XY or XYZ point."}
   - {name: position, type: str, kind: keyword-only, default: centerline, description: "Centerline, start, end or mould."}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse bend direction."}
-returns: Shape
+returns: Shape3D
 return_description: The sheet with its added bend.
 examples:
   - name: Sheet-metal fold

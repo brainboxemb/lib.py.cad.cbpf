@@ -1,4 +1,4 @@
-modules: [backend.solidcraft, frontend.bodies.shape, cadmath]
+modules: [backend.solidcraft, frontend.shapes.shape3d, cadmath]
 symbols:
   cbpf.DrawingDimension:
     concept: components.drawing-dimension
@@ -143,7 +143,7 @@ symbols:
     ir_evidence: ../examples/joint_cut/ir.json
     execution_evidence: ../examples/joint_cut/execution.json
     verification_evidence: ../examples/joint_cut/verification.json
-  cbpf.frontend.bodies.shape.Shape:
+  cbpf.frontend.shapes.shape3d.Shape3D:
     concept: modeling.boolean-join
     group: Boolean operations
     example: examples/join/model.py

@@ -1,6 +1,6 @@
 """A straight rectangular base with an inward drafted upper section."""
 
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.ir.dimensions import positive_scalar_dimension
 from cbpf.ir.scalar import scalar_value
@@ -17,7 +17,7 @@ def TaperedBox(
     inset: Scalar,
     anchor: Anchor | str = Anchor.CENTER,
     name: str | None = None,
-) -> Shape:
+) -> Shape3D:
     """Create a rectangular solid with a straight base and inward drafted top.
 
     Args:

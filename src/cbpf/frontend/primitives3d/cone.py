@@ -1,12 +1,12 @@
 """Public cone and frustum primitive."""
 
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.parameters import Scalar, dimension_value, round_dimension
 from cbpf.ir import ConeIR, ShapeIR
 from cbpf.shared.geometry import Anchor, Axis, Vector
 
 
-class Cone(Shape):
+class Cone(Shape3D):
     """A cone or frustum centered on its oriented bounds by default."""
 
     def __init__(
