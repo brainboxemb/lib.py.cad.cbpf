@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, replace
 
-from cbpf.backend.solidcraft.commands.command import BodyCommand, Command
+from cbpf.backend.solidcraft.commands.command import BodyCommand, Command, ResultRole
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.shared.geometry import Plane
 
@@ -89,6 +89,11 @@ class RemoveCommand(BodyCommand):
     """Remove a body from the timeline without deleting its history."""
 
     body_name: str | None = None
+
+    @property
+    def result_role(self) -> ResultRole:
+        """Return the planned material result."""
+        return "none"
 
     def bind(self, target: str | None, tool: str | None) -> BodyCommand:
         """Bind the source body to remove."""

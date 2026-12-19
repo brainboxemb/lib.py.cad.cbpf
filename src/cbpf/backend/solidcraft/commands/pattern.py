@@ -2,7 +2,11 @@
 
 from dataclasses import dataclass, replace
 
-from cbpf.backend.solidcraft.commands.command import Command
+from cbpf.backend.solidcraft.commands.command import (
+    Command,
+    ResultRole,
+    TargetDemand,
+)
 
 
 @dataclass(frozen=True)
@@ -38,6 +42,18 @@ class PatternCommand(Command):
     features: tuple[str, ...] = ()
     complete_set: bool = False
     members: tuple[str, ...] = ()
+
+    @property
+    def result_role(self) -> ResultRole:
+        """Whole-body repetition is terminal even at count one."""
+        if self.complete_set or not self.feature_sources:
+            return "terminal_pattern"
+        return "single"
+
+    @property
+    def target_demand(self) -> TargetDemand:
+        """Distinguish a complete result set from a scalar receiver."""
+        return "complete_set" if self.complete_set else "single"
 
     def bind(self, target: str | None, tool: str | None) -> "PatternCommand":
         """Bind the observed source body."""

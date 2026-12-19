@@ -1,19 +1,21 @@
 """Native SolidCraft box creation command."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
-from cbpf.backend.solidcraft.commands.command import BodyCommand
+from cbpf.backend.solidcraft.commands.command import PrimitiveCommand
 
 
 @dataclass(frozen=True)
-class BoxCommand(BodyCommand):
+class BoxCommand(PrimitiveCommand):
     """Create a new SolidCraft box at its native corner position.
 
     Dimensions and corner coordinates use millimeters. Unlike BoxIR,
     this object represents a concrete SolidCraft operation.
 
     Attributes:
-        length: Dimension along X.
+        primitive_name = "box"
+
+    length: Dimension along X.
         width: Dimension along Y.
         height: Dimension along Z.
         corner: Minimum XYZ coordinates in millimeters.
@@ -29,21 +31,12 @@ class BoxCommand(BodyCommand):
     center: tuple[float | str, float | str, float | str] | None = None
     feature_name: str | None = None
 
-    def bind(self, target: str | None, tool: str | None) -> BodyCommand:
-        """Bind the observed target while preserving this command's fields."""
-        if tool is not None:
-            raise ValueError("A single-body command cannot consume a tool.")
-        return replace(self, body_name=target) if target is not None else self
-
-    def to_dict(self) -> dict[str, object]:
-        """Return the native solid.box command and its parameters."""
-        if not self.body_name:
-            raise ValueError("Native box target has not been bound.")
+    def geometry_parameters(self) -> dict[str, object]:
+        """Return the authored box geometry fields."""
         params: dict[str, object] = {
             "length": self.length,
             "width": self.width,
             "height": self.height,
-            "operation": self.operation,
         }
         if self.center is not None:
             params["center"] = list(self.center)
@@ -51,12 +44,11 @@ class BoxCommand(BodyCommand):
             params["corner"] = list(self.corner)
         else:
             raise ValueError("Native box position has not been specified.")
-        if self.operation == "new":
-            params["body_name"] = self.body_name
-            if self.feature_name is not None:
-                params["name"] = self.feature_name
-        elif self.operation in {"join", "cut", "intersect"}:
-            params["targets"] = [self.body_name]
-        else:
-            raise ValueError(f"Unsupported box operation: {self.operation}")
-        return {"command": "solid.box", "params": params}
+        return params
+
+    def creation_parameters(self) -> dict[str, object]:
+        """Preserve the optional feature name of a new Box."""
+        params = super().creation_parameters()
+        if self.feature_name is not None:
+            params["name"] = self.feature_name
+        return params

@@ -2,7 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Literal, Protocol
+from typing import Protocol
 
 from cbpf.backend.core.execution import (
     ResultKey,
@@ -10,19 +10,9 @@ from cbpf.backend.core.execution import (
     result_producer,
     valid_result_key,
 )
-from cbpf.backend.solidcraft.commands import (
-    BoxCommand,
-    CombineCommand,
-    Command,
-    CylinderCommand,
-    SphereCommand,
-)
-from cbpf.backend.solidcraft.commands.cone import ConeCommand
+from cbpf.backend.solidcraft.commands.command import Command, ResultRole, TargetDemand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
-from cbpf.backend.solidcraft.commands.mirror import RemoveCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
-from cbpf.backend.solidcraft.commands.split import SplitCommand
-from cbpf.backend.solidcraft.commands.torus import TorusCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.section_feature import SectionFeaturePlan
@@ -118,55 +108,20 @@ class PlannedCommand:
         return None if self.tool is None else result_producer(self.tool)
 
     @property
-    def target_demand(self) -> Literal["single", "complete_set", "fixed"]:
+    def target_demand(self) -> TargetDemand:
         """Distinguish scalar, complete-set and fixed material operands."""
         if self.fixed_targets:
             return "fixed"
-        if isinstance(self.command, PatternCommand) and self.command.complete_set:
-            return "complete_set"
-        return "single"
+        return self.command.target_demand
 
     @property
-    def result_role(
-        self,
-    ) -> Literal[
-        "single",
-        "terminal_text",
-        "terminal_pattern",
-        "terminal_joint",
-        "terminal_split",
-        "variable",
-        "none",
-    ]:
+    def result_role(self) -> ResultRole:
         """Describe the planned material result, not an observed body count."""
         if self.fixed_targets:
             return "terminal_joint"
         if self.extrusion is not None and self.extrusion.independent_text:
             return "terminal_text"
-        command = self.command
-        if isinstance(command, SplitCommand):
-            return "terminal_split"
-        if isinstance(command, PatternCommand) and (
-            command.complete_set or not command.feature_sources
-        ):
-            return "terminal_pattern"
-        if isinstance(command, RemoveCommand):
-            return "none"
-        if isinstance(command, CombineCommand) or (
-            isinstance(
-                command,
-                (
-                    BoxCommand,
-                    CylinderCommand,
-                    ConeCommand,
-                    SphereCommand,
-                    TorusCommand,
-                ),
-            )
-            and command.operation != "new"
-        ):
-            return "variable"
-        return "single"
+        return self.command.result_role
 
     def bind_material(
         self,
