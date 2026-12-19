@@ -920,11 +920,10 @@ def test_layer_dependencies() -> None:
         },
         "frontend/primitives2d/contour.py": {
             "copy",
-            "dataclasses",
             "typing",
             "cbpf.frontend.authoring",
             "cbpf.frontend.sketch",
-            "cbpf.ir.scalar",
+            "cbpf.ir.operations.profile",
             "cbpf.shared.geometry.axis",
             "cbpf.frontend.named_references",
             "collections.abc",
@@ -1458,6 +1457,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/operations/profile.py": {
+            "cbpf.ir.primitives2d.contour",
             "cbpf.ir.geometry",
             "cbpf.ir.operations.history",
             "dataclasses",

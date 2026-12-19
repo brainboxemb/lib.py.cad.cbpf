@@ -2,7 +2,6 @@
 
 from collections.abc import Sequence
 from copy import copy
-from dataclasses import replace
 from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
@@ -15,8 +14,8 @@ from cbpf.frontend.named_references import (
 )
 from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.sketch import _scope_error, active_sketch
-from cbpf.ir.scalar import ScalarIR, scale_scalar
-from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, Move2DIR, Shape2DIR
+from cbpf.ir.operations.profile import reflect_contour
+from cbpf.ir.sketch import ContourIR, Move2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 
@@ -28,7 +27,7 @@ class Contour2D(Shape2D):
         """Create an independent authored contour, preserving scalar dependencies."""
         self._require_transform_scope()
         result = copy(self)
-        result._entity = _reflect(self._entity, 1, 1)
+        result._entity = reflect_contour(self._entity, 1, 1)
         if self._owner is not None:
             assert isinstance(result._entity, ContourIR)
             result._index = self._owner._append(result._entity)
@@ -48,7 +47,7 @@ class Contour2D(Shape2D):
         self._require_transform_scope()
         if axis not in (Axis.X, Axis.Y):
             raise _invalid("Contour mirror requires Axis.X or Axis.Y.")
-        entity = _reflect(
+        entity = reflect_contour(
             self._entity, -1 if axis is Axis.Y else 1, -1 if axis is Axis.X else 1
         )
         if self._owner is not None:
@@ -111,32 +110,6 @@ def allocate_names(
             used.add(name)
         result.append(name)
     return tuple(result)
-
-
-def _reflect(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
-    """Clone a contour and reflect coordinates without evaluating expressions."""
-
-    def point(
-        value: tuple[float | ScalarIR, float | ScalarIR],
-    ) -> tuple[float | ScalarIR, float | ScalarIR]:
-        return scale_scalar(value[0], sx), scale_scalar(value[1], sy)
-
-    if isinstance(entity, Move2DIR):
-        return replace(
-            entity, source=_reflect(entity.source, sx, sy), offset=point(entity.offset)
-        )
-    assert isinstance(entity, ContourIR)
-    return replace(
-        entity,
-        vertices=tuple(replace(v, point=point(v.point)) for v in entity.vertices),
-        segments=tuple(
-            replace(s, through=point(s.through))
-            if isinstance(s, ArcThroughSegmentIR)
-            else s
-            for s in entity.segments
-        ),
-        position=point(entity.position),
-    )
 
 
 def _invalid(message: str) -> ForgeError:

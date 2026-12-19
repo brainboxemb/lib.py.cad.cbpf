@@ -1,6 +1,6 @@
-"""Authored planar Boolean and translation operations."""
+"""Authored planar operations and their coordinate calculations."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.operations.history import (
@@ -9,8 +9,9 @@ from cbpf.ir.operations.history import (
     OperandReference,
     OperationIR,
 )
+from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR
 from cbpf.ir.primitives2d.profile import Entity2DIR, validate_position
-from cbpf.ir.scalar import ScalarIR
+from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -100,3 +101,29 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
     def _history_source(self) -> Shape2DIR:
         """Continue the history of the translated shape."""
         return self.source
+
+
+def reflect_contour(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
+    """Clone a contour and reflect coordinates without evaluating expressions."""
+
+    def point(
+        value: tuple[float | ScalarIR, float | ScalarIR],
+    ) -> tuple[float | ScalarIR, float | ScalarIR]:
+        return scale_scalar(value[0], sx), scale_scalar(value[1], sy)
+
+    if isinstance(entity, Move2DIR):
+        return replace(
+            entity, source=reflect_contour(entity.source, sx, sy), offset=point(entity.offset)
+        )
+    assert isinstance(entity, ContourIR)
+    return replace(
+        entity,
+        vertices=tuple(replace(v, point=point(v.point)) for v in entity.vertices),
+        segments=tuple(
+            replace(s, through=point(s.through))
+            if isinstance(s, ArcThroughSegmentIR)
+            else s
+            for s in entity.segments
+        ),
+        position=point(entity.position),
+    )
