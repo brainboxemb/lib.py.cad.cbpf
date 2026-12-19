@@ -15,7 +15,6 @@ from cbpf.backend.solidcraft.translators.sketch_features import SectionFeaturePl
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR
-from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import (
     AttachmentIR,
@@ -28,7 +27,6 @@ from cbpf.ir.shape import (
     JointCutIR,
     Move3DIR,
     PlasticIR,
-    PrimitivePlacementIR,
     Reference,
     ScalarXYZ,
     Shape3DIR,
@@ -216,10 +214,7 @@ def plan_boolean(
     if (
         geometry.operation == "join"
         and shape.name is None
-        and not context.is_copy_dependency(geometry.left)
-        and isinstance(
-            geometry.left.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)
-        )
+        and context.can_apply_primitive(geometry.left)
         and isinstance(geometry.right.geometry, BooleanIR)
     ):
         right = context.realize(geometry.right, position)
@@ -483,9 +478,7 @@ def _apply(
     geometry = shape.geometry
     if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
         raise planning_error("Composite attachment needs its exact live support.")
-    if not context.is_copy_dependency(shape) and isinstance(
-        geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)
-    ):
+    if context.can_apply_primitive(shape):
         return context.apply_primitive(shape, parent, operation, target)
     tool = context.realize(shape, parent)
     return context.emit(PlannedCommand(CombineCommand(operation), target, tool))

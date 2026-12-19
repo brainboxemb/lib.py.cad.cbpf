@@ -274,3 +274,26 @@ def test_transformed_contour_extrusion_plan() -> None:
     assert isinstance(entity.segments[0], ArcThroughSegmentIR)
     assert entity.segments[0].through == (5, -5)
     assert contour.position == (0, 0)
+
+
+@pytest.mark.parametrize("operation", ["join", "cut", "intersect"])
+def test_literal_moved_primitive_tool_keeps_direct_command(operation) -> None:
+    """Given: A Box tool with two literal Move operations.
+    When: Apply it to a Box receiver.
+    Then: Emit the same direct tool command and retain the original IR.
+    """
+    base = Shape3DIR(BoxIR(30, 30, 10))
+    seed = Shape3DIR(BoxIR(6, 8, 12))
+    first = Shape3DIR(Move3DIR(seed, (4, 0, 0)))
+    tool = Shape3DIR(Move3DIR(first, (0, 5, 0)))
+    result = Shape3DIR(BooleanIR(base, tool, operation=operation))
+    plan = ShapeTranslator().translate_shape(result)
+    assert len(plan) == 2
+    assert plan[0].command.operation == "new"
+    assert plan[1].command.operation == operation
+    assert plan[1].target == 0
+    assert plan[1].tool is None
+    assert plan[1].command.corner == (1, 1, -6)
+    assert result.geometry.right is tool
+    assert tool.operations[1] is first.geometry
+    assert tool.operations[2] is tool.geometry

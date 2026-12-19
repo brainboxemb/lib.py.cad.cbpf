@@ -643,10 +643,14 @@ relative placement object for literal moves.
 | Scale, Split, joint targets | Their existing checks already walk supported Move histories in several paths. | Retain restrictions and verify original source identity, output roles and command arguments; no new material capability. |
 | Rotate, rename, copy, mirror, features and sheet metal | Explicit operation objects already keep exact typed sources. Material/appearance are result metadata. | Do not replace these operations. Review all direct consumers affected by the new primitive Move representation. |
 
-First implementation checkpoint: consolidate the existing literal primitive
+First implementation checkpoint (implemented; verification open): consolidate the existing literal primitive
 planning eligibility so both standalone creation and direct Boolean tools
 can use the same calculated primitive without losing intermediate
-dependencies. Keep public authoring unchanged for this checkpoint. The
+dependencies. The shared eligibility is owned by the SolidCraft plan's existing copy and
+feature dependency collection. Both standalone creation and direct
+Boolean tools use it; neither creates a replacement shape. Added direct
+IR tests for Join, Cut and Intersect with two retained literal moves.
+Public authoring remains unchanged for this checkpoint. The
 subsequent change to Shape3DIR.translated must update the public and
 backend tests and the affected example IR contracts. Absolute at() and
 relative placement are separate checkpoints within A03.12.

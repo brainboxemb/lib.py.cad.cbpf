@@ -221,6 +221,10 @@ class PlanContext(Protocol):
         """Whether an authored applied operation demands an exact native span."""
         ...
 
+    def can_apply_primitive(self, shape: Shape3DIR) -> bool:
+        """Whether the primitive can be emitted directly without losing a dependency."""
+        ...
+
     def record_feature_indices(self, node: Shape3DIR, indices: tuple[int, ...]) -> None:
         """Record the existing ordered native feature span for an applied node."""
         ...

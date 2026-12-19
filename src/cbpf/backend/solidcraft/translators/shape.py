@@ -813,23 +813,7 @@ class ShapeTranslator:
         geometry = shape.geometry
         if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
             raise _copy_error("Composite attachment needs its exact live support.")
-        initial_move = (
-            isinstance(geometry, Move3DIR)
-            and shape.literal_primitive_placement() is not None
-            and all(
-                id(node) not in copies.dependencies
-                and id(node) not in copies.pattern_sources
-                and id(node) not in copies.switches
-                and node.feature_name is None
-                and node.operation_name is None
-                and node.material is None
-                and node.appearance is None
-                and node.name == shape.name
-                for node in shape.operations.snapshots()
-                if node is not shape
-            )
-        )
-        if initial_move or isinstance(
+        if copies.can_inline_move(shape) or isinstance(
             geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)
         ):
             primitive = shape.primitive_geometry()
@@ -1091,6 +1075,25 @@ class _CopyPlan:
             for dependency in material_dependencies(shape):
                 self.collect(dependency)
 
+    def can_inline_move(self, shape: Shape3DIR) -> bool:
+        """Use initial primitive placement only when no earlier result is required."""
+        return (
+            isinstance(shape.geometry, Move3DIR)
+            and shape.literal_primitive_placement() is not None
+            and all(
+                id(node) not in self.dependencies
+                and id(node) not in self.pattern_sources
+                and id(node) not in self.switches
+                and node.feature_name is None
+                and node.operation_name is None
+                and node.material is None
+                and node.appearance is None
+                and node.name == shape.name
+                for node in shape.operations.snapshots()
+                if node is not shape
+            )
+        )
+
     def mirror_source_name(self, name: str, index: int) -> str:
         """Reserve a deterministic temporary historical source label."""
         while True:
@@ -1143,6 +1146,13 @@ class _PlanContext:
 
     def is_pattern_source(self, node: Shape3DIR) -> bool:
         return id(node) in self.copies.pattern_sources
+
+    def can_apply_primitive(self, shape: Shape3DIR) -> bool:
+        """Check the same initial placement rule for a direct primitive tool."""
+        return not self.is_copy_dependency(shape) and (
+            isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
+            or self.copies.can_inline_move(shape)
+        )
 
     def record_feature_indices(self, node: Shape3DIR, indices: tuple[int, ...]) -> None:
         self.copies.applied_results[id(node)] = indices
