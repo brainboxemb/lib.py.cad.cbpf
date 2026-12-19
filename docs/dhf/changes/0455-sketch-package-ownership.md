@@ -1,6 +1,6 @@
 # Change 0455 — Shape, Sketch and model construction
 
-**Status:** A01 approved for implementation; A02–A10 proposed  
+**Status:** A01 implementation on the issue branch, verification pending; A02–A10 proposed  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`
@@ -382,7 +382,7 @@ Move the existing concrete frontend modules to shapes/shape3d.py and shapes/shap
 
 The existing root-level modeling syntax (Box, Circle2D, Sketch, etc.) is unchanged. Replace the old internal class imports and the primitives3d.Shape export with the new names; do not introduce an alias that means 3D geometry in one package and general geometry in another. This is a proposed import compatibility decision. The 27 verified product callers are listed in 5.1. Update active API bindings, return and operand type declarations, source-loading tests and developer-context source references along with the class imports. Historical change records and accepted snapshots remain unchanged. The external catalog and other consumers must be checked before release.
 
-**Implementation status:** Approved, not yet verified. This is an internal class and import change within Change 0455, not a new numbered milestone. The old 3D class name and internal module paths are retired; existing model constructors and methods remain available. No IR or backend changes in A01.
+**Implementation status:** Implemented on the issue branch, not yet verified. The frontend class and module changes are in commit 073f838f. The first candidate failed import ordering and the test-description checks. These have been corrected in subsequent commits; acceptance requires a successful run on the corrected source. This is an internal class and import change within Change 0455, not a new numbered milestone. The old 3D class name and internal module paths are retired; existing model constructors and methods remain available. No IR or backend changes in A01.
 
 **Verification:** test_profiles.py:test_reject_mixed_dimensions and test_load_profile_expression; test_sketch_context.py:test_loader_accepts_sketch; test_component_authoring.py:test_invalid_component_context; test_split_authoring.py:TEST-SPLIT-INTENT. Add direct class hierarchy tests and a solid-side rejection of planar operands. The compiled IR and generated CAD commands do not change in A01.
 

@@ -2289,7 +2289,9 @@ def test_layer_dependencies() -> None:
 
 def test_body_facade_has_no_runtime_primitive_imports() -> None:
     """The common body facade cannot initialize concrete primitive packages."""
-    tree = ast.parse((SOURCE / "frontend/shapes/shape3d.py").read_text(encoding="utf-8"))
+    tree = ast.parse(
+        (SOURCE / "frontend/shapes/shape3d.py").read_text(encoding="utf-8")
+    )
     prefix = "cbpf.frontend.primitives3d"
     for statement in tree.body:
         if (

@@ -438,7 +438,9 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert root.index("### Create geometry") < root.index(
         "### Work with existing geometry"
     )
-    assert root.index("[Primitives 3D](primitives3d/)") < root.index("[Shape3D](shape/)")
+    assert root.index("[Primitives 3D](primitives3d/)") < root.index(
+        "[Shape3D](shape/)"
+    )
     assert "[Box](primitives3d/#primitives3d-box) — Constructor" in root
     assert "[Shape3D.on](transformations/#transformations-on) — Method" in root
     assert "[Component.on](components/#components-on-component) — Method" in root
@@ -474,7 +476,9 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert primitive.index("#### Tube {#primitives3d-tube}") < primitive.index(
         "#### Hole.on {#primitives3d-hole-on}"
     )
-    assert "[Shape3D.on](../api/transformations/#transformations-on) | Method |" in cheat
+    assert (
+        "[Shape3D.on](../api/transformations/#transformations-on) | Method |" in cheat
+    )
     assert "[Box](../api/primitives3d/#primitives3d-box) | Constructor |" in cheat
 
     on = positioning.split("#### Shape3D.on {#transformations-on}", 1)[1]
