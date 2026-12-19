@@ -320,6 +320,39 @@ keep the next functional designs moving forward on independent branches
 within the approved preparation scope; do not treat a qualification
 transition as a reason to end the batch.
 
+Maintainer clarification 2026-12-17: execution efficiency is monitored
+during every functional step, not reconstructed only when the maintainer
+asks why progress is slow. Use the existing issue/PR checkpoints to
+record approval, first implementation, candidate submission, focused
+and full qualification, Ready, DEV integration, permanent qualification
+and archive timestamps when observable. Identify avoidable gaps as soon
+as they are noticed and take the available corrective action. Do not
+stop at a green intermediate gate when the next authorized action is
+available.
+
+Every final step review contains a clearly headed **Execution efficiency
+and improvement** section with:
+
+- Actual scope and code delta, including reused implementation, to put
+  the elapsed delivery time in context.
+- A timestamped phase timeline, elapsed delivery time and measured CI
+  durations; distinguish wall time, observed work and unknown intervals.
+- Counts of unnecessary interruptions, avoidable failed/repeated runs
+  and required dependency waits, with causes, remaining useful work
+  and actual corrective actions. Carry unresolved deviations forward.
+- A comparison with the previous completed step (S184 is the initial
+  reference for this functional delivery series), accounting for
+  different scope and test workload. Explicitly state whether execution
+  improved, what evidence supports that conclusion, and what remains
+  to improve. Do not equate fewer lines or faster CI with productive
+  delivery, and do not invent comparable active-work measurements.
+
+These measurements belong to the existing checkpoints and retrospective.
+Do not introduce a new milestone, reporting pipeline, additional CI gate
+or repetitive status-only work. Group coherent implementation, tests and
+documentation, check formatting before qualification where possible,
+and use independent CI intervals for useful approved forward work.
+
 ## Parallel development workstreams
 
 Maintainer-approved 2026-12-04; see [test infrastructure program](../../notes/planning/test-infrastructure-program.md) and #374. The modeling and test-infrastructure chats are separate continuing workstreams on the same authoritative dev branch. A continuation request resumes the assigned workstream; do not switch tracks or assume responsibility for the other chat's PRs.
