@@ -87,6 +87,39 @@ The complete proposed geometry and Move class diagrams are in A02 and A03. They 
 
 The current [AuthoredOperationIR, OperandCollection and OperationCollection](../../../src/cbpf/ir/operations/history.py) already describe operation inputs and ordered history. Reuse these contracts instead of adding another operation tree.
 
+#### Workplane and sketch relationships
+
+A 2D shape uses local XY coordinates. Sketch defines how those coordinates are placed in the owning 3D coordinate system. Moving a 2D entity inside a sketch is different from moving the sketch's workplane.
+
+The current implementation already has these types:
+
+| Existing type | Role in the proposed design |
+| --- | --- |
+| [Plane](../../../src/cbpf/shared/geometry/plane.py) | Standard XY, XZ and YZ planes. |
+| ConstructionPlane and [ConstructionPlaneIR](../../../src/cbpf/ir/construction_plane.py) | Translated and rotated plane definitions, including symbolic parameters. |
+| Reference and Face | Sketch support associated with an existing solid. Retain the exact source reference rather than replace it with fixed coordinates. |
+| [SketchIR](../../../src/cbpf/ir/sketch.py) | Plane/support, offset, origin, rotation, local geometry, operations, optional dimensions and projections. |
+| [SketchDimensionsIR](../../../src/cbpf/ir/sketch_dimensions.py) | Existing typed dimensions and geometric constraints. |
+
+```mermaid
+classDiagram
+    SketchIR --> Plane : standard support
+    SketchIR --> ConstructionPlaneIR : constructed support
+    SketchIR --> Reference : associative support
+    SketchIR --> Face : associative support
+    SketchIR --> "0..*" Shape2DIR : local geometry
+    SketchIR --> "0..*" AuthoredOperationIR : operations
+    SketchIR --> "0..1" SketchDimensionsIR : relationships
+    ExtrudeIR --> SketchIR : explicit sketch source
+    ExtrudeIR --> Shape2DIR : independent planar source
+```
+
+The plane/support alternatives are mutually exclusive. Retain the existing plane and frame representation rather than introduce a second Workplane class with evaluated coordinates. Preserve the existing optional dimensions and geometric constraints; no new solver or public constraint API is part of this change.
+
+The current [ExtrudeIR](../../../src/cbpf/ir/extrude.py) accepts SketchIR or ProfileIR. Replace ProfileIR with the appropriate Shape2DIR source in A02, retaining both source forms. An explicit sketch must retain its workplane, identity and relationships when consumed by extrusion. An independent planar expression retains its existing default XY behavior. A backend can choose the CAD commands needed for either source without changing the authored IR.
+
+A general Node base for shapes, sketches and planes is not required by this design. Their shared ability to be referenced does not yet establish a common implementation or ownership rule.
+
 ### 3.3 Keep the operations in the IR
 
 The existing code handles Move differently depending on its source.
@@ -645,7 +678,8 @@ Update each affected consumer as its corresponding implementation group changes,
 | --- | --- |
 | Old Shape/Shape2D imports | Move the implementation once, update callers and retire old internal paths. Do not keep ambiguous Shape aliases. Existing root modeling constructors are unchanged. |
 | Shape2D storage and Sketch ownership | Shape2D is the concrete geometry handle. Sketch is a separate work area using temporary construction state. No additional planar handle class is required. |
-| IR names | ShapeIR is the common base; Shape2DIR and Shape3DIR are its geometry domains. ProfileIR is retired; Entity2DIR replaces SketchEntityIR. |
+| IR names | ShapeIR is the common geometry base; Shape2DIR and Shape3DIR are its domains. ProfileIR is retired; Entity2DIR replaces SketchEntityIR. SketchIR remains separate. |
+| Workplane and relationships | Retain Plane, ConstructionPlaneIR, Reference, Face and the existing sketch dimension/constraint definitions. Preserve local XY geometry and associative support; no new Node or Workplane base is proposed. |
 | Move history | Shared MoveIR contract; Move2DIR for standalone and sketch entities, Move3DIR for solid results. Preserve original sources and ordered moves. Retain PlacementIR for occurrence actions. |
 | Sketch pattern order | One ordered operations collection; stable entity indices and exact operation references. Keep current associative seed behavior. |
 | Paths | One PathIR with explicit closed state, one PathBuilder, one completed Path2D handle. Retain existing capability limits. |
