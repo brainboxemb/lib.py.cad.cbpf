@@ -6,8 +6,10 @@ from cbpf.ir import (
     BodyMoveIR,
     BooleanIR,
     BoxIR,
+    ComponentIR,
     ConeIR,
     CylinderIR,
+    ModelIR,
     ShapeIR,
     SphereIR,
     TorusIR,
@@ -19,10 +21,11 @@ from cbpf.ir.primitives2d.profile import ProfileIR
 from cbpf.ir.primitives2d.slot import StraightSlot2DIR
 from cbpf.ir.primitives3d import PrimitiveGeometryIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
+from cbpf.ir.shape import JointCutIR, ScaleIR, SplitIR
 from cbpf.ir.sketch import Circle2DIR as LegacyCircle2DIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Axis, Plane
+from cbpf.shared.geometry import Anchor, Axis, Keep, Plane
 
 
 @pytest.mark.parametrize(
@@ -116,3 +119,41 @@ def test_profile_owners_preserve_identity_and_serialization():
     assert sketch.to_dict()["entities"] == [circle.to_dict(), slot.to_dict()]
     with pytest.raises(TypeError):
         ProfileIR()
+
+
+@pytest.mark.parametrize(
+    ("family", "code"),
+    [
+        ("joint", "INVALID_BOOLEAN"),
+        ("complete_split", "INVALID_SPLIT"),
+        ("retained_split", "INVALID_SPLIT"),
+        ("scale", "INVALID_SCALE"),
+    ],
+)
+def test_exclusive_material_ownership_by_exact_identity(family, code):
+    """Given: Restricted material results and equal independent stock.
+    When: Validate roots with independent or shared stock in local owners.
+    Then: Admit equal independent objects but reject exact dependency reuse.
+    """
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    independent = ShapeIR(BoxIR(20, 8, 6))
+    assert stock == independent and stock is not independent
+    if family == "joint":
+        geometry = JointCutIR(
+            (stock, ShapeIR(BoxIR(5, 5, 5))), ShapeIR(BoxIR(2, 2, 2))
+        )
+    elif family == "scale":
+        geometry = ScaleIR(stock, 2)
+    else:
+        keep = Keep.BOTH if family == "complete_split" else Keep.POSITIVE
+        geometry = SplitIR(stock, Plane.YZ, keep)
+    result = ShapeIR(geometry)
+    model = ModelIR((result, independent))
+    assert model.objects[0] is result and model.objects[1] is independent
+    for roots in (
+        (result, stock),
+        (ComponentIR("First", (result,)), ComponentIR("Second", (stock,))),
+    ):
+        with pytest.raises(ForgeError, match="exclusive material dependencies") as err:
+            ModelIR(roots)
+        assert err.value.code == code

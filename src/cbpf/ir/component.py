@@ -27,7 +27,6 @@ from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyMoveIR,
-    JointCutIR,
     ShapeIR,
     SplitSideIR,
     split_history,
@@ -305,9 +304,9 @@ class OccurrenceDatum:
             item is self.shape for item in definition_of(self.path[-1]).objects
         ):
             raise _invalid_datum("Datum must refer to an exact final owned body.")
-        if isinstance(self.shape.geometry, JointCutIR):
-            raise _invalid_datum("Joint material result has no single body datum.")
         restriction = restricted_material(self.shape)
+        if restriction is RestrictedMaterial.JOINT:
+            raise _invalid_datum("Joint material result has no single body datum.")
         if restriction is RestrictedMaterial.SCALED:
             raise _invalid_datum("Scale history has no supported occurrence datum.")
         if restriction in (
@@ -660,9 +659,13 @@ def material_ownership(
     """Validate exclusive material use and return transient identity accounting."""
     paths: dict[int, int] = {}
     nodes: dict[int, ShapeIR] = {}
-    exclusive: set[int] = set()
     partitions: set[int] = set()
-    scales: set[int] = set()
+    exclusive: dict[RestrictedMaterial, set[int]] = {
+        RestrictedMaterial.JOINT: set(),
+        RestrictedMaterial.COMPLETE_SPLIT: partitions,
+        RestrictedMaterial.RETAINED_SPLIT: partitions,
+        RestrictedMaterial.SCALED: set(),
+    }
     role_uses: dict[int, tuple[int, set[Keep]]] = {}
 
     def visit(
@@ -722,16 +725,10 @@ def material_ownership(
                 roles.add(side.keep)
             partitions.add(key)
             return
-        if restriction is RestrictedMaterial.JOINT and key not in exclusive:
-            exclusive.update(id(member) for member in material_closure(node))
-        if (
-            restriction
-            in (RestrictedMaterial.COMPLETE_SPLIT, RestrictedMaterial.RETAINED_SPLIT)
-            and key not in partitions
-        ):
-            partitions.update(id(member) for member in material_closure(node))
-        if restriction is RestrictedMaterial.SCALED and key not in scales:
-            scales.update(id(member) for member in material_closure(node))
+        if restriction is not None:
+            members = exclusive[restriction]
+            if key not in members:
+                members.update(id(member) for member in material_closure(node))
         lineage = lineage_of(node)
         use = lineage.use if lineage is not None else MaterialUse.OTHER
         continuation = frozenset(result for result in allowed if result.accepts(use))
@@ -759,24 +756,17 @@ def material_ownership(
             "Both oriented Split roles must remain accounted for.",
             "model_definition",
         )
-    if any(paths[key] != 1 for key in exclusive):
-        raise ForgeError(
-            "INVALID_BOOLEAN",
-            "Joint cut requires exclusive material dependencies in one owner.",
-            "model_definition",
-        )
-    if any(paths[key] != 1 for key in partitions):
-        raise ForgeError(
-            "INVALID_SPLIT",
-            "Split requires exclusive material dependencies in one owner.",
-            "model_definition",
-        )
-    if any(paths[key] != 1 for key in scales):
-        raise ForgeError(
-            "INVALID_SCALE",
-            "Scale requires exclusive material dependencies in one owner.",
-            "model_definition",
-        )
+    for restriction, code, operation in (
+        (RestrictedMaterial.JOINT, "INVALID_BOOLEAN", "Joint cut"),
+        (RestrictedMaterial.COMPLETE_SPLIT, "INVALID_SPLIT", "Split"),
+        (RestrictedMaterial.SCALED, "INVALID_SCALE", "Scale"),
+    ):
+        if any(paths[key] != 1 for key in exclusive[restriction]):
+            raise ForgeError(
+                code,
+                f"{operation} requires exclusive material dependencies in one owner.",
+                "model_definition",
+            )
     return paths, nodes, set(role_uses)
 
 
