@@ -1008,9 +1008,9 @@ class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
         _require_move_source(self.source)
-        if not any(
-            isinstance(value, ScalarIR) for value in self.offset
-        ) and isinstance(self.source.geometry, PrimitivePlacementIR):
+        if not any(isinstance(value, ScalarIR) for value in self.offset) and isinstance(
+            self.source.geometry, PrimitivePlacementIR
+        ):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
