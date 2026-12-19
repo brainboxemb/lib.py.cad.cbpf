@@ -500,7 +500,6 @@ Operand <|.. PlacedHole
 Operand <|.. PlacedPlasticFeature
 Operand ..> Application : prepares
 Application --> "1..*" ShapeIR : exact prepared steps
-Application --> "0..*" Operand : consumed roots
 ShapeIR --> "1" OperationIR : resolved producer
 ```
 
@@ -852,8 +851,9 @@ not a separate command index and role field. Ordinary and selected-role
 relative Move share the same transform lowering. The role resolver
 realizes the exact owner-local partition producer once. Integer
 command-index metadata remains distinct from material binding. Current
-tool and fixed-participant dependencies are integer results; role-valued
-tools are not qualified. Planning does not query SolidCraft.
+tool and fixed-participant bindings use the same ResultKey contract.
+The established physical cases use scalar integer keys; role-valued
+tools and fixed participants are not newly qualified. Planning does not query SolidCraft.
 The plan context retains demanded applied feature spans; it is not a
 second history database. The current span can contain several commands
 for one authored composed cutter. A pattern binds observed feature names

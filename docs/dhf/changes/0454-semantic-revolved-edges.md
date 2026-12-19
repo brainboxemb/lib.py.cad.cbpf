@@ -1,7 +1,8 @@
 # Change 0454 — Semantic revolved edges (S185)
 
 **Status:** Draft — functional implementation and current software
-candidate verified; architecture impact review and acceptance open.
+candidate verified; bounded architecture and downstream review complete.
+Ready qualification and permanent acceptance remain open.
 
 **Decision:** Extend the existing semantic edge selectors to full-turn
 Revolve results, and correct the shared object model within the same
@@ -14,7 +15,8 @@ Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
 PR comparison base: `24f83b73` (historical review repair).
 Latest fully verified software and tests: `bd9a9136`, SolidCraft 0.61.0.
 The bounded test correction and current architecture changes passed full
-Draft verification. Downstream execution and final acceptance remain open.
+Draft verification. The separate Star Knob diagnostic passed its existing
+checks. Ready qualification, controlled DEV integration and archive remain open.
 
 ## 1. Context and objective
 
@@ -147,14 +149,14 @@ review coverage.
 | --- | --- | --- |
 | Solid creation and application | Use OperationIR and the existing atomic application transaction; remove separate frontend extrusion construction; group the operation modules. | Implemented and tested. |
 | Solid history and source identity | ShapeIR exposes its actual producer and OperationCollection. Replace separate frontend, adapter and command-history searches for authored origins. | Implemented and tested. |
-| Applied Pattern and Mirror | One exact operation reference tuple; remove filtered pattern history, legacy role classification, alternative singular and named selectors, and encoding-dependent planning. | Removed and tested; downstream migration check open. |
+| Applied Pattern and Mirror | One exact operation reference tuple; remove filtered pattern history, legacy role classification, alternative singular and named selectors, and encoding-dependent planning. | Removed and tested; catalog source review and exact Star Knob diagnostic passed. |
 | Primitive placement, reference and metadata | Use the actual primitive, placement and operation contracts; remove redundant primitive alias, ScalePivot dispatch, repeated restriction queries and separate retained-result Move construction. | Common datum and position admission verified at 59a7c0f; Boolean placement reuse verified at bd9a9136. |
 | Sketch operations and relationships | Common ordered operation view, original sketch-local addresses, entity-owned placement, typed dimension/constraint/projection operands, shared curve lookup and one observed relationship binder. | Implemented and verified at ed880161 and later candidates. |
 | Component and occurrence operations | Common action ownership, one authored pose fold, exact owner chronology, shared restricted material exclusivity and exact role accounting. | Implemented and tested; exact role serialization retained with the documented existing schema and regression evidence. |
 | Section-feature planning | Revolve and Loft share registered lowering, ordered sketch dependencies and command binding. Remove separate plan fields and the remaining inspection aliases. | Implemented and tested. |
 | Command and planned material semantics | Command owns result role, material demand and independent source lifetime; PrimitiveCommand shares operation/target serialization. One planned scalar receiver history supplies both authored path and feature spans. | Command semantics verified at 5af960de; planned history verified at bd9a9136. |
 | Observed topology | Shared observation with physical linear/circular boundary mappings; remove repeated observed edge-pair validation. | Implemented and tested within the supported mapping. |
-| Backend module dependencies | Remove five forwarding modules and migrate consumers to their actual core owners. | Removed and tested; no retired references in 261 inspected catalog model, verification and build sources. Downstream execution remains open. |
+| Backend module dependencies | Remove five forwarding modules and migrate consumers to their actual core owners. | Removed and tested; no retired references in 261 inspected catalog model, verification and build sources. Star Knob diagnostic passed; general catalog pin adoption remains separate. |
 | Experimental MitCAD | Remove the redundant Scale, Split and occurrence-pattern refusals. Use existing supported-scope admission. | Implemented and tested without expanding MitCAD. |
 
 ### Removed and replaced interfaces
@@ -204,10 +206,9 @@ Exact catalog DEV `df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1`:
 all 152 Python files under model CBPF directories were read, with no
 fetch failures. No removed pattern/history identifiers, removed backend
 module paths or direct `from/import cbpf.ir` statements were found.
-This is source evidence only, not a build or complete repository-wide
-compatibility claim. Star Knob's lower shoulder selections remain
-coordinate-picked in this revision; its separate saved-edit acceptance
-and migration are open.
+This is source evidence only, not a complete repository-wide
+compatibility claim. The actual lower-edge consumer diagnostic below
+establishes the separate Standard saved-edit and Luxury nominal results.
 
 ## 5. Remaining impact review and implementation plan
 
@@ -346,24 +347,16 @@ at `59a7c0f`. The command ownership and source lifetime corrections
 passed at `5af960de`. Planned receiver traversal and remaining Boolean
 placement reuse passed at `bd9a9136`.
 
-Before Ready:
+### Acceptance checklist
 
-1. Complete the impact review in section 5 and reconcile every
-   identified removal or retained exception with the existing
-   architecture and actual diff. No second implementation of a
-   superseded responsibility may remain.
-2. Retain the current public modeling contracts and independent
-   positive, negative, owner, identity and saved-edit tests.
-   Verify current downstream catalog consumption and any required
-   direct IR or import migration.
-3. Reconcile the original R6 finding with its exact source and
-   executable regression evidence. R1–R5 remain accepted within
-   their existing scopes. No unresolved architecture finding may
-   be treated as closed merely because CI passes.
-4. Qualify the exact final candidate, use the existing controlled
-   DEV integration and permanent evidence process, and verify
-   the immutable S185 snapshot. Update the design summary,
-   CHANGELOG, final review and active closure table.
+| Gate | Evidence / status |
+| --- | --- |
+| Affected ownership and removal review | Complete for the bounded R6 scope. Section 4, the source inventory and the reconciled class diagrams identify the shared owners and retained physical/serialization boundaries. |
+| Independent positive, negative and composition tests | Full Draft 50469791008 at bd9a9136 passed 4,744 primary cases and API evidence. Existing static tests assert removed selectors and forwarding modules are absent. |
+| Downstream consumer evidence | Catalog PR #587, full run 50471002480; both variants passed existing checks, Standard completed 12 saved edits. No permanent catalog change. |
+| Exact Ready qualification | Open; require complete current-head and current-base evidence. |
+| Controlled DEV integration, permanent qualification, archive | Open; preserve existing owner merge and snapshot gates. |
+| Retrospective and finding closure | Open until permanent acceptance; update the active closure table and final review against the accepted source. |
 
 No additional functionality or new architecture design is necessary
 to complete the existing S185 decision. New physical mappings or
@@ -582,12 +575,23 @@ checks remain necessary, even though commands declare intended result
 semantics. These are retained boundaries, not claims that all backend
 combinations are supported.
 
-The remaining exit evidence is the final exact candidate qualification,
-actual downstream catalog execution/migration (including the Star Knob
-lower rings and the documented upper-grip limitation), final source
-and diagram reconciliation, and controlled Ready/DEV/permanent/archive
-acceptance. The performance target remains open and no qualification
-gate is weakened.
+The bounded impact review now reconciles the known owners and retained
+exceptions against the verified product revision. The remaining gates
+are exact Ready qualification, controlled DEV integration, permanent
+evidence and immutable archive. Permanent catalog migration is a
+separate delivery. The performance target remains open and no
+qualification gate is weakened.
+
+### Final downstream verification
+
+The [catalog diagnostic PR #587](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/pull/587) ran at exact catalog head `214d58b6421235ce98ad50b89559831ff0eeaa00`, pinning S185 `bd9a91366df1961bf03a8c7ba3d79631c7ea80e8` and SolidCraft 0.61.0. [Run 50471002480](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/actions/runs/50471002480) selected one owner and both Star Knob variants in full mode. The only model changes were names on the three existing profile segments and replacement of two lower coordinate picks by Edges.between. No verification source, dimensions, tolerances or command counts changed.
+
+| Variant | Expected volume (mm³) | Observed (mm³) | Absolute limit (mm³) | Saved edits | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Standard | 41762.777833 | 41762.777833 | 0.05 | 12 | Pass |
+| Luxury | 41629.367913 | 41629.299111 | 0.10 | 0 (not established) | Nominal pass |
+
+Both nominal geometry checks used the existing 0.0001 mm dimensional limit. Both drawings were exported. Standard's six relief axes, bevel, stem, bore and independent volume were checked after all saved edits, including restoration. CAD build and verification took 20.99 s with two workers and four process starts; the total build pipeline took 34.55 s. These are catalog timings, not library qualification timings. Luxury retains its known upper-grip saved-edit limitation and existing independent nominal tolerance. The diagnostic was closed without merging and [issue #586](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/586) was closed with evidence. No permanent catalog pin, model or published output changed. The actual consumer migration is proven for the two lower selectors within these bounds; catalog adoption remains an independent delivery after library acceptance.
 
 Full Draft [50469791008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50469791008) at `bd9a9136` passed 2,708 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,744), plus API evidence. CAD 284.6 s, total 365.6 s, four workers and 1,061 CLI launches. This verifies the common planned receiver traversal and remaining Boolean primitive placement reuse. No product or test changes follow this exact verified revision in the documentation checkpoint. The 180 s objective remains open.
 

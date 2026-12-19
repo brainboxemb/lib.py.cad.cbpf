@@ -12,9 +12,9 @@ Full Draft 50469791008 passed at `bd9a9136`: 4,744 primary tests,
 including 971 SolidCraft cases, plus API evidence. The bounded test
 correction is complete; 365.6 s qualification is still above the 180 s
 objective. The common planned receiver path and remaining Boolean
-placement admission are verified. The current catalog source review found no
-retired references in 261 inspected Python files; actual model execution
-and Star Knob migration remain open. No new public selector or runtime
+placement admission are verified. The catalog source review found no retired references in 261 inspected
+Python files. Diagnostic 50471002480 passed both Star Knob variants and
+12 Standard saved edits; permanent catalog adoption remains separate. No new public selector or runtime
 change. Final Ready, controlled DEV integration, permanent evidence
 and immutable snapshot remain outstanding.
 
