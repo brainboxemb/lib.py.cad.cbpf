@@ -450,6 +450,15 @@ Verify with a neutral operation declaring the same restriction without
 inheriting a concrete Split or Joint type; existing physical cases,
 error codes, direct/continued datum behavior and serialization remain.
 
+Absolute primitive positioning also walks BodyMoveIR.source directly.
+Reuse ShapeOperationCollection.snapshots and the declared MOVE lineage
+instead of a second concrete receiver traversal. Stop at the first other
+operation or continuity boundary. Retain the constructor anchor,
+symbolic offset and exact receiver; an independently implemented neutral
+MOVE provides a substitution witness. For retained Split, only the
+owner-local position precondition is distinct: use the same transform
+lowering call as ordinary Move.
+
 ## 7. Supporting records
 
 This change document contains the current decision, scope, impact
