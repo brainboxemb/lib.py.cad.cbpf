@@ -10,15 +10,16 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Sheet-metal fold – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create a sheet with a sketch-defined fold.
 Fold a rectangular sheet.
 Model source examples/sheet_fold/model.py
 from cbpf import Rectangle2D, Sketch angle_deg = 90 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Fold line&#34;) as sketch: line = sketch.line(start=(20, -20), end=(20, 20)) model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit angle_deg 90 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;fixed&#34;: [ -30, 0, 0 ], &#34;flip&#34;: false, &#34;line&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Fold line&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 20, -20 ], [ 20, 20 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;position&#34;: &#34;centerline&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_fold&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;24d44a7a-7c3b-463b-8cac-a90d67e6a123&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;d537ad50-7e15-471a-9380-fccc3485cbf5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference line Define a single open line in a sketch.
 sketch.line(*, start, end)
 Create an open chain consisting of one straight segment from start to end. Both points are absolute local XY coordinates in millimeters and must differ. This is equivalent to starting a chain, appending one line and finishing it. Complete the standalone Sketch before using the returned line as the fold line of a sheet-metal body. Parameters start · tuple[Scalar, Scalar] Initial local XY point in mm. end · tuple[Scalar, Scalar] Final local XY point in mm. Full API Reference
@@ -328,6 +329,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               Simple box
+            
+          
+            
+          
             
           
             
@@ -759,6 +764,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
+          
+            
               Plate sketch with radius and diameter circles
             
           
@@ -1064,6 +1073,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               Reusable angled sketch support
+            
+          
+            
+          
             
           
             
@@ -1513,7 +1526,11 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
               Open tray
+            
+          
             
           
             
@@ -1913,6 +1930,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
+          
+            
               Chain three boxes
             
           
@@ -2221,6 +2242,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+              Linear pattern with fixed extent
+            
+          
+            
               Legacy named cut pattern
             
           
@@ -2254,6 +2279,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               Create an associative circular sketch pattern.
+            
+          
+            
+              Linear holes over a fixed extent
             
           
             
@@ -2656,6 +2685,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
           
+            
+          
+            
+          
         
       
         
@@ -2888,6 +2921,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -3365,6 +3402,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
+          
+            
               Plate sketch
             
           
@@ -3626,6 +3667,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               on top
+            
+          
+            
+          
             
           
             
@@ -4102,9 +4147,15 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
           
+            
+          
+            
+          
         
       
         
+          
+            
           
             
           
@@ -4456,9 +4507,15 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
           
+            
+          
         
       
         
+          
+            
+          
+            
           
             
           
@@ -5465,7 +5522,7 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
       &#34;volume_mm3&#34;: 6400
     }
   ],
-  &#34;execution_id&#34;: &#34;24d44a7a-7c3b-463b-8cac-a90d67e6a123&#34;,
+  &#34;execution_id&#34;: &#34;d537ad50-7e15-471a-9380-fccc3485cbf5&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5475,9 +5532,9 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0174 · passed
-  Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
-  
+  step0185 · passed (adopted)
+  Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+  Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
   
 
 
@@ -5768,107 +5825,25 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
               
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -5899,6 +5874,76 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
                 
               
             
@@ -5914,6 +5959,42 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
                 
               
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -6039,20 +6120,6 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
               
                 
               
-            
-              
-                
-              
-            
-              
-                
-              
-                
-              
-            
-              
-                
-              
                 
               
                 
@@ -6063,33 +6130,13 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
               
                 
               
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
               
                 
               
-                
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -6139,6 +6186,48 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
               
                 
               
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -6188,6 +6277,12 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -6498,6 +6593,24 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -6582,12 +6695,6 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
       
         
       
-    
-      
-        
-      
-        
-      
         
       
     
@@ -6599,30 +6706,6 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -6643,6 +6726,42 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -6776,20 +6895,6 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
       
         
       
-    
-      
-        
-      
-    
-      
-        
-      
-        
-      
-    
-      
-        
-      
         
       
         
@@ -6800,33 +6905,13 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
       
         
       
         
       
-        
-      
-        
-      
     
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -6876,6 +6961,48 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
       
         
       
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -6925,6 +7052,12 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -7015,15 +7148,16 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
 
 	<meta itemprop="name" content="Sheet-metal fold">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create a sheet with a sketch-defined fold.
 Fold a rectangular sheet.
 Model source examples/sheet_fold/model.py
 from cbpf import Rectangle2D, Sketch angle_deg = 90 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Fold line&#34;) as sketch: line = sketch.line(start=(20, -20), end=(20, 20)) model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit angle_deg 90 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;fixed&#34;: [ -30, 0, 0 ], &#34;flip&#34;: false, &#34;line&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Fold line&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 20, -20 ], [ 20, 20 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;position&#34;: &#34;centerline&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_fold&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;24d44a7a-7c3b-463b-8cac-a90d67e6a123&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;d537ad50-7e15-471a-9380-fccc3485cbf5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference line Define a single open line in a sketch.
 sketch.line(*, start, end)
 Create an open chain consisting of one straight segment from start to end. Both points are absolute local XY coordinates in millimeters and must differ. This is equivalent to starting a chain, appending one line and finishing it. Complete the standalone Sketch before using the returned line as the fold line of a sheet-metal body. Parameters start · tuple[Scalar, Scalar] Initial local XY point in mm. end · tuple[Scalar, Scalar] Final local XY point in mm. Full API Reference
@@ -7038,19 +7172,20 @@ Observed cases for this example TEST-SC-SHEET-CONTINUATION-EXAMPLE · Test sourc
 tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_fold] — passed · Report · Wire trace Find in Verification Matrix
 Linked specifications SPEC-SHEET-FOLD Fold existing sheet material along a completed one-line sketch or two fixed points, with an editable angle and exact fixed-side intent. Preserve the sheet receiver and native rule. Full specification
 SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed XYZ edge picks, exact cardinal Anchor/Edges pairs, or original named straight profile segments with explicit top/bottom skin and ordered unions. Resolve each selection to a straight sheet boundary on the current receiver; top/bottom are relative to the original sketch normal. Reject absent, split, ambiguous, opposite-skin or unsupported selection. Preserve positive height, authored angle, native defaults and receiver. Full specification">
-	<meta itemprop="wordCount" content="1513">
+	<meta itemprop="wordCount" content="1531">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Sheet-metal fold">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create a sheet with a sketch-defined fold.
 Fold a rectangular sheet.
 Model source examples/sheet_fold/model.py
 from cbpf import Rectangle2D, Sketch angle_deg = 90 with Sketch(&#34;Blank&#34;) as blank: Rectangle2D(80, 40) sheet = blank.sheet_metal(thickness=2, bend_radius=2) with Sketch(&#34;Fold line&#34;) as sketch: line = sketch.line(start=(20, -20), end=(20, 20)) model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0)) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit angle_deg 90 deg Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angle&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; }, &#34;fixed&#34;: [ -30, 0, 0 ], &#34;flip&#34;: false, &#34;line&#34;: { &#34;entities&#34;: [], &#34;name&#34;: &#34;Fold line&#34;, &#34;open_chain&#34;: { &#34;points&#34;: [ [ 20, -20 ], [ 20, 20 ] ], &#34;segments&#34;: [ { &#34;name&#34;: &#34;line1&#34;, &#34;type&#34;: &#34;line&#34; } ], &#34;type&#34;: &#34;open_chain&#34; }, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;position&#34;: &#34;centerline&#34;, &#34;source&#34;: { &#34;geometry&#34;: { &#34;blank&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 80, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Blank&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;rule&#34;: { &#34;bend_radius&#34;: 2, &#34;k_factor&#34;: 0.5, &#34;name&#34;: &#34;Forge Sheet&#34;, &#34;thickness&#34;: 2 }, &#34;type&#34;: &#34;sheet_base&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;sheet_fold&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;angle_deg&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;deg&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 6400 Min: [-40,-20,0]
-Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;24d44a7a-7c3b-463b-8cac-a90d67e6a123&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [21.64380550980766,20.000000000000004,21.643805509807656] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 21.64380550980766, 20.000000000000004, 21.643805509807656 ], &#34;minimum&#34;: [ -40, -20, 0 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 6400 } ], &#34;execution_id&#34;: &#34;d537ad50-7e15-471a-9380-fccc3485cbf5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference line Define a single open line in a sketch.
 sketch.line(*, start, end)
 Create an open chain consisting of one straight segment from start to end. Both points are absolute local XY coordinates in millimeters and must differ. This is equivalent to starting a chain, appending one line and finishing it. Complete the standalone Sketch before using the returned line as the fold line of a sheet-metal body. Parameters start · tuple[Scalar, Scalar] Initial local XY point in mm. end · tuple[Scalar, Scalar] Final local XY point in mm. Full API Reference
@@ -7344,6 +7479,16 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/toobject/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ToObject</span>
     </a>
   </div>
               
@@ -7976,6 +8121,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
+          
+            
               <option value="sphere">Sphere</option>
             
           
@@ -8354,6 +8503,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate-radius">Plate sketch with radius and diameter circles</option>
             
           
@@ -8659,6 +8812,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
             
           
             
@@ -9108,7 +9265,11 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
               <option value="shell-box">Open tray</option>
+            
+          
             
           
             
@@ -9508,6 +9669,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
+          
+            
               <option value="triple-join">Chain three boxes</option>
             
           
@@ -9816,6 +9981,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+              <option value="shape-pattern-extent">Linear pattern with fixed extent</option>
+            
+          
+            
               <option value="shape-pattern-feature">Legacy named cut pattern</option>
             
           
@@ -9849,6 +10018,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               <option value="sketch-pattern-circular">Create an associative circular sketch pattern.</option>
+            
+          
+            
+              <option value="sketch-pattern-extent">Linear holes over a fixed extent</option>
             
           
             
@@ -10251,6 +10424,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Components and assemblies">
@@ -10483,6 +10660,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -10960,6 +11141,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate">Plate sketch</option>
             
           
@@ -11221,6 +11406,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -11697,9 +11886,15 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -12009,6 +12204,8 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
           
             
               <option value="sheet-perforate">Perforate</option>
+            
+          
             
           
             
@@ -12372,6 +12569,10 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -12412,7 +12613,7 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sheet_fold/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sheet_fold/preview.png" alt="Native preview of Sheet-metal fold" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sheet_fold/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sheet_fold/preview.png" alt="Native preview of Sheet-metal fold" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12883,7 +13084,7 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/examples/sheet_fold/model.py"><code>examples/sheet_fold/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/examples/sheet_fold/model.py"><code>examples/sheet_fold/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">angle_deg</span> <span class="o">=</span> <span class="mi">90</span>
@@ -13060,19 +13261,19 @@ SPEC-SHEET-EDGE-FLANGE Add an edge flange to existing sheet material using fixed
       "volume_mm3": 6400
     }
   ],
-  "execution_id": "24d44a7a-7c3b-463b-8cac-a90d67e6a123",
+  "execution_id": "d537ad50-7e15-471a-9380-fccc3485cbf5",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sheet_fold/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sheet_fold/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sheet_fold/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sheet_fold/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sheet_fold/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sheet_fold/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sheet_fold/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sheet_fold/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sheet_fold/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sheet_fold/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0174 · passed</p>
-  <p>Source revision: <code>5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d</code></p>
-  
+  <p>step0185 · passed (adopted)</p>
+  <p>Source revision: <code>44d1f9093d6591bb5ed4a2baac517a849f0960ec</code></p>
+  <p>Original execution: <code>cc7d3ca008cf6c4203a5467bb1c2a01cc0958764</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -13363,107 +13564,25 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
               
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -13494,6 +13613,76 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
                 
               
             
@@ -13509,6 +13698,42 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
                 
               
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -13634,20 +13859,6 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
               
                 
               
-            
-              
-                
-              
-            
-              
-                
-              
-                
-              
-            
-              
-                
-              
                 
               
                 
@@ -13658,33 +13869,13 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
               
                 
               
-                
-              
-                
-              
-                
-              
-                
-              
             
               
                 
               
                 
               
-                
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -13734,6 +13925,48 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
               
                 
               
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -13783,6 +14016,12 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -13862,10 +14101,10 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SC-SHEET-CONTINUATION-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/integration/forge/test_public_sheet_continuation.py#L13">Test source</a></p>
-                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_fold]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-SC-SHEET-CONTINUATION-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/tests/integration/forge/test_public_sheet_continuation.py#L13">Test source</a></p>
+                <code>tests/integration/forge/test_public_sheet_continuation.py::test_documented_sheet_continuation[sheet_fold]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/native-workers/worker-2/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sheet_fold/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sheet_fold/session.json">Wire trace</a>
 
 
               
@@ -14093,6 +14332,24 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -14177,12 +14434,6 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
       
         
       
-    
-      
-        
-      
-        
-      
         
       
     
@@ -14194,30 +14445,6 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -14238,6 +14465,42 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
       
         
       
@@ -14371,20 +14634,6 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
       
         
       
-    
-      
-        
-      
-    
-      
-        
-      
-        
-      
-    
-      
-        
-      
         
       
         
@@ -14395,33 +14644,13 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
       
         
       
         
       
-        
-      
-        
-      
     
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -14471,6 +14700,48 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
       
         
       
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -14520,6 +14791,12 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -14715,7 +14992,7 @@ This is equivalent to starting a chain, appending one line and finishing it. Com
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0dc9274b0512d9503df9ffe629d57ab5a5157226c5fa171e372ca88b3a1f4c2e.js" integrity="sha256-DcknSwUS2VA9&#43;f/mKdV6taUVcibF&#43;hceNyyoizofTC4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f9b2ad6baa1235c75bc6ec4d79cf5875958a0e7405bae010bf1aa1857b4b58e6.js" integrity="sha256-&#43;bKta6oSNcdbxuxNec9YdZWKDnQFuuAQvxqhhXtLWOY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

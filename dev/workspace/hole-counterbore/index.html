@@ -10,19 +10,20 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Counterbored hole – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create the hole in a 10 mm thick plate.
 Model source examples/hole_counterbore/model.py
 from cbpf import Box, CounterboreHole, Vector model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole( d=6, counterbore_d=12, counterbore_depth=3, direction=Vector(0, 0, -1) ).at(0, 0, 5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: 3, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;counterbore&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23462.787656236145 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;148d6846-02d2-4daa-a691-5fb09b7e09ad&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;211fa0b9-27fc-4ecf-bfbf-c5ad4c4b79f5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference CounterboreHole Create a drilled hole with a larger cylindrical head recess.
-CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)
-Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head. **Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth. **Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required. **Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with &#43;. The hole removes material; it is not a separate solid.
-Parameters d · Scalar | None Drill diameter in mm; alternative to r. r · Scalar | None Drill radius in mm; alternative to d. counterbore_d · Scalar | None Recess diameter in mm; alternative to counterbore_r. counterbore_r · Scalar | None Recess radius in mm; alternative to counterbore_d. counterbore_depth · Scalar Recess depth in mm. depth · Scalar | None Positive blind drill depth in mm. through_all · bool | None True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth. direction · Axis | Vector | None Drilling direction. If omitted, the receiving surface determines the inward direction. Full API Reference
+CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None, tip_angle_deg=None)
+Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head. **Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth. **Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth measured to the end of the full-diameter bore. Optional tip_angle_deg adds a conical drill point below that depth; omit it for the existing flat bottom. The included angle must be greater than 0.115 and at most 180 degrees (180 is flat). A drill point requires a blind depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required. **Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with &#43;. The hole removes material; it is not a separate solid.
+Parameters d · Scalar | None Drill diameter in mm; alternative to r. r · Scalar | None Drill radius in mm; alternative to d. counterbore_d · Scalar | None Recess diameter in mm; alternative to counterbore_r. counterbore_r · Scalar | None Recess radius in mm; alternative to counterbore_d. counterbore_depth · Scalar Recess depth in mm. depth · Scalar | None Positive blind cylindrical depth in mm, excluding the drill point. through_all · bool | None True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth. direction · Axis | Vector | None Drilling direction. If omitted, the receiving surface determines the inward direction. tip_angle_deg · Scalar | None Included drill point angle in degrees; requires blind depth. None retains a flat bottom. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-DRILL-VARIANTS Execute five canonical simple, counterbore, countersink, cosmetic threaded and face examples.
 Acceptance criteria Exact committed IR, one closed named plate, independent analytic removed volume and saved model/preview/trace evidence. Linked specifications and requirements BKS-SC-DRILL-GEOMETRY — The five documented basic hole examples remove the independent expected volume from a closed named receiver. A supported rotated explicit face affects only its own body.
@@ -332,6 +333,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Simple box
+            
+          
+            
+          
             
           
             
@@ -763,6 +768,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Plate sketch with radius and diameter circles
             
           
@@ -1068,6 +1077,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Reusable angled sketch support
+            
+          
+            
+          
             
           
             
@@ -1517,7 +1530,11 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Open tray
+            
+          
             
           
             
@@ -1917,6 +1934,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Chain three boxes
             
           
@@ -2225,6 +2246,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Linear pattern with fixed extent
+            
+          
+            
               Legacy named cut pattern
             
           
@@ -2258,6 +2283,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Create an associative circular sketch pattern.
+            
+          
+            
+              Linear holes over a fixed extent
             
           
             
@@ -2660,6 +2689,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+          
         
       
         
@@ -2892,6 +2925,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -3369,6 +3406,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Plate sketch
             
           
@@ -3630,6 +3671,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               on top
+            
+          
+            
+          
             
           
             
@@ -4106,9 +4151,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+          
         
       
         
+          
+            
           
             
           
@@ -4460,9 +4511,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
         
       
         
+          
+            
+          
+            
           
             
           
@@ -5398,7 +5455,7 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
       &#34;volume_mm3&#34;: 23462.787656236145
     }
   ],
-  &#34;execution_id&#34;: &#34;148d6846-02d2-4daa-a691-5fb09b7e09ad&#34;,
+  &#34;execution_id&#34;: &#34;211fa0b9-27fc-4ecf-bfbf-c5ad4c4b79f5&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5408,9 +5465,9 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0174 · passed
-  Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
-  
+  step0185 · passed (adopted)
+  Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+  Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
   
 
 
@@ -5436,17 +5493,17 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
     
     CounterboreHole
       Create a drilled hole with a larger cylindrical head recess.
-      CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)
+      CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None, tip_angle_deg=None)
       Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head.
 
 **Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth.
 
-**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth measured to the end of the full-diameter bore. Optional tip_angle_deg adds a conical drill point below that depth; omit it for the existing flat bottom. The included angle must be greater than 0.115 and at most 180 degrees (180 is flat). A drill point requires a blind depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
 
 **Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with &#43;. The hole removes material; it is not a separate solid.
       
         Parameters
-        d · Scalar | NoneDrill diameter in mm; alternative to r.r · Scalar | NoneDrill radius in mm; alternative to d.counterbore_d · Scalar | NoneRecess diameter in mm; alternative to counterbore_r.counterbore_r · Scalar | NoneRecess radius in mm; alternative to counterbore_d.counterbore_depth · ScalarRecess depth in mm.depth · Scalar | NonePositive blind drill depth in mm.through_all · bool | NoneTrue drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.direction · Axis | Vector | NoneDrilling direction. If omitted, the receiving surface determines the inward direction.
+        d · Scalar | NoneDrill diameter in mm; alternative to r.r · Scalar | NoneDrill radius in mm; alternative to d.counterbore_d · Scalar | NoneRecess diameter in mm; alternative to counterbore_r.counterbore_r · Scalar | NoneRecess radius in mm; alternative to counterbore_d.counterbore_depth · ScalarRecess depth in mm.depth · Scalar | NonePositive blind cylindrical depth in mm, excluding the drill point.through_all · bool | NoneTrue drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.direction · Axis | Vector | NoneDrilling direction. If omitted, the receiving surface determines the inward direction.tip_angle_deg · Scalar | NoneIncluded drill point angle in degrees; requires blind depth. None retains a flat bottom.
       
       Full API Reference
     
@@ -5469,6 +5526,10 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
             Exact committed IR, one closed named plate, independent analytic removed volume and saved model/preview/trace evidence.
             Linked specifications and requirements
             
+            
+              
+            
+              
             
               
             
@@ -5687,107 +5748,21 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -5813,6 +5788,76 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
                 
               
                 
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -5852,6 +5897,42 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -5915,6 +5996,12 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -6016,16 +6103,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -6038,15 +6115,9 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
               
                 
               
+                
+              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -6074,6 +6145,24 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -6105,6 +6194,12 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -6368,6 +6463,10 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
       
     
       
+    
+      
+    
+      
         
           BKS-SC-DRILL-GEOMETRY
           The five documented basic hole examples remove the independent expected volume from a closed named receiver. A supported rotated explicit face affects only its own body.
@@ -6421,6 +6520,20 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -6505,12 +6618,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
       
         
       
-    
-      
-        
-      
-        
-      
         
       
     
@@ -6522,30 +6629,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -6585,6 +6668,42 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -6648,6 +6767,12 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -6757,16 +6882,6 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -6779,15 +6894,9 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
       
         
       
+        
+      
     
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -6815,6 +6924,24 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -6846,6 +6973,12 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -6936,19 +7069,20 @@ model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole(
 
 	<meta itemprop="name" content="Counterbored hole">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create the hole in a 10 mm thick plate.
 Model source examples/hole_counterbore/model.py
 from cbpf import Box, CounterboreHole, Vector model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole( d=6, counterbore_d=12, counterbore_depth=3, direction=Vector(0, 0, -1) ).at(0, 0, 5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: 3, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;counterbore&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23462.787656236145 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;148d6846-02d2-4daa-a691-5fb09b7e09ad&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;211fa0b9-27fc-4ecf-bfbf-c5ad4c4b79f5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference CounterboreHole Create a drilled hole with a larger cylindrical head recess.
-CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)
-Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head. **Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth. **Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required. **Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with &#43;. The hole removes material; it is not a separate solid.
-Parameters d · Scalar | None Drill diameter in mm; alternative to r. r · Scalar | None Drill radius in mm; alternative to d. counterbore_d · Scalar | None Recess diameter in mm; alternative to counterbore_r. counterbore_r · Scalar | None Recess radius in mm; alternative to counterbore_d. counterbore_depth · Scalar Recess depth in mm. depth · Scalar | None Positive blind drill depth in mm. through_all · bool | None True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth. direction · Axis | Vector | None Drilling direction. If omitted, the receiving surface determines the inward direction. Full API Reference
+CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None, tip_angle_deg=None)
+Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head. **Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth. **Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth measured to the end of the full-diameter bore. Optional tip_angle_deg adds a conical drill point below that depth; omit it for the existing flat bottom. The included angle must be greater than 0.115 and at most 180 degrees (180 is flat). A drill point requires a blind depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required. **Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with &#43;. The hole removes material; it is not a separate solid.
+Parameters d · Scalar | None Drill diameter in mm; alternative to r. r · Scalar | None Drill radius in mm; alternative to d. counterbore_d · Scalar | None Recess diameter in mm; alternative to counterbore_r. counterbore_r · Scalar | None Recess radius in mm; alternative to counterbore_d. counterbore_depth · Scalar Recess depth in mm. depth · Scalar | None Positive blind cylindrical depth in mm, excluding the drill point. through_all · bool | None True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth. direction · Axis | Vector | None Drilling direction. If omitted, the receiving surface determines the inward direction. tip_angle_deg · Scalar | None Included drill point angle in degrees; requires blind depth. None retains a flat bottom. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-DRILL-VARIANTS Execute five canonical simple, counterbore, countersink, cosmetic threaded and face examples.
 Acceptance criteria Exact committed IR, one closed named plate, independent analytic removed volume and saved model/preview/trace evidence. Linked specifications and requirements BKS-SC-DRILL-GEOMETRY — The five documented basic hole examples remove the independent expected volume from a closed named receiver. A supported rotated explicit face affects only its own body.
@@ -6963,23 +7097,24 @@ Realizes: SPEC-DRILL-OPTIONS SPEC-DRILL-FACE SPEC-DRILL-FACE Face-relative place
 Full specification
 SPEC-DRILL-OPTIONS Support simple, cylindrical counterbore, conical countersink and native standard tapped holes. Standard threaded holes are cosmetic unless modeled. This bounded family does not independently qualify the modeled groove, runout or advanced thread options.
 Full specification">
-	<meta itemprop="wordCount" content="1417">
+	<meta itemprop="wordCount" content="1507">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Counterbored hole">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create the hole in a 10 mm thick plate.
 Model source examples/hole_counterbore/model.py
 from cbpf import Box, CounterboreHole, Vector model = Box(60, 40, 10, name=&#34;Plate&#34;) &#43; CounterboreHole( d=6, counterbore_d=12, counterbore_depth=3, direction=Vector(0, 0, -1) ).at(0, 0, 5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 6, &#34;direction&#34;: [ 0, 0, -1 ], &#34;entry&#34;: [ 0, 0, 5 ], &#34;options&#34;: { &#34;depth&#34;: 3, &#34;diameter&#34;: 12, &#34;type&#34;: &#34;counterbore&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 60, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 40 }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 23462.787656236145 Min: [-30,-20,-5]
-Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;148d6846-02d2-4daa-a691-5fb09b7e09ad&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [30,20,5] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 5 ], &#34;minimum&#34;: [ -30, -20, -5 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 23462.787656236145 } ], &#34;execution_id&#34;: &#34;211fa0b9-27fc-4ecf-bfbf-c5ad4c4b79f5&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference CounterboreHole Create a drilled hole with a larger cylindrical head recess.
-CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)
-Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head. **Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth. **Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required. **Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with &#43;. The hole removes material; it is not a separate solid.
-Parameters d · Scalar | None Drill diameter in mm; alternative to r. r · Scalar | None Drill radius in mm; alternative to d. counterbore_d · Scalar | None Recess diameter in mm; alternative to counterbore_r. counterbore_r · Scalar | None Recess radius in mm; alternative to counterbore_d. counterbore_depth · Scalar Recess depth in mm. depth · Scalar | None Positive blind drill depth in mm. through_all · bool | None True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth. direction · Axis | Vector | None Drilling direction. If omitted, the receiving surface determines the inward direction. Full API Reference
+CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None, tip_angle_deg=None)
+Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head. **Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth. **Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth measured to the end of the full-diameter bore. Optional tip_angle_deg adds a conical drill point below that depth; omit it for the existing flat bottom. The included angle must be greater than 0.115 and at most 180 degrees (180 is flat). A drill point requires a blind depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required. **Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with &#43;. The hole removes material; it is not a separate solid.
+Parameters d · Scalar | None Drill diameter in mm; alternative to r. r · Scalar | None Drill radius in mm; alternative to d. counterbore_d · Scalar | None Recess diameter in mm; alternative to counterbore_r. counterbore_r · Scalar | None Recess radius in mm; alternative to counterbore_d. counterbore_depth · Scalar Recess depth in mm. depth · Scalar | None Positive blind cylindrical depth in mm, excluding the drill point. through_all · bool | None True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth. direction · Axis | Vector | None Drilling direction. If omitted, the receiving surface determines the inward direction. tip_angle_deg · Scalar | None Included drill point angle in degrees; requires blind depth. None retains a flat bottom. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-DRILL-VARIANTS Execute five canonical simple, counterbore, countersink, cosmetic threaded and face examples.
 Acceptance criteria Exact committed IR, one closed named plate, independent analytic removed volume and saved model/preview/trace evidence. Linked specifications and requirements BKS-SC-DRILL-GEOMETRY — The five documented basic hole examples remove the independent expected volume from a closed named receiver. A supported rotated explicit face affects only its own body.
@@ -7273,6 +7408,16 @@ Full specification">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/toobject/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ToObject</span>
     </a>
   </div>
               
@@ -7905,6 +8050,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="sphere">Sphere</option>
             
           
@@ -8283,6 +8432,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate-radius">Plate sketch with radius and diameter circles</option>
             
           
@@ -8588,6 +8741,10 @@ Full specification">
           
             
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
             
           
             
@@ -9037,7 +9194,11 @@ Full specification">
             
           
             
+          
+            
               <option value="shell-box">Open tray</option>
+            
+          
             
           
             
@@ -9437,6 +9598,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="triple-join">Chain three boxes</option>
             
           
@@ -9745,6 +9910,10 @@ Full specification">
             
           
             
+              <option value="shape-pattern-extent">Linear pattern with fixed extent</option>
+            
+          
+            
               <option value="shape-pattern-feature">Legacy named cut pattern</option>
             
           
@@ -9778,6 +9947,10 @@ Full specification">
           
             
               <option value="sketch-pattern-circular">Create an associative circular sketch pattern.</option>
+            
+          
+            
+              <option value="sketch-pattern-extent">Linear holes over a fixed extent</option>
             
           
             
@@ -10180,6 +10353,10 @@ Full specification">
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Components and assemblies">
@@ -10412,6 +10589,10 @@ Full specification">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -10889,6 +11070,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate">Plate sketch</option>
             
           
@@ -11150,6 +11335,10 @@ Full specification">
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -11626,9 +11815,15 @@ Full specification">
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -11938,6 +12133,8 @@ Full specification">
           
             
               <option value="sheet-perforate">Perforate</option>
+            
+          
             
           
             
@@ -12301,6 +12498,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -12341,7 +12542,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/hole_counterbore/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/hole_counterbore/preview.png" alt="Native preview of Counterbored hole" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/hole_counterbore/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/hole_counterbore/preview.png" alt="Native preview of Counterbored hole" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12806,7 +13007,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/examples/hole_counterbore/model.py"><code>examples/hole_counterbore/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/examples/hole_counterbore/model.py"><code>examples/hole_counterbore/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">CounterboreHole</span><span class="p">,</span> <span class="n">Vector</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">)</span> <span class="o">+</span> <span class="n">CounterboreHole</span><span class="p">(</span>
@@ -12918,19 +13119,19 @@ Full specification">
       "volume_mm3": 23462.787656236145
     }
   ],
-  "execution_id": "148d6846-02d2-4daa-a691-5fb09b7e09ad",
+  "execution_id": "211fa0b9-27fc-4ecf-bfbf-c5ad4c4b79f5",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/hole_counterbore/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/hole_counterbore/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/hole_counterbore/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/hole_counterbore/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/hole_counterbore/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/hole_counterbore/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/hole_counterbore/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/hole_counterbore/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/hole_counterbore/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/hole_counterbore/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0174 · passed</p>
-  <p>Source revision: <code>5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d</code></p>
-  
+  <p>step0185 · passed (adopted)</p>
+  <p>Source revision: <code>44d1f9093d6591bb5ed4a2baac517a849f0960ec</code></p>
+  <p>Original execution: <code>cc7d3ca008cf6c4203a5467bb1c2a01cc0958764</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -12956,17 +13157,17 @@ Full specification">
     
     <li><details class="forge-details" id="example-api-primitives3d-counterbore-hole" data-workspace-record="API: CounterboreHole"><summary>CounterboreHole</summary>
       <p>Create a drilled hole with a larger cylindrical head recess.</p>
-      <p><code>CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)</code></p>
+      <p><code>CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None, tip_angle_deg=None)</code></p>
       <p>Create a drilled hole with a flat-bottomed cylindrical recess for a fastener head.
 
 **Dimensions.** Specify exactly one of d and r for the drill and exactly one of counterbore_d and counterbore_r for the recess. The recess diameter must exceed the drill diameter. The recess depth must be positive and, for a blind hole, less than the drill depth.
 
-**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
+**Depth.** Omit depth and through_all, or set through_all=True, to drill through the body. For a blind hole, specify a positive depth measured to the end of the full-diameter bore. Optional tip_angle_deg adds a conical drill point below that depth; omit it for the existing flat bottom. The included angle must be greater than 0.115 and at most 180 degrees (180 is flat). A drill point requires a blind depth. Do not combine through_all=True with a depth. If through_all=False, a depth is required.
 
 **Placement.** Use on to position the hole on a face of the body, or at to specify its entry point in the owning coordinate system. An absolute entry must lie on the actual surface. If direction is omitted, the receiving surface determines the inward drilling direction. Apply the placed hole to the body with &#43;. The hole removes material; it is not a separate solid.</p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>d</code> · Scalar | None</dt><dd>Drill diameter in mm; alternative to r.</dd><dt><code>r</code> · Scalar | None</dt><dd>Drill radius in mm; alternative to d.</dd><dt><code>counterbore_d</code> · Scalar | None</dt><dd>Recess diameter in mm; alternative to counterbore_r.</dd><dt><code>counterbore_r</code> · Scalar | None</dt><dd>Recess radius in mm; alternative to counterbore_d.</dd><dt><code>counterbore_depth</code> · Scalar</dt><dd>Recess depth in mm.</dd><dt><code>depth</code> · Scalar | None</dt><dd>Positive blind drill depth in mm.</dd><dt><code>through_all</code> · bool | None</dt><dd>True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.</dd><dt><code>direction</code> · Axis | Vector | None</dt><dd>Drilling direction. If omitted, the receiving surface determines the inward direction.</dd></dl>
+        <dl><dt><code>d</code> · Scalar | None</dt><dd>Drill diameter in mm; alternative to r.</dd><dt><code>r</code> · Scalar | None</dt><dd>Drill radius in mm; alternative to d.</dd><dt><code>counterbore_d</code> · Scalar | None</dt><dd>Recess diameter in mm; alternative to counterbore_r.</dd><dt><code>counterbore_r</code> · Scalar | None</dt><dd>Recess radius in mm; alternative to counterbore_d.</dd><dt><code>counterbore_depth</code> · Scalar</dt><dd>Recess depth in mm.</dd><dt><code>depth</code> · Scalar | None</dt><dd>Positive blind cylindrical depth in mm, excluding the drill point.</dd><dt><code>through_all</code> · bool | None</dt><dd>True drills through the body. Omit both extent arguments for a through-hole. False requires a positive depth; True must not be combined with depth.</dd><dt><code>direction</code> · Axis | Vector | None</dt><dd>Drilling direction. If omitted, the receiving surface determines the inward direction.</dd><dt><code>tip_angle_deg</code> · Scalar | None</dt><dd>Included drill point angle in degrees; requires blind depth. None retains a flat bottom.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/dev/api/primitives3d/#primitives3d-counterbore-hole">Full API Reference</a></p>
     </details></li>
@@ -12989,6 +13190,10 @@ Full specification">
             <ul><li>Exact committed IR, one closed named plate, independent analytic removed volume and saved model/preview/trace evidence.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
+            
+              
             
               
             
@@ -13207,107 +13412,21 @@ Full specification">
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -13333,6 +13452,76 @@ Full specification">
                 
               
                 
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -13372,6 +13561,42 @@ Full specification">
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -13435,6 +13660,12 @@ Full specification">
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -13536,16 +13767,6 @@ Full specification">
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -13558,15 +13779,9 @@ Full specification">
               
                 
               
+                
+              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -13594,6 +13809,24 @@ Full specification">
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -13625,6 +13858,12 @@ Full specification">
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -13704,10 +13943,10 @@ Full specification">
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/integration/forge/test_hole_native.py#L56">Test source</a></p>
-                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[counterbore]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-DRILL-VARIANTS</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/tests/integration/forge/test_hole_native.py#L56">Test source</a></p>
+                <code>tests/integration/forge/test_hole_native.py::test_native_hole_variants[counterbore]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/hole_counterbore/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/hole_counterbore/session.json">Wire trace</a>
 
 
               
@@ -13720,6 +13959,10 @@ Full specification">
   
   
     <h2>Linked specifications</h2>
+    
+      
+    
+      
     
       
     
@@ -13941,6 +14184,20 @@ Full specification">
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -14025,12 +14282,6 @@ Full specification">
       
         
       
-    
-      
-        
-      
-        
-      
         
       
     
@@ -14042,30 +14293,6 @@ Full specification">
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -14105,6 +14332,42 @@ Full specification">
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -14168,6 +14431,12 @@ Full specification">
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -14277,16 +14546,6 @@ Full specification">
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -14299,15 +14558,9 @@ Full specification">
       
         
       
+        
+      
     
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -14335,6 +14588,24 @@ Full specification">
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -14366,6 +14637,12 @@ Full specification">
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -14561,7 +14838,7 @@ Full specification">
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0dc9274b0512d9503df9ffe629d57ab5a5157226c5fa171e372ca88b3a1f4c2e.js" integrity="sha256-DcknSwUS2VA9&#43;f/mKdV6taUVcibF&#43;hceNyyoizofTC4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f9b2ad6baa1235c75bc6ec4d79cf5875958a0e7405bae010bf1aa1857b4b58e6.js" integrity="sha256-&#43;bKta6oSNcdbxuxNec9YdZWKDnQFuuAQvxqhhXtLWOY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

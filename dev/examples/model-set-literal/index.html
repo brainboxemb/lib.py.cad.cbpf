@@ -16,8 +16,9 @@ Model source examples/model_set_literal/model.py
 from cbpf import Box length_mm = 250 width_mm = 27 model = Box(length_mm, width_mm, 4) model.set(length_mm=50, width_mm=30) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 250 mm width_mm 27 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 27 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;length_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, &#34;width_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 27 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6000 Min: [-25,-15,-2]
-Max: [25,15,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 15, 2 ], &#34;minimum&#34;: [ -25, -15, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 } ], &#34;execution_id&#34;: &#34;ae158a81-09c6-4755-8c72-e744e695b63b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/model-set-literal/" itemprop="url" />
+Max: [25,15,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 15, 2 ], &#34;minimum&#34;: [ -25, -15, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 } ], &#34;execution_id&#34;: &#34;cfb79456-459c-465a-9a88-5c6e512577d2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/model-set-literal/" itemprop="url" />
 
 <meta property="og:title" content="Post-construction length">
 <meta
@@ -635,7 +636,7 @@ model.set(length_mm=50, width_mm=30)
       &#34;volume_mm3&#34;: 6000
     }
   ],
-  &#34;execution_id&#34;: &#34;ae158a81-09c6-4755-8c72-e744e695b63b&#34;,
+  &#34;execution_id&#34;: &#34;cfb79456-459c-465a-9a88-5c6e512577d2&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -645,9 +646,9 @@ model.set(length_mm=50, width_mm=30)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0174 · passed
-  Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
-  
+  step0185 · passed (adopted)
+  Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+  Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
   
 
     
@@ -670,9 +671,10 @@ Model source examples/model_set_literal/model.py
 from cbpf import Box length_mm = 250 width_mm = 27 model = Box(length_mm, width_mm, 4) model.set(length_mm=50, width_mm=30) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 250 mm width_mm 27 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 27 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;length_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, &#34;width_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 27 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6000 Min: [-25,-15,-2]
-Max: [25,15,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 15, 2 ], &#34;minimum&#34;: [ -25, -15, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 } ], &#34;execution_id&#34;: &#34;ae158a81-09c6-4755-8c72-e744e695b63b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
-	<meta itemprop="wordCount" content="787">
+Max: [25,15,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 15, 2 ], &#34;minimum&#34;: [ -25, -15, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 } ], &#34;execution_id&#34;: &#34;cfb79456-459c-465a-9a88-5c6e512577d2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.">
+	<meta itemprop="wordCount" content="794">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Post-construction length">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -682,8 +684,9 @@ Model source examples/model_set_literal/model.py
 from cbpf import Box length_mm = 250 width_mm = 27 model = Box(length_mm, width_mm, 4) model.set(length_mm=50, width_mm=30) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit length_mm 250 mm width_mm 27 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: 4, &#34;length&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 27 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameter_edits&#34;: [ { &#34;changes&#34;: { &#34;length_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 50 }, &#34;width_mm&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 30 } } } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 250 }, &#34;name&#34;: &#34;length_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 27 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 6000 Min: [-25,-15,-2]
-Max: [25,15,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 15, 2 ], &#34;minimum&#34;: [ -25, -15, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 } ], &#34;execution_id&#34;: &#34;ae158a81-09c6-4755-8c72-e744e695b63b&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
+Max: [25,15,2] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 25, 15, 2 ], &#34;minimum&#34;: [ -25, -15, -2 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 6000 } ], &#34;execution_id&#34;: &#34;cfb79456-459c-465a-9a88-5c6e512577d2&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -963,6 +966,16 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/toobject/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ToObject</span>
     </a>
   </div>
               
@@ -1719,7 +1732,7 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/examples/model_set_literal/model.py"><code>examples/model_set_literal/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/examples/model_set_literal/model.py"><code>examples/model_set_literal/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">length_mm</span> <span class="o">=</span> <span class="mi">250</span>
@@ -1864,19 +1877,19 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
       "volume_mm3": 6000
     }
   ],
-  "execution_id": "ae158a81-09c6-4755-8c72-e744e695b63b",
+  "execution_id": "cfb79456-459c-465a-9a88-5c6e512577d2",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/model_set_literal/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/model_set_literal/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/model_set_literal/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/model_set_literal/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/model_set_literal/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/model_set_literal/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/model_set_literal/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/model_set_literal/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/model_set_literal/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/model_set_literal/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/model_set_literal/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/model_set_literal/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0174 · passed</p>
-  <p>Source revision: <code>5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d</code></p>
-  
+  <p>step0185 · passed (adopted)</p>
+  <p>Source revision: <code>44d1f9093d6591bb5ed4a2baac517a849f0960ec</code></p>
+  <p>Original execution: <code>cc7d3ca008cf6c4203a5467bb1c2a01cc0958764</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 
@@ -1925,6 +1938,8 @@ This method returns the same completed model. It does not rerun the Python sourc
             <ul><li>One native Box construction precedes one parameter change batch.</li><li>Independent measured closed-body bounds and volume agree at 50 and 80 mm.</li><li>Native parameter identities and symbolic driver relation survive saved reopen.</li><li>An atomic mixed-unit dependency batch preserves canonical values and display units, and a later driver edit updates both measured dimensions.</li></ul>
             <h3>Linked specifications and requirements</h3>
             
+            
+              
             
               
             
@@ -2144,26 +2159,24 @@ This method returns the same completed model. It does not rerun the Python sourc
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
+            
               
-                
+            
               
-                
+            
+              
+            
+              
+            
+              
+            
+              
+            
+            
+            
               
                 
               
@@ -2184,8 +2197,6 @@ This method returns the same completed model. It does not rerun the Python sourc
                 
               
                 
-              
-            
               
                 
               
@@ -2209,7 +2220,29 @@ This method returns the same completed model. It does not rerun the Python sourc
               
                 
               
+                
+              
+                
+              
+                
+              
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
               
                 
               
@@ -2297,46 +2330,6 @@ This method returns the same completed model. It does not rerun the Python sourc
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -2365,7 +2358,11 @@ This method returns the same completed model. It does not rerun the Python sourc
               
                 
               
-            
+                
+              
+                
+              
+                
               
                 
               
@@ -2405,103 +2402,7 @@ This method returns the same completed model. It does not rerun the Python sourc
               
                 
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
-            
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
               
                 
               
@@ -2557,6 +2458,20 @@ This method returns the same completed model. It does not rerun the Python sourc
               
                 
               
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+            
+              
+                
+              
                 
               
                 
@@ -2564,6 +2479,142 @@ This method returns the same completed model. It does not rerun the Python sourc
                 
               
             
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -2643,10 +2694,10 @@ This method returns the same completed model. It does not rerun the Python sourc
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-PARAM-SET-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/integration/backend/solidcraft/test_adapter_parameter_edits.py#L15">Test source</a></p>
-                <code>tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[literal]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-PARAM-SET-SC-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/tests/integration/backend/solidcraft/test_adapter_parameter_edits.py#L15">Test source</a></p>
+                <code>tests/integration/backend/solidcraft/test_adapter_parameter_edits.py::test_adapter_parameter_edit_save_reopen[literal]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/model_set_literal/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/model_set_literal/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/model_set_literal/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/model_set_literal/session.json">Wire trace</a>
 
 
               
@@ -2659,6 +2710,8 @@ This method returns the same completed model. It does not rerun the Python sourc
   
   
     <h2>Linked specifications</h2>
+    
+      
     
       
     
@@ -2881,6 +2934,22 @@ This method returns the same completed model. It does not rerun the Python sourc
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -2946,6 +3015,8 @@ This method returns the same completed model. It does not rerun the Python sourc
         
       
     
+      
+        
       
         
       
@@ -3041,46 +3112,6 @@ This method returns the same completed model. It does not rerun the Python sourc
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -3109,7 +3140,11 @@ This method returns the same completed model. It does not rerun the Python sourc
       
         
       
-    
+        
+      
+        
+      
+        
       
         
       
@@ -3149,103 +3184,7 @@ This method returns the same completed model. It does not rerun the Python sourc
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
-      
-        
-      
-    
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
       
         
       
@@ -3301,6 +3240,20 @@ This method returns the same completed model. It does not rerun the Python sourc
       
         
       
+    
+      
+        
+      
+    
+      
+        
+      
+        
+      
+    
+      
+        
+      
         
       
         
@@ -3308,6 +3261,142 @@ This method returns the same completed model. It does not rerun the Python sourc
         
       
     
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
       
         
       
@@ -3499,7 +3588,7 @@ This method returns the same completed model. It does not rerun the Python sourc
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0dc9274b0512d9503df9ffe629d57ab5a5157226c5fa171e372ca88b3a1f4c2e.js" integrity="sha256-DcknSwUS2VA9&#43;f/mKdV6taUVcibF&#43;hceNyyoizofTC4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f9b2ad6baa1235c75bc6ec4d79cf5875958a0e7405bae010bf1aa1857b4b58e6.js" integrity="sha256-&#43;bKta6oSNcdbxuxNec9YdZWKDnQFuuAQvxqhhXtLWOY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

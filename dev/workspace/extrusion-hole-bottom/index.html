@@ -10,14 +10,15 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Countersink on negative extrusion bottom – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/extrusion_hole_bottom/model.py
 from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Profile&#34;, plane=Plane.XY) as sketch: Rectangle2D(60, 40) plate = sketch.extrude(-5, name=&#34;Plate&#34;) model = plate &#43; CountersinkHole( d=5.5, countersink_d=10.5, countersink_angle=90, through_all=True ).on(plate.bottom, x=10, y=-5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;da4b809d-a9c4-4574-b399-b89790a9b582&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;a7bced55-1bb4-4045-bb4b-6aa6b8e1a243&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference on Position a hole on a planar face.
 hole.on(target, *, x=0, y=0)
 Position a hole on a planar face of the body, using a Face or a supported reference such as plate.top. Use x and y to specify offsets in the coordinate system of that face. The default drilling direction is into the face; an explicit direction can be supplied to the hole constructor. **Parameter changes.** The hole position follows changes to the supporting face and its position parameters. **Face selection.** On a combined body, a local top reference selects the unique highest outward-facing planar surface in the body&#39;s local top direction. A Face selector requires a unique face matching its normal. Missing faces, equal-height highest faces and references to a different body version are rejected. **Extruded plates.** For independent sketches in Plane.XY, both the top and bottom faces of positive and negative extrusions can be used. The selected face determines the drilling direction. On the bottom face, the local Y direction is reversed relative to the XY plane. For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore uses x=10 and y=-5 on its bottom face. Other extrusion planes and general rotated local references have not yet been verified. **Repeated holes.** Keep the placed hole in a variable if it will be used as the source of a feature pattern. Apply the hole using &#43; to the same body from which the face was selected. Parameters target · Face | Reference Planar face or supported reference of the body being drilled. x · Scalar X offset in the face coordinate system in mm. y · Scalar Y offset in the face coordinate system in mm. Full API Reference
@@ -318,6 +319,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Simple box
+            
+          
+            
+          
             
           
             
@@ -749,6 +754,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Plate sketch with radius and diameter circles
             
           
@@ -1054,6 +1063,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Reusable angled sketch support
+            
+          
+            
+          
             
           
             
@@ -1503,7 +1516,11 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Open tray
+            
+          
             
           
             
@@ -1903,6 +1920,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Chain three boxes
             
           
@@ -2211,6 +2232,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+              Linear pattern with fixed extent
+            
+          
+            
               Legacy named cut pattern
             
           
@@ -2244,6 +2269,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Create an associative circular sketch pattern.
+            
+          
+            
+              Linear holes over a fixed extent
             
           
             
@@ -2646,6 +2675,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+          
         
       
         
@@ -2878,6 +2911,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -3355,6 +3392,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Plate sketch
             
           
@@ -3616,6 +3657,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               on top
+            
+          
+            
+          
             
           
             
@@ -4092,9 +4137,15 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+          
         
       
         
+          
+            
           
             
           
@@ -4446,9 +4497,15 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
         
       
         
+          
+            
+          
+            
           
             
           
@@ -5398,7 +5455,7 @@ model = plate &#43; CountersinkHole(
       &#34;volume_mm3&#34;: 11810.849942315115
     }
   ],
-  &#34;execution_id&#34;: &#34;da4b809d-a9c4-4574-b399-b89790a9b582&#34;,
+  &#34;execution_id&#34;: &#34;a7bced55-1bb4-4045-bb4b-6aa6b8e1a243&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5408,9 +5465,9 @@ model = plate &#43; CountersinkHole(
     Execution evidenceGeometry verificationIRNative modelNative session trace
   
   Qualification context
-  step0174 · passed
-  Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
-  
+  step0185 · passed (adopted)
+  Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+  Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
   
 
 
@@ -5498,31 +5555,33 @@ the same body from which the face was selected.
 
 	<meta itemprop="name" content="Countersink on negative extrusion bottom">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/extrusion_hole_bottom/model.py
 from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Profile&#34;, plane=Plane.XY) as sketch: Rectangle2D(60, 40) plate = sketch.extrude(-5, name=&#34;Plate&#34;) model = plate &#43; CountersinkHole( d=5.5, countersink_d=10.5, countersink_angle=90, through_all=True ).on(plate.bottom, x=10, y=-5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;da4b809d-a9c4-4574-b399-b89790a9b582&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;a7bced55-1bb4-4045-bb4b-6aa6b8e1a243&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference on Position a hole on a planar face.
 hole.on(target, *, x=0, y=0)
 Position a hole on a planar face of the body, using a Face or a supported reference such as plate.top. Use x and y to specify offsets in the coordinate system of that face. The default drilling direction is into the face; an explicit direction can be supplied to the hole constructor. **Parameter changes.** The hole position follows changes to the supporting face and its position parameters. **Face selection.** On a combined body, a local top reference selects the unique highest outward-facing planar surface in the body&#39;s local top direction. A Face selector requires a unique face matching its normal. Missing faces, equal-height highest faces and references to a different body version are rejected. **Extruded plates.** For independent sketches in Plane.XY, both the top and bottom faces of positive and negative extrusions can be used. The selected face determines the drilling direction. On the bottom face, the local Y direction is reversed relative to the XY plane. For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore uses x=10 and y=-5 on its bottom face. Other extrusion planes and general rotated local references have not yet been verified. **Repeated holes.** Keep the placed hole in a variable if it will be used as the source of a feature pattern. Apply the hole using &#43; to the same body from which the face was selected. Parameters target · Face | Reference Planar face or supported reference of the body being drilled. x · Scalar X offset in the face coordinate system in mm. y · Scalar Y offset in the face coordinate system in mm. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1178">
+	<meta itemprop="wordCount" content="1196">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Countersink on negative extrusion bottom">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/extrusion_hole_bottom/model.py
 from cbpf import CountersinkHole, Plane, Rectangle2D, Sketch with Sketch(&#34;Profile&#34;, plane=Plane.XY) as sketch: Rectangle2D(60, 40) plate = sketch.extrude(-5, name=&#34;Plate&#34;) model = plate &#43; CountersinkHole( d=5.5, countersink_d=10.5, countersink_angle=90, through_all=True ).on(plate.bottom, x=10, y=-5) Model parameters Declared parameters from the expected model IR; not measured backend values.
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;depth&#34;: &#34;through_all&#34;, &#34;diameter&#34;: 5.5, &#34;direction&#34;: null, &#34;entry&#34;: [ 10, -5, 0 ], &#34;face&#34;: &#34;bottom&#34;, &#34;face_frame&#34;: &#34;local&#34;, &#34;options&#34;: { &#34;angle&#34;: 90, &#34;diameter&#34;: 10.5, &#34;type&#34;: &#34;countersink&#34; }, &#34;source&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: -5, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;length&#34;: 60, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;rectangle2d&#34;, &#34;width&#34;: 40 } ], &#34;name&#34;: &#34;Profile&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;hole&#34; }, &#34;name&#34;: &#34;Plate&#34;, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Plate true 11810.849942315115 Min: [-30,-20,-5.0000000000000036]
-Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;da4b809d-a9c4-4574-b399-b89790a9b582&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [30,20,0] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 30, 20, 0 ], &#34;minimum&#34;: [ -30, -20, -5.0000000000000036 ], &#34;name&#34;: &#34;Plate&#34;, &#34;volume_mm3&#34;: 11810.849942315115 } ], &#34;execution_id&#34;: &#34;a7bced55-1bb4-4045-bb4b-6aa6b8e1a243&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference on Position a hole on a planar face.
 hole.on(target, *, x=0, y=0)
 Position a hole on a planar face of the body, using a Face or a supported reference such as plate.top. Use x and y to specify offsets in the coordinate system of that face. The default drilling direction is into the face; an explicit direction can be supplied to the hole constructor. **Parameter changes.** The hole position follows changes to the supporting face and its position parameters. **Face selection.** On a combined body, a local top reference selects the unique highest outward-facing planar surface in the body&#39;s local top direction. A Face selector requires a unique face matching its normal. Missing faces, equal-height highest faces and references to a different body version are rejected. **Extruded plates.** For independent sketches in Plane.XY, both the top and bottom faces of positive and negative extrusions can be used. The selected face determines the drilling direction. On the bottom face, the local Y direction is reversed relative to the XY plane. For an unshifted extrusion, a hole at XY coordinates (10, 5) therefore uses x=10 and y=-5 on its bottom face. Other extrusion planes and general rotated local references have not yet been verified. **Repeated holes.** Keep the placed hole in a variable if it will be used as the source of a feature pattern. Apply the hole using &#43; to the same body from which the face was selected. Parameters target · Face | Reference Planar face or supported reference of the body being drilled. x · Scalar X offset in the face coordinate system in mm. y · Scalar Y offset in the face coordinate system in mm. Full API Reference
@@ -5807,6 +5866,16 @@ No explicit example-to-verification evidence link in this projection.">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/toobject/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ToObject</span>
     </a>
   </div>
               
@@ -6439,6 +6508,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="sphere">Sphere</option>
             
           
@@ -6817,6 +6890,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate-radius">Plate sketch with radius and diameter circles</option>
             
           
@@ -7122,6 +7199,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
             
           
             
@@ -7571,7 +7652,11 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="shell-box">Open tray</option>
+            
+          
             
           
             
@@ -7971,6 +8056,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="triple-join">Chain three boxes</option>
             
           
@@ -8279,6 +8368,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+              <option value="shape-pattern-extent">Linear pattern with fixed extent</option>
+            
+          
+            
               <option value="shape-pattern-feature">Legacy named cut pattern</option>
             
           
@@ -8312,6 +8405,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="sketch-pattern-circular">Create an associative circular sketch pattern.</option>
+            
+          
+            
+              <option value="sketch-pattern-extent">Linear holes over a fixed extent</option>
             
           
             
@@ -8714,6 +8811,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Components and assemblies">
@@ -8946,6 +9047,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -9423,6 +9528,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate">Plate sketch</option>
             
           
@@ -9684,6 +9793,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -10160,9 +10273,15 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -10472,6 +10591,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="sheet-perforate">Perforate</option>
+            
+          
             
           
             
@@ -10835,6 +10956,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -10875,7 +11000,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrusion_hole_bottom/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrusion_hole_bottom/preview.png" alt="Native preview of Countersink on negative extrusion bottom" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrusion_hole_bottom/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrusion_hole_bottom/preview.png" alt="Native preview of Countersink on negative extrusion bottom" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11337,7 +11462,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/examples/extrusion_hole_bottom/model.py"><code>examples/extrusion_hole_bottom/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/examples/extrusion_hole_bottom/model.py"><code>examples/extrusion_hole_bottom/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">CountersinkHole</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Profile&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
@@ -11466,19 +11591,19 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 11810.849942315115
     }
   ],
-  "execution_id": "da4b809d-a9c4-4574-b399-b89790a9b582",
+  "execution_id": "a7bced55-1bb4-4045-bb4b-6aa6b8e1a243",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrusion_hole_bottom/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrusion_hole_bottom/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrusion_hole_bottom/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrusion_hole_bottom/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrusion_hole_bottom/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrusion_hole_bottom/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrusion_hole_bottom/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrusion_hole_bottom/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrusion_hole_bottom/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrusion_hole_bottom/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0174 · passed</p>
-  <p>Source revision: <code>5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d</code></p>
-  
+  <p>step0185 · passed (adopted)</p>
+  <p>Source revision: <code>44d1f9093d6591bb5ed4a2baac517a849f0960ec</code></p>
+  <p>Original execution: <code>cc7d3ca008cf6c4203a5467bb1c2a01cc0958764</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -11671,7 +11796,7 @@ the same body from which the face was selected.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0dc9274b0512d9503df9ffe629d57ab5a5157226c5fa171e372ca88b3a1f4c2e.js" integrity="sha256-DcknSwUS2VA9&#43;f/mKdV6taUVcibF&#43;hceNyyoizofTC4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f9b2ad6baa1235c75bc6ec4d79cf5875958a0e7405bae010bf1aa1857b4b58e6.js" integrity="sha256-&#43;bKta6oSNcdbxuxNec9YdZWKDnQFuuAQvxqhhXtLWOY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

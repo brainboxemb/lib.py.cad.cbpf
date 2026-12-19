@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Software architecture – CBPF</title>
   <meta name="description" content="Developer documentation · Authoritative source
-Guidance revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d.
+Guidance revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec.
 This document describes the implemented CBPF product, its ownership boundaries, execution flows and known limitations. For repository structure, build and publication ownership see Repository architecture. The functional specifications define required behavior.
 1. System context CBPF is a Python CAD modeling library. A model author describes geometry, parameters, operations, components and references. CBPF constructs the model intent and delegates geometry realization to a selected CAD backend. It is not a geometric kernel. Model construction does not require an open CAD session. The client decides when to execute, measure, save, export or render a model." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/developer/guides/software/" itemprop="url" />
 
@@ -21,7 +21,7 @@ This document describes the implemented CBPF product, its ownership boundaries, 
     
       Developer documentation · Authoritative source
 
-Guidance revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d.
+Guidance revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec.
 
 
 
@@ -65,14 +65,14 @@ or render a model.
 
 	<meta itemprop="name" content="Software architecture">
 	<meta itemprop="description" content="Developer documentation · Authoritative source
-Guidance revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d.
+Guidance revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec.
 This document describes the implemented CBPF product, its ownership boundaries, execution flows and known limitations. For repository structure, build and publication ownership see Repository architecture. The functional specifications define required behavior.
 1. System context CBPF is a Python CAD modeling library. A model author describes geometry, parameters, operations, components and references. CBPF constructs the model intent and delegates geometry realization to a selected CAD backend. It is not a geometric kernel. Model construction does not require an open CAD session. The client decides when to execute, measure, save, export or render a model.">
-	<meta itemprop="wordCount" content="3063">
+	<meta itemprop="wordCount" content="8679">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Software architecture">
 	<meta name="twitter:description" content="Developer documentation · Authoritative source
-Guidance revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d.
+Guidance revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec.
 This document describes the implemented CBPF product, its ownership boundaries, execution flows and known limitations. For repository structure, build and publication ownership see Repository architecture. The functional specifications define required behavior.
 1. System context CBPF is a Python CAD modeling library. A model author describes geometry, parameters, operations, components and references. CBPF constructs the model intent and delegates geometry realization to a selected CAD backend. It is not a geometric kernel. Model construction does not require an open CAD session. The client decides when to execute, measure, save, export or render a model.">
 
@@ -360,6 +360,16 @@ This document describes the implemented CBPF product, its ownership boundaries, 
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/toobject/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ToObject</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/dev/api/geometry/vector/"
       
     >
@@ -632,6 +642,30 @@ This document describes the implemented CBPF product, its ownership boundaries, 
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#30-shape-and-operation-domain-model-s185">3.0 Shape and Operation domain model (S185)
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#operation-families-and-application-contract">Operation families and application contract
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#concrete-object-instance">Concrete object instance
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#named-source-resolution-and-execution">Named-source resolution and execution
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#primitive-relative-placement">Primitive relative placement
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#authored-associative-datum-resolution">Authored associative datum resolution
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#31-applied-source-selection">3.1 Applied-source selection
         </a>
       </li>
@@ -644,6 +678,10 @@ This document describes the implemented CBPF product, its ownership boundaries, 
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#registered-native-section-features">Registered native section features
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#51-backend-execution-flow">5.1 Backend execution flow
         </a>
       </li>
@@ -652,11 +690,39 @@ This document describes the implemented CBPF product, its ownership boundaries, 
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#authored-occurrence-pose-ownership">Authored occurrence pose ownership
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#61-ordered-parameter-edits">6.1 Ordered parameter edits
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
         <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#7-verification-and-design-changes">7. Verification and design changes
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#71-remaining-domain-ownership-review-s185">7.1 Remaining domain ownership review (S185)
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#cross-domain-ownership-comparison">Cross-domain ownership comparison
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#object-instance-example-across-domains">Object instance example across domains
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#related-sketch-seed-and-projection-ownership">Related sketch seed and projection ownership
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#driving-dimension-ownership">Driving dimension ownership
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#72-frontend-solid-creation-and-operation-ownership">7.2 Frontend solid creation and operation ownership
         </a>
       </li>
       <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
@@ -694,9 +760,9 @@ This document describes the implemented CBPF product, its ownership boundaries, 
           
           
 
-<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/architecture/software-architecture.md">Authoritative source</a></p>
+<p><a href="../../">Developer documentation</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/docs/dhf/architecture/software-architecture.md">Authoritative source</a></p>
 
-<p>Guidance revision: <code>5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d</code>.</p>
+<p>Guidance revision: <code>44d1f9093d6591bb5ed4a2baac517a849f0960ec</code>.</p>
 
 
 
@@ -718,7 +784,7 @@ This document describes the implemented CBPF product, its ownership boundaries, 
 <p>This document describes the implemented CBPF product, its ownership boundaries,
 execution flows and known limitations. For repository structure, build and
 publication ownership see <a href="../architecture/">Repository architecture</a>. The
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/specifications" target="_blank" rel="noopener">functional specifications</a> define required behavior.</p>
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec/docs/dhf/specifications" target="_blank" rel="noopener">functional specifications</a> define required behavior.</p>
 <h2 data-hextra-search-id="1-system-context">1. System context<span class="hx:absolute hx:-mt-20" id="1-system-context"></span>
     <a href="#1-system-context" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>CBPF is a Python CAD modeling library. A model author describes geometry,
 parameters, operations, components and references. CBPF constructs the
@@ -794,47 +860,47 @@ implementation: it exports the frontend module itself.</p>
 	<tbody>
 			<tr>
 					<td>Public modeling</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend" target="_blank" rel="noopener">frontend/</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/frontend" target="_blank" rel="noopener">frontend/</a></td>
 					<td>Public objects, operation authoring, exact ownership and root registration</td>
 			</tr>
 			<tr>
 					<td>Common body facade</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/bodies/shape.py" target="_blank" rel="noopener">frontend/bodies/shape.py</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/frontend/bodies/shape.py" target="_blank" rel="noopener">frontend/bodies/shape.py</a></td>
 					<td>Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class</td>
 			</tr>
 			<tr>
 					<td>Scalar authoring</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/parameters" target="_blank" rel="noopener">frontend/parameters/</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/frontend/parameters" target="_blank" rel="noopener">frontend/parameters/</a></td>
 					<td>Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits</td>
 			</tr>
 			<tr>
 					<td>Neutral model</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/ir" target="_blank" rel="noopener">ir/</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/ir" target="_blank" rel="noopener">ir/</a></td>
 					<td>Immutable geometry and operation descriptions, parameters, references and component relations</td>
 			</tr>
 			<tr>
 					<td>Shared values</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/shared" target="_blank" rel="noopener">shared/</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/shared" target="_blank" rel="noopener">shared/</a></td>
 					<td>Geometry vocabulary, frames and diagnostics</td>
 			</tr>
 			<tr>
 					<td>Model loading</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation" target="_blank" rel="noopener">compilation/</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/compilation" target="_blank" rel="noopener">compilation/</a></td>
 					<td>Execute trusted Python in scoped authoring, bind parameters and collect model roots</td>
 			</tr>
 			<tr>
 					<td>Application</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/forge.py" target="_blank" rel="noopener">forge.py</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/forge.py" target="_blank" rel="noopener">forge.py</a></td>
 					<td>Configure backend, own session lifecycle, load/execute and expose independent result operations</td>
 			</tr>
 			<tr>
 					<td>Backend contract</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/core" target="_blank" rel="noopener">backend/core/</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/backend/core" target="_blank" rel="noopener">backend/core/</a></td>
 					<td>Backend interface and results, neutral execution bookkeeping and assembly planning</td>
 			</tr>
 			<tr>
 					<td>SolidCraft adapter</td>
-					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft" target="_blank" rel="noopener">backend/solidcraft/</a></td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/backend/solidcraft" target="_blank" rel="noopener">backend/solidcraft/</a></td>
 					<td>Plan typed CAD commands, realize model intent, resolve observed topology and validate results</td>
 			</tr>
 	</tbody>
@@ -845,7 +911,7 @@ transport. Forge coordinates through the backend contract and does not
 dispatch on concrete geometry types. The adapter may read neutral IR and
 use backend core, but must not import frontend internals. Shared values
 do not know the adapter. The import and executor direction rules are
-enforced by <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/static/test_architecture.py" target="_blank" rel="noopener">static architecture tests</a>.
+enforced by <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/tests/static/test_architecture.py" target="_blank" rel="noopener">static architecture tests</a>.
 Development and documentation tooling are not required to model or
 execute a CAD design.</p>
 <p>The active package is <code>src/cbpf</code>, not the historical <code>forge/forge.py</code>.
@@ -874,7 +940,7 @@ by the active product.</p>
 <p><code>from cbpf import cadmath</code> exposes the actual frontend module; the
 root package contains no separate cadmath.py. Component constructor and
 instance parameter binding stays in
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/components/parameters.py" target="_blank" rel="noopener">components/parameters.py</a>.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/frontend/components/parameters.py" target="_blank" rel="noopener">components/parameters.py</a>.
 These responsibilities are not the same as neutral expression evaluation
 or SolidCraft parameter commands.</p>
 <div role="img" aria-label="Diagram">
@@ -894,7 +960,7 @@ or SolidCraft parameter commands.</p>
 not parallel implementations or forwarding functions. The static
 architecture inventory enforces actual file paths and allowed imports;
 the export identity test in
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/unit/frontend/test_cadmath.py" target="_blank" rel="noopener">tests/unit/frontend/test_cadmath.py</a>
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/tests/unit/frontend/test_cadmath.py" target="_blank" rel="noopener">tests/unit/frontend/test_cadmath.py</a>
 checks the facade against the owning implementation.</p>
 <h3 data-hextra-search-id="22-compilation-flow">2.2 Compilation flow<span class="hx:absolute hx:-mt-20" id="22-compilation-flow"></span>
     <a href="#22-compilation-flow" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The five compilation modules now have a single owner: <code>compilation/</code>.
@@ -905,7 +971,7 @@ from ordinary model-author functions by their top-level package identity,
 not the location of the binding module. Compilation depends only on the
 frontend, neutral IR and shared values; it never imports Forge or a backend.</p>
 <p>The file and memory loading routes share the same compiler.
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/forge.py" target="_blank" rel="noopener">Forge.load_file_model</a> reads source bytes,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/forge.py" target="_blank" rel="noopener">Forge.load_file_model</a> reads source bytes,
 then delegates to load_model. Model compilation executes trusted Python;
 it is not a security sandbox and does not start a CAD session.</p>
 <div role="img" aria-label="Diagram">
@@ -929,11 +995,11 @@ it is not a security sandbox and does not start a CAD session.</p>
     Validate --&gt;|Valid| Intent[&#34;Return neutral ModelIR&#34;]
   </pre>
 </div><p>Source owners:
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation/loader.py" target="_blank" rel="noopener">model_loader</a>,
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation/compiler.py" target="_blank" rel="noopener">model_compiler</a>,
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation/preprocessor.py" target="_blank" rel="noopener">model_preprocessor</a>,
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/compilation/root_parameter_binding.py" target="_blank" rel="noopener">root_parameter_binding</a>
-and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/ir/model.py" target="_blank" rel="noopener">ModelIR</a>.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/compilation/loader.py" target="_blank" rel="noopener">model_loader</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/compilation/compiler.py" target="_blank" rel="noopener">model_compiler</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/compilation/preprocessor.py" target="_blank" rel="noopener">model_preprocessor</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/compilation/root_parameter_binding.py" target="_blank" rel="noopener">root_parameter_binding</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/ir/model.py" target="_blank" rel="noopener">ModelIR</a>.
 The parameter and ownership tracking contexts are scoped to model authoring.
 The return value retains declared dependencies, not runtime body handles.</p>
 <h3 data-hextra-search-id="23-body-ownership">2.3 Body ownership<span class="hx:absolute hx:-mt-20" id="23-body-ownership"></span>
@@ -954,10 +1020,15 @@ exports refer directly to the same Shape object.</p>
     Body --&gt; Ownership[&#34;Authoring registration&#34;]
     Body --&gt; IR[&#34;Neutral ShapeIR&#34;]
   </pre>
-</div><p>This slice establishes ownership without splitting the method bodies.
-Further extraction must preserve atomic application registration and
-exact source identity; moving a class alone does not resolve its
-internal responsibility debt.</p>
+</div><p>The shared application commit in the Shape owner registers the result
+and any intermediate authored identities atomically. Boolean applications,
+Move, Scale, Split and joint cut use this commit; exclusive operations
+add their existing current-root and metadata preflight. Selecting a
+Split role activates both sibling roots in an enclosing atomic scope.
+A failed authoring commit restores root/owner registration and feature
+capture. This is a Python authoring guarantee, not a CAD transaction.
+Further extraction must preserve these boundaries and exact source
+identity; moving a class alone does not resolve responsibility debt.</p>
 <h2 data-hextra-search-id="3-model-intent-identity-and-history">3. Model intent, identity and history<span class="hx:absolute hx:-mt-20" id="3-model-intent-identity-and-history"></span>
     <a href="#3-model-intent-identity-and-history" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A Shape is an authored value, not a SolidCraft body handle. An operation
 returns a new Shape and retains its exact preceding ShapeIR and any
@@ -966,24 +1037,498 @@ the surviving roots. The existing operand contract prepares applications
 before committing authoring state; unrelated or invalid operands must
 not partly update the roots. A Hole or plastic operation can represent
 placement intent without becoming an independent solid.</p>
-<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+<h3 data-hextra-search-id="30-shape-and-operation-domain-model-s185">3.0 Shape and Operation domain model (S185)<span class="hx:absolute hx:-mt-20" id="30-shape-and-operation-domain-model-s185"></span>
+    <a href="#30-shape-and-operation-domain-model-s185" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The following detailed design describes accepted Change 0454 at DEV
+65c25d96, permanent qualification 50474387794 and immutable snapshot
+3177c3db. The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/docs/dhf/history/reviews/step0185-semantic-revolved-edges.md" target="_blank" rel="noopener">completion review</a>
+records the reviewed scope and retained limitations. The prior <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/docs/notes/planning/s185-object-model-review.md" target="_blank" rel="noopener">S185 object-model review</a>
+records the defect and earlier architecture evidence. The actual
+source owners are <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/ir/operations/history.py" target="_blank" rel="noopener">history.py</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/ir/operations/origin.py" target="_blank" rel="noopener">origin.py</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/ir/shape.py" target="_blank" rel="noopener">ShapeIR</a>, and
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/frontend/bodies/shape.py" target="_blank" rel="noopener">frontend Shape</a>.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+direction TB
+class Shape {
+    _intent : ShapeIR
+    fillet()
+    chamfer()
+    circular_pattern()
+}
+class ShapeIR {
+    geometry
+    position
+    producer : OperationIR
+    operations : ShapeOperationCollection
+}
+class AuthoredOperationIR {
+    &lt;&lt;abstract&gt;&gt;
+    operands() OperandCollection
+}
+class OperationIR {
+    to_dict()
+    lineage()
+    operands() OperandCollection
+    auxiliary_operands()
+    material_dependencies()
+    has_associative_datum()
+    associative_datum(owner,normal)
+    scale_pivot_relative(anchor,pivot)
+    material_restriction()
+    allows_feature_name()
+    operation_name_receiver()
+    allows_feature_pattern()
+    allows_join_operand_reference()
+    provides_named_feature_faces()
+}
+class PrimitiveGeometryIR {
+    half_extents()
+    local_cardinal_half_extents()
+    orientation_frame()
+    reoriented(frame)
+    anchor_offset(anchor)
+}
+class AuthoredOriginIR {
+    origin_coordinates()
+}
+class SourceOperationIR {
+    source : ShapeIR
+    lineage()
+}
+class ExtrudeIR
+class RevolveIR
+class LoftIR
+class SheetBaseIR
+class BooleanIR
+class EdgeModifierIR
+class HoleIR
+class BodyPatternIR
+class JointCutIR
+class SplitIR
+class SplitSideIR
+class OperationCollection {
+    &lt;&lt;abstract&gt;&gt;
+    ordered()
+    index_of(operation)
+    __iter__()
+    __len__()
+    __getitem__()
+}
+class ShapeOperationCollection {
+    result : ShapeIR
+    snapshots()
+    ordered()
+    offsets(targets)
+    resolve_refs(refs)
+    source_path()
+    restricted_origin()
+    named_operations()
+    join_operands()
+}
+class OperandCollection {
+    items : tuple
+    by_role()
+}
+class OperandReference {
+    role : str
+    value : object
+}
+class Lineage {
+    receiver
+    tools
+    relation
+    continuity
+    use : MaterialUse
+    source_continuity
+}
+class RestrictedMaterial {
+    &lt;&lt;enumeration&gt;&gt;
+    SCALED
+    RETAINED_SPLIT
+    COMPLETE_SPLIT
+    JOINT
+    accepts(use)
+}
 
-<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">root ShapeIR -----&gt; cut result -----&gt; fillet result
-</span></span><span class="line"><span class="cl">                       ^                    ^
-</span></span><span class="line"><span class="cl">                       |                    |
-</span></span><span class="line"><span class="cl">                    cutter             edge intent</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
-  <button
-    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
-    title="Copy code"
-    aria-label="Copy code"
-    data-copied-label="Copied!"
-  >
-    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
-<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
-  </button>
-</div>
-</div>
-<p>This diagram is authored dependency, not a list of realized SolidCraft
+Shape --&gt; &#34;1&#34; ShapeIR : immutable intent
+ShapeIR --&gt; &#34;1&#34; OperationIR : resolved producer
+ShapeIR --&gt; &#34;0..1&#34; SplitSideIR : selected output role
+ShapeIR ..&gt; ShapeOperationCollection : derived view
+OperationCollection &lt;|-- ShapeOperationCollection
+ShapeOperationCollection --&gt; &#34;1&#34; ShapeIR : result
+OperationCollection ..&gt; AuthoredOperationIR : exact original instances
+AuthoredOperationIR &lt;|-- OperationIR
+AuthoredOperationIR ..&gt; OperandCollection : derived view
+OperandCollection *-- &#34;0..*&#34; OperandReference
+OperationIR ..&gt; Lineage : returns when applied
+OperationIR ..&gt; RestrictedMaterial : declares restriction
+Lineage --&gt; &#34;1&#34; ShapeIR : receiver
+Lineage --&gt; &#34;0..*&#34; ShapeIR : tools
+OperationIR &lt;|-- PrimitiveGeometryIR
+OperationIR &lt;|-- AuthoredOriginIR
+OperationIR &lt;|-- ExtrudeIR
+OperationIR &lt;|-- RevolveIR
+OperationIR &lt;|-- LoftIR
+OperationIR &lt;|-- SheetBaseIR
+OperationIR &lt;|-- JointCutIR
+OperationIR &lt;|-- SplitIR
+AuthoredOriginIR &lt;|-- SourceOperationIR
+AuthoredOriginIR &lt;|-- BooleanIR
+SourceOperationIR &lt;|-- EdgeModifierIR
+SourceOperationIR &lt;|-- HoleIR
+SourceOperationIR &lt;|-- BodyPatternIR
+SourceOperationIR --&gt; &#34;1&#34; ShapeIR : source
+SplitSideIR --&gt; &#34;1&#34; ShapeIR : exact split producer
+  </pre>
+</div><p>The class diagram is deliberately not a family of public wrappers.
+An ordinary primitive and a composite solid both use ShapeIR. A
+composite result is distinguished by its operation and operands, not
+a parallel CompositeShape implementation. SplitSideIR describes a
+selected output role, not another producing operation. Its producer
+property refers to the same SplitIR as its sibling role. Whole-body
+patterns and joint cuts are material sets, not implicit Boolean joins.
+Component and occurrence ownership remains distinct.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Class / relationship</th>
+					<th>Invariant</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ShapeIR.geometry</td>
+					<td>OperationIR or an explicit SplitSideIR output role. Construction, inspection, default center placement and ordered relative Move no longer enumerate concrete solid operations. Analytic primitive and attachment datum behavior remains specialized.</td>
+			</tr>
+			<tr>
+					<td>ShapeIR.producer</td>
+					<td>Original operation object; resolves a selected partition role to its actual producer. No new operation is allocated on lookup.</td>
+			</tr>
+			<tr>
+					<td>OperationIR</td>
+					<td>Abstract inspection contract for actual solid producers. Creation defaults to no receiver; applied operations expose existing Lineage. Concrete fields and validation remain in their owners. Both producers and output roles expose lineage directly.</td>
+			</tr>
+			<tr>
+					<td>OperandCollection</td>
+					<td>Ordered, immutable tuple of references to original typed objects. Material receiver, tools, support, profile sections, guides, axes, selection and earlier operation roles are distinct. Not a second dependency graph.</td>
+			</tr>
+			<tr>
+					<td>OperationCollection</td>
+					<td>Read-only view over an exact ShapeIR. One cycle-safe _walk owns traversal. ordered() returns actual operation objects oldest first; snapshots() returns exact ShapeIR objects newest first.</td>
+			</tr>
+			<tr>
+					<td>Receiver history view</td>
+					<td><code>receiver_history</code> delegates to snapshots(include_creation=False) for existing material-application queries; it contains no separate history traversal or selector.</td>
+			</tr>
+			<tr>
+					<td>Primitive placement</td>
+					<td>ShapeIR and the SolidCraft translator use PrimitivePlacementIR for common geometry, copy dependency collection and numeric placement. Attachment retains its exact observed-support route.</td>
+			</tr>
+			<tr>
+					<td>Adapter source history</td>
+					<td>Shell-relative face resolution, moved cylinder tool selection and stable Scale/Split source validation consume the same original snapshots. The SolidCraft adapter retains its separate eligibility and observed topology rules; Scale and Split share unannotated source validation.</td>
+			</tr>
+			<tr>
+					<td>Operation names</td>
+					<td>The producer supplies the exact eligible receiver, or none. ShapeIR validates spelling and receiver-history uniqueness; feature-name policy stays separate. Only the existing edge modifier family supplies a receiver for operation names.</td>
+			</tr>
+			<tr>
+					<td>Restricted material ownership</td>
+					<td>One identity closure and exclusivity validator in component material ownership; Split restrictions share the same membership set. Exact selected roles remain separately accounted for.</td>
+			</tr>
+			<tr>
+					<td>Observed body effects</td>
+					<td>BodyResponse validates changed-only effects in the returned CAD inventory. Command-specific eligibility and exact BodyExecution result keys remain independent.</td>
+			</tr>
+			<tr>
+					<td>Planned material continuation</td>
+					<td>ShapeTranslator keeps one exact-key restriction map and applies RestrictedMaterial.accepts. Stable scalar source and owner scope are shared; selected roles and command-specific constraints remain explicit.</td>
+			</tr>
+			<tr>
+					<td>Command result and primitive lowering</td>
+					<td>Command declares result role and material demand; PlannedCommand retains fixed participation and independent text metadata. PrimitiveCommand owns creation/Boolean serialization, and BodyCommand shares optional receiver binding. Geometry fields remain on concrete commands; observed effect validation is independent.</td>
+			</tr>
+			<tr>
+					<td>Source-result lifetime</td>
+					<td>CopyBodyCommand and MirrorCommand declare preservation of the original logical target result. The same declaration determines planned availability and observed independent creation/consumption; ordinary receiver operations advance the logical key. Exact name, ownership and dependent removal checks remain separate.</td>
+			</tr>
+			<tr>
+					<td>Planned receiver history</td>
+					<td>One ordered scalar target traversal supplies exact authored source paths and applied feature spans. Tools, fixed participants and role-valued targets are not flattened into that path. Cyclic histories cannot be accepted as complete spans.</td>
+			</tr>
+			<tr>
+					<td>Datum and positioning admission</td>
+					<td>ShapeIR uses the declared material restriction for datum availability and the shared operation collection for the primitive source of a Move. Ordinary and retained Move share lowering; the latter still requires owner-local positioning.</td>
+			</tr>
+			<tr>
+					<td>Observed sketch relationships</td>
+					<td>The SolidCraft relationship binder validates original and projected curve inventories once for anchors, dimensions and geometric constraints. The executor retains authored command order and independent solved identity/value checks.</td>
+			</tr>
+			<tr>
+					<td>Restricted result metadata</td>
+					<td>ShapeIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver&rsquo;s name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata.</td>
+			</tr>
+			<tr>
+					<td>Reference admission</td>
+					<td>Face and Reference use one ShapeIR check against the existing restricted material history. Analytic datum calculations and observed face binding retain their separate responsibilities.</td>
+			</tr>
+			<tr>
+					<td>Relative Move</td>
+					<td>Retained and ordinary composite results use the same ordered BodyMoveIR construction. Both Move authoring paths consult the same material restriction guard. Selected-side activation and exact owner accounting remain separate from construction.</td>
+			</tr>
+			<tr>
+					<td>Applied Pattern and Mirror sources</td>
+					<td>Both use the same exact receiver offsets and <code>ShapeOperationCollection.resolve_refs()</code>. Encoding and decoding walk the original receiver only once per selection. One or more original operations are stored as <code>operation_refs</code>; a named Feature handle resolves the same original operation as its applied operand. Backend eligibility is separate from identity.</td>
+			</tr>
+			<tr>
+					<td>Source continuity</td>
+					<td>RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival.</td>
+			</tr>
+			<tr>
+					<td>Application</td>
+					<td>Existing Operand/Application prepares exact ordered receiver snapshots. Validation uses lineage receiver identity and SAME continuity, then commits through existing atomic registration.</td>
+			</tr>
+	</tbody>
+</table>
+<h3 data-hextra-search-id="operation-families-and-application-contract">Operation families and application contract<span class="hx:absolute hx:-mt-20" id="operation-families-and-application-contract"></span>
+    <a href="#operation-families-and-application-contract" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The overview above shows the shared structure. The following two class
+diagrams enumerate the currently implemented solid producers. They
+are separated to keep the diagrams readable; both use the same
+OperationIR base. PrimitiveGeometryIR is the sole analytic primitive contract. ShapeIR consumes it rather
+than enumerating concrete types. The primitives own their attachment
+orientation behavior; SolidCraft retains explicit translator
+registration and rejects unregistered geometry.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+direction LR
+OperationIR &lt;|-- PrimitiveGeometryIR
+PrimitiveGeometryIR &lt;|-- CentrallySymmetricPrimitiveIR
+CentrallySymmetricPrimitiveIR &lt;|-- BoxIR
+CentrallySymmetricPrimitiveIR &lt;|-- CylinderIR
+PrimitiveGeometryIR &lt;|-- ConeIR
+CentrallySymmetricPrimitiveIR &lt;|-- SphereIR
+CentrallySymmetricPrimitiveIR &lt;|-- TorusIR
+OperationIR &lt;|-- ExtrudeIR
+OperationIR &lt;|-- RevolveIR
+OperationIR &lt;|-- LoftIR
+OperationIR &lt;|-- SheetBaseIR
+OperationIR &lt;|-- SheetContourFlangeIR
+OperationIR &lt;|-- JointCutIR
+OperationIR &lt;|-- SplitIR
+OperationIR &lt;|-- AuthoredOriginIR
+AuthoredOriginIR &lt;|-- PrimitivePlacementIR
+PrimitivePlacementIR &lt;|-- AttachmentIR
+PrimitivePlacementIR &lt;|-- AlignmentIR
+ExtrudeIR --&gt; &#34;1&#34; SketchIR : sketch or profile
+RevolveIR --&gt; &#34;1&#34; SketchIR : section
+LoftIR --&gt; &#34;2&#34; SketchIR : ordered sections
+SheetBaseIR --&gt; &#34;1&#34; SheetRuleIR : rule
+SheetBaseIR --&gt; &#34;1&#34; SketchIR : blank
+SheetContourFlangeIR --&gt; &#34;1&#34; SketchIR : guide
+SheetContourFlangeIR --&gt; &#34;1&#34; SheetRuleIR : rule
+JointCutIR --&gt; &#34;2..*&#34; ShapeIR : targets
+JointCutIR --&gt; &#34;1&#34; ShapeIR : tool
+SplitIR --&gt; &#34;1&#34; ShapeIR : stock
+  </pre>
+</div><p>ExtrudeIR accepts either one SketchIR or one planar ProfileIR; the
+diagram shows its sketch alternative. Loft currently accepts exactly
+two ordered sections; their identity and order remain explicit.
+The typed operands are existing objects, not generic parameter
+dictionaries. Scalar dimensions, options and their unit metadata
+remain fields of the actual operation.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+direction LR
+OperationIR &lt;|-- AuthoredOriginIR
+AuthoredOriginIR &lt;|-- BooleanIR
+AuthoredOriginIR &lt;|-- ScaleIR
+AuthoredOriginIR &lt;|-- SourceOperationIR
+SourceOperationIR &lt;|-- RigidDatumOperationIR
+RigidDatumOperationIR &lt;|-- BodyMoveIR
+RigidDatumOperationIR &lt;|-- BodyRotateIR
+RigidDatumOperationIR &lt;|-- BodyRenameIR
+SourceOperationIR &lt;|-- BodyCopyIR
+SourceOperationIR &lt;|-- BodyMirrorIR
+SourceOperationIR &lt;|-- FeatureMirrorIR
+SourceOperationIR &lt;|-- BodyPatternIR
+SourceOperationIR &lt;|-- EdgeModifierIR
+SourceOperationIR &lt;|-- ShellIR
+SourceOperationIR &lt;|-- DraftIR
+SourceOperationIR &lt;|-- HoleIR
+SourceOperationIR &lt;|-- PlasticIR
+SourceOperationIR &lt;|-- SheetFoldIR
+SourceOperationIR &lt;|-- SheetEdgeFlangeIR
+SourceOperationIR &lt;|-- SheetHemIR
+SourceOperationIR &lt;|-- SheetPathFlangeIR
+SourceOperationIR &lt;|-- SheetPerforateIR
+BooleanIR --&gt; &#34;1&#34; ShapeIR : left receiver
+BooleanIR --&gt; &#34;1&#34; ShapeIR : right tool
+SourceOperationIR --&gt; &#34;1&#34; ShapeIR : source
+ScaleIR --&gt; &#34;1&#34; ShapeIR : source
+  </pre>
+</div><p>The existing frontend Operand protocol and Application are the
+transaction boundary, not a second operation hierarchy.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+class Operand {
+    &lt;&lt;interface&gt;&gt;
+    _accepts_relation(relation)
+    _apply_to(receiver, relation) Application
+    _source_key()
+}
+class Application {
+    steps : tuple
+    consumed : tuple
+}
+class Shape
+class PlacedHole
+class PlacedPlasticFeature
+class ShapeIR
+class OperationIR
+Operand &lt;|.. Shape
+Operand &lt;|.. PlacedHole
+Operand &lt;|.. PlacedPlasticFeature
+Operand ..&gt; Application : prepares
+Application --&gt; &#34;1..*&#34; ShapeIR : exact prepared steps
+ShapeIR --&gt; &#34;1&#34; OperationIR : resolved producer
+  </pre>
+</div><p>Application&rsquo;s consumed objects are original authoring roots, typed
+as objects because not every consumed root has the same frontend
+class. The existing authoring owner validates them before registration.
+Each prepared step must retain the exact preceding receiver and SAME
+continuity. A failed preparation must not partly consume roots or
+capture a named feature. The owner-local Shape/Component boundary
+and material-result roles remain separate from this protocol.</p>
+<h3 data-hextra-search-id="concrete-object-instance">Concrete object instance<span class="hx:absolute hx:-mt-20" id="concrete-object-instance"></span>
+    <a href="#concrete-object-instance" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart TB
+    R3[&#34;final : ShapeIR&#34;] --&gt; C[&#34;chamfer : EdgeModifierIR&#34;]
+    C --&gt;|receiver| R2[&#34;repeated : ShapeIR&#34;]
+    R2 --&gt; P[&#34;repeat : BodyPatternIR&#34;]
+    P --&gt;|receiver| R1[&#34;drilled : ShapeIR&#34;]
+    P -. selected operation .-&gt; H[&#34;drill : HoleIR&#34;]
+    R1 --&gt; H
+    H --&gt;|receiver| R0[&#34;blank : ShapeIR&#34;]
+    R0 --&gt; E[&#34;extrude or revolve : OperationIR&#34;]
+    E --&gt;|profile| S[&#34;section : SketchIR&#34;]
+    R3 -. derived .-&gt; O[&#34;operations : OperationCollection&#34;]
+    O -. original instances .-&gt; E
+    O -. original instances .-&gt; H
+    O -. original instances .-&gt; P
+    O -. original instances .-&gt; C
+  </pre>
+</div><p>The collection never modifies an earlier snapshot. An independently
+created cutting tool belongs to the material dependency graph, not the
+receiver&rsquo;s private applied history. An independent copy starts a new
+receiver history; its original definition can still be found when
+definition discovery is explicitly requested. Material results and
+observed CAD identities are kept separate from these authored objects.</p>
+<h3 data-hextra-search-id="named-source-resolution-and-execution">Named-source resolution and execution<span class="hx:absolute hx:-mt-20" id="named-source-resolution-and-execution"></span>
+    <a href="#named-source-resolution-and-execution" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    sequenceDiagram
+    participant F as Shape / frontend
+    participant C as OperationCollection
+    participant O as OperationIR
+    participant P as PlanContext
+    participant T as TopologyExecutor
+    F-&gt;&gt;C: source_path(profile, definition discovery)
+    C-&gt;&gt;O: lineage and operands by role
+    O--&gt;&gt;C: exact original source
+    C--&gt;&gt;F: authored contour owner
+    Note over F: validate exact reference and normalize selector
+    P-&gt;&gt;C: source_path(profile, evaluated receiver scope)
+    C--&gt;&gt;P: exact authored origin and receiver path
+    P-&gt;&gt;P: authored_source_path via planned target identity
+    P-&gt;&gt;T: demanded source boundary and actual command index
+    T-&gt;&gt;T: observe exact geometry and adjacency
+    T-&gt;&gt;T: rebind surviving exact edge on current result
+  </pre>
+</div><p>The candidate removes independent frontend and named-edge material
+origin traversals. The planner records the exact authored result in
+PlannedCommand (inspection-only metadata, not a serialized command or
+another global cache). It maps the already resolved source to the
+actual target ancestry instead of recognizing concrete Extrude or
+Revolve command families. Only qualified rigid transforms are applied
+to the observed source geometry. The adapter still owns geometric
+mapping, selection eligibility and command realization. A named pick
+contains one exact contour element. The concrete pick maps that
+element into an expected physical edge; it does not store a mixture
+of optional extrusion and revolution parameters.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+class ContourBoundary {
+    vertex(name, curve, previous)
+    profile(name, sides)
+    supports_profile_faces
+}
+class LinearBoundary {
+    lower : float
+    upper : float
+}
+class CircularBoundary {
+    axis_origin : XYZ
+    axis_direction : XYZ
+}
+class NamedPick {
+    name : str
+    kind : str
+    curve : str
+    previous : str
+    observe(frame, curve, local)
+}
+class LinearVertexPick {
+    lower : float
+    upper : float
+}
+class CircularVertexPick {
+    axis_origin : XYZ
+    axis_direction : XYZ
+}
+class ProfilePick {
+    extent : float
+}
+class ObservedPick {
+    start : XYZ
+    end : XYZ
+    center
+    radius
+    edge_name
+    adjacency
+}
+ContourBoundary &lt;|-- LinearBoundary
+ContourBoundary &lt;|-- CircularBoundary
+NamedPick &lt;|-- LinearVertexPick
+NamedPick &lt;|-- CircularVertexPick
+NamedPick &lt;|-- ProfilePick
+LinearBoundary ..&gt; LinearVertexPick : creates
+LinearBoundary ..&gt; ProfilePick : creates
+CircularBoundary ..&gt; CircularVertexPick : creates
+NamedPick ..&gt; ObservedPick : maps
+  </pre>
+</div><p>The common observer resolves the exact source curve and shared vertex
+once, calls the pick&rsquo;s mapping, and validates the resulting edge and
+adjacent faces. Linear and circular mappings retain only the data
+their geometry requires. A full revolve has no extrusion caps, so
+CircularBoundary does not support profile-face selection. Sheet
+skins reuse ProfilePick. Loft&rsquo;s multiple source roles are represented
+neutrally but its evaluated named boundaries are not implemented.
+The single-sketch observation path remains bounded. Scale, feature
+mirror and other unmeasured topology mappings remain explicitly
+unsupported. Named sheet selection and named operation binding now
+use the same exact authored origin mapping. SheetBaseIR remains the qualified
+physical skin producer; an applied named operation must still have a
+qualified observed feature lowering. Neither consumer reconstructs
+its source from command-family recognition. This does not imply full
+generic topology closure.</p>
+<p>This is authored dependency, not a list of realized SolidCraft
 features. These identities must remain distinct:</p>
 <table>
 	<thead>
@@ -1007,7 +1552,12 @@ features. These identities must remain distinct:</p>
 			<tr>
 					<td>Material receiver</td>
 					<td>IR / execution</td>
-					<td>The continuing body relationship, independent from a particular transient handle</td>
+					<td>The continuing material relationship, independent from a particular transient handle</td>
+			</tr>
+			<tr>
+					<td>Material output role</td>
+					<td>IR / execution</td>
+					<td>A selected output of an exact producer, distinct from its complete material set</td>
 			</tr>
 			<tr>
 					<td>Plan index and feature span</td>
@@ -1026,47 +1576,150 @@ features. These identities must remain distinct:</p>
 			</tr>
 	</tbody>
 </table>
-<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/ir/operations/history.py" target="_blank" rel="noopener">Lineage and receiver history</a>
-are the existing neutral relationship model. Material dependencies include
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/ir/operations/history.py" target="_blank" rel="noopener">Lineage and operation collections</a>
+are the neutral relationship model. Material dependencies include
 receiver and tools. Receiver history traverses only the receiver and
 stops at explicit continuity boundaries such as an independent copy or
 whole-body repetition. It does not search the private history of a tool
 or another component. The history is not proof that a face or edge still
 exists.</p>
+<p>The neutral <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/ir/component.py" target="_blank" rel="noopener">material ownership analysis</a>
+validates exact authored material paths and disjoint role accounting in
+their local owners. The adapter reuses its transient path counts, node
+identities and shared producer identities. It independently checks
+additional incoming references (including non-material datum references)
+and backend-specific operation eligibility. The analysis is not a
+persistent registry, a CAD handle map or a proof of saved geometry.
+Owner inspection binds role producer declarations by first authored use,
+without serializing the same Move source subtree at every level.</p>
 <p>Exact operation matching is independent of the requesting use.
-Pattern selection uses either a legacy index/name or a receiver-history
-offset. Exact fillet/chamfer results are eligible in neutral pattern intent;
+Pattern and Mirror selection use the same exact receiver-history offsets.
+Pattern stores a single ordered collection for one or more sources; a
+completed named Feature and its applied operand resolve identically.
+Exact fillet/chamfer results are eligible in neutral pattern intent;
 other MODIFIER relations are not admitted. The same policy
 governs source selection and offset encoding/decoding. Naming for
 configuration, cut suppression and geometric references retain their own
-rules. SolidCraft still rejects modifier repetition until separately
-qualified. See the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/specifications/features/solid-patterns.yml" target="_blank" rel="noopener">solid patterns specification</a>.</p>
+rules. SolidCraft supports the separately specified immediate modifier
+repeat and bounded grouped spans; neutral selection is broader than
+those qualified cases. See the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/docs/dhf/specifications/features/solid-patterns.yml" target="_blank" rel="noopener">solid patterns specification</a>.</p>
+<h3 data-hextra-search-id="primitive-relative-placement">Primitive relative placement<span class="hx:absolute hx:-mt-20" id="primitive-relative-placement"></span>
+    <a href="#primitive-relative-placement" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+AuthoredOriginIR &lt;|-- PrimitivePlacementIR
+PrimitivePlacementIR &lt;|-- AttachmentIR
+PrimitivePlacementIR &lt;|-- AlignmentIR
+PrimitivePlacementIR --&gt; &#34;2&#34; Reference : exact participants
+ShapeIR --&gt; PrimitivePlacementIR : authored frame
+Reference ..&gt; PrimitivePlacementIR : original child geometry
+class PrimitivePlacementIR {
+    center_frame()
+    orientation_frame()
+    origin_position()
+    effective_geometry()
+    lineage()
+    auxiliary_operands()
+}
+  </pre>
+</div><p>Attachment and alignment share their original participants, placement
+boundary lineage and authored frame contract. Their distinct mating
+and parallel displacement calculations remain in the concrete
+operations. ShapeIR and Reference no longer enumerate the two
+concrete relative-placement types. Reference resolves local cardinal
+supports using the original child geometry rather than the
+world-oriented effective primitive. SolidCraft retains explicit
+mappings and its observed-support restriction.</p>
+<h3 data-hextra-search-id="authored-associative-datum-resolution">Authored associative datum resolution<span class="hx:absolute hx:-mt-20" id="authored-associative-datum-resolution"></span>
+    <a href="#authored-associative-datum-resolution" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A body reference delegates authored support resolution to the operation
+that produced its exact ShapeIR snapshot. The operation declares
+whether it initiates the associative path and separately resolves
+qualified support. Box contributes its analytic support when joining
+another eligible producer, but does not initiate the path by itself.
+The public Reference.extrusion_datum name and existing restrictions
+remain unchanged. Observed native face and edge selection are separate
+adapter responsibilities.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+direction TB
+class Reference {
+    owner : ShapeIR
+    is_extrusion_datum
+    extrusion_datum()
+}
+class ShapeIR {
+    geometry
+    position
+    has_associative_datum()
+    associative_datum(normal)
+    primitive_cardinal_datum(normal)
+}
+class OperationIR {
+    has_associative_datum()
+    associative_datum(owner,normal)
+    scale_pivot_relative(anchor,pivot)
+}
+class RigidDatumOperationIR {
+    source : ShapeIR
+    transform_datum(point,basis)
+}
+Reference --&gt; &#34;1&#34; ShapeIR : exact owner
+ShapeIR --&gt; &#34;1&#34; OperationIR : delegates support
+OperationIR &lt;|-- ExtrudeIR
+OperationIR &lt;|-- LoftIR
+AuthoredOriginIR &lt;|-- BooleanIR
+OperationIR &lt;|-- PrimitiveGeometryIR
+PrimitiveGeometryIR &lt;|-- CentrallySymmetricPrimitiveIR
+CentrallySymmetricPrimitiveIR &lt;|-- BoxIR
+OperationIR &lt;|-- AuthoredOriginIR
+AuthoredOriginIR &lt;|-- SourceOperationIR
+SourceOperationIR &lt;|-- RigidDatumOperationIR
+RigidDatumOperationIR &lt;|-- BodyMoveIR
+RigidDatumOperationIR &lt;|-- BodyRenameIR
+RigidDatumOperationIR &lt;|-- BodyRotateIR
+RigidDatumOperationIR --&gt; &#34;1&#34; ShapeIR : source
+BooleanIR --&gt; &#34;2&#34; ShapeIR : join participants
+ExtrudeIR --&gt; &#34;0..1&#34; SketchIR : source
+class SketchIR {
+    associative_frame()
+}
+  </pre>
+</div><p>The rigid operation owns its transformation of the authored point and
+basis. Move changes the point symbolically; Rename preserves point and
+basis; Rotate uses the original source&rsquo;s authored origin as the pivot.
+The shared rigid source operation adds its owning shape&rsquo;s position
+once. BooleanIR computes the outermost support along matching normals.
+ExtrudeIR owns finite extent and profile support, LoftIR owns section
+support, and SketchIR resolves its existing allowed source plane.
+The generic ShapeIR and Reference no longer classify these seven
+concrete operation families for associative datum resolution.</p>
 <h3 data-hextra-search-id="31-applied-source-selection">3.1 Applied-source selection<span class="hx:absolute hx:-mt-20" id="31-applied-source-selection"></span>
     <a href="#31-applied-source-selection" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The frontend selection path in
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/bodies/shape.py" target="_blank" rel="noopener">Shape._pattern_source</a>
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/frontend/bodies/shape.py" target="_blank" rel="noopener">Shape._pattern_source</a>
 and the neutral history owner are separate from backend realization.</p>
 <div role="img" aria-label="Diagram">
   <pre class="mermaid hx:mt-6">
     flowchart TD
-    Start[&#34;Feature pattern request&#34;] --&gt; Source{&#34;Exact source operand supplied?&#34;}
-    Source --&gt;|No| Legacy[&#34;Resolve optional named Feature or body-pattern mode&#34;]
-    Source --&gt;|Yes| Owner[&#34;Validate owner and reject simultaneous named selector&#34;]
-    Owner --&gt; Match[&#34;Walk exact receiver history: operation_matches&#34;]
-    Match --&gt; Policy[&#34;Filter by pattern eligibility&#34;]
-    Policy --&gt; One{&#34;Exactly one eligible application?&#34;}
-    One --&gt;|No| Invalid[&#34;Reject missing or ambiguous application&#34;]
-    One --&gt;|Yes| Encode[&#34;Encode legacy source index or exact operation_ref offset&#34;]
-    Legacy --&gt; IR[&#34;BodyPatternIR&#34;]
-    Encode --&gt; IR
-    IR --&gt; Decode[&#34;Decode with same requesting-use policy&#34;]
+    Start[&#34;Pattern or applied Mirror request&#34;] --&gt; Source{&#34;Source selection&#34;}
+    Source --&gt;|No sources| Whole[&#34;Whole-body operation&#34;]
+    Source --&gt;|Applied operands or results| Owner[&#34;Validate owner and exact applications&#34;]
+    Source --&gt;|Completed Feature| Named[&#34;Resolve exact original operation&#34;]
+    Owner --&gt; Encode[&#34;ShapeOperationCollection.offsets: encode exact sources&#34;]
+    Named --&gt; Encode
+    Encode --&gt; IR[&#34;BodyPatternIR or FeatureMirrorIR&#34;]
+    IR --&gt; Decode[&#34;ShapeOperationCollection.resolve_refs: exact ordered snapshots&#34;]
+    Whole --&gt; WholePlan[&#34;Whole-body command planning&#34;]
     Decode --&gt; Backend{&#34;Qualified adapter lowering for selected source?&#34;}
     Backend --&gt;|No| Unsupported[&#34;Backend translation diagnostic&#34;]
     Backend --&gt;|Yes| Plan[&#34;Typed plan with demanded feature span&#34;]
   </pre>
 </div><p>The distinct material-only default used by suppression is not replaced
-by pattern eligibility. Neutral intent identifies a modifier result, but the
-SolidCraft planner still rejects its repetition. This is a deliberate
-limit, not a fully implemented feature-pattern extension.</p>
+by pattern eligibility. Immediate modifier repeats, cut/revolve replay
+and bounded grouped spans have their own measured backend requirements.
+A named composite cut retains its Combine command; an unnamed composed
+cut may use an ordered multi-command span. These depend on the selected
+operation and planned span, not the public handle used to select it.</p>
 <h2 data-hextra-search-id="4-geometry-and-references">4. Geometry and references<span class="hx:absolute hx:-mt-20" id="4-geometry-and-references"></span>
     <a href="#4-geometry-and-references" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>A primitive, sketch, extrusion, revolution or loft describes authored
 geometry. A datum or anchor describes a frame and position; it must not
@@ -1093,13 +1746,20 @@ constraint authoring is added by this internal contract (Change 0413).</p>
 selector follows named edge modifications, while the named Boolean join
 selector follows a pure ordered join history with independently realized
 operands. These are not a general cut/operation reference contract.
-The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/changes/0348-cut-contour-edge-lineage.md" target="_blank" rel="noopener">S134 investigation</a>
+The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/docs/dhf/changes/0348-cut-contour-edge-lineage.md" target="_blank" rel="noopener">S134 investigation</a>
 demonstrates immediate cut face ancestry and connected opening groups
 at the SolidCraft boundary, not a public CBPF selector.</p>
 <h2 data-hextra-search-id="5-planning-and-execution">5. Planning and execution<span class="hx:absolute hx:-mt-20" id="5-planning-and-execution"></span>
     <a href="#5-planning-and-execution" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>One ShapeTranslator owns the dependency and copy schedule for a plan.
 Operation-family translators produce typed PlannedCommand records and
-explicit target/tool dependencies. Planning does not query SolidCraft.
+explicit target/tool dependencies. The material receiver is a ResultKey,
+not a separate command index and role field. Ordinary and selected-role
+relative Move share the same transform lowering. The role resolver
+realizes the exact owner-local partition producer once. Integer
+command-index metadata remains distinct from material binding. Current
+tool and fixed-participant bindings use the same ResultKey contract.
+The established physical cases use scalar integer keys; role-valued
+tools and fixed participants are not newly qualified. Planning does not query SolidCraft.
 The plan context retains demanded applied feature spans; it is not a
 second history database. The current span can contain several commands
 for one authored composed cutter. A pattern binds observed feature names
@@ -1127,29 +1787,198 @@ at execution, not frontend guesses or body names.</p>
   </button>
 </div>
 </div>
-<p>The backend owns lifecycle, result handles and export coordination.
+<p>The following class diagram connects the authored graph to planning
+and owner-local execution. The authored_result association is not a
+new result key; it is only the exact ShapeIR used to produce a plan
+step. ResultKey identifies current material in the execution ledger.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+class ShapeTranslator {
+    plan_model()
+}
+class PlanContext {
+    &lt;&lt;interface&gt;&gt;
+    step(index)
+    realize(shape, position)
+    feature_indices(shape)
+}
+class PlannedCommand {
+    command
+    target : ResultKey
+    tool : ResultKey
+    fixed_targets : tuple
+    authored_result : ShapeIR
+    target_demand
+    result_role
+    bind_material()
+    named_source
+    named_picks
+    operation_sources
+}
+class ResultRef {
+    producer : int
+    role : str
+}
+class Command {
+    result_role
+    target_demand
+    preserves_target_result
+    bind(target,tool)
+    to_dict()
+}
+class BodyCommand {
+    bind(target,tool)
+}
+class PrimitiveCommand {
+    geometry_parameters()
+    creation_parameters()
+    to_dict()
+}
+class ShapeIR
+class SolidExecutor {
+    execute(model)
+}
+class BodyExecution {
+    live
+    operand(index)
+    operands(index)
+    fixed_operands(indices)
+    record()
+    record_roles()
+    final(roots)
+}
+class BodyResponse {
+    bodies
+    created
+    changed
+    removed
+    changes_only(bodies)
+}
+class ValidatedTransition {
+    identities
+    consumed
+    feature
+    owner_check
+}
+class TopologyExecutor {
+    begin(plan)
+    _required
+    _named_observed
+    _operation_faces
+}
+class NamedPick
+class ObservedPick
+ShapeTranslator ..&gt; PlanContext : planning access
+ShapeTranslator --&gt; &#34;0..*&#34; PlannedCommand : emits
+PlannedCommand --&gt; &#34;1&#34; Command : result semantics and binding
+Command &lt;|-- BodyCommand
+BodyCommand &lt;|-- PrimitiveCommand
+PrimitiveCommand &lt;|-- BoxCommand
+PrimitiveCommand &lt;|-- CylinderCommand
+PrimitiveCommand &lt;|-- ConeCommand
+PrimitiveCommand &lt;|-- SphereCommand
+PrimitiveCommand &lt;|-- TorusCommand
+PlannedCommand --&gt; &#34;0..1&#34; ShapeIR : authored result
+PlannedCommand ..&gt; ResultRef : role-valued key
+PlannedCommand --&gt; &#34;0..*&#34; NamedPick : demands
+SolidExecutor --&gt; ShapeTranslator : obtains plan
+SolidExecutor ..&gt; BodyExecution : commits validated results per owner
+SolidExecutor ..&gt; ValidatedTransition : validates effects before recording
+BodyResponse ..&gt; ValidatedTransition : response validation input
+SolidExecutor --&gt; TopologyExecutor : one observer
+TopologyExecutor ..&gt; PlannedCommand : reads demands
+TopologyExecutor --&gt; &#34;0..*&#34; ObservedPick : staged observations
+BodyExecution ..&gt; ResultRef : resolves exact roles
+  </pre>
+</div><p>The backend owns lifecycle, result handles and export coordination.
 The execution context owns attempted typed commands, owner-local names
 and edit invalidation. The solid executor owns ordered execution and
 the BodyExecution ledger. It requests topology or feature observations
 only where demanded by the plan. Result normalization and transition
-validation are adapter responsibilities; the generic ledger commits
-validated body and feature identities together. Each live body handle
-belongs to the current result index within its execution owner. A later
-operation that retains or reuses the handle does not revive an earlier
-material result. Historical feature references remain separate. An empty
-material result is valid, but an operation with no material result is
-not a final material root. Final roots must be unique and account for
-all current bodies. The topology executor stages new observations until
+validation are adapter responsibilities. The bound command determines the
+shared before/after owner observation demand. Scale and retained Split
+Move share the same exact receiver and inventory effect validation;
+identity Scale alone may report unchanged geometry. Split retains its
+partition effect and fixed-participant cut retains its distinct material
+effects. The generic ledger commits validated body and feature identities
+together. Each live body handle
+belongs to a current ResultKey within its execution owner: an ordinary
+producer index or a ResultRef containing the producer index and output
+role. Consuming one role does not consume its sibling. A later operation
+that retains or reuses a handle does not revive an earlier result, and a
+partly consumed complete result cannot resolve as a current complete set.
+Historical feature references remain separate. An empty material result
+is valid, but an operation with no material result is not a final material
+root. Final roots must be disjoint and account for all current bodies. The topology executor stages new observations until
 the validated transition commits.
 A failed CAD command is not a promise of rollback or safe retry.
 Do not retry an already mutated model silently.</p>
-<p>The current ledger records one body transition and optional feature
-identity per plan step. A logical operation that needs several CAD
-commands must retain the exact ordered feature span. Grouped edge
+<p>The current ledger records one validated material transition (which may
+contain disjoint output roles) and optional feature identity per plan
+step. A logical operation that needs several CAD commands must retain
+the exact ordered feature span. Grouped edge
 modification is not an implemented general execution contract.</p>
 <p>The session and connector translate typed commands to the runtime
 protocol. Scripted connector tests exercise the same adapter boundary.
 Backend-specific data never enters the public model IR.</p>
+<h3 data-hextra-search-id="registered-native-section-features">Registered native section features<span class="hx:absolute hx:-mt-20" id="registered-native-section-features"></span>
+    <a href="#registered-native-section-features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The existing RevolvePlan and LoftPlan implement a common adapter plan
+for ordered closed sketch dependencies. The SectionFeaturePlanner
+owns one explicit translator registration per qualified operation.
+Standalone realization and direct Boolean application share those
+registrations. The plan retains the original sketches and owns
+native command preparation and binding. PlannedCommand stores one
+section_feature object. Source tests and execution inspect the same
+plan and bind its actual command; there are no family-specific
+inspection properties on PlannedCommand.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+direction TB
+class SectionFeaturePlanner {
+    supports(geometry)
+    standalone()
+    direct()
+}
+class SectionFeatureTranslator {
+    geometry_type
+    name
+    translate()
+}
+class SectionFeaturePlan {
+    &lt;&lt;abstract&gt;&gt;
+    sketch_dependencies()
+    named_source_index()
+    command_for()
+    validate_command()
+    bind_sketches()
+}
+class PlannedCommand {
+    command
+    section_feature
+    target
+    expected_name
+}
+class SolidExecutor
+ShapeTranslator --&gt; &#34;1&#34; SectionFeaturePlanner
+SectionFeaturePlanner --&gt; &#34;0..*&#34; SectionFeatureTranslator : registry
+SectionFeatureTranslator ..&gt; SectionFeaturePlan : creates
+SectionFeaturePlan &lt;|-- RevolvePlan
+SectionFeaturePlan &lt;|-- LoftPlan
+SectionFeaturePlan --&gt; &#34;1..*&#34; SketchIR : original ordered sections
+PlannedCommand --&gt; &#34;0..1&#34; SectionFeaturePlan
+SolidExecutor --&gt; PlannedCommand : realizes
+SolidExecutor ..&gt; SectionFeaturePlan : binds observed section identities
+  </pre>
+</div><p>The executor creates the exact ordered single-profile sketches once,
+using the plan&rsquo;s explicit named source index when present. The actual
+plan binds the observed identities to the native command. The common
+feature result and projection preflight paths no longer classify
+Revolve and Loft separately. ExtrudePlan retains its existing complex
+selection, text, projection, datum and reference-extent processing;
+the section contract does not imply support for open sweep paths or
+unqualified engine commands.</p>
 <h3 data-hextra-search-id="51-backend-execution-flow">5.1 Backend execution flow<span class="hx:absolute hx:-mt-20" id="51-backend-execution-flow"></span>
     <a href="#51-backend-execution-flow" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The application chooses when to execute. The SolidCraft coordinator
 validates model scope and declares parameters before dispatching to
@@ -1186,15 +2015,54 @@ as a named sketch.</p>
 </div><p>This diagram condenses operation-specific branches; it is not a claim
 that every typed command has the same response shape or that all CAD
 mutations can roll back. The actual owners are
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/backend.py" target="_blank" rel="noopener">SolidCraftBackend.execute</a>,
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/executors/solid.py" target="_blank" rel="noopener">SolidExecutor.execute</a>,
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/executors/context.py" target="_blank" rel="noopener">ExecutionContext</a>,
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/executors/topology.py" target="_blank" rel="noopener">TopologyExecutor</a>
-and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/core/execution.py" target="_blank" rel="noopener">BodyExecution</a>.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/backend/solidcraft/backend.py" target="_blank" rel="noopener">SolidCraftBackend.execute</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/backend/solidcraft/executors/solid.py" target="_blank" rel="noopener">SolidExecutor.execute</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/backend/solidcraft/executors/context.py" target="_blank" rel="noopener">ExecutionContext</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/backend/solidcraft/executors/topology.py" target="_blank" rel="noopener">TopologyExecutor</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/backend/core/execution.py" target="_blank" rel="noopener">BodyExecution</a>.
 Parameter-edit failure invalidates the execution context; a failed CAD
 mutation is not safe to retry on the same body.</p>
 <h2 data-hextra-search-id="6-components-sheet-geometry-and-saved-models">6. Components, sheet geometry and saved models<span class="hx:absolute hx:-mt-20" id="6-components-sheet-geometry-and-saved-models"></span>
-    <a href="#6-components-sheet-geometry-and-saved-models" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The neutral assembly planner owns authored owner-local poses and
+    <a href="#6-components-sheet-geometry-and-saved-models" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="authored-occurrence-pose-ownership">Authored occurrence pose ownership<span class="hx:absolute hx:-mt-20" id="authored-occurrence-pose-ownership"></span>
+    <a href="#authored-occurrence-pose-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+class OwnerPoses {
+    advance(item)
+    pose_of(item)
+    set_pose(item,pose)
+    from_objects(objects)
+}
+class Pose {
+    position
+    rotation
+    apply(action)
+    compose(child)
+}
+class OccurrenceOperationIR {
+    update_poses(poses)
+}
+OccurrenceOperationIR &lt;|-- OccurrenceIR
+OccurrenceOperationIR &lt;|-- PlacementIR
+OccurrenceOperationIR &lt;|-- OccurrencePatternIR
+OccurrenceOperationIR &lt;|-- JointIR
+OwnerPoses --&gt; &#34;0..*&#34; Pose : transient exact identity state
+OwnerPoses ..&gt; OccurrenceOperationIR : delegates authored pose effect
+OccurrenceIR --&gt; OwnerPoses : snapshot or fresh pose
+PlacementIR --&gt; OwnerPoses : ordered pose update
+OwnerPoses ..&gt; ComponentIR : initialize identity
+AssemblyPlan ..&gt; OwnerPoses : derive native scheduling inputs
+RelativePlacementIR ..&gt; OwnerPoses : derive support and child poses
+  </pre>
+</div><p>Relative placement and backend assembly scheduling fold the same
+original owner entries through OwnerPoses. The state is transient;
+it stores immutable pose values keyed by exact occurrence identity,
+not another history. OccurrenceIR owns copy-time or fresh identity
+inheritance and PlacementIR applies its original action through Pose.
+Joint and pattern actions do not alter this authored pre-joint state.
+Native placement suppression, scheduling and joint realization remain
+backend responsibilities. No new public modeling behavior is added.</p>
+<p>The neutral assembly planner owns authored owner-local poses and
 dependency ordering. SolidCraft realizes definitions, linked occurrences
 and captured placements in their qualified order. Copy-time inheritance
 and a fresh instance pose are distinct; observed membership and occurrence
@@ -1239,11 +2107,11 @@ scope and does not permit arbitrary invalid initial counts.</p>
     E--&gt;&gt;M: Design result only after successful execution
   </pre>
 </div><p>The edit conversion is owned by
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/frontend/parameters/edits.py" target="_blank" rel="noopener">frontend/parameters/edits.py</a>;
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/frontend/parameters/edits.py" target="_blank" rel="noopener">frontend/parameters/edits.py</a>;
 neutral validation by
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/ir/parameter_edits.py" target="_blank" rel="noopener">ir/parameter_edits.py</a>;
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/ir/parameter_edits.py" target="_blank" rel="noopener">ir/parameter_edits.py</a>;
 execution by
-<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/src/cbpf/backend/solidcraft/executors/parameters.py" target="_blank" rel="noopener">ParameterExecutor</a>.
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/src/cbpf/backend/solidcraft/executors/parameters.py" target="_blank" rel="noopener">ParameterExecutor</a>.
 The native expression translator retains symbolic dependencies in typed
 command fields; numeric snapshots obtained through num() are explicitly
 different from editable geometry expressions.</p>
@@ -1252,7 +2120,7 @@ different from editable geometry expressions.</p>
 The API defines how a user expresses it. Backend specifications describe
 the realization and limitations for a particular CAD system. Verification
 defines independent expected outcomes; observed exact-revision results
-provide evidence. See <a href="../traceability/">traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">verification
+provide evidence. See <a href="../traceability/">traceability</a> and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">verification
 authoring</a>.</p>
 <p>Import boundaries and passing individual operations are necessary,
 not sufficient, evidence of model composition. Each approved change must
@@ -1267,6 +2135,432 @@ a different qualified revision.</p>
 implementation. Do not add a class or another registry merely for a
 directory structure or to work around an unqualified case. Keep
 historical decisions in Changes and immutable accepted records.</p>
+<h3 data-hextra-search-id="71-remaining-domain-ownership-review-s185">7.1 Remaining domain ownership review (S185)<span class="hx:absolute hx:-mt-20" id="71-remaining-domain-ownership-review-s185"></span>
+    <a href="#71-remaining-domain-ownership-review-s185" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The first common operation model did not remove all concrete family
+decisions. A second review distinguished neutral operation policies,
+result-role semantics, and genuinely geometry-specific translation.</p>
+<p>The candidate now delegates material continuation restriction to the
+exact operation or selected output role. The OperationCollection
+uses the same receiver walk for restricted origin resolution; a
+selected partition retains its own result identity. Feature naming,
+feature-repeat eligibility and named feature face availability are
+queried from the producing operation. These policies retain existing
+eligibility; they do not prove CAD support for additional operations.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Responsibility</th>
+					<th>Owner</th>
+					<th>Remaining review</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Material restriction and dependency</td>
+					<td>Exact operation or output role; OperationCollection traversal; ShapeIR reference and result metadata validation; component material ownership consumes the restriction</td>
+					<td>Distinguish remaining placement eligibility from material continuation and observed support.</td>
+			</tr>
+			<tr>
+					<td>Authored feature naming and repeat eligibility</td>
+					<td>OperationIR and applicable overrides, including exact name-eligible receiver and common repeat eligibility</td>
+					<td>Retain separate SolidCraft command eligibility and observed feature identity.</td>
+			</tr>
+			<tr>
+					<td>Named feature face availability and join sources</td>
+					<td>Producer declares eligibility; OperationCollection resolves exact named snapshots and ordered join operands</td>
+					<td>Observed topology remains a separate backend responsibility; mixed operation/profile selection reuses its resolved contour boundary.</td>
+			</tr>
+			<tr>
+					<td>Origin, center, frame and orientation</td>
+					<td>Operation-owned associative datum, PrimitiveGeometryIR, PrimitivePlacementIR and ShapeIR coordinate composition</td>
+					<td>Review remaining absolute-position and analytic frame guards; do not equate authored support with observed CAD geometry.</td>
+			</tr>
+			<tr>
+					<td>Complete and selected material sets</td>
+					<td>SplitIR, SplitSideIR, JointCutIR and execution result keys</td>
+					<td>Audit identity, consumption, ownership and all multi-result paths.</td>
+			</tr>
+			<tr>
+					<td>Backend planning</td>
+					<td>ShapeTranslator and operation-family translators; shared section planning and original receiver snapshots for stable source checks</td>
+					<td>Inspect remaining observed topology and solver binding decisions separately from neutral ownership.</td>
+			</tr>
+			<tr>
+					<td>Sketch and Component</td>
+					<td>Common AuthoredOperationIR and OperationCollection views; sketch-local addresses; occurrence-owned chronology and shared owner poses</td>
+					<td>Geometric constraints use the common operand view; solver binding and assembly realization remain adapter responsibilities.</td>
+			</tr>
+	</tbody>
+</table>
+<h4 data-hextra-search-id="cross-domain-ownership-comparison">Cross-domain ownership comparison<span class="hx:absolute hx:-mt-20" id="cross-domain-ownership-comparison"></span>
+    <a href="#cross-domain-ownership-comparison" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>The solid domain now exposes original operation objects through one
+receiver-history view. The sketch and assembly domains already have
+different identity models. They now share AuthoredOperationIR and its
+OperandCollection contract, but only solid OperationIR has material
+receiver lineage. Sketch-local addresses and occurrence dependencies
+remain different typed operands.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+class AuthoredOperationIR {
+    &lt;&lt;abstract&gt;&gt;
+    operands() OperandCollection
+}
+class OperationIR
+class ProfileIR
+class OperandCollection
+class SketchIR {
+    entities
+    patterns
+    projections
+    dimensions
+    operations
+    operation_source()
+}
+class SketchOperationIR {
+    source : PatternSourceIR
+    operands()
+    validate_source()
+    allows_copy_as_source()
+    to_dict()
+}
+class PatternSourceIR {
+    index
+    pattern
+    resolve()
+}
+class RectangularPatternIR
+class CircularPatternIR
+class SketchMirrorIR
+class ShapeIR
+class OperationCollection {
+    &lt;&lt;abstract&gt;&gt;
+    ordered()
+    index_of()
+}
+class ShapeOperationCollection {
+    snapshots()
+    offsets(targets)
+    resolve_refs(refs)
+}
+class OrderedOperationCollection {
+    items
+    ordered()
+}
+class ComponentIR {
+    objects
+    operations
+}
+class OccurrenceOperationIR {
+    &lt;&lt;abstract&gt;&gt;
+    operands()
+    validate_in_owner()
+    to_owner_dict()
+}
+class _OwnerChronology {
+    objects
+    identities
+    seen
+    labels
+    joint_names
+    joint_members
+    placed
+    patterned
+    register_occurrence()
+}
+class OccurrenceIR {
+    source
+    inherit_pose
+}
+class OccurrencePatternIR {
+    source
+    count
+    spacing
+    direction
+}
+class PlacementIR
+class JointIR
+AuthoredOperationIR &lt;|-- OperationIR
+AuthoredOperationIR &lt;|-- ProfileIR
+AuthoredOperationIR &lt;|-- SketchOperationIR
+AuthoredOperationIR &lt;|-- OccurrenceOperationIR
+AuthoredOperationIR ..&gt; OperandCollection : derived view
+SketchIR --&gt; &#34;0..*&#34; SketchOperationIR : exact ordered operations
+SketchOperationIR --&gt; &#34;1&#34; PatternSourceIR : local source
+SketchOperationIR &lt;|-- RectangularPatternIR
+SketchOperationIR &lt;|-- CircularPatternIR
+SketchOperationIR &lt;|-- SketchMirrorIR
+OperationCollection &lt;|-- ShapeOperationCollection
+OperationCollection &lt;|-- OrderedOperationCollection
+ShapeIR ..&gt; ShapeOperationCollection : receiver history
+SketchIR ..&gt; OrderedOperationCollection : existing copy operations
+ComponentIR ..&gt; OrderedOperationCollection : existing occurrence actions
+ComponentIR --&gt; &#34;0..*&#34; ShapeIR : owned solid roots
+ComponentIR --&gt; &#34;0..*&#34; ComponentIR : nested definitions
+ComponentIR --&gt; &#34;0..*&#34; OccurrenceOperationIR : ordered actions
+OccurrenceOperationIR &lt;|-- OccurrenceIR
+OccurrenceOperationIR &lt;|-- OccurrencePatternIR
+OccurrenceOperationIR &lt;|-- PlacementIR
+OccurrenceOperationIR &lt;|-- JointIR
+OccurrenceOperationIR ..&gt; _OwnerChronology : validates local participants
+ComponentIR ..&gt; _OwnerChronology : transient validation
+OccurrenceIR --&gt; &#34;0..1&#34; ComponentIR : direct source
+OccurrenceIR --&gt; &#34;0..1&#34; OccurrenceIR : linked source
+OccurrencePatternIR ..&gt; OccurrenceIR : may repeat occurrence
+OccurrencePatternIR ..&gt; ComponentIR : may repeat identity occurrence
+  </pre>
+</div><table>
+	<thead>
+			<tr>
+					<th>Domain</th>
+					<th>Identity and operation scope</th>
+					<th>Open consistency work</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Sketch</td>
+					<td>Positioned SketchEntityIR, owner-local entity index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands</td>
+					<td>Relationship validation and observed solver binding remain distinct from the copy-operation history.</td>
+			</tr>
+			<tr>
+					<td>Shape</td>
+					<td>Exact immutable result snapshots, OperationIR producer, role-aware operands, authored associative support and exact applied-operation references</td>
+					<td>Remaining frame and placement eligibility, physical topology evidence and multi-result realization.</td>
+			</tr>
+			<tr>
+					<td>Component</td>
+					<td>Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity</td>
+					<td>Review remaining assembly realization dependencies and measured joint and pattern capability restrictions.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The component material-ownership walk now uses the same declared
+material restriction as the shape history. Its special SplitSideIR
+branch remains responsible for paired output-role accounting and exact
+owner identity. It is not a second operation classification system.
+The adapter&rsquo;s supported geometry and command families remain explicit.</p>
+<p>The full structural review is still open. Passing geometry tests and
+module dependency checks alone cannot close it. Do not equate fewer
+type checks with correct responsibility ownership: explicit geometry
+dispatch remains valid where the command or datum genuinely differs.</p>
+<p>The sketch operation contract is separate from solid receiver history:
+a sketch operation refers to an owner-local entity or an earlier operation.
+SketchIR exposes the original operation tuple and resolves exact source
+identity; PatternSourceIR owns index resolution; each operation validates
+its resolved source. The rectangular operation retains the existing
+circle-only omitted-grid rule and refuses a subsequent copy of an
+omitted grid. The SolidCraft translator explicitly refuses a neutral
+subtype without a supported command mapping. The existing public API
+and serialized sketch pattern sequence are unchanged.</p>
+<p>The closed entity contract is now an abstract subtype of ProfileIR.
+SketchIR validates membership through SketchEntityIR; all nine existing
+closed entity classes implement it. The shared translation method
+computes symbolic coordinates and delegates immutable reconstruction to
+the concrete entity&rsquo;s typed with_position method. This preserves existing
+dataclass fields and constructor order without unchecked casts. Sketch
+authoring updates the existing owner slot; independent ProfileMoveIR
+lowering uses the same entity translation without consuming the
+original expression. Boolean2DIR and ProfileMoveIR remain independent
+material expressions; the open chain is not a closed profile.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+direction LR
+AuthoredOperationIR &lt;|-- ProfileIR
+ProfileIR &lt;|-- SketchEntityIR
+ProfileIR &lt;|-- Boolean2DIR
+ProfileIR &lt;|-- ProfileMoveIR
+SketchEntityIR &lt;|-- Rectangle2DIR
+SketchEntityIR &lt;|-- Circle2DIR
+SketchEntityIR &lt;|-- ContourIR
+SketchEntityIR &lt;|-- RoundedRectangle2DIR
+SketchEntityIR &lt;|-- Ellipse2DIR
+SketchEntityIR &lt;|-- RegularPolygon2DIR
+SketchEntityIR &lt;|-- StraightSlot2DIR
+SketchEntityIR &lt;|-- CurvedSlot2DIR
+SketchEntityIR &lt;|-- Text2DIR
+SketchIR --&gt; &#34;0..*&#34; SketchEntityIR : owned local entities
+SketchIR --&gt; &#34;0..1&#34; OpenChainIR : separate path
+Boolean2DIR --&gt; &#34;2&#34; ProfileIR : original operands
+ProfileMoveIR --&gt; &#34;1&#34; ProfileIR : original source
+class SketchEntityIR {
+    &lt;&lt;abstract&gt;&gt;
+    position
+    with_position(position)
+    translated(x,y)
+}
+  </pre>
+</div><p>The occurrence owner no longer contains one validation and serialization
+branch for each operation family. The actions validate their own
+participants against the transient local chronology. Definition
+registration and recursive uniqueness remain owner responsibilities.
+The authored objects retain their original fields and serialized indices;
+unknown neutral actions fail explicitly in assembly planning.</p>
+<h3 data-hextra-search-id="object-instance-example-across-domains">Object instance example across domains<span class="hx:absolute hx:-mt-20" id="object-instance-example-across-domains"></span>
+    <a href="#object-instance-example-across-domains" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    flowchart LR
+    Part[&#34;part : ComponentIR&#34;] --&gt; Stock[&#34;stock : ShapeIR&#34;]
+    Stock --&gt; Cut[&#34;cut : BooleanIR&#34;]
+    Cut --&gt; Receiver[&#34;receiver : ShapeIR&#34;]
+    Cut --&gt; Tool[&#34;tool : ShapeIR&#34;]
+    Assy[&#34;assembly : ComponentIR&#34;] --&gt; Part
+    Assy --&gt; Copy[&#34;copy : OccurrenceIR&#34;]
+    Assy --&gt; Move[&#34;move : PlacementIR&#34;]
+    Copy --&gt;|source| Part
+    Move --&gt;|target| Copy
+    Sketch[&#34;sketch : SketchIR&#34;] --&gt; Mirror[&#34;mirror : SketchMirrorIR&#34;]
+    Mirror --&gt; Address[&#34;source : PatternSourceIR&#34;]
+    Address -.-&gt;|resolved in sketch| Seed[&#34;seed : Circle2DIR&#34;]
+    Sketch --&gt; Seed
+  </pre>
+</div><p>All three operations expose their operands through the same abstract
+contract. Their owners expose the same read-only OperationCollection
+interface for ordered access and unique identity lookup. The solid
+collection derives its sequence from receiver history; the other two
+retain their existing ordered owner data. No second stored operation
+graph is introduced. Only the solid cut has a material receiver; the
+linked copy does not consume its definition, and the sketch address is
+resolved inside its exact owner. Independent planar ProfileIR values
+also implement the operand contract: Boolean2DIR retains both original
+profiles and ProfileMoveIR its source expression. The diagrams
+describe the candidate code, not a new public modeling API.</p>
+<h3 data-hextra-search-id="related-sketch-seed-and-projection-ownership">Related sketch seed and projection ownership<span class="hx:absolute hx:-mt-20" id="related-sketch-seed-and-projection-ownership"></span>
+    <a href="#related-sketch-seed-and-projection-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Closed sketch entities expose their original solver seed values
+through the existing SketchEntityIR contract; the default refuses
+unsupported entities. Circle and Contour provide their original
+coordinates. OpenChain provides the corresponding open-path values.
+Straight and three-point arc segments supply only their own
+additional coordinates. The relationship owner checks that all
+contributed values are numeric, without evaluating away scalar
+dependencies. Generated corner fillets and tangent-arc seeds retain
+their existing refusal.</p>
+<p>SketchProjectionIR implements AuthoredOperationIR and exposes the
+original source shape and curve address as operands. It reuses exact
+curve-member resolution with dimensions and geometric constraints.
+The existing projection source and curve restrictions remain;
+projections do not enter the copy-operation chronology. SolidCraft
+still owns observed projection binding and verification.</p>
+<h3 data-hextra-search-id="driving-dimension-ownership">Driving dimension ownership<span class="hx:absolute hx:-mt-20" id="driving-dimension-ownership"></span>
+    <a href="#driving-dimension-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    classDiagram
+AuthoredOperationIR &lt;|-- SketchDimensionIR
+SketchDimensionIR &lt;|-- SketchLengthDimensionIR
+SketchDimensionIR &lt;|-- SketchAngleDimensionIR
+SketchDimensionIR &lt;|-- SketchCoordinateDimensionIR
+SketchIR --&gt; &#34;0..1&#34; SketchDimensionsIR : relationships
+SketchDimensionsIR --&gt; &#34;0..*&#34; SketchDimensionIR : exact ordered dimensions
+SketchDimensionsIR --&gt; &#34;0..*&#34; SketchGeometricConstraintIR : ordered constraints
+SketchDimensionsIR --&gt; &#34;0..*&#34; SketchReferenceIR : anchors
+SketchDimensionIR --&gt; &#34;1&#34; SketchReferenceIR : original local target
+SketchGeometricConstraintIR --&gt; &#34;0..2&#34; SketchReferenceIR : original operands
+SketchGeometricConstraintIR --&gt; &#34;0..1&#34; ProjectedCurveReferenceIR : projected operand
+AuthoredOperationIR &lt;|-- SketchGeometricConstraintIR
+AuthoredOperationIR &lt;|-- SketchProjectionIR
+SketchIR --&gt; &#34;0..*&#34; SketchProjectionIR : linked source curves
+SketchProjectionIR --&gt; &#34;1&#34; ShapeIR : original source
+SketchProjectionIR --&gt; &#34;1&#34; SketchReferenceIR : original curve
+class SketchDimensionIR {
+    operands()
+    unit()
+    validate_target(sketch)
+    register_target(sketch,seen)
+}
+class SketchGeometricConstraintIR {
+    kind
+    references : tuple
+    operands()
+    validate(sketch)
+}
+  </pre>
+</div><p>The geometric constraint stores one or two original references,
+including at most one projected curve for the supported point-on-curve
+case. Constraints, projections and driving dimensions implement the
+same AuthoredOperationIR operand view without storing a second copy
+of their typed inputs. None of these relationships is added to the
+existing sketch copy-operation chronology.</p>
+<p>The relationship collection validates shared seed and owner rules.
+Each driving dimension owns its target eligibility and conflict
+category. Exact curve-member resolution is shared with geometric
+constraints; the reference retains its existing relative address.
+The SolidCraft adapter binds anchors, driving dimensions and geometric
+constraints against one validated inventory of original and projected
+curves. It executes the bound commands in authored solver order and
+checks the returned identities, values and nonredundant solved state.
+An unknown neutral dimension is not translated.
+Existing geometric relationship types and their solver restrictions
+are unchanged; this does not enable a new public constraint API.</p>
+<p>The original sketch curve supplies its relationship classification through
+<code>solver_curve_kind()</code>. Size and angle dimensions and geometric constraints
+use that query after exact curve resolution. Each relationship retains its
+own compatibility and conflict rules. Unsupported ellipse and tangent-arc
+relationships, projection scope and SolidCraft binding remain unchanged.</p>
+<h3 data-hextra-search-id="72-frontend-solid-creation-and-operation-ownership">7.2 Frontend solid creation and operation ownership<span class="hx:absolute hx:-mt-20" id="72-frontend-solid-creation-and-operation-ownership"></span>
+    <a href="#72-frontend-solid-creation-and-operation-ownership" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Extrusion construction previously existed in both Sketch and Shape2D.
+The frontend extent module converted inputs, but neither caller used a
+common operation constructor. Loft and the material application
+protocol also occupied unrelated root-level modules.</p>
+<p>The candidate groups these owners under frontend/operations/.
+The prepared OperationIR remains the operation object; there is no
+second mutable frontend operation graph. Public Sketch.extrude(),
+Shape2D.extrude(), Sketch.revolve() and Loft() retain their signatures.
+Sketch sheet creation and contour flange also use the existing material
+commit path. The operation-specific code resolves authored inputs;
+creation.py wraps the original operation in ShapeIR and delegates to
+the already existing atomic material application commit. That commit
+owns root consumption, exact owner identity and feature capture.
+A new frontend factory does not bypass this transaction.</p>
+<div role="img" aria-label="Diagram">
+  <pre class="mermaid hx:mt-6">
+    sequenceDiagram
+    participant F as Public Sketch or Shape2D
+    participant E as operations.extrusion
+    participant O as ExtrudeIR
+    participant C as operations.creation
+    participant A as existing material commit
+    F-&gt;&gt;F: Check exact authored owner and public selection
+    F-&gt;&gt;E: Prepared source and normalized extent
+    E-&gt;&gt;O: Construct and validate operation
+    E-&gt;&gt;C: Original operation and participant
+    C-&gt;&gt;A: ShapeIR and exact consumed roots
+    A-&gt;&gt;A: Prepare capture and register atomically
+    A--&gt;&gt;F: Shape with original producer
+  </pre>
+</div><table>
+	<thead>
+			<tr>
+					<th>Module</th>
+					<th>Responsibility</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>operations/application.py</td>
+					<td>Existing Operand protocol and prepared Application contract</td>
+			</tr>
+			<tr>
+					<td>operations/creation.py</td>
+					<td>Adapt a prepared operation to the existing material commit</td>
+			</tr>
+			<tr>
+					<td>operations/extrusion.py</td>
+					<td>Shared creation of ExtrudeIR and public extent/reference conversion</td>
+			</tr>
+			<tr>
+					<td>operations/loft.py</td>
+					<td>Existing public Loft factory and exact ordered section validation</td>
+			</tr>
+	</tbody>
+</table>
+<p>The root exports retain Loft and ToObject. The existing
+cbpf.frontend.operations imports retain the original protocol and
+application identities through the package initializer. The new
+source inventory in the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/docs/notes/planning/s185-source-ownership-inventory.md" target="_blank" rel="noopener">R6 review</a>
+records the baseline tree and explicitly distinguishes inspected
+modules from path-only inventory. Remaining reference organization,
+placement, sketch, component and backend work is open.</p>
 <h2 data-hextra-search-id="8-source-organization-improvement-program">8. Source organization improvement program<span class="hx:absolute hx:-mt-20" id="8-source-organization-improvement-program"></span>
     <a href="#8-source-organization-improvement-program" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The current architecture separates the major layers, but physical module
 ownership is not yet consistent within them. The frontend Shape
@@ -1279,7 +2573,10 @@ owns the migration plan. Update the implementation and the architecture
 description together when a boundary changes. Derive each target directory
 map from actual dependencies, not from a hypothetical class hierarchy.
 Avoid generic mixins, duplicate registries, compatibility modules without
-a real consumer and directories without an identifiable owner.</p>
+a real consumer and directories without an identifiable owner. The former
+backend execution, reference, session and two stub transport forwarding
+modules are removed. Their implementations reside in backend.core; the
+public backend contract and SolidCraft package exports remain unchanged.</p>
 <p>Preserve public authored API, serialized intent, diagnostics, test IDs, CAD
 command sequences and qualified geometry during a source relocation.
 Check moved definitions and object identity before exact-head qualification.
@@ -1402,8 +2699,8 @@ snapshots are not changed.</p>
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0dc9274b0512d9503df9ffe629d57ab5a5157226c5fa171e372ca88b3a1f4c2e.js" integrity="sha256-DcknSwUS2VA9&#43;f/mKdV6taUVcibF&#43;hceNyyoizofTC4="></script>
-    <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script><script defer src="/lib.py.cad.cbpf/dev/js/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" integrity="sha256-m1KT/UuT7oQQENEIkUfFhdKimn&#43;WBQcNKg2NPDL5CCA=" crossorigin="anonymous"></script><script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f9b2ad6baa1235c75bc6ec4d79cf5875958a0e7405bae010bf1aa1857b4b58e6.js" integrity="sha256-&#43;bKta6oSNcdbxuxNec9YdZWKDnQFuuAQvxqhhXtLWOY="></script>
+    <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script><script defer src="/lib.py.cad.cbpf/dev/js/mermaid.min.bf855332d909c8a5ec994c173e012110dea009ff1fc5d562cd736a76d4971bc5.js" integrity="sha256-v4VTMtkJyKXsmUwXPgEhEN6gCf8fxdVizXNqdtSXG8U=" crossorigin="anonymous"></script><script>
   document.addEventListener("DOMContentLoaded", () => {
     
     document.querySelectorAll(".mermaid").forEach((el) => {

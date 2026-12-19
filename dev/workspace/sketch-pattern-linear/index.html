@@ -10,27 +10,28 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Linear holes – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create one row of editable holes.
 Model source examples/sketch_pattern_linear/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch count_count = 5 pitch_mm = 20 plate = Box(120, 200, 10) with Sketch(&#34;Linear holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=8) sketch.linear_pattern( seed, count=count_count, spacing=pitch_mm, direction=Axis.Y, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 5 — pitch_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Linear holes&#34;, &#34;patterns&#34;: [ { &#34;alignment&#34;: &#34;center&#34;, &#34;alignment2&#34;: &#34;start&#34;, &#34;count&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;count2&#34;: 1, &#34;direction&#34;: [ 0, 1 ], &#34;direction2&#34;: null, &#34;reversed&#34;: false, &#34;reversed2&#34;: false, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;spacing&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;spacing2&#34;: null, &#34;type&#34;: &#34;rectangular_pattern&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 237486.7258771282 Min: [-60,-100,-5]
-Max: [60,100,5.000000000000001] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ], &#34;c6&#34;: [ 0, 60 ], &#34;c7&#34;: [ 0, -60 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 237486.7258771282 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 236481.41622797947 } ], &#34;execution_id&#34;: &#34;89b2c72e-c863-45cc-8de5-5a2e566cfa34&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [60,100,5.000000000000001] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ], &#34;c6&#34;: [ 0, 60 ], &#34;c7&#34;: [ 0, -60 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 237486.7258771282 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 236481.41622797947 } ], &#34;execution_id&#34;: &#34;575d3024-ddd0-470c-8427-420ecd37b3a7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference linear_pattern Repeat sketch geometry along a straight row.
-sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
-Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar Number of instances including the original. spacing · Scalar Pitch in mm. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
+sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
+Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SKPAT-NATIVE-SAVED-EXAMPLES Execute four documented circle-seed examples and inspect reopened and edited models.
-Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
 SPEC-SKPAT-MIRROR — Reflect across local X or Y and retain distinct source and reflected curves. Chained mirrors operate on the reflected-only handle, not the original again.
 SPEC-SKPAT-SAVED — Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
 Direct verification targets: SPEC-SKPAT-COUNTS, SPEC-SKPAT-MIRROR, SPEC-SKPAT-SAVED
 No parent requirement link in the projected specifications.
 Observed cases for this example TEST-SKPAT-NATIVE-SAVED-EXAMPLES · Test source
 tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern[linear-5-8-240000-10] — passed · Report · Wire trace · Wire trace Find in Verification Matrix
-Linked specifications SPEC-SKPAT-COUNTS Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+Linked specifications SPEC-SKPAT-COUNTS Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
 Full specification
 SPEC-SKPAT-MIRROR Reflect across local X or Y and retain distinct source and reflected curves. Chained mirrors operate on the reflected-only handle, not the original again.
 Full specification
@@ -331,6 +332,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Simple box
+            
+          
+            
+          
             
           
             
@@ -762,6 +767,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Plate sketch with radius and diameter circles
             
           
@@ -1067,6 +1076,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Reusable angled sketch support
+            
+          
+            
+          
             
           
             
@@ -1516,7 +1529,11 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
               Open tray
+            
+          
             
           
             
@@ -1916,6 +1933,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Chain three boxes
             
           
@@ -2224,6 +2245,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+              Linear pattern with fixed extent
+            
+          
+            
               Legacy named cut pattern
             
           
@@ -2257,6 +2282,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Create an associative circular sketch pattern.
+            
+          
+            
+              Linear holes over a fixed extent
             
           
             
@@ -2659,6 +2688,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+          
         
       
         
@@ -2891,6 +2924,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -3368,6 +3405,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
             
           
             
+          
+            
+          
+            
               Plate sketch
             
           
@@ -3629,6 +3670,10 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
               on top
+            
+          
+            
+          
             
           
             
@@ -4105,9 +4150,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
+            
+          
         
       
         
+          
+            
           
             
           
@@ -4459,9 +4510,15 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
           
             
           
+            
+          
         
       
         
+          
+            
+          
+            
           
             
           
@@ -5031,6 +5088,12 @@ Full specification" /><link rel="canonical" href="https://brainboxemb.github.io/
         
           
         
+          
+        
+          
+        
+          
+        
       
     
       
@@ -5575,7 +5638,7 @@ model = plate - sketch.extrude(through_all=True)
       &#34;volume_mm3&#34;: 236481.41622797947
     }
   ],
-  &#34;execution_id&#34;: &#34;89b2c72e-c863-45cc-8de5-5a2e566cfa34&#34;,
+  &#34;execution_id&#34;: &#34;575d3024-ddd0-470c-8427-420ecd37b3a7&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5585,9 +5648,9 @@ model = plate - sketch.extrude(through_all=True)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0174 · passed
-  Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
-  
+  step0185 · passed (adopted)
+  Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+  Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
   
 
 
@@ -5613,20 +5676,22 @@ model = plate - sketch.extrude(through_all=True)
     
     linear_pattern
       Repeat sketch geometry along a straight row.
-      sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
-      Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions.
+      sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
+      Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original.
+
+**Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form.
 
 **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions.
 
 **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-**Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
+**Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
 
 The returned pattern includes the original geometry and its copies.
 
       
         Parameters
-        source · Shape2D | SketchPatternEarlier geometry in this Sketch.count · ScalarNumber of instances including the original.spacing · ScalarPitch in mm.direction · Axis | VectorLocal in-plane direction.alignment · strStart (default), center or end position of the original.reversed · boolReverse the row direction.auto_suppress · boolSuppress the exclusive applied cut when a later count becomes zero.
+        source · Shape2D | SketchPatternEarlier geometry in this Sketch.count · Scalar | NoneNumber including the original; omit only with spacing and extent.spacing · Scalar | NoneSigned nonzero pitch with count; positive pitch with extent, in mm.extent · Scalar | NonePositive total first-to-last distance in mm.spacing_list · list[Scalar] | NonePositive cyclic gaps in mm with count.copy_at_end · boolAdd the exact end position with spacing and extent.direction · Axis | VectorLocal in-plane direction.alignment · strStart (default), center or end position of the original.reversed · boolReverse the row direction.auto_suppress · boolSuppress the exclusive applied cut when a later count becomes zero.
       
       Full API Reference
     
@@ -5864,107 +5929,25 @@ The returned pattern includes the original geometry and its copies.
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
               
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -5995,53 +5978,7 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -6058,6 +5995,74 @@ The returned pattern includes the original geometry and its copies.
                 
               
                 
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -6127,6 +6132,96 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -6187,16 +6282,6 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -6209,15 +6294,9 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
+                
+              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -6245,6 +6324,24 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -6280,7 +6377,7 @@ The returned pattern includes the original geometry and its copies.
                 
               
                 
-                  SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+                  SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
                   
                 
               
@@ -6298,6 +6395,12 @@ The returned pattern includes the original geometry and its copies.
                 
                   SPEC-SKPAT-SAVED — Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
                   
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -6595,6 +6698,24 @@ The returned pattern includes the original geometry and its copies.
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -6679,12 +6800,6 @@ The returned pattern includes the original geometry and its copies.
       
         
       
-    
-      
-        
-      
-        
-      
         
       
     
@@ -6696,30 +6811,6 @@ The returned pattern includes the original geometry and its copies.
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -6740,54 +6831,6 @@ The returned pattern includes the original geometry and its copies.
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
       
         
       
@@ -6857,6 +6900,96 @@ The returned pattern includes the original geometry and its copies.
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -6900,6 +7033,8 @@ The returned pattern includes the original geometry and its copies.
         
       
     
+      
+        
       
         
       
@@ -7012,7 +7147,7 @@ The returned pattern includes the original geometry and its copies.
         
           
             SPEC-SKPAT-COUNTS
-            Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+            Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
             
             Full specification
           
@@ -7040,6 +7175,12 @@ The returned pattern includes the original geometry and its copies.
             
             Full specification
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -7117,57 +7258,59 @@ The returned pattern includes the original geometry and its copies.
 
 	<meta itemprop="name" content="Linear holes">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create one row of editable holes.
 Model source examples/sketch_pattern_linear/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch count_count = 5 pitch_mm = 20 plate = Box(120, 200, 10) with Sketch(&#34;Linear holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=8) sketch.linear_pattern( seed, count=count_count, spacing=pitch_mm, direction=Axis.Y, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 5 — pitch_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Linear holes&#34;, &#34;patterns&#34;: [ { &#34;alignment&#34;: &#34;center&#34;, &#34;alignment2&#34;: &#34;start&#34;, &#34;count&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;count2&#34;: 1, &#34;direction&#34;: [ 0, 1 ], &#34;direction2&#34;: null, &#34;reversed&#34;: false, &#34;reversed2&#34;: false, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;spacing&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;spacing2&#34;: null, &#34;type&#34;: &#34;rectangular_pattern&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 237486.7258771282 Min: [-60,-100,-5]
-Max: [60,100,5.000000000000001] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ], &#34;c6&#34;: [ 0, 60 ], &#34;c7&#34;: [ 0, -60 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 237486.7258771282 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 236481.41622797947 } ], &#34;execution_id&#34;: &#34;89b2c72e-c863-45cc-8de5-5a2e566cfa34&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [60,100,5.000000000000001] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ], &#34;c6&#34;: [ 0, 60 ], &#34;c7&#34;: [ 0, -60 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 237486.7258771282 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 236481.41622797947 } ], &#34;execution_id&#34;: &#34;575d3024-ddd0-470c-8427-420ecd37b3a7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference linear_pattern Repeat sketch geometry along a straight row.
-sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
-Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar Number of instances including the original. spacing · Scalar Pitch in mm. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
+sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
+Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SKPAT-NATIVE-SAVED-EXAMPLES Execute four documented circle-seed examples and inspect reopened and edited models.
-Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
 SPEC-SKPAT-MIRROR — Reflect across local X or Y and retain distinct source and reflected curves. Chained mirrors operate on the reflected-only handle, not the original again.
 SPEC-SKPAT-SAVED — Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
 Direct verification targets: SPEC-SKPAT-COUNTS, SPEC-SKPAT-MIRROR, SPEC-SKPAT-SAVED
 No parent requirement link in the projected specifications.
 Observed cases for this example TEST-SKPAT-NATIVE-SAVED-EXAMPLES · Test source
 tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern[linear-5-8-240000-10] — passed · Report · Wire trace · Wire trace Find in Verification Matrix
-Linked specifications SPEC-SKPAT-COUNTS Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+Linked specifications SPEC-SKPAT-COUNTS Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
 Full specification
 SPEC-SKPAT-MIRROR Reflect across local X or Y and retain distinct source and reflected curves. Chained mirrors operate on the reflected-only handle, not the original again.
 Full specification
 SPEC-SKPAT-SAVED Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
 Full specification">
-	<meta itemprop="wordCount" content="1714">
+	<meta itemprop="wordCount" content="1883">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Linear holes">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Authored API example description (exact same model source):
 Create one row of editable holes.
 Model source examples/sketch_pattern_linear/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch count_count = 5 pitch_mm = 20 plate = Box(120, 200, 10) with Sketch(&#34;Linear holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=8) sketch.linear_pattern( seed, count=count_count, spacing=pitch_mm, direction=Axis.Y, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 5 — pitch_mm 20 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Linear holes&#34;, &#34;patterns&#34;: [ { &#34;alignment&#34;: &#34;center&#34;, &#34;alignment2&#34;: &#34;start&#34;, &#34;count&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;count2&#34;: 1, &#34;direction&#34;: [ 0, 1 ], &#34;direction2&#34;: null, &#34;reversed&#34;: false, &#34;reversed2&#34;: false, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;spacing&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;spacing2&#34;: null, &#34;type&#34;: &#34;rectangular_pattern&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 5 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 20 }, &#34;name&#34;: &#34;pitch_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 237486.7258771282 Min: [-60,-100,-5]
-Max: [60,100,5.000000000000001] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ], &#34;c6&#34;: [ 0, 60 ], &#34;c7&#34;: [ 0, -60 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 237486.7258771282 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 236481.41622797947 } ], &#34;execution_id&#34;: &#34;89b2c72e-c863-45cc-8de5-5a2e566cfa34&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [60,100,5.000000000000001] Complete published geometry report { &#34;after_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ], &#34;c6&#34;: [ 0, 60 ], &#34;c7&#34;: [ 0, -60 ] }, &#34;before_centers&#34;: { &#34;c1&#34;: [ 0, 0 ], &#34;c2&#34;: [ 0, 20 ], &#34;c3&#34;: [ 0, -20 ], &#34;c4&#34;: [ 0, 40 ], &#34;c5&#34;: [ 0, -40 ] }, &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 237486.7258771282 } ], &#34;edited&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 60, 100, 5.000000000000001 ], &#34;minimum&#34;: [ -60, -100, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 236481.41622797947 } ], &#34;execution_id&#34;: &#34;575d3024-ddd0-470c-8427-420ecd37b3a7&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference linear_pattern Repeat sketch geometry along a straight row.
-sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
-Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar Number of instances including the original. spacing · Scalar Pitch in mm. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
+sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
+Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 VER-SKPAT-NATIVE-SAVED-EXAMPLES Execute four documented circle-seed examples and inspect reopened and edited models.
-Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+Acceptance criteria Each example matches expected IR, yields correct closed cut volume, profile count and radius; reopened centers are unchanged and each saved edit has the expected count and volume. Rectangular retains surviving IDs and positions, linear retains expected positions, mirror retains both IDs and moves symmetrically, and circular edited centers retain expected radius. Exact initial and edited centers match the 9 by 7 to 11 by 7 grid at 76 mm pitch, four to six equally spaced points on a 30 mm radius, and mirror pairs at Y = ±20 mm and ±25 mm. Linked specifications and requirements SPEC-SKPAT-COUNTS — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
 SPEC-SKPAT-MIRROR — Reflect across local X or Y and retain distinct source and reflected curves. Chained mirrors operate on the reflected-only handle, not the original again.
 SPEC-SKPAT-SAVED — Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.
 Direct verification targets: SPEC-SKPAT-COUNTS, SPEC-SKPAT-MIRROR, SPEC-SKPAT-SAVED
 No parent requirement link in the projected specifications.
 Observed cases for this example TEST-SKPAT-NATIVE-SAVED-EXAMPLES · Test source
 tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern[linear-5-8-240000-10] — passed · Report · Wire trace · Wire trace Find in Verification Matrix
-Linked specifications SPEC-SKPAT-COUNTS Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.
+Linked specifications SPEC-SKPAT-COUNTS Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.
 Full specification
 SPEC-SKPAT-MIRROR Reflect across local X or Y and retain distinct source and reflected curves. Chained mirrors operate on the reflected-only handle, not the original again.
 Full specification
@@ -7452,6 +7595,16 @@ Full specification">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/toobject/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ToObject</span>
     </a>
   </div>
               
@@ -8084,6 +8237,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="sphere">Sphere</option>
             
           
@@ -8462,6 +8619,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate-radius">Plate sketch with radius and diameter circles</option>
             
           
@@ -8767,6 +8928,10 @@ Full specification">
           
             
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
             
           
             
@@ -9216,7 +9381,11 @@ Full specification">
             
           
             
+          
+            
               <option value="shell-box">Open tray</option>
+            
+          
             
           
             
@@ -9616,6 +9785,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="triple-join">Chain three boxes</option>
             
           
@@ -9924,6 +10097,10 @@ Full specification">
             
           
             
+              <option value="shape-pattern-extent">Linear pattern with fixed extent</option>
+            
+          
+            
               <option value="shape-pattern-feature">Legacy named cut pattern</option>
             
           
@@ -9957,6 +10134,10 @@ Full specification">
           
             
               <option value="sketch-pattern-circular">Create an associative circular sketch pattern.</option>
+            
+          
+            
+              <option value="sketch-pattern-extent">Linear holes over a fixed extent</option>
             
           
             
@@ -10359,6 +10540,10 @@ Full specification">
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Components and assemblies">
@@ -10591,6 +10776,10 @@ Full specification">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -11068,6 +11257,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate">Plate sketch</option>
             
           
@@ -11329,6 +11522,10 @@ Full specification">
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -11805,9 +12002,15 @@ Full specification">
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -12117,6 +12320,8 @@ Full specification">
           
             
               <option value="sheet-perforate">Perforate</option>
+            
+          
             
           
             
@@ -12480,6 +12685,10 @@ Full specification">
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -12520,7 +12729,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/preview.png" alt="Native preview of Linear holes" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/preview.png" alt="Native preview of Linear holes" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -12727,6 +12936,12 @@ Full specification">
         
           
             
+          
+        
+          
+        
+          
+        
           
         
           
@@ -12987,7 +13202,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/examples/sketch_pattern_linear/model.py"><code>examples/sketch_pattern_linear/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/examples/sketch_pattern_linear/model.py"><code>examples/sketch_pattern_linear/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">count_count</span> <span class="o">=</span> <span class="mi">5</span>
@@ -13275,19 +13490,19 @@ Full specification">
       "volume_mm3": 236481.41622797947
     }
   ],
-  "execution_id": "89b2c72e-c863-45cc-8de5-5a2e566cfa34",
+  "execution_id": "575d3024-ddd0-470c-8427-420ecd37b3a7",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0174 · passed</p>
-  <p>Source revision: <code>5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d</code></p>
-  
+  <p>step0185 · passed (adopted)</p>
+  <p>Source revision: <code>44d1f9093d6591bb5ed4a2baac517a849f0960ec</code></p>
+  <p>Original execution: <code>cc7d3ca008cf6c4203a5467bb1c2a01cc0958764</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -13313,20 +13528,22 @@ Full specification">
     
     <li><details class="forge-details" id="example-api-sketch-linear-pattern" data-workspace-record="API: linear_pattern"><summary>linear_pattern</summary>
       <p>Repeat sketch geometry along a straight row.</p>
-      <p><code>sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)</code></p>
-      <p>Create a row of equally spaced copies of earlier geometry in the same sketch. Count includes the original and must initially evaluate to an integer from 1 to 500. Spacing is the nonzero pitch between adjacent instances, in millimeters. Both count and pitch may contain parameter expressions.
+      <p><code>sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)</code></p>
+      <p>Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original.
+
+**Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form.
 
 **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions.
 
 **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-**Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
+**Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression.
 
 The returned pattern includes the original geometry and its copies.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>source</code> · Shape2D | SketchPattern</dt><dd>Earlier geometry in this Sketch.</dd><dt><code>count</code> · Scalar</dt><dd>Number of instances including the original.</dd><dt><code>spacing</code> · Scalar</dt><dd>Pitch in mm.</dd><dt><code>direction</code> · Axis | Vector</dt><dd>Local in-plane direction.</dd><dt><code>alignment</code> · str</dt><dd>Start (default), center or end position of the original.</dd><dt><code>reversed</code> · bool</dt><dd>Reverse the row direction.</dd><dt><code>auto_suppress</code> · bool</dt><dd>Suppress the exclusive applied cut when a later count becomes zero.</dd></dl>
+        <dl><dt><code>source</code> · Shape2D | SketchPattern</dt><dd>Earlier geometry in this Sketch.</dd><dt><code>count</code> · Scalar | None</dt><dd>Number including the original; omit only with spacing and extent.</dd><dt><code>spacing</code> · Scalar | None</dt><dd>Signed nonzero pitch with count; positive pitch with extent, in mm.</dd><dt><code>extent</code> · Scalar | None</dt><dd>Positive total first-to-last distance in mm.</dd><dt><code>spacing_list</code> · list[Scalar] | None</dt><dd>Positive cyclic gaps in mm with count.</dd><dt><code>copy_at_end</code> · bool</dt><dd>Add the exact end position with spacing and extent.</dd><dt><code>direction</code> · Axis | Vector</dt><dd>Local in-plane direction.</dd><dt><code>alignment</code> · str</dt><dd>Start (default), center or end position of the original.</dd><dt><code>reversed</code> · bool</dt><dd>Reverse the row direction.</dd><dt><code>auto_suppress</code> · bool</dt><dd>Suppress the exclusive applied cut when a later count becomes zero.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/dev/api/sketch/#sketch-linear-pattern">Full API Reference</a></p>
     </details></li>
@@ -13564,107 +13781,25 @@ The returned pattern includes the original geometry and its copies.
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
+            
               
             
               
-                
-              
-                
-              
-                
-              
-                
-              
             
               
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
             
               
                 
@@ -13695,53 +13830,7 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
-                
-              
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -13758,6 +13847,74 @@ The returned pattern includes the original geometry and its copies.
                 
               
                 
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
               
                 
               
@@ -13827,6 +13984,96 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -13887,16 +14134,6 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -13909,15 +14146,9 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
+                
+              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -13945,6 +14176,24 @@ The returned pattern includes the original geometry and its copies.
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -13980,7 +14229,7 @@ The returned pattern includes the original geometry and its copies.
                 
               
                 
-                  <p><a href="#example-spec-skpat-counts" data-forge-record-link>SPEC-SKPAT-COUNTS</a> — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.</p>
+                  <p><a href="#example-spec-skpat-counts" data-forge-record-link>SPEC-SKPAT-COUNTS</a> — Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.</p>
                   
                 
               
@@ -13998,6 +14247,12 @@ The returned pattern includes the original geometry and its copies.
                 
                   <p><a href="#example-spec-skpat-saved" data-forge-record-link>SPEC-SKPAT-SAVED</a> — Supported native patterns and mirrors retain associative geometry across save, reopen and parameter edits. A chained operation binds initial observed curve identities, not an automatically growing set.</p>
                   
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -14064,10 +14319,10 @@ The returned pattern includes the original geometry and its copies.
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SKPAT-NATIVE-SAVED-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/integration/forge/test_sketch_patterns_native.py#L27">Test source</a></p>
-                <code>tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern[linear-5-8-240000-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/native-workers/worker-4/tests/backend.xml">Report</a>
+                <p><code>TEST-SKPAT-NATIVE-SAVED-EXAMPLES</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/tests/integration/forge/test_sketch_patterns_native.py#L27">Test source</a></p>
+                <code>tests/integration/forge/test_sketch_patterns_native.py::test_native_pattern[linear-5-8-240000-10]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/sketch_pattern_linear/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/sketch_pattern_linear/session.json">Wire trace</a>
 
 
               
@@ -14295,6 +14550,24 @@ The returned pattern includes the original geometry and its copies.
     
       
     
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
     
       
         
@@ -14379,12 +14652,6 @@ The returned pattern includes the original geometry and its copies.
       
         
       
-    
-      
-        
-      
-        
-      
         
       
     
@@ -14396,30 +14663,6 @@ The returned pattern includes the original geometry and its copies.
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -14440,54 +14683,6 @@ The returned pattern includes the original geometry and its copies.
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
       
         
       
@@ -14557,6 +14752,96 @@ The returned pattern includes the original geometry and its copies.
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -14600,6 +14885,8 @@ The returned pattern includes the original geometry and its copies.
         
       
     
+      
+        
       
         
       
@@ -14712,7 +14999,7 @@ The returned pattern includes the original geometry and its copies.
         
           <details class="forge-details" id="example-spec-skpat-counts" data-workspace-record="SPEC-SKPAT-COUNTS">
             <summary>SPEC-SKPAT-COUNTS</summary>
-            <p>Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses two counts and shared or independent local pitches.</p>
+            <p>Pattern counts include the original. Counts and pitch can be symbolic with compatible scalar roles. A rectangular grid uses independent distance choices or shared pitch. The count may be derived from pitch and extent.</p>
             
             <p><a href="/lib.py.cad.cbpf/dev/specifications/sketch/patterns/#spec-skpat-counts">Full specification</a></p>
           </details>
@@ -14740,6 +15027,12 @@ The returned pattern includes the original geometry and its copies.
             
             <p><a href="/lib.py.cad.cbpf/dev/specifications/sketch/patterns/#spec-skpat-saved">Full specification</a></p>
           </details>
+        
+      
+        
+      
+        
+      
         
       
         
@@ -14922,7 +15215,7 @@ The returned pattern includes the original geometry and its copies.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0dc9274b0512d9503df9ffe629d57ab5a5157226c5fa171e372ca88b3a1f4c2e.js" integrity="sha256-DcknSwUS2VA9&#43;f/mKdV6taUVcibF&#43;hceNyyoizofTC4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f9b2ad6baa1235c75bc6ec4d79cf5875958a0e7405bae010bf1aa1857b4b58e6.js" integrity="sha256-&#43;bKta6oSNcdbxuxNec9YdZWKDnQFuuAQvxqhhXtLWOY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

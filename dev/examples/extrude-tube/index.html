@@ -17,8 +17,9 @@ from cbpf import Circle2D, Sketch with Sketch(name=&#34;Tube&#34;) as sketch: Ci
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 40, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 10, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tube&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1130.9733552923256 Min: [-5,-5,-4.898587196589414e-16]
-Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;6ff55bbd-b479-4524-a964-248e4a41df01&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/extrude-tube/" itemprop="url" />
+Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;f15d797e-168d-45fe-b108-3c64046a536d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-4/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/examples/extrude-tube/" itemprop="url" />
 
 <meta property="og:title" content="Tube extruded from two concentric circles">
 <meta
@@ -361,6 +362,8 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d" /><link rel="canonica
         
           
         
+          
+        
       
     
       
@@ -612,7 +615,7 @@ model = sketch.extrude(40)
     &#34;reopened_sketch&#34;: true,
     &#34;sketch_identity&#34;: true
   },
-  &#34;execution_id&#34;: &#34;6ff55bbd-b479-4524-a964-248e4a41df01&#34;,
+  &#34;execution_id&#34;: &#34;f15d797e-168d-45fe-b108-3c64046a536d&#34;,
   &#34;expected&#34;: {
     &#34;body_count&#34;: 1,
     &#34;history_count&#34;: 2,
@@ -901,7 +904,7 @@ model = sketch.extrude(40)
       &#34;metadata&#34;: {},
       &#34;name&#34;: &#34;model&#34;,
       &#34;params&#34;: [],
-      &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-2/examples/extrude_tube/model.sc&#34;,
+      &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-4/examples/extrude_tube/model.sc&#34;,
       &#34;redo&#34;: 0,
       &#34;revision&#34;: 2,
       &#34;selection&#34;: [],
@@ -1113,9 +1116,9 @@ model = sketch.extrude(40)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0174 · passed
-  Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
-  
+  step0185 · passed (adopted)
+  Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+  Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
   
 
     
@@ -1139,9 +1142,10 @@ from cbpf import Circle2D, Sketch with Sketch(name=&#34;Tube&#34;) as sketch: Ci
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 40, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 10, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tube&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1130.9733552923256 Min: [-5,-5,-4.898587196589414e-16]
-Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;6ff55bbd-b479-4524-a964-248e4a41df01&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
-	<meta itemprop="wordCount" content="2232">
+Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;f15d797e-168d-45fe-b108-3c64046a536d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-4/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.">
+	<meta itemprop="wordCount" content="2468">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Tube extruded from two concentric circles">
 	<meta name="twitter:description" content="Examples · Open in Workspace
@@ -1152,8 +1156,9 @@ from cbpf import Circle2D, Sketch with Sketch(name=&#34;Tube&#34;) as sketch: Ci
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: 40, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 10, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; }, { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Tube&#34;, &#34;plane&#34;: &#34;XY&#34;, &#34;type&#34;: &#34;sketch&#34; }, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Body1 true 1130.9733552923256 Min: [-5,-5,-4.898587196589414e-16]
-Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;6ff55bbd-b479-4524-a964-248e4a41df01&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-2/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
+Max: [5,5,40] Complete published geometry report { &#34;checks&#34;: { &#34;body_identity&#34;: true, &#34;geometry&#34;: true, &#34;history&#34;: true, &#34;interval&#34;: true, &#34;native_extrusion_count&#34;: true, &#34;reopened_geometry&#34;: true, &#34;reopened_history&#34;: true, &#34;reopened_sketch&#34;: true, &#34;sketch_identity&#34;: true }, &#34;execution_id&#34;: &#34;f15d797e-168d-45fe-b108-3c64046a536d&#34;, &#34;expected&#34;: { &#34;body_count&#34;: 1, &#34;history_count&#34;: 2, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, 0 ], &#34;sketch_count&#34;: 1, &#34;volume_mm3&#34;: 1130.9733552923256 }, &#34;observed&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;features&#34;: [ 2 ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: true, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;Untitled&#34;, &#34;params&#34;: [], &#34;path&#34;: null, &#34;redo&#34;: 0, &#34;revision&#34;: 6, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 4, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;reopened&#34;: { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 5, 5, 40 ], &#34;minimum&#34;: [ -5, -5, -4.898587196589414e-16 ], &#34;name&#34;: &#34;Body1&#34;, &#34;volume_mm3&#34;: 1130.9733552923256 } ], &#34;history&#34;: { &#34;active_sketch&#34;: null, &#34;bodies&#34;: [ { &#34;feature&#34;: 2, &#34;name&#34;: &#34;Body1&#34;, &#34;visible&#34;: true } ], &#34;dirty&#34;: false, &#34;hidden_origin&#34;: [], &#34;marker&#34;: 2, &#34;metadata&#34;: {}, &#34;name&#34;: &#34;model&#34;, &#34;params&#34;: [], &#34;path&#34;: &#34;/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-4/examples/extrude_tube/model.sc&#34;, &#34;redo&#34;: 0, &#34;revision&#34;: 2, &#34;selection&#34;: [], &#34;sketches&#34;: [ { &#34;curves&#34;: 2, &#34;dof&#34;: 2, &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;profiles&#34;: 2, &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wires_ok&#34;: true } ], &#34;timeline&#34;: [ { &#34;id&#34;: 1, &#34;name&#34;: &#34;Tube&#34;, &#34;type&#34;: &#34;Sketch&#34; }, { &#34;id&#34;: 2, &#34;name&#34;: &#34;Extrude1&#34;, &#34;type&#34;: &#34;ExtrudeFeature&#34; } ], &#34;timeline_folders&#34;: [], &#34;undo&#34;: 0, &#34;units&#34;: &#34;mm&#34; }, &#34;sketch&#34;: { &#34;constraints&#34;: [ { &#34;id&#34;: &#34;k1&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 1, &#34;type&#34;: &#34;coincident&#34; }, { &#34;id&#34;: &#34;k2&#34;, &#34;name&#34;: &#34;Coincident&#34;, &#34;p&#34;: 0, &#34;q&#34;: 2, &#34;type&#34;: &#34;coincident&#34; } ], &#34;curves&#34;: [ { &#34;center&#34;: &#34;c1.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c1&#34;, &#34;radius&#34;: 5, &#34;type&#34;: &#34;circle&#34; }, { &#34;center&#34;: &#34;c2.center&#34;, &#34;center_at&#34;: [ 0, 0 ], &#34;construction&#34;: false, &#34;fixed&#34;: false, &#34;fully_constrained&#34;: false, &#34;id&#34;: &#34;c2&#34;, &#34;radius&#34;: 4, &#34;type&#34;: &#34;circle&#34; } ], &#34;dof&#34;: 2, &#34;failing&#34;: [], &#34;fully_constrained&#34;: false, &#34;id&#34;: 1, &#34;links&#34;: [], &#34;name&#34;: &#34;Tube&#34;, &#34;planar_dof&#34;: 2, &#34;plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] }, &#34;points&#34;: [ { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: true, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;origin&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c1.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] }, { &#34;at&#34;: [ 0, 0 ], &#34;fixed&#34;: false, &#34;fully_constrained&#34;: true, &#34;id&#34;: &#34;c2.center&#34;, &#34;link&#34;: null, &#34;world&#34;: [ 0, 0, 0 ] } ], &#34;profiles&#34;: [ { &#34;area_mm2&#34;: 28.27433388230814, &#34;centroid_sketch&#34;: [ -4.922409448679052e-16, -8.408612496854872e-16 ], &#34;curves&#34;: [ &#34;c1&#34; ], &#34;holes&#34;: [ [ &#34;c2&#34; ] ], &#34;index&#34;: 0 }, { &#34;area_mm2&#34;: 50.26548245743669, &#34;centroid_sketch&#34;: [ -2.3567463326187083e-17, 2.1753873374914092e-16 ], &#34;curves&#34;: [ &#34;c2&#34; ], &#34;holes&#34;: [], &#34;index&#34;: 1 } ], &#34;profiles_3d&#34;: [], &#34;status&#34;: &#34;solved&#34;, &#34;visible&#34;: false, &#34;wire_constraints&#34;: [], &#34;wires&#34;: [], &#34;wires_solve&#34;: null, &#34;world_plane&#34;: { &#34;origin&#34;: [ 0, 0, 0 ], &#34;x_dir&#34;: [ 1, 0, 0 ], &#34;y_dir&#34;: [ 0, 1, 0 ] } } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.">
 
     <link rel="preload" href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
     <link href="/lib.py.cad.cbpf/dev/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
@@ -1433,6 +1438,16 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/toobject/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ToObject</span>
     </a>
   </div>
               
@@ -1732,7 +1747,7 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/preview.png" alt="Native preview of Tube extruded from two concentric circles" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/preview.png" alt="Native preview of Tube extruded from two concentric circles" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -2059,6 +2074,8 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
         
           
         
+          
+        
       
     
       
@@ -2203,7 +2220,7 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/examples/extrude_tube/model.py"><code>examples/extrude_tube/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/examples/extrude_tube/model.py"><code>examples/extrude_tube/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Tube&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
@@ -2310,7 +2327,7 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
     "reopened_sketch": true,
     "sketch_identity": true
   },
-  "execution_id": "6ff55bbd-b479-4524-a964-248e4a41df01",
+  "execution_id": "f15d797e-168d-45fe-b108-3c64046a536d",
   "expected": {
     "body_count": 1,
     "history_count": 2,
@@ -2599,7 +2616,7 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
       "metadata": {},
       "name": "model",
       "params": [],
-      "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0174/native-workers/worker-2/examples/extrude_tube/model.sc",
+      "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-4/examples/extrude_tube/model.sc",
       "redo": 0,
       "revision": 2,
       "selection": [],
@@ -2808,12 +2825,12 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0174 · passed</p>
-  <p>Source revision: <code>5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d</code></p>
-  
+  <p>step0185 · passed (adopted)</p>
+  <p>Source revision: <code>44d1f9093d6591bb5ed4a2baac517a849f0960ec</code></p>
+  <p>Original execution: <code>cc7d3ca008cf6c4203a5467bb1c2a01cc0958764</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 
@@ -2831,7 +2848,7 @@ Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d">
     
     <li><details class="forge-details" id="example-api-features-extrude-sketch" data-workspace-record="API: extrude"><summary>extrude</summary>
       <p>Extrude a sketch to create a solid or a cutting tool.</p>
-      <p><code>sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)</code></p>
+      <p><code>sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0, start_offset=0, from_object=None, to_next=False)</code></p>
       <p>Extrude a completed sketch along its plane normal. Use the resulting
 solid on its own, add it to another body with &#43;, or subtract it with -.
 A through-all extrusion is a cutting tool, not a standalone solid.
@@ -2850,7 +2867,26 @@ thickness on each side.
 (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper.
 For example, extrude((-2, 8)) spans -2 to 8 mm along the normal.
 Do not combine a tuple with dir. The scalar distance may contain
-parameter expressions; tuple bounds must be fixed numbers.
+parameter expressions, including independent signed tuple bounds.
+
+**Open and reference bounds.** None inside a tuple is an unbounded
+side; a zero value is a finite endpoint. Open bounds require subtraction
+from the exact support body and cannot be named. For a finite reference
+end use ToObject(plane, offset=0) in the corresponding tuple position.
+Use a reusable parallel construction plane; offset follows that side&#39;s
+travel direction. A body-face end reference is not included in this
+initial contract. For example, extrude((0, ToObject(upper))) extends
+from the sketch to upper.
+
+**Start and next body.** start_offset shifts the start along the sketch
+normal, independent of extrusion direction. from_object selects a
+reusable parallel plane as the start of a finite extrusion. The start
+controls do not combine with open/reference ends or To Next.
+to_next=True stops at the next body in the chosen direction. Use it
+without distance or BOTH; it uses earlier material in declaration order.
+It creates a separate solid or cuts an exact receiver, not an automatic
+join. These modes do not add support for arbitrary faces, occurrences,
+taper, independent text or sheet-specific operations.
 
 **Profile selection.** Use local XY points to select the closed material
 regions to extrude. Each point identifies a region, not a radius or
@@ -2917,7 +2953,7 @@ signed distance must initially be positive when taper is used.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>distance</code> · Scalar | tuple[float, float] | None (mm)</dt><dd>Signed scalar distance or ordered signed extent bounds.</dd><dt><code>through_all</code> · bool</dt><dd>Cut through the entire support body. Use only in subtraction; omit distance, dir and name.</dd><dt><code>dir</code> · Direction | None</dt><dd>Explicit direction for positive scalar magnitude; BOTH is total thickness.</dd><dt><code>name</code> · str | None</dt><dd>Optional name of the resulting body.</dd><dt><code>profiles</code> · list[tuple[float, float]] | SketchProfileSelection | None</dt><dd>Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.</dd><dt><code>taper_deg</code> · Scalar (deg)</dt><dd>Signed draft angle away from the start plane, strictly between -90 and 90.</dd></dl>
+        <dl><dt><code>distance</code> · Scalar | tuple[ExtentSide, ExtentSide] | None (mm)</dt><dd>Signed scalar distance or ordered signed extent bounds.</dd><dt><code>through_all</code> · bool</dt><dd>Cut through the entire support body. Use only in subtraction; omit distance, dir and name.</dd><dt><code>dir</code> · Direction | None</dt><dd>Explicit direction for positive scalar magnitude; BOTH is total thickness.</dd><dt><code>name</code> · str | None</dt><dd>Optional name of the resulting body.</dd><dt><code>profiles</code> · list[tuple[float, float]] | SketchProfileSelection | None</dt><dd>Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.</dd><dt><code>taper_deg</code> · Scalar (deg)</dt><dd>Signed draft angle away from the start plane, strictly between -90 and 90.</dd><dt><code>start_offset</code> · Scalar (mm)</dt><dd>Signed start offset along the sketch normal.</dd><dt><code>from_object</code> · Plane | ConstructionPlane | None</dt><dd>Reusable parallel reference plane defining the finite extrusion start.</dd><dt><code>to_next</code> · bool</dt><dd>One-sided termination at the next body; omit distance and do not use BOTH.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/dev/api/features/#features-extrude-sketch">Full API Reference</a></p>
     </details></li>
@@ -3158,37 +3194,25 @@ signed distance must initially be positive when taper is used.
             
               
             
-            
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
             
               
-                
+            
               
-                
+            
               
-                
+            
               
-                
+            
               
-                
+            
               
-                
+            
               
-                
+            
               
-                
-              
+            
+            
             
               
                 
@@ -3199,7 +3223,17 @@ signed distance must initially be positive when taper is used.
               
                 
               
+                
+              
             
+              
+                
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -3223,10 +3257,30 @@ signed distance must initially be positive when taper is used.
               
                 
               
+                
+              
+                
+              
+                
+              
             
               
                 
-                  <p><a href="#example-spec-extrude-extent" data-forge-record-link>SPEC-EXTRUDE-EXTENT</a> — A finite scalar follows the authored sketch normal; a negative scalar reverses it. Explicit direction uses a positive magnitude, BOTH splits the total thickness, and literal ordered interval bounds span zero. Invalid or ambiguous extents fail.</p>
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+                  <p><a href="#example-spec-extrude-extent" data-forge-record-link>SPEC-EXTRUDE-EXTENT</a> — A finite scalar follows the authored sketch normal; a negative scalar reverses it. Explicit direction uses a positive magnitude, BOTH splits the total thickness, and ordered finite interval bounds initially span zero and may retain independent expressions. Invalid or ambiguous extents fail.</p>
                   
                 
               
@@ -3252,12 +3306,6 @@ signed distance must initially be positive when taper is used.
               
                 
               
-            
-              
-                
-              
-                
-              
                 
               
             
@@ -3269,30 +3317,6 @@ signed distance must initially be positive when taper is used.
                 
               
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -3313,54 +3337,6 @@ signed distance must initially be positive when taper is used.
                 
               
             
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-            
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -3430,6 +3406,96 @@ signed distance must initially be positive when taper is used.
               
                 
               
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
             
               
                 
@@ -3490,16 +3556,6 @@ signed distance must initially be positive when taper is used.
               
                 
               
-            
-              
-                
-              
-                
-              
-                
-              
-                
-              
                 
               
             
@@ -3512,15 +3568,9 @@ signed distance must initially be positive when taper is used.
               
                 
               
+                
+              
             
-              
-                
-              
-                
-              
-                
-              
-                
               
                 
               
@@ -3548,6 +3598,24 @@ signed distance must initially be positive when taper is used.
               
                 
               
+            
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
                 
               
                 
@@ -3579,6 +3647,12 @@ signed distance must initially be positive when taper is used.
                 
               
             
+              
+                
+              
+                
+              
+                
               
                 
               
@@ -3658,10 +3732,10 @@ signed distance must initially be positive when taper is used.
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-EXTRUDE-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/tests/integration/forge/test_extrude_native.py#L33">Test source</a></p>
-                <code>tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_tube-1130.9733552923256-minimum5-maximum5]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/native-workers/worker-2/tests/backend.xml">Report</a>
+                <p><code>TEST-EXTRUDE-NATIVE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/tests/integration/forge/test_extrude_native.py#L33">Test source</a></p>
+                <code>tests/integration/forge/test_extrude_native.py::test_native_extrusion[extrude_tube-1130.9733552923256-minimum5-maximum5]</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/native-workers/worker-4/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/extrude_tube/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/reopen-session.json">Wire trace</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/extrude_tube/session.json">Wire trace</a>
 
 
               
@@ -3719,6 +3793,24 @@ signed distance must initially be positive when taper is used.
           <p>Realize the qualified finite example matrix through one native sketch and one extrusion feature, preserving the sketch identity and literal two-sided interval distances. Retain the expected geometry and sketch plane through save/reopen.</p>
           <p>Realizes: <a href="#example-spec-extrude-extent" data-forge-record-link>SPEC-EXTRUDE-EXTENT</a> <a href="#example-spec-extrude-source" data-forge-record-link>SPEC-EXTRUDE-SOURCE</a> <a href="#example-spec-extrude-examples" data-forge-record-link>SPEC-EXTRUDE-EXAMPLES</a> </p>
         </details>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
       
     
       
@@ -3964,7 +4056,7 @@ signed distance must initially be positive when taper is used.
         
           <details class="forge-details" id="example-spec-extrude-extent" data-workspace-record="SPEC-EXTRUDE-EXTENT">
             <summary>SPEC-EXTRUDE-EXTENT</summary>
-            <p>A finite scalar follows the authored sketch normal; a negative scalar reverses it. Explicit direction uses a positive magnitude, BOTH splits the total thickness, and literal ordered interval bounds span zero. Invalid or ambiguous extents fail.</p>
+            <p>A finite scalar follows the authored sketch normal; a negative scalar reverses it. Explicit direction uses a positive magnitude, BOTH splits the total thickness, and ordered finite interval bounds initially span zero and may retain independent expressions. Invalid or ambiguous extents fail.</p>
             
             <p><a href="/lib.py.cad.cbpf/dev/specifications/features/finite-extrusion/#spec-extrude-extent">Full specification</a></p>
           </details>
@@ -4000,12 +4092,6 @@ signed distance must initially be positive when taper is used.
       
         
       
-    
-      
-        
-      
-        
-      
         
       
     
@@ -4017,30 +4103,6 @@ signed distance must initially be positive when taper is used.
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -4061,54 +4123,6 @@ signed distance must initially be positive when taper is used.
         
       
     
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-      
-        
-      
-        
-      
-        
       
         
       
@@ -4178,6 +4192,96 @@ signed distance must initially be positive when taper is used.
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
       
         
@@ -4238,16 +4342,6 @@ signed distance must initially be positive when taper is used.
       
         
       
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -4260,15 +4354,9 @@ signed distance must initially be positive when taper is used.
       
         
       
+        
+      
     
-      
-        
-      
-        
-      
-        
-      
-        
       
         
       
@@ -4296,6 +4384,24 @@ signed distance must initially be positive when taper is used.
       
         
       
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -4327,6 +4433,12 @@ signed distance must initially be positive when taper is used.
         
       
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -4518,7 +4630,7 @@ signed distance must initially be positive when taper is used.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0dc9274b0512d9503df9ffe629d57ab5a5157226c5fa171e372ca88b3a1f4c2e.js" integrity="sha256-DcknSwUS2VA9&#43;f/mKdV6taUVcibF&#43;hceNyyoizofTC4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f9b2ad6baa1235c75bc6ec4d79cf5875958a0e7405bae010bf1aa1857b4b58e6.js" integrity="sha256-&#43;bKta6oSNcdbxuxNec9YdZWKDnQFuuAQvxqhhXtLWOY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>

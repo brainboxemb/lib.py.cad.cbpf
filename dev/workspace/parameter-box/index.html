@@ -10,13 +10,14 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Editable centered box – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parameter_box/model.py
 from cbpf import Box, Parameter, half, midpoint, num width_mm = 60 wall_mm = 3 inner_mm = Parameter(&#34;inner_mm&#34;, width_mm - 2 * wall_mm) height_mm = Parameter(&#34;height_mm&#34;, 10) scale_ratio = 2 unused_mm = 99 _count = num(scale_ratio) Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm wall_mm 3 mm inner_mm (width_mm - (2 * wall_mm)) mm height_mm 10 mm scale_ratio 2 — Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 30780 Min: [-27,-28.5,-5]
-Max: [27,28.5,5] Complete published geometry report { &#34;after_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 5 ], &#34;minimum&#34;: [ -37, -38.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 56980 } ], &#34;after_parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 74, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 74 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 80, &#34;error&#34;: null, &#34;expression&#34;: &#34;80&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 80 } }, &#34;after_ratio_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 7.5 ], &#34;minimum&#34;: [ -37, -38.5, -7.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 85470 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 27, 28.5, 5 ], &#34;minimum&#34;: [ -27, -28.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30780 } ], &#34;execution_id&#34;: &#34;d6dc1db7-546e-4d31-ba61-5b68ed60bd9d&#34;, &#34;parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 54, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 54 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [27,28.5,5] Complete published geometry report { &#34;after_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 5 ], &#34;minimum&#34;: [ -37, -38.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 56980 } ], &#34;after_parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 74, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 74 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 80, &#34;error&#34;: null, &#34;expression&#34;: &#34;80&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 80 } }, &#34;after_ratio_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 7.5 ], &#34;minimum&#34;: [ -37, -38.5, -7.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 85470 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 27, 28.5, 5 ], &#34;minimum&#34;: [ -27, -28.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30780 } ], &#34;execution_id&#34;: &#34;da4621ef-6cba-49aa-80d6-11d881b0a9f6&#34;, &#34;parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 54, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 54 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference half Return half of a dimension or numeric value.
 half(value)
 Divide the input by two. For example, half(60) returns 30. The result retains the input&#39;s unit and any parameter dependency. Use this function when calculating a radius, half-width or other symmetric dimension from an editable parameter. Parameters value · Scalar Number or parameter expression. Full API Reference
@@ -326,6 +327,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Simple box
+            
+          
+            
+          
             
           
             
@@ -757,6 +762,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Plate sketch with radius and diameter circles
             
           
@@ -1062,6 +1071,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Reusable angled sketch support
+            
+          
+            
+          
             
           
             
@@ -1511,7 +1524,11 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
               Open tray
+            
+          
             
           
             
@@ -1911,6 +1928,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Chain three boxes
             
           
@@ -2219,6 +2240,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+              Linear pattern with fixed extent
+            
+          
+            
               Legacy named cut pattern
             
           
@@ -2252,6 +2277,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Create an associative circular sketch pattern.
+            
+          
+            
+              Linear holes over a fixed extent
             
           
             
@@ -2654,6 +2683,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+          
         
       
         
@@ -2886,6 +2919,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               Ordered occurrence placement
+            
+          
+            
+          
             
           
             
@@ -3363,6 +3400,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
               Plate sketch
             
           
@@ -3624,6 +3665,10 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
               on top
+            
+          
+            
+          
             
           
             
@@ -4100,9 +4145,15 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
+            
+          
         
       
         
+          
+            
           
             
           
@@ -4454,9 +4505,15 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
+            
+          
         
       
         
+          
+            
+          
+            
           
             
           
@@ -5706,7 +5763,7 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
       &#34;volume_mm3&#34;: 30780
     }
   ],
-  &#34;execution_id&#34;: &#34;d6dc1db7-546e-4d31-ba61-5b68ed60bd9d&#34;,
+  &#34;execution_id&#34;: &#34;da4621ef-6cba-49aa-80d6-11d881b0a9f6&#34;,
   &#34;parameters&#34;: {
     &#34;height_mm&#34;: {
       &#34;comment&#34;: &#34;&#34;,
@@ -5798,9 +5855,9 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
     Execution evidenceGeometry verificationIRNative modelNative session traceSaved-edit trace
   
   Qualification context
-  step0174 · passed
-  Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
-  
+  step0185 · passed (adopted)
+  Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+  Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
   
 
 
@@ -5929,13 +5986,14 @@ Helper calls outside the selected model, local assignments, bare calls and assig
 
 	<meta itemprop="name" content="Editable centered box">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parameter_box/model.py
 from cbpf import Box, Parameter, half, midpoint, num width_mm = 60 wall_mm = 3 inner_mm = Parameter(&#34;inner_mm&#34;, width_mm - 2 * wall_mm) height_mm = Parameter(&#34;height_mm&#34;, 10) scale_ratio = 2 unused_mm = 99 _count = num(scale_ratio) Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm wall_mm 3 mm inner_mm (width_mm - (2 * wall_mm)) mm height_mm 10 mm scale_ratio 2 — Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 30780 Min: [-27,-28.5,-5]
-Max: [27,28.5,5] Complete published geometry report { &#34;after_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 5 ], &#34;minimum&#34;: [ -37, -38.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 56980 } ], &#34;after_parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 74, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 74 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 80, &#34;error&#34;: null, &#34;expression&#34;: &#34;80&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 80 } }, &#34;after_ratio_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 7.5 ], &#34;minimum&#34;: [ -37, -38.5, -7.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 85470 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 27, 28.5, 5 ], &#34;minimum&#34;: [ -27, -28.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30780 } ], &#34;execution_id&#34;: &#34;d6dc1db7-546e-4d31-ba61-5b68ed60bd9d&#34;, &#34;parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 54, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 54 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [27,28.5,5] Complete published geometry report { &#34;after_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 5 ], &#34;minimum&#34;: [ -37, -38.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 56980 } ], &#34;after_parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 74, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 74 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 80, &#34;error&#34;: null, &#34;expression&#34;: &#34;80&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 80 } }, &#34;after_ratio_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 7.5 ], &#34;minimum&#34;: [ -37, -38.5, -7.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 85470 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 27, 28.5, 5 ], &#34;minimum&#34;: [ -27, -28.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30780 } ], &#34;execution_id&#34;: &#34;da4621ef-6cba-49aa-80d6-11d881b0a9f6&#34;, &#34;parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 54, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 54 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference half Return half of a dimension or numeric value.
 half(value)
 Divide the input by two. For example, half(60) returns 30. The result retains the input&#39;s unit and any parameter dependency. Use this function when calculating a radius, half-width or other symmetric dimension from an editable parameter. Parameters value · Scalar Number or parameter expression. Full API Reference
@@ -5950,17 +6008,18 @@ Parameter(name, value, *, unit=None)
 Use Parameter to give a number or mathematical expression a name in the model. A numeric value defines an input dimension. A value calculated from other parameters defines a named dependent expression. Only parameters used by the geometry or its dependencies appear in the CAD parameter table. **Automatic declarations.** When Forge loads a model script, direct public numeric assignments at module level become parameters. For example, width_mm = 60 declares an editable length. Assigning a mathematical expression retains its dependencies but does not automatically give the expression a new parameter name. Assigning an existing Parameter does not create another parameter. Use Parameter explicitly for a named dependent dimension or when constructing models programmatically. **Constants and temporary variables.** Names beginning with an underscore and uppercase names are not automatically published as parameters. An uppercase module constant with a recognized length or angle suffix, such as PITCH_MM = 100, retains its unit as a fixed dimension. Suffix matching is case-insensitive. Uppercase constants without a dimensional suffix remain ordinary Python values. These constants can also be used inside functions and classes. Local variables and class attributes are not automatically converted to parameters. **Units.** Lengths are calculated in millimeters and angles in degrees. Supported display units are mm, cm, m, in, ft, deg and rad. A numeric declaration uses its specified or inferred unit. Numeric literals in dimensional arithmetic use millimeters or degrees, not the display unit of another operand. Use an empty unit for a dimensionless factor. The num function returns the current value in millimeters or degrees. **Function-based models.** When a plain Python function is selected by model = function(...), its public numeric arguments become parameters, including defaults and overrides. This works for local functions, imported functions, aliases and qualified module calls, including supported presentation chains. Existing symbolic arguments retain their original identities and expressions. Forge&#39;s own modeling functions retain their documented argument behavior. Helper calls outside the selected model, local assignments, bare calls and assignments inside imported modules remain ordinary Python. No special import syntax is needed. **Components.** An explicitly selected local or imported class decorated with @component also exposes its public numeric constructor inputs or fields. Calls that construct child components retain their literal defaults and passed expressions. Use an explicit Parameter for an independent dimension inside a child component. Parameters name · str Name used in the model parameter table. value · Scalar Initial numeric value or expression based on other parameters. unit · str | None Display unit; if omitted, infer it from the name or use. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="2247">
+	<meta itemprop="wordCount" content="2265">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Editable centered box">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Published native model preview Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/parameter_box/model.py
 from cbpf import Box, Parameter, half, midpoint, num width_mm = 60 wall_mm = 3 inner_mm = Parameter(&#34;inner_mm&#34;, width_mm - 2 * wall_mm) height_mm = Parameter(&#34;height_mm&#34;, 10) scale_ratio = 2 unused_mm = 99 _count = num(scale_ratio) Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit width_mm 60 mm wall_mm 3 mm inner_mm (width_mm - (2 * wall_mm)) mm height_mm 10 mm scale_ratio 2 — Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;height&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;length&#34;: { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: { &#34;left&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;&#43;&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;operator&#34;: &#34;/&#34;, &#34;right&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;type&#34;: &#34;binary&#34; } }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;left&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 60 }, &#34;name&#34;: &#34;width_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;operator&#34;: &#34;-&#34;, &#34;right&#34;: { &#34;left&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;operator&#34;: &#34;*&#34;, &#34;right&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 3 }, &#34;name&#34;: &#34;wall_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;type&#34;: &#34;binary&#34; }, &#34;name&#34;: &#34;inner_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 10 }, &#34;name&#34;: &#34;height_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 2 }, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 30780 Min: [-27,-28.5,-5]
-Max: [27,28.5,5] Complete published geometry report { &#34;after_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 5 ], &#34;minimum&#34;: [ -37, -38.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 56980 } ], &#34;after_parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 74, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 74 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 80, &#34;error&#34;: null, &#34;expression&#34;: &#34;80&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 80 } }, &#34;after_ratio_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 7.5 ], &#34;minimum&#34;: [ -37, -38.5, -7.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 85470 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 27, 28.5, 5 ], &#34;minimum&#34;: [ -27, -28.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30780 } ], &#34;execution_id&#34;: &#34;d6dc1db7-546e-4d31-ba61-5b68ed60bd9d&#34;, &#34;parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 54, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 54 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0174 · passed
-Source revision: 5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d
+Max: [27,28.5,5] Complete published geometry report { &#34;after_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 5 ], &#34;minimum&#34;: [ -37, -38.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 56980 } ], &#34;after_parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 74, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 74 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 80, &#34;error&#34;: null, &#34;expression&#34;: &#34;80&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 80 } }, &#34;after_ratio_edit&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 37, 38.5, 7.5 ], &#34;minimum&#34;: [ -37, -38.5, -7.5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 85470 } ], &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 27, 28.5, 5 ], &#34;minimum&#34;: [ -27, -28.5, -5 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 30780 } ], &#34;execution_id&#34;: &#34;da4621ef-6cba-49aa-80d6-11d881b0a9f6&#34;, &#34;parameters&#34;: { &#34;height_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 10, &#34;error&#34;: null, &#34;expression&#34;: &#34;10&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;height_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 10 }, &#34;inner_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 54, &#34;error&#34;: null, &#34;expression&#34;: &#34;(width_mm - (2 * wall_mm))&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;inner_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d1&#34;, &#34;d2&#34; ], &#34;uses&#34;: [ &#34;width_mm&#34;, &#34;wall_mm&#34; ], &#34;value&#34;: 54 }, &#34;scale_ratio&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 2, &#34;error&#34;: null, &#34;expression&#34;: &#34;2&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;scale_ratio&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;&#34;, &#34;used_by&#34;: [ &#34;d3&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 2 }, &#34;wall_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 3, &#34;error&#34;: null, &#34;expression&#34;: &#34;3&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;wall_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 3 }, &#34;width_mm&#34;: { &#34;comment&#34;: &#34;&#34;, &#34;display_value&#34;: 60, &#34;error&#34;: null, &#34;expression&#34;: &#34;60&#34;, &#34;favorite&#34;: false, &#34;name&#34;: &#34;width_mm&#34;, &#34;source&#34;: &#34;user&#34;, &#34;unit&#34;: &#34;mm&#34;, &#34;used_by&#34;: [ &#34;d2&#34;, &#34;inner_mm&#34; ], &#34;uses&#34;: [], &#34;value&#34;: 60 } }, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Saved-edit trace Qualification context step0185 · passed (adopted)
+Source revision: 44d1f9093d6591bb5ed4a2baac517a849f0960ec
+Original execution: cc7d3ca008cf6c4203a5467bb1c2a01cc0958764 · Adoption evidence.
 Related record Overview API Reference half Return half of a dimension or numeric value.
 half(value)
 Divide the input by two. For example, half(60) returns 30. The result retains the input&#39;s unit and any parameter dependency. Use this function when calculating a radius, half-width or other symmetric dimension from an editable parameter. Parameters value · Scalar Number or parameter expression. Full API Reference
@@ -6254,6 +6313,16 @@ No explicit example-to-verification evidence link in this projection.">
       
     >
       <span class="hx:min-w-0 [word-break:break-word]">ScalePivot</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/geometry/toobject/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">ToObject</span>
     </a>
   </div>
               
@@ -6886,6 +6955,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="sphere">Sphere</option>
             
           
@@ -7264,6 +7337,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate-radius">Plate sketch with radius and diameter circles</option>
             
           
@@ -7569,6 +7646,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="reusable-construction-plane">Reusable angled sketch support</option>
+            
+          
+            
+          
             
           
             
@@ -8018,7 +8099,11 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
               <option value="shell-box">Open tray</option>
+            
+          
             
           
             
@@ -8418,6 +8503,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="triple-join">Chain three boxes</option>
             
           
@@ -8726,6 +8815,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+              <option value="shape-pattern-extent">Linear pattern with fixed extent</option>
+            
+          
+            
               <option value="shape-pattern-feature">Legacy named cut pattern</option>
             
           
@@ -8759,6 +8852,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="sketch-pattern-circular">Create an associative circular sketch pattern.</option>
+            
+          
+            
+              <option value="sketch-pattern-extent">Linear holes over a fixed extent</option>
             
           
             
@@ -9161,6 +9258,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Components and assemblies">
@@ -9393,6 +9494,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="occurrence-placement">Ordered occurrence placement</option>
+            
+          
+            
+          
             
           
             
@@ -9870,6 +9975,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="sketch-plate">Plate sketch</option>
             
           
@@ -10131,6 +10240,10 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="on-top">on top</option>
+            
+          
+            
+          
             
           
             
@@ -10607,9 +10720,15 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
+            
+          
+            
+          
         </optgroup>
       
         <optgroup label="Sheet metal">
+          
+            
           
             
           
@@ -10919,6 +11038,8 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="sheet-perforate">Perforate</option>
+            
+          
             
           
             
@@ -11282,6 +11403,10 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+          
+            
+          
+            
               <option value="technical-drawing">Technical plate drawing</option>
             
           
@@ -11322,7 +11447,7 @@ No explicit example-to-verification evidence link in this projection.">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/parameter_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/parameter_box/preview.png" alt="Native preview of Editable centered box" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/parameter_box/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/parameter_box/preview.png" alt="Native preview of Editable centered box" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -11794,7 +11919,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d/examples/parameter_box/model.py"><code>examples/parameter_box/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44d1f9093d6591bb5ed4a2baac517a849f0960ec/examples/parameter_box/model.py"><code>examples/parameter_box/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">half</span><span class="p">,</span> <span class="n">midpoint</span><span class="p">,</span> <span class="n">num</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">width_mm</span> <span class="o">=</span> <span class="mi">60</span>
@@ -12213,7 +12338,7 @@ No explicit example-to-verification evidence link in this projection.">
       "volume_mm3": 30780
     }
   ],
-  "execution_id": "d6dc1db7-546e-4d31-ba61-5b68ed60bd9d",
+  "execution_id": "da4621ef-6cba-49aa-80d6-11d881b0a9f6",
   "parameters": {
     "height_mm": {
       "comment": "",
@@ -12302,12 +12427,12 @@ No explicit example-to-verification evidence link in this projection.">
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/parameter_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/parameter_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/parameter_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/parameter_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/parameter_box/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/618f8a1792796e7ec04e5f34a8abb30637408268/step0174/examples/parameter_box/reopen-session.json">Saved-edit trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/parameter_box/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/parameter_box/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/parameter_box/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/parameter_box/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/parameter_box/session.json">Native session trace</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/examples/parameter_box/reopen-session.json">Saved-edit trace</a></li></ul>
   
   <h2>Qualification context</h2>
-  <p>step0174 · passed</p>
-  <p>Source revision: <code>5209f5fbdfc65ad6082f5f5f1d3ea19b8dc7120d</code></p>
-  
+  <p>step0185 · passed (adopted)</p>
+  <p>Source revision: <code>44d1f9093d6591bb5ed4a2baac517a849f0960ec</code></p>
+  <p>Original execution: <code>cc7d3ca008cf6c4203a5467bb1c2a01cc0958764</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/fb575d1332a0da550ad2e6b1f0edadbcd7b44e3f/current/step0185/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -12541,7 +12666,7 @@ Helper calls outside the selected model, local assignments, bare calls and assig
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.0dc9274b0512d9503df9ffe629d57ab5a5157226c5fa171e372ca88b3a1f4c2e.js" integrity="sha256-DcknSwUS2VA9&#43;f/mKdV6taUVcibF&#43;hceNyyoizofTC4="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.f9b2ad6baa1235c75bc6ec4d79cf5875958a0e7405bae010bf1aa1857b4b58e6.js" integrity="sha256-&#43;bKta6oSNcdbxuxNec9YdZWKDnQFuuAQvxqhhXtLWOY="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
