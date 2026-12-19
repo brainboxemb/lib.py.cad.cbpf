@@ -62,6 +62,8 @@ Exact saved feature identity is checked during replay.
 
 Qualification was 123.5 s shorter; CAD was 100.6 s shorter. The CAD inventory changes by 5 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.6 s) and `test_native_composed_seat_on_orthogonal_arms` (12.0 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 796 common cases: 1025.3 → 714.9 summed case-seconds; 5 added identities (4.5 s), 0 removed (0.0 s). Median matched-case time ratio 0.72 across 791 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_split_replay` (4 cases, 4.3 s); `test_public_split` (1 cases, 0.3 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0164/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0165/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 Early feedback identified import/format issues and an exact adapter
 dependency declaration. A genuine planner failure requested a scalar
 centre from a material collection; lowering the partition before scalar

@@ -60,6 +60,8 @@ volume 3003.0371434285585 mm³. No catalog source or acceptance migration.
 
 Qualification was 15.5 s shorter; CAD was 8.9 s shorter. The CAD inventory changes by 12 cases and 8 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (22.1 s) and `test_native_composed_seat_on_orthogonal_arms` (18.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 729 common cases: 924.8 → 855.5 summed case-seconds; 12 added identities (65.2 s), 0 removed (0.0 s). Median matched-case time ratio 0.89 across 727 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_symbolic_pattern_tool` (8 cases, 45.3 s); `test_public_symbolic_pattern_tool` (3 cases, 16.1 s); `test_public_symbolic_cylinder_repeat` (1 cases, 3.9 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0160/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0161/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 Corrected lint/format and an architecture dependency failure by
 retaining recognition in the existing shape planner and passing the
 typed chain to the Boolean translator. No architecture assertions,
