@@ -184,30 +184,60 @@ def test_restricted_origin_preserves_exact_receiver_and_role():
         ModelIR((cut,))
 
 
-def test_owner_and_planner_consult_shared_continuation_policy(monkeypatch):
-    """Given: A valid moved scale and a policy that refuses its continuation.
+@pytest.mark.parametrize(
+    ("family", "restriction", "owner_message", "planner_message"),
+    [
+        (
+            "scale",
+            RestrictedMaterial.SCALED,
+            "contiguous transform chain",
+            "ordered Scale, Move and Rotate",
+        ),
+        (
+            "retained",
+            RestrictedMaterial.RETAINED_SPLIT,
+            "Split",
+            "Retained Split supports only relative Move",
+        ),
+        (
+            "selected",
+            RestrictedMaterial.RETAINED_SPLIT,
+            "Split",
+            "Retained Split supports only relative Move",
+        ),
+    ],
+)
+def test_owner_and_planner_consult_shared_continuation_policy(
+    monkeypatch, family, restriction, owner_message, planner_message
+):
+    """Given: A valid moved restricted result and a changed continuation policy.
     When: Validate ownership and separately plan the existing model.
     Then: Both independent checks consult the shared policy.
     """
     stock = ShapeIR(BoxIR(20, 8, 6))
-    scale = ShapeIR(ScaleIR(stock, 2))
-    moved = ShapeIR(BodyMoveIR(scale, (1, 0, 0)))
+    if family == "scale":
+        source = ShapeIR(ScaleIR(stock, 2))
+    elif family == "retained":
+        source = ShapeIR(SplitIR(stock, Plane.YZ, Keep.POSITIVE))
+    else:
+        source = ShapeIR(SplitSideIR(ShapeIR(SplitIR(stock, Plane.YZ)), Keep.POSITIVE))
+    moved = ShapeIR(BodyMoveIR(source, (1, 0, 0)))
     model = ModelIR((moved,))
     original = RestrictedMaterial.accepts
 
-    def accepts(restriction, use):
-        if restriction is RestrictedMaterial.SCALED and use is MaterialUse.MOVE:
+    def accepts(kind, use):
+        if kind is restriction and use is MaterialUse.MOVE:
             return False
-        return original(restriction, use)
+        return original(kind, use)
 
     monkeypatch.setattr(RestrictedMaterial, "accepts", accepts)
-    with pytest.raises(ForgeError, match="contiguous transform chain"):
+    with pytest.raises(ForgeError, match=owner_message):
         ModelIR((moved,))
 
     # Isolate the planner check from the owner audit, already tested above.
     translator = ShapeTranslator()
     monkeypatch.setattr(translator, "validate_pattern_tool_uses", lambda model: None)
-    with pytest.raises(ForgeError, match="ordered Scale, Move and Rotate"):
+    with pytest.raises(ForgeError, match=planner_message):
         translator.plan_model(model)
 
 
@@ -288,3 +318,26 @@ def test_scale_and_split_share_stable_moved_stock_policy():
     ):
         with pytest.raises(ForgeError, match="stable unannotated"):
             ShapeTranslator().plan_model(ModelIR((result,)))
+
+
+def test_independent_restricted_histories_and_ordinary_root():
+    """Given: Independent scaled, retained and ordinary material roots.
+    When: Plan the same Move on all three.
+    Then: Preserve the exact receivers and only mark the retained Split Move.
+    """
+    scaled = ShapeIR(ScaleIR(ShapeIR(BoxIR(20, 8, 6)), 2))
+    retained = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ, Keep.POSITIVE))
+    ordinary = ShapeIR(BoxIR(20, 8, 6))
+    results = tuple(
+        ShapeIR(BodyMoveIR(source, (3, 0, 0)))
+        for source in (scaled, retained, ordinary)
+    )
+    commands, roots = ShapeTranslator().plan_model(ModelIR(results))
+    assert roots == (2, 5, 7)
+    for root, target, is_retained in zip(
+        (2, 5, 7), (1, 4, 6), (False, True, False), strict=True
+    ):
+        step = commands[root]
+        assert step.target == target
+        assert isinstance(step.command, MoveCommand)
+        assert step.command.retained_split is is_retained

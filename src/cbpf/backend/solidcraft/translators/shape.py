@@ -222,8 +222,15 @@ class ShapeTranslator:
         for index in dict.fromkeys(copies.results.values()):
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
-        scale_history: set[int] = set()
-        retained_history: set[int] = set()
+        restricted_history: dict[ResultKey, RestrictedMaterial] = {}
+        owner_restricted = (
+            model.configuration is not None
+            or bool(switches)
+            or (
+                owner is not None
+                and (owner.material is not None or owner.appearance is not None)
+            )
+        )
         for index, step in enumerate(commands):
             target_index = step.target_index
             if isinstance(step.tool, ResultRef) or any(
@@ -242,30 +249,21 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Independent lettering requires an unannotated terminal result."
                 )
-            if step.fixed_targets and (
-                index not in roots
-                or (
-                    owner is not None
-                    and (owner.material is not None or owner.appearance is not None)
-                )
-                or model.configuration is not None
-                or switches
-            ):
+            if step.fixed_targets and (index not in roots or owner_restricted):
                 raise _copy_error(
                     "Joint cut requires an unconfigured, unannotated root result."
                 )
+            stable_scalar_source = (
+                isinstance(step.command, (ScaleCommand, SplitCommand))
+                and target_index is not None
+                and step.tool is None
+                and commands[target_index].result_role == "single"
+                and not owner_restricted
+            )
             if isinstance(step.command, ScaleCommand) and (
-                target_index is None
-                or step.tool is not None
-                or commands[target_index].result_role != "single"
-                or model.configuration is not None
-                or switches
+                not stable_scalar_source
                 or step.material is not None
                 or step.appearance is not None
-                or (
-                    owner is not None
-                    and (owner.material is not None or owner.appearance is not None)
-                )
             ):
                 raise _copy_error(
                     "Scale requires an unannotated transform chain and stable scalar source."
@@ -279,13 +277,9 @@ class ShapeTranslator:
                 or step.feature_target is not None
                 or step.pattern_source
             )
-            use = step.command.material_use
-            if isinstance(step.command, ScaleCommand) or step.target in scale_history:
-                if not RestrictedMaterial.SCALED.accepts(use) or not plain_continuation:
-                    raise _copy_error(
-                        "Scale history supports only ordered Scale, Move and Rotate."
-                    )
-                scale_history.add(index)
+            restriction = (
+                restricted_history.get(step.target) if step.target is not None else None
+            )
             if isinstance(step.target, ResultRef):
                 producer = commands[step.target.producer].command
                 if (
@@ -294,17 +288,25 @@ class ShapeTranslator:
                     or step.target.role not in ("positive", "negative")
                 ):
                     raise _copy_error("Expected an exact oriented Split producer.")
-            if step.target in retained_history or isinstance(step.target, ResultRef):
+                restriction = RestrictedMaterial.RETAINED_SPLIT
+            if restriction is None and isinstance(step.command, ScaleCommand):
+                restriction = RestrictedMaterial.SCALED
+            if restriction is not None:
                 if (
-                    not RestrictedMaterial.RETAINED_SPLIT.accepts(use)
+                    not restriction.accepts(step.command.material_use)
                     or not plain_continuation
                 ):
-                    raise _copy_error("Retained Split supports only relative Move.")
-                assert isinstance(step.command, MoveCommand)
-                commands[index] = replace(
-                    step, command=replace(step.command, retained_split=True)
-                )
-                retained_history.add(index)
+                    raise _copy_error(
+                        "Scale history supports only ordered Scale, Move and Rotate."
+                        if restriction is RestrictedMaterial.SCALED
+                        else "Retained Split supports only relative Move."
+                    )
+                restricted_history[index] = restriction
+                if restriction is RestrictedMaterial.RETAINED_SPLIT:
+                    assert isinstance(step.command, MoveCommand)
+                    commands[index] = replace(
+                        step, command=replace(step.command, retained_split=True)
+                    )
             if isinstance(step.command, SplitCommand) and (
                 (
                     step.command.keep is Keep.BOTH
@@ -312,15 +314,7 @@ class ShapeTranslator:
                     and index not in roots
                 )
                 or (step.command.role_outputs and step.command.keep is not Keep.BOTH)
-                or target_index is None
-                or step.tool is not None
-                or commands[target_index].result_role != "single"
-                or model.configuration is not None
-                or switches
-                or (
-                    owner is not None
-                    and (owner.material is not None or owner.appearance is not None)
-                )
+                or not stable_scalar_source
             ):
                 raise _copy_error(
                     "Split requires an unannotated result and stable scalar source."
@@ -329,28 +323,26 @@ class ShapeTranslator:
                 isinstance(step.command, SplitCommand)
                 and step.command.keep is not Keep.BOTH
             ):
-                retained_history.add(index)
+                restricted_history[index] = RestrictedMaterial.RETAINED_SPLIT
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
                 source = commands[result_producer(dependency)]
-                if dependency in scale_history and (
-                    step.target != dependency or index not in scale_history
+                dependency_restriction = restricted_history.get(dependency)
+                if dependency_restriction is not None and (
+                    step.target != dependency
+                    or restricted_history.get(index) is not dependency_restriction
                 ):
                     raise _copy_error(
                         "Scale history cannot be used as an independent operand."
+                        if dependency_restriction is RestrictedMaterial.SCALED
+                        else "Retained Split cannot be an independent operand."
                     )
                 if source.result_role == "terminal_joint":
                     raise _copy_error("Joint material results are terminal.")
-                if dependency in retained_history and (
-                    step.target != dependency or index not in retained_history
-                ):
-                    raise _copy_error(
-                        "Retained Split cannot be an independent operand."
-                    )
                 if (
                     source.result_role == "terminal_split"
-                    and dependency not in retained_history
+                    and dependency_restriction is not RestrictedMaterial.RETAINED_SPLIT
                     and not (
                         dependency == step.target and isinstance(dependency, ResultRef)
                     )
@@ -379,16 +371,18 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
-        if any(
-            index not in roots and _available(index, commands)
-            for index in scale_history
+        for restriction, message in (
+            (RestrictedMaterial.SCALED, "Scale history must end at one authored root."),
+            (
+                RestrictedMaterial.RETAINED_SPLIT,
+                "Retained Split history must end at one authored root.",
+            ),
         ):
-            raise _copy_error("Scale history must end at one authored root.")
-        if any(
-            index not in roots and _available(index, commands)
-            for index in retained_history
-        ):
-            raise _copy_error("Retained Split history must end at one authored root.")
+            if any(
+                kind is restriction and key not in roots and _available(key, commands)
+                for key, kind in restricted_history.items()
+            ):
+                raise _copy_error(message)
         _bind_projection_sources(commands, roots, model.objects, owner)
         _validate_sheet_plan(commands, roots)
         for switch in switches:
