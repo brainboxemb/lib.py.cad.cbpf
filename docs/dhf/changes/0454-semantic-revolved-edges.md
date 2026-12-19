@@ -418,6 +418,26 @@ that missing original boundaries fail before a projected constraint binds.
 
 Full Draft [50465618647](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50465618647) at `9548584f` passed all primary layers: 2,690 unit, 516 source integration, 539 tooling, ten architecture and 971 CAD cases (4,726), plus API evidence. CAD elapsed 228.4 s, full qualification 296.0 s, four workers and 1,061 observed CLI launches. This verifies the bounded corner/pivot persistence correction (92 fewer repeated rounds), following the earlier verified 152-round primitive correction, and the placement, observed-effect and material ownership changes. The elapsed difference from 464.6 s is observed, not a controlled attribution to these changes; the 180 s objective remains open. The next sketch relationship binding correction is implemented on this successor and awaits exact-head qualification.
 
+### R6 — one planned restricted-material continuation
+
+At `ed880161`, ShapeTranslator.plan_model stores Scale and retained Split
+history in two parallel sets, with duplicated continuation, independent
+operand and final-root validation. Use one map from exact planned result
+keys to RestrictedMaterial, and the existing accepts(MaterialUse) rule.
+Keep selected Split role admission (exact producer and role) separate
+from the result of a Move; never register a complete partition as a
+scalar result. Preserve the existing retained Move lowering flag and
+command-specific diagnostics. Share the stable scalar input and owner
+configuration/annotation conditions between Scale and Split; the
+Scale-only per-command presentation check and Split role-output rules
+remain explicit. This is planning eligibility, not another execution
+ledger or an expansion of the neutral contract. Extend the existing
+policy consultation regression to Scale, retained Split and selected
+Split, isolating the planner from neutral ownership; verify two distinct
+restricted histories and an ordinary root can coexist without leaking
+state. Existing complete/retained role, scalar and saved-edit matrices
+remain unchanged. No public API or MitCAD changes.
+
 ## 7. Supporting records
 
 This change document contains the current decision, scope, impact
