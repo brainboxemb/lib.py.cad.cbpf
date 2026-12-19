@@ -542,6 +542,24 @@ been added or changed. Draft 50534150424 stopped at formatting before
 typing and unit tests; the affected formatting is corrected in this
 implementation. The next software run must verify both checkpoints.
 
+Standalone contour migration checkpoint: use the explicit Copy2DIR and
+Mirror2DIR in Contour2D outside Sketch. Resolve named members from the
+original contour definition, using Copy2DIR or Mirror2DIR as the reference
+owner when they create an independent contour identity. Move preserves
+that identity. The same lookup must be used by Shape3D profile provenance
+so a reference from a transformed contour is accepted on its extrusion,
+but not on an independent copy. Preserve the existing direct named Draft
+restriction: an independently moved standalone profile remains outside
+its supported scope. Standalone extrusion already obtains calculated
+coordinates through entity_geometry(). Check exact source and operation
+identity, named selection, arc coordinates and the existing Draft
+restriction. Sketch-owned authoring remains the separate A03.11 checkpoint.
+
+Direct IR verification: [Draft 50534606214](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50534606214)
+passed (12 architecture tests and 2,720 unit tests). Run 50534494765
+stopped at a docstring formatting rule; corrected in `fabac325`.
+No measured CAD geometry was checked in these Draft runs.
+
 #### A03.11 — Sketch entity ownership
 
 **Status:** open.
