@@ -56,6 +56,8 @@ Existing literal XYZ intent and behavior remain unchanged.
 
 Qualification was 163.7 s longer; CAD was 138.6 s longer. The CAD inventory changes by 20 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (22.7 s) and `test_native_composed_seat_on_orthogonal_arms` (19.0 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 844 common cases: 752.2 → 1097.8 summed case-seconds; 20 added identities (52.3 s), 0 removed (0.0 s). Median matched-case time ratio 1.40 across 831 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_associative_scale_corner` (8 cases, 23.4 s); `test_adapter_associative_scale_repeat` (4 cases, 12.3 s); `test_adapter_associative_scale_symmetric` (3 cases, 10.7 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0168/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0169/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 Corrected candidate import, format and typing failures without relaxing
 gates. Corrected the focused library_tests selection to include only
 backend paths; the runner independently executes unit and source
