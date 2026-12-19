@@ -903,10 +903,9 @@ class ShapeTranslator:
         ):
             if parent != (0, 0, 0):
                 raise _copy_error("Retained Split requires an owner-local Move.")
-            return plan_transform(
-                shape, geometry, parent, _PlanContext(self, commands, copies)
-            )
-        position = _position(shape, parent)
+            position = parent
+        else:
+            position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             return plan_pattern(
                 shape, geometry, parent, _PlanContext(self, commands, copies)
