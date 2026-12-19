@@ -83,6 +83,8 @@ flowchart LR
 
 Use ordinary typed functions for individual modeling operations. Sketch and Path need temporary builders because their construction may take several calls. Component continues to use the existing authoring scope. Do not introduce a second model or root registry.
 
+The frontend creates and registers IR definitions. It does not replace a Move with the calculated position. The IR calculates positions, orientations or other geometry properties when a consumer needs them. These calculations retain symbolic parameters and do not modify the model. The compiler collects and validates the IR. The backend decides how to execute the operations in CAD. For example, it may create a moved primitive directly at its final position. A separate optimizer is not required for this change.
+
 ### 3.3 Workplanes
 
 Keep the existing Plane, ConstructionPlaneIR, Reference, Face and SketchDimensionsIR types. A Sketch stores geometry in local XY coordinates and a plane or support that places it in 3D. A Move inside a sketch moves the selected geometry, not the workplane.
@@ -332,19 +334,19 @@ Update the affected examples, IR expectations and CAD translation tests. Verify 
 
 A Move of an attached or aligned primitive must keep the original Attach or Align operation and the later Move. Check both reference points, orientation and the resulting position. Preserve existing restrictions on repeated attachment.
 
-#### A03.09 — Store original sketch entities
+#### A03.09 — Keep the current IR expression for each sketch entity
 
-**Status:** open.
+**Status:** open; revised design proposal.
 
-A Sketch currently replaces a circle with a moved circle when move() is called. The original circle and its displacement are then lost.
+The current frontend method `Sketch._move()` calls `Entity2DIR.translated()` and replaces the entry in `Sketch._entities` with a new entity at the calculated position. The completed SketchIR therefore does not contain the individual Move operations.
 
-Add `SketchIR.seeds` for the original entity definitions. Each entry has a stable local index. A circle created at index 0 keeps that index when it moves. Do not store another independent list of final geometry.
+Keep the existing entity index. Change its stored value from a positioned Entity2DIR to the current Shape2DIR expression. Each Move2DIR refers to the previous expression through `source`. The original Circle2DIR remains reachable through that reference. A separate `seeds` collection is not required.
 
 #### A03.10 — Store sketch operations in call order
 
 **Status:** open; requires the local reference rules in A07.
 
-Add one `SketchIR.operations` collection. It records transformations, patterns and associative mirrors in the order called. Remove the separate stored pattern history.
+Keep one `SketchIR.operations` collection for the order of transformations, patterns and associative mirrors. Refer to the same operation objects used in the entity expressions; do not create a second set of operations. Remove the separate stored pattern history.
 
 For example, after creating a circle, moving it, creating a pattern and moving the circle again, the collection contains those three operations in that order. The pattern continues to follow the current circle, as it does today. Operation references use their index in this collection.
 
@@ -352,7 +354,7 @@ For example, after creating a circle, moving it, creating a pattern and moving t
 
 **Status:** open.
 
-Use Move2DIR for both standalone planar geometry and sketch entities. A sketch move refers to the previous expression of the same entity, not a copied circle. Reject a source that is missing or ambiguous in that sketch.
+Use Move2DIR for both standalone planar geometry and sketch entities. The frontend creates `Move2DIR(current_expression, (dx, dy))`, updates the entity entry at its existing index and records the same operation in call order. It does not calculate the new circle position. Reject a source that is missing or ambiguous in that sketch.
 
 ```python
 with Sketch("Plate") as sketch:
@@ -365,10 +367,11 @@ The expected history is:
 
 | Item | Definition |
 | --- | --- |
-| Seed 0 | Circle, diameter 20 mm, original position (0, 0) |
-| Operation 0 | Move seed 0 by (5, 0) mm |
-| Operation 1 | Move the result of operation 0 by (0, 3) mm |
-| Current circle | Same entity, position (5, 3) mm |
+| Original object | Circle2DIR, diameter 20 mm, position (0, 0) |
+| Operation 0 | Move2DIR(source=original circle, offset=(5, 0)) |
+| Operation 1 | Move2DIR(source=operation 0, offset=(0, 3)) |
+| Sketch entity 0 | Reference to operation 1 |
+| Calculated position | (5, 3) mm |
 
 The backend may create the circle directly at (5, 3). The IR must retain both Move2DIR objects and the original parameter expressions. Extrusion uses the completed SketchIR.
 
@@ -386,21 +389,23 @@ Replace immediate independent contour copying with Copy2DIR(source). It refers t
 
 Do not change associative pattern or mirror behavior into independent copying.
 
-#### A03.14 — Resolve the current entity from its history
+#### A03.14 — Calculate entity geometry in the IR
 
 **Status:** open; coordinate with A05.
 
-- `entity_source(index)` returns the current expression after applying that entity's operations.
-- `entity_geometry(index)` calculates the positioned primitive for validation or CAD translation.
-- `entities` returns the current expressions; it is not a second stored collection.
+- `entity_source(index)` returns the stored current expression without evaluating it.
+- `entity_geometry(index)` uses the IR to calculate the positioned entity when needed. A Move2DIR resolves its source and adds its displacement using the existing scalar arithmetic. Preserve parameter expressions.
+- Use the same IR calculation for standalone and sketch-owned entities. Move the current Move2DIR calculation out of ExtrudeTranslator. Do not change the stored source or operation objects.
 
-A sketch-owned frontend handle keeps the sketch owner and local index. Do not keep another editable copy of its geometry. A05 removes the corresponding duplicate frontend storage.
+The compiler collects and validates the original IR. CAD-specific decisions, such as creating a primitive directly at its final position instead of issuing separate Move commands, remain in backend translation.
+
+A sketch-owned frontend handle keeps the sketch owner and local index. A05 removes its duplicate geometry field. The evaluated entity is a calculated result, not a second editable definition.
 
 #### A03.15 — Sketch JSON
 
 **Status:** open.
 
-Serialize the original definitions in seeds and the operation history in operations. Use move2d, move3d, mirror2d and copy2d as applicable. Derive local references from the original source identity. Do not also serialize a second editable list of flattened geometry.
+Serialize the original geometry and operations once, with references to the current entity expressions and the operation order. Use move2d, move3d, mirror2d and copy2d as applicable. Do not serialize a second list of calculated geometry. Agree the exact JSON reference format with A07 before implementation.
 
 Update sketch references, dimensions, profile selection, parameter traversal, automatic patterns, named references and the SolidCraft sketch/extrusion translators.
 
@@ -441,7 +446,7 @@ Do not add a public Builder API or one class containing every CAD operation. Ske
 | Step | Proposed change |
 | --- | --- |
 | A05.01 | Move Sketch into frontend/sketches/sketch.py. Keep its public workplane arguments, context manager, chain/pattern methods and solid operation methods. |
-| A05.02 | Add SketchBuilder in construction/sketch.py. While the context is open, it stores the workplane, original entities, ordered operations and unfinished path if present. Provide append_entity(), resolve_entity(), append_operation() and finish(). |
+| A05.02 | Add SketchBuilder in construction/sketch.py. While the context is open, it stores the workplane, current entity IR references, ordered operations and unfinished path if present. Provide append_entity(), resolve_entity(), append_operation() and finish(). |
 | A05.03 | Independent Shape2D holds its IR. A sketch-owned Shape2D holds only the owner and entity index. Contour2D and named references use the same lookup for vertices, segments, copy, mirror and move. |
 | A05.04 | Move active sketch ContextVar and token handling to construction/sketch.py. Primitive constructors and Component query the same active scope through an accessor. |
 | A05.05 | On successful exit, finish SketchIR and register it in one transaction. Release the temporary builder. If validation or registration fails, leave the handle incomplete, keep the previous model unchanged and restore the context. |
