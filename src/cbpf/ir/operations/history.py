@@ -10,11 +10,11 @@ from typing import TYPE_CHECKING, Generic, TypeVar, overload
 
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.dimensions import dimension_dict
-from cbpf.ir.geometry import ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 
 if TYPE_CHECKING:
     from cbpf.ir.coordinates import ScalarXYZ
+    from cbpf.ir.geometry import ShapeIR
     from cbpf.ir.shape import Shape3DIR
     from cbpf.shared.geometry import Anchor
     from cbpf.shared.geometry.frame import XYZ, Frame
@@ -130,7 +130,7 @@ class OperationIR(ABC):
         ...
 
 
-MoveSourceT = TypeVar("MoveSourceT", bound=ShapeIR)
+MoveSourceT = TypeVar("MoveSourceT", bound="ShapeIR")
 MoveOffsetT = TypeVar("MoveOffsetT", bound=tuple[ScalarValue, ...])
 
 

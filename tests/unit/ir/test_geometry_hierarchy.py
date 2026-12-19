@@ -75,3 +75,40 @@ def test_open_planar_geometry_is_not_a_material_profile() -> None:
     with pytest.raises(ForgeError) as caught:
         ExtrudeIR(chain, 5)
     assert caught.value.code == "INVALID_EXTRUDE"
+
+
+def test_planar_history_contains_original_receiver_operations():
+    """Given: A planar receiver, two moves and an independently moved tool.
+    When: Inspect the Boolean result and its subsequent move.
+    Then: Retain the original receiver operations without including tool history.
+    """
+    circle = Circle2DIR(20)
+    first = Move2DIR(circle, (5, 0))
+    second = Move2DIR(first, (0, 3))
+    tool = Move2DIR(Circle2DIR(4), (5, 3))
+    cut = Boolean2DIR("cut", second, tool)
+    result: ShapeIR = Move2DIR(cut, (1, 0))
+
+    assert tuple(circle.operations) == ()
+    assert tuple(tool.operations) == (tool,)
+    assert len(result.operations) == 4
+    for actual, expected in zip(
+        result.operations, (first, second, cut, result), strict=True
+    ):
+        assert actual is expected
+    assert cut.operands().by_role("tool")[0] is tool
+    assert result.operations.index_of(cut) == 2
+    assert tuple(second.operations) == (first, second)
+    assert first.source is circle
+
+
+def test_open_planar_geometry_exposes_its_own_operations():
+    """Given: An open path and a moved expression.
+    When: Read their histories through the common geometry interface.
+    Then: The path remains a primitive and the move retains its original source.
+    """
+    path = OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),))
+    moved: ShapeIR = Move2DIR(path, (2, 3))
+    assert len(path.operations) == 0
+    assert len(moved.operations) == 1
+    assert moved.operations[0] is moved
