@@ -68,6 +68,8 @@ No snapshot or evidence was altered for this review.
 
 Qualification was 7.3 s shorter; CAD was 3.3 s shorter. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.7 s) and `test_native_composed_seat_on_orthogonal_arms` (12.3 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 894 common cases: 818.7 → 809.5 summed case-seconds; 0 added identities (0.0 s), 0 removed (0.0 s). Median matched-case time ratio 0.99 across 872 cases lasting at least 0.1 s in both reports. These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0177/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0178/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 Pages preview/current template failures predate S178's integration:
 one verification record legitimately relates to two families in the
 Sketch Modeling chapter, but the chapter renderer assumes each

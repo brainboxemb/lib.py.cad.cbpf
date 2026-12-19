@@ -76,6 +76,8 @@ the accepted S179 source.
 
 Qualification was 69.7 s longer; CAD was 57.2 s longer. The CAD inventory changes by 16 cases and 0 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (20.2 s) and `test_native_composed_seat_on_orthogonal_arms` (15.9 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 874 common cases: 794.6 → 993.5 summed case-seconds; 36 added identities (39.8 s), 20 removed (14.8 s). Median matched-case time ratio 1.19 across 852 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_occurrence_pattern` (30 cases, 31.1 s); `test_adapter_pattern` (6 cases, 8.8 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0178/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0179/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 The initial positive-only candidate was not accepted as a consistency
 correction. The renewed evidence identified the seed validation defect
 and the arbitrary signed pitch restriction, leading to the two bounded
