@@ -299,8 +299,10 @@ class ShapeIR:
             raise _split_result_reference()
         authored = scalar_coordinates(x, y, z)
         primitive = self
-        while isinstance(primitive.geometry, BodyMoveIR):
-            primitive = primitive.geometry.source
+        for primitive in self.operations.snapshots():
+            lineage = primitive.geometry.lineage()
+            if lineage is None or lineage.use is not MaterialUse.MOVE:
+                break
         if isinstance(primitive.geometry, PrimitiveGeometryIR):
             selected = primitive.anchor if anchor is None else _anchor(anchor)
             wanted = authored

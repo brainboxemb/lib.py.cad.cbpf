@@ -16,8 +16,14 @@ from cbpf.ir import (
     SphereIR,
     TorusIR,
 )
-from cbpf.ir.operations.history import OperationIR, RestrictedMaterial
-from cbpf.ir.operations.origin import AuthoredOriginIR
+from cbpf.ir.operations.history import (
+    Lineage,
+    MaterialUse,
+    OperationIR,
+    Relation,
+    RestrictedMaterial,
+)
+from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.profile import ProfileIR
@@ -204,3 +210,32 @@ def test_result_datum_admission_uses_declared_restriction(restriction, datum_cod
         with pytest.raises(ForgeError) as err:
             shape.rotated(0, 0, 10)
         assert err.value.code == "INVALID_SPLIT"
+
+
+def test_absolute_primitive_placement_uses_declared_move_lineage():
+    """Given: A primitive and an independent neutral Move implementation.
+    When: Position the moved primitive using its top rather than bottom anchor.
+    Then: Preserve the original primitive datum and exact moved receiver.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentMoveIR(SourceOperationIR):
+        source: ShapeIR
+
+        def lineage(self):
+            return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE)
+
+        def origin_coordinates(self):
+            x, y, z = self.source.origin_coordinates()
+            return (x + 4, y, z)
+
+        def to_dict(self):
+            return {"type": "independent_move", "source": self.source.to_dict()}
+
+    stock = ShapeIR(BoxIR(20, 8, 6), position=(1, 2, 3), anchor=Anchor.BOTTOM)
+    moved = ShapeIR(IndependentMoveIR(stock))
+    placed = moved.positioned(10, 20, 30, Anchor.TOP)
+    assert isinstance(placed.geometry, BodyMoveIR)
+    assert placed.geometry.source is moved
+    assert placed.geometry.offset == (5, 18, 21)
+    assert placed.origin_coordinates() == (10, 20, 24)
