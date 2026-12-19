@@ -638,9 +638,11 @@ The inspection output for changed transformation/history definitions uses explic
 
 - [35e37d82](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/35e37d82b29b72e4137cd21600edbe80678efb0c): rename the datum-preserving operation and consolidate origin ownership.
 - [Draft 50515141917](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50515141917): all focused checks passed in 26.1 s (12 architecture tests and 2,712 unit tests).
-- Introduce the common `MoveIR` source/displacement contract and rename the existing concrete operations to `Move2DIR` and `Move3DIR`. Keep the existing operand roles, validation and serialized tags at this checkpoint.
+- Introduce the common `MoveIR` source/displacement contract and rename the existing concrete operations to `Move2DIR` and `Move3DIR`. Keep the existing operand roles and validation.
+- Align the active inspection format with the renamed operations: `profile_move` → `move2d`, `body_move` → `move3d`. Update expected IR examples, tests and API evidence bindings together. No legacy aliases or duplicate output fields.
+- Review A01/A02 inspection output: frontend-only class names do not appear in model JSON; the common abstract ShapeIR/Shape2DIR contracts do not introduce new serialized nodes. Retain the existing geometry and position fields of Shape3DIR. Solid API evidence references use `cbpf.ir.Shape3DIR` rather than the abstract `cbpf.ir.ShapeIR`. The separate A01 API category and route migration remains open.
 - Migrate product references, tests, inspection API concepts and architecture diagrams. Verify the removed names are absent from product source.
-- Remaining: retain literal primitive moves, implement sketch-local transformation/copy history and stable references, migrate serialization and verify CAD lowering. No new modeling capability is claimed.
+- Remaining: retain literal primitive moves, implement sketch-local transformation/copy history and stable references, migrate sketch history serialization and verify CAD lowering. No new modeling capability is claimed.
 
 #### A04 — Builder and primitive creation
 
@@ -863,7 +865,7 @@ Update each affected consumer as its corresponding implementation group changes,
 | Paths | One PathIR with explicit closed state, one PathBuilder, one completed Path2D handle. Retain existing capability limits. |
 | Operation references | LocalSourceIR and OperationReference for ordered local operations; keep Feature and OccurrencePattern where their meaning differs. |
 | Builder | Typed construction functions, temporary SketchBuilder and PathBuilder where state is needed, existing authoring scope for Component. One atomic result commit; no duplicate model or registry. |
-| Serialized IR | Preserve unaffected output; explicitly change Move and sketch history output. No parallel legacy model or permanent forwarding classes. External consumers of the changed output must be identified before implementation. |
+| Serialized IR | Use terminology consistent with the implemented concrete object model. Migrate affected tags, references and expected output together; do not introduce tags for abstract classes or rename unaffected semantic fields. No parallel legacy model or permanent forwarding classes. External consumers of changed output must be checked before release. |
 | Context failures | Finish and register atomically; release temporary state and restore the previous context on failure. |
 
 Review A01–A10 separately. The implementation sequence must respect the class and IR dependencies: A01/A02 first, A03 and A07's local reference contract together, A04/A05 with the agreed result and sketch ownership, A06 with its IR and backend consumers, then the remaining pattern/solid/component construction and A10 verification. A group that changes IR must include its required backend and test changes in the same implementation. No intermediate model with two authoritative histories is permitted.
