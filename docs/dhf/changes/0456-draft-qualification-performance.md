@@ -429,3 +429,26 @@ C02 was blocked by the default-branch requirement. The maintainer subsequently a
 ### C02 implementation candidate
 
 The listener, standard-library resolver and tests are on the issue branch and in the separate MAIN activation PR [#1136](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1136). DEV-target PR module jobs are removed from the software run. The separate module request resolves the parent run and tests the exact merge revision. Pages preview now uses a dispatched preview request and read-only source resolution. Stable-target PRs retain the old direct route. The software run contains only a successful opt-in marker, not a dispatch or wait. Verify both PRs and the live completion event before acceptance. No MAIN product promotion is included.
+
+### Live asynchronous result and two reader defects
+
+MAIN activation PR [#1136](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1136) passed Draft 50494280994 and Ready 50494658989. Owner merge run 50495122470 integrated only the three listener files at MAIN commit `c0ade5fa958645c04c09d4cde97883c6e26691b3`. No CBPF product promotion.
+
+| Run | Start UTC | End UTC | Duration | Result |
+| --- | --- | --- | ---: | --- |
+| [Software 50494875083, attempt 2](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50494875083/attempts/2) | 13:49:56 | 13:50:47 | 51 s | Passed; only software runner executed |
+| [External trigger 50495254399](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50495254399) | 13:50:49 | 13:51:15 | 26 s | Passed; both requests sent |
+| [Module tests 50495288551](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50495288551) | 13:51:11 | 13:52:41 | 90 s | All eight owners passed; 53 CI tests |
+| [Pages preview 50495290736](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50495290736) | 13:51:12 | 13:52:36 | 84 s | Existing duplicate chapter record failure |
+
+The trigger checked out trusted MAIN. The two follow-ups checked out the tested merge SHA `75935215de82ed6eebc1d90571277d2ca45e0e41` for head `d049f60864497bd5f036d41c210486f56d32829c` and DEV base `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`. No publication jobs ran in the follow-ups. The 51-second software result does not include either follow-up. The software run therefore meets the intended execution boundary; the total resource cost of the independent checks remains visible separately.
+
+The changed run display title caused the existing trusted Pages completion job to skip its name guard (notification 50495254354, versus successful job 50492332473 before the title change). Preserve the existing listener using the stable ci.yml path. MAIN-only compatibility PR [#1137](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1137) changes only the guard and its test; make the same correction in this PR.
+
+#### C03.4 — Correct the existing shared chapter record failure
+
+The dispatched Pages run reproduced the earlier failure on the CI-only candidate. The existing verification `VER-PAT-LINEAR-EXTENT-PROFILE` legitimately verifies both `SPEC-PROFSEL-GRID` and `BKS-SC-SKPAT-LINEAR-EXTENT`. The two related families occur in the same Sketch Modeling chapter. The chapter renderer currently treats a shared relation as a duplicate declaration; the independent audit has the same assumption. Do not remove any verification relationship or weaken duplicate HTML-anchor checks.
+
+Render each canonical backend or verification record once in chapter order. In later families, show a link to that record within the same chapter. Keep separate family pages unchanged. In the audit, distinguish a duplicate source declaration (still an error) from two family relations to the same canonical record (valid set union). Retain exactly one HTML anchor for each required record and all existing provenance, example and navigation checks.
+
+Additional DEV files: `site/current/layouts/shortcodes/forge-specification-chapter.html` (shared-record rendering), `site/current/layouts/partials/forge/specification-family.html` (shared record links), `modules/pages/src/forge_dev_tools/pages/chapter_audit.py` (expected record union and unique source IDs), `modules/pages/tests/test_chapter_audit.py` (shared and duplicate-source cases). No specification, verification declaration or CAD code changes. Verify the actual Pages preview, not just Python unit tests.
