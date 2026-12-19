@@ -11,6 +11,10 @@ from cbpf.shared.diagnostics import ForgeError
 
 
 def test_geometry_classes_share_shape_base() -> None:
+    """Given: Independent 2D and 3D geometry and a completed sketch.
+    When: Inspect their frontend types and IR definitions.
+    Then: Both geometry types inherit Shape, Sketch does not, and IR identity is retained.
+    """
     with collect_roots():
         circle = Circle2D(d=4)
         box = Box(2, 3, 4)
@@ -26,6 +30,10 @@ def test_geometry_classes_share_shape_base() -> None:
 
 
 def test_solid_cut_does_not_accept_planar_geometry() -> None:
+    """Given: Two solids and a planar expression in the same model.
+    When: Attempt a joint cut with the planar expression as tool.
+    Then: Reject the operand without changing the registered roots.
+    """
     with collect_roots() as roots:
         first = Box(2, 3, 4)
         second = Box(2, 3, 4)
