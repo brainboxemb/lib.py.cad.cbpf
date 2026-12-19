@@ -2,7 +2,7 @@
 
 Date: 2026-12-13 UTC. Change 0427, PR #1015, issue #483.
 
-## Accepted scope
+## Functional result and compatibility
 
 Join an ordinary rectangular pattern of a single exclusive extrusion
 attached to the exact current receiver face. One literal rectangle or
@@ -14,7 +14,7 @@ Count includes the original and remains editable at count one. Refuse
 independent use and metadata on the tool, unsupported profiles, historical
 supports and attached cuts. Existing explicit patterns remain supported.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -38,7 +38,22 @@ and wall edits, saved reopening, and a public component with annular
 mounts plus three later face cuts. Independent volumes, bounds and
 surface stations match; only the receiver body remains.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S158](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0158/manifest.json) | [S159](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0159/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 363.9 | 231.5 |
+| CAD phase (s) | 280.0 | 172.1 |
+| CAD cases | 720 | 725 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1025 | 1027 |
+| Tooling (s) | 39.9 | 25.9 |
+| Unit (s) | 11.4 | 7.4 |
+| Source integration (s) | 4.1 | 2.7 |
+
+Qualification was 132.4 s shorter; CAD was 107.9 s shorter. The CAD inventory changes by 5 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.4 s) and `test_native_composed_seat_on_orthogonal_arms` (12.8 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 The initial source run 49099817570 failed formatting. Corrected the
 format diff without changing test assertions or tolerance. Source and

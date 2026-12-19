@@ -2,7 +2,7 @@
 
 Date: 2026-12-13 UTC. Change 0423, PR #1002, issue #999.
 
-## Accepted scope
+## Functional result and compatibility
 
 Add `Shape.draft(angle_deg, *, faces, neutral_plane, pull=None)`
 for distinct cardinal planar faces of the same material receiver.
@@ -17,7 +17,7 @@ method or default changes, no model migration, production SCPF change
 or runtime upgrade. Pinned SCPF bd9f4a4749c72be115eec78637ebf75667770cb1
 has taper but no selected-face Draft method.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -40,7 +40,24 @@ through save/reopen. The public example executes through Forge;
 backend tests use neutral intent. Existing assertions and full
 qualification gates were retained.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S154](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0154/manifest.json) | [S155](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0155/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 207.6 | 301.7 |
+| CAD phase (s) | 145.5 | 219.5 |
+| CAD cases | 691 | 698 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1008 | 1013 |
+| Tooling (s) | 28.6 | 39.7 |
+| Unit (s) | 7.1 | 11.0 |
+| Source integration (s) | 2.6 | 4.1 |
+
+Qualification was 94.1 s longer; CAD was 74.0 s longer. The CAD inventory changes by 7 cases and 5 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (25.1 s) and `test_native_composed_seat_on_orthogonal_arms` (20.4 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+The 189.8 s full Draft ([49074989560](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49074989560)) is the useful near-180 s reference, with 698 CAD cases, 1,013 launches and four workers. Its CAD phase was 129.9 s. The permanent execution of the same workload took 219.5 s in CAD. Distinguish the fast Draft baseline from the slower permanent measurement when comparing later steps.
 
 The complete candidate took 189.8 s (backend phase 129.9 s).
 Ready ran for approximately 57 s and validated the exact prior
