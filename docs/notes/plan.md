@@ -95,6 +95,8 @@ Full Draft [50465618647](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/
 Full Draft [50466280134](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50466280134) at `ed880161` passed all primary checks, including the unified sketch relationship binding: 2,690 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases, plus API evidence. CAD 273.5 s, total 349.0 s, four workers, 1,061 CLI launches. This is the latest fully verified candidate before the planned restricted-material continuation correction. Runner elapsed time varies; the 180 s objective remains open.
 
 
+Full Draft [50467076980](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467076980) at `9160518c` passed 2,693 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,729), plus API evidence. CAD 234.5 s, total 298.3 s, four workers and 1,061 CLI launches. This verifies the shared planned restriction map, stable-scalar/owner eligibility and the corrected mixed-root regression. The 180 s objective remains open. The next candidate removes concrete result-type admission in ShapeIR, shares retained Move lowering and reuses the operation collection for absolute primitive positioning; it requires fresh exact-head qualification.
+
 The bounded test-efficiency implementation and its qualification are complete. R6 implementation continues with the remaining method-level impact review; final acceptance and separate consumer migration remain open.
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.

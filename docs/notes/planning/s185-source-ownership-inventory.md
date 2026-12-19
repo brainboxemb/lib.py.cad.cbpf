@@ -682,3 +682,5 @@ symbolic offset and exact receiver; an independently implemented neutral
 MOVE provides a substitution witness. For retained Split, only the
 owner-local position precondition is distinct: use the same transform
 lowering call as ordinary Move.
+
+Full Draft [50467076980](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467076980) at `9160518c` passed 2,693 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,729), plus API evidence. CAD 234.5 s, total 298.3 s, four workers and 1,061 CLI launches. This verifies the shared planned restriction map, stable-scalar/owner eligibility and the corrected mixed-root regression. The 180 s objective remains open. The next candidate removes concrete result-type admission in ShapeIR, shares retained Move lowering and reuses the operation collection for absolute primitive positioning; it requires fresh exact-head qualification.
