@@ -604,3 +604,25 @@ failure 50464744016 and Markdown-only synchronization 50464918290
 are not accepted qualification evidence. See #1128 for downstream
 Star Knob source inspection and #1102 for the independent Pages
 rendering issue.
+
+
+### Remaining sketch relationship binding ownership
+
+The executor binds driving dimensions and anchors first, then separately
+binds geometric constraints against the same observed source boundaries.
+Only the dimension entry validates the complete boundary inventory; the
+constraint entry assumes that preceding call. Both use the same local
+reference resolver. Replace the two entries with one relationship-binding
+operation in the existing adapter owner. Validate original and projected
+curve inventories once, then return anchors, driving dimensions and
+geometric commands in their respective authored order. The executor must
+still execute anchors, geometric constraints and dimensions in that order
+and independently validate every returned identity and solved value.
+Reject malformed boundary inventory before executing any relationship.
+Do not introduce a second sketch history or an observation ledger.
+Both relationship reply validators require the same nonredundant solved
+state with a nonnegative integer DOF; share that predicate in the existing
+owner while preserving driving expression, measured value, unit, kind,
+and newly created geometric constraint checks. Existing VER/TEST IDs and
+all negative matrices remain unchanged. The projection tests must prove
+that missing original boundaries fail before a projected constraint binds.
