@@ -564,7 +564,9 @@ def test_move_authoring_preserves_existing_placement_boundary(kind):
             explicit = Move3DIR(owner, (3, -2, 4))
             assert explicit.source is owner
             assert explicit.offset == (3, -2, 4)
-            assert Shape3DIR(explicit).origin_coordinates() == literal.origin_coordinates()
+            assert (
+                Shape3DIR(explicit).origin_coordinates() == literal.origin_coordinates()
+            )
         else:
             with pytest.raises(ForgeError, match="Expected a composite body"):
                 Move3DIR(owner, (3, -2, 4))
