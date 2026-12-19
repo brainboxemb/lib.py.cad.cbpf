@@ -223,7 +223,9 @@ def test_absolute_primitive_placement_uses_declared_move_lineage():
         source: ShapeIR
 
         def lineage(self):
-            return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE)
+            return Lineage(
+                self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE
+            )
 
         def origin_coordinates(self):
             x, y, z = self.source.origin_coordinates()
