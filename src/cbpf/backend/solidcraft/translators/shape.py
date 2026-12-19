@@ -18,7 +18,6 @@ from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.mirror import (
     FeatureMirrorCommand,
-    MirrorCommand,
     RemoveCommand,
 )
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand
@@ -49,6 +48,7 @@ from cbpf.backend.solidcraft.translators.plan import (
 )
 from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan as JoinEdgePlan
 from cbpf.backend.solidcraft.translators.plan import PlannedCommand as PlannedCommand
+from cbpf.backend.solidcraft.translators.plan import authored_source_path
 from cbpf.backend.solidcraft.translators.plan import planning_error as _copy_error
 from cbpf.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from cbpf.backend.solidcraft.translators.primitives3d.cone import ConeTranslator
@@ -64,24 +64,27 @@ from cbpf.backend.solidcraft.translators.sheet_metal import (
     translate_sheet_continuation,
     translate_sheet_creation,
 )
-from cbpf.backend.solidcraft.translators.sketch_features import plan_sketch_feature
+from cbpf.backend.solidcraft.translators.sketch_features import (
+    SectionFeaturePlanner,
+    plan_extrusion,
+)
 from cbpf.backend.solidcraft.translators.transforms import plan_transform
 from cbpf.ir.component import ComponentIR, material_ownership
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.operations.history import (
+    OperationIR,
     RestrictedMaterial,
     material_closure,
     material_dependencies,
+    restricted_material,
 )
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
-from cbpf.ir.revolve import RevolveIR
+from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.scalar import add_scalar, scalar_value
 from cbpf.ir.shape import (
-    AlignmentIR,
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
@@ -97,6 +100,7 @@ from cbpf.ir.shape import (
     HoleIR,
     JointCutIR,
     PlasticIR,
+    PrimitivePlacementIR,
     Reference,
     ScalarXYZ,
     ScaleIR,
@@ -104,7 +108,6 @@ from cbpf.ir.shape import (
     ShellIR,
     SplitIR,
     SplitSideIR,
-    split_history,
 )
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
@@ -128,7 +131,7 @@ class ShapeTranslator:
     """Preserve dependencies and local placements in a pure command plan."""
 
     def __init__(self) -> None:
-        """Install supported 3D primitive translators for this instance."""
+        """Install supported primitive and section-feature translators."""
         translators: list[PrimitiveTranslator[Any]] = [
             BoxTranslator(),
             ConeTranslator(),
@@ -137,6 +140,7 @@ class ShapeTranslator:
             TorusTranslator(),
         ]
         self._extrude = ExtrudeTranslator()
+        self._section_features = SectionFeaturePlanner()
         self._translators = {item.geometry_type: item for item in translators}
 
     def translate(self, model: ModelIR) -> list[PlannedCommand]:
@@ -217,8 +221,15 @@ class ShapeTranslator:
         for index in dict.fromkeys(copies.results.values()):
             if index not in roots and _available(index, commands):
                 commands.append(PlannedCommand(RemoveCommand(), index))
-        scale_history: set[int] = set()
-        retained_history: set[int] = set()
+        restricted_history: dict[ResultKey, RestrictedMaterial] = {}
+        owner_restricted = (
+            model.configuration is not None
+            or bool(switches)
+            or (
+                owner is not None
+                and (owner.material is not None or owner.appearance is not None)
+            )
+        )
         for index, step in enumerate(commands):
             target_index = step.target_index
             if isinstance(step.tool, ResultRef) or any(
@@ -237,30 +248,21 @@ class ShapeTranslator:
                 raise _copy_error(
                     "Independent lettering requires an unannotated terminal result."
                 )
-            if step.fixed_targets and (
-                index not in roots
-                or (
-                    owner is not None
-                    and (owner.material is not None or owner.appearance is not None)
-                )
-                or model.configuration is not None
-                or switches
-            ):
+            if step.fixed_targets and (index not in roots or owner_restricted):
                 raise _copy_error(
                     "Joint cut requires an unconfigured, unannotated root result."
                 )
+            stable_scalar_source = (
+                isinstance(step.command, (ScaleCommand, SplitCommand))
+                and target_index is not None
+                and step.tool is None
+                and commands[target_index].result_role == "single"
+                and not owner_restricted
+            )
             if isinstance(step.command, ScaleCommand) and (
-                target_index is None
-                or step.tool is not None
-                or commands[target_index].result_role != "single"
-                or model.configuration is not None
-                or switches
+                not stable_scalar_source
                 or step.material is not None
                 or step.appearance is not None
-                or (
-                    owner is not None
-                    and (owner.material is not None or owner.appearance is not None)
-                )
             ):
                 raise _copy_error(
                     "Scale requires an unannotated transform chain and stable scalar source."
@@ -274,13 +276,9 @@ class ShapeTranslator:
                 or step.feature_target is not None
                 or step.pattern_source
             )
-            use = step.command.material_use
-            if isinstance(step.command, ScaleCommand) or step.target in scale_history:
-                if not RestrictedMaterial.SCALED.accepts(use) or not plain_continuation:
-                    raise _copy_error(
-                        "Scale history supports only ordered Scale, Move and Rotate."
-                    )
-                scale_history.add(index)
+            restriction = (
+                restricted_history.get(step.target) if step.target is not None else None
+            )
             if isinstance(step.target, ResultRef):
                 producer = commands[step.target.producer].command
                 if (
@@ -289,17 +287,25 @@ class ShapeTranslator:
                     or step.target.role not in ("positive", "negative")
                 ):
                     raise _copy_error("Expected an exact oriented Split producer.")
-            if step.target in retained_history or isinstance(step.target, ResultRef):
+                restriction = RestrictedMaterial.RETAINED_SPLIT
+            if restriction is None and isinstance(step.command, ScaleCommand):
+                restriction = RestrictedMaterial.SCALED
+            if restriction is not None:
                 if (
-                    not RestrictedMaterial.RETAINED_SPLIT.accepts(use)
+                    not restriction.accepts(step.command.material_use)
                     or not plain_continuation
                 ):
-                    raise _copy_error("Retained Split supports only relative Move.")
-                assert isinstance(step.command, MoveCommand)
-                commands[index] = replace(
-                    step, command=replace(step.command, retained_split=True)
-                )
-                retained_history.add(index)
+                    raise _copy_error(
+                        "Scale history supports only ordered Scale, Move and Rotate."
+                        if restriction is RestrictedMaterial.SCALED
+                        else "Retained Split supports only relative Move."
+                    )
+                restricted_history[index] = restriction
+                if restriction is RestrictedMaterial.RETAINED_SPLIT:
+                    assert isinstance(step.command, MoveCommand)
+                    commands[index] = replace(
+                        step, command=replace(step.command, retained_split=True)
+                    )
             if isinstance(step.command, SplitCommand) and (
                 (
                     step.command.keep is Keep.BOTH
@@ -307,15 +313,7 @@ class ShapeTranslator:
                     and index not in roots
                 )
                 or (step.command.role_outputs and step.command.keep is not Keep.BOTH)
-                or target_index is None
-                or step.tool is not None
-                or commands[target_index].result_role != "single"
-                or model.configuration is not None
-                or switches
-                or (
-                    owner is not None
-                    and (owner.material is not None or owner.appearance is not None)
-                )
+                or not stable_scalar_source
             ):
                 raise _copy_error(
                     "Split requires an unannotated result and stable scalar source."
@@ -324,28 +322,26 @@ class ShapeTranslator:
                 isinstance(step.command, SplitCommand)
                 and step.command.keep is not Keep.BOTH
             ):
-                retained_history.add(index)
+                restricted_history[index] = RestrictedMaterial.RETAINED_SPLIT
             for dependency in (step.target, step.tool, *step.fixed_targets):
                 if dependency is None:
                     continue
                 source = commands[result_producer(dependency)]
-                if dependency in scale_history and (
-                    step.target != dependency or index not in scale_history
+                dependency_restriction = restricted_history.get(dependency)
+                if dependency_restriction is not None and (
+                    step.target != dependency
+                    or restricted_history.get(index) is not dependency_restriction
                 ):
                     raise _copy_error(
                         "Scale history cannot be used as an independent operand."
+                        if dependency_restriction is RestrictedMaterial.SCALED
+                        else "Retained Split cannot be an independent operand."
                     )
                 if source.result_role == "terminal_joint":
                     raise _copy_error("Joint material results are terminal.")
-                if dependency in retained_history and (
-                    step.target != dependency or index not in retained_history
-                ):
-                    raise _copy_error(
-                        "Retained Split cannot be an independent operand."
-                    )
                 if (
                     source.result_role == "terminal_split"
-                    and dependency not in retained_history
+                    and dependency_restriction is not RestrictedMaterial.RETAINED_SPLIT
                     and not (
                         dependency == step.target and isinstance(dependency, ResultRef)
                     )
@@ -374,16 +370,18 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Body pattern results are terminal; multi-body operations are deferred."
                     )
-        if any(
-            index not in roots and _available(index, commands)
-            for index in scale_history
+        for restriction, message in (
+            (RestrictedMaterial.SCALED, "Scale history must end at one authored root."),
+            (
+                RestrictedMaterial.RETAINED_SPLIT,
+                "Retained Split history must end at one authored root.",
+            ),
         ):
-            raise _copy_error("Scale history must end at one authored root.")
-        if any(
-            index not in roots and _available(index, commands)
-            for index in retained_history
-        ):
-            raise _copy_error("Retained Split history must end at one authored root.")
+            if any(
+                kind is restriction and key not in roots and _available(key, commands)
+                for key, kind in restricted_history.items()
+            ):
+                raise _copy_error(message)
         _bind_projection_sources(commands, roots, model.objects, owner)
         _validate_sheet_plan(commands, roots)
         for switch in switches:
@@ -687,7 +685,9 @@ class ShapeTranslator:
                     "operation": type(shape.geometry).__name__,
                 },
             ) from error
-        commands[index] = _presentation(commands[index], shape)
+        commands[index] = replace(
+            _presentation(commands[index], shape), authored_result=shape
+        )
         if shape.feature_name is not None:
             if shape.feature_name in copies.named_features:
                 raise _copy_error("Duplicate named feature in owner.")
@@ -813,9 +813,7 @@ class ShapeTranslator:
         geometry = shape.geometry
         if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
             raise _copy_error("Composite attachment needs its exact live support.")
-        if type(geometry) in self._translators or isinstance(
-            geometry, (AttachmentIR, AlignmentIR)
-        ):
+        if isinstance(geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
             name = shape.name
@@ -898,13 +896,15 @@ class ShapeTranslator:
                 PlannedCommand(SplitCommand(geometry.plane, keep=geometry.keep), source)
             )
             return len(commands) - 1
-        if isinstance(geometry, BodyMoveIR) and split_history(shape) is not None:
+        if (
+            isinstance(geometry, BodyMoveIR)
+            and restricted_material(shape) is RestrictedMaterial.RETAINED_SPLIT
+        ):
             if parent != (0, 0, 0):
                 raise _copy_error("Retained Split requires an owner-local Move.")
-            return plan_transform(
-                shape, geometry, parent, _PlanContext(self, commands, copies)
-            )
-        position = _position(shape, parent)
+            position = parent
+        else:
+            position = _position(shape, parent)
         if isinstance(geometry, BodyPatternIR):
             return plan_pattern(
                 shape, geometry, parent, _PlanContext(self, commands, copies)
@@ -944,14 +944,15 @@ class ShapeTranslator:
                 if isinstance(command.edges, Edges):
                     members = command.edges.constituents()
                     if any(member.kind == "profile" for member in members):
-                        named_source = source
-                        while commands[named_source].sheet is None:
-                            target = commands[named_source].target
-                            if not isinstance(target, int):
-                                raise _copy_error("Missing named sheet base.")
-                            named_source = target
+                        path = geometry.source.operations.source_path("profile")
+                        if not path or not isinstance(path[-1].producer, SheetBaseIR):
+                            raise _copy_error("Missing named sheet base.")
+                        named_source = authored_source_path(
+                            _PlanContext(self, commands, copies), source, path[-1]
+                        )[-1]
                         base = commands[named_source].sheet
-                        assert base is not None
+                        if base is None:
+                            raise _copy_error("Missing planned sheet base.")
                         groups = tuple(
                             plan_sheet_profile(
                                 base.sketch, base.rule.expected[0], member
@@ -984,8 +985,12 @@ class ShapeTranslator:
                 PlannedCommand(sheet.command, expected_name=shape.name, sheet=sheet)
             )
             return len(commands) - 1
-        if isinstance(geometry, (ExtrudeIR, RevolveIR, LoftIR)):
-            return plan_sketch_feature(
+        if self._section_features.supports(geometry):
+            return self._section_features.standalone(
+                shape, position, _PlanContext(self, commands, copies)
+            )
+        if isinstance(geometry, ExtrudeIR):
+            return plan_extrusion(
                 shape,
                 geometry,
                 position,
@@ -1004,6 +1009,7 @@ class ShapeTranslator:
             position,
             _PlanContext(self, commands, copies),
             self._extrude.translate,
+            sections=self._section_features,
             moved_cylinder=copies.symbolic_cylinder_joins.get(id(shape)),
             pattern_tool_chain=(
                 moved_cylinder_chain(geometry.right.geometry.source)
@@ -1036,7 +1042,6 @@ class _CopyPlan:
     names: set[str] = field(default_factory=set)
     named_features: set[str] = field(default_factory=set)
     pattern_sources: set[int] = field(default_factory=set)
-    direct_pattern_sources: set[int] = field(default_factory=set)
     symbolic_cylinder_joins: dict[int, tuple[ShapeIR, ...]] = field(
         default_factory=dict
     )
@@ -1060,13 +1065,11 @@ class _CopyPlan:
             for source in geometry.feature_sources():
                 selected = id(source)
                 self.pattern_sources.add(selected)
-                if isinstance(geometry, FeatureMirrorIR) or geometry.feature is None:
-                    self.direct_pattern_sources.add(selected)
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         # Relative placement has its own support scheduling; do not treat its
         # child/support pair as independent material roots of this copy plan.
-        if not isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if not isinstance(geometry, PrimitivePlacementIR):
             for dependency in material_dependencies(shape):
                 self.collect(dependency)
 
@@ -1120,8 +1123,8 @@ class _PlanContext:
     def is_copy_dependency(self, node: ShapeIR) -> bool:
         return id(node) in self.copies.dependencies
 
-    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
-        return id(node) in self.copies.direct_pattern_sources
+    def is_pattern_source(self, node: ShapeIR) -> bool:
+        return id(node) in self.copies.pattern_sources
 
     def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
         self.copies.applied_results[id(node)] = indices
@@ -1306,11 +1309,14 @@ def _bind_projection_sources(
     """Resolve exact earlier direct roots without a consuming material dependency."""
     for index, step in enumerate(commands):
         unsupported = [
-            step.revolution.sketch if step.revolution is not None else None,
             step.sheet.sketch if step.sheet is not None else None,
             step.pattern_path,
             step.sheet_continuation_sketch,
-            *(step.loft.sections if step.loft is not None else ()),
+            *(
+                step.section_feature.sketch_dependencies()
+                if step.section_feature is not None
+                else ()
+            ),
         ]
         if any(sketch is not None and sketch.projections for sketch in unsupported):
             raise _copy_error("Projection requires a direct receiving extrusion root.")
@@ -1393,7 +1399,7 @@ def _available(key: ResultKey, commands: list[PlannedCommand]) -> bool:
         or (
             step.target is not None
             and result_keys_overlap(key, step.target)
-            and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
+            and not step.command.preserves_target_result
         )
         for step in commands[index + 1 :]
     )
@@ -1427,7 +1433,7 @@ def _primitive_position(
     shape: ShapeIR, parent: tuple[float, float, float]
 ) -> ScalarXYZ:
     x, y, z = parent
-    if isinstance(shape.geometry, (AttachmentIR, AlignmentIR)):
+    if isinstance(shape.geometry, PrimitivePlacementIR):
         return _position(shape, parent)
     px, py, pz = shape.primitive_center_coordinates()
     return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
@@ -1435,65 +1441,69 @@ def _primitive_position(
 
 def _box_split_source(shape: ShapeIR) -> bool:
     """Recognize the bounded convex family independently of initial result count."""
-    while isinstance(shape.geometry, BodyMoveIR):
-        shape = shape.geometry.source
-    return isinstance(shape.geometry, BoxIR)
+    for snapshot in shape.operations.snapshots():
+        if not isinstance(snapshot.geometry, BodyMoveIR):
+            return isinstance(snapshot.geometry, BoxIR)
+    return False
 
 
 def _stable_split_source(shape: ShapeIR) -> bool:
     """Bound initial material participation independently of observed body count."""
-    while True:
-        if (
-            shape.material is not None
-            or shape.appearance is not None
-            or shape.feature_name is not None
-            or shape.operation_name is not None
-            or shape.feature_suppressed
-        ):
-            return False
-        geometry = shape.geometry
-        if isinstance(geometry, BodyMoveIR):
-            shape = geometry.source
-            continue
-        if isinstance(geometry, BoxIR):
-            return True
-        if not isinstance(geometry, ExtrudeIR):
-            return False
-        sketch = geometry.source
-        return (
-            isinstance(sketch, SketchIR)
-            and sketch.plane is Plane.XY
-            and len(sketch.entities) == 1
-            and isinstance(sketch.entities[0], (Circle2DIR, ContourIR, Rectangle2DIR))
-            and not sketch.patterns
-            and not sketch.projections
-            and sketch.dimensions is None
-            and sketch.offset == 0
-            and sketch.origin is None
-            and sketch.rotation is None
-            and geometry.profiles is None
-            and not geometry.through_all
-            and not geometry.has_extended_extent
-            and geometry.distance is not None
-            and not isinstance(geometry.distance, tuple)
-            and geometry.direction in (None, Direction.POSITIVE)
-            and geometry.taper_deg == 0
-        )
+    source = _stable_source_root(shape, (BodyMoveIR,))
+    if source is None:
+        return False
+    geometry = source.geometry
+    if isinstance(geometry, BoxIR):
+        return True
+    if not isinstance(geometry, ExtrudeIR):
+        return False
+    sketch = geometry.source
+    return (
+        isinstance(sketch, SketchIR)
+        and sketch.plane is Plane.XY
+        and len(sketch.entities) == 1
+        and isinstance(sketch.entities[0], (Circle2DIR, ContourIR, Rectangle2DIR))
+        and not sketch.patterns
+        and not sketch.projections
+        and sketch.dimensions is None
+        and sketch.offset == 0
+        and sketch.origin is None
+        and sketch.rotation is None
+        and geometry.profiles is None
+        and not geometry.through_all
+        and not geometry.has_extended_extent
+        and geometry.distance is not None
+        and not isinstance(geometry.distance, tuple)
+        and geometry.direction in (None, Direction.POSITIVE)
+        and geometry.taper_deg == 0
+    )
 
 
 def _stable_scale_source(shape: ShapeIR) -> bool:
     """Require a stable analytic primitive history, not an observed singleton."""
-    while True:
+    source = _stable_source_root(shape, (BodyMoveIR, BodyRotateIR, ScaleIR))
+    return source is not None and type(source.geometry) in (
+        BoxIR,
+        CylinderIR,
+        SphereIR,
+        ConeIR,
+        TorusIR,
+    )
+
+
+def _stable_source_root(
+    shape: ShapeIR, transforms: tuple[type[OperationIR], ...]
+) -> ShapeIR | None:
+    """Resolve the first unannotated source outside the supported transforms."""
+    for snapshot in shape.operations.snapshots():
         if (
-            shape.material is not None
-            or shape.appearance is not None
-            or shape.feature_name is not None
-            or shape.operation_name is not None
-            or shape.feature_suppressed
+            snapshot.material is not None
+            or snapshot.appearance is not None
+            or snapshot.feature_name is not None
+            or snapshot.operation_name is not None
+            or snapshot.feature_suppressed
         ):
-            return False
-        geometry = shape.geometry
-        if isinstance(geometry, (BodyMoveIR, BodyRotateIR, ScaleIR)):
-            shape = geometry.source
-            continue
-        return type(geometry) in (BoxIR, CylinderIR, SphereIR, ConeIR, TorusIR)
+            return None
+        if not isinstance(snapshot.geometry, transforms):
+            return snapshot
+    return None

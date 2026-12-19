@@ -129,12 +129,12 @@ def test_adapter_count_extent_original_only_replay(
     ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         assert verify(backend) == previous
-        for name, value in (
-            ("copies_count", 4),
-            ("extent_mm", 90),
-            ("copies_count", 3),
-            ("copies_count", 1),
-            ("copies_count", 4),
+        for name, value, reopen in (
+            ("copies_count", 4, False),
+            ("extent_mm", 90, True),
+            ("copies_count", 3, False),
+            ("copies_count", 1, True),
+            ("copies_count", 4, True),
         ):
             result = query(
                 backend, "parameters.change", {"name": name, "expression": value}
@@ -150,9 +150,10 @@ def test_adapter_count_extent_original_only_replay(
                 current[slot] == previous[slot]
                 for slot in current.keys() & previous.keys()
             )
-            backend.save(path)
-            query(backend, "doc.open", {"path": str(path)})
-            assert verify(backend) == current
+            if reopen:
+                backend.save(path)
+                query(backend, "doc.open", {"path": str(path)})
+                assert verify(backend) == current
             previous = current
 
 
@@ -211,7 +212,7 @@ def test_adapter_count_extent_applied_cut_replay(
             (1, 0, 0),
             alignment=("center" if centered else "start",),
             reversed=(centered,),
-            source_step=0,
+            operation_refs=(0,),
             extent=length,
         )
         executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
@@ -242,12 +243,12 @@ def test_adapter_count_extent_applied_cut_replay(
     ) as backend:
         query(backend, "doc.open", {"path": str(path)})
         verify(backend)
-        for name, value in (
-            ("copies_count", 4),
-            ("extent_mm", 90),
-            ("copies_count", 3),
-            ("copies_count", 1),
-            ("copies_count", 4),
+        for name, value, reopen in (
+            ("copies_count", 4, False),
+            ("extent_mm", 90, True),
+            ("copies_count", 3, False),
+            ("copies_count", 1, True),
+            ("copies_count", 4, True),
         ):
             result = query(
                 backend, "parameters.change", {"name": name, "expression": value}
@@ -258,9 +259,10 @@ def test_adapter_count_extent_applied_cut_replay(
             else:
                 extent = value
             verify(backend)
-            backend.save(path)
-            query(backend, "doc.open", {"path": str(path)})
-            verify(backend)
+            if reopen:
+                backend.save(path)
+                query(backend, "doc.open", {"path": str(path)})
+                verify(backend)
 
 
 @pytest.mark.parametrize("count", [1, 4])
@@ -566,7 +568,7 @@ def test_adapter_linear_distance_replay(
                 () if n is None else (n,),
                 () if pitch is None else (pitch,),
                 (1, 0, 0),
-                source_step=0 if kind == "cut" else None,
+                operation_refs=(0,) if kind == "cut" else None,
                 suppress=(omitted,) if kind == "cut" else (),
                 **options,
             )

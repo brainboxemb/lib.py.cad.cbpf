@@ -228,7 +228,7 @@ def test_adapter_recursive_feature_group(
         root = ShapeIR(FeatureMirrorIR(first, Plane.XZ, (0,)))
     elif case in ("linear", "pattern-mirror"):
         root = ShapeIR(
-            BodyPatternIR(first, "linear", (2,), (30,), (0, 1, 0), operation_ref=0)
+            BodyPatternIR(first, "linear", (2,), (30,), (0, 1, 0), operation_refs=(0,))
         )
         if case == "linear":
             stations.add((-10, 15))
@@ -243,13 +243,13 @@ def test_adapter_recursive_feature_group(
                 direction2=(0, 1, 0),
                 alignment=("start", "start"),
                 reversed=(False, False),
-                operation_ref=0,
+                operation_refs=(0,),
             )
         )
         stations.add((-10, 15))
     elif case == "circular":
         root = ShapeIR(
-            BodyPatternIR(first, "circular", (2,), (), (0, 0, 1), operation_ref=0)
+            BodyPatternIR(first, "circular", (2,), (), (0, 0, 1), operation_refs=(0,))
         )
         stations.add((10, 15))
     else:
@@ -266,7 +266,7 @@ def test_adapter_recursive_feature_group(
         )
         root = ShapeIR(
             BodyPatternIR(
-                first, "path", (2,), (30,), (1, 0, 0), path=guide, operation_ref=0
+                first, "path", (2,), (30,), (1, 0, 0), path=guide, operation_refs=(0,)
             )
         )
         stations.add((-10, 15))
@@ -375,7 +375,7 @@ def test_adapter_empty_repeat_preserves_seed(
     root = ShapeIR(
         FeatureMirrorIR(prior, Plane.YZ, (0,))
         if later == "mirror"
-        else BodyPatternIR(prior, "linear", (2,), (30,), (0, 1, 0), operation_ref=0)
+        else BodyPatternIR(prior, "linear", (2,), (30,), (0, 1, 0), operation_refs=(0,))
     )
     model = ModelIR((root,))
     initial = {(-20, -15)}
@@ -447,14 +447,14 @@ def _exercise_modifier_pattern(
     bore = ShapeIR(
         HoleIR(base, diameter, Depth.THROUGH_ALL, (-20, -15, thickness), (0, 0, -1))
     )
-    grid = bore if combined else _grid(bore, spacing, source_step=0)
+    grid = bore if combined else _grid(bore, spacing, operation_refs=(0,))
     seed = ShapeIR(
         EdgeModifierIR(
             grid, size, Edges("points", points=((-17, -15, 8),)), kind=modifier
         ),
         operation_name="BoreModifier",
     )
-    selectors = {"operation_refs": (0, 1)} if combined else {"operation_ref": 0}
+    selectors = {"operation_refs": (0, 1) if combined else (0,)}
     model = ModelIR((_grid(seed, spacing, **selectors),))
     design = output / "model.sc"
     with native_session(output, command, role="build") as backend:

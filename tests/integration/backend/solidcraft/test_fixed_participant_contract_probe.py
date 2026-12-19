@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.backend.execution import BodyExecution
+from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.results import observe_fixed_owner, validate_transition
 from cbpf.ir import BoxIR, ModelIR, ShapeIR

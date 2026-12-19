@@ -1,22 +1,40 @@
 """Neutral IR owns support dimensions and authored origins without frontend."""
 
+from dataclasses import dataclass
+
 import pytest
 
 from cbpf.ir import (
     BodyMoveIR,
     BooleanIR,
     BoxIR,
+    ComponentIR,
     ConeIR,
     CylinderIR,
+    ModelIR,
     ShapeIR,
     SphereIR,
     TorusIR,
 )
-from cbpf.ir.operations.origin import AuthoredOriginIR
+from cbpf.ir.operations.history import (
+    Lineage,
+    MaterialUse,
+    OperationIR,
+    Relation,
+    RestrictedMaterial,
+)
+from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.primitives2d.profile import ProfileIR
+from cbpf.ir.primitives2d.slot import StraightSlot2DIR
 from cbpf.ir.primitives3d import PrimitiveGeometryIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
-from cbpf.shared.geometry import Anchor, Axis
+from cbpf.ir.shape import JointCutIR, Reference, ScaleIR, SplitIR
+from cbpf.ir.sketch import Circle2DIR as LegacyCircle2DIR
+from cbpf.ir.sketch import SketchIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Anchor, Axis, Keep, Plane
 
 
 @pytest.mark.parametrize(
@@ -82,3 +100,144 @@ def test_boolean_and_source_operations_own_authored_origins():
     assert tuple(scalar_value(v) for v in xyz) == (10, 4, 5)
     assert xyz[0].to_dict()["type"] != "literal"
     assert moved.origin_coordinates() == xyz
+
+
+def test_invalid_boolean_ir_operands_and_operator():
+    """Given: A neutral Box and invalid operand or operation name.
+    When: Construct the Boolean IR directly.
+    Then: Reject both invalid definitions at the IR boundary.
+    """
+    box = ShapeIR(BoxIR(1, 2, 3))
+    with pytest.raises(ForgeError, match="two ShapeIR"):
+        BooleanIR(box, 1)
+    with pytest.raises(ForgeError, match="join, cut or intersect"):
+        BooleanIR(box, box, "invalid")
+
+
+def test_profile_owners_preserve_identity_and_serialization():
+    """Given: Circle and straight-slot profile IR.
+    When: Inspect the profile type and serialize their owning sketch.
+    Then: Preserve the shared profile contract, identity and entity payloads.
+    """
+    circle = Circle2DIR(8)
+    slot = StraightSlot2DIR("center_point", (0, 0), (10, 0), 8)
+    assert Circle2DIR is LegacyCircle2DIR
+    assert isinstance(circle, ProfileIR)
+    assert isinstance(slot, ProfileIR)
+    sketch = SketchIR("profiles", Plane.XY, (circle, slot))
+    assert sketch.to_dict()["entities"] == [circle.to_dict(), slot.to_dict()]
+    with pytest.raises(TypeError):
+        ProfileIR()
+
+
+@pytest.mark.parametrize(
+    ("family", "code"),
+    [
+        ("joint", "INVALID_BOOLEAN"),
+        ("complete_split", "INVALID_SPLIT"),
+        ("retained_split", "INVALID_SPLIT"),
+        ("scale", "INVALID_SCALE"),
+    ],
+)
+def test_exclusive_material_ownership_by_exact_identity(family, code):
+    """Given: Restricted material results and equal independent stock.
+    When: Validate roots with independent or shared stock in local owners.
+    Then: Admit equal independent objects but reject exact dependency reuse.
+    """
+    stock = ShapeIR(BoxIR(20, 8, 6))
+    independent = ShapeIR(BoxIR(20, 8, 6))
+    assert stock == independent and stock is not independent
+    if family == "joint":
+        geometry = JointCutIR((stock, ShapeIR(BoxIR(5, 5, 5))), ShapeIR(BoxIR(2, 2, 2)))
+    elif family == "scale":
+        geometry = ScaleIR(stock, 2)
+    else:
+        keep = Keep.BOTH if family == "complete_split" else Keep.POSITIVE
+        geometry = SplitIR(stock, Plane.YZ, keep)
+    result = ShapeIR(geometry)
+    model = ModelIR((result, independent))
+    assert model.objects[0] is result and model.objects[1] is independent
+    for roots in (
+        (result, stock),
+        (ComponentIR("First", (result,)), ComponentIR("Second", (stock,))),
+    ):
+        with pytest.raises(ForgeError, match="exclusive material dependencies") as err:
+            ModelIR(roots)
+        assert err.value.code == code
+
+
+@pytest.mark.parametrize(
+    ("restriction", "datum_code"),
+    [
+        (RestrictedMaterial.JOINT, "UNSUPPORTED_REFERENCE"),
+        (RestrictedMaterial.COMPLETE_SPLIT, "INVALID_SPLIT"),
+        (RestrictedMaterial.RETAINED_SPLIT, "INVALID_SPLIT"),
+    ],
+)
+def test_result_datum_admission_uses_declared_restriction(restriction, datum_code):
+    """Given: A neutral operation declaring a non-scalar datum result.
+    When: Resolve datums or use the result as a new Scale or Split source.
+    Then: Apply the declared restriction, not a concrete producer type.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentRestrictedIR(OperationIR):
+        kind: RestrictedMaterial
+
+        def material_restriction(self):
+            return self.kind
+
+        def to_dict(self):
+            return {"type": "independent", "restriction": self.kind.value}
+
+    shape = ShapeIR(IndependentRestrictedIR(restriction))
+    for datum in (
+        shape.origin_coordinates,
+        shape.center_position,
+        shape.orientation_frame,
+        lambda: Reference(shape, "origin"),
+    ):
+        with pytest.raises(ForgeError) as err:
+            datum()
+        assert err.value.code == datum_code
+    with pytest.raises(ForgeError) as err:
+        SplitIR(shape, Plane.YZ)
+    assert err.value.code == "INVALID_SPLIT"
+    with pytest.raises(ForgeError) as err:
+        ScaleIR(shape, 2)
+    assert err.value.code == "INVALID_SCALE"
+    if restriction is not RestrictedMaterial.JOINT:
+        with pytest.raises(ForgeError) as err:
+            shape.rotated(0, 0, 10)
+        assert err.value.code == "INVALID_SPLIT"
+
+
+def test_absolute_primitive_placement_uses_declared_move_lineage():
+    """Given: A primitive and an independent neutral Move implementation.
+    When: Position the moved primitive using its top rather than bottom anchor.
+    Then: Preserve the original primitive datum and exact moved receiver.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentMoveIR(SourceOperationIR):
+        source: ShapeIR
+
+        def lineage(self):
+            return Lineage(
+                self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE
+            )
+
+        def origin_coordinates(self):
+            x, y, z = self.source.origin_coordinates()
+            return (x + 4, y, z)
+
+        def to_dict(self):
+            return {"type": "independent_move", "source": self.source.to_dict()}
+
+    stock = ShapeIR(BoxIR(20, 8, 6), position=(1, 2, 3), anchor=Anchor.BOTTOM)
+    moved = ShapeIR(IndependentMoveIR(stock))
+    placed = moved.positioned(10, 20, 30, Anchor.TOP)
+    assert isinstance(placed.geometry, BodyMoveIR)
+    assert placed.geometry.source is moved
+    assert placed.geometry.offset == (5, 18, 21)
+    assert placed.origin_coordinates() == (10, 20, 24)

@@ -161,18 +161,18 @@ def test_adapter_attached_pattern_tool(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        edits = [
-            ("pitch_x_mm", 29 if annulus else 12),
-            ("nx", 3),
-            ("ny", 2),
-            ("height_mm", 5),
-            ("pitch_y_mm", 47 if annulus else 18),
-        ]
+        edits = [("pitch_x_mm", 29 if annulus else 12), ("nx", 3)]
+        if initial_count == 1:
+            edits.append(("ny", 2))
+        edits.extend([("height_mm", 5), ("pitch_y_mm", 47 if annulus else 18)])
         if annulus:
             edits.append(("wall_mm", 3))
         edits.extend([("nx", 1), ("ny", 1), ("nx", 2), ("ny", 2)])
-        edits.extend([("nx", initial_count), ("ny", initial_count)])
-        edits.extend(initial.items())
+        if initial_count == 1:
+            edits.extend([("nx", 1), ("ny", 1)])
+        edits.extend(
+            (name, value) for name, value in initial.items() if name not in {"nx", "ny"}
+        )
         for name, value in edits:
             change = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}

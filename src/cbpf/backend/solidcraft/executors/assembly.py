@@ -122,8 +122,14 @@ class AssemblyExecutor:
                         else None,
                     )
                 )
-            else:
+            elif isinstance(obj, (ShapeIR, SketchIR, ProfileIR)):
                 root_objects.append(obj)
+            else:
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    f"No assembly plan for {type(obj).__name__}.",
+                    "backend_translation",
+                )
         if root_objects:
             groups.append((None, ModelIR.for_local_plan(tuple(root_objects))))
         if parent == 0:
@@ -352,8 +358,14 @@ class AssemblyExecutor:
                     self.validate_plans(
                         ModelIR.for_local_plan(obj.objects), obj, switches=switches
                     )
-            else:
+            elif isinstance(obj, (ShapeIR, SketchIR, ProfileIR)):
                 roots.append(obj)
+            else:
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    f"No assembly plan for {type(obj).__name__}.",
+                    "backend_translation",
+                )
         if roots:
             groups.append(ModelIR.for_local_plan(tuple(roots)))
         self._shape_translator.validate_copy_groups(groups)

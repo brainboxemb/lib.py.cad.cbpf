@@ -1,12 +1,12 @@
 """Straight and curved slot intent and initial geometric invariants."""
 
 import math
-from dataclasses import dataclass, field
-from typing import Literal
+from dataclasses import dataclass, field, replace
+from typing import Literal, Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
-    ProfileIR,
+    SketchEntityIR,
     invalid_contour,
     numeric_point,
     validate_position,
@@ -15,7 +15,7 @@ from cbpf.ir.scalar import ScalarIR, scalar_value
 
 
 @dataclass(frozen=True)
-class StraightSlot2DIR(ProfileIR):
+class StraightSlot2DIR(SketchEntityIR):
     """Native straight slot with authored measurement convention."""
 
     construction: Literal["center_to_center", "overall", "center_point"]
@@ -42,6 +42,12 @@ class StraightSlot2DIR(ProfileIR):
         ):
             raise invalid_contour("Degenerate slot or overall length not above width.")
 
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
+
     def to_dict(self) -> dict[str, object]:
         """Retain the two authored points and their measurement convention."""
         return {
@@ -55,7 +61,7 @@ class StraightSlot2DIR(ProfileIR):
 
 
 @dataclass(frozen=True)
-class CurvedSlot2DIR(ProfileIR):
+class CurvedSlot2DIR(SketchEntityIR):
     """Preserve the authored centreline construction and width."""
 
     construction: Literal["arc_center", "arc_three_point"]
@@ -123,6 +129,12 @@ class CurvedSlot2DIR(ProfileIR):
         if not math.isfinite(radius) or not 0 < sweep < 360:
             raise invalid_contour("Expected finite radius and sweep between 0 and 360.")
         return radius, sweep
+
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored points rather than computed solver seeds."""

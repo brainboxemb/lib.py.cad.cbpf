@@ -27,8 +27,7 @@ from cbpf.backend.solidcraft.executors.context import (
 )
 from cbpf.backend.solidcraft.faces import NativeFace
 from cbpf.backend.solidcraft.sketch_dimensions import (
-    bind_constraints,
-    bind_dimensions,
+    bind_relationships,
     bind_seed_topology,
     observe_arc_order,
     verify_arc_constraints,
@@ -264,16 +263,15 @@ class SketchExecutor:
             construction.update(projected_curves)
             verify_curves = True
         if sketch.dimensions is not None:
-            anchors, dimensions = bind_dimensions(sketch, boundaries, reversed_arcs)
+            anchors, dimensions, bound_constraints = bind_relationships(
+                sketch, boundaries, reversed_arcs, projected_curves
+            )
             if anchors.points:
                 anchored = self._context.execute(anchors)
                 if anchored.get("sketch", {}).get("solved") is not True:
                     raise invalid_response("Authored sketch anchors did not solve.")
             constraint_ids: set[str] = set()
             arc_constraints: dict[str, SketchPairConstraintCommand] = {}
-            bound_constraints = bind_constraints(
-                sketch, boundaries, reversed_arcs, projected_curves
-            )
             for authored, bound_constraint in zip(
                 sketch.dimensions.constraints, bound_constraints, strict=True
             ):

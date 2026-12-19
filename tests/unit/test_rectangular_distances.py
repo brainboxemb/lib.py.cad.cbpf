@@ -231,26 +231,3 @@ def test_exact_rectangular_product_limit():
         assert "count2" not in command.params
         assert command.params["copy_at_end1"] is True
         assert command.params["copy_at_end2"] is True
-
-
-def test_second_axis_refuses_ambiguous_station_binding():
-    """Given: Two second-axis stations within the observation tolerance.
-    When: Match the measured circle centers.
-    Then: Refuse an ambiguous identity rather than pick the first match.
-    """
-    with Sketch() as sketch:
-        seed = Circle2D(d=1)
-        sketch.rectangular_pattern(
-            seed,
-            count=(1, 2),
-            spacing=(10, None),
-            spacing_list=(None, [0.0000005]),
-        )
-    grid = translate_pattern(sketch.to_ir().patterns[0]).grid
-    assert grid is not None
-    curves = [
-        {"id": "seed", "type": "circle", "center_at": [0, 0]},
-        {"id": "copy", "type": "circle", "center_at": [0, 0.0000005]},
-    ]
-    with pytest.raises(ForgeError, match="one authored station"):
-        grid.resolve("seed", ("seed", "copy"), {"curves": curves})

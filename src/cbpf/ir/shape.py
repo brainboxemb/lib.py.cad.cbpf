@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import math
+from abc import abstractmethod
 from dataclasses import dataclass, field, replace
-from typing import Literal
+from typing import ClassVar, Literal
 
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import (
@@ -27,24 +28,28 @@ from cbpf.ir.dimensions import (
     positive_scalar_dimension,
 )
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.loft import LoftIR
 from cbpf.ir.operations.history import (
     Continuity,
     Lineage,
     MaterialUse,
+    OperandCollection,
+    OperandReference,
+    OperationIR,
     Relation,
     RestrictedMaterial,
-    at_history_offset,
+    ShapeOperationCollection,
+    SourceContinuity,
     can_name,
     can_suppress,
     is_pattern_source,
-    legacy_pattern_history,
-    lineage_of,
-    resolve_operation_refs,
     restricted_material,
     restricted_origin,
 )
-from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
+from cbpf.ir.operations.origin import (
+    AuthoredOriginIR,
+    RigidDatumOperationIR,
+    SourceOperationIR,
+)
 from cbpf.ir.pattern_quantities import (
     grid_origin_index,
     linear_row,
@@ -54,7 +59,7 @@ from cbpf.ir.pattern_quantities import (
     validate_grid_indices,
 )
 from cbpf.ir.presentation import MaterialIR, rgb_color
-from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
+from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import (
     CounterboreIR,
     CountersinkIR,
@@ -63,6 +68,7 @@ from cbpf.ir.primitives3d.hole import (
     HoleThreadIR,
 )
 from cbpf.ir.primitives3d.plastic import PlasticIR
+from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import (
     ScalarIR,
@@ -72,18 +78,9 @@ from cbpf.ir.scalar import (
     scale_length_by,
     scale_scalar,
 )
-from cbpf.ir.sheet_metal import (
-    SheetBaseIR,
-    SheetContourFlangeIR,
-    SheetEdgeFlangeIR,
-    SheetFoldIR,
-    SheetHemIR,
-    SheetPathFlangeIR,
-    SheetPerforateIR,
-)
 from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane, Vector
+from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 from cbpf.shared.geometry.frame import XYZ, Frame, add, dot, scale, sub
 from cbpf.shared.geometry.plane import standard_frame
@@ -115,7 +112,6 @@ __all__ = [
     "HoleIR",
     "PlasticIR",
     "HoleThreadIR",
-    "PrimitiveIR",
     "Reference",
     "ScalarValue",
     "ScalarXYZ",
@@ -123,45 +119,25 @@ __all__ = [
     "body_label",
 ]
 
-PrimitiveIR = BoxIR | ConeIR | CylinderIR | SphereIR | TorusIR
-
 
 @dataclass(frozen=True)
 class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
 
-    geometry: (
-        PrimitiveIR
-        | ExtrudeIR
-        | RevolveIR
-        | LoftIR
-        | SheetBaseIR
-        | SheetContourFlangeIR
-        | SheetFoldIR
-        | SheetEdgeFlangeIR
-        | SheetHemIR
-        | SheetPathFlangeIR
-        | SheetPerforateIR
-        | BooleanIR
-        | JointCutIR
-        | SplitIR
-        | SplitSideIR
-        | ScaleIR
-        | BodyMoveIR
-        | BodyMirrorIR
-        | FeatureMirrorIR
-        | BodyCopyIR
-        | BodyRenameIR
-        | BodyPatternIR
-        | EdgeModifierIR
-        | ShellIR
-        | DraftIR
-        | HoleIR
-        | PlasticIR
-        | BodyRotateIR
-        | AttachmentIR
-        | AlignmentIR
-    )
+    @property
+    def producer(self) -> OperationIR:
+        """Return the actual producing operation, including a partition role."""
+        geometry = self.geometry
+        if isinstance(geometry, SplitSideIR):
+            return geometry.producer.producer
+        return geometry
+
+    @property
+    def operations(self) -> ShapeOperationCollection:
+        """Read the exact operation history of this material result."""
+        return ShapeOperationCollection(self)
+
+    geometry: OperationIR | SplitSideIR
     position: tuple[float, float, float] = (0, 0, 0)
     anchor: Anchor | str = Anchor.CENTER
     name: str | None = None
@@ -173,72 +149,11 @@ class ShapeIR:
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
-        if not isinstance(
-            self.geometry,
-            (
-                PrimitiveIR,
-                ExtrudeIR,
-                RevolveIR,
-                LoftIR,
-                SheetBaseIR,
-                SheetContourFlangeIR,
-                SheetFoldIR,
-                SheetEdgeFlangeIR,
-                SheetHemIR,
-                SheetPathFlangeIR,
-                SheetPerforateIR,
-                BooleanIR,
-                JointCutIR,
-                SplitIR,
-                SplitSideIR,
-                ScaleIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                FeatureMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                ShellIR,
-                DraftIR,
-                HoleIR,
-                PlasticIR,
-                BodyRotateIR,
-                AttachmentIR,
-                AlignmentIR,
-            ),
-        ):
+        if not isinstance(self.geometry, (OperationIR, SplitSideIR)):
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
-        restriction = restricted_material(self)
-        if restriction in (
-            RestrictedMaterial.RETAINED_SPLIT,
-            RestrictedMaterial.COMPLETE_SPLIT,
-        ) and (
-            self.name is not None
-            or self.feature_name is not None
-            or self.operation_name is not None
-            or self.material is not None
-            or self.appearance is not None
-            or self.feature_suppressed
-            or self.position != (0, 0, 0)
-        ):
-            raise _split_result_reference()
-        if (
-            isinstance(self.geometry, (ScaleIR, BodyMoveIR, BodyRotateIR))
-            and restriction is RestrictedMaterial.SCALED
-            and (
-                self.name != self.geometry.source.name
-                or self.feature_name is not None
-                or self.operation_name is not None
-                or self.material is not None
-                or self.appearance is not None
-                or self.feature_suppressed
-                or self.position != (0, 0, 0)
-            )
-        ):
-            raise _scale_result_reference()
+        self._validate_restricted_metadata()
         object.__setattr__(self, "name", body_label(self.name))
         if self.material is not None and not isinstance(self.material, MaterialIR):
             raise ForgeError(
@@ -264,8 +179,9 @@ class ShapeIR:
                 "model_definition",
             )
         if self.operation_name is not None:
+            receiver = self.producer.operation_name_receiver()
             if (
-                not isinstance(self.geometry, EdgeModifierIR)
+                receiver is None
                 or not isinstance(self.operation_name, str)
                 or not 1 <= len(self.operation_name) <= 128
                 or self.operation_name != self.operation_name.strip()
@@ -275,7 +191,7 @@ class ShapeIR:
                     "Expected an exact nonempty modifier operation name.",
                     "model_definition",
                 )
-            if self.operation_name in self.geometry.source.operation_names():
+            if self.operation_name in receiver.operation_names():
                 raise ForgeError(
                     "INVALID_OPERATION_NAME",
                     "Duplicate operation name in receiver history.",
@@ -283,40 +199,7 @@ class ShapeIR:
                 )
         anchor = _anchor(self.anchor)
         if (
-            isinstance(
-                self.geometry,
-                (
-                    BooleanIR,
-                    JointCutIR,
-                    SplitIR,
-                    SplitSideIR,
-                    ScaleIR,
-                    BodyMoveIR,
-                    BodyMirrorIR,
-                    FeatureMirrorIR,
-                    BodyCopyIR,
-                    BodyRenameIR,
-                    BodyPatternIR,
-                    EdgeModifierIR,
-                    ShellIR,
-                    DraftIR,
-                    HoleIR,
-                    PlasticIR,
-                    BodyRotateIR,
-                    AttachmentIR,
-                    AlignmentIR,
-                    ExtrudeIR,
-                    RevolveIR,
-                    LoftIR,
-                    SheetBaseIR,
-                    SheetContourFlangeIR,
-                    SheetFoldIR,
-                    SheetEdgeFlangeIR,
-                    SheetHemIR,
-                    SheetPathFlangeIR,
-                    SheetPerforateIR,
-                ),
-            )
+            not isinstance(self.geometry, PrimitiveGeometryIR)
             and anchor is not Anchor.CENTER
         ):
             raise ForgeError(
@@ -336,103 +219,15 @@ class ShapeIR:
 
     def operation_names(self) -> tuple[str, ...]:
         """Return names on the supported ordered material history."""
-        names: list[str] = []
-        current = self
-        while True:
-            lineage = lineage_of(current)
-            if current.operation_name is not None:
-                names.append(current.operation_name)
-            elif (
-                lineage is not None
-                and lineage.relation is Relation.CUT
-                and (
-                    isinstance(current.geometry, HoleIR)
-                    or (
-                        isinstance(current.geometry, BooleanIR)
-                        and isinstance(current.geometry.right.geometry, ExtrudeIR)
-                        and isinstance(current.geometry.right.geometry.source, SketchIR)
-                        and isinstance(
-                            current.geometry.right.geometry.source.plane, Face
-                        )
-                    )
-                )
-                and current.feature_name is not None
-                and not current.feature_suppressed
-            ):
-                names.append(current.feature_name)
-            if lineage is None or lineage.continuity is Continuity.BOUNDARY:
-                return tuple(names)
-            # A feature pattern retains the receiver, unlike a body pattern.
-            # The backend must still observe surviving exact generated faces.
-            if (
-                lineage.relation
-                in (
-                    Relation.CUT,
-                    Relation.MODIFIER,
-                    Relation.TRANSFORM,
-                    Relation.MIRROR,
-                )
-                or (lineage.relation is Relation.JOIN and not lineage.tools)
-                or (
-                    isinstance(current.geometry, BodyPatternIR)
-                    and current.geometry.has_feature_source
-                )
-            ):
-                current = lineage.receiver
-            else:
-                return tuple(names)
+        return tuple(name for name, _ in self.named_operations())
+
+    def named_operations(self) -> tuple[tuple[str, ShapeIR], ...]:
+        """Retain each named operation's exact authored result, newest first."""
+        return self.operations.named_operations()
 
     def join_operands(self) -> tuple[ShapeIR, ...]:
         """Return the original receiver and the tools of a pure join spine."""
-        tools: list[ShapeIR] = []
-        current = self
-        while True:
-            lineage = lineage_of(current)
-            if (
-                lineage is None
-                or lineage.relation is not Relation.JOIN
-                or len(lineage.tools) != 1
-            ):
-                break
-            tools.append(lineage.tools[0])
-            current = lineage.receiver
-        operands = (current, *reversed(tools))
-        for operand in operands:
-            current = operand
-            while True:
-                lineage = lineage_of(current)
-                if lineage is None or lineage.relation not in (
-                    Relation.COPY,
-                    Relation.MIRROR,
-                    Relation.TRANSFORM,
-                ):
-                    break
-                current = lineage.receiver
-            if not isinstance(
-                current.geometry,
-                (
-                    BoxIR,
-                    ConeIR,
-                    CylinderIR,
-                    SphereIR,
-                    TorusIR,
-                    ExtrudeIR,
-                    RevolveIR,
-                    LoftIR,
-                ),
-            ):
-                raise ForgeError(
-                    "INVALID_EDGE_SELECTION",
-                    "Expected independent operands in an uninterrupted join history.",
-                    "model_definition",
-                )
-        if not tools:
-            raise ForgeError(
-                "INVALID_EDGE_SELECTION",
-                "Expected an ordered join history.",
-                "model_definition",
-            )
-        return operands
+        return self.operations.join_operands()
 
     def join_edge_index(self, selection: Edges) -> int:
         """Bind named source roles to one authored join, ignoring inherited names."""
@@ -454,24 +249,10 @@ class ShapeIR:
             )
         return names.index(second) - 1
 
-    def cut_history(self) -> tuple[ShapeIR, ...]:
-        """Return exact legacy applied cuts, newest first, on the receiver."""
-        cuts, _ = legacy_pattern_history(self)
-        return cuts
-
-    def pattern_history(self) -> tuple[ShapeIR, ...]:
-        """Retain existing cut indices; append direct native revolve joins."""
-        cuts, joins = legacy_pattern_history(self)
-        return (*cuts, *joins)
-
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Return the same geometry at a relative displacement."""
-        partition = _move_partition(self)
+        _require_move_source(self)
         offset = scalar_coordinates(x, y, z)
-        if partition is not None:
-            if offset == (0, 0, 0):
-                return self
-            return ShapeIR(BodyMoveIR(self, offset))
         if any(isinstance(value, ScalarIR) for value in offset) or (
             _requires_ordered_literal_move(self)
         ):
@@ -490,7 +271,10 @@ class ShapeIR:
 
     def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
-        if split_history(self) is not None:
+        if restricted_material(self) in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _split_result_reference()
         angles = scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
@@ -505,15 +289,21 @@ class ShapeIR:
         anchor: Anchor | str | None = None,
     ) -> ShapeIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
-        if has_scale_history(self):
+        restriction = restricted_material(self)
+        if restriction is RestrictedMaterial.SCALED:
             raise _scale_result_reference()
-        if split_history(self) is not None:
+        if restriction in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _split_result_reference()
         authored = scalar_coordinates(x, y, z)
         primitive = self
-        while isinstance(primitive.geometry, BodyMoveIR):
-            primitive = primitive.geometry.source
-        if isinstance(primitive.geometry, PrimitiveIR):
+        for primitive in self.operations.snapshots():
+            lineage = primitive.geometry.lineage()
+            if lineage is None or lineage.use is not MaterialUse.MOVE:
+                break
+        if isinstance(primitive.geometry, PrimitiveGeometryIR):
             selected = primitive.anchor if anchor is None else _anchor(anchor)
             wanted = authored
             if selected is not primitive.anchor:
@@ -535,7 +325,7 @@ class ShapeIR:
                 *add_xyz(wanted, negate_xyz(self.origin_coordinates()))
             )
         if anchor is not None:
-            if not isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
+            if not isinstance(self.geometry, PrimitivePlacementIR):
                 raise ForgeError(
                     "UNSUPPORTED_PLACEMENT",
                     "Explicit composite anchors are deferred.",
@@ -549,6 +339,10 @@ class ShapeIR:
             datum = self.origin_coordinates()
         return self.translated(*add_xyz(authored, negate_xyz(datum)))
 
+    def scale_pivot_relative(self, pivot: ScalePivot) -> ScalarXYZ:
+        """Ask the exact producer for a point relative to the authored origin."""
+        return self.producer.scale_pivot_relative(_anchor(self.anchor), pivot)
+
     def origin_position(self) -> XYZ:
         """Resolve a numeric authored origin for operations requiring a rigid frame."""
         x, y, z = self.origin_coordinates()
@@ -557,59 +351,34 @@ class ShapeIR:
     def origin_coordinates(self) -> ScalarXYZ:
         """Preserve the authored origin through ordered symbolic body moves."""
         geometry = self.geometry
-        if split_history(self) is not None:
+        restriction = restricted_material(self)
+        if restriction in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
+        ):
             raise _split_result_reference()
-        if isinstance(geometry, JointCutIR):
+        if restriction is RestrictedMaterial.JOINT:
             raise _joint_result_reference()
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
-            return add(geometry.origin_position(), self.position)
         if isinstance(geometry, AuthoredOriginIR):
             return add_xyz(geometry.origin_coordinates(), self.position)
         return self.position
 
     def center_position(self) -> tuple[float, float, float]:
         """Resolve the centered geometry position without backend knowledge."""
-        if isinstance(self.geometry, ScaleIR):
+        if self.geometry.material_restriction() is RestrictedMaterial.SCALED:
             raise _scale_result_reference()
-        if (
-            isinstance(self.geometry, (SplitIR, SplitSideIR))
-            or split_history(self) is not None
+        restriction = restricted_material(self)
+        if restriction in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
         ):
             raise _split_result_reference()
-        if isinstance(self.geometry, JointCutIR):
+        if restriction is RestrictedMaterial.JOINT:
             raise _joint_result_reference()
-        if isinstance(self.geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(self.geometry, PrimitivePlacementIR):
             return self.local_frame().point
         if (
-            isinstance(
-                self.geometry,
-                (
-                    BooleanIR,
-                    JointCutIR,
-                    BodyMoveIR,
-                    BodyMirrorIR,
-                    FeatureMirrorIR,
-                    BodyCopyIR,
-                    BodyRenameIR,
-                    BodyPatternIR,
-                    EdgeModifierIR,
-                    ShellIR,
-                    DraftIR,
-                    HoleIR,
-                    PlasticIR,
-                    BodyRotateIR,
-                    ExtrudeIR,
-                    RevolveIR,
-                    LoftIR,
-                    SheetBaseIR,
-                    SheetContourFlangeIR,
-                    SheetFoldIR,
-                    SheetEdgeFlangeIR,
-                    SheetHemIR,
-                    SheetPathFlangeIR,
-                    SheetPerforateIR,
-                ),
-            )
+            not isinstance(self.geometry, PrimitiveGeometryIR)
             or self.anchor is Anchor.CENTER
         ):
             return self.position
@@ -620,7 +389,7 @@ class ShapeIR:
     def primitive_center_coordinates(self) -> ScalarXYZ:
         """Resolve primitive center coordinates while retaining symbolic dimensions."""
         geometry = self.geometry
-        if not isinstance(geometry, PrimitiveIR):
+        if not isinstance(geometry, PrimitiveGeometryIR):
             return self.center_position()
         dx, dy, dz = geometry.anchor_offset(_anchor(self.anchor))
         x, y, z = self.position
@@ -630,54 +399,67 @@ class ShapeIR:
             add_scalar(z, scale_scalar(dz, -1)),
         )
 
+    def primitive_cardinal_datum(
+        self, normal: XYZ, *, snap: bool = True
+    ) -> tuple[ScalarXYZ, Frame] | None:
+        """Resolve an analytic primitive's exact authored local support."""
+        geometry = self.geometry
+        if not isinstance(geometry, PrimitiveGeometryIR):
+            return None
+        half = geometry.local_cardinal_half_extents()
+        if half is None:
+            return None
+        basis = self.orientation_frame().cardinal(normal)
+        distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
+        return (
+            add_xyz(
+                self.primitive_center_coordinates(),
+                scale_xyz(distance, basis.z, snap=snap),
+            ),
+            basis,
+        )
+
+    def has_associative_datum(self) -> bool:
+        """Ask the exact operation, not a concrete producer list."""
+        geometry = self.geometry
+        return isinstance(geometry, OperationIR) and geometry.has_associative_datum()
+
+    def associative_datum(self, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
+        """Resolve the operation-owned datum in this exact shape's coordinates."""
+        geometry = self.geometry
+        datum = (
+            geometry.associative_datum(self, normal)
+            if isinstance(geometry, OperationIR)
+            else None
+        )
+        if datum is None:
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Expected a finite extrusion.",
+                "model_definition",
+            )
+        return datum
+
     def local_frame(self) -> Frame:
         """Return the primitive's numeric canonical center frame."""
         geometry = self.geometry
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, PrimitivePlacementIR):
             return geometry.center_frame().translated(self.position)
         return self.orientation_frame().translated(self.center_position())
 
     def orientation_frame(self) -> Frame:
         """Resolve orientation without evaluating symbolic lengths or position."""
         geometry = self.geometry
-        if isinstance(geometry, ScaleIR):
+        if geometry.material_restriction() is RestrictedMaterial.SCALED:
             raise _scale_result_reference()
-        if (
-            isinstance(geometry, (SplitIR, SplitSideIR))
-            or split_history(self) is not None
+        if restricted_material(self) in (
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
         ):
             raise _split_result_reference()
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, PrimitivePlacementIR):
             return geometry.orientation_frame()
-        if isinstance(
-            geometry,
-            (
-                BooleanIR,
-                JointCutIR,
-                BodyMoveIR,
-                BodyMirrorIR,
-                FeatureMirrorIR,
-                BodyCopyIR,
-                BodyRenameIR,
-                BodyPatternIR,
-                EdgeModifierIR,
-                ShellIR,
-                DraftIR,
-                HoleIR,
-                PlasticIR,
-                BodyRotateIR,
-                ExtrudeIR,
-                RevolveIR,
-                LoftIR,
-                SheetBaseIR,
-                SheetContourFlangeIR,
-                SheetFoldIR,
-                SheetEdgeFlangeIR,
-                SheetHemIR,
-                SheetPathFlangeIR,
-                SheetPerforateIR,
-            ),
-        ):
+        if not isinstance(geometry, PrimitiveGeometryIR):
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
                 "Composite references are deferred.",
@@ -685,12 +467,12 @@ class ShapeIR:
             )
         return geometry.orientation_frame()
 
-    def primitive_geometry(self) -> PrimitiveIR:
+    def primitive_geometry(self) -> PrimitiveGeometryIR:
         """Resolve the primitive dimensions and orientation for lowering."""
         geometry = self.geometry
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, PrimitivePlacementIR):
             return geometry.effective_geometry()
-        if isinstance(geometry, PrimitiveIR):
+        if isinstance(geometry, PrimitiveGeometryIR):
             return geometry
         raise ForgeError(
             "INVALID_GEOMETRY", "Expected a primitive.", "model_definition"
@@ -718,10 +500,66 @@ class ShapeIR:
             result["appearance"] = self.appearance
         return result
 
+    def _validate_restricted_metadata(self) -> None:
+        """Keep material result metadata consistent with its declared history."""
+        restriction = restricted_material(self)
+        if restriction is RestrictedMaterial.SCALED:
+            lineage = self.producer.lineage()
+            if lineage is None:
+                raise _scale_result_reference()
+            name_invalid = self.name != lineage.receiver.name
+        elif restriction in (
+            RestrictedMaterial.RETAINED_SPLIT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+        ):
+            name_invalid = self.name is not None
+        else:
+            return
+
+        if (
+            name_invalid
+            or self.feature_name is not None
+            or self.operation_name is not None
+            or self.material is not None
+            or self.appearance is not None
+            or self.feature_suppressed
+            or self.position != (0, 0, 0)
+        ):
+            if restriction is RestrictedMaterial.SCALED:
+                raise _scale_result_reference()
+            raise _split_result_reference()
+
+    def _require_referenceable(self) -> None:
+        """Require one material result eligible for an authored reference."""
+        restriction = restricted_material(self)
+        if restriction is RestrictedMaterial.SCALED:
+            raise _scale_result_reference()
+        if restriction in (
+            RestrictedMaterial.RETAINED_SPLIT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+        ):
+            raise _split_result_reference()
+        if restriction is RestrictedMaterial.JOINT:
+            raise _joint_result_reference()
+
 
 @dataclass(frozen=True)
 class BooleanIR(AuthoredOriginIR):
     """Composite geometry with an ordered target and tool Shape."""
+
+    def allows_feature_name(self) -> bool:
+        """Permit existing named cuts and direct revolve joins."""
+        return super().allows_feature_name() or self.is_direct_revolve_join()
+
+    def provides_named_feature_faces(self) -> bool:
+        """Recognize the qualified face-attached sketch cut."""
+        geometry = self.right.geometry
+        return (
+            self.operation == "cut"
+            and isinstance(geometry, ExtrudeIR)
+            and isinstance(geometry.source, SketchIR)
+            and isinstance(geometry.source.plane, Face)
+        )
 
     left: ShapeIR
     right: ShapeIR
@@ -734,6 +572,11 @@ class BooleanIR(AuthoredOriginIR):
             tools=(self.right,),
             source_keys=(self.right,),
             relation=Relation(self.operation),
+            source_continuity=(
+                SourceContinuity.RETAIN
+                if self.operation == "cut"
+                else SourceContinuity.STOP
+            ),
         )
 
     def __post_init__(self) -> None:
@@ -786,6 +629,33 @@ class BooleanIR(AuthoredOriginIR):
         """Keep the authored origin of the Boolean's left operand."""
         return self.left.origin_coordinates()
 
+    def has_associative_datum(self) -> bool:
+        """A join retains the existing associative support eligibility."""
+        return self.operation == "join" and (
+            self.left.has_associative_datum() or self.right.has_associative_datum()
+        )
+
+    def associative_datum(
+        self, owner: ShapeIR, normal: XYZ
+    ) -> tuple[ScalarXYZ, Frame] | None:
+        """Resolve the outermost support of an authored join."""
+        if self.operation != "join":
+            return None
+        left, basis = self.left.associative_datum(normal)
+        right, right_basis = self.right.associative_datum(normal)
+        if basis.z != right_basis.z:
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Joined datum operands require matching support normals.",
+                "model_definition",
+            )
+        a = project_xyz(left, basis.z, snap=False)
+        b = project_xyz(right, basis.z, snap=False)
+        support = maximum_scalar(a, b)
+        delta = add_scalar(support, scale_scalar(a, -1))
+        origin = add_xyz(left, scale_xyz(delta, basis.z, snap=False))
+        return add_xyz(origin, owner.position), basis
+
     def to_dict(self) -> dict[str, object]:
         """Preserve the authored dependency tree."""
         return {
@@ -797,8 +667,25 @@ class BooleanIR(AuthoredOriginIR):
 
 
 @dataclass(frozen=True)
-class JointCutIR:
+class JointCutIR(OperationIR):
     """One material cut over ordered equal-status authored target results."""
+
+    def material_restriction(self) -> RestrictedMaterial:
+        """Declare the current joint-result continuation restriction."""
+        return RestrictedMaterial.JOINT
+
+    def operands(self) -> OperandCollection:
+        """Expose equal-status target roles and the separate cutting tool."""
+        return OperandCollection(
+            (
+                *(OperandReference("target", target) for target in self.targets),
+                OperandReference("tool", self.tool),
+            )
+        )
+
+    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+        """All targets are dependencies; no arbitrary primary receiver."""
+        return (*self.targets, self.tool)
 
     targets: tuple[ShapeIR, ...]
     tool: ShapeIR
@@ -829,8 +716,18 @@ class JointCutIR:
 
 
 @dataclass(frozen=True)
-class SplitIR:
+class SplitIR(OperationIR):
     """Partition one exact authored material source by an oriented owner-local plane."""
+
+    def material_restriction(self) -> RestrictedMaterial:
+        """Distinguish a complete partition from one retained result."""
+        if self.keep is Keep.BOTH:
+            return RestrictedMaterial.COMPLETE_SPLIT
+        return RestrictedMaterial.RETAINED_SPLIT
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored plane."""
+        return (OperandReference("plane", self.plane),)
 
     source: ShapeIR
     plane: Plane | ConstructionPlaneIR
@@ -848,9 +745,10 @@ class SplitIR:
             raise ForgeError(
                 "INVALID_SPLIT", "Expected a Keep value.", "model_definition"
             )
-        if (
-            isinstance(self.source.geometry, JointCutIR)
-            or split_history(self.source) is not None
+        if restricted_material(self.source) in (
+            RestrictedMaterial.JOINT,
+            RestrictedMaterial.COMPLETE_SPLIT,
+            RestrictedMaterial.RETAINED_SPLIT,
         ):
             raise _split_result_reference()
 
@@ -877,6 +775,14 @@ class SplitIR:
 @dataclass(frozen=True)
 class SplitSideIR:
     """One oriented material role of an exact complete partition."""
+
+    def material_restriction(self) -> RestrictedMaterial:
+        """This role is a retained result, not the complete partition."""
+        return RestrictedMaterial.RETAINED_SPLIT
+
+    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+        """Retain the exact complete partition, not a copied stock."""
+        return (self.producer,)
 
     producer: ShapeIR
     keep: Keep
@@ -911,6 +817,14 @@ class SplitSideIR:
 class ScaleIR(AuthoredOriginIR):
     """Scale one material receiver about a fixed or associated point."""
 
+    def material_restriction(self) -> RestrictedMaterial:
+        """Declare the current scaled-result continuation restriction."""
+        return RestrictedMaterial.SCALED
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored pivot."""
+        return (OperandReference("pivot", self.origin),)
+
     source: ShapeIR
     factor: ScalarValue | ScalarXYZ = field(metadata={"unit_role": ""})
     origin: XYZ | ScalePivot = (0, 0, 0)
@@ -919,10 +833,8 @@ class ScaleIR(AuthoredOriginIR):
         """Validate positive factors and the selected pivot."""
         if not isinstance(self.source, ShapeIR):
             raise _invalid_scale("Expected one material source.")
-        if (
-            isinstance(self.source.geometry, JointCutIR)
-            or split_history(self.source) is not None
-        ):
+        restriction = restricted_material(self.source)
+        if restriction is not None and not restriction.accepts(MaterialUse.SCALE):
             raise _invalid_scale("Expected a continuable material source.")
         try:
             if isinstance(self.factor, tuple):
@@ -938,7 +850,7 @@ class ScaleIR(AuthoredOriginIR):
                 factor = positive_scalar_dimension(self.factor, "scale factor")
             if isinstance(self.origin, ScalePivot):
                 origin: XYZ | ScalePivot = self.origin
-                _scale_pivot_relative(self.source, self.origin)
+                self.source.scale_pivot_relative(self.origin)
             else:
                 if not isinstance(self.origin, tuple) or len(self.origin) != 3:
                     raise _invalid_scale("Expected a literal XYZ or ScalePivot.")
@@ -955,14 +867,19 @@ class ScaleIR(AuthoredOriginIR):
 
     def lineage(self) -> Lineage:
         """Retain the same material receiver, not a new partition."""
-        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.SCALE)
+        return Lineage(
+            self.source,
+            relation=Relation.TRANSFORM,
+            use=MaterialUse.SCALE,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Transform the authored origin while retaining its dependencies."""
         x, y, z = self.source.origin_coordinates()
         fx, fy, fz = self.factors()
         if isinstance(self.origin, ScalePivot):
-            dx, dy, dz = _scale_pivot_relative(self.source, self.origin)
+            dx, dy, dz = self.source.scale_pivot_relative(self.origin)
             return (
                 add_scalar(x, scale_length_by(dx, add_scalar(1, scale_scalar(fx, -1)))),
                 add_scalar(y, scale_length_by(dy, add_scalar(1, scale_scalar(fy, -1)))),
@@ -983,12 +900,22 @@ class ScaleIR(AuthoredOriginIR):
             return self.factor
         return (self.factor, self.factor, self.factor)
 
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Scale the original material point's relative length vector."""
+        x, y, z = self.source.scale_pivot_relative(pivot)
+        fx, fy, fz = self.factors()
+        return (
+            scale_length_by(x, fx),
+            scale_length_by(y, fy),
+            scale_length_by(z, fz),
+        )
+
     def pivot_coordinates(self) -> ScalarXYZ:
         """Resolve the selected point before this scale, retaining expressions."""
         if isinstance(self.origin, ScalePivot):
             return add_xyz(
                 self.source.origin_coordinates(),
-                _scale_pivot_relative(self.source, self.origin),
+                self.source.scale_pivot_relative(self.origin),
             )
         return self.origin
 
@@ -1011,7 +938,7 @@ class ScaleIR(AuthoredOriginIR):
 
 
 @dataclass(frozen=True)
-class BodyMoveIR(SourceOperationIR):
+class BodyMoveIR(RigidDatumOperationIR):
     """An ordered relative translation of a previously constructed body."""
 
     source: ShapeIR
@@ -1019,7 +946,12 @@ class BodyMoveIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE)
+        return Lineage(
+            self.source,
+            relation=Relation.TRANSFORM,
+            use=MaterialUse.MOVE,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Validate source and preserve an ordered symbolic or literal displacement."""
@@ -1031,12 +963,10 @@ class BodyMoveIR(SourceOperationIR):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
-        partition = _move_partition(self.source)
-        if (
-            partition is None
-            and not any(isinstance(value, ScalarIR) for value in self.offset)
-            and not _requires_ordered_literal_move(self.source)
-        ):
+        _require_move_source(self.source)
+        if not any(
+            isinstance(value, ScalarIR) for value in self.offset
+        ) and not _requires_ordered_literal_move(self.source):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
@@ -1052,6 +982,16 @@ class BodyMoveIR(SourceOperationIR):
         """Translate the authored source datum without evaluating expressions."""
         return add_xyz(self.source.origin_coordinates(), self.offset)
 
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Translation preserves a point relative to the authored origin."""
+        return self.source.scale_pivot_relative(pivot)
+
+    def transform_datum(
+        self, origin: ScalarXYZ, basis: Frame
+    ) -> tuple[ScalarXYZ, Frame]:
+        """Translate the authored point without changing the datum orientation."""
+        return add_xyz(origin, self.offset), basis
+
     def to_dict(self) -> dict[str, object]:
         """Retain the source history and relative displacement."""
         return {
@@ -1065,13 +1005,24 @@ class BodyMoveIR(SourceOperationIR):
 class FeatureMirrorIR(SourceOperationIR):
     """Reflect exact applied operations while preserving their receiver."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the mirror plane and exact earlier operation snapshots."""
+        return (
+            OperandReference("plane", self.plane),
+            *(OperandReference("operation", node) for node in self.feature_sources()),
+        )
+
     source: ShapeIR
     plane: Plane | ConstructionPlaneIR
     operation_refs: tuple[int, ...]
 
     def lineage(self) -> Lineage:
         """Keep the original receiver and its operation history."""
-        return Lineage(self.source, relation=Relation.MIRROR)
+        return Lineage(
+            self.source,
+            relation=Relation.MIRROR,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Validate exact authored references and the owner-local plane."""
@@ -1090,8 +1041,8 @@ class FeatureMirrorIR(SourceOperationIR):
 
     def feature_sources(self) -> tuple[ShapeIR, ...]:
         """Resolve the selected operations in their original timeline order."""
-        return resolve_operation_refs(
-            self.source, self.operation_refs, eligible=is_pattern_source
+        return self.source.operations.resolve_refs(
+            self.operation_refs, eligible=is_pattern_source
         )
 
     def to_dict(self) -> dict[str, object]:
@@ -1112,13 +1063,20 @@ class FeatureMirrorIR(SourceOperationIR):
 class BodyMirrorIR(SourceOperationIR):
     """An ordered reflection of one previously constructed body."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored plane."""
+        return (OperandReference("plane", self.plane),)
+
     source: ShapeIR
     plane: Plane | ConstructionPlaneIR
 
     def lineage(self) -> Lineage:
         """Expose the dependency without sharing its private receiver history."""
         return Lineage(
-            self.source, relation=Relation.MIRROR, continuity=Continuity.BOUNDARY
+            self.source,
+            relation=Relation.MIRROR,
+            continuity=Continuity.BOUNDARY,
+            source_continuity=SourceContinuity.DEFINITION,
         )
 
     def __post_init__(self) -> None:
@@ -1170,7 +1128,10 @@ class BodyCopyIR(SourceOperationIR):
     def lineage(self) -> Lineage:
         """Expose the dependency without sharing its private receiver history."""
         return Lineage(
-            self.source, relation=Relation.COPY, continuity=Continuity.BOUNDARY
+            self.source,
+            relation=Relation.COPY,
+            continuity=Continuity.BOUNDARY,
+            source_continuity=SourceContinuity.DEFINITION,
         )
 
     def __post_init__(self) -> None:
@@ -1186,7 +1147,7 @@ class BodyCopyIR(SourceOperationIR):
 
 
 @dataclass(frozen=True)
-class BodyRenameIR(SourceOperationIR):
+class BodyRenameIR(RigidDatumOperationIR):
     """A native body rename retaining its source geometry."""
 
     source: ShapeIR
@@ -1194,7 +1155,11 @@ class BodyRenameIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(self.source, relation=Relation.TRANSFORM)
+        return Lineage(
+            self.source,
+            relation=Relation.TRANSFORM,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Require one source and an explicit nonempty label."""
@@ -1203,6 +1168,12 @@ class BodyRenameIR(SourceOperationIR):
                 "INVALID_BODY_NAME", "Expected a source and name.", "model_definition"
             )
         object.__setattr__(self, "name", body_label(self.name))
+
+    def transform_datum(
+        self, origin: ScalarXYZ, basis: Frame
+    ) -> tuple[ScalarXYZ, Frame]:
+        """A label change preserves the source's point and orientation."""
+        return origin, basis
 
     def to_dict(self) -> dict[str, object]:
         """Retain the source dependency and requested label."""
@@ -1214,7 +1185,7 @@ class BodyRenameIR(SourceOperationIR):
 
 
 @dataclass(frozen=True)
-class BodyRotateIR(SourceOperationIR):
+class BodyRotateIR(RigidDatumOperationIR):
     """Ordered rigid body rotation about the source's authored origin."""
 
     source: ShapeIR
@@ -1222,7 +1193,12 @@ class BodyRotateIR(SourceOperationIR):
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
-        return Lineage(self.source, relation=Relation.TRANSFORM, use=MaterialUse.ROTATE)
+        return Lineage(
+            self.source,
+            relation=Relation.TRANSFORM,
+            use=MaterialUse.ROTATE,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Validate a typed source and finite nonzero XYZ degrees."""
@@ -1242,6 +1218,36 @@ class BodyRotateIR(SourceOperationIR):
             )
         object.__setattr__(self, "angles", angles)
 
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Rotate the original relative vector, retaining symbolic angles."""
+        return rotate_relative_point(
+            self.source.scale_pivot_relative(pivot), self.angles
+        )
+
+    def transform_datum(
+        self, origin: ScalarXYZ, basis: Frame
+    ) -> tuple[ScalarXYZ, Frame]:
+        """Rotate the authored datum about the exact source's authored origin."""
+        if any(isinstance(angle, ScalarIR) for angle in self.angles):
+            raise ForgeError(
+                "UNSUPPORTED_REFERENCE",
+                "Symbolic angular datum orientation is not qualified.",
+                "model_definition",
+            )
+        x, y, z = self.angles
+        matrix = rotation_matrix(
+            (literal_dimension(x), literal_dimension(y), literal_dimension(z))
+        )
+        pivot = self.source.origin_coordinates()
+        relative = add_xyz(origin, negate_xyz(pivot))
+        origin = add_xyz(pivot, rotate_xyz(matrix, relative, snap=False))
+        basis = Frame(
+            x=rotate_vector(matrix, basis.x, snap=False),
+            y=rotate_vector(matrix, basis.y, snap=False),
+            z=rotate_vector(matrix, basis.z, snap=False),
+        )
+        return origin, basis
+
     def to_dict(self) -> dict[str, object]:
         """Retain the source and degrees, not native identities."""
         return {
@@ -1255,6 +1261,15 @@ class BodyRotateIR(SourceOperationIR):
 class BodyPatternIR(SourceOperationIR):
     """Repeat one body or exact applied operations in its history."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the optional guide and exact earlier operation snapshots."""
+        result = tuple(
+            OperandReference("operation", node) for node in self.feature_sources()
+        )
+        if self.path is not None:
+            result += (OperandReference("guide", self.path),)
+        return result
+
     source: ShapeIR
     kind: Literal["linear", "rectangular", "circular", "path"]
     counts: tuple[ScalarValue | None, ...] = field(metadata={"unit_role": ""})
@@ -1264,10 +1279,7 @@ class BodyPatternIR(SourceOperationIR):
     angle: ScalarValue = field(default=360, metadata={"unit_role": "deg"})
     alignment: tuple[str, ...] = ("start",)
     reversed: tuple[bool, ...] = (False,)
-    feature: str | None = None
     path: SketchIR | None = None
-    source_step: int | None = None
-    operation_ref: int | None = None
     operation_refs: tuple[int, ...] | None = None
     suppress: tuple[int | tuple[int, int], ...] = ()
     extent: ScalarValue | None = None
@@ -1306,20 +1318,21 @@ class BodyPatternIR(SourceOperationIR):
     @property
     def has_feature_source(self) -> bool:
         """Distinguish a feature selector from a whole-body pattern."""
-        return any(
-            value is not None
-            for value in (
-                self.feature,
-                self.source_step,
-                self.operation_ref,
-                self.operation_refs,
-            )
-        )
+        return self.operation_refs is not None
 
     def lineage(self) -> Lineage:
         """Distinguish a feature repetition from a whole-body repetition."""
         continuity = Continuity.SAME if self.has_feature_source else Continuity.BOUNDARY
-        return Lineage(self.source, relation=Relation.PATTERN, continuity=continuity)
+        return Lineage(
+            self.source,
+            relation=Relation.PATTERN,
+            continuity=continuity,
+            source_continuity=(
+                SourceContinuity.RETAIN
+                if self.has_feature_source
+                else SourceContinuity.STOP
+            ),
+        )
 
     def __post_init__(self) -> None:
         """Validate original-inclusive quantities and one source history."""
@@ -1430,58 +1443,21 @@ class BodyPatternIR(SourceOperationIR):
             )
 
     def feature_sources(self) -> tuple[ShapeIR, ...]:
-        """Resolve exact applied operations in timeline order."""
-        refs = self.operation_refs
-        if refs is None:
-            return (self.feature_source(),) if self.has_feature_source else ()
-        if (
-            any(
-                v is not None
-                for v in (self.feature, self.source_step, self.operation_ref)
-            )
-            or not isinstance(refs, tuple)
-            or len(refs) < 2
-        ):
-            raise ForgeError(
-                "INVALID_FEATURE",
-                "Expected distinct applied operation selectors.",
-                "model_definition",
-            )
-        return resolve_operation_refs(self.source, refs, eligible=is_pattern_source)
+        """Resolve the selected operations using the same offsets as FeatureMirrorIR."""
+        if self.operation_refs is None:
+            return ()
+        return self.source.operations.resolve_refs(
+            self.operation_refs, eligible=is_pattern_source
+        )
 
     def feature_source(self) -> ShapeIR:
-        """Resolve one exact operation from a legacy selector or spine offset."""
-        if self.operation_refs is not None:
+        """Return the sole selected operation when a command requires one."""
+        sources = self.feature_sources()
+        if len(sources) != 1:
             raise ForgeError(
                 "INVALID_FEATURE", "Expected one applied source.", "model_definition"
             )
-        if self.operation_ref is not None:
-            if self.feature is not None or self.source_step is not None:
-                raise ForgeError(
-                    "INVALID_FEATURE",
-                    "Expected one applied operation selector.",
-                    "model_definition",
-                )
-            return at_history_offset(
-                self.source, self.operation_ref, eligible=is_pattern_source
-            )
-        cuts = self.source.pattern_history()
-        if self.source_step is not None:
-            if (
-                self.feature is None
-                and type(self.source_step) is int
-                and 0 <= self.source_step < len(cuts)
-            ):
-                return cuts[self.source_step]
-        elif self.feature is not None:
-            matches = [cut for cut in cuts if cut.feature_name == self.feature]
-            if len(matches) == 1:
-                return matches[0]
-        raise ForgeError(
-            "INVALID_FEATURE",
-            "Expected one applied cut or native revolve join.",
-            "model_definition",
-        )
+        return sources[0]
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored pattern quantities, never native IDs."""
@@ -1496,12 +1472,7 @@ class BodyPatternIR(SourceOperationIR):
             "angle": dimension_dict(self.angle),
             "alignment": list(self.alignment),
             "reversed": list(self.reversed),
-            "feature": self.feature,
         }
-        if self.source_step is not None:
-            result["source_step"] = self.source_step
-        if self.operation_ref is not None:
-            result["operation_ref"] = self.operation_ref
         if self.operation_refs is not None:
             result["operation_refs"] = list(self.operation_refs)
         if self.suppress:
@@ -1597,12 +1568,7 @@ class Face:
                 "Expected a Shape and a cardinal Faces or shell-relative value.",
                 "model_definition",
             )
-        if has_scale_history(self.owner):
-            raise _scale_result_reference()
-        if split_history(self.owner) is not None:
-            raise _split_result_reference()
-        if isinstance(self.owner.geometry, JointCutIR):
-            raise _joint_result_reference()
+        self.owner._require_referenceable()
 
 
 @dataclass(frozen=True)
@@ -1629,18 +1595,13 @@ class Reference:
                 "Expected a named object datum.",
                 "model_definition",
             )
-        if has_scale_history(self.owner):
-            raise _scale_result_reference()
-        if split_history(self.owner) is not None:
-            raise _split_result_reference()
-        if isinstance(self.owner.geometry, JointCutIR):
-            raise _joint_result_reference()
+        self.owner._require_referenceable()
 
     @property
     def is_extrusion_datum(self) -> bool:
         """Identify a cardinal datum on the supported extrusion history."""
-        return self.name not in {"origin", "center"} and _has_extrusion_datum(
-            self.owner
+        return (
+            self.name not in {"origin", "center"} and self.owner.has_associative_datum()
         )
 
     def extrusion_datum(self) -> tuple[ScalarXYZ, Frame]:
@@ -1652,7 +1613,7 @@ class Reference:
                 "model_definition",
             )
         normal = Anchor(self.name).vector
-        return _extrusion_datum(self.owner, normal)
+        return self.owner.associative_datum(normal)
 
     def orientation_frame(self) -> Frame:
         """Return the orientation of the named reference."""
@@ -1667,7 +1628,7 @@ class Reference:
         """Return the reference coordinates and orientation of a supported primitive."""
         if self.name in {"origin", "center"}:
             return None
-        return _primitive_cardinal_datum(self.owner, Anchor(self.name).vector)
+        return self.owner.primitive_cardinal_datum(Anchor(self.name).vector)
 
     def frame(self) -> Frame:
         """Return the reference point and its outward-facing coordinate system."""
@@ -1681,11 +1642,11 @@ class Reference:
         if self.name == "center":
             return center
         geometry = self.owner.geometry
-        if isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, PrimitivePlacementIR):
             geometry = geometry.child.owner.geometry
         half = (
             geometry.local_cardinal_half_extents()
-            if isinstance(geometry, PrimitiveIR)
+            if isinstance(geometry, PrimitiveGeometryIR)
             else None
         )
         if half is None:
@@ -1709,22 +1670,63 @@ class Reference:
         return {"owner": self.owner.to_dict(), "name": self.name}
 
 
-@dataclass(frozen=True)
-class AttachmentIR:
-    """Position and orient a child primitive using two owned references."""
+class PrimitivePlacementIR(AuthoredOriginIR):
+    """Common relative placement of a primitive against an authored support."""
 
     target: Reference
     child: Reference
-    surface_offset: tuple[ScalarValue, ScalarValue] | None = None
+    _relation: ClassVar[Relation]
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Keep exact reference identities distinct from material participants."""
+        return (
+            OperandReference("child_reference", self.child),
+            OperandReference("support_reference", self.target),
+        )
 
     def lineage(self) -> Lineage:
         """Retain child and support dependencies at a placement boundary."""
         return Lineage(
             self.child.owner,
             tools=(self.target.owner,),
-            relation=Relation.ATTACH,
+            relation=self._relation,
             continuity=Continuity.BOUNDARY,
         )
+
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Return the existing literal relative placement origin."""
+        return self.origin_position()
+
+    @abstractmethod
+    def origin_position(self) -> XYZ:
+        """Resolve the authored constructor origin after placement."""
+        ...
+
+    @abstractmethod
+    def center_frame(self) -> Frame:
+        """Resolve the placed child's canonical center frame."""
+        ...
+
+    @abstractmethod
+    def orientation_frame(self) -> Frame:
+        """Resolve the orientation independently of coordinates."""
+        ...
+
+    @abstractmethod
+    def effective_geometry(self) -> PrimitiveGeometryIR:
+        """Resolve the effective primitive for supported engine lowering."""
+        ...
+
+
+@dataclass(frozen=True)
+class AttachmentIR(PrimitivePlacementIR):
+    """Position and orient a child primitive using two owned references."""
+
+    _relation: ClassVar[Relation] = Relation.ATTACH
+
+    target: Reference
+    child: Reference
+    surface_offset: tuple[ScalarValue, ScalarValue] | None = None
 
     def __post_init__(self) -> None:
         """Reject self-attachment and unsupported repeated attachment."""
@@ -1742,7 +1744,7 @@ class AttachmentIR:
                 "Cannot attach an object to itself.",
                 "model_definition",
             )
-        if isinstance(self.child.owner.geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(self.child.owner.geometry, PrimitivePlacementIR):
             raise ForgeError(
                 "UNSUPPORTED_ATTACHMENT",
                 "Reattachment is deferred.",
@@ -1810,35 +1812,10 @@ class AttachmentIR:
             self.child.orientation_frame(), self.target.orientation_frame().mated()
         )
 
-    def effective_geometry(self) -> PrimitiveIR:
+    def effective_geometry(self) -> PrimitiveGeometryIR:
         """Return the transformed primitive supported by the current proof."""
         geometry = self.child.owner.primitive_geometry()
-        frame = self.orientation_frame()
-        if isinstance(geometry, (ConeIR, TorusIR)):
-            raise ForgeError(
-                "UNSUPPORTED_ATTACHMENT",
-                "Relative attachment of cone and torus datums is not qualified.",
-                "model_definition",
-            )
-        if isinstance(geometry, CylinderIR):
-            return CylinderIR(geometry.diameter, geometry.height, Vector(*frame.z))
-        if isinstance(geometry, SphereIR):
-            return geometry
-        axes = (frame.x, frame.y, frame.z)
-        if any(
-            not math.isclose(max(map(abs, axis)), 1, abs_tol=1e-12) for axis in axes
-        ):
-            raise ForgeError(
-                "UNSUPPORTED_ATTACHMENT",
-                "Non-Cartesian box rotation is deferred.",
-                "model_definition",
-            )
-        sizes = (geometry.length, geometry.width, geometry.height)
-        # Exact Cartesian permutations: do not introduce dimension rounding.
-        world_sizes = tuple(
-            sizes[max(range(3), key=lambda j: abs(axes[j][i]))] for i in range(3)
-        )
-        return BoxIR(*world_sizes)
+        return geometry.reoriented(self.orientation_frame())
 
     def to_dict(self) -> dict[str, object]:
         """Preserve both reference dependencies, not just resolved coordinates."""
@@ -1864,20 +1841,13 @@ class AttachmentIR:
 
 
 @dataclass(frozen=True)
-class AlignmentIR:
+class AlignmentIR(PrimitivePlacementIR):
     """Align two parallel datum planes without rotating the child."""
+
+    _relation: ClassVar[Relation] = Relation.ALIGN
 
     target: Reference
     child: Reference
-
-    def lineage(self) -> Lineage:
-        """Retain child and support dependencies at a placement boundary."""
-        return Lineage(
-            self.child.owner,
-            tools=(self.target.owner,),
-            relation=Relation.ALIGN,
-            continuity=Continuity.BOUNDARY,
-        )
 
     def __post_init__(self) -> None:
         """Validate ownership, primitive scope and parallel normals."""
@@ -1893,7 +1863,7 @@ class AlignmentIR:
                 "Alignment requires two cardinal datums on distinct objects.",
                 "model_definition",
             )
-        if isinstance(self.child.owner.geometry, (AttachmentIR, AlignmentIR)):
+        if isinstance(self.child.owner.geometry, PrimitivePlacementIR):
             raise ForgeError(
                 "UNSUPPORTED_ALIGNMENT",
                 "Repeated relative placement is deferred.",
@@ -1921,7 +1891,7 @@ class AlignmentIR:
         """Preserve the authored origin relative to the child."""
         return add(self.child.owner.origin_position(), self.displacement())
 
-    def effective_geometry(self) -> PrimitiveIR:
+    def effective_geometry(self) -> PrimitiveGeometryIR:
         """Retain the original primitive geometry and orientation."""
         return self.child.owner.primitive_geometry()
 
@@ -1946,6 +1916,20 @@ class AlignmentIR:
 @dataclass(frozen=True)
 class EdgeModifierIR(SourceOperationIR):
     """One native edge modification and its authored selection."""
+
+    def operation_name_receiver(self) -> ShapeIR:
+        """Expose the exact material receiver of this named modifier."""
+        return self.source
+
+    def allows_feature_pattern(self) -> bool:
+        """An applied fillet or chamfer is an eligible repeat source."""
+        return True
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored selection."""
+        return (OperandReference("selection", self.edges),)
+
+    _source_continuity = SourceContinuity.RETAIN
 
     source: ShapeIR
     size: ScalarValue
@@ -2014,6 +1998,10 @@ class EdgeModifierIR(SourceOperationIR):
 class ShellIR(SourceOperationIR):
     """One native inward shell with exact authored cardinal openings."""
 
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored selection."""
+        return (OperandReference("selection", self.open_faces),)
+
     source: ShapeIR
     thickness: ScalarValue
     open_faces: tuple[Faces, ...]
@@ -2049,6 +2037,13 @@ class ShellIR(SourceOperationIR):
 @dataclass(frozen=True)
 class DraftIR(SourceOperationIR):
     """Tilt selected planar faces about an authored neutral plane."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the selected faces and authored neutral plane."""
+        return (
+            OperandReference("selection", self.faces),
+            OperandReference("plane", self.neutral_plane),
+        )
 
     source: ShapeIR
     angle_deg: ScalarValue = field(metadata={"unit_role": "deg"})
@@ -2208,11 +2203,6 @@ def split_history(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
     return None
 
 
-def has_scale_history(shape: ShapeIR) -> bool:
-    """Identify a scale within a contiguous same-receiver rigid transform chain."""
-    return restricted_material(shape) is RestrictedMaterial.SCALED
-
-
 def _anchor(value: Anchor | str) -> Anchor:
     try:
         return Anchor(value)
@@ -2222,193 +2212,24 @@ def _anchor(value: Anchor | str) -> Anchor:
         ) from error
 
 
-def _anchor_offset(geometry: PrimitiveIR, anchor: Anchor) -> XYZ:
+def _anchor_offset(geometry: PrimitiveGeometryIR, anchor: Anchor) -> XYZ:
     """Resolve a numeric-only frame offset, not a native placement expression."""
     x, y, z = geometry.anchor_offset(anchor)
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
 
 
-def _primitive_cardinal_datum(
-    owner: ShapeIR, normal: XYZ, *, snap: bool = True
-) -> tuple[ScalarXYZ, Frame] | None:
-    geometry = owner.geometry
-    if not isinstance(geometry, PrimitiveIR):
-        return None
-    half = geometry.local_cardinal_half_extents()
-    if half is None:
-        return None
-    basis = owner.orientation_frame().cardinal(normal)
-    distance = half[0] if normal[0] else half[1] if normal[1] else half[2]
-    return (
-        add_xyz(
-            owner.primitive_center_coordinates(),
-            scale_xyz(distance, basis.z, snap=snap),
-        ),
-        basis,
-    )
-
-
 def _requires_ordered_literal_move(shape: ShapeIR) -> bool:
-    """Classify the existing histories that require an ordered Move."""
-    return isinstance(
-        shape.geometry,
-        (
-            BooleanIR,
-            ScaleIR,
-            BodyMoveIR,
-            BodyMirrorIR,
-            FeatureMirrorIR,
-            BodyCopyIR,
-            BodyRenameIR,
-            BodyPatternIR,
-            EdgeModifierIR,
-            ShellIR,
-            DraftIR,
-            HoleIR,
-            PlasticIR,
-            BodyRotateIR,
-            ExtrudeIR,
-            RevolveIR,
-            LoftIR,
-            SheetBaseIR,
-            SheetContourFlangeIR,
-            SheetFoldIR,
-            SheetEdgeFlangeIR,
-            SheetHemIR,
-            SheetPathFlangeIR,
-            SheetPerforateIR,
-        ),
-    )
+    """Keep ordered operations except direct analytic or attached placement."""
+    return not isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
 
 
-def _move_partition(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
+def _require_move_source(shape: ShapeIR) -> None:
     """Validate the material source shared by both Move authoring paths."""
-    partition = split_history(shape)
-    if partition is not None and partition.keep is Keep.BOTH:
+    restriction = restricted_material(shape)
+    if restriction is RestrictedMaterial.COMPLETE_SPLIT:
         raise _split_result_reference()
-    if isinstance(shape.geometry, JointCutIR):
+    if restriction is RestrictedMaterial.JOINT:
         raise _joint_result_reference()
-    return partition
-
-
-def _rigid_datum_operation(
-    owner: ShapeIR,
-) -> BodyMoveIR | BodyRenameIR | BodyRotateIR | None:
-    """Identify the rigid histories that preserve authored datum resolution."""
-    geometry = owner.geometry
-    if isinstance(geometry, (BodyMoveIR, BodyRenameIR, BodyRotateIR)):
-        return geometry
-    return None
-
-
-def _has_extrusion_datum(owner: ShapeIR) -> bool:
-    """Find an authored extrusion or loft datum anywhere in a join history."""
-    geometry = owner.geometry
-    rigid = _rigid_datum_operation(owner)
-    if rigid is not None:
-        return _has_extrusion_datum(rigid.source)
-    if isinstance(geometry, BooleanIR):
-        return geometry.operation == "join" and (
-            _has_extrusion_datum(geometry.left) or _has_extrusion_datum(geometry.right)
-        )
-    return isinstance(geometry, (ExtrudeIR, LoftIR))
-
-
-def _extrusion_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
-    """Resolve the authored frame through supported rigid body history."""
-    geometry = owner.geometry
-    rigid = _rigid_datum_operation(owner)
-    if rigid is not None:
-        origin, basis = _extrusion_datum(rigid.source, normal)
-        if isinstance(rigid, BodyMoveIR):
-            origin = add_xyz(origin, rigid.offset)
-        elif isinstance(rigid, BodyRotateIR):
-            if any(isinstance(angle, ScalarIR) for angle in rigid.angles):
-                raise ForgeError(
-                    "UNSUPPORTED_REFERENCE",
-                    "Symbolic angular datum orientation is not qualified.",
-                    "model_definition",
-                )
-            x, y, z = rigid.angles
-            matrix = rotation_matrix(
-                (literal_dimension(x), literal_dimension(y), literal_dimension(z))
-            )
-            pivot = rigid.source.origin_coordinates()
-            relative = add_xyz(origin, negate_xyz(pivot))
-            origin = add_xyz(pivot, rotate_xyz(matrix, relative, snap=False))
-            basis = Frame(
-                x=rotate_vector(matrix, basis.x, snap=False),
-                y=rotate_vector(matrix, basis.y, snap=False),
-                z=rotate_vector(matrix, basis.z, snap=False),
-            )
-        return add_xyz(origin, owner.position), basis
-    if isinstance(geometry, BooleanIR) and geometry.operation == "join":
-        left, basis = _extrusion_datum(geometry.left, normal)
-        right, right_basis = _extrusion_datum(geometry.right, normal)
-        if basis.z != right_basis.z:
-            raise ForgeError(
-                "UNSUPPORTED_REFERENCE",
-                "Joined datum operands require matching support normals.",
-                "model_definition",
-            )
-        a = project_xyz(left, basis.z, snap=False)
-        b = project_xyz(right, basis.z, snap=False)
-        support = maximum_scalar(a, b)
-        delta = add_scalar(support, scale_scalar(a, -1))
-        origin = add_xyz(left, scale_xyz(delta, basis.z, snap=False))
-        return add_xyz(origin, owner.position), basis
-    basis = Frame().cardinal(normal)
-    if isinstance(geometry, BoxIR):
-        primitive_support = _primitive_cardinal_datum(owner, normal, snap=False)
-        assert primitive_support is not None
-        return primitive_support
-    if isinstance(geometry, LoftIR):
-        support = geometry.support_extent(normal)
-        point = add_xyz(owner.position, scale_xyz(support, normal, snap=False))
-        return point, basis
-    if (
-        not isinstance(geometry, ExtrudeIR)
-        or geometry.is_unbounded
-        or geometry.has_reference_extent
-    ):
-        raise ForgeError(
-            "UNSUPPORTED_REFERENCE", "Expected a finite extrusion.", "model_definition"
-        )
-    source = geometry.source
-    origin = owner.position
-    if isinstance(source, SketchIR):
-        if isinstance(source.plane, Plane):
-            sketch_frame = source.standard_basis()
-            origin = add_xyz(origin, source.standard_origin())
-        elif isinstance(source.plane, Reference) and source.plane.is_extrusion_datum:
-            support_origin, sketch_frame = source.plane.extrusion_datum()
-            origin = add_xyz(origin, support_origin)
-        else:
-            raise ForgeError(
-                "UNSUPPORTED_REFERENCE",
-                "Expected a standard plane or a supported authored extrusion datum.",
-                "model_definition",
-            )
-    else:
-        sketch_frame = Frame()
-    axis = sketch_frame.z
-    projection = dot(normal, axis)
-    if abs(projection) == 1:
-        lower, upper = geometry.authored_interval()
-        extent = upper if projection > 0 else lower
-        point = add_xyz(origin, scale_xyz(extent, axis, snap=False))
-    elif projection == 0 and (
-        abs(dot(normal, sketch_frame.x)) == 1 or abs(dot(normal, sketch_frame.y)) == 1
-    ):
-        extent = geometry.profile_side_extent(sketch_frame, normal)
-        point = add_xyz(origin, scale_xyz(extent, normal, snap=False))
-    else:
-        raise ForgeError(
-            "UNSUPPORTED_REFERENCE",
-            "Oblique profile support is not qualified.",
-            "model_definition",
-        )
-    return point, basis
 
 
 def _joint_result_reference() -> ForgeError:
@@ -2425,33 +2246,6 @@ def _split_result_reference() -> ForgeError:
         "Split material result is terminal and has no single body datum.",
         "model_definition",
     )
-
-
-def _scale_pivot_relative(shape: ShapeIR, pivot: ScalePivot) -> ScalarXYZ:
-    """Propagate a point relative to the authored origin, not a rigid frame."""
-    geometry = shape.geometry
-    if isinstance(geometry, BodyMoveIR):
-        return _scale_pivot_relative(geometry.source, pivot)
-    if isinstance(geometry, BodyRotateIR):
-        return rotate_relative_point(
-            _scale_pivot_relative(geometry.source, pivot), geometry.angles
-        )
-    if isinstance(geometry, ScaleIR):
-        x, y, z = _scale_pivot_relative(geometry.source, pivot)
-        fx, fy, fz = geometry.factors()
-        return (
-            scale_length_by(x, fx),
-            scale_length_by(y, fy),
-            scale_length_by(z, fz),
-        )
-    if not isinstance(geometry, (BoxIR, CylinderIR, SphereIR, TorusIR)):
-        raise _invalid_scale("Associated pivots require a stable symmetric primitive.")
-    delta = negate_xyz(geometry.anchor_offset(_anchor(shape.anchor)))
-    if pivot.kind == "center":
-        return delta
-    if not isinstance(geometry, BoxIR) or pivot.anchor is None:
-        raise _invalid_scale("Material vertex pivots require an original Box.")
-    return add_xyz(delta, geometry.anchor_offset(pivot.anchor))
 
 
 def _invalid_scale(message: str) -> ForgeError:

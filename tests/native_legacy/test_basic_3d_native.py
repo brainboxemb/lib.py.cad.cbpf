@@ -2,7 +2,6 @@
 
 import json
 import math
-from dataclasses import asdict
 from pathlib import Path
 
 import pytest
@@ -21,7 +20,7 @@ from cbpf.ir.model import ModelIR
         ("torus", 2 * math.pi**2 * 30 * 25, (-35, -35, -5), (35, 35, 5)),
     ],
 )
-def test_native_basic_3d_examples(case, volume, low, high):
+def test_native_basic_3d_examples(case, volume, low, high, write_model_evidence):
     output, command = _runtime(case)
     folder = Path(__file__).resolve().parents[2] / "examples" / case
     forge = Forge()
@@ -38,21 +37,7 @@ def test_native_basic_3d_examples(case, volume, low, high):
         ]
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    (output / "ir.json").write_text(json.dumps(model.to_dict(), indent=2))
-    (output / "execution.json").write_text(
-        json.dumps({**asdict(result), "status": "passed"}, indent=2)
-    )
-    (output / "verification.json").write_text(
-        json.dumps(
-            {
-                "result": "passed",
-                "execution_id": result.execution_id,
-                "bodies": [asdict(body)],
-            },
-            indent=2,
-        )
-    )
-    (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.parametrize("top", [0, 20, 40, 60])
@@ -165,35 +150,9 @@ def test_torus_native_edits_and_rotation():
 
 
 @pytest.mark.parametrize("kind", ["cone", "torus"])
-def test_native_primitive_cut(kind):
-    output, command = _runtime(kind + "_cut")
-    stock = Box(100, 100, 100, name="Stock")
-    if kind == "cone":
-        tool = Cone(d=40, h=30, top_d=20)
-        removed = _frustum_volume(40, 20, 30)
-    else:
-        tool = Torus(major=30, minor=5)
-        removed = 2 * math.pi**2 * 30 * 25
-    forge = Forge()
-    backend = SolidCraftBackend(command, workspace=output)
-    forge.configure_backend(backend)
-    with forge:
-        forge.execute(ModelIR(((stock - tool).to_ir(),)))
-        _verify(
-            forge.measure()[0],
-            (-50, -50, -50),
-            (50, 50, 50),
-            100**3 - removed,
-        )
-        native = backend.last_commands[-1].to_dict()
-        assert native["command"] == "solid." + kind
-        assert native["params"]["operation"] == "cut"
-        assert native["params"]["targets"] == ["Stock"]
-
-
-@pytest.mark.parametrize("kind", ["cone", "torus"])
-@pytest.mark.parametrize("operation", ["join", "intersect"])
+@pytest.mark.parametrize("operation", ["join", "intersect", "cut"])
 def test_contained_native_primitive_boolean(kind, operation):
+    """Measure all material applications of the same contained primitive."""
     output, command = _runtime(f"{kind}_{operation}")
     stock = Box(100, 100, 100, name="Stock")
     if kind == "cone":
@@ -204,17 +163,22 @@ def test_contained_native_primitive_boolean(kind, operation):
         tool = Torus(major=30, minor=5)
         volume = 2 * math.pi**2 * 30 * 25
         low, high = (-35, -35, -5), (35, 35, 5)
-    shape = stock + tool if operation == "join" else stock & tool
+    shape = {
+        "join": lambda: stock + tool,
+        "intersect": lambda: stock & tool,
+        "cut": lambda: stock - tool,
+    }[operation]()
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=output)
     forge.configure_backend(backend)
     with forge:
         forge.execute(ModelIR((shape.to_ir(),)))
         (body,) = forge.measure()
-        if operation == "join":
-            _verify(body, (-50, -50, -50), (50, 50, 50), 100**3)
-        else:
+        if operation == "intersect":
             _verify(body, low, high, volume)
+        else:
+            remaining = 100**3 - (volume if operation == "cut" else 0)
+            _verify(body, (-50, -50, -50), (50, 50, 50), remaining)
         native = backend.last_commands[-1].to_dict()
         assert native["command"] == "solid." + kind
         assert native["params"]["operation"] == operation

@@ -15,7 +15,7 @@ from cbpf.ir.shape import BodyPatternIR
 def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):
     """Given: An applied material operation or an earlier edge modifier.
     When: Select that exact source using each public pattern mode.
-    Then: Store the same neutral operation offset, not a legacy cut index.
+    Then: Store the same exact receiver offset for every pattern mode.
     """
     base = Box(80, 60, 10)
     if source_kind == "additive":
@@ -53,20 +53,20 @@ def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):
     pattern = result.to_ir().geometry
     assert isinstance(pattern, BodyPatternIR)
     assert pattern.feature_source() is applied.to_ir()
-    assert pattern.operation_ref == offset
-    assert pattern.source_step is None
-    assert pattern.feature is None
-    assert pattern.to_dict()["operation_ref"] == offset
-    assert "source_step" not in pattern.to_dict()
+    assert pattern.operation_refs == (offset,)
+    assert pattern.to_dict()["operation_refs"] == [offset]
 
 
-def test_legacy_named_direct_and_body_selectors_keep_wire_format():
+@pytest.mark.parametrize("composed", [False, True])
+def test_named_and_direct_sources_share_one_serialized_reference(composed):
     """Given: A named cut and a body-pattern receiver.
     When: Select the cut by handle or source or omit the source.
-    Then: Retain the exact preexisting serialization and identity.
+    Then: Both handles serialize identically and body patterns have no references.
     """
     base = Box(60, 40, 8)
     tool = Cylinder(d=5, h=20)
+    if composed:
+        tool = tool + Cylinder(d=3, h=20).move(x=2)
     with feature("Bore") as named:
         applied = base - tool
     direct = applied.linear_pattern(tool, count=2, spacing=12).to_ir().geometry
@@ -77,13 +77,11 @@ def test_legacy_named_direct_and_body_selectors_keep_wire_format():
 
     assert direct.feature_source() is applied.to_ir()
     assert labeled.feature_source() is applied.to_ir()
-    assert direct.to_dict()["source_step"] == 0
-    assert labeled.to_dict()["feature"] == "Bore"
-    assert body.to_dict()["feature"] is None
-    for pattern in (direct, labeled, body):
-        assert "operation_ref" not in pattern.to_dict()
-    assert "source_step" not in labeled.to_dict()
-    assert "source_step" not in body.to_dict()
+    assert direct.to_dict() == labeled.to_dict()
+    assert direct.to_dict()["operation_refs"] == [0]
+    assert direct.feature_source().feature_name == "Bore"
+    assert body.operation_refs is None
+    assert "operation_refs" not in body.to_dict()
 
 
 def test_exact_applied_result_selects_repeated_placed_source():
@@ -99,7 +97,7 @@ def test_exact_applied_result_selects_repeated_placed_source():
         second.linear_pattern(boss, count=2, spacing=12)
     pattern = second.linear_pattern(first, count=2, spacing=12).to_ir().geometry
     assert pattern.feature_source() is first.to_ir()
-    assert pattern.operation_ref == 1
+    assert pattern.operation_refs == (1,)
 
 
 def test_foreign_placed_operand_rejected_before_registration():
@@ -204,8 +202,6 @@ def test_grouped_sources_keep_exact_timeline_order(kind, reverse):
         id(item.to_ir()) for item in (cut, top, bottom)
     )
     assert pattern.to_dict()["operation_refs"] == [2, 1, 0]
-    assert "operation_ref" not in pattern.to_dict()
-    assert "source_step" not in pattern.to_dict()
 
 
 @pytest.mark.parametrize("case", ["empty", "duplicate", "alias", "unapplied"])

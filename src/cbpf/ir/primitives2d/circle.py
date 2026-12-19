@@ -1,14 +1,15 @@
 """Authored circle profile."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Literal, Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives2d.profile import ProfileIR, validate_position
+from cbpf.ir.primitives2d.profile import SketchEntityIR, validate_position
 from cbpf.ir.scalar import ScalarIR
 
 
 @dataclass(frozen=True)
-class Circle2DIR(ProfileIR):
+class Circle2DIR(SketchEntityIR):
     """Circle in sketch-local coordinates."""
 
     diameter: float | ScalarIR
@@ -20,6 +21,20 @@ class Circle2DIR(ProfileIR):
             self, "diameter", positive_scalar_dimension(self.diameter, "diameter")
         )
         validate_position(self.position)
+
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
+
+    def solver_curve_kind(self) -> Literal["circle"]:
+        """Identify a complete circular curve for sketch relationships."""
+        return "circle"
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Expose the exact original center coordinates and diameter."""
+        return (*self.position, self.diameter)
 
     def to_dict(self) -> dict[str, object]:
         """Serialize authored geometry."""

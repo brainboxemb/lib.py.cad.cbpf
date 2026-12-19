@@ -9,8 +9,10 @@ from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
     RectangularPatternIR,
+    SketchMirrorIR,
     SketchOperationIR,
 )
+from cbpf.shared.diagnostics import ForgeError
 
 
 def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
@@ -106,6 +108,12 @@ def translate_pattern(pattern: SketchOperationIR) -> SketchPatternCommand:
             },
             int(scalar_value(pattern.count)) - 1,
         )
-    return SketchPatternCommand(
-        "sketch.mirror", pattern.source, {"line": pattern.axis.lower()}, 1
+    if isinstance(pattern, SketchMirrorIR):
+        return SketchPatternCommand(
+            "sketch.mirror", pattern.source, {"line": pattern.axis.lower()}, 1
+        )
+    raise ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "No SolidCraft translation for this sketch operation.",
+        "backend_translation",
     )

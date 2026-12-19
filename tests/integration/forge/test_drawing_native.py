@@ -44,7 +44,7 @@ def test_public_drawing_saved_dimension(
             forge.export(result, "renders/front.png", view="front")
             == output / "renders/front.png"
         )
-        write_model_evidence(output, model, result, body, backend)
+        write_model_evidence(output, model, result, (body,), backend)
     with forge_session(output, command, "reopen-session.json") as (forge, backend):
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         with pytest.raises(ForgeError, match="current executed model"):

@@ -153,6 +153,7 @@ def test_authoring_guide_examples_are_executable():
             "bolt_count",
         },
         {"inner_corner_size_mm"},
+        set(),  # Revolved named-ring selection uses literal dimensions.
         set(),  # Reusable hole composition uses only literal dimensions.
         {"depth_mm"},  # Historical datum follows the original extrusion input.
         {"wall_mm", "boss_height_mm"},  # Native Boss dimensions and shell support.

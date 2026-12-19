@@ -128,7 +128,7 @@ def test_documented_sheet_example(
         (body,) = forge.measure()
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-        write_model_evidence(output, model, result, body, backend)
+        write_model_evidence(output, model, result, (body,), backend)
 
 
 def _verify_blank(forge, backend, query, name, thickness):

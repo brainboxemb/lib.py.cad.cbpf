@@ -42,7 +42,7 @@ def test_adapter_pattern_one_original_saved_edits(
             (count,),
             (20,),
             (1, 0, 0),
-            source_step=0 if applied else None,
+            operation_refs=(0,) if applied else None,
         )
     else:
         pattern = BodyPatternIR(
@@ -54,7 +54,7 @@ def test_adapter_pattern_one_original_saved_edits(
             (0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            source_step=0 if applied else None,
+            operation_refs=(0,) if applied else None,
         )
     model = ModelIR((ShapeIR(pattern),))
     design = output / "model.sc"
@@ -153,7 +153,7 @@ def test_adapter_signed_spacing_saved_edits(
         (0, 1, 0) if grid else None,
         alignment=("start", "start") if grid else ("center" if centered else "start",),
         reversed=(False, False) if grid else (centered,),
-        source_step=0 if applied else None,
+        operation_refs=(0,) if applied else None,
         suppress=omissions if applied else (),
     )
     model = ModelIR((ShapeIR(pattern),))

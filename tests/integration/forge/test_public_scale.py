@@ -2,13 +2,14 @@
 
 import json
 import math
-from dataclasses import asdict
 
 import pytest
 
 
 @pytest.mark.verifies("VER-SHAPE-SCALE-EXAMPLE", id="TEST-SCALE-EXAMPLE")
-def test_scale_documented_example(native_case, forge_session, snapshot_examples):
+def test_scale_documented_example(
+    native_case, forge_session, snapshot_examples, write_model_evidence
+):
     """Given: A public 20 by 10 by 4 mm box.
     When: Scale XYZ by 2, 0.5 and 1 about the owner origin.
     Then: Measure one 40 by 5 by 4 mm body of 800 mm³.
@@ -36,24 +37,14 @@ def test_scale_documented_example(native_case, forge_session, snapshot_examples)
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    evidence = {
-        "ir.json": authored,
-        "execution.json": {**asdict(result), "status": "passed"},
-        "verification.json": {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    }
-    for name, value in evidence.items():
-        (output / name).write_text(json.dumps(value, indent=2))
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.verifies(
     "VER-SHAPE-SCALE-COMPOSITION-EXAMPLE", id="TEST-SCALE-COMPOSITION-EXAMPLE"
 )
 def test_public_scale_composition_example(
-    native_case, forge_session, snapshot_examples
+    native_case, forge_session, snapshot_examples, write_model_evidence
 ):
     """Given: A displaced box scaled about a fixed point and moved.
     When: Rotate around the transformed authored origin.
@@ -85,23 +76,15 @@ def test_public_scale_composition_example(
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    evidence = {
-        "ir.json": authored,
-        "execution.json": {**asdict(result), "status": "passed"},
-        "verification.json": {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    }
-    for name, value in evidence.items():
-        (output / name).write_text(json.dumps(value, indent=2))
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.verifies(
     "VER-SHAPE-PRIMITIVE-SCALE-EXAMPLE", id="TEST-PRIMITIVE-SCALE-EXAMPLE"
 )
-def test_public_primitive_scale_example(native_case, forge_session, snapshot_examples):
+def test_public_primitive_scale_example(
+    native_case, forge_session, snapshot_examples, write_model_evidence
+):
     """Given: A public sphere of radius 6 mm.
     When: Scale XYZ by 2, 0.5 and 1.
     Then: Measure the closed ellipsoid with unchanged volume.
@@ -129,24 +112,14 @@ def test_public_primitive_scale_example(native_case, forge_session, snapshot_exa
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    evidence = {
-        "ir.json": authored,
-        "execution.json": {**asdict(result), "status": "passed"},
-        "verification.json": {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    }
-    for name, value in evidence.items():
-        (output / name).write_text(json.dumps(value, indent=2))
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.verifies(
     "VER-SHAPE-ASSOCIATIVE-SCALE-EXAMPLE", id="TEST-ASSOCIATIVE-SCALE-EXAMPLE"
 )
 def test_public_associative_scale_example(
-    native_case, forge_session, snapshot_examples
+    native_case, forge_session, snapshot_examples, write_model_evidence
 ):
     """Given: A public model with corner and center scale pivots.
 
@@ -180,14 +153,4 @@ def test_public_associative_scale_example(
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    evidence = {
-        "ir.json": authored,
-        "execution.json": {**asdict(result), "status": "passed"},
-        "verification.json": {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    }
-    for name, value in evidence.items():
-        (output / name).write_text(json.dumps(value, indent=2))
+    write_model_evidence(output, model, result, (body,), backend)

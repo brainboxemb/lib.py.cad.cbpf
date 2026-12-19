@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, replace
 
-from cbpf.backend.solidcraft.commands.command import Command
+from cbpf.backend.solidcraft.commands.command import Command, ResultRole
 
 
 @dataclass(frozen=True)
@@ -12,6 +12,11 @@ class CombineCommand(Command):
     operation: str
     target: str | None = None
     tool: str | None = None
+
+    @property
+    def result_role(self) -> ResultRole:
+        """Return the planned material result."""
+        return "variable"
 
     def bind(self, target: str | None, tool: str | None) -> Command:
         """Bind both observed operands of the Boolean operation."""

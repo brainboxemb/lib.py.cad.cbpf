@@ -2,7 +2,8 @@
 
 import pytest
 
-from cbpf import Box, Component, ForgeError, component
+from cbpf import Box, Component, ForgeError, Rectangle2D, component
+from cbpf.frontend.authoring import collect_roots
 from cbpf.ir import ComponentIR
 
 
@@ -47,3 +48,153 @@ def test_invalid_class():
     """
     with pytest.raises(ForgeError, match="expects a class"):
         component(object)
+
+
+def test_declaration_does_not_author_geometry():
+    """Given: A collector and a decorated class declaring a Box.
+    When: Declare but do not instantiate the class.
+    Then: Only the explicitly created witness is registered.
+    """
+    with collect_roots() as roots:
+
+        @component
+        class Part:
+            def build(self):
+                Box(1, 2, 3)
+
+        assert not roots
+        assert callable(Part)
+        witness = Box(2, 3, 4)
+        assert tuple(roots.values()) == (witness,)
+
+
+@pytest.mark.parametrize(
+    "body",
+    ["scalar", "foreign", "mixed", "empty"],
+    ids=[
+        "return 123",
+        "return foreign",
+        "a = Box(1, 2, 3); Box(2, 3, 4); return a",
+        "pass",
+    ],
+)
+def test_invalid_build_restores_root(body):
+    """Given: A foreign body and a class with an invalid build result.
+    When: Invoke the factory and then create a fresh root.
+    Then: Reject the result without leaking or consuming any authored body.
+    """
+    with collect_roots() as roots:
+        foreign = Box(1, 1, 1)
+
+        @component
+        class Part:
+            def build(self):
+                if body == "scalar":
+                    return 123
+                if body == "foreign":
+                    return foreign
+                if body == "mixed":
+                    first = Box(1, 2, 3)
+                    Box(2, 3, 4)
+                    return first
+                return None
+
+        with pytest.raises(ForgeError) as caught:
+            Part()
+        expected = (
+            "INVALID_COMPONENT_CONTEXT"
+            if body == "empty"
+            else "INVALID_COMPONENT_BUILD"
+        )
+        assert caught.value.code == expected
+        assert tuple(roots.values()) == (foreign,)
+        witness = Box(2, 3, 4)
+        assert tuple(roots.values()) == (foreign, witness)
+
+
+def test_failed_build_restores_root():
+    """Given: A class that creates a body and raises a build exception.
+    When: Invoke the factory and author an unrelated body afterward.
+    Then: Propagate the original exception and discard the failed local scope.
+    """
+    with collect_roots() as roots:
+
+        @component
+        class Part:
+            def build(self):
+                Box(1, 2, 3)
+                raise ValueError("failed build")
+
+        with pytest.raises(ValueError, match="failed build"):
+            Part()
+        assert not roots
+        witness = Box(2, 3, 4)
+        assert tuple(roots.values()) == (witness,)
+
+
+@pytest.mark.parametrize(
+    ("case", "code"),
+    [
+        ("empty", "INVALID_COMPONENT_CONTEXT"),
+        ("reuse", "INVALID_COMPONENT_CONTEXT"),
+        ("move-in", "CROSS_COMPONENT_REFERENCE"),
+        ("move-out", "CROSS_COMPONENT_REFERENCE"),
+        ("attach-foreign", "CROSS_COMPONENT_REFERENCE"),
+        ("profile", "INVALID_COMPONENT_CONTEXT"),
+        ("empty-name", "INVALID_COMPONENT_NAME"),
+        ("body-component", None),
+    ],
+)
+def test_invalid_component_context(case, code):
+    """Given: A root body and component with invalid context or operand use.
+    When: Apply the specified public operation directly.
+    Then: Reject it without losing or leaking parent roots.
+    """
+    with collect_roots() as roots:
+        outside = Box(1, 2, 3)
+        if case in {"reuse", "move-out", "body-component"}:
+            with Component("A") as part:
+                inside = Box(1, 2, 3)
+        before = tuple(map(id, roots.values()))
+        with pytest.raises(ForgeError if code else TypeError) as caught:
+            if case == "empty":
+                with Component("A"):
+                    pass
+            elif case == "reuse":
+                with part:
+                    Box(1, 2, 3)
+            elif case == "move-in":
+                with Component("A"):
+                    outside.move(x=3)
+            elif case == "move-out":
+                inside.move(x=3)
+            elif case == "attach-foreign":
+                with Component("A"):
+                    Box(1, 2, 3).on(outside.top)
+            elif case == "profile":
+                with Component("A"):
+                    Rectangle2D(1, 2)
+            elif case == "empty-name":
+                with Component(""):
+                    Box(1, 2, 3)
+            else:
+                outside + part
+        if code:
+            assert caught.value.code == code
+        assert tuple(map(id, roots.values())) == before
+
+
+def test_failed_scope_restores_root():
+    """Given: An existing body and a component that fails during construction.
+    When: Exit the failed component and author another root.
+    Then: Retain the original parent scope and no failed component geometry.
+    """
+    with collect_roots() as roots:
+        first = Box(1, 2, 3)
+        with pytest.raises(ValueError, match="failed scope"):
+            with Component("Failed"):
+                Box(1, 2, 3)
+                raise ValueError("failed scope")
+        assert tuple(roots.values()) == (first,)
+        second = Box(4, 5, 6)
+        assert tuple(roots.values()) == (first, second)

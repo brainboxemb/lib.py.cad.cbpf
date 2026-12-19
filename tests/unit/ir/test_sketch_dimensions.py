@@ -1,10 +1,11 @@
 """Verify the neutral driving dimension contract independently of a solver."""
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 
 import pytest
 
 from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.primitives2d.circle import Circle2DIR
@@ -14,12 +15,15 @@ from cbpf.ir.primitives2d.contour import (
     ContourVertexIR,
     LineSegmentIR,
 )
+from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
     SketchAngleDimensionIR,
     SketchCoordinateDimensionIR,
+    SketchDimensionIR,
     SketchDimensionsIR,
     SketchGeometricConstraintIR,
     SketchLengthDimensionIR,
@@ -28,6 +32,8 @@ from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
     SketchProjectionIR,
     SketchReferenceIR,
+    resolve_sketch_curve,
+    resolve_sketch_reference,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
@@ -741,3 +747,221 @@ def test_projection_rejects_transformed_source_and_dimension_roles():
                 (SketchLengthDimensionIR(reference, "radius", 2),),
             ),
         )
+
+
+def test_driving_dimension_owns_target_and_conflict_category():
+    """Given: A length and angular driving dimension on the same straight curve.
+    When: Inspect the original operands and owner-specific conflict keys.
+    Then: Preserve the target identity, distinct categories and authored units.
+    """
+    target = SketchReferenceIR("curve", 0, 1)
+    size = SketchLengthDimensionIR(target, "length", 10)
+    angle = SketchAngleDimensionIR(target, "angle", 45)
+    sketch = SketchIR("Section", Plane.XY, (_contour(),))
+    assert size.operands().by_role("target")[0] is target
+    assert angle.operands().by_role("target")[0] is target
+    assert size.validate_target(sketch) == "length"
+    assert angle.validate_target(sketch) == "angle"
+    assert (size.unit(), angle.unit()) == ("mm", "deg")
+
+
+def test_independent_dimension_uses_generic_owner_conflict_validation():
+    """Given: A neutral relationship with its own owner-local conflict category.
+    When: Add it to the existing relationship collection and repeat its target.
+    Then: Retain the exact object and reject conflicting membership generically.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentDimension(SketchDimensionIR):
+        target: SketchReferenceIR
+        value: ScalarValue
+        kind: str = "independent"
+
+        def unit(self):
+            return "mm"
+
+        def validate_target(self, sketch):
+            resolve_sketch_reference(sketch, self.target)
+            return self.kind
+
+        def to_dict(self):
+            return {"kind": self.kind, "target": self.target.to_dict()}
+
+    target = SketchReferenceIR("curve", 0)
+    dimension = IndependentDimension(target, 10)
+    relations = SketchDimensionsIR(
+        (0,), (SketchReferenceIR("center", 0),), (dimension,)
+    )
+    sketch = SketchIR("Owner", Plane.XY, (Circle2DIR(10),), dimensions=relations)
+    assert sketch.dimensions is relations
+    assert relations.dimensions[0] is dimension
+    assert dimension.operands().by_role("target")[0] is target
+    with pytest.raises(ForgeError, match="Duplicate or conflicting"):
+        replace(
+            sketch, dimensions=replace(relations, dimensions=(dimension, dimension))
+        )
+
+
+def test_related_seed_values_retain_original_geometry_and_expressions():
+    """Given: Original circle, closed contour and open three-point arc geometry.
+    When: Inspect the coordinates each source contributes as solver seeds.
+    Then: Preserve the original expression and the authored coordinate order.
+    """
+    diameter = ParameterIR("diameter_mm", LiteralIR(10), "mm")
+    circle = Circle2DIR(diameter, (3, 4))
+    assert circle.solver_seed_values()[:2] == (3, 4)
+    assert circle.solver_seed_values()[2] is diameter
+    contour = _contour()
+    assert contour.solver_seed_values() == (0, 0, 10, 0, 0, 10, 7, 7)
+    arc = ArcThroughSegmentIR("arc", (7, 7))
+    chain = OpenChainIR(((10, 0), (0, 10)), (arc,))
+    assert chain.solver_seed_values() == (10, 0, 0, 10, 7, 7)
+    assert arc.solver_seed_values() is arc.through
+
+
+def test_unsupported_seed_uses_existing_closed_entity_default():
+    """Given: A closed profile outside the supported related-sketch seed scope.
+    When: Validate its seed values and attempt a related sketch.
+    Then: Refuse seed admission without adding solver behavior.
+    """
+    rectangle = Rectangle2DIR(10, 6)
+    with pytest.raises(ForgeError, match="Unsupported related sketch seed"):
+        rectangle.solver_seed_values()
+    relations = SketchDimensionsIR(
+        (0,),
+        (SketchReferenceIR("vertex", 0, 0),),
+        (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), "length", 10),),
+    )
+    with pytest.raises(ForgeError, match="Unsupported related sketch seed") as caught:
+        SketchIR("Owner", Plane.XY, (rectangle,), dimensions=relations)
+    assert caught.value.code == "INVALID_SKETCH_DIMENSION"
+
+
+def test_projection_operands_retain_exact_source_curve_and_serialization():
+    """Given: A direct extrusion of an original straight contour member.
+    When: Inspect the projection operation and resolve its curve address.
+    Then: Retain the exact source, member identity and construction payload.
+    """
+    contour = _contour()
+    sketch = SketchIR("Source", Plane.XY, (contour,))
+    source = ShapeIR(ExtrudeIR(sketch, 5))
+    reference = SketchReferenceIR("curve", 0, 1)
+    projection = SketchProjectionIR(source, reference)
+    assert projection.operands().by_role("source")[0] is source
+    assert projection.operands().by_role("reference")[0] is reference
+    assert resolve_sketch_curve(projection.sketch, reference) is contour.segments[1]
+    assert projection.curve_kind() == "line"
+    assert projection.to_dict() == {
+        "source": source.to_dict(),
+        "reference": reference.to_dict(),
+        "construction": True,
+    }
+
+
+def test_sketch_relationships_share_authored_curve_classification():
+    """Check size, angle and constraint eligibility on original curve objects.
+
+    Given: Original straight, circular, three-point, ellipse and tangent curves.
+    When: Validate size, angle, horizontal and point-on-curve relationships.
+    Then: Admit only their original compatible curve families and preserve
+          the exact resolved curve identity and unsupported diagnostics.
+    """
+    contour = _contour()
+    closed = SketchIR("Contour", Plane.XY, (contour,))
+    circle = Circle2DIR(10)
+    ellipse = Ellipse2DIR(10, 6)
+    tangent = TangentArcSegmentIR("tangent")
+    chain = OpenChainIR(((0, 0), (10, 0), (15, 5)), (LineSegmentIR("lead"), tangent))
+    cases = (
+        (
+            closed,
+            SketchReferenceIR("curve", 0, 1),
+            contour.segments[1],
+            ("length", "angle", "horizontal", "point_on_curve"),
+        ),
+        (
+            closed,
+            SketchReferenceIR("curve", 0, 0),
+            contour.segments[0],
+            ("radius", "diameter", "sweep", "point_on_curve"),
+        ),
+        (
+            SketchIR("Circle", Plane.XY, (circle,)),
+            SketchReferenceIR("curve", 0),
+            circle,
+            ("radius", "diameter", "point_on_curve"),
+        ),
+        (
+            SketchIR("Ellipse", Plane.XY, (ellipse,)),
+            SketchReferenceIR("curve", 0),
+            ellipse,
+            (),
+        ),
+        (
+            SketchIR("Tangent", Plane.XY, (), open_chain=chain),
+            SketchReferenceIR("curve", member=1),
+            tangent,
+            (),
+        ),
+    )
+    for sketch, target, original, allowed in cases:
+        assert resolve_sketch_curve(sketch, target) is original
+        for kind in ("length", "radius", "diameter"):
+            dimension = SketchLengthDimensionIR(target, kind, 10)
+            if kind in allowed:
+                expected = "length" if kind == "length" else "circular_size"
+                assert dimension.validate_target(sketch) == expected
+            else:
+                with pytest.raises(ForgeError, match="incompatible"):
+                    dimension.validate_target(sketch)
+        for kind in ("angle", "sweep"):
+            dimension = SketchAngleDimensionIR(target, kind, 90)
+            if kind in allowed:
+                assert dimension.validate_target(sketch) == kind
+            else:
+                with pytest.raises(ForgeError, match="incompatible"):
+                    dimension.validate_target(sketch)
+        for constraint in (
+            SketchGeometricConstraintIR("horizontal", (target,)),
+            SketchGeometricConstraintIR(
+                "point_on_curve", (SketchReferenceIR("origin"), target)
+            ),
+        ):
+            if constraint.kind in allowed:
+                constraint.validate(sketch)
+            else:
+                with pytest.raises(ForgeError, match="Incompatible"):
+                    constraint.validate(sketch)
+
+
+@pytest.mark.parametrize(
+    "kind, references, serialized",
+    [
+        (
+            "horizontal",
+            (SketchReferenceIR("curve", 0, 1),),
+            [{"kind": "curve", "entity": 0, "member": 1}],
+        ),
+        (
+            "coincident",
+            (SketchReferenceIR("vertex", 0, 0), SketchReferenceIR("origin")),
+            [{"kind": "vertex", "entity": 0, "member": 0}, {"kind": "origin"}],
+        ),
+        (
+            "point_on_curve",
+            (SketchReferenceIR("center", 0), ProjectedCurveReferenceIR(1)),
+            [{"kind": "center", "entity": 0}, {"kind": "projected_curve", "index": 1}],
+        ),
+    ],
+)
+def test_constraint_uses_common_operand_contract(kind, references, serialized):
+    """Given: Unary, paired and projected geometric constraint addresses.
+    When: Inspect the operation operands and serialized relationship.
+    Then: Preserve the original ordered references and existing wire layout.
+    """
+    constraint = SketchGeometricConstraintIR(kind, references)
+    assert constraint.references is references
+    operands = constraint.operands().by_role("reference")
+    assert len(operands) == len(references)
+    assert all(a is b for a, b in zip(operands, references, strict=True))
+    assert constraint.to_dict() == {"kind": kind, "operands": serialized}

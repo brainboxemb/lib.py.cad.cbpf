@@ -2,7 +2,6 @@
 
 import json
 import math
-from dataclasses import asdict
 
 import pytest
 
@@ -13,7 +12,9 @@ from cbpf.ir.model import ModelIR
 
 
 @pytest.mark.verifies("VER-SC-REVOLVE-EXAMPLE", id="TEST-SC-REVOLVE-EXAMPLE")
-def test_revolve_documented_example(native_case, snapshot_examples):
+def test_revolve_documented_example(
+    native_case, snapshot_examples, write_model_evidence
+):
     """Given: The documented full cylinder revolution and expected representation.
     When: Execute the example and save the model, preview and execution evidence.
     Then: The exact closed body, bounds, volume and sketch count agree.
@@ -35,18 +36,7 @@ def test_revolve_documented_example(native_case, snapshot_examples):
         assert len(result.created_sketches) == 1
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    _write(output, "ir", model.to_dict())
-    _write(output, "execution", {**asdict(result), "status": "passed"})
-    _write(
-        output,
-        "verification",
-        {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    )
-    _write(output, "session", backend.trace)
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.parametrize("sym", [False, True])
@@ -112,7 +102,9 @@ def _write(output, label, value):
 @pytest.mark.verifies(
     "VER-SC-REVOLVE-POSITIONED-EXAMPLE", id="TEST-SC-REVOLVE-POSITIONED-EXAMPLE"
 )
-def test_positioned_revolve_documented_example(native_case, snapshot_examples):
+def test_positioned_revolve_documented_example(
+    native_case, snapshot_examples, write_model_evidence
+):
     """Given: A fixed rotated and translated closed profile.
     When: Execute the documented example and save its model and evidence.
     Then: The exact cylinder bounds, volume and authored IR agree.
@@ -134,18 +126,7 @@ def test_positioned_revolve_documented_example(native_case, snapshot_examples):
         assert len(result.created_sketches) == 1
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    _write(output, "ir", model.to_dict())
-    _write(output, "execution", {**asdict(result), "status": "passed"})
-    _write(
-        output,
-        "verification",
-        {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    )
-    _write(output, "session", backend.trace)
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.parametrize("rotated", [False, True])

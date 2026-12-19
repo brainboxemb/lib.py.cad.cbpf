@@ -45,8 +45,7 @@ def test_recursive_pattern_selects_exact_repeat(prior, mode):
     geometry = intent.geometry
     assert isinstance(geometry, BodyPatternIR)
     assert geometry.feature_source() is previous.to_ir()
-    assert geometry.to_dict()["operation_ref"] == 0
-    assert geometry.source_step is None
+    assert geometry.to_dict()["operation_refs"] == [0]
     relation = lineage_of(intent)
     assert relation is not None
     assert relation.receiver is previous.to_ir()

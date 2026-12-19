@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import TYPE_CHECKING, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Generic, TypeVar, overload
 
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry.keep import Keep
 
 if TYPE_CHECKING:
+    from cbpf.ir.coordinates import ScalarXYZ
     from cbpf.ir.shape import ShapeIR
+    from cbpf.shared.geometry import Anchor
+    from cbpf.shared.geometry.frame import XYZ, Frame
+    from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 
 class Relation(str, Enum):
@@ -35,6 +39,14 @@ class Continuity(str, Enum):
 
     SAME = "same"
     BOUNDARY = "boundary"
+
+
+class SourceContinuity(Enum):
+    """Describe authored source identity, not evaluated topology survival."""
+
+    STOP = "stop"
+    RETAIN = "retain"
+    DEFINITION = "definition"
 
 
 class MaterialUse(Enum):
@@ -71,55 +83,190 @@ class Lineage:
     relation: Relation = Relation.MODIFIER
     continuity: Continuity = Continuity.SAME
     use: MaterialUse = field(default=MaterialUse.OTHER, compare=False)
+    source_continuity: SourceContinuity = field(
+        default=SourceContinuity.STOP, compare=False
+    )
+
+    def is_material_application(self) -> bool:
+        """Identify the cut/join subset independently of geometry."""
+        return self.relation in (Relation.JOIN, Relation.CUT)
+
+    def is_applied_repeat(self) -> bool:
+        """Distinguish a same-receiver repeat from independent bodies."""
+        return self.continuity is Continuity.SAME and self.relation in (
+            Relation.PATTERN,
+            Relation.MIRROR,
+        )
 
 
-@runtime_checkable
-class LineageProvider(Protocol):
-    """Internal relationship contract independent of authored origin behavior."""
+@dataclass(frozen=True)
+class OperandReference:
+    """One exact authored participant with its semantic role."""
 
-    def lineage(self) -> Lineage | None:
-        """Return this geometry's authored receiver relationship."""
+    role: str
+    value: object
+
+
+@dataclass(frozen=True)
+class OperandCollection:
+    """Ordered immutable view over the operation's original typed operands."""
+
+    items: tuple[OperandReference, ...] = ()
+
+    def by_role(self, role: str) -> tuple[object, ...]:
+        """Retain original order and object identity for one role."""
+        return tuple(item.value for item in self.items if item.role == role)
+
+
+class AuthoredOperationIR(ABC):
+    """Common participant contract for authored operations in any domain."""
+
+    @abstractmethod
+    def operands(self) -> OperandCollection:
+        """Expose the operation's original typed participants or local addresses."""
         ...
 
 
+OperationT = TypeVar("OperationT", bound=AuthoredOperationIR, covariant=True)
+
+
+class OperationCollection(Generic[OperationT], ABC):
+    """Read-only ordered view of original authored operations in one owner."""
+
+    @abstractmethod
+    def ordered(self) -> tuple[OperationT, ...]:
+        """Return the original operation objects in authored order."""
+        ...
+
+    def __iter__(self) -> Iterator[OperationT]:
+        """Iterate the exact authored operation objects."""
+        return iter(self.ordered())
+
+    def __len__(self) -> int:
+        """Return the number of operations in this owner's history."""
+        return len(self.ordered())
+
+    @overload
+    def __getitem__(self, index: int) -> OperationT: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> tuple[OperationT, ...]: ...
+
+    def __getitem__(self, index: int | slice) -> OperationT | tuple[OperationT, ...]:
+        """Inspect original operation identity in authored order."""
+        return self.ordered()[index]
+
+    def index_of(self, operation: AuthoredOperationIR) -> int:
+        """Resolve one exact operation; equal or ambiguous objects do not match."""
+        matches = [index for index, item in enumerate(self) if item is operation]
+        if len(matches) != 1:
+            raise ValueError("Expected one exact operation in this owner.")
+        return matches[0]
+
+
+@dataclass(frozen=True, eq=False)
+class OrderedOperationCollection(OperationCollection[OperationT]):
+    """View an owner's existing ordered operation tuple without cloning objects."""
+
+    items: tuple[OperationT, ...]
+
+    def ordered(self) -> tuple[OperationT, ...]:
+        """Retain the owner's original ordered tuple."""
+        return self.items
+
+
+class OperationIR(AuthoredOperationIR):
+    """Common neutral solid operation; concrete geometry owns its inputs."""
+
+    @abstractmethod
+    def to_dict(self) -> dict[str, object]:
+        """Inspect the concrete authored operation without extra history fields."""
+        ...
+
+    def lineage(self) -> Lineage | None:
+        """Creation has no earlier material receiver by default."""
+        return None
+
+    def has_associative_datum(self) -> bool:
+        """Identify a producer or history initiating authored datum resolution."""
+        return False
+
+    def associative_datum(
+        self, owner: ShapeIR, normal: XYZ
+    ) -> tuple[ScalarXYZ, Frame] | None:
+        """Resolve authored support, or declare that this producer has none."""
+        return None
+
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Resolve an authored scale point relative to this result's origin."""
+        raise ForgeError(
+            "INVALID_SCALE",
+            "Associated pivots require a stable symmetric primitive.",
+            "model_definition",
+        )
+
+    def material_restriction(self) -> RestrictedMaterial | None:
+        """Declare a restriction introduced by this operation, if any."""
+        return None
+
+    def allows_feature_name(self) -> bool:
+        """Retain the existing neutral feature-name eligibility."""
+        lineage = self.lineage()
+        return lineage is not None and lineage.relation is Relation.CUT
+
+    def operation_name_receiver(self) -> ShapeIR | None:
+        """Return the exact receiver eligible for an authored operation name."""
+        return None
+
+    def allows_feature_pattern(self) -> bool:
+        """Retain the existing neutral repeat eligibility, not engine support."""
+        lineage = self.lineage()
+        return lineage is not None and (
+            lineage.is_material_application() or lineage.is_applied_repeat()
+        )
+
+    def allows_join_operand_reference(self) -> bool:
+        """Declare eligibility as an independent authored join operand."""
+        return False
+
+    def provides_named_feature_faces(self) -> bool:
+        """Declare whether a named feature supplies authored face references."""
+        return False
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Return authored non-material inputs in semantic order."""
+        return ()
+
+    def operands(self) -> OperandCollection:
+        """Expose material participants and other inputs without storing copies."""
+        lineage = self.lineage()
+        material: tuple[OperandReference, ...] = ()
+        if lineage is not None:
+            role = (
+                "support"
+                if lineage.relation in (Relation.ATTACH, Relation.ALIGN)
+                else "tool"
+            )
+            material = (
+                OperandReference("receiver", lineage.receiver),
+                *(OperandReference(role, tool) for tool in lineage.tools),
+            )
+        return OperandCollection((*material, *self.auxiliary_operands()))
+
+    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+        """Expose exact material dependencies without resolving selectors."""
+        lineage = self.lineage()
+        return () if lineage is None else (lineage.receiver, *lineage.tools)
+
+
 def lineage_of(node: ShapeIR) -> Lineage | None:
-    """Read the authored relationship, if this geometry has a receiver."""
-    geometry = node.geometry
-    if isinstance(geometry, LineageProvider):
-        return geometry.lineage()
-    return None
+    """Read the exact operation or output-role relationship."""
+    return node.geometry.lineage()
 
 
 def restricted_origin(node: ShapeIR) -> tuple[RestrictedMaterial, ShapeIR] | None:
     """Find the exact restricted result along its permitted continuation."""
-    from cbpf.ir.shape import JointCutIR, ScaleIR, SplitIR, SplitSideIR
-
-    allowed = frozenset(RestrictedMaterial)
-    while allowed:
-        geometry = node.geometry
-        if isinstance(geometry, ScaleIR):
-            restriction = RestrictedMaterial.SCALED
-        elif isinstance(geometry, (SplitIR, SplitSideIR)):
-            restriction = (
-                RestrictedMaterial.COMPLETE_SPLIT
-                if geometry.keep is Keep.BOTH
-                else RestrictedMaterial.RETAINED_SPLIT
-            )
-        elif isinstance(geometry, JointCutIR):
-            restriction = RestrictedMaterial.JOINT
-        else:
-            lineage = lineage_of(node)
-            if lineage is None or lineage.continuity is Continuity.BOUNDARY:
-                return None
-            allowed = frozenset(
-                restriction
-                for restriction in allowed
-                if restriction.accepts(lineage.use)
-            )
-            node = lineage.receiver
-            continue
-        return (restriction, node) if restriction in allowed else None
-    return None
+    return node.operations.restricted_origin()
 
 
 def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
@@ -128,33 +275,203 @@ def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
     return origin[0] if origin is not None else None
 
 
+def is_material_application(node: ShapeIR) -> bool:
+    """Identify the existing applied material cut/join subset."""
+    lineage = lineage_of(node)
+    return lineage is not None and lineage.is_material_application()
+
+
+@dataclass(frozen=True, eq=False)
+class ShapeOperationCollection(OperationCollection[OperationIR]):
+    """A read-only receiver-history view over one immutable material result."""
+
+    result: ShapeIR
+
+    def snapshots(self, *, include_creation: bool = True) -> Iterator[ShapeIR]:
+        """Yield exact result snapshots newest first, stopping at boundaries."""
+        for node, lineage in self._walk(
+            lambda link: link.continuity is Continuity.SAME
+        ):
+            if lineage is not None or include_creation:
+                yield node
+
+    def ordered(self) -> tuple[OperationIR, ...]:
+        """Return the original operation objects in oldest-first order."""
+        return tuple(node.producer for node in reversed(tuple(self.snapshots())))
+
+    def offsets(
+        self,
+        targets: tuple[ShapeIR, ...],
+        *,
+        eligible: Callable[[ShapeIR], bool] = is_material_application,
+    ) -> tuple[int, ...]:
+        """Encode distinct original results in their authored timeline order."""
+        if not targets:
+            raise _invalid("Expected applied sources.")
+        offsets = {
+            id(node): index
+            for index, node in enumerate(self.snapshots(include_creation=False))
+        }
+        refs: list[int] = []
+        for target in targets:
+            offset = offsets.get(id(target))
+            if offset is None or not eligible(target):
+                raise _invalid("Expected an eligible operation in receiver history.")
+            refs.append(offset)
+        if len(set(refs)) != len(refs):
+            raise _invalid("Expected distinct applied operation sources.")
+        return tuple(sorted(refs, reverse=True))
+
+    def resolve_refs(
+        self,
+        refs: tuple[int, ...],
+        *,
+        eligible: Callable[[ShapeIR], bool] = is_material_application,
+    ) -> tuple[ShapeIR, ...]:
+        """Resolve distinct receiver offsets to exact results, oldest first."""
+        if (
+            not isinstance(refs, tuple)
+            or not refs
+            or any(type(ref) is not int or ref < 0 for ref in refs)
+            or len(set(refs)) != len(refs)
+        ):
+            raise _invalid("Expected distinct applied operation selectors.")
+        snapshots = tuple(self.snapshots(include_creation=False))
+        if any(ref >= len(snapshots) or not eligible(snapshots[ref]) for ref in refs):
+            raise _invalid(
+                "Expected an eligible operation at the receiver history offset."
+            )
+        return tuple(snapshots[ref] for ref in sorted(refs, reverse=True))
+
+    def source_path(
+        self, role: str, *, include_definition: bool = False
+    ) -> tuple[ShapeIR, ...]:
+        """Locate an authored source role along its declared receiver links."""
+
+        def follows(link: Lineage) -> bool:
+            return link.source_continuity is SourceContinuity.RETAIN or (
+                include_definition
+                and link.source_continuity is SourceContinuity.DEFINITION
+            )
+
+        path: list[ShapeIR] = []
+        for node, _ in self._walk(follows):
+            path.append(node)
+            if node.producer.operands().by_role(role):
+                return tuple(path)
+        return ()
+
+    def named_operations(self) -> tuple[tuple[str, ShapeIR], ...]:
+        """Resolve exact named snapshots without crossing reference boundaries."""
+
+        def follows(link: Lineage) -> bool:
+            return link.continuity is Continuity.SAME and (
+                link.relation
+                in (
+                    Relation.CUT,
+                    Relation.MODIFIER,
+                    Relation.TRANSFORM,
+                    Relation.MIRROR,
+                    Relation.PATTERN,
+                )
+                or (link.relation is Relation.JOIN and not link.tools)
+            )
+
+        names: list[tuple[str, ShapeIR]] = []
+        for node, lineage in self._walk(follows):
+            if node.operation_name is not None:
+                names.append((node.operation_name, node))
+            elif (
+                lineage is not None
+                and lineage.relation is Relation.CUT
+                and node.producer.provides_named_feature_faces()
+                and node.feature_name is not None
+                and not node.feature_suppressed
+            ):
+                names.append((node.feature_name, node))
+        return tuple(names)
+
+    def join_operands(self) -> tuple[ShapeIR, ...]:
+        """Resolve the ordered independent operands of a pure join spine."""
+
+        def follows_join(link: Lineage) -> bool:
+            return link.relation is Relation.JOIN and len(link.tools) == 1
+
+        def follows_definition(link: Lineage) -> bool:
+            return link.relation in (
+                Relation.COPY,
+                Relation.MIRROR,
+                Relation.TRANSFORM,
+            )
+
+        tools: list[ShapeIR] = []
+        receiver = self.result
+        for node, lineage in self._walk(follows_join):
+            receiver = node
+            if lineage is not None and follows_join(lineage):
+                tools.append(lineage.tools[0])
+        operands = (receiver, *reversed(tools))
+        for operand in operands:
+            origin = tuple(operand.operations._walk(follows_definition))[-1][0]
+            if not origin.producer.allows_join_operand_reference():
+                raise ForgeError(
+                    "INVALID_EDGE_SELECTION",
+                    "Expected independent operands in an uninterrupted join history.",
+                    "model_definition",
+                )
+        if not tools:
+            raise ForgeError(
+                "INVALID_EDGE_SELECTION",
+                "Expected an ordered join history.",
+                "model_definition",
+            )
+        return operands
+
+    def restricted_origin(self) -> tuple[RestrictedMaterial, ShapeIR] | None:
+        """Apply continuation rules to the common receiver walk."""
+        allowed = frozenset(RestrictedMaterial)
+        for node, lineage in self._walk(
+            lambda link: link.continuity is Continuity.SAME
+        ):
+            restriction = node.geometry.material_restriction()
+            if restriction is not None:
+                return (restriction, node) if restriction in allowed else None
+            if lineage is None:
+                return None
+            allowed = frozenset(
+                restriction
+                for restriction in allowed
+                if restriction.accepts(lineage.use)
+            )
+            if not allowed:
+                return None
+        return None
+
+    def _walk(
+        self, follow: Callable[[Lineage], bool]
+    ) -> Iterator[tuple[ShapeIR, Lineage | None]]:
+        """Own one identity-safe walk with an explicit continuation policy."""
+        seen: set[int] = set()
+        current = self.result
+        while True:
+            if id(current) in seen:
+                raise _invalid("Cyclic receiver history.")
+            seen.add(id(current))
+            lineage = lineage_of(current)
+            yield current, lineage
+            if lineage is None or not follow(lineage):
+                return
+            current = lineage.receiver
+
+
 def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:
-    """Yield exact operation snapshots newest first, stopping at a boundary."""
-    seen: set[int] = set()
-    current = node
-    while True:
-        if id(current) in seen:
-            raise _invalid("Cyclic receiver history.")
-        seen.add(id(current))
-        lineage = lineage_of(current)
-        if lineage is None:
-            return
-        yield current
-        if lineage.continuity is Continuity.BOUNDARY:
-            return
-        current = lineage.receiver
+    """Retain legacy operation offsets, excluding the creation snapshot."""
+    return node.operations.snapshots(include_creation=False)
 
 
 def material_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
-    """Return material dependencies, including results without a receiver spine."""
-    from cbpf.ir.shape import JointCutIR
-
-    if isinstance(node.geometry, JointCutIR):
-        return (*node.geometry.targets, node.geometry.tool)
-    lineage = lineage_of(node)
-    if lineage is None:
-        return ()
-    return (lineage.receiver, *lineage.tools)
+    """Read dependencies from the exact operation or output-role object."""
+    return node.geometry.material_dependencies()
 
 
 def material_closure(node: ShapeIR) -> tuple[ShapeIR, ...]:
@@ -189,31 +506,15 @@ def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, .
     return tuple(matches)
 
 
-def is_material_application(node: ShapeIR) -> bool:
-    """Identify the existing applied material cut/join subset."""
-    lineage = lineage_of(node)
-    return lineage is not None and lineage.relation in (Relation.JOIN, Relation.CUT)
-
-
 def is_applied_repeat(node: ShapeIR) -> bool:
     """Distinguish same-receiver repetition from independent body results."""
     lineage = lineage_of(node)
-    return (
-        lineage is not None
-        and lineage.continuity is Continuity.SAME
-        and lineage.relation in (Relation.PATTERN, Relation.MIRROR)
-    )
+    return lineage is not None and lineage.is_applied_repeat()
 
 
 def is_pattern_source(node: ShapeIR) -> bool:
     """Identify eligible neutral applied sources, not CAD capability."""
-    from cbpf.ir.shape import EdgeModifierIR
-
-    return (
-        is_material_application(node)
-        or isinstance(node.geometry, EdgeModifierIR)
-        or is_applied_repeat(node)
-    )
+    return node.producer.allows_feature_pattern()
 
 
 def resolve_applied(
@@ -231,109 +532,15 @@ def resolve_applied(
     return matches[0]
 
 
-def history_offset(
-    receiver: ShapeIR,
-    target: ShapeIR,
-    *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> int:
-    """Return the exact receiver-spine offset of an eligible operation."""
-    for offset, node in enumerate(receiver_history(receiver)):
-        if node is target and eligible(node):
-            return offset
-    raise _invalid("Expected an eligible operation in receiver history.")
-
-
-def at_history_offset(
-    receiver: ShapeIR,
-    offset: int,
-    *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> ShapeIR:
-    """Return the eligible operation at a nonnegative receiver-spine offset."""
-    if type(offset) is int and offset >= 0:
-        for index, node in enumerate(receiver_history(receiver)):
-            if index == offset:
-                if eligible(node):
-                    return node
-                break
-    raise _invalid("Expected an eligible operation at the receiver history offset.")
-
-
-def operation_offsets(
-    receiver: ShapeIR,
-    targets: tuple[ShapeIR, ...],
-    *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> tuple[int, ...]:
-    """Encode exact selected operations in their original timeline order."""
-    if not targets:
-        raise _invalid("Expected applied sources.")
-    refs = tuple(
-        history_offset(receiver, target, eligible=eligible) for target in targets
-    )
-    if len(set(refs)) != len(refs):
-        raise _invalid("Expected distinct applied operation sources.")
-    return tuple(sorted(refs, reverse=True))
-
-
-def resolve_operation_refs(
-    receiver: ShapeIR,
-    refs: tuple[int, ...],
-    *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> tuple[ShapeIR, ...]:
-    """Resolve distinct receiver offsets to exact snapshots, oldest first."""
-    if (
-        not isinstance(refs, tuple)
-        or not refs
-        or any(type(ref) is not int or ref < 0 for ref in refs)
-        or len(set(refs)) != len(refs)
-    ):
-        raise _invalid("Expected distinct applied operation selectors.")
-    return tuple(
-        at_history_offset(receiver, ref, eligible=eligible)
-        for ref in sorted(refs, reverse=True)
-    )
-
-
 def can_name(node: ShapeIR) -> bool:
-    """Allow explicit naming of a Box creation, cut or direct revolve join."""
-    from cbpf.ir.primitives3d.box import BoxIR
-    from cbpf.ir.shape import BooleanIR
-
-    geometry = node.geometry
-    return (
-        isinstance(geometry, BoxIR)
-        or can_suppress(node)
-        or (isinstance(geometry, BooleanIR) and geometry.is_direct_revolve_join())
-    )
+    """Ask the producing operation whether it permits an authored name."""
+    return node.producer.allows_feature_name()
 
 
 def can_suppress(node: ShapeIR) -> bool:
     """Only material cut operations are eligible for suppression."""
     lineage = lineage_of(node)
     return lineage is not None and lineage.relation is Relation.CUT
-
-
-def legacy_pattern_history(
-    receiver: ShapeIR,
-) -> tuple[tuple[ShapeIR, ...], tuple[ShapeIR, ...]]:
-    """Retain the contiguous legacy cut and direct-revolve index groups."""
-    from cbpf.ir.primitives3d.hole import HoleIR
-    from cbpf.ir.shape import BooleanIR
-
-    cuts: list[ShapeIR] = []
-    joins: list[ShapeIR] = []
-    for node in receiver_history(receiver):
-        geometry = node.geometry
-        if not isinstance(geometry, (BooleanIR, HoleIR)):
-            break
-        if geometry.lineage().relation is Relation.CUT:
-            cuts.append(node)
-        elif isinstance(geometry, BooleanIR) and geometry.is_direct_revolve_join():
-            joins.append(node)
-    return tuple(cuts), tuple(joins)
 
 
 def _invalid(message: str) -> ForgeError:

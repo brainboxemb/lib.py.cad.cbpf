@@ -92,7 +92,7 @@ parameters:
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Direction in the owning component.}
   - {name: alignment, type: "str", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
-  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
+  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional completed named Feature reference; mutually exclusive with source.}
   - {name: suppress, type: "list[int] | None", kind: keyword-only, default: null, description: Initial zero-based feature positions to omit.}
 returns: Shape
 return_description: Pattern result.
@@ -100,7 +100,7 @@ examples:
   - name: linear pattern
     file: examples/shape_pattern_linear/model.py
     expected_file: examples/shape_pattern_linear/expected-ir.yml
-  - name: Legacy explicitly named cut pattern
+  - name: Named cut pattern
     file: examples/shape_pattern_feature/model.py
     expected_file: examples/shape_pattern_feature/expected-ir.yml
   - name: Linear pattern with fixed extent

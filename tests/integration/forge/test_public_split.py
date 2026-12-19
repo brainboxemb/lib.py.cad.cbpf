@@ -1,13 +1,14 @@
 """Execute the documented public material partition."""
 
 import json
-from dataclasses import asdict
 
 import pytest
 
 
 @pytest.mark.verifies("VER-SHAPE-PLANE-PARTITION-EXAMPLE", id="TEST-SPLIT-EXAMPLE")
-def test_split_documented_example(native_case, forge_session, snapshot_examples):
+def test_split_documented_example(
+    native_case, forge_session, snapshot_examples, write_model_evidence
+):
     """Given: The public 20 by 8 by 6 mm box.
     When: Partition along the centered YZ plane.
     Then: Measure two closed 480 mm³ bodies and retain the evidence.
@@ -37,21 +38,13 @@ def test_split_documented_example(native_case, forge_session, snapshot_examples)
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    evidence = {
-        "ir.json": authored,
-        "execution.json": {**asdict(result), "status": "passed"},
-        "verification.json": {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body) for body in measured],
-        },
-    }
-    for name, value in evidence.items():
-        (output / name).write_text(json.dumps(value, indent=2))
+    write_model_evidence(output, model, result, measured, backend)
 
 
 @pytest.mark.verifies("VER-SHAPE-SPLIT-RETENTION-EXAMPLE", id="TEST-KEEP-EXAMPLE")
-def test_retention_documented_example(native_case, forge_session, snapshot_examples):
+def test_retention_documented_example(
+    native_case, forge_session, snapshot_examples, write_model_evidence
+):
     """Given: A public 20 by 8 by 6 mm box.
     When: Retain the positive side of the centered YZ partition.
     Then: Measure one closed 480 mm³ body and retain the evidence.
@@ -81,22 +74,12 @@ def test_retention_documented_example(native_case, forge_session, snapshot_examp
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    evidence = {
-        "ir.json": authored,
-        "execution.json": {**asdict(result), "status": "passed"},
-        "verification.json": {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    }
-    for name, value in evidence.items():
-        (output / name).write_text(json.dumps(value, indent=2))
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.verifies("VER-SHAPE-SPLIT-MOVE-EXAMPLE", id="TEST-KEEP-MOVE-EXAMPLE")
 def test_retention_move_documented_example(
-    native_case, forge_session, snapshot_examples
+    native_case, forge_session, snapshot_examples, write_model_evidence
 ):
     """Given: A public 20 by 8 by 6 mm box.
     When: Retain the positive side of the centered YZ partition and move it.
@@ -129,22 +112,12 @@ def test_retention_move_documented_example(
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    evidence = {
-        "ir.json": authored,
-        "execution.json": {**asdict(result), "status": "passed"},
-        "verification.json": {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body)],
-        },
-    }
-    for name, value in evidence.items():
-        (output / name).write_text(json.dumps(value, indent=2))
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.verifies("VER-SHAPE-SPLIT-ROLES-EXAMPLE", id="TEST-SPLIT-ROLES-EXAMPLE")
 def test_independent_split_documented_example(
-    native_case, forge_session, snapshot_examples
+    native_case, forge_session, snapshot_examples, write_model_evidence
 ):
     """Given: The public 20 by 8 by 6 mm box.
     When: Split and independently move both sides away from the plane.
@@ -179,14 +152,4 @@ def test_independent_split_documented_example(
         assert model.to_dict() == authored
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    evidence = {
-        "ir.json": authored,
-        "execution.json": {**asdict(result), "status": "passed"},
-        "verification.json": {
-            "result": "passed",
-            "execution_id": result.execution_id,
-            "bodies": [asdict(body) for body in measured],
-        },
-    }
-    for name, value in evidence.items():
-        (output / name).write_text(json.dumps(value, indent=2))
+    write_model_evidence(output, model, result, measured, backend)

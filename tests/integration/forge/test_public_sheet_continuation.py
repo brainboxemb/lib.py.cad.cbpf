@@ -48,7 +48,7 @@ def test_documented_sheet_continuation(
         assert bend["allowance"] == pytest.approx(1.5 * math.pi)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-        write_model_evidence(output, model, result, body, backend)
+        write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.parametrize("case", ["sheet_hem", "sheet_path_flange", "sheet_perforate"])
@@ -105,4 +105,4 @@ def test_documented_additional_sheet_continuation(
             )
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-        write_model_evidence(output, model, result, body, backend)
+        write_model_evidence(output, model, result, (body,), backend)

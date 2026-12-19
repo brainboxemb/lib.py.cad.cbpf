@@ -5,11 +5,11 @@ import json
 import pytest
 
 from cbpf import Anchor, Box, ForgeError, Hole, Parameter, Sphere
+from cbpf.backend.core.stub_connector import StubConnector
 from cbpf.backend.mitcad import MitcadBackend
 from cbpf.backend.mitcad.plan import Plan, half_corner
 from cbpf.backend.mitcad.session import MitcadSession
 from cbpf.backend.mitcad.topology import select_face
-from cbpf.backend.stub_connector import StubConnector
 from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
 from cbpf.ir.shape import Face
