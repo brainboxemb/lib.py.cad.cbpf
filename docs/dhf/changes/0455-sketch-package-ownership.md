@@ -1,6 +1,6 @@
 # Change 0455 — Shape, Sketch and model construction
 
-**Status:** A01 source checks passed; API ownership migration remains approved; A02 implementation in progress; A03–A10 proposed  
+**Status:** A01 source checks passed; API ownership migration remains approved; A02 implemented; Draft source verification passed; permanent qualification pending; A03–A10 proposed  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`
@@ -574,7 +574,10 @@ Preserve the existing inspection JSON keys for unchanged definitions. Do not emi
 - Operation contracts renamed; planar seeds separated from operation inheritance: [d969979e](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/d969979e163443d696baccf58e918f3dd2dd3620).
 - The first Draft run exposed an A01 definition-order violation. Move `create_solid()` before private helpers without changing behavior: [1a540460](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/1a5404605ca641a383e7bf254b9d745f01134b98).
 - [Draft 50510155022](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50510155022): 31.7 s focused verification; 11 architecture tests and 2,710 unit tests passed. No CAD execution or permanent qualification was requested by this Draft.
-- The next candidate introduces the geometry hierarchy, migrates existing consumers and adds direct IR hierarchy and open-profile tests. Its verification is not yet complete.
+- Geometry hierarchy implemented; common geometry ownership and solid-specific checks migrated. Direct IR hierarchy and open-profile tests added. `ProfileMoveIR` and separate path types remain for A03/A06.
+- Updated the architecture description and IR inspection concept inventory. The first complete software gate passed source checks but stopped at the concept/export mismatch; the inventory now matches the exported geometry classes.
+- [Draft 50512213135](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50512213135), source commit [fa36c555](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/fa36c55541e5282303f55faa44b321804605242e): all eleven focused checks passed in 31.9 s, including 12 architecture tests and 2,712 unit tests.
+- Permanent qualification, source integration and CAD execution remain outstanding. A01 Body API category/ID migration remains separate and open. A03–A10 are not implemented.
 
 #### A03 — Transformations and operation history
 
@@ -876,7 +879,7 @@ The [software architecture](../architecture/software-architecture.md) describes 
 
 Existing geometry regression references: [pattern and mirror](../../../tests/integration/forge/test_sketch_patterns_native.py), [sheet creation](../../../tests/integration/forge/test_sheet_metal_native.py), [Revolve](../../../tests/integration/forge/test_revolve_native.py), [Loft](../../../tests/integration/forge/test_loft_native.py). These are baseline test references, not results from an implementation of this Change.
 
-Section 5.3 specifies ten proposed implementation steps. Section 5.4 records the proposed decisions and the remaining verification work. No implementation results are claimed.
+Section 5.3 specifies the implementation steps and records the A02 source-verification checkpoint. Section 5.4 records the decisions and remaining verification work. Draft evidence does not establish permanent qualification.
 
 ### A01 continuation — 2026-12-19
 
