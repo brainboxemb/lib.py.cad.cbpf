@@ -297,8 +297,13 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
             "Work with existing geometry",
             "Position, modify, combine and repeat geometry.",
             (
-                "shape3d", "shape", "shape2d", "transformations",
-                "features", "booleans", "body",
+                "shape3d",
+                "shape",
+                "shape2d",
+                "transformations",
+                "features",
+                "booleans",
+                "body",
             ),
         ),
         (
