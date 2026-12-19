@@ -46,6 +46,8 @@ wire command, runtime state, dependency pin or consumer change.
 
 Qualification was 101.1 s shorter; CAD was 80.3 s shorter. The CAD inventory changes by 5 cases and 5 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (14.9 s) and `test_native_composed_seat_on_orthogonal_arms` (11.3 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 686 common cases: 779.7 → 502.5 summed case-seconds; 5 added identities (0.9 s), 0 removed (0.0 s). Median matched-case time ratio 0.70 across 678 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_hole_inferred_direction_native` (5 cases, 0.9 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0153/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0154/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 The initial draft request had an invalid backend-only library_tests
 selector, followed by one Ruff formatting difference and four explicit
 same-layer command imports not yet in the strict plan allowlist. These

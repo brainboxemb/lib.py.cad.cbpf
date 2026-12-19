@@ -57,6 +57,8 @@ qualification gates were retained.
 
 Qualification was 94.1 s longer; CAD was 74.0 s longer. The CAD inventory changes by 7 cases and 5 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (25.1 s) and `test_native_composed_seat_on_orthogonal_arms` (20.4 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 691 common cases: 503.4 → 790.8 summed case-seconds; 7 added identities (4.2 s), 0 removed (0.0 s). Median matched-case time ratio 1.47 across 683 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_draft` (6 cases, 3.6 s); `test_public_draft` (1 cases, 0.6 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0154/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0155/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 The 189.8 s full Draft ([49074989560](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/49074989560)) is the useful near-180 s reference, with 698 CAD cases, 1,013 launches and four workers. Its CAD phase was 129.9 s. The permanent execution of the same workload took 219.5 s in CAD. Distinguish the fast Draft baseline from the slower permanent measurement when comparing later steps.
 
 The complete candidate took 189.8 s (backend phase 129.9 s).

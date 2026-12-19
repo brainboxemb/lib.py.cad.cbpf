@@ -56,6 +56,8 @@ uses independently calculated volume, bounds and surface positions.
 
 Qualification was 112.7 s longer; CAD was 99.8 s longer. The CAD inventory changes by 11 cases and 6 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (25.4 s) and `test_named_cut_rim_saved_geometry[True-fillet]` (15.8 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 709 common cases: 622.9 → 778.4 summed case-seconds; 11 added identities (61.3 s), 0 removed (0.0 s). Median matched-case time ratio 1.27 across 704 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_ordinary_pattern_tool` (8 cases, 49.2 s); `test_public_ordinary_pattern_tool` (3 cases, 12.2 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0157/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0158/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 The initial geometry fixture incorrectly used a ParameterIR directly
 as ShapeIR.position; the existing contract requires literal positions.
 Corrected the fixture to exercise editable diameter instead, preserving
