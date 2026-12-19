@@ -103,6 +103,8 @@ vary and the actual improvement is three redundant RPCs removed.
 
 Qualification was 36.9 s longer; CAD was 7.3 s longer. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (22.3 s) and `test_native_composed_seat_on_orthogonal_arms` (17.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 485 common cases: 331.1 → 352.3 summed case-seconds; 2 added identities (18.0 s), 2 removed (17.6 s). Median matched-case time ratio 1.06 across 479 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_hole_composition_native` (2 cases, 18.0 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0110/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0111/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 Approval to archive elapsed 17m55s across two requested sessions,
 not uninterrupted active work. No failure in the combined S111 focused
 or full gate. The earlier input PRs required a Ruff-only repair and a
