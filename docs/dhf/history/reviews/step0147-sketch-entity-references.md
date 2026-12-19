@@ -45,6 +45,8 @@ sketch or CAD command changes. Existing boundary selectors remain intact.
 
 Qualification was 100.2 s longer; CAD was 78.3 s longer. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.7 s) and `test_native_composed_seat_on_orthogonal_arms` (20.0 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 651 common cases: 486.1 → 717.2 summed case-seconds; 0 added identities (0.0 s), 0 removed (0.0 s). Median matched-case time ratio 1.44 across 643 cases lasting at least 0.1 s in both reports. These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0146/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0147/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 Initial cheap run 48986725049 failed formatting; the correction and
 explicit source union annotation passed the focused gates. No geometry
 assertion changed. Ready CAD batch used four containers and 935 CLI
