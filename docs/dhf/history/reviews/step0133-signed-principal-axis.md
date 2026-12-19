@@ -126,3 +126,20 @@ Catalog screw-seat adoption is independent. S134 (#752) has been
 approved to investigate exact cut-created contour edge selection.
 The S133 retrospective and plan update are Markdown-only; no
 republishing or rewriting of the accepted snapshot is requested.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S132](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0132/manifest.json) | [S133](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0133/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 156.2 | 243.6 |
+| CAD phase (s) | 97.5 | 153.2 |
+| CAD cases | 544 | 544 |
+| CAD workers | 4 | 4 |
+| CLI launches | 819 | 819 |
+| Tooling (s) | 21.8 | 38.2 |
+| Unit (s) | 7.0 | 12.1 |
+| Source integration (s) | 1.9 | 3.4 |
+
+Qualification was 87.4 s longer; CAD was 55.7 s longer. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (26.5 s) and `test_hub75_exact_seam_loft_and_saved_edits` (14.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
