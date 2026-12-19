@@ -584,9 +584,12 @@ one closed entity. Move, independent contour Copy and in-place contour
 Mirror use the same operation classes inside and outside Sketch. The
 old contour reconstruction function is removed. Existing entity indices
 and pattern source indices are unchanged. Tests now inspect the original
-operations separately from calculated geometry. Example IR contracts must
-be updated to record the operations rather than only the calculated
-coordinates.
+operations separately from calculated geometry. Eleven affected example IR contracts now record the original operations.
+The example source files and intended geometry are unchanged. More
+contracts, if reported by verification, must be migrated in the same way.
+The consumer-only checkpoint passed Draft 50536435092 after corrections
+to import indentation and formatting. Draft 50536537193 found one
+remaining Entity2DIR annotation in the frontend; corrected here.
 
 Currently, the frontend method Sketch._move() calls Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR does not contain the individual moves.
 
