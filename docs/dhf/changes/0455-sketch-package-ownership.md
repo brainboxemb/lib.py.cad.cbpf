@@ -655,7 +655,7 @@ subsequent change to Shape3DIR.translated must update the public and
 backend tests and the affected example IR contracts. Absolute at() and
 relative placement are separate checkpoints within A03.12.
 
-Second consumer checkpoint: inspect the original analytic primitive through literal Move operations for attachment, naming and additive pattern eligibility. Keep the existing symbolic pattern restrictions and exact ownership checks. Verify direct IR attachment and a retained literal cylinder on a non-default rectangular grid before changing public Move authoring.
+Second consumer checkpoint: inspect the original analytic primitive through literal Move operations for attachment, naming and additive pattern eligibility. Keep the existing symbolic pattern restrictions and exact ownership checks. Direct IR attachment and a retained literal cylinder on a non-default rectangular grid passed Draft 50538423639 (2,730 unit and 12 architecture tests). Earlier Draft 50538198743 identified the remaining immediate-child type check in Reference.frame; 17139fe0 resolves the original primitive there. Add coverage for the same-owner attachment plan and exact applied join spans, including a selected cut/join group, before changing public Move authoring.
 
 #### A03.12 — Solid geometry operations
 

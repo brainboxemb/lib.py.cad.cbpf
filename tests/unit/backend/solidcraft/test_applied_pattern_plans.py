@@ -26,6 +26,7 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
+    Move3DIR,
     Shape3DIR,
 )
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
@@ -562,3 +563,38 @@ def test_feature_span_identity_is_independent_of_label(named, spans, accepted):
             resolve_feature_spans(context, 2, (first, second))
         assert error.value.code == "INVALID_BODY_COPY"
         assert error.value.phase == "backend_translation"
+
+
+@pytest.mark.parametrize("group", [False, True])
+def test_literal_moved_cylinder_keeps_applied_pattern_span(group):
+    """Given: A literal translated cylinder used in a rectangular join repeat.
+    When: Select that join alone or together with an earlier cut.
+    Then: Preserve the direct feature span even on a non-default grid.
+    """
+    base = Shape3DIR(BoxIR(80, 60, 8))
+    if group:
+        cutter = Shape3DIR(CylinderIR(2, 20), position=(-20, -15, 0))
+        base = Shape3DIR(BooleanIR(base, cutter, "cut"))
+    seed = Shape3DIR(CylinderIR(3, 5))
+    tool = Shape3DIR(Move3DIR(seed, (-10, -15, 5)))
+    joined = Shape3DIR(BooleanIR(base, tool, "join"))
+    patterned = Shape3DIR(
+        BodyPatternIR(
+            joined,
+            "rectangular",
+            (2, 2),
+            (30, 30),
+            (0, 1, 0),
+            direction2=(1, 0, 0),
+            alignment=("start", "start"),
+            reversed=(False, False),
+            operation_refs=(0, 1) if group else (0,),
+        )
+    )
+    plan = ShapeTranslator().translate_shape(patterned)
+    assert len(plan) == (4 if group else 3)
+    assert plan[-2].tool is None
+    assert plan[-2].pattern_source
+    assert plan[-1].command.feature_sources == ((1, 2) if group else (1,))
+    assert joined.geometry.right is tool
+    assert tool.geometry.source is seed

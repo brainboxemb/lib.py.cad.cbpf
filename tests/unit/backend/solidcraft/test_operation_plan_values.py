@@ -29,12 +29,14 @@ from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
+    AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
     BodyPatternIR,
     BooleanIR,
     FeatureMirrorIR,
     Move3DIR,
+    Reference,
     Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, Text2DIR
@@ -422,3 +424,23 @@ def test_planned_receiver_history_preserves_identity_and_role_boundary(boundary)
         )
     with pytest.raises(ForgeError, match="Missing exact applied operation"):
         plan.resolve_feature_spans(context, 2, (other,))
+
+
+def test_literal_moved_boxes_keep_exact_attachment_plan():
+    """Given: A moved support and moved child as separate authored participants.
+    When: Plan the child placed on the support in the same model.
+    Then: Keep both roots and bind the alignment to the exact moved owners.
+    """
+    support = Shape3DIR(Move3DIR(Shape3DIR(BoxIR(60, 40, 10)), (2, 3, 4)))
+    child = Shape3DIR(Move3DIR(Shape3DIR(BoxIR(4, 6, 8)), (10, 0, 0)))
+    attached = Shape3DIR(
+        AttachmentIR(Reference(support, "top"), Reference(child, "bottom"), (5, 6))
+    )
+    actual, roots = shape.ShapeTranslator().plan_model(ModelIR((support, attached)))
+    assert roots == (0, 3)
+    alignment = actual[2]
+    assert alignment.target == 1
+    assert alignment.attachment.support == 0
+    assert alignment.attachment.target_face.owner is support
+    assert alignment.attachment.child_face.owner is child
+    assert actual[3].command.offset == (5, 6, 0)
