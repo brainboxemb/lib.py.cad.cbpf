@@ -489,6 +489,22 @@ independent command witness. No frontend or neutral IR changes.
 
 Full Draft [50467858840](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467858840) at `59a7c0f` passed 2,697 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,733), plus API evidence. CAD 293.8 s, total 375.8 s, four workers and 1,061 CLI launches. This verifies the common datum admission, positioning traversal and retained Move lowering. Runner variation remains significant; the 180 s objective is open. The next candidate delegates planned result role and material demand to commands, shares primitive serialization and optional target binding, and adds six unit cases; exact-head qualification is required.
 
+### R6 — one source-result lifetime declaration
+
+At `62beb2d6`, the planner's _available and three parts of
+validate_transition independently recognize CopyBodyCommand and
+MirrorCommand as exceptions to target consumption. Both operations
+create an independent material result; the source remains live under
+its original logical key. Feature mirror and regular Move instead
+advance the receiver's logical result, even if its physical body name
+is unchanged. Use one declaration on Command for this distinction.
+Retain separate exact creation effects, copy-name checking, required
+feature identities, owner observation, tool and fixed-participant
+consumption, and the dependent mirror removal check. Verify the same
+source-result lifetime through planned availability, observed transition
+and BodyExecution commits for both existing independent producers.
+No change to the authored operation contract or CAD command payloads.
+
 ## 7. Supporting records
 
 This change document contains the current decision, scope, impact
