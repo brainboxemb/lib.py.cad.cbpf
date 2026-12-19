@@ -799,6 +799,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.rotation",
         },
         "ir/component.py": {
+            "cbpf.ir.geometry",
             "cbpf.ir.pose",
             "abc",
             "cbpf.ir.pattern_quantities",
@@ -2572,6 +2573,19 @@ def test_retired_frontend_shape_modules_are_absent() -> None:
             if any(name in path.read_text(encoding="utf-8") for name in retired):
                 stale_paths.append(path)
     assert not stale_paths, "\n".join(str(path) for path in sorted(stale_paths))
+
+
+def test_retired_ir_geometry_and_operation_names_are_absent() -> None:
+    """Reject obsolete type names in active product source."""
+    retired = {"ProfileIR", "SketchEntityIR", "AuthoredOperationIR"}
+    for path in SOURCE.rglob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        names = {
+            node.id if isinstance(node, ast.Name) else node.name
+            for node in ast.walk(tree)
+            if isinstance(node, (ast.Name, ast.ClassDef, ast.alias))
+        }
+        assert not (names & retired), (path, names & retired)
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

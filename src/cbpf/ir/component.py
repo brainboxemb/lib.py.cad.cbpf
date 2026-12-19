@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.geometry import ShapeIR
 from cbpf.ir.operations.history import (
     MaterialUse,
     OperandCollection,
@@ -31,7 +32,7 @@ from cbpf.ir.shape import (
     SplitSideIR,
     split_history,
 )
-from cbpf.ir.sketch import Shape2DIR, SketchIR
+from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
 from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
@@ -585,7 +586,7 @@ class JointIR(OccurrenceOperationIR):
         return result
 
 
-OwnerObject = Shape3DIR | SketchIR | Shape2DIR | ComponentIR | OccurrenceOperationIR
+OwnerObject = ShapeIR | SketchIR | ComponentIR | OccurrenceOperationIR
 
 
 def joint_frame(
