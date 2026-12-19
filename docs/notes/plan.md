@@ -91,17 +91,23 @@ Then reconcile the remaining
 architecture impact analysis;
 the declaration inventory is not proof of method-level closure.
 
-The latest fully verified software and tests are `de5c962a` (Draft 50455620710, 4,714 cases; CAD 369.7 s, total 464.6 s). Earlier `21cded0a`,
-Draft run 50366395370 (4,713 cases, ten architecture checks,
-971 SolidCraft cases, plus API evidence). Grid binding,
-composite reference ownership and 30 fewer persistence rounds
-passed. The current candidate removes five further legacy unit
-modules, retaining Boolean, profile and plane contracts and
-testing component scope/factory behavior directly instead of
-compiling fifteen files. The [historical performance analysis](research/s185-qualification-performance.md)
-identifies the additional CAD case and command workload, stale module
-weights and hosted runner variation. Current target is approximately
-180 s fresh full qualification. The measured weights refresh and 152 primitive-scale persistence reductions passed. Finish the bounded affine-corner and repeated-pivot persistence correction recorded in Change 0454, then return to R6. The performance target, R6 and downstream catalog verification remain open.
+The latest fully verified software and tests are `de5c962a` (Draft
+50455620710, 4,714 cases; CAD 369.7 s, total 464.6 s). The measured
+weight refresh and 152 primitive-scale persistence reductions passed.
+The bounded test-efficiency implementation is now complete with 92
+further repeated corner/pivot persistence rounds removed; full CAD
+verification of that change remains open. The
+[historical performance analysis](research/s185-qualification-performance.md)
+records the additional CAD workload, stale weights and runner variation.
+The approximately 180 s fresh qualification target is not met.
+
+R6 implementation has resumed. The shared primitive placement, observed
+body effect and exclusive material ownership corrections are in the
+candidate. Draft 50465366055 at `78be35e9` passed 2,690 unit,
+516 source integration, 539 tooling and ten architecture tests, but
+two formatter changes blocked CAD and observed API evidence. Apply the
+reported formatting and qualify the complete candidate. The remaining
+R6 impact review and downstream catalog verification are open.
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.
 

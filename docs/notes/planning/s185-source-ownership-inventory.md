@@ -591,3 +591,16 @@ for Scale and Split, instead of importing a concrete JointCutIR.
 Verify independent equal-valued material remains admissible and exact
 source reuse is refused in the same or different component owners for
 all four restriction values. No additional operation or backend rule.
+
+
+The test implementation `59b87352`, placement and observed-effect
+correction `67900a00`, and exclusive ownership correction `78be35e9`
+are on the candidate. Draft 50465366055 at `78be35e9` passed lint,
+types, 2,690 unit, 516 source integration, 539 tooling and ten
+architecture tests, with 61.0 s elapsed. Two Ruff format changes
+blocked CAD and dependent observed API evidence. Apply exactly the
+reported format diff before the full rerun. The earlier stale-base
+failure 50464744016 and Markdown-only synchronization 50464918290
+are not accepted qualification evidence. See #1128 for downstream
+Star Knob source inspection and #1102 for the independent Pages
+rendering issue.

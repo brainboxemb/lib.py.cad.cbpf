@@ -216,10 +216,7 @@ def validate_transition(
         feature_identity(response, "Missing native sheet cut feature identity.")
     if isinstance(command, AlignCommand):
         assert observed is not None
-        if (
-            identities != (target,)
-            or not observed.changes_only(target)
-        ):
+        if identities != (target,) or not observed.changes_only(target):
             raise _invalid("Alignment must preserve both live bodies.")
         feature = feature_identity(
             response, "Missing native alignment feature identity."

@@ -11,8 +11,10 @@ Updated 18 December 2026.
 
 **References:** #968, #972, #947, #948, #1127, [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128).
 Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
-PR comparison base: `ca889fd3`. Latest fully verified software and tests:
-`21cded0a`, SolidCraft 0.61.0. Test review remains active.
+PR comparison base: `24f83b73` (historical review repair).
+Latest fully verified software and tests: `de5c962a`, SolidCraft 0.61.0.
+The bounded test correction is implemented; exact CAD verification and
+remaining architecture impact review are open.
 
 ## 1. Context and objective
 
@@ -380,6 +382,18 @@ for Scale and Split, instead of importing a concrete JointCutIR.
 Verify independent equal-valued material remains admissible and exact
 source reuse is refused in the same or different component owners for
 all four restriction values. No additional operation or backend rule.
+
+The test implementation `59b87352`, placement and observed-effect
+correction `67900a00`, and exclusive ownership correction `78be35e9`
+are on the candidate. Draft 50465366055 at `78be35e9` passed lint,
+types, 2,690 unit, 516 source integration, 539 tooling and ten
+architecture tests, with 61.0 s elapsed. Two Ruff format changes
+blocked CAD and dependent observed API evidence. Apply exactly the
+reported format diff before the full rerun. The earlier stale-base
+failure 50464744016 and Markdown-only synchronization 50464918290
+are not accepted qualification evidence. See #1128 for downstream
+Star Knob source inspection and #1102 for the independent Pages
+rendering issue.
 
 ## 7. Supporting records
 
