@@ -193,7 +193,7 @@ The software run and each follow-up run have different Actions run IDs. The actu
 
 ## 4. Implementation
 
-There are three implementation steps. All work is on DEV. Keep the existing required workflow/check identity (`Step qualification / qualify-read-only`) until its separate naming change is approved. No MAIN, merge-policy or branch-protection change is included.
+There are three implementation steps. The implementation and software changes target DEV. The maintainer approved a separate, trigger-only MAIN PR on 2026-12-19. Keep the existing required workflow/check identity (`Step qualification / qualify-read-only`) until its separate naming change is approved. No modeling promotion, merge-policy or branch-protection change is included.
 
 ### C01 — Names and visible run type
 
@@ -262,7 +262,13 @@ The Pages preview follows the same architecture. Its existing PR-event preview j
 | `modules/ci/tests/test_module_selection.py` | selection tests | Verify source identity and reject a stale, failed or mismatched parent. |
 | `docs/dhf/architecture/development.md` | CI section | Document the separate run types and their start conditions. |
 
-**Open implementation point — automatic dispatch on DEV.** The current PR software job has read-only Actions permissions. A workflow dispatch needs Actions write permission. GitHub's workflow_run completion trigger uses the default-branch workflow, so adding a completion listener only on DEV does not activate it. The existing ci.yml and pages.yml dispatch entry points can be used on a selected branch; the authorized automatic caller must still be resolved without broadening the candidate job's permissions or changing MAIN. The design above is the required behavior, not a claim that the trigger is already implemented. Resolve this point and the exact Pages preview input before editing the workflow triggers. Do not use a waiting job as a substitute.
+**Implementation of the external trigger (approved 2026-12-19).** Add `.github/workflows/pr-follow-up.yml` to MAIN in a separate PR. Its workflow_run completion event listens to the existing software workflow. The job checks out only its own trusted MAIN revision and uses `modules/ci/src/forge_dev_ci/pr_followup.py` (standard library and gh). It verifies the successful primary job, exact current PR head/base, same repository, DEV target, run attempt and current merge commit. The successful software job includes a read-only step named "Follow-up enabled" when the software checks ran. This step is an opt-in signal for the new route, not a dispatch or wait. Older PR workflows and Markdown-only runs do not have a successful signal.
+
+The trusted trigger requests `ci.yml` with `module=all` and `parent_run=<id>:<attempt>`, and `pages.yml` with `lane=preview` and the same parent input when the full verified PR diff includes existing Pages watch paths. Both requests target the current same-repository issue branch. The receiving workflows resolve the exact parent again and check out the tested merge SHA with read-only permissions. They do not execute the moving branch tip as the test source. A newer PR run, closed PR, changed source, invalid input or failed parent rejects the request. The module selector uses the full PR diff and source/installed mode; Pages retains its current preview tests. No publication is enabled by these requests.
+
+The trusted trigger has Actions write plus repository/PR read access; it does not check out or execute PR code. The receiver has read-only access. The original software run ends before the completion event, with no follow-up jobs. The existing required check stays unchanged. Keep existing MAIN-target PR behavior and permanent publication. The MAIN PR contains only the listener, its helper and tests; no product promotion.
+
+Add to the planned files: `.github/workflows/pr-follow-up.yml` (new), `modules/ci/src/forge_dev_ci/pr_followup.py` (new), `modules/ci/tests/test_pr_followup.py` (new), `modules/pages/tests/test_claim_workflows.py` (update preview routing assertions). The listener/helper/tests are the only new MAIN files. Synchronize those same files to DEV through this PR.
 
 ### C03 — Remove the work that caused the delay
 
@@ -360,6 +366,10 @@ These are the files planned for editing. All are existing files. The list exclud
 | --- | --- |
 | C01–C03 | `.github/workflows/ci.yml` |
 | C02 | `.github/workflows/pages.yml` |
+| C02 | `.github/workflows/pr-follow-up.yml` (new) |
+| C02 | `modules/ci/src/forge_dev_ci/pr_followup.py` (new) |
+| C02 | `modules/ci/tests/test_pr_followup.py` (new) |
+| C02 | `modules/pages/tests/test_claim_workflows.py` |
 | C01 | `.github/actions/qualify/action.yml` |
 | C01 | `modules/build/src/forge_dev_tools/runner.py` |
 | C01 | `modules/build/tests/test_workflow.py` |
@@ -371,7 +381,7 @@ These are the files planned for editing. All are existing files. The list exclud
 | C02 | `docs/dhf/architecture/development-policy.md` |
 | C01–C03 | `docs/dhf/changes/0456-draft-qualification-performance.md` |
 
-Reuse the existing workflow files and commands. The exact automatic caller and Pages preview input remain open; update this file list if their verified design requires another file. No CBPF product, IR, backend, MAIN, merge-policy, snapshot or active-step change. If a necessary implementation change falls outside this list, explain the reason in this Change before editing it.
+Reuse the existing workflow files and commands. The approved new listener, helper and tests are listed in C02. No CBPF product, IR, backend, merge-policy, snapshot or active-step change. MAIN is limited to the approved listener, helper and tests. If a necessary implementation change falls outside this list, explain the reason in this Change before editing it.
 
 ## 6. Step review evidence
 
@@ -381,7 +391,7 @@ The review must retain the facts needed for later comparison, without relying on
 
 ## 7. Integration
 
-Review the three implementation steps. Implement and verify on PR #1135, then integrate into DEV through the existing merge policy. Verify the accepted DEV revision. Bring that revision into Change 0455 / PR #1133 and resume A01. No MAIN promotion.
+Implement the receiver on PR #1135 and review the separate MAIN listener PR. Activate the listener through the existing merge policy, then prove the independent runs on PR #1135. Integrate into DEV through the existing merge policy. Verify the accepted DEV revision. Bring that revision into Change 0455 / PR #1133 and resume A01. No MAIN promotion.
 
 C01 implementation: the existing CI workflow now identifies PR and manual run types, the composite action describes the requested work and result collection, and the runner prints the resolved mode and layers. Required workflow and job identities are unchanged. Tests added for the run labels and resolved request. The first candidate run [50492490218](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50492490218) failed formatting in the new build workflow test. The formatter's one-line correction is applied. The run title `Draft PR #1135` is visible; the required job name remains unchanged. The run API also reports the new title in its name field; existing Pages completion routing uses the old workflow name, so verify that routing before acceptance. C02 automatic trigger is not implemented. C03 implementation: the selector now avoids repeating module tests on a verified Markdown-only Draft update; the matrix carries an explicit mode, and the module runner supports a source route using the existing source setup. The source route is now selected for ordinary Drafts; a changed build.yml, Ready and manual module requests retain installed mode. The current matrix remains in the same workflow until C02 is resolved. This is an intermediate test candidate, not the approved final architecture. Tests cover the new selection and source route. No automatic follow-up has been detached yet.
 
@@ -414,4 +424,4 @@ The 24-second elapsed reduction is an observation, not an isolated source-setup 
 
 Completion notifications from the existing default-branch Pages workflow still appeared after these runs ([50492915490](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50492915490), [50493554034](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50493554034)); both were skipped. This shows event delivery, not a successful TEST claim update. The API reports the new display title in the run name field; compatibility with the current exact-name guard must be verified before integration.
 
-C02 remains blocked: a completion listener on the default branch (MAIN) or an independently authorized external dispatcher is required for the approved external-trigger design. A dispatch step in the PR job would require Actions write access and would move the trigger inside the job. Neither alternative has been authorized. Keep the current checks on the issue branch and do not accept this Change as complete.
+C02 was blocked by the default-branch requirement. The maintainer subsequently approved the narrow MAIN listener PR; see C02. The source-mode candidate remains evidence of the intermediate combined workflow, not evidence of the final architecture.
