@@ -4,7 +4,7 @@ Accepted 2026-12-12. [PR #964](https://github.com/brainboxemb/lib.py.cad.cbpf/pu
 [Change 0415](../../changes/0415-sketch-geometric-constraints.md),
 #947, #957, #959.
 
-## Accepted scope
+## Functional result and compatibility
 
 Explicit horizontal/vertical line and point alignment, coincidence
 with origin or a protected point, parallel, perpendicular and equal
@@ -61,6 +61,23 @@ explicitly refused in measured backend execution.
   coordinate checks, connected tangency witnesses, exact point
   inspection, ownership and projection boundaries. These remain
   design proposals, not executed or accepted S150–S153 behavior.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S148](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0148/manifest.json) | [S149](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0149/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 320.4 | 304.4 |
+| CAD phase (s) | 235.1 | 220.8 |
+| CAD cases | 659 | 670 |
+| CAD workers | 4 | 4 |
+| CLI launches | 951 | 970 |
+| Tooling (s) | 39.0 | 40.2 |
+| Unit (s) | 10.6 | 11.3 |
+| Source integration (s) | 4.2 | 4.4 |
+
+Qualification was 16.0 s shorter; CAD was 14.3 s shorter. The CAD inventory changes by 11 cases and 19 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.0 s) and `test_native_composed_seat_on_orthogonal_arms` (16.5 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 ## Remaining limits
 

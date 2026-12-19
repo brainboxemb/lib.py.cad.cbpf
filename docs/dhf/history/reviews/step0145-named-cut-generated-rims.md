@@ -2,7 +2,7 @@
 
 Accepted 2026-12-12. [PR #954](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/954), [Change 0411](../../changes/0411-named-cut-generated-rims.md).
 
-## Accepted scope
+## Functional result and compatibility
 
 The existing operation selector resolves an unsuppressed named direct
 face-attached sketch extrusion cut on the same receiver. It reuses CUT
@@ -28,7 +28,22 @@ bore and lower rim; saved size, thickness and pitch edits are exercised.
 The independent Extended request succeeded; its result and agent
 projection completion are not asserted at this checkpoint.
 
-## Execution efficiency and lessons
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S144](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0144/manifest.json) | [S145](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0145/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 285.2 | 294.6 |
+| CAD phase (s) | 200.6 | 219.1 |
+| CAD cases | 646 | 650 |
+| CAD workers | 4 | 4 |
+| CLI launches | 925 | 933 |
+| Tooling (s) | 40.1 | 31.6 |
+| Unit (s) | 10.9 | 8.6 |
+| Source integration (s) | 4.2 | 3.5 |
+
+Qualification was 9.5 s longer; CAD was 18.5 s longer. The CAD inventory changes by 4 cases and 8 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (17.4 s) and `test_feature_grid_omission_saved_edits[True-mixed]` (9.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Ready workflow elapsed 341 s (13:39:25–13:45:06 UTC), with four CAD
 batch containers, 933 CLI launches and 231.1 s batch elapsed. Permanent

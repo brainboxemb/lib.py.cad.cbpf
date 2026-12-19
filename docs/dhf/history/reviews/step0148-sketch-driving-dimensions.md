@@ -4,7 +4,7 @@ Accepted 2026-12-12. [PR #962](https://github.com/brainboxemb/lib.py.cad.cbpf/pu
 [Change 0414](../../changes/0414-sketch-driving-dimensions.md),
 #947 and #957.
 
-## Accepted scope
+## Functional result and compatibility
 
 Typed driving length, radius, diameter, line angle and signed arc sweep
 are retained as scalar expressions with static length/angle unit roles.
@@ -34,7 +34,22 @@ directed chord, closed extrusion volume and reopened curve identity.
 The focused cases include radius edits and major arc sweeps, not just
 a successful command response.
 
-## Execution efficiency and lessons
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S147](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0147/manifest.json) | [S148](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0148/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 331.0 | 320.4 |
+| CAD phase (s) | 250.0 | 235.1 |
+| CAD cases | 651 | 659 |
+| CAD workers | 4 | 4 |
+| CLI launches | 935 | 951 |
+| Tooling (s) | 38.0 | 39.0 |
+| Unit (s) | 10.3 | 10.6 |
+| Source integration (s) | 4.1 | 4.2 |
+
+Qualification was 10.7 s shorter; CAD was 14.9 s shorter. The CAD inventory changes by 8 cases and 16 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.9 s) and `test_native_composed_seat_on_orthogonal_arms` (19.9 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Initial checks exposed formatting, typing, test inventory and duplicate
 test-module names. A first measured arc failed because automatic point

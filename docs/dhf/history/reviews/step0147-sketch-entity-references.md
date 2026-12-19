@@ -2,7 +2,7 @@
 
 Accepted 2026-12-12. [PR #960](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/960), [Change 0413](../../changes/0413-sketch-entity-reference-contract.md), #947 and #957.
 
-## Accepted scope
+## Functional result and compatibility
 
 The immutable owner-local reference addresses original authored curve,
 vertex or center members of closed contours and open chains, whole
@@ -28,7 +28,22 @@ sketch or CAD command changes. Existing boundary selectors remain intact.
 | Tested merge, accepted source and snapshot tree | `cffce972b033b702510e5d97ccae1291c067ba88` (exact equality independently checked) |
 | Extended | [48988217324](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48988217324), independently requested; not asserted complete at primary closeout |
 
-## Execution efficiency and lessons
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S146](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0146/manifest.json) | [S147](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0147/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 230.8 | 331.0 |
+| CAD phase (s) | 171.7 | 250.0 |
+| CAD cases | 651 | 651 |
+| CAD workers | 4 | 4 |
+| CLI launches | 935 | 935 |
+| Tooling (s) | 25.0 | 38.0 |
+| Unit (s) | 6.7 | 10.3 |
+| Source integration (s) | 2.7 | 4.1 |
+
+Qualification was 100.2 s longer; CAD was 78.3 s longer. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.7 s) and `test_native_composed_seat_on_orthogonal_arms` (20.0 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Initial cheap run 48986725049 failed formatting; the correction and
 explicit source union annotation passed the focused gates. No geometry
