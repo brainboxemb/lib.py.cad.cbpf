@@ -1506,6 +1506,13 @@ class Shape3D(Shape):
         return result
 
 
+def create_solid(
+    operation: Shape3DOperationIR, *participants: object, name: str | None = None
+) -> Shape3D:
+    """Retain the prepared producer and consume its exact authored roots."""
+    return _commit_application((ShapeIR(operation, name=name),), *participants)
+
+
 def _require_exclusive_roots(
     *operands: Shape3D, operation: str, code: str
 ) -> tuple[object, ...]:
@@ -1533,13 +1540,6 @@ def _commit_exclusive(
         )
     )
     return _commit_application((intent,), *operands)
-
-
-def create_solid(
-    operation: Shape3DOperationIR, *participants: object, name: str | None = None
-) -> Shape3D:
-    """Retain the prepared producer and consume its exact authored roots."""
-    return _commit_application((ShapeIR(operation, name=name),), *participants)
 
 
 def _commit_application(steps: tuple[ShapeIR, ...], *operands: object) -> Shape3D:
