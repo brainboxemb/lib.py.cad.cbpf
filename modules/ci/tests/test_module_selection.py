@@ -143,10 +143,54 @@ class ModuleSelectionTests(unittest.TestCase):
             "module": "pages",
             "packages": "./modules/common ./modules/documentation ./modules/pages",
             "runner": "unittest",
+            "mode": "installed",
         }])
         self.assertEqual(manual_selection(modules, "all"), tuple(sorted(modules)))
         with self.assertRaises(ValueError):
             manual_selection(modules, "missing")
+
+    def test_source_matrix_preserves_owner_and_dependency_closure(self):
+        modules = load_modules(self.root)
+        installed, = execution_matrix(modules, ("pages",))
+        source, = execution_matrix(modules, ("pages",), mode="source")
+        self.assertEqual(source, installed | {"mode": "source"})
+        with self.assertRaisesRegex(ValueError, "Unknown module test mode"):
+            execution_matrix(modules, ("pages",), mode="invalid")
+
+    def test_draft_markdown_update_does_not_repeat_owner_tests(self):
+        event = self.root / "event.json"
+        output = self.root / "github-output"
+        old = Path.cwd()
+        try:
+            os.chdir(self.root)
+            for draft, action, latest, expected in (
+                (True, "synchronize", ("review.md",), []),
+                (True, "synchronize", ("modules/pages/source.py",), ["pages"]),
+                (True, "opened", ("review.md",), ["pages"]),
+                (False, "synchronize", ("review.md",), ["pages"]),
+                (False, "ready_for_review", ("review.md",), ["pages"]),
+            ):
+                with self.subTest(draft=draft, action=action, latest=latest):
+                    event.write_text(json.dumps({
+                        "action": action, "pull_request": {"draft": draft},
+                    }))
+                    output.unlink(missing_ok=True)
+                    with patch.dict(os.environ, {
+                        "GITHUB_EVENT_NAME": "pull_request",
+                        "GITHUB_EVENT_PATH": str(event),
+                        "GITHUB_OUTPUT": str(output),
+                    }):
+                        with patch(
+                            "forge_dev_ci.module_selection.changed_paths",
+                            side_effect=[("modules/pages/source.py",), latest],
+                        ):
+                            main()
+                    matrix = json.loads(output.read_text().splitlines()[1][7:])
+                    self.assertEqual(
+                        [row["module"] for row in matrix["include"]], expected
+                    )
+        finally:
+            os.chdir(old)
 
     def test_metadata_rejects_unknown_dependencies_and_cycles(self):
         self.owner("pages", "self", ["missing"])

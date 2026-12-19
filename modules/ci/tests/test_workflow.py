@@ -170,6 +170,70 @@ class WorkflowTests(unittest.TestCase):
                         self.assertTrue(commands[3][-1].endswith("pages.xml"))
                         self.assertTrue(all(call.kwargs["check"] for call in run.call_args_list))
 
+    def test_source_module_uses_only_exact_source_roots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            expected = os.pathsep.join(str(root / p / "src") for p in (
+                "modules/common", "modules/pages",
+            ))
+            env = {
+                "MODULE": "pages", "RUNNER": "pytest", "MODULE_MODE": "source",
+                "PACKAGES": "./modules/common ./modules/pages[test]",
+                "RUNNER_TEMP": directory, "PYTHONPATH": "unrelated",
+            }
+            commands = []
+
+            def execute(command, **kwargs):
+                commands.append((command, dict(kwargs["env"])))
+                if "source_setup.py" in command[2]:
+                    Path(command[command.index("--github-env") + 1]).write_text(
+                        f"PYTHONPATH={expected}\n", encoding="utf-8"
+                    )
+
+            with patch.dict(os.environ, env):
+                with patch.object(workflow.venv, "EnvBuilder"):
+                    with patch.object(workflow.subprocess, "run", side_effect=execute):
+                        workflow.run_module_tests(root)
+            self.assertEqual(commands[0][0][-2:], [
+                "./modules/common", "./modules/pages",
+            ])
+            self.assertNotIn("PYTHONPATH", commands[0][1])
+            self.assertEqual(commands[1][0][1:], ["-m", "pip", "check"])
+            self.assertIn("forge_dev_tools.runner", commands[2][0][-1])
+            self.assertEqual(commands[3][0][1:4], ["-m", "pytest", "modules/pages/tests"])
+            self.assertTrue(all(
+                command_env["PYTHONPATH"] == expected
+                for _, command_env in commands[1:]
+            ))
+
+    def test_source_module_rejects_unexpected_import_roots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            env = {
+                "MODULE": "ci", "RUNNER": "unittest", "MODULE_MODE": "source",
+                "PACKAGES": "./modules/ci", "RUNNER_TEMP": directory,
+            }
+
+            def execute(command, **kwargs):
+                Path(command[command.index("--github-env") + 1]).write_text(
+                    "PYTHONPATH=unexpected\n", encoding="utf-8"
+                )
+
+            with patch.dict(os.environ, env):
+                with patch.object(workflow.venv, "EnvBuilder"):
+                    with patch.object(workflow.subprocess, "run", side_effect=execute):
+                        with self.assertRaisesRegex(ValueError, "Unexpected module source roots"):
+                            workflow.run_module_tests(root)
+
+    def test_invalid_module_mode_is_rejected_before_setup(self):
+        with patch.dict(os.environ, {
+            "MODULE": "ci", "RUNNER": "unittest", "MODULE_MODE": "invalid",
+        }):
+            with patch.object(workflow.venv, "EnvBuilder") as builder:
+                with self.assertRaisesRegex(ValueError, "Unknown module test mode"):
+                    workflow.run_module_tests(Path.cwd())
+                builder.assert_not_called()
+
     def test_unittest_failure_is_not_hidden_by_log_capture(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
