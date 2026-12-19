@@ -215,3 +215,20 @@ stated scope. Development efficiency was unsatisfactory: repeated cheap
 preflight defects, incorrect serial execution, gaps and user follow-ups
 were avoidable. The next step should use the existing tools correctly,
 rather than treating their availability as proof of effective execution.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S107](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0107/manifest.json) | [S108](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0108/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 190.8 | 277.9 |
+| CAD phase (s) | 103.2 | 155.1 |
+| CAD cases | 484 | 486 |
+| CAD workers | 3 | 3 |
+| CLI launches | 744 | 748 |
+| Tooling (s) | 41.6 | 63.6 |
+| Unit (s) | 6.0 | 8.8 |
+| Source integration (s) | 1.4 | 1.9 |
+
+Qualification was 87.1 s longer; CAD was 51.9 s longer. The CAD inventory changes by 2 cases and 4 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (28.8 s) and `test_native_composed_seat_on_orthogonal_arms` (22.4 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.

@@ -93,3 +93,20 @@ Expand the existing parity inventory to receiver/operation
 combinations using production models/tests, not new audit tooling.
 No frozen step changes, extra qualification bypass or unrelated
 functional work.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S111](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0111/manifest.json) | [S112](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0112/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 260.0 | 294.7 |
+| CAD phase (s) | 129.7 | 168.3 |
+| CAD cases | 487 | 488 |
+| CAD workers | 3 | 3 |
+| CLI launches | 750 | 752 |
+| Tooling (s) | 64.3 | 57.2 |
+| Unit (s) | 7.8 | 10.5 |
+| Source integration (s) | 1.9 | 2.4 |
+
+Qualification was 34.6 s longer; CAD was 38.6 s longer. The CAD inventory changes by 1 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (30.5 s) and `test_native_composed_seat_on_orthogonal_arms` (23.8 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.

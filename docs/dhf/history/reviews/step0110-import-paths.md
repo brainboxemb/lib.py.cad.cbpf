@@ -143,3 +143,20 @@ full runs, not after another track has changed the base. Existing
 merge guard correctly prevented stale acceptance. Maintain honest
 active/elapsed distinction and final report only after archive. Technical
 scope accepted; no new step reserved without maintainer priority.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S109](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0109/manifest.json) | [S110](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0110/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 270.1 | 223.1 |
+| CAD phase (s) | 155.8 | 122.5 |
+| CAD cases | 487 | 487 |
+| CAD workers | 3 | 3 |
+| CLI launches | 750 | 750 |
+| Tooling (s) | 51.2 | 44.3 |
+| Unit (s) | 9.2 | 7.3 |
+| Source integration (s) | 2.1 | 1.8 |
+
+Qualification was 46.9 s shorter; CAD was 33.3 s shorter. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (22.0 s) and `test_native_composed_seat_on_orthogonal_arms` (17.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.

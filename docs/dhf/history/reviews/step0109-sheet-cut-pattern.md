@@ -128,3 +128,20 @@ closed body and flat dimensions 80 x 120 x 2 mm. Native flat cutout counts
 final restored volume 19010.33629385641 mm3. First three edits rebuilt two
 features each, final pitch restore reused two. Catalog actual rail remains
 separate. No new CAD run or accepted snapshot change.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S108](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0108/manifest.json) | [S109](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0109/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 277.9 | 270.1 |
+| CAD phase (s) | 155.1 | 155.8 |
+| CAD cases | 486 | 487 |
+| CAD workers | 3 | 3 |
+| CLI launches | 748 | 750 |
+| Tooling (s) | 63.6 | 51.2 |
+| Unit (s) | 8.8 | 9.2 |
+| Source integration (s) | 1.9 | 2.1 |
+
+Qualification was 7.8 s shorter; CAD was 0.7 s longer. The CAD inventory changes by 1 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (26.8 s) and `test_native_composed_seat_on_orthogonal_arms` (21.6 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
