@@ -674,7 +674,9 @@ def test_projection_command_and_inspection_are_exact():
         observe_projection(command, {**reply, "already_projected": ["link"]})
     with pytest.raises(ForgeError):
         bind_projection(target.projections[0], 17, ((),))
-    _, _, (constraint,) = bind_relationships(target, [["own"]], projected=("projected",))
+    _, _, (constraint,) = bind_relationships(
+        target, [["own"]], projected=("projected",)
+    )
     assert constraint.a == "own.center" and constraint.b == "projected"
     for projected in ((), ("own",), ("",)):
         with pytest.raises(ForgeError):
