@@ -710,3 +710,5 @@ all five primitive families over new/join/cut/intersect, missing target,
 invalid operation, tool rejection and immutable rebinding. Prove the
 planner delegates result classification to the command using an
 independent command witness. No frontend or neutral IR changes.
+
+Full Draft [50467858840](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467858840) at `59a7c0f` passed 2,697 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,733), plus API evidence. CAD 293.8 s, total 375.8 s, four workers and 1,061 CLI launches. This verifies the common datum admission, positioning traversal and retained Move lowering. Runner variation remains significant; the 180 s objective is open. The next candidate delegates planned result role and material demand to commands, shares primitive serialization and optional target binding, and adds six unit cases; exact-head qualification is required.

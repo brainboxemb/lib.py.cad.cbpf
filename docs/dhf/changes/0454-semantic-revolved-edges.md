@@ -300,26 +300,26 @@ coordinate-picked control. That is not repaired by lower circular
 edge selection. Do not claim unrestricted Luxury replay.
 
 The latest complete Draft verification is
-[run 50467076980](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467076980), revision `9160518c`.
-All 4,729 primary cases, lint, formatting, types, composition and API
-evidence passed, including unified sketch relationship binding and
-planned restricted-material continuation.
+[run 50467858840](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467858840), revision `59a7c0f`.
+All 4,733 primary cases, lint, formatting, types, composition and API
+evidence passed, including common datum admission, positioning and
+retained Move lowering.
 
-| Test layer | Baseline c82c0464 | 21cded0a | 9548584f | ed880161 | 9160518c |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Unit | 2,692 | 2,679 | 2,690 | 2,690 | 2,693 |
-| Source integration | 508 | 514 | 516 | 516 | 516 |
-| Tooling | 539 | 539 | 539 | 539 | 539 |
-| Architecture | 9 | 10 | 10 | 10 | 10 |
-| SolidCraft | 972 | 971 | 971 | 971 | 971 |
-| Total | 4,720 | 4,713 | 4,726 | 4,726 | 4,729 |
-| CAD phase (s) | 422.4 | 378.7 | 228.4 | 273.5 | 234.5 |
-| Full qualification (s) | 503.4 | 470.4 | 296.0 | 349.0 | 298.3 |
+| Test layer | Baseline c82c0464 | 21cded0a | 9548584f | ed880161 | 9160518c | 59a7c0f |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unit | 2,692 | 2,679 | 2,690 | 2,690 | 2,693 | 2,697 |
+| Source integration | 508 | 514 | 516 | 516 | 516 | 516 |
+| Tooling | 539 | 539 | 539 | 539 | 539 | 539 |
+| Architecture | 9 | 10 | 10 | 10 | 10 | 10 |
+| SolidCraft | 972 | 971 | 971 | 971 | 971 | 971 |
+| Total | 4,720 | 4,713 | 4,726 | 4,726 | 4,729 | 4,733 |
+| CAD phase (s) | 422.4 | 378.7 | 228.4 | 273.5 | 234.5 | 293.8 |
+| Full qualification (s) | 503.4 | 470.4 | 296.0 | 349.0 | 298.3 | 375.8 |
 
 Separate runner observations are not controlled performance measurements.
 The 180 s objective remains open. The bounded test-efficiency work is
 implemented and qualified. The latest full review inventory reports
-1,321 documented functions and 311 pending legacy functions; these
+1,323 documented functions and 311 pending legacy functions; these
 counts are not counts of redundant cases. No acceptance gate has changed.
 
 The subsequent restricted-material planner change is in Draft. Run
@@ -327,8 +327,8 @@ The subsequent restricted-material planner change is in Draft. Run
 requested a literal ordered Move of a direct primitive; the correction
 uses a symbolic displacement as the existing contract requires. CAD was
 blocked. Fresh run 50467076980 at `9160518c` passed the complete qualification.
-The following datum and positioning correction still requires exact-head
-qualification.
+The following datum and positioning correction passed full qualification
+at `59a7c0f`. The command ownership correction remains a candidate.
 
 Before Ready:
 
@@ -486,6 +486,8 @@ all five primitive families over new/join/cut/intersect, missing target,
 invalid operation, tool rejection and immutable rebinding. Prove the
 planner delegates result classification to the command using an
 independent command witness. No frontend or neutral IR changes.
+
+Full Draft [50467858840](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50467858840) at `59a7c0f` passed 2,697 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,733), plus API evidence. CAD 293.8 s, total 375.8 s, four workers and 1,061 CLI launches. This verifies the common datum admission, positioning traversal and retained Move lowering. Runner variation remains significant; the 180 s objective is open. The next candidate delegates planned result role and material demand to commands, shares primitive serialization and optional target binding, and adds six unit cases; exact-head qualification is required.
 
 ## 7. Supporting records
 
