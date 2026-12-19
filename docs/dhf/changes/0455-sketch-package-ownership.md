@@ -298,15 +298,101 @@ All 28 candidate product modules listed for these three existing class paths in 
 
 A mechanical rename or a global replacement of Shape checks would therefore be incorrect. The compiler provides a concrete use for the common base; the material and planar-specific checks demonstrate where specialization is necessary. The verified product import inventory does not include tests, API metadata or external consumer source.
 
-### 5.3 Proposed implementation order
+### 5.3 Design review by class group
 
-1. Rename the existing frontend Shape class to Shape3D. Add Shape as the base class of Shape2D and Shape3D. Make the compiler accept both through Shape. Keep solid-only operations restricted to Shape3D.
-2. Make Sketch inherit from Shape2D. Move primitive registration out of the base class so creating a Sketch does not register a primitive.
-3. Replace the general ProfileIR base with Shape2DIR and update the code that uses it. Define how the IR stores Move operations in independent geometry and sketches; preserve the original source and arguments. Update the affected backend translation and validation code.
-4. Move IR construction from public classes into the agreed Builder functions or classes. Remove duplicate entity storage and reuse existing registration.
-5. Share path and operation construction where the remaining design analysis demonstrates common behavior. Remove the replaced code.
+Each group has its own design review. The group describes which classes and methods change, which code is removed or reused, what remains unchanged, and which tests verify the result. The order below is the design review order, not permission to implement the groups before their dependencies are understood.
 
-This order is provisional; the IR and Builder design must be completed before implementation.
+| ID | Classes and functions | Proposed change | Design status |
+| --- | --- | --- | --- |
+| A01 | Shape, Shape2D, Shape3D | Rename the current 3D Shape and introduce the common frontend base. Keep solid-only methods on Shape3D. | First review proposal below |
+| A02 | ProfileIR, SketchEntityIR, SketchIR, ShapeIR, AuthoredOperationIR | Define the IR geometry classes, distinguish planar geometry from closed profiles, and identify the existing operation contracts to retain. | To detail |
+| A03 | ProfileMoveIR, BodyMoveIR, PlacementIR, related transformation methods | Define how Move retains its original source, displacement and order. Compare rotation, mirror and scale with the same design; keep occurrence placement distinct from material transformation. | To detail |
+| A04 | Box, Circle2D and other primitive constructors; create_solid, registration and result creation | Define the Builder calls and the result returned to the frontend. Reuse typed IR constructors and the existing ownership transaction. | To detail |
+| A05 | Sketch, Shape2D entity handles, sketch context | Make Sketch a Shape2D. Define how entities and operations are collected, edited and completed without maintaining a second model. Remove duplicate entity storage. | To detail |
+| A06 | Path2D, Contour2D, SketchChain, OpenSketchChain, ContourIR, OpenChainIR | Define shared path construction and the open/closed geometry representation. Retain segment identity, radii, tangency and parameters. | To detail |
+| A07 | SketchPattern, SketchProfileSelection, Feature, OccurrencePattern; pattern and selection IR | Separate operation identity, pattern construction and selection. Reuse existing pattern quantities and references where their meaning is the same. | To detail |
+| A08 | Extrude, Revolve, Loft, sheet creation and the remaining Shape3D operation methods | Move operation-specific IR construction out of public geometry classes. Reuse the common material commit and keep the original operands. | To detail |
+| A09 | Component, Assembly, Occurrence, component context and placement | Define construction and registration of component definitions and linked instances. Reuse the existing owner records and the approved transformation design. | To detail |
+| A10 | Compiler, ModelIR, backend translators and executors affected by A02–A09 | Verify how the completed model reaches the backend. List each changed IR consumer and remove obsolete paths. Keep the existing Backend.execute(ModelIR) interface. | To detail |
+
+The exact source and test changes for A02–A10 will be defined in their respective reviews. A10 is the final cross-layer review, not a plan to postpone required backend changes until all frontend changes have been implemented. Each implementation group must include the IR consumers needed to keep that group functional.
+
+#### A01 — Frontend Shape classes
+
+**Current code.** [Shape](../../../src/cbpf/frontend/bodies/shape.py) represents a solid result. It stores ShapeIR, captures named features, registers material results and provides solid operations. [Shape2D](../../../src/cbpf/frontend/primitives2d/shape.py) represents an independent planar expression or an entity inside Sketch. Neither inherits a common geometry class.
+
+**Proposed classes.**
+
+```mermaid
+classDiagram
+    class Shape {
+        <<abstract>>
+        +to_ir()
+    }
+    class Shape2D {
+        +to_ir()
+        +move()
+        +extrude()
+    }
+    class Shape3D {
+        +to_ir()
+        +move()
+        +rotate()
+        +split()
+        +fillet()
+    }
+    Shape <|-- Shape2D
+    Shape <|-- Shape3D
+```
+
+Sketch joins Shape2D in A05, after the primitive registration and sketch construction design is agreed.
+
+| Class | Change |
+| --- | --- |
+| Shape | Add a base class with one abstract method, to_ir(). No constructor, geometry fields, registration, configuration or operation implementation. The return value is the existing typed IR object, not a reconstructed model. |
+| Shape2D | Inherit from Shape. Retain the current planar constructor, to_ir(), move(), Boolean operators and extrude() for this review group. A04 and A05 change their construction and entity storage. |
+| Shape3D | Rename the existing Shape class. Retain its current constructor, IR field, methods and result semantics. Do not copy any of those implementations into the new base. |
+
+No new Profile2D class is proposed in A01. Whether the concrete 2D implementation needs an additional class is decided in A04/A05 from its construction requirements.
+
+**Method ownership.**
+
+| Methods | A01 owner |
+| --- | --- |
+| to_ir() | Declared by Shape; implemented by Shape2D and Shape3D. |
+| move(), Boolean operators | Existing separate 2D and 3D implementations. A03 reviews transformation IR; A04/A08 review construction. |
+| extrude() | Shape2D. |
+| split(), positive(), negative(), fillet(), chamfer(), draft(), shell() | Shape3D. |
+| rotate(), scale(), mirror(), copy(), at(), attach(), align(), on(), pattern methods | Remain on their current classes. Do not add a method to Shape merely because its name is common. |
+| configure(), set(), feature_suppress_when(), material and appearance methods | Shape3D, not the new common base. |
+
+**Source changes.**
+
+| Source | Change |
+| --- | --- |
+| frontend/shapes/shape.py | Add the common Shape class. |
+| frontend/bodies/shape.py | Rename Shape to Shape3D and derive it from Shape. Change solid result allocation and solid-only type checks to Shape3D. |
+| frontend/primitives2d/shape.py | Derive Shape2D from Shape. |
+| 2D and 3D primitive classes | Keep the 2D base; change the 3D base to Shape3D. |
+| operations/creation.py, extrusion.py, loft.py | Change 3D result types and constructors to Shape3D. |
+| compilation/compiler.py | Replace the separate Shape/Shape2D root checks with Shape. Keep Sketch as a separate accepted type until A05. Use Shape3D for configuration, parameter edits and Split checks. |
+| components/component.py | Use Shape3D for solid roots, configuration checks and build results. |
+| Package exports | Update the internal imports and exports. Check existing test and catalog imports before deciding whether a former import path needs temporary compatibility. No new root-level public export is proposed here. |
+
+Sections 5.1 and 5.2 identify the inspected product callers. The final package layout is still the target in Section 4.1; moving the existing concrete modules and extracting their construction functions are reviewed together with A04/A05/A08 to avoid moving the same code repeatedly.
+
+**A01 verification.**
+
+| Expected result | Test |
+| --- | --- |
+| A Circle2D and a Box are instances of Shape; only Box is a Shape3D. | Add a direct unit test of the class hierarchy. |
+| An independent planar expression, a sketch and a solid can still be selected as the model root. | [test_profiles.py](../../../tests/unit/test_profiles.py): `test_load_profile_expression`; [test_sketch_context.py](../../../tests/unit/test_sketch_context.py): `test_loader_accepts_sketch`; add explicit solid-root and implicit-root assertions. |
+| A solid operation cannot accept planar geometry merely because both inherit Shape. | [test_profiles.py](../../../tests/unit/test_profiles.py): `test_reject_mixed_dimensions`; add a corresponding solid-side invalid operand test. |
+| Component construction still accepts solids, not independent planar roots. | [test_component_authoring.py](../../../tests/unit/frontend/test_component_authoring.py): `test_component_direct_context`, `test_invalid_component_context`. |
+| Extrusion still returns a solid with the exact original IR source. | [test_extrude.py](../../../tests/unit/frontend/test_extrude.py): `TEST-EXTRUDE-SOURCE`, `TEST-EXTRUDE-SKETCH`. |
+| No change to serialized IR or CAD commands in this group. | Compare existing model and translation assertions; retain the existing regression tests. |
+
+**Review question:** Is the common base limited to to_ir() initially, with other shared behavior assigned only after the IR and Builder designs have been reviewed? The existing source and test import compatibility scan remains open. A01 is a proposed design, not an implemented change.
 
 ### 5.4 Questions to resolve before implementation
 
@@ -350,4 +436,4 @@ The [software architecture](../architecture/software-architecture.md) describes 
 
 Existing geometry regression references: [pattern and mirror](../../../tests/integration/forge/test_sketch_patterns_native.py), [sheet creation](../../../tests/integration/forge/test_sheet_metal_native.py), [Revolve](../../../tests/integration/forge/test_revolve_native.py), [Loft](../../../tests/integration/forge/test_loft_native.py). These are baseline test references, not results from an implementation of this Change.
 
-The proposed class model, Builder responsibility and IR changes are described above. The questions in Section 5.4 must be resolved before production code is changed.
+Section 5.3 defines ten class-group reviews. A01 is the first review proposal; the remaining groups and the questions in Section 5.4 require further design work.
