@@ -247,43 +247,55 @@ def test_straight_pipe_replay(hollow, native_case, native_session, native_query)
         check(backend, 35, 14, wall)
 
 
-def test_custom_coil_independent_pitch_and_turns(
-    native_case, native_session, native_query
+@pytest.mark.parametrize("section_kind", ["custom", "builtin"])
+def test_coil_independent_pitch_and_turns(
+    section_kind, native_case, native_session, native_query
 ):
-    """Given: A 1 mm square section at radius 10.5 and editable helix inputs.
+    """Given: A custom or circular section and editable helix inputs.
     When: Edit pitch and fractional turns independently and cold reopen.
     Then: The original section/feature and screw-sweep volume are retained.
     """
-    output, command = native_case("custom_coil_pitch_turns")
+    output, command = native_case(f"{section_kind}_coil_pitch_turns")
     path = output / "model.sc"
     query = native_query
 
     def check(backend, pitch, turns):
         definition = _definition(backend, query, result)
-        assert definition["sketch"] == section
-        row = query(backend, "sketch.inspect", {"sketch": section})
-        assert [item["id"] for item in row["curves"]] == curves
+        if section_kind == "custom":
+            assert definition["sketch"] == section
+            row = query(backend, "sketch.inspect", {"sketch": section})
+            assert [item["id"] for item in row["curves"]] == curves
+        area, centroid, reach = (
+            (1, 10.5, 0.5) if section_kind == "custom" else (math.pi, 20, 1)
+        )
         (body,) = backend.measure()
         assert body.name == "Result" and body.closed
-        assert body.volume_mm3 == pytest.approx(2 * math.pi * turns * 10.5, rel=1e-3)
-        assert body.minimum[2] == pytest.approx(-0.5, abs=1e-5)
-        assert body.maximum[2] == pytest.approx(turns * pitch + 0.5, abs=1e-5)
+        assert body.volume_mm3 == pytest.approx(
+            2 * math.pi * turns * area * centroid, rel=1e-3
+        )
+        assert body.minimum[2] == pytest.approx(-reach, abs=1e-5)
+        assert body.maximum[2] == pytest.approx(turns * pitch + reach, abs=1e-5)
 
     with native_session(output, command, role="build") as backend:
         _parameter(backend, query, "pitch_mm", 8)
         _parameter(backend, query, "turns_count", 3, "")
-        section = _sketch(backend, query, "YZ", "Section")
-        curves = query(
-            backend,
-            "sketch.rectangle.two_point",
-            {"p0": [10, -0.5], "p1": [11, 0.5]},
-        )["curves"]
-        query(backend, "sketch.finish", {})
+        options = {}
+        if section_kind == "custom":
+            section = _sketch(backend, query, "YZ", "Section")
+            curves = query(
+                backend,
+                "sketch.rectangle.two_point",
+                {"p0": [10, -0.5], "p1": [11, 0.5]},
+            )["curves"]
+            query(backend, "sketch.finish", {})
+            options["sketch"] = section
+        else:
+            options.update(diameter=40, section_size=2)
         result = query(
             backend,
             "solid.coil",
             {
-                "sketch": section,
+                **options,
                 "revolutions": "turns_count",
                 "pitch": "pitch_mm",
                 "operation": "new",
@@ -346,12 +358,15 @@ def test_pipe_invalid_wall_atomic(wall, native_case, native_session, native_quer
 
 
 @pytest.mark.parametrize("kind", ["sweep", "pipe", "hollow_pipe"])
-def test_quarter_arc_path_replay(kind, native_case, native_session, native_query):
-    """Given: A quarter-circle path of radius 30 and an editable round section.
+@pytest.mark.parametrize("lead", [0, 20])
+def test_quarter_arc_path_replay(
+    kind, lead, native_case, native_session, native_query
+):
+    """Given: A quarter-circle path with optional tangent straight lead.
     When: Sweep or pipe the exact original arc and edit its section size.
     Then: The curved solid retains its analytic volume, bore and path identity.
     """
-    output, command = native_case(f"quarter_arc_{kind}")
+    output, command = native_case(f"quarter_arc_{kind}_{lead}")
     design = output / "model.sc"
     query = native_query
     radius = 30
@@ -360,19 +375,27 @@ def test_quarter_arc_path_replay(kind, native_case, native_session, native_query
     def check(backend, size, wall):
         definition = _definition(backend, query, result)
         assert definition["path_sketch"] == guide
-        assert definition["path"] == [arc]
+        assert definition["path"] == path_curves
         row = query(backend, "sketch.inspect", {"sketch": guide})
-        (curve,) = row["curves"]
-        assert curve["id"] == arc
-        assert curve["radius"] == pytest.approx(radius)
+        observed = {curve["id"]: curve for curve in row["curves"]}
+        assert set(observed) == set(path_curves)
+        assert observed[arc]["radius"] == pytest.approx(radius)
+        if lead:
+            assert observed[line]["start_at"] == pytest.approx((0, 0))
+            assert observed[line]["end_at"] == pytest.approx((0, -lead))
         outer = size if kind == "sweep" else size / 2
         inner = outer - wall if kind == "hollow_pipe" else 0
-        volume = math.pi * (outer**2 - inner**2) * math.pi * radius / 2
-        _body(backend, volume, (-outer, -outer, 0), (radius, outer, radius + outer))
+        volume = math.pi * (outer**2 - inner**2) * (lead + math.pi * radius / 2)
+        _body(
+            backend,
+            volume,
+            (-outer, -outer, 0),
+            (radius, outer, lead + radius + outer),
+        )
         classes = query(
             backend,
             "inspect.classify_points",
-            {"body": "Result", "points": [[midpoint[0], 0, -midpoint[1]]]},
+            {"body": "Result", "points": [[midpoint[0], 0, lead - midpoint[1]]]},
         )["results"]
         assert classes[0]["class"] == ("outside" if kind == "hollow_pipe" else "inside")
         if kind == "sweep":
@@ -403,23 +426,41 @@ def test_quarter_arc_path_replay(kind, native_case, native_session, native_query
                 _parameter(backend, query, "wall_mm", 0.5)
                 options["wall"] = "wall_mm"
         guide = _sketch(backend, query, "XZ", "Guide")
-        (arc,) = query(
-            backend,
-            "sketch.arc.three_point",
-            {
-                "start": [0, 0],
-                "through": list(midpoint),
-                "end": [radius, -radius],
-                "connect": False,
-            },
-        )["curves"]
+        if lead:
+            (line,) = query(
+                backend,
+                "sketch.line",
+                {"points": [[0, 0], [0, -lead]], "infer": True},
+            )["curves"]
+            (arc,) = query(
+                backend,
+                "sketch.arc.tangent",
+                {
+                    "start": f"{line}.end",
+                    "curve": line,
+                    "end": [radius, -lead - radius],
+                },
+            )["curves"]
+            path_curves = [line, arc]
+        else:
+            (arc,) = query(
+                backend,
+                "sketch.arc.three_point",
+                {
+                    "start": [0, 0],
+                    "through": list(midpoint),
+                    "end": [radius, -radius],
+                    "connect": False,
+                },
+            )["curves"]
+            path_curves = [arc]
         query(backend, "sketch.finish", {})
         result = query(
             backend,
             "solid.sweep" if kind == "sweep" else "solid.pipe",
             {
                 "path_sketch": guide,
-                "path": [arc],
+                "path": path_curves,
                 "operation": "new",
                 "name": "Result",
                 "body_name": "Result",
