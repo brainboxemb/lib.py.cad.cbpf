@@ -128,19 +128,31 @@ Run the software checks first. If they fail, stop. Do not start the additional c
 
 If the software checks pass, start the applicable follow-up Actions runs and finish the software run. Do not wait for those runs to finish. Each follow-up has its own result, log, duration and runner allocation. The module tests may run in parallel with one another. There is no final job that waits for all follow-up runs.
 
-```mermaid
+~~~mermaid
 flowchart LR
-    E["PR event"] --> P["Software checks"]
-    P -->|Failed| F["Software run ends: failed"]
-    P -->|Passed| D["Request relevant follow-up runs"]
-    D --> R["Software run ends: passed"]
-    D -.-> B["Independent module test run"]
-    D -.-> G["Independent Pages preview run"]
-    B --> BR["Module result"]
-    G --> GR["Pages result"]
-```
+    E["PR event"] --> P
+    subgraph SW["Actions run 1 — Software verification"]
+        direction TB
+        P["Software test job"] -->|Failed| F["Run ends: failed"]
+        P -->|Passed| S["Run ends: passed"]
+    end
+    S -.-> T{{"Trigger: successful software verification"}}
+    T -.->|Affected modules| M
+    T -.->|Relevant website changes| W
+    subgraph MOD["Separate Actions run — Module tests"]
+        direction TB
+        M["Select affected modules"] --> B["Selected module jobs<br/>separate runners"]
+        B --> MR["Module run result"]
+    end
+    subgraph WEB["Separate Actions run — Pages preview"]
+        direction TB
+        W["Website verification jobs"] --> WR["Pages run result"]
+    end
+~~~
 
-The dashed arrows mean start a separate Actions run, not call a reusable workflow and wait for its result. The software run waits only for confirmation that the requested dispatch was accepted, if it performs that dispatch itself. It never waits for a test result from a follow-up run. A failed dispatch is reported separately from the software test result.
+Each outlined box is a separate Actions run. The trigger is outside the software run's jobs. Dashed arrows represent events or dispatch requests, not job dependencies. A successful software result triggers the applicable follow-up runs; a failed result does not trigger them. There is no return arrow, shared final job or wait for follow-up results.
+
+This diagram defines the required execution boundary, not the GitHub implementation of the trigger. If the software job sends the dispatch itself, it may wait only for acknowledgement of the request, never for a follow-up test result. Report dispatch failure separately from the software test result. The exact automatic trigger remains to be resolved in C02.
 
 Select affected modules in the follow-up run. Each selected module still has its own runner. Do not add a separate runner to the software run just to select modules or collect their results. Keep software and follow-up results visible separately; check the required results for the same source revision when reviewing the PR. Do not weaken existing acceptance requirements.
 
