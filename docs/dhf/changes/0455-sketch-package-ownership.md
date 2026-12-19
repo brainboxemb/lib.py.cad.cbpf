@@ -149,6 +149,44 @@ ShapeIR ..> OperationCollection
 
 The frontend hierarchy does not require the IR classes to inherit from one another. SketchIR is a collection of authored geometry and operations; ProfileIR is a planar material expression. An IR restructuring requires a separate demonstrated benefit. The first proposed change preserves serialized IR and the exact operation operands.
 
+### 3.4 Frontend and backend boundary
+
+The frontend shape hierarchy describes authoring, not executed geometry. [compiler.py](../../../src/cbpf/compilation/compiler.py) collects the completed definitions into ModelIR. The existing [Backend](../../../src/cbpf/backend/core/contracts.py) contract accepts ModelIR and returns Design, containing observed execution identities. The backend does not receive frontend Shape instances.
+
+```mermaid
+flowchart TD
+    subgraph Frontend
+        P["Profile2D"] -->|to_ir| PI["ProfileIR"]
+        S["Sketch"] -->|to_ir| SI["SketchIR"]
+        B["Shape3D"] -->|to_ir| BI["ShapeIR"]
+    end
+    PI --> M["ModelIR"]
+    SI --> M
+    BI --> M
+    M --> BC["Backend.execute"]
+    BC --> SC["SolidCraftBackend"]
+    SC --> ST["SketchTranslator / SketchExecutor"]
+    SC --> BT["ShapeTranslator / SolidExecutor"]
+    BT --> ET["ExtrudeTranslator"]
+    ET --> ST
+    ST --> Runtime["SolidCraft commands / runtime"]
+    BT --> Runtime
+    Runtime --> D["Design: observed result identities"]
+```
+
+| Frontend | Neutral representation | Existing SolidCraft execution path |
+| --- | --- | --- |
+| Profile2D (e.g. Circle2D) | ProfileIR subtype | As an extrusion source, ExtrudeTranslator constructs the required sketch plan. An independent ProfileIR root is currently rejected. |
+| Sketch | SketchIR | SketchTranslator creates the sketch and translates entities and sketch operations; SketchExecutor realizes the plan. |
+| Shape3D (currently Shape) | ShapeIR containing its producing OperationIR | ShapeTranslator plans the operation dependencies; SolidExecutor executes the plan. |
+| Component | ComponentIR | AssemblyExecutor realizes definitions, solids and occurrences. |
+
+[ExtrudeTranslator.translate](../../../src/cbpf/backend/solidcraft/translators/extrude.py) already accepts either ProfileIR or SketchIR through ExtrudeIR.source. An explicit SketchIR is retained; a planar expression is lowered to a sketch on Plane.XY with selected boundaries. This is a SolidCraft realization choice, not a reason to require an explicit frontend Sketch for every planar shape.
+
+The common frontend Shape and Shape2D contracts do not imply a corresponding backend class hierarchy or a universal backend geometry object. The first migration leaves the IR schema, operation identities, backend contract, translators and executors unchanged. Any proposed common IR path or operation representation must subsequently demonstrate its effect on all relevant translation and execution consumers. A frontend abstraction must not silently expand the backend's accepted geometry.
+
+The direct-IR [extrusion planning tests](../../../tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py) and [extrusion integration tests](../../../tests/integration/forge/test_extrude_native.py) provide execution-side regression evidence. Frontend [profile tests](../../../tests/unit/test_profiles.py) and [sketch context tests](../../../tests/unit/test_sketch_context.py) establish distinct authoring semantics. Compare compiled intent before and after the migration, including original source identity, and retain the independent backend regression cases.
+
 ## 4. Design and reuse
 
 ### 4.1 Geometry ownership
