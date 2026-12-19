@@ -192,6 +192,42 @@ class ModuleSelectionTests(unittest.TestCase):
         finally:
             os.chdir(old)
 
+    def test_pr_and_manual_module_modes(self):
+        event = self.root / "event.json"
+        output = self.root / "github-output"
+        old = Path.cwd()
+        try:
+            os.chdir(self.root)
+            for event_name, draft, paths, expected in (
+                ("pull_request", True, ("modules/pages/source.py",), "source"),
+                ("pull_request", True, ("modules/pages/source.py", "build.yml"), "installed"),
+                ("pull_request", False, ("modules/pages/source.py",), "installed"),
+                ("workflow_dispatch", True, (), "installed"),
+            ):
+                with self.subTest(event_name=event_name, draft=draft, paths=paths):
+                    event.write_text(json.dumps({
+                        "action": "opened", "pull_request": {"draft": draft},
+                        "inputs": {"module": "pages"},
+                    }))
+                    output.unlink(missing_ok=True)
+                    with patch.dict(os.environ, {
+                        "GITHUB_EVENT_NAME": event_name,
+                        "GITHUB_EVENT_PATH": str(event),
+                        "GITHUB_OUTPUT": str(output),
+                    }):
+                        with patch(
+                            "forge_dev_ci.module_selection.changed_paths",
+                            return_value=paths,
+                        ):
+                            main()
+                    matrix = json.loads(output.read_text().splitlines()[1][7:])
+                    self.assertTrue(matrix["include"])
+                    self.assertEqual(
+                        {row["mode"] for row in matrix["include"]}, {expected}
+                    )
+        finally:
+            os.chdir(old)
+
     def test_metadata_rejects_unknown_dependencies_and_cycles(self):
         self.owner("pages", "self", ["missing"])
         with self.assertRaisesRegex(ValueError, "Unknown local dependency"):

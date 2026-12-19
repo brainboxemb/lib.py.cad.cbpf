@@ -53,6 +53,16 @@ class WorkflowTests(unittest.TestCase):
         steps = config["jobs"]["module-tests"]["steps"]
         self.assertTrue(any("tool_test" in step.get("name", "") for step in steps))
 
+    def test_module_tests_keep_ready_and_manual_installed_route(self):
+        root = Path(__file__).resolve().parents[3]
+        jobs = yaml.safe_load(
+            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        )["jobs"]
+        self.assertIn("ready_for_review", jobs["module-select"]["if"])
+        self.assertIn("workflow_dispatch", jobs["module-select"]["if"])
+        step = next(s for s in jobs["module-tests"]["steps"] if "run" in s)
+        self.assertEqual(step["env"]["MODULE_MODE"], "${{ matrix.mode }}")
+
     def test_ordinary_ci_tools_use_source_roots_not_local_wheels(self):
         root = Path(__file__).resolve().parents[3]
         jobs = yaml.safe_load(
@@ -144,7 +154,7 @@ class WorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             env = {
-                "MODULE": "pages", "RUNNER": "pytest",
+                "MODULE": "pages", "RUNNER": "pytest", "MODULE_MODE": "installed",
                 "PACKAGES": "./modules/common ./modules/pages[test]",
                 "RUNNER_TEMP": directory,
             }
@@ -238,7 +248,7 @@ class WorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             env = {
-                "MODULE": "ci", "RUNNER": "unittest",
+                "MODULE": "ci", "RUNNER": "unittest", "MODULE_MODE": "installed",
                 "PACKAGES": "./modules/ci", "RUNNER_TEMP": directory,
             }
             with patch.dict(os.environ, env):
