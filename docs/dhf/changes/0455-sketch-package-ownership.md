@@ -642,6 +642,7 @@ The inspection output for changed transformation/history definitions uses explic
 - Align the active inspection format with the renamed operations: `profile_move` → `move2d`, `body_move` → `move3d`. Update expected IR examples, tests and API evidence bindings together. No legacy aliases or duplicate output fields.
 - Review A01/A02 inspection output: frontend-only class names do not appear in model JSON; the common abstract ShapeIR/Shape2DIR contracts do not introduce new serialized nodes. Retain the existing geometry and position fields of Shape3DIR. Solid API evidence references use `cbpf.ir.Shape3DIR` rather than the abstract `cbpf.ir.ShapeIR`. The separate A01 API category and route migration remains open.
 - Migrate product references, tests, inspection API concepts and architecture diagrams. Verify the removed names are absent from product source.
+- Verify the source-changing candidate, not a documentation-only run. Draft 50517218291 skipped software qualification and cannot establish the Move migration result.
 - Remaining: retain literal primitive moves, implement sketch-local transformation/copy history and stable references, migrate sketch history serialization and verify CAD lowering. No new modeling capability is claimed.
 
 #### A04 — Builder and primitive creation

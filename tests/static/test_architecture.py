@@ -2587,7 +2587,7 @@ def test_retired_ir_geometry_and_operation_names_are_absent() -> None:
         "BodyMoveIR",
         "ProfileMoveIR",
     }
-    for path in SOURCE.rglob("*.py"):
+    for path in (*SOURCE.rglob("*.py"), *(ROOT / "tests" / "unit").rglob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         names = {
             node.id if isinstance(node, ast.Name) else node.name

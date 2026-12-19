@@ -27,11 +27,11 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.profile_selection import PointProfileSelectionIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import (
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     Face,
     JointCutIR,
+    Move3DIR,
     Reference,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -318,8 +318,8 @@ def test_joint_cut_rejects_shared_material_ancestor():
     Then: Reject double consumption even though the target snapshots differ.
     """
     left, _, tool = _operands()
-    first = Shape3DIR(BodyMoveIR(left, (ParameterIR("dx", LiteralIR(1), "mm"), 0, 0)))
-    second = Shape3DIR(BodyMoveIR(left, (ParameterIR("dy", LiteralIR(2), "mm"), 0, 0)))
+    first = Shape3DIR(Move3DIR(left, (ParameterIR("dx", LiteralIR(1), "mm"), 0, 0)))
+    second = Shape3DIR(Move3DIR(left, (ParameterIR("dy", LiteralIR(2), "mm"), 0, 0)))
     root = Shape3DIR(JointCutIR((first, second), tool))
     with pytest.raises(ForgeError, match="exclusive material dependencies"):
         ModelIR((root,))
@@ -370,5 +370,5 @@ def test_joint_result_move_is_refused_by_both_authoring_paths(symbolic):
     with pytest.raises(ForgeError, match="single body datum") as convenience:
         root.translated(dx, 0, 0)
     with pytest.raises(ForgeError, match="single body datum") as direct:
-        BodyMoveIR(root, (dx, 0, 0))
+        Move3DIR(root, (dx, 0, 0))
     assert convenience.value.code == direct.value.code == "UNSUPPORTED_REFERENCE"

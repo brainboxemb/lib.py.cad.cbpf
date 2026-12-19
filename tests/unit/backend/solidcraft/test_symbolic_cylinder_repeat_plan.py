@@ -17,10 +17,10 @@ from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import (
     BodyCopyIR,
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     Face,
+    Move3DIR,
     Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, SketchIR
@@ -33,8 +33,8 @@ def _intent(axis=Axis.Z, multiple=False, x=None, count=None):
     cylinder = Shape3DIR(CylinderIR(8, 4, axis), anchor=Anchor.BOTTOM)
     if x is None:
         x = ParameterIR("x_mm", LiteralIR(-20), "mm")
-    inner = Shape3DIR(BodyMoveIR(cylinder, (x, -1, 2)), position=(0, 1, 0))
-    tool = Shape3DIR(BodyMoveIR(inner, (2, 0, 0))) if multiple else inner
+    inner = Shape3DIR(Move3DIR(cylinder, (x, -1, 2)), position=(0, 1, 0))
+    tool = Shape3DIR(Move3DIR(inner, (2, 0, 0))) if multiple else inner
     joined = Shape3DIR(BooleanIR(plate, tool, "join"))
     if count is None:
         count = ParameterIR("nx_count", LiteralIR(1), "")
@@ -207,9 +207,9 @@ def test_moved_cylinder_chain_retains_exact_snapshots_and_boundaries():
     assert tuple(map(id, chain)) == tuple(map(id, (outer, inner, cylinder)))
     assert moved_cylinder_chain(cylinder) is None
     assert moved_cylinder_chain(replace(outer, name="Tool")) is None
-    named_inner = Shape3DIR(BodyMoveIR(replace(inner, name="Tool"), (2, 0, 0)))
+    named_inner = Shape3DIR(Move3DIR(replace(inner, name="Tool"), (2, 0, 0)))
     assert moved_cylinder_chain(named_inner) is None
 
     copied = Shape3DIR(BodyCopyIR(cylinder))
-    moved_copy = Shape3DIR(BodyMoveIR(copied, (3, 0, 0)))
+    moved_copy = Shape3DIR(Move3DIR(copied, (3, 0, 0)))
     assert moved_cylinder_chain(moved_copy) is None
