@@ -215,14 +215,18 @@ def test_owner_and_planner_consult_shared_continuation_policy(
     Then: Both independent checks consult the shared policy.
     """
     stock = ShapeIR(BoxIR(20, 8, 6))
+    siblings: tuple[ShapeIR, ...] = ()
     if family == "scale":
         source = ShapeIR(ScaleIR(stock, 2))
     elif family == "retained":
         source = ShapeIR(SplitIR(stock, Plane.YZ, Keep.POSITIVE))
     else:
-        source = ShapeIR(SplitSideIR(ShapeIR(SplitIR(stock, Plane.YZ)), Keep.POSITIVE))
+        partition = ShapeIR(SplitIR(stock, Plane.YZ))
+        source = ShapeIR(SplitSideIR(partition, Keep.POSITIVE))
+        siblings = (ShapeIR(SplitSideIR(partition, Keep.NEGATIVE)),)
     moved = ShapeIR(BodyMoveIR(source, (1, 0, 0)))
-    model = ModelIR((moved,))
+    roots = (moved, *siblings)
+    model = ModelIR(roots)
     original = RestrictedMaterial.accepts
 
     def accepts(kind, use):
@@ -232,7 +236,7 @@ def test_owner_and_planner_consult_shared_continuation_policy(
 
     monkeypatch.setattr(RestrictedMaterial, "accepts", accepts)
     with pytest.raises(ForgeError, match=owner_message):
-        ModelIR((moved,))
+        ModelIR(roots)
 
     # Isolate the planner check from the owner audit, already tested above.
     translator = ShapeTranslator()

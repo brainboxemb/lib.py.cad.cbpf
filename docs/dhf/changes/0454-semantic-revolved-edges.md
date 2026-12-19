@@ -438,6 +438,8 @@ restricted histories and an ordinary root can coexist without leaking
 state. Existing complete/retained role, scalar and saved-edit matrices
 remain unchanged. No public API or MitCAD changes.
 
+Full Draft [50466280134](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50466280134) at `ed880161` passed all primary checks, including the unified sketch relationship binding: 2,690 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases, plus API evidence. CAD 273.5 s, total 349.0 s, four workers, 1,061 CLI launches. This is the latest fully verified candidate before the planned restricted-material continuation correction. Runner elapsed time varies; the 180 s objective remains open.
+
 ## 7. Supporting records
 
 This change document contains the current decision, scope, impact
