@@ -71,8 +71,7 @@ class SketchProjectionIR(OperationIR):
     def __post_init__(self) -> None:
         """Refuse source geometry outside the initial one-curve projection scope."""
         from cbpf.ir.extrude import ExtrudeIR
-        from cbpf.ir.geometry import Shape2DIR
-    from cbpf.ir.shape import Shape3DIR
+        from cbpf.ir.shape import Shape3DIR
         from cbpf.ir.sketch import SketchIR
 
         if (
