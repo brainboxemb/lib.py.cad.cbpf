@@ -567,7 +567,9 @@ that identifies the contour for ownership. Draft validation preserves
 its existing standalone restriction on moved profiles. The temporary
 coordinate reconstruction function remains only for sketch-owned
 authoring; remove it in A03.11. The new and updated frontend tests are
-not yet verified by CI.
+not yet verified by CI. Draft 50535503537 rejected a backend import in a
+frontend test. The translation assertion has been moved to the SolidCraft
+unit tests, using direct IR inputs. Frontend tests only inspect authored IR.
 
 #### A03.11 — Sketch entity ownership
 

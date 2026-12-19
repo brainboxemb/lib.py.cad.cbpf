@@ -4,6 +4,7 @@ import pytest
 
 from cbpf.backend.solidcraft.commands import BoxCommand, Command
 from cbpf.backend.solidcraft.translators import SketchTranslator
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from cbpf.backend.solidcraft.translators.primitives3d.box import BoxTranslator
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import (
@@ -16,7 +17,15 @@ from cbpf.ir import (
     Shape3DIR,
     SketchIR,
 )
-from cbpf.shared.geometry import Plane
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR, Move2DIR
+from cbpf.ir.primitives2d.contour import (
+    ArcThroughSegmentIR,
+    ContourIR,
+    ContourVertexIR,
+    LineSegmentIR,
+)
+from cbpf.shared.geometry import Axis, Plane
 
 
 @pytest.mark.parametrize(
@@ -245,3 +254,23 @@ def test_literal_primitive_move_lowers_to_initial_placement() -> None:
     ]
     assert moved.operations[-1] is moved.geometry
     assert moved.operations[0] is seed.geometry
+
+
+def test_transformed_contour_extrusion_plan() -> None:
+    """Given: A closed arc contour with Move, Copy and Mirror operations.
+    When: Translate its standalone extrusion using neutral IR.
+    Then: Preserve the transformed position and exact arc coordinates.
+    """
+    contour = ContourIR(
+        (ContourVertexIR((0, 0), "a"), ContourVertexIR((10, 0), "b")),
+        (ArcThroughSegmentIR("arc", (5, 5)), LineSegmentIR("closing")),
+    )
+    moved = Move2DIR(contour, (12, 4))
+    reflected = Mirror2DIR(Copy2DIR(moved), Axis.X)
+    plan = ExtrudeTranslator().translate(ExtrudeIR(reflected, 5))
+    entity = plan.sketch.entities[0]
+    assert isinstance(entity, ContourIR)
+    assert entity.position == (12, -4)
+    assert isinstance(entity.segments[0], ArcThroughSegmentIR)
+    assert entity.segments[0].through == (5, -5)
+    assert contour.position == (0, 0)

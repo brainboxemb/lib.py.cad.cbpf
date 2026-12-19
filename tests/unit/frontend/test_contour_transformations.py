@@ -14,8 +14,6 @@ from cbpf import (
     Sketch,
     Start,
 )
-from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, Move2DIR
@@ -80,8 +78,6 @@ def test_standalone_moved_arc_mirror_preserves_source_and_offset():
     assert mirrored.segments.names == moved.segments.names
     assert seed.to_ir().to_dict()["position"] == [0, 0]
     assert mirrored.segments["arc1"].source is reflected
-    plan = ExtrudeTranslator().translate(ExtrudeIR(reflected, 5))
-    assert plan.sketch.entities[0] == geometry
 
 
 @pytest.mark.verifies("VER-CMIRROR-INVALID-OWNER", id="TEST-CMIRROR-INVALID-OWNER")
