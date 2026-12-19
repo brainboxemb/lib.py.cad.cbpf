@@ -499,40 +499,40 @@ operations:
     evidence_case: nested_components
     native: not verified
     stub: not verified
-  body.with-material:
+  shape3d.with-material:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.with_material]
     evidence: cbpf.ir.Shape3DIR
     evidence_case: presentation
     stub: not verified
-  body.with-appearance:
+  shape3d.with-appearance:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.with_appearance]
     evidence: cbpf.ir.Shape3DIR
     evidence_case: presentation
     stub: not verified
-  body.feature-suppress-when:
+  shape3d.feature-suppress-when:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.feature_suppress_when]
     evidence: cbpf.ir.Shape3DIR
     evidence_case: optional_cut_set
     stub: not verified
-  body.set:
+  shape3d.set:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.set]
     evidence: cbpf.ir.Shape3DIR
     evidence_case: model_set_literal
     stub: not verified
-  body.configure:
+  shape3d.configure:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.configure]
     evidence: cbpf.ir.Shape3DIR
     evidence_case: configured_body
     stub: not verified
-  body.copy:
+  shape3d.copy:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.copy]
     evidence: cbpf.ir.BodyCopyIR
     evidence_case: body_copy
-  body.rename:
+  shape3d.rename:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.rename]
     evidence: cbpf.ir.BodyRenameIR
     evidence_case: body_copy
-  body.name:
+  shape3d.name:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.name]
     evidence: cbpf.ir.Shape3DIR
     evidence_case: body_copy
@@ -540,7 +540,7 @@ operations:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.rotate]
     evidence: cbpf.ir.BodyRotateIR
     evidence_case: rotate_shape
-  body.face:
+  shape3d.face:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.face]
     return_type: cbpf.Face
     evidence: cbpf.Face
@@ -814,14 +814,14 @@ operations:
     evidence_case: polygon
     native: not verified
     stub: not verified
-  body.vertices:
+  shape3d.vertices:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.vertices]
     owner: cbpf.frontend.shapes.shape3d.Shape3D
     evidence: cbpf.Polygon2D
     evidence_case: polygon
     native: not verified
     stub: not verified
-  body.segments:
+  shape3d.segments:
     symbols: [cbpf.frontend.shapes.shape3d.Shape3D.segments]
     owner: cbpf.frontend.shapes.shape3d.Shape3D
     evidence: cbpf.Polygon2D

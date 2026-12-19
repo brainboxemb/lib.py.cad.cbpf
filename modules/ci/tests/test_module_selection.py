@@ -96,7 +96,7 @@ class ModuleSelectionTests(unittest.TestCase):
                  "tests/unit/test_model.py")
         self.assertEqual(select_modules(modules, paths), ("build",))
         self.assertEqual(
-            select_modules(modules, paths + ("api/modeling/body/box.yml",)),
+            select_modules(modules, paths + ("api/modeling/shape3d/box.yml",)),
             ("build", "documentation", "pages", "verification"),
         )
         self.assertEqual(

@@ -436,6 +436,8 @@ The generated API reference currently labels the solid-class overview Shape3D bu
 
 The file list above identifies the inspected owners and the required reference scan; it is not a completed dependency inventory. Check external catalog consumers and published link compatibility before release. Accepted snapshots and historical change records are immutable. If compatibility for historical API URLs is needed, resolve it at the navigation boundary rather than adding duplicate active API definitions.
 
+**API ownership implementation checkpoint:** Move the eleven active records and category to `api/modeling/shape3d/`, align specification/verification references, API bindings, operation inventory and current reader routes. Retain the previous route only for rendering historical inventories. The active source no longer defines a Body API owner. Verification of this checkpoint remains pending.
+
 **A01 acceptance extension:** All eleven existing operations remain available with their current Python calls, behavior, examples and verification relationships. The active API inventory contains no `body.*` operation IDs or Body owner category. The class overview and links identify Shape3D, and the documentation and Pages checks pass. No method is moved to Shape merely because its name is common to both geometry domains. Shared operation contracts and their implementation remain in the separately reviewed A02–A10 design.
 
 ##### A01 — Remove the redundant solid creation module
@@ -640,9 +642,9 @@ The inspection output for changed transformation/history definitions uses explic
 - [Draft 50515141917](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50515141917): all focused checks passed in 26.1 s (12 architecture tests and 2,712 unit tests).
 - Introduce the common `MoveIR` source/displacement contract and rename the existing concrete operations to `Move2DIR` and `Move3DIR`. Keep the existing operand roles and validation.
 - Align the active inspection format with the renamed operations: `profile_move` → `move2d`, `body_move` → `move3d`. Update expected IR examples, tests and API evidence bindings together. No legacy aliases or duplicate output fields.
-- Review A01/A02 inspection output: frontend-only class names do not appear in model JSON; the common abstract ShapeIR/Shape2DIR contracts do not introduce new serialized nodes. Retain the existing geometry and position fields of Shape3DIR. Solid API evidence references use `cbpf.ir.Shape3DIR` rather than the abstract `cbpf.ir.ShapeIR`. The separate A01 API category and route migration remains open.
+- Review A01/A02 inspection output: frontend-only class names do not appear in model JSON; the common abstract ShapeIR/Shape2DIR contracts do not introduce new serialized nodes. Retain the existing geometry and position fields of Shape3DIR. Solid API evidence references use `cbpf.ir.Shape3DIR` rather than the abstract `cbpf.ir.ShapeIR`. The A01 API category and route migration is addressed in the separate implementation checkpoint below.
 - Migrate product references, tests, inspection API concepts and architecture diagrams. Verify the removed names are absent from product source.
-- Verify the source-changing candidate, not a documentation-only run. Draft 50517218291 skipped software qualification and cannot establish the Move migration result.
+- Draft 50517218291 skipped software qualification and is not evidence for the Move migration. The subsequent source-changing [Draft 50517529545](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50517529545) passed all focused checks in 42.3 s (12 architecture tests and 2,712 unit tests); retired class names are now checked in product source and unit tests.
 - Remaining: retain literal primitive moves, implement sketch-local transformation/copy history and stable references, migrate sketch history serialization and verify CAD lowering. No new modeling capability is claimed.
 
 #### A04 — Builder and primitive creation
