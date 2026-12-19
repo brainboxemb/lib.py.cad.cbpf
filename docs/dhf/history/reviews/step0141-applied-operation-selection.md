@@ -2,7 +2,7 @@
 
 Accepted 2026-12-12. Issue #947, PR #949, [Change 0407](../../changes/0407-shared-applied-operation-selection.md).
 
-## Accepted scope
+## Functional result and compatibility
 
 S141 extracts shared receiver-spine offset encoding and decoding into
 the existing neutral history owner. Grouped frontend selection and
@@ -28,7 +28,24 @@ and independent body boundaries.
 Pages publication is separate and not asserted here. No stable promotion
 was requested.
 
-## Execution efficiency and follow-up
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S140](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0140/manifest.json) | [S141](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0141/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 169.0 | 285.0 |
+| CAD phase (s) | 116.1 | 201.7 |
+| CAD cases | 622 | 622 |
+| CAD workers | 4 | 4 |
+| CLI launches | 924 | 924 |
+| Tooling (s) | 21.3 | 38.2 |
+| Unit (s) | 5.4 | 10.1 |
+| Source integration (s) | 2.2 | 4.1 |
+
+Qualification was 116.0 s longer; CAD was 85.6 s longer. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (19.4 s) and `test_hub75_exact_seam_loft_and_saved_edits` (13.7 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 622 common cases: 391.8 → 671.7 summed case-seconds; 0 added identities (0.0 s), 0 removed (0.0 s). Median matched-case time ratio 1.60 across 608 cases lasting at least 0.1 s in both reports. These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0140/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0141/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 First focused run 48964866793 stopped at formatting; the test expressions
 were reformatted without changing assertions. Corrected focused run was

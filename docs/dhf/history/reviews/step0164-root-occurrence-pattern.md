@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 UTC. Change 0433, PR #1041, issues #947/#1033.
 
-## Accepted scope
+## Functional result and compatibility
 
 `Component.linear_pattern(count=..., spacing=..., direction=Axis.X)`
 produces a terminal occurrence row retaining the original placement and
@@ -23,7 +23,7 @@ paths, generated-member selection, downstream composition, joints,
 configuration, exploded/drawing behavior and other adapters remain
 outside the accepted scope.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -46,7 +46,24 @@ definitions. Surviving stations retain identity in the tested bounded
 case; no arbitrary generated-member persistence is claimed. Independent
 Extended status is not verified in this review.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S163](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0163/manifest.json) | [S164](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0164/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 324.9 | 395.1 |
+| CAD phase (s) | 243.0 | 308.1 |
+| CAD cases | 772 | 796 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1048 | 1049 |
+| Tooling (s) | 37.6 | 41.6 |
+| Unit (s) | 9.9 | 12.7 |
+| Source integration (s) | 3.3 | 4.2 |
+
+Qualification was 70.2 s longer; CAD was 65.1 s longer. The CAD inventory changes by 24 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.6 s) and `test_native_composed_seat_on_orthogonal_arms` (20.3 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 772 common cases: 832.7 → 1001.6 summed case-seconds; 24 added identities (23.7 s), 0 removed (0.0 s). Median matched-case time ratio 1.19 across 763 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_occurrence_pattern` (23 cases, 23.6 s); `test_public_occurrence_pattern` (1 cases, 0.1 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0163/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0164/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 Focused tests and affected module jobs passed before Ready. Full Ready
 passed; the earlier report then requested another owner message rather

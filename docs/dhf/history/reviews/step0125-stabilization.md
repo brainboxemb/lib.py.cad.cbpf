@@ -50,7 +50,7 @@ lanes still pin S121 at the reviewed revision; native #591 confirms an
 upstream visibility defect rather than a CBPF geometry fix. No workaround
 or claim of consumer acceptance. Runtime/Remote adoption independent.
 
-## Exact acceptance
+## Verification and release evidence
 
 - DEV source: 543063d153e0f0b36a35adb1716dffb1efd66c16.
 - Permanent evidence: ce424db66d4b28eab9bc73dcfab8711a40515d8c.
@@ -93,7 +93,26 @@ horizontally as intended. Actual CSS inlined for offline inspection;
 local HTTP attempt timed out, so interactive navigation not exercised
 locally. CI workspace browser passed.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S124](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0124/manifest.json) | [S125](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0125/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 228.0 | 159.2 |
+| CAD phase (s) | 150.4 | 106.1 |
+| CAD cases | 525 | 525 |
+| CAD workers | 4 | 4 |
+| CLI launches | 821 | 821 |
+| Tooling (s) | 26.6 | 16.6 |
+| Unit (s) | 10.7 | 6.8 |
+| Source integration (s) | 2.9 | 1.9 |
+
+Qualification was 68.8 s shorter; CAD was 44.3 s shorter. The CAD case and launch counts are unchanged; the elapsed difference is not explained by inventory growth. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (17.5 s) and `test_composed_cut_pattern_saved_edits` (16.1 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 525 common cases: 570.7 → 399.9 summed case-seconds; 0 added identities (0.0 s), 0 removed (0.0 s). Median matched-case time ratio 0.72 across 523 cases lasting at least 0.1 s in both reports. These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0124/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0125/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
+The separately qualified combined test-performance candidate later ran in 131.16 s overall, including 81.09 s CAD, with 525 CAD cases. See the [combined performance research](../../../notes/research/combined-test-performance.md) for its retained evidence and scope. This is not the same execution as the permanent manifest above.
 
 Continuation requested 09:42 UTC. Recovery candidate opened 09:45:11,
 primary finished 09:48:41, recovery permanent 09:51:18–09:56:08.

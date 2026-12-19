@@ -81,6 +81,25 @@ Improve by starting with the existing consumer API statement and
 qualification witness, using cheap formatter/type gates before native
 runs, and checking live base metadata before merge.
 
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S126](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0126/manifest.json) | [S127](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0127/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 224.8 | 146.2 |
+| CAD phase (s) | 149.6 | 92.2 |
+| CAD cases | 530 | 535 |
+| CAD workers | 4 | 4 |
+| CLI launches | 830 | 804 |
+| Tooling (s) | 25.8 | 17.1 |
+| Unit (s) | 10.6 | 6.5 |
+| Source integration (s) | 2.9 | 1.8 |
+
+Qualification was 78.6 s shorter; CAD was 57.4 s shorter. The CAD inventory changes by 5 cases and -26 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (14.5 s) and `test_hub75_exact_seam_loft_and_saved_edits` (8.1 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 529 common cases: 560.0 → 330.3 summed case-seconds; 6 added identities (14.8 s), 1 removed (9.3 s). Median matched-case time ratio 0.66 across 527 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_mounting_rail_native` (2 cases, 10.5 s); `test_automatic_pattern_native` (4 cases, 4.4 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0126/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0127/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 ## Remaining scope
 
 No MAIN promotion or consumer repin. General sketch-local suppression is

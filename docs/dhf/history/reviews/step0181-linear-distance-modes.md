@@ -1,7 +1,10 @@
 # S181 — Complete linear distance modes
 
-Accepted 2026-12-16. Change 0450, #1111. The four SolidCraft distance
-choices are now exposed through the existing Shape and Sketch linear
+Accepted 2026-12-16. Change 0450, #1111.
+
+## Functional result and compatibility
+
+The four SolidCraft distance choices are now exposed through the existing Shape and Sketch linear
 pattern methods. The ordinary signed count-spacing and count-extent
 forms remain compatible. Applied feature omission retains its logical
 slot with count-extent and the new modes. Observed nonuniform Sketch
@@ -14,6 +17,8 @@ There is no new operation hierarchy or separate distance translator.
 The strict dependency inventory records one exact additional import
 from backend pattern alignment to neutral station ordering. Existing
 material and occurrence paths remain unchanged.
+
+## Verification and release evidence
 
 | Check | Evidence |
 | --- | --- |
@@ -34,7 +39,26 @@ gates passed. Independently fetched archive tree
 DEV/Ready tree; the archive parents link S180 and accepted S181.
 All publication jobs passed.
 
-## Efficiency and follow-up
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+This retrospective uses the published permanent [S180 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0180/manifest.json) and [S181 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0181/manifest.json), with the corresponding backend JUnit inventories. It does not replace the original acceptance.
+
+| Measurement | S180 | S181 |
+| --- | ---: | ---: |
+| Full qualification (s) | 427.0 | 412.5 |
+| CAD phase (s) | 342.6 | 329.9 |
+| CAD cases | 910 | 927 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 38.5 | 37.8 |
+| Unit (s) | 13.2 | 13.3 |
+| Source integration (s) | 4.1 | 4.0 |
+
+The permanent qualification changed by -14.6 s, of which the CAD phase changed by -12.7 s. The measured CAD inventory changed by 17 cases and the launch count by 0. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
+
+**CAD workload by exact JUnit identity.** 910 common cases: 1171.6 → 1131.9 summed case-seconds; 17 added identities (14.2 s), 0 removed (0.0 s). Median matched-case time ratio 0.99 across 902 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_linear_extent` (9 cases, 9.0 s); `test_adapter_pattern` (8 cases, 5.2 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0180/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0181/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 Early runs failed formatting; one strict layer inventory assertion
 identified the new shared neutral import. Corrections retained the

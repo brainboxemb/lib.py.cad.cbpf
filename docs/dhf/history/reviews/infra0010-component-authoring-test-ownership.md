@@ -2,11 +2,17 @@
 
 Accepted on DEV on 2026-12-09. Issue [#721](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/721), [PR #722](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/722), Change 0335. Parent program #374 (T09). No modeling step advancement.
 
-## Delivered
+## Result and engineering significance
+
+The moved frontend cases retain their existing assertions and verification relationships. Ready took 225.95 s; adoption validation took 38.29 s with no repeated execution. The scheduling experiment modeled only 1.63–4.91 s of maximum worker-load improvement, not an actual runtime saving. Two avoidable source preflight failures remain recorded.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 Ten direct frontend functions, representing fifteen collected unit cases, moved from four legacy files into three owned frontend modules. Eleven other functions remain in the original modules because they exercise the Forge loader or SolidCraft command translation. All 21 original function blocks, including decorators and assertions, compare exactly after removing only the new Given/When/Then descriptions and formatter-required spacing. The six existing presentation TEST/VER markers are unchanged. Import cleanup is limited to the moved responsibilities. No product, specification, qualification selection, workflow, runtime or historical snapshot change.
 
-## Qualification
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

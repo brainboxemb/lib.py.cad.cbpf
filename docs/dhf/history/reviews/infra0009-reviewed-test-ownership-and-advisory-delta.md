@@ -2,13 +2,19 @@
 
 Accepted on DEV on 2026-12-09. Issue [#717](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/717), [PR #621](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/621), Change 0333, parent program #374. No modeling milestone advancement.
 
-## Delivered
+## Result and engineering significance
+
+This iteration corrects ownership and evidence comparison rather than CAD geometry. The complete permanent CAD phases were 99.21 s before and 99.22 s after; the separate Ready took 139.46 s. No speedup is established by moving tests. The documented early stops and Pages retry remain delivery issues distinct from CAD execution.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 Combine three independently reviewed changes in one integration: 15 frontend test functions (31 collected cases) from three legacy unit modules, four existing public composite TOP tests from the legacy CAD test directory to Forge integration, and the advisory case comparison from Change 0281 with the existing evidence adoption reader. The accepted source identity and original execution identity remain distinct. The advisory report exposes lost or changed parameterized observations without introducing an acceptance gate, exception schema or product behavior.
 
 All original assertions and qualification scopes remain. The three explicitly referenced composition nodes receive path-only mappings. The four composite cases use the existing shared workspace and query fixtures; no new abstraction, change to SolidCraft behavior, workflow, runtime, public API or historical snapshot.
 
-## Qualification and publication
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

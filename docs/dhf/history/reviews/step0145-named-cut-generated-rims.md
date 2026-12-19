@@ -2,7 +2,7 @@
 
 Accepted 2026-12-12. [PR #954](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/954), [Change 0411](../../changes/0411-named-cut-generated-rims.md).
 
-## Accepted scope
+## Functional result and compatibility
 
 The existing operation selector resolves an unsuppressed named direct
 face-attached sketch extrusion cut on the same receiver. It reuses CUT
@@ -28,7 +28,24 @@ bore and lower rim; saved size, thickness and pitch edits are exercised.
 The independent Extended request succeeded; its result and agent
 projection completion are not asserted at this checkpoint.
 
-## Execution efficiency and lessons
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S144](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0144/manifest.json) | [S145](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0145/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 285.2 | 294.6 |
+| CAD phase (s) | 200.6 | 219.1 |
+| CAD cases | 646 | 650 |
+| CAD workers | 4 | 4 |
+| CLI launches | 925 | 933 |
+| Tooling (s) | 40.1 | 31.6 |
+| Unit (s) | 10.9 | 8.6 |
+| Source integration (s) | 4.2 | 3.5 |
+
+Qualification was 9.5 s longer; CAD was 18.5 s longer. The CAD inventory changes by 4 cases and 8 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (17.4 s) and `test_feature_grid_omission_saved_edits[True-mixed]` (9.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 646 common cases: 687.8 → 592.4 summed case-seconds; 4 added identities (14.3 s), 0 removed (0.0 s). Median matched-case time ratio 0.85 across 642 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_named_cut_rims_geometry` (4 cases, 14.3 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0144/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0145/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 Ready workflow elapsed 341 s (13:39:25–13:45:06 UTC), with four CAD
 batch containers, 933 CLI launches and 231.1 s batch elapsed. Permanent

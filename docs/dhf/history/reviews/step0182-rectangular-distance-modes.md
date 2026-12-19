@@ -314,6 +314,26 @@ gate; this report does not claim that they passed.
 
 ## 7. Development efficiency and interruptions
 
+### Historical performance comparison (19 December 2026)
+
+This retrospective uses the published permanent [S181 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0181/manifest.json) and [S182 manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0182/manifest.json), with the corresponding backend JUnit inventories. It does not replace the original acceptance.
+
+| Measurement | S181 | S182 |
+| --- | ---: | ---: |
+| Full qualification (s) | 412.5 | 310.6 |
+| CAD phase (s) | 329.9 | 243.9 |
+| CAD cases | 927 | 937 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1057 | 1057 |
+| Tooling (s) | 37.8 | 30.4 |
+| Unit (s) | 13.3 | 10.2 |
+| Source integration (s) | 4.0 | 2.9 |
+
+The permanent qualification changed by -101.8 s, of which the CAD phase changed by -86.0 s. The measured CAD inventory changed by 10 cases and the launch count by 0. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
+
+**CAD workload by exact JUnit identity.** 927 common cases: 1146.1 → 852.3 summed case-seconds; 10 added identities (22.9 s), 0 removed (0.0 s). Median matched-case time ratio 0.76 across 916 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_rectangular_distances` (10 cases, 22.9 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0181/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0182/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
+
 ### Implementation feedback
 
 | Run / checkpoint | Observed outcome | Correction or follow-up |
