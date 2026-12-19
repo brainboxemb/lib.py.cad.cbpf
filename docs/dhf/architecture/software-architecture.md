@@ -316,7 +316,16 @@ class Lineage {
     tools
     relation
     continuity
+    use : MaterialUse
     source_continuity
+}
+class RestrictedMaterial {
+    <<enumeration>>
+    SCALED
+    RETAINED_SPLIT
+    COMPLETE_SPLIT
+    JOINT
+    accepts(use)
 }
 
 Shape --> "1" ShapeIR : immutable intent
@@ -330,6 +339,7 @@ AuthoredOperationIR <|-- OperationIR
 AuthoredOperationIR ..> OperandCollection : derived view
 OperandCollection *-- "0..*" OperandReference
 OperationIR ..> Lineage : returns when applied
+OperationIR ..> RestrictedMaterial : declares restriction
 Lineage --> "1" ShapeIR : receiver
 Lineage --> "0..*" ShapeIR : tools
 OperationIR <|-- PrimitiveGeometryIR
@@ -739,7 +749,7 @@ Reference --> "1" ShapeIR : exact owner
 ShapeIR --> "1" OperationIR : delegates support
 OperationIR <|-- ExtrudeIR
 OperationIR <|-- LoftIR
-OperationIR <|-- BooleanIR
+AuthoredOriginIR <|-- BooleanIR
 OperationIR <|-- PrimitiveGeometryIR
 PrimitiveGeometryIR <|-- CentrallySymmetricPrimitiveIR
 CentrallySymmetricPrimitiveIR <|-- BoxIR
@@ -879,7 +889,11 @@ class PlannedCommand {
     command
     target : ResultKey
     tool : ResultKey
+    fixed_targets : tuple
     authored_result : ShapeIR
+    target_demand
+    result_role
+    bind_material()
     named_source
     named_picks
     operation_sources
@@ -896,6 +910,23 @@ class BodyExecution {
     live
     operand(index)
     operands(index)
+    fixed_operands(indices)
+    record()
+    record_roles()
+    final(roots)
+}
+class BodyResponse {
+    bodies
+    created
+    changed
+    removed
+    changes_only(bodies)
+}
+class ValidatedTransition {
+    identities
+    consumed
+    feature
+    owner_check
 }
 class TopologyExecutor {
     begin(plan)
@@ -911,7 +942,9 @@ PlannedCommand --> "0..1" ShapeIR : authored result
 PlannedCommand ..> ResultRef : role-valued key
 PlannedCommand --> "0..*" NamedPick : demands
 SolidExecutor --> ShapeTranslator : obtains plan
-SolidExecutor ..> BodyExecution : one per execution owner
+SolidExecutor ..> BodyExecution : commits validated results per owner
+SolidExecutor ..> ValidatedTransition : validates effects before recording
+BodyResponse ..> ValidatedTransition : response validation input
 SolidExecutor --> TopologyExecutor : one observer
 TopologyExecutor ..> PlannedCommand : reads demands
 TopologyExecutor --> "0..*" ObservedPick : staged observations
@@ -1497,8 +1530,11 @@ The relationship collection validates shared seed and owner rules.
 Each driving dimension owns its target eligibility and conflict
 category. Exact curve-member resolution is shared with geometric
 constraints; the reference retains its existing relative address.
-The SolidCraft adapter retains explicit supported binding and observed
-solver validation. An unknown neutral dimension is not translated.
+The SolidCraft adapter binds anchors, driving dimensions and geometric
+constraints against one validated inventory of original and projected
+curves. It executes the bound commands in authored solver order and
+checks the returned identities, values and nonredundant solved state.
+An unknown neutral dimension is not translated.
 Existing geometric relationship types and their solver restrictions
 are unchanged; this does not enable a new public constraint API.
 
