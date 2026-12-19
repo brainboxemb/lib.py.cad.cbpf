@@ -1,6 +1,6 @@
 # Change 0455 — Shape, Sketch and model construction
 
-**Status:** A01 resumes after the DEV infrastructure integration; verification pending; A02–A10 proposed  
+**Status:** A01 implementation and verification in progress; API ownership migration approved; A02–A10 proposed  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`
@@ -338,7 +338,7 @@ Each step specifies the classes and code to add, change or remove. A01 is approv
 
 | Step | Change | Main result |
 | --- | --- | --- |
-| [A01](#a01--frontend-shape-classes) | Frontend Shape classes | Shape, Shape2D, Shape3D |
+| [A01](#a01--frontend-shape-classes) | Frontend Shape classes and API ownership | Shape, Shape2D, Shape3D; retire Body API category |
 | [A02](#a02--ir-geometry-classes) | IR geometry classes | ShapeIR, Shape2DIR, Shape3DIR, Entity2DIR |
 | [A03](#a03--transformations-and-operation-history) | Transformations and operation history | MoveIR, Move2DIR, Move3DIR; ordered sketch operations |
 | [A04](#a04--builder-and-primitive-creation) | Builder and primitive creation | Typed construction functions and one result commit |
@@ -381,6 +381,51 @@ Shape is a fieldless abstract base. Shape2D remains a concrete geometry handle. 
 Move the existing concrete frontend modules to shapes/shape3d.py and shapes/shape2d.py in A01. Add shapes/shape.py. Move Sketch to sketches/sketch.py in A05. Update all imports instead of keeping forwarding files. Retain the current cut function, material result allocation and operation methods when moving the files; A04/A08 change their implementation. All solid checks, including Split and Component body validation, must use Shape3D rather than the common Shape. The compiler accepts Shape, Sketch and Component separately.
 
 The existing root-level modeling syntax (Box, Circle2D, Sketch, etc.) is unchanged. Replace the old internal class imports and the primitives3d.Shape export with the new names; do not introduce an alias that means 3D geometry in one package and general geometry in another. This is a proposed import compatibility decision. The 27 verified product callers are listed in 5.1. Update active API bindings, return and operand type declarations, source-loading tests and developer-context source references along with the class imports. Historical change records and accepted snapshots remain unchanged. The external catalog and other consumers must be checked before release.
+
+##### A01 — Align API ownership with the frontend classes
+
+**Maintainer decision, 2026-12-19:** The existing API owner Body means Shape3D, not the abstract Shape base and not Sketch. There is no separate Body frontend class. The active API structure must use the same class names as the implementation. This extends A01; it does not introduce a new geometry type or move operations between classes.
+
+| Current API record | Target API record | Existing Python member |
+| --- | --- | --- |
+| body.configure | shape3d.configure | Shape3D.configure |
+| body.copy | shape3d.copy | Shape3D.copy |
+| body.face | shape3d.face | Shape3D.face |
+| body.feature-suppress-when | shape3d.feature-suppress-when | Shape3D.feature_suppress_when |
+| body.name | shape3d.name | Shape3D.name |
+| body.rename | shape3d.rename | Shape3D.rename |
+| body.segments | shape3d.segments | Shape3D.segments |
+| body.set | shape3d.set | Shape3D.set |
+| body.vertices | shape3d.vertices | Shape3D.vertices |
+| body.with-appearance | shape3d.with-appearance | Shape3D.with_appearance |
+| body.with-material | shape3d.with-material | Shape3D.with_material |
+
+Rename the eleven operation records and their category from [api/modeling/body/](../../../api/modeling/body/) to `api/modeling/shape3d/`. Update the identifiers and references together; do not retain a second active Body category or duplicate operation records. The category title is Shape3D. Body remains a valid engineering term for the resulting solid, but is not a separate API owner.
+
+```mermaid
+classDiagram
+    class Shape {
+        <<abstract>>
+        +to_ir()
+    }
+    Shape <|-- Shape2D
+    Shape <|-- Shape3D
+    Sketch --> Shape2D : collects
+```
+
+The generated API reference currently labels the solid-class overview Shape3D but still uses the `shape/` route. Use `shape3d/` for the Shape3D overview and its owned operations, `shape2d/` for Shape2D, and reserve Shape for the common abstract contract. Keep Sketch separate. Functional navigation (primitives, transformations, features and Boolean operations) may link to the same canonical operations, not create another owner or copy the API records.
+
+| Source | Required change |
+| --- | --- |
+| `api/modeling/body/*.yml` | Move all eleven records and the category definition; update their IDs and ownership. |
+| [api/api-bindings.yml](../../../api/api-bindings.yml) | Update the eleven binding keys; keep their existing Shape3D symbols and signatures. |
+| `docs/dhf/specifications/`, `docs/dhf/verification/` and active metadata consumers | Find and migrate references to the retired API IDs. Preserve specification and verification IDs, relationships and executable test identities. |
+| [api_pages.py](../../../modules/pages/src/forge_dev_tools/pages/content/api_pages.py), [site_data.py](../../../modules/pages/src/forge_dev_tools/pages/content/site_data.py) and current site templates | Align the generated Shape3D overview, functional navigation, routes, anchors and links. Inspect the remaining references before editing; no duplicate active category. |
+| [test_modeling_api.py](../../../modules/pages/tests/test_modeling_api.py), `test_site_data.py` and API contract/developer-context tests | Verify the new IDs, binding ownership, exact operation inventory, generated links and reader navigation. |
+
+The file list above identifies the inspected owners and the required reference scan; it is not a completed dependency inventory. Check external catalog consumers and published link compatibility before release. Accepted snapshots and historical change records are immutable. If compatibility for historical API URLs is needed, resolve it at the navigation boundary rather than adding duplicate active API definitions.
+
+**A01 acceptance extension:** All eleven existing operations remain available with their current Python calls, behavior, examples and verification relationships. The active API inventory contains no `body.*` operation IDs or Body owner category. The class overview and links identify Shape3D, and the documentation and Pages checks pass. No method is moved to Shape merely because its name is common to both geometry domains. Shared operation contracts and their implementation remain in the separately reviewed A02–A10 design.
 
 **Implementation status:** Implemented on the issue branch, not yet verified. The frontend class and module changes are in commit 073f838f. The first candidate failed import ordering and the test-description checks. These have been corrected in subsequent commits; acceptance requires a successful run on the corrected source. This is an internal class and import change within Change 0455, not a new numbered milestone. The old 3D class name and internal module paths are retired; existing model constructors and methods remain available. No IR or backend changes in A01.
 
@@ -678,6 +723,7 @@ Update each affected consumer as its corresponding implementation group changes,
 
 | Earlier question | Proposed decision |
 | --- | --- |
+| Body API ownership | Maintainer approved: Body maps to Shape3D. Rename the active Body API category and its eleven operation IDs to shape3d; keep Python behavior and verification traceability. |
 | Old Shape/Shape2D imports | Move the implementation once, update callers and retire old internal paths. Do not keep ambiguous Shape aliases. Existing root modeling constructors are unchanged. |
 | Shape2D storage and Sketch ownership | Shape2D is the concrete geometry handle. Sketch is a separate work area using temporary construction state. No additional planar handle class is required. |
 | IR names | ShapeIR is the common geometry base; Shape2DIR and Shape3DIR are its domains. ProfileIR is retired; Entity2DIR replaces SketchEntityIR. SketchIR remains separate. |
