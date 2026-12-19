@@ -500,7 +500,7 @@ Component and occurrence ownership remains distinct.
 
 ### Operation families and application contract
 
-The overview above shows the shared structure. The following two class
+**Shape3DIR — solid producers and transformations.** The overview above shows the shared structure. The following two class
 diagrams enumerate the currently implemented solid producers. They
 are separated to keep the diagrams readable; both use the same
 Shape3DOperationIR base. PrimitiveGeometryIR is the sole analytic primitive contract. Shape3DIR consumes it rather

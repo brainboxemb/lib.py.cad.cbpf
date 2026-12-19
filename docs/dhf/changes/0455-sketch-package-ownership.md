@@ -342,17 +342,71 @@ Establish the common rule for every geometry and operation type.
 - An operation retains its original operands through OperationIR.operands(). A Boolean has a receiver and tool; a Move has a source. Do not mix the independent tool history into the receiver's history.
 - The collection returns the original operation objects. It must not store another copy of the history.
 
+**Common geometry interface**
+
 ```mermaid
 classDiagram
     ShapeIR <|-- Shape2DIR
     ShapeIR <|-- Shape3DIR
     ShapeIR ..> OperationCollection : operations
     OperationCollection --> OperationIR : original operations
-    SketchIR --> Shape2DIR : entities
-    Shape3DIR --> Shape3DOperationIR : producer
-    Shape3DOperationIR <|-- ExtrudeIR
-    ExtrudeIR --> SketchIR : sketch source
+    OperationIR ..> OperandCollection : operands
 ```
+
+**Shape2DIR and SketchIR**
+
+```mermaid
+classDiagram
+    ShapeIR <|-- Shape2DIR
+    Shape2DIR <|-- Entity2DIR
+    Shape2DIR <|-- Boolean2DIR
+    Shape2DIR <|-- Move2DIR
+    OperationIR <|-- Boolean2DIR
+    OperationIR <|-- MoveIR
+    MoveIR <|-- Move2DIR
+    Entity2DIR <|-- Circle2DIR
+    Entity2DIR <|-- Rectangle2DIR
+    Entity2DIR <|-- ContourIR
+    SketchIR --> Shape2DIR : entities
+    SketchIR --> SketchOperationIR : sketch operations
+    OperationIR <|-- SketchOperationIR
+```
+
+**Shape3DIR and solid operations**
+
+```mermaid
+classDiagram
+    direction TB
+    ShapeIR <|-- Shape3DIR
+    Shape3DIR --> "1" Shape3DOperationIR : producer
+    Shape3DIR ..> ShapeOperationCollection : operations
+    OperationCollection <|-- ShapeOperationCollection
+    ShapeOperationCollection ..> Shape3DOperationIR : original operations
+    OperationIR <|-- Shape3DOperationIR
+    Shape3DOperationIR <|-- PrimitiveGeometryIR
+    Shape3DOperationIR <|-- ExtrudeIR
+    Shape3DOperationIR <|-- RevolveIR
+    Shape3DOperationIR <|-- LoftIR
+    Shape3DOperationIR <|-- BooleanIR
+    Shape3DOperationIR <|-- SourceOperationIR
+    SourceOperationIR <|-- DatumPreservingOperationIR
+    DatumPreservingOperationIR <|-- Move3DIR
+    OperationIR <|-- MoveIR
+    MoveIR <|-- Move3DIR
+    SourceOperationIR <|-- BodyCopyIR
+    SourceOperationIR <|-- BodyPatternIR
+    SourceOperationIR <|-- EdgeModifierIR
+    SourceOperationIR --> Shape3DIR : source
+    BooleanIR --> Shape3DIR : receiver and tool
+    ExtrudeIR --> SketchIR : sketch source
+    ExtrudeIR --> Shape2DIR : alternative profile
+```
+
+The solid diagram shows representative producers and transformations. The
+complete implemented producer families are listed in
+[Software Architecture — Operation families and application contract](../architecture/software-architecture.md#operation-families-and-application-contract).
+The operation collection reads the original producer chain; it does not
+store another copy of the operations.
 
 SketchIR is a geometric construction source; it is not an assembly member.
 ComponentIR belongs to the component and assembly model described in A03.14
@@ -535,6 +589,26 @@ A sketch pattern references the current source entity by its stable local index,
 #### A03.14 — Component and occurrence operations
 
 **Status:** open; coordinate with A09.
+
+**Component and assembly structure**
+
+```mermaid
+classDiagram
+    ModelIR --> ComponentIR : root component
+    ComponentIR --> Shape3DIR : solid roots
+    ComponentIR --> ComponentIR : nested definitions
+    ComponentIR --> OccurrenceOperationIR : ordered actions
+    OperationIR <|-- OccurrenceOperationIR
+    OccurrenceOperationIR <|-- OccurrenceIR
+    OccurrenceOperationIR <|-- OccurrencePatternIR
+    OccurrenceOperationIR <|-- PlacementIR
+    OccurrenceOperationIR <|-- JointIR
+    OccurrenceIR --> ComponentIR : direct source
+    OccurrenceIR --> OccurrenceIR : linked source
+```
+
+This diagram shows the existing assembly model, separate from the
+geometry diagrams in A03.07.
 
 Review ComponentIR.operations, OccurrenceIR, OccurrencePatternIR, PlacementIR and JointIR against the same ownership rule. A placement must refer to the exact component or occurrence it moves. A joint keeps both endpoints. A component definition is not copied when an occurrence moves.
 
