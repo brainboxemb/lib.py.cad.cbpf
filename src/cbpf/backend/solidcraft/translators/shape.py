@@ -1400,7 +1400,7 @@ def _available(key: ResultKey, commands: list[PlannedCommand]) -> bool:
         or (
             step.target is not None
             and result_keys_overlap(key, step.target)
-            and not isinstance(step.command, (CopyBodyCommand, MirrorCommand))
+            and not step.command.preserves_target_result
         )
         for step in commands[index + 1 :]
     )

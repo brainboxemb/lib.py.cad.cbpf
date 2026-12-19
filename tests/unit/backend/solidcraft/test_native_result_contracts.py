@@ -2,8 +2,10 @@
 
 import pytest
 
+from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
+from cbpf.backend.solidcraft.commands.mirror import MirrorCommand
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.results import (
@@ -15,7 +17,10 @@ from cbpf.backend.solidcraft.results import (
     validate_transition,
     verify_body_owner,
 )
+from cbpf.backend.solidcraft.translators.plan import PlannedCommand
+from cbpf.backend.solidcraft.translators.shape import _available
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Plane
 
 
 @pytest.mark.parametrize(
@@ -408,3 +413,47 @@ def test_independent_text_body_count(count):
     else:
         with pytest.raises(ForgeError):
             validate_transition(command, response, **kwargs)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [CopyBodyCommand("New", "Source"), MirrorCommand(Plane.YZ, "Source", "New")],
+)
+def test_independent_creation_preserves_exact_source_result(command):
+    """Given: A planned copy or independent mirror of an existing body.
+    When: Validate its observed creation and record the result.
+    Then: Both original and independent material keys remain available.
+    """
+    from cbpf.backend.solidcraft.commands.box import BoxCommand
+
+    plan = [
+        PlannedCommand(BoxCommand(10, 6, 4, (-5, -3, -2), "Source")),
+        PlannedCommand(command, target=0),
+    ]
+    assert _available(0, plan)
+    assert _available(1, plan)
+    response = {
+        "created_bodies": ["New"],
+        "changed_bodies": [],
+        "removed_bodies": [],
+        "bodies": ["Source", "New"],
+        "feature": 11,
+    }
+    context = {
+        "target": "Source",
+        "tool": None,
+        "live": {"Source"},
+        "completed": set(),
+        "expected_name": "New",
+        "native_owner": None,
+    }
+    transition = validate_transition(command, response, **context)
+    assert transition == ValidatedTransition(("New",), (), 11, None)
+    ledger = BodyExecution[str, int]()
+    ledger.record(("Source",))
+    ledger.record(transition.identities, consumed=transition.consumed)
+    assert ledger.final((0, 1)) == ("Source", "New")
+    with pytest.raises(ForgeError, match="Expected exactly one new body"):
+        validate_transition(
+            command, {**response, "changed_bodies": ["Source"]}, **context
+        )

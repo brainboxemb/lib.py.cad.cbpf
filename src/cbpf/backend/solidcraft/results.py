@@ -176,7 +176,7 @@ def validate_transition(
         ):
             raise _invalid("Invalid body rename identity.")
         identities = (command.name,)
-    elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
+    elif command.preserves_target_result:
         observed = normalize_response(response)
         identities = _body_result(observed, None, None, live, False)
         if isinstance(command, CopyBodyCommand) and (
@@ -320,7 +320,7 @@ def validate_transition(
     if expected is not None and identities != (expected,):
         if native_owner is None:
             raise _invalid("Native body did not preserve requested name.")
-        if isinstance(command, (MirrorCommand, CopyBodyCommand)) or target is None:
+        if command.preserves_target_result or target is None:
             if len(identities) != 1:
                 raise _invalid("Expected one observed named body.")
             owner_check = identities[0]
@@ -341,7 +341,7 @@ def validate_transition(
     consumed = tuple(
         handle
         for handle in (
-            None if isinstance(command, (MirrorCommand, CopyBodyCommand)) else target,
+            None if command.preserves_target_result else target,
             tool,
         )
         if handle is not None

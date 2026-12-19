@@ -24,6 +24,7 @@ class Command(ABC):
     """A native CAD operation, independent of transport and execution state."""
 
     material_use: ClassVar[MaterialUse] = MaterialUse.OTHER
+    preserves_target_result: ClassVar[bool] = False
 
     @property
     def result_role(self) -> ResultRole:

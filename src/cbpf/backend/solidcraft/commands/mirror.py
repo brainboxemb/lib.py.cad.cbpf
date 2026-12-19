@@ -11,6 +11,8 @@ from cbpf.shared.geometry import Plane
 class MirrorCommand(BodyCommand):
     """Reflect one observed body without combining it with the original."""
 
+    preserves_target_result = True
+
     plane: Plane | ConstructionPlaneIR | int
     body_name: str | None = None
     result_name: str | None = None
