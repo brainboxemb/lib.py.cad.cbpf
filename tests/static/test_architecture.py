@@ -2564,13 +2564,14 @@ def test_retired_frontend_shape_modules_are_absent() -> None:
         "cbpf.frontend." + "bodies.shape",
         "cbpf.frontend." + "primitives2d.shape",
     )
+    stale_paths = []
     for root in (SOURCE, SOURCE.parents[1] / "tests"):
         for path in root.rglob("*.py"):
             if path == Path(__file__).resolve():
                 continue
-            assert not any(
-                name in path.read_text(encoding="utf-8") for name in retired
-            ), path
+            if any(name in path.read_text(encoding="utf-8") for name in retired):
+                stale_paths.append(path)
+    assert not stale_paths, "\n".join(str(path) for path in sorted(stale_paths))
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

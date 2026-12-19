@@ -4,8 +4,8 @@ from functools import partial
 
 import pytest
 
-import cbpf.frontend.bodies.shape as authoring
 import cbpf.frontend.operations.creation as creation
+import cbpf.frontend.shapes.shape3d as authoring
 from cbpf import (
     Axis,
     Box,
@@ -20,7 +20,7 @@ from cbpf import (
     feature,
 )
 from cbpf.frontend.authoring import collect_component, collect_roots, register
-from cbpf.frontend.bodies.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir import BooleanIR, BoxIR, ShapeIR
 from cbpf.ir.operations.history import MaterialUse, RestrictedMaterial
 from cbpf.ir.shape import SplitSideIR
@@ -264,11 +264,11 @@ def test_frontend_consults_shared_continuation_policy(monkeypatch):
 def test_composite_preserves_order() -> None:
     """Given: Three independent Boxes.
     When: Join with both operators and alternate grouping.
-    Then: The operands are unchanged and the new Shape preserves grouping.
+    Then: The operands are unchanged and the new Shape3D preserves grouping.
     """
     a, b, c = Box(1, 2, 3), Box(2, 3, 4), Box(3, 4, 5)
     joined = a + b
-    assert type(joined) is Shape
+    assert type(joined) is Shape3D
     assert joined.to_ir() == ShapeIR(BooleanIR(a.to_ir(), b.to_ir()))
     assert (a | b).to_ir() == joined.to_ir()
     assert a.to_ir() == ShapeIR(BoxIR(1, 2, 3))

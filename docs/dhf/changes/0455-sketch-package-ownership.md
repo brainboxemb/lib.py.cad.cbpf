@@ -1,6 +1,6 @@
 # Change 0455 — Shape, Sketch and model construction
 
-**Status:** A01 implementation on the issue branch, verification pending; A02–A10 proposed  
+**Status:** A01 resumes after the DEV infrastructure integration; verification pending; A02–A10 proposed  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`
@@ -724,3 +724,11 @@ The [software architecture](../architecture/software-architecture.md) describes 
 Existing geometry regression references: [pattern and mirror](../../../tests/integration/forge/test_sketch_patterns_native.py), [sheet creation](../../../tests/integration/forge/test_sheet_metal_native.py), [Revolve](../../../tests/integration/forge/test_revolve_native.py), [Loft](../../../tests/integration/forge/test_loft_native.py). These are baseline test references, not results from an implementation of this Change.
 
 Section 5.3 specifies ten proposed implementation steps. Section 5.4 records the proposed decisions and the remaining verification work. No implementation results are claimed.
+
+### A01 continuation — 2026-12-19
+
+Change 0456 was integrated separately into DEV through PR #1135 at `44d1f9093d6591bb5ed4a2baac517a849f0960ec`. The two changes have no overlapping file edits. The updated A01 issue branch preserves its existing commits and includes this exact DEV revision. No A02–A10 implementation is included.
+
+The original Draft run [50487520675](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50487520675) stopped at the retired-import architecture check. The material authoring tests still imported the deleted 3D Shape module and expected the old concrete class. Update both imports and the concrete type assertion to Shape3D. Keep all existing material, atomic registration and operand assertions. The architecture check now reports every remaining retired import in one result instead of stopping at the first file. The actual rerun must confirm that no old paths remain.
+
+The new software run must finish before the independent module and Pages runs start. Review all separate run results and durations before A01 acceptance. The previous website failure was addressed by Change 0456; confirm the A01 candidate renders successfully.
