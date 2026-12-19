@@ -2,13 +2,19 @@
 
 Accepted on DEV on 2026-12-09. [I018 #749](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/749), [I019 #751](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/751), combined [PR #750](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/750), Changes 0346 and 0347, parent #374. No modeling step advancement.
 
-## Delivered
+## Result and engineering significance
+
+Exact diff classification and workspace verification retain the full Ready gate. The subsequent I020 draft selected two owners instead of eight and avoided six job executions; their duration was not measured. The 226.66 s Ready and 34.70 s evidence validation must remain separate from total workflow and runner costs.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 Share the exact PR comparison between software classification and independent module selection. Reject an unprovable full comparison before expensive qualification; an unavailable previous draft revision falls back to the verified complete PR diff. Ready always compares the complete proposal. Preserve manual requests, permanent behavior and merge authorization. Add existing ownership watches for qualification.yml and composition.yml, with reverse dependencies derived from package metadata. Unknown executable paths still select all owners.
 
 The existing browser fixture failed because it required a retired repository REQ record. It now selects the exact original SolidCraft preview PNG and actual linked SPEC and VER records. Both record panes, navigation, scroll behavior, keyboard/pointer resizing, persistence, mobile layout and no-script behavior remain checked. No requirement registry was restored. The separate I019 draft #753 was included byte-for-byte in the combined PR and closed without a second merge.
 
-## Verified acceptance
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

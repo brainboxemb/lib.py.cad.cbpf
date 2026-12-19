@@ -88,3 +88,22 @@ review expected receiver names before native cases, move to full gate
 and merge promptly, and use CI intervals for approved independent work
 rather than status-only responses. Do not equate elapsed CI time with
 continuous active work.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S112](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0112/manifest.json) | [S113](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0113/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 294.7 | 232.5 |
+| CAD phase (s) | 168.3 | 130.1 |
+| CAD cases | 488 | 492 |
+| CAD workers | 3 | 3 |
+| CLI launches | 752 | 760 |
+| Tooling (s) | 57.2 | 45.5 |
+| Unit (s) | 10.5 | 7.5 |
+| Source integration (s) | 2.4 | 1.8 |
+
+Qualification was 62.2 s shorter; CAD was 38.2 s shorter. The CAD inventory changes by 4 cases and 8 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (22.1 s) and `test_native_composed_seat_on_orthogonal_arms` (18.8 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 488 common cases: 452.3 → 351.6 summed case-seconds; 4 added identities (5.9 s), 0 removed (0.0 s). Median matched-case time ratio 0.79 across 480 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_sheet_continuation` (4 cases, 5.9 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0112/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0113/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.

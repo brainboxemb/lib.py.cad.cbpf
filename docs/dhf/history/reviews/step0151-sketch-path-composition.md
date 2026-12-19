@@ -3,7 +3,7 @@
 Accepted 2026-12-12. [PR #974](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/974),
 [Change 0417](../../changes/0417-sketch-path-composition.md), #947 and #959.
 
-## Accepted scope
+## Functional result and compatibility
 
 Open related paths reuse the existing three-point arc segment and
 closed-contour validity rules. Open member order, terminal identity
@@ -72,6 +72,25 @@ from W01–W08 in the S149 and S150 reviews. The elapsed interval includes
 user response time and is not measured productive time. The subsequent
 block advanced Ready, policy merge, permanent evidence and exact
 archive, and prepared the next internal projection candidate.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S150](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0150/manifest.json) | [S151](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0151/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 286.7 | 305.6 |
+| CAD phase (s) | 211.5 | 222.2 |
+| CAD cases | 678 | 681 |
+| CAD workers | 4 | 4 |
+| CLI launches | 987 | 994 |
+| Tooling (s) | 33.2 | 38.7 |
+| Unit (s) | 9.2 | 10.7 |
+| Source integration (s) | 3.6 | 4.1 |
+
+Qualification was 18.9 s longer; CAD was 10.8 s longer. The CAD inventory changes by 3 cases and 7 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (23.7 s) and `test_native_composed_seat_on_orthogonal_arms` (20.1 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 678 common cases: 666.5 → 749.2 summed case-seconds; 3 added identities (2.5 s), 0 removed (0.0 s). Median matched-case time ratio 1.10 across 672 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_sketch_dimensions` (3 cases, 2.5 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0150/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0151/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 ## Remaining limits
 

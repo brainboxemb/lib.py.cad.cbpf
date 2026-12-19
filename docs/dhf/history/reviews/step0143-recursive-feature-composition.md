@@ -2,7 +2,7 @@
 
 Accepted 2026-12-12. Issues #946/#947, PR #952, [Change 0409](../../changes/0409-recursive-applied-feature-composition.md).
 
-## Accepted scope
+## Functional result and compatibility
 
 Existing patterns and feature mirrors accept exact same-receiver prior
 repeat results. A repeat represents generated members only; original
@@ -16,7 +16,7 @@ generated members. For an initially empty mirror selection require an
 unchanged receiver inventory and valid feature identity. Nonempty
 mirrors retain their strict changed-receiver result check.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -56,3 +56,22 @@ S144 test-first work was prepared separately. Product implementation
 began only after permanent and identical-tree S143 snapshot checks.
 Broader additive/multi-command groups and slot-rim references remain
 separate. No test framework, stable promotion or catalog change.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S142](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0142/manifest.json) | [S143](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0143/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 196.3 | 255.0 |
+| CAD phase (s) | 139.2 | 182.0 |
+| CAD cases | 625 | 639 |
+| CAD workers | 4 | 4 |
+| CLI launches | 925 | 925 |
+| Tooling (s) | 23.8 | 31.6 |
+| Unit (s) | 6.0 | 8.6 |
+| Source integration (s) | 2.5 | 3.6 |
+
+Qualification was 58.7 s longer; CAD was 42.8 s longer. The CAD inventory changes by 14 cases and 0 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (17.4 s) and `test_feature_grid_omission_saved_edits[True-mixed]` (8.9 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 625 common cases: 424.2 → 573.3 summed case-seconds; 14 added identities (20.9 s), 0 removed (0.0 s). Median matched-case time ratio 1.26 across 612 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_feature_pattern` (14 cases, 20.9 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0142/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0143/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.

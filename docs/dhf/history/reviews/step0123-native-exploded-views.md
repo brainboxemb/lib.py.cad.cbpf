@@ -37,7 +37,7 @@ interference comparison was not executed in these new witnesses;
 retain it in actual MFT consumer acceptance. No claim of physical
 interference while exploded.
 
-## Exact acceptance
+## Verification and release evidence
 
 - DEV: 7811650f1ed99a6f3104c23939a305b5ca20e6dc.
 - Permanent evidence: 24c01d3daeaf3ea4f9631e63fb6958e31c03aaf5.
@@ -101,7 +101,24 @@ One direct STEP roundtrip remains because the physical export contract
 requires it. No shared verification or CI infrastructure changed;
 measured evidence handed to #374.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S122](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0122/manifest.json) | [S123](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0123/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 304.1 | 264.5 |
+| CAD phase (s) | 165.6 | 147.3 |
+| CAD cases | 523 | 525 |
+| CAD workers | 3 | 3 |
+| CLI launches | 819 | 821 |
+| Tooling (s) | 65.6 | 53.0 |
+| Unit (s) | 10.1 | 8.6 |
+| Source integration (s) | 2.8 | 2.4 |
+
+Qualification was 39.7 s shorter; CAD was 18.2 s shorter. The CAD inventory changes by 2 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (21.1 s) and `test_composed_cut_pattern_saved_edits` (20.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 523 common cases: 457.4 → 407.0 summed case-seconds; 2 added identities (0.5 s), 0 removed (0.0 s). Median matched-case time ratio 0.90 across 520 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_exploded_view` (2 cases, 0.5 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0122/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0123/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 | UTC | Event |
 | --- | --- |

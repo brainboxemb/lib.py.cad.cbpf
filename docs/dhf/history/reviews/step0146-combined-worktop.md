@@ -2,7 +2,7 @@
 
 Accepted 2026-12-12. [PR #956](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/956), [Change 0412](../../changes/0412-s146-combined-worktop.md), #946 and #947.
 
-## Accepted scope
+## Functional result and compatibility
 
 One additional primary public-chain integration case exercises the
 existing S141–S145 capabilities together: bottom-anchored 220 × 180 mm
@@ -34,7 +34,24 @@ alternate geometry route, relaxed assertion or new test framework.
 | Tested merge, accepted source and snapshot tree | `27667ff6c65ba33b6c0e0de403bc5baf051f72c0` (exact equality independently checked) |
 | Extended | [48984946575](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/48984946575), independently requested; completion not asserted at primary closeout |
 
-## Execution efficiency and lessons
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S145](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0145/manifest.json) | [S146](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0146/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 294.6 | 230.8 |
+| CAD phase (s) | 219.1 | 171.7 |
+| CAD cases | 650 | 651 |
+| CAD workers | 4 | 4 |
+| CLI launches | 933 | 935 |
+| Tooling (s) | 31.6 | 25.0 |
+| Unit (s) | 8.6 | 6.7 |
+| Source integration (s) | 3.5 | 2.7 |
+
+Qualification was 63.8 s shorter; CAD was 47.4 s shorter. The CAD inventory changes by 1 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (17.0 s) and `test_native_composed_seat_on_orthogonal_arms` (12.6 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 650 common cases: 606.7 → 469.1 summed case-seconds; 1 added identities (17.0 s), 0 removed (0.0 s). Median matched-case time ratio 0.79 across 641 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_combined_worktop_geometry` (1 cases, 17.0 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0145/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0146/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 First cheap run 48983132091 failed formatting; the formatter correction
 passed cheap run 48983268570. First focused run 48983435994 selected a

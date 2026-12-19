@@ -3,7 +3,7 @@
 Accepted on DEV 2026-12-08. [Issue #693](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/693),
 [PR #694](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/694), Change 0325.
 
-## Delivered
+## Functional result and compatibility
 
 Ported the production SCPF example at
 538faa7e999b5b40c111d1a7c105bbceb15c7ce5 to the existing CBPF Assembly,
@@ -16,7 +16,7 @@ occurrence identities, matching native table and row previews.
 No new public API or runtime implementation, engine upgrade or
 architecture change.
 
-## Qualification
+## Verification and release evidence
 
 | Gate | Run | Result |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ records the accepted source and evidence. Agent publication and Pages
 request succeeded; actual Pages and Extended outcomes are independent
 and not asserted here. No MAIN promotion.
 
-## Iteration account
+## Execution efficiency and improvement
 
 The focused candidate initially used the wrong collection key and
 then lacked a complete Given/When/Then test contract. Both were
@@ -70,6 +70,24 @@ pattern leaves its seed active, so these upstream source assertions
 do not establish independent Front/Rear/Both/None for one shared plate.
 The earlier broad claim of native unavailability is withdrawn.
 No new CBPF native suppression experiment was performed.
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S128](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0128/manifest.json) | [S129](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0129/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 184.6 | 182.9 |
+| CAD phase (s) | 116.8 | 116.4 |
+| CAD cases | 540 | 541 |
+| CAD workers | 4 | 4 |
+| CLI launches | 812 | 814 |
+| Tooling (s) | 22.0 | 21.9 |
+| Unit (s) | 8.3 | 8.3 |
+| Source integration (s) | 2.4 | 2.4 |
+
+Qualification was 1.7 s shorter; CAD was 0.5 s shorter. The CAD inventory changes by 1 cases and 2 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (20.2 s) and `test_hub75_exact_seam_loft_and_saved_edits` (11.2 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 540 common cases: 430.6 → 424.5 summed case-seconds; 1 added identities (1.8 s), 0 removed (0.0 s). Median matched-case time ratio 0.98 across 539 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_configuration_native` (1 cases, 1.8 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0128/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0129/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 
 ## Follow-up
 

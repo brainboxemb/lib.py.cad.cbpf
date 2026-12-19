@@ -2,11 +2,17 @@
 
 Accepted on DEV on 2026-12-08. Issue [#707](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/707), [PR #708](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/708), Change 0329. The S130 modeling milestone is unchanged.
 
-## Delivered
+## Result and engineering significance
+
+The 47 collections and 542 selected CAD identities were retained while obsolete dependency declarations were removed. Focused feedback (90 CAD cases) must not be compared as full acceptance. The Ready/permanent timing difference is not a measured selection speedup. [I008](infra0008-native-ray-batching.md) subsequently isolated the runner-identity difference to the Azure versus AWS kernel.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 All 47 collection definitions and memberships are byte-identical. Removed 135 obsolete source dependency declarations (including 37 old src/forge paths). Schema 1 and its empty dependencies mapping remain compatible. The active-root planner now explicitly selects requested groups plus core and primary-smoke only for exploratory draft feedback; otherwise it conservatively retains full scope. Historical adjacent-directory inference is unchanged. No qualification scope, model geometry, public API, workflow, runtime or stage-order change.
 
-## Qualification
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

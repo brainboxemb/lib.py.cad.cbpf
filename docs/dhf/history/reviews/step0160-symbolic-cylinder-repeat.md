@@ -2,7 +2,7 @@
 
 Date: 2026-12-13 UTC. Change 0428, PR #1017, issue #475.
 
-## Accepted scope
+## Functional result and compatibility
 
 Repeat the exact immediate applied join of an exclusive unnamed and
 unannotated cylinder and its relative move chain using the existing
@@ -18,7 +18,7 @@ Existing ordinary operations, cutting patterns and standalone body sets
 remain unchanged. No new signature, neutral IR, runtime or production
 SCPF changes.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -48,7 +48,24 @@ b14fece6b7d278a1e0923cbb2c275871568358ec; the nominal reference volume is
 3003.0371434285585 mm³. Its actual catalog source, reference STEP and
 model acceptance remain independent.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S159](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0159/manifest.json) | [S160](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0160/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 231.5 | 349.5 |
+| CAD phase (s) | 172.1 | 265.2 |
+| CAD cases | 725 | 729 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1027 | 1031 |
+| Tooling (s) | 25.9 | 40.6 |
+| Unit (s) | 7.4 | 11.7 |
+| Source integration (s) | 2.7 | 4.2 |
+
+Qualification was 118.0 s longer; CAD was 93.1 s longer. The CAD inventory changes by 4 cases and 4 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.1 s) and `test_native_composed_seat_on_orthogonal_arms` (19.3 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 725 common cases: 585.4 → 907.3 summed case-seconds; 4 added identities (17.5 s), 0 removed (0.0 s). Median matched-case time ratio 1.55 across 705 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_symbolic_cylinder_repeat` (2 cases, 9.6 s); `test_public_symbolic_cylinder_repeat` (2 cases, 7.9 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0159/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0160/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
 
 Initial source checks found formatting, scalar type assignment and
 fixture parameter-name identity problems. The focused geometry run

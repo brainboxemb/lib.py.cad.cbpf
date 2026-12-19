@@ -157,3 +157,22 @@ review (#562). Test-selection simplification remains a separate
 decision under #201: consider SCPF's existing library_tests concept,
 explicit draft selection and full Ready/permanent qualification.
 No new registry or automatic exclusion of unmarked tests.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S130](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0130/manifest.json) | [S131](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0131/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 196.7 | 188.8 |
+| CAD phase (s) | 123.6 | 116.9 |
+| CAD cases | 542 | 544 |
+| CAD workers | 4 | 4 |
+| CLI launches | 818 | 819 |
+| Tooling (s) | 26.7 | 24.7 |
+| Unit (s) | 9.4 | 9.0 |
+| Source integration (s) | 2.7 | 2.4 |
+
+Qualification was 7.9 s shorter; CAD was 6.7 s shorter. The CAD inventory changes by 2 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (19.7 s) and `test_hub75_exact_seam_loft_and_saved_edits` (11.1 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
+
+**CAD workload by exact JUnit identity.** 537 common cases: 445.0 → 420.4 summed case-seconds; 7 added identities (8.5 s), 5 removed (7.2 s). Median matched-case time ratio 0.95 across 537 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_composite_reference_native` (5 cases, 6.4 s); `test_configuration_native` (1 cases, 1.2 s); `test_native_configuration` (1 cases, 0.8 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0130/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0131/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
