@@ -595,7 +595,11 @@ frontend test, which still inspected a calculated position directly on
 an authored expression. Updated the assertion to use entity_geometry;
 added direct reference and associative pattern tests. The centered
 OvalTube factory explicitly calls Move with zero offsets, so its example
-also retains that operation.
+also retains that operation. Draft 50536961803 stopped on two formatting
+corrections in the new tests; Draft 50537052071 reached 2,704 passing unit
+tests before the text test asserted the old flattened serialization. The
+text test now checks the Move and calculated Text2DIR separately. The
+SolidCraft Split source check also uses calculated sketch geometry.
 
 Before this change, the frontend method Sketch._move() called Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR did not contain the individual moves.
 
