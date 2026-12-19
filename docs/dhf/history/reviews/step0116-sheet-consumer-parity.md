@@ -121,3 +121,20 @@ acceptance to independent consumer work. Required final/permanent gates
 and archive publication cannot be bypassed. Next: S117 audit before
 semantic sheet edge selection #595; no unaccepted dependent
 implementation was stacked.
+
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S115](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0115/manifest.json) | [S116](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0116/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 266.7 | 268.9 |
+| CAD phase (s) | 155.7 | 140.6 |
+| CAD cases | 508 | 512 |
+| CAD workers | 3 | 3 |
+| CLI launches | 790 | 798 |
+| Tooling (s) | 52.3 | 67.1 |
+| Unit (s) | 8.8 | 8.3 |
+| Source integration (s) | 2.1 | 2.0 |
+
+Qualification was 2.2 s longer; CAD was 15.1 s shorter. The CAD inventory changes by 4 cases and 8 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_composed_cut_pattern_saved_edits` (17.4 s) and `test_native_composed_seat_on_orthogonal_arms` (15.1 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
