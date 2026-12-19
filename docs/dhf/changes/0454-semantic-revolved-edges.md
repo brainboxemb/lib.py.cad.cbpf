@@ -505,6 +505,21 @@ source-result lifetime through planned availability, observed transition
 and BodyExecution commits for both existing independent producers.
 No change to the authored operation contract or CAD command payloads.
 
+### R6 — one planned receiver history traversal
+
+At `5af960de`, authored_source_path and resolve_feature_spans traverse
+the same scalar planned target history separately. The former stops
+when the exact authored ShapeIR is found; the latter collects all
+ancestor indices, without cycle detection. Both need the same ordered
+receiver path, not tool, fixed-participant or selected role paths.
+Reuse one iterator in plan.py, preserving lazy termination at an exact
+authored result, the role boundary and existing diagnostics. Reject a
+cyclic path during complete span validation rather than hang. Use the
+existing plan owner; do not introduce a graph, secondary history or
+new public contract. Test exact identity (including equal independent
+shapes), ordered spans, nonreceiver operands, selected role boundary
+and malformed cyclic history with an independent plan fixture.
+
 ## 7. Supporting records
 
 This change document contains the current decision, scope, impact
