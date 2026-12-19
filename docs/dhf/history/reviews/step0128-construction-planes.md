@@ -107,6 +107,8 @@ expensive native qualification.
 
 Qualification was 38.5 s longer; CAD was 24.6 s longer. The CAD inventory changes by 5 cases and 8 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_native_composed_seat_on_orthogonal_arms` (18.7 s) and `test_hub75_exact_seam_loft_and_saved_edits` (11.3 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
+**CAD workload by exact JUnit identity.** 535 common cases: 345.1 → 428.3 summed case-seconds; 5 added identities (2.2 s), 0 removed (0.0 s). Median matched-case time ratio 1.19 across 532 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_reusable_construction_plane_native` (3 cases, 1.2 s); `test_shared_construction_plane_probe` (2 cases, 1.0 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0127/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0128/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 ## Remaining scope
 
 No MAIN promotion. The real MFT Rail Corner Insert has not been migrated
