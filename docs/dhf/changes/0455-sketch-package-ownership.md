@@ -427,6 +427,22 @@ The file list above identifies the inspected owners and the required reference s
 
 **A01 acceptance extension:** All eleven existing operations remain available with their current Python calls, behavior, examples and verification relationships. The active API inventory contains no `body.*` operation IDs or Body owner category. The class overview and links identify Shape3D, and the documentation and Pages checks pass. No method is moved to Shape merely because its name is common to both geometry domains. Shared operation contracts and their implementation remain in the separately reviewed A02–A10 design.
 
+##### A01 — Remove the redundant solid creation module
+
+The existing `frontend/operations/creation.py` contains only `create_solid()`. That function wraps one OperationIR in ShapeIR and delegates to the private `_commit_application()` function in `frontend/shapes/shape3d.py`. The latter performs all solid result allocation, feature capture, ownership registration and rollback. Extrusion, Loft, Revolve and sheet creation already use this same result path.
+
+Remove the extra module during A01 rather than keep it until A04. Move the existing `create_solid()` function to `shape3d.py`, alongside its existing result commit. Update its callers to import from that module. Keep its signature and the implementation of the atomic commit unchanged. No new module, class, registration path or IR representation is required.
+
+| File | Change |
+| --- | --- |
+| `frontend/operations/creation.py` | Delete the forwarding module. |
+| `frontend/shapes/shape3d.py` | Own the existing one-operation convenience function and the existing shared result commit. |
+| `frontend/operations/extrusion.py`, `frontend/operations/loft.py`, `frontend/sketch.py` | Use the same result construction function from its actual owner. |
+| `tests/unit/frontend/test_material_authoring.py` | Observe the single shared commit in the actual owner for planar and solid operations; retain all rollback and operand assertions. |
+| `tests/static/test_architecture.py` | Require the old module and its imports to be absent. |
+
+A04 remains the separate review of the final typed construction functions. Do not retain or restore a forwarding module solely for a future Builder. A04 must decide the final location of solid result construction together with its actual implementation, preserving one atomic commit. This A01 cleanup only consolidates the existing function and does not implement the Builder.
+
 **Implementation status:** Implemented on the issue branch, not yet verified. The frontend class and module changes are in commit 073f838f. The first candidate failed import ordering and the test-description checks. These have been corrected in subsequent commits; acceptance requires a successful run on the corrected source. This is an internal class and import change within Change 0455, not a new numbered milestone. The old 3D class name and internal module paths are retired; existing model constructors and methods remain available. No IR or backend changes in A01.
 
 **Verification:** test_profiles.py:test_reject_mixed_dimensions and test_load_profile_expression; test_sketch_context.py:test_loader_accepts_sketch; test_component_authoring.py:test_invalid_component_context; test_split_authoring.py:TEST-SPLIT-INTENT. Add direct class hierarchy tests and a solid-side rejection of planar operands. The compiled IR and generated CAD commands do not change in A01.
@@ -531,7 +547,7 @@ flowchart LR
 | --- | --- |
 | frontend/construction/primitives2d.py and primitives3d.py | Move existing typed argument conversion and primitive IR construction here. One function per existing primitive where needed; reuse dimension_value, round_dimension and existing IR validation. Return the prepared IR definition to the frontend constructor. |
 | Public Box, Circle2D, Rectangle2D, other primitive classes | Keep public signatures. Delegate construction; do not assemble nested IR or duplicate dimensions in instance fields. Composite primitive factories such as Tube and TaperedBox use the same sketch and solid operation construction as user code, not a separate path. |
-| frontend/operations/creation.py | Own solid result allocation and commit. Move _commit_application from the solid class module; reuse prepare_capture, atomic_registration and existing owner tracking. Its typed inputs are the prepared operation/results and the exact consumed frontend handles. |
+| Solid result construction (final location to be reviewed in A04) | Own solid result allocation and commit. Review moving create_solid and _commit_application together from the solid class module into the typed construction package; reuse prepare_capture, atomic_registration and existing owner tracking. Its typed inputs are the prepared operation/results and the exact consumed frontend handles. Do not restore the retired creation.py forwarding module. |
 | authoring.py | Keep one scope and owner registry. Do not register an IR root separately from its frontend handle. Do not introduce a global Builder object containing model state. |
 | Shape3D constructor | Receive the prepared solid IR and commit once. Result creation can allocate the handle without calling the public primitive constructor, as _commit_application already does. |
 | Operation methods | Delegate to functions in operations/ (A08). Functions return the final handle from the existing result commit. Use deferred access to the result class inside the construction function where needed to prevent reciprocal module initialization. |
@@ -645,7 +661,7 @@ Public classes define the available methods and delegate construction. The opera
 | Shape2D.extrude(), Sketch.extrude() | operations/extrusion.py: accept the planar source handle and supported arguments, normalize extents and selection once, construct ExtrudeIR and use create_solid. Keep the currently different accepted argument sets. |
 | Sketch.revolve(), Loft() | operations/revolve.py and loft.py: retain exact source and axis/section order; use create_solid. No new public Revolve or Loft variants. |
 | Sketch.sheet_metal(), contour_flange(), Shape3D.fold/flange/hem/path_flange/perforate | operations/sheet_metal.py: shared sheet rule conversion, typed sheet operation construction and existing material receiver checks. |
-| Solid join/cut/intersect, applied holes/plastic features and joint cut | operations/application.py and creation.py: retain Operand, Application and prepared ordered results. Move material commit here; do not replace the exact receiver/tool contract with generic request dictionaries. |
+| Solid join/cut/intersect, applied holes/plastic features and joint cut | operations/application.py and the single result construction owner selected in A04: retain Operand, Application and prepared ordered results. Use the same material commit; do not replace the exact receiver/tool contract with generic request dictionaries. |
 | Shape3D.move/rotate/scale/mirror/copy/at/attach/align/on | operations/transforms.py: delegate conversion and the agreed IR construction from A03. Keep exact source, datum and result restrictions. |
 | Shape3D.linear/rectangular/circular/path_pattern | operations/pattern.py: reuse A07 conversion and source selection. |
 | Shape3D.fillet/chamfer/draft/shell/split, positive/negative result selection | operations/modifiers.py: construct the existing typed operations; retain the Split sibling identity and current-root activation path. |
