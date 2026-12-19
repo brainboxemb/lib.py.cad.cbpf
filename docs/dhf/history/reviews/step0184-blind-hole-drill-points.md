@@ -124,6 +124,8 @@ This retrospective uses the published permanent [S183 manifest](https://github.c
 
 The permanent qualification changed by 55.2 s, of which the CAD phase changed by 47.4 s. The measured CAD inventory changed by 9 cases and the launch count by 0. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
 
+**CAD workload by exact JUnit identity.** 955 common cases: 859.3 → 1038.1 summed case-seconds; 9 added identities (17.4 s), 0 removed (0.0 s). Median matched-case time ratio 1.18 across 939 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_public_drill_points` (9 cases, 17.4 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0183/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0184/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 
 S184 is the initial functional-delivery efficiency reference under
 the maintainer clarification of 2026-12-17. This section separates

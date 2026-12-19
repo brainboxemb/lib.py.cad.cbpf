@@ -242,6 +242,8 @@ This retrospective uses the published permanent [S182 manifest](https://github.c
 
 The permanent qualification changed by 3.0 s, of which the CAD phase changed by 1.1 s. The measured CAD inventory changed by 18 cases and the launch count by 4. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
 
+**CAD workload by exact JUnit identity.** 937 common cases: 875.1 → 847.6 summed case-seconds; 18 added identities (11.7 s), 0 removed (0.0 s). Median matched-case time ratio 0.98 across 919 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_independent_extrusion_extents` (16 cases, 10.3 s); `test_public_independent_extrusion_extents` (2 cases, 1.4 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0182/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0183/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 
 The first candidate run 49792598791 passed static and 2,587 unit
 cases but exposed a missing ToObject entry in the generated

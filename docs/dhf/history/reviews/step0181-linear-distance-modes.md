@@ -57,6 +57,8 @@ This retrospective uses the published permanent [S180 manifest](https://github.c
 
 The permanent qualification changed by -14.6 s, of which the CAD phase changed by -12.7 s. The measured CAD inventory changed by 17 cases and the launch count by 0. These are separate hosted executions, not a controlled benchmark; overlapping check durations are not additive. The permanent result does not establish active work time or causation. See the [review index](README.md) for the comparison convention.
 
+**CAD workload by exact JUnit identity.** 910 common cases: 1171.6 → 1131.9 summed case-seconds; 17 added identities (14.2 s), 0 removed (0.0 s). Median matched-case time ratio 0.99 across 902 cases lasting at least 0.1 s in both reports. Largest added-identity module costs: `test_adapter_linear_extent` (9 cases, 9.0 s); `test_adapter_pattern` (8 cases, 5.2 s). These are [predecessor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0180/tests/backend.xml) and [current](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0181/tests/backend.xml) case observations, not parallel wall time or proof that renamed cases added new coverage.
+
 Early runs failed formatting; one strict layer inventory assertion
 identified the new shared neutral import. Corrections retained the
 assertions and gates. Focused feedback preceded full acceptance.
