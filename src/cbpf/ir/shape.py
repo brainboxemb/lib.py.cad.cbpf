@@ -1706,16 +1706,12 @@ class Reference:
         if self.name == "center":
             return center
         geometry = self.owner.geometry
-        if isinstance(geometry, PrimitivePlacementIR):
-            geometry = geometry.child.owner.geometry
-        placement = self.owner.literal_primitive_placement()
-        if placement is not None:
-            geometry = placement[0].geometry
-        half = (
-            geometry.local_cardinal_half_extents()
-            if isinstance(geometry, PrimitiveGeometryIR)
-            else None
+        primitive = (
+            geometry.child.owner.literal_primitive_geometry()
+            if isinstance(geometry, PrimitivePlacementIR)
+            else self.owner.literal_primitive_geometry()
         )
+        half = primitive.local_cardinal_half_extents() if primitive is not None else None
         if half is None:
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
