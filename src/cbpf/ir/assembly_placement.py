@@ -114,15 +114,17 @@ def _local_datum(datum: OccurrenceDatum) -> tuple[ScalarXYZ, Frame]:
     )
     reference = Reference(datum.shape, name)
     geometry = datum.shape.geometry
-    if reference.is_extrusion_datum or isinstance(geometry, DatumPreservingOperationIR):
-        # Rigid history retains its existing qualified authored datum policy.
+    if reference.is_extrusion_datum:
         return reference.extrusion_datum()
     support = reference.primitive_datum()
-    if support is None:
-        raise _invalid(
-            "Datum requires supported authored primitive or extrusion geometry."
-        )
-    return support
+    if support is not None:
+        return support
+    if isinstance(geometry, DatumPreservingOperationIR):
+        # Preserve the existing resolution boundary for non-primitive history.
+        return reference.extrusion_datum()
+    raise _invalid(
+        "Datum requires supported authored primitive or extrusion geometry."
+    )
 
 
 def _basis(frame: Frame) -> Matrix3:

@@ -229,3 +229,19 @@ def test_sketch_translation_is_an_ordered_command_list() -> None:
         },
         {"command": "sketch.finish", "params": {}},
     ]
+
+
+def test_literal_primitive_move_lowers_to_initial_placement() -> None:
+    """Given: Two ordered literal moves of one original centered Box.
+    When: Translate the retained Move history.
+    Then: Emit one Box at the resolved position, not redundant native moves.
+    """
+    seed = Shape3DIR(BoxIR(10, 12, 8), position=(1, 2, 3))
+    first = Shape3DIR(Move3DIR(seed, (4, 0, 0)))
+    moved = Shape3DIR(Move3DIR(first, (0, -2, 5)))
+    commands = ShapeTranslator().translate_shape(moved)
+    assert [step.command for step in commands] == [
+        BoxCommand(10, 12, 8, (0, -6, 4), "Box")
+    ]
+    assert moved.operations[-1] is moved.geometry
+    assert moved.operations[0] is seed.geometry

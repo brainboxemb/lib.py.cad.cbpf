@@ -253,3 +253,35 @@ def test_scale_pivot_unsupported_producer(kind):
     with pytest.raises(ForgeError, match="stable symmetric primitive") as error:
         ScaleIR(shape, 2, ScalePivot.center())
     assert error.value.code == "INVALID_SCALE"
+
+
+def test_literal_primitive_move_retains_seed_and_datums():
+    """Given: A bottom-anchored primitive with two literal Move operations.
+    When: Inspect the exact history and resolve its local cardinal references.
+    Then: Keep both offsets and the original seed, without changing its anchor.
+    """
+    primitive = BoxIR(10, 12, 8)
+    seed = Shape3DIR(primitive, position=(1, 2, 3), anchor=Anchor.BOTTOM)
+    first = Move3DIR(seed, (4, 0, 0))
+    moved_x = Shape3DIR(first)
+    second = Move3DIR(moved_x, (0, -2, 5))
+    moved = Shape3DIR(second)
+    assert moved.operations.ordered() == (primitive, first, second)
+    assert moved.operations[0] is primitive
+    assert moved.operations[1] is first
+    assert moved.operations[2] is second
+    placement = moved.literal_primitive_placement()
+    assert placement is not None
+    original, displacement = placement
+    assert original is seed
+    assert displacement == (4, -2, 5)
+    assert moved.origin_coordinates() == (5, 0, 8)
+    assert moved.center_position() == (5, 0, 12)
+    assert moved.primitive_geometry() is primitive
+    assert Reference(moved, "bottom").frame().point == (5, 0, 8)
+    assert Reference(moved, "top").frame().point == (5, 0, 16)
+    assert Reference(moved, "top").primitive_datum() == (
+        (5, 0, 16),
+        moved.orientation_frame().cardinal((0, 0, 1)),
+    )
+    assert seed.origin_coordinates() == (1, 2, 3)

@@ -813,7 +813,25 @@ class ShapeTranslator:
         geometry = shape.geometry
         if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
             raise _copy_error("Composite attachment needs its exact live support.")
-        if isinstance(geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)):
+        initial_move = (
+            isinstance(geometry, Move3DIR)
+            and shape.literal_primitive_placement() is not None
+            and all(
+                id(node) not in copies.dependencies
+                and id(node) not in copies.pattern_sources
+                and id(node) not in copies.switches
+                and node.feature_name is None
+                and node.operation_name is None
+                and node.material is None
+                and node.appearance is None
+                and node.name == shape.name
+                for node in shape.operations.snapshots()
+                if node is not shape
+            )
+        )
+        if initial_move or isinstance(
+            geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)
+        ):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
             name = shape.name
@@ -1417,7 +1435,11 @@ def _position(
         )
     x, y, z = parent
     try:
-        px, py, pz = shape.center_position()
+        px, py, pz = (
+            shape.position
+            if isinstance(shape.geometry, Move3DIR)
+            else shape.center_position()
+        )
     except ForgeError as error:
         if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
             raise
