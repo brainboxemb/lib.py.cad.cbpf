@@ -366,6 +366,7 @@ Component and occurrence ownership remains distinct.
 | OperandCollection | Ordered, immutable tuple of references to original typed objects. Material receiver, tools, support, profile sections, guides, axes, selection and earlier operation roles are distinct. Not a second dependency graph. |
 | OperationCollection | Read-only view over an exact ShapeIR. One cycle-safe _walk owns traversal. ordered() returns actual operation objects oldest first; snapshots() returns exact ShapeIR objects newest first. |
 | Receiver history view | `receiver_history` delegates to snapshots(include_creation=False) for existing material-application queries; it contains no separate history traversal or selector. |
+| Primitive placement | ShapeIR and the SolidCraft translator use PrimitivePlacementIR for common geometry, copy dependency collection and numeric placement. Attachment retains its exact observed-support route. |
 | Adapter source history | Shell-relative face resolution, moved cylinder tool selection and stable Scale/Split source validation consume the same original snapshots. The SolidCraft adapter retains its separate eligibility and observed topology rules; Scale and Split share unannotated source validation. |
 | Operation names | The producer supplies the exact eligible receiver, or none. ShapeIR validates spelling and receiver-history uniqueness; feature-name policy stays separate. Only the existing edge modifier family supplies a receiver for operation names. |
 | Restricted result metadata | ShapeIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver's name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata. |
@@ -402,8 +403,10 @@ OperationIR <|-- SheetBaseIR
 OperationIR <|-- SheetContourFlangeIR
 OperationIR <|-- JointCutIR
 OperationIR <|-- SplitIR
-OperationIR <|-- AttachmentIR
-OperationIR <|-- AlignmentIR
+OperationIR <|-- AuthoredOriginIR
+AuthoredOriginIR <|-- PrimitivePlacementIR
+PrimitivePlacementIR <|-- AttachmentIR
+PrimitivePlacementIR <|-- AlignmentIR
 ExtrudeIR --> "1" SketchIR : sketch or profile
 RevolveIR --> "1" SketchIR : section
 LoftIR --> "2" SketchIR : ordered sections

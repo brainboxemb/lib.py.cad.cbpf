@@ -49,6 +49,10 @@ class BodyResponse:
     changed: tuple[str, ...]
     removed: tuple[str, ...]
 
+    def changes_only(self, *bodies: str | None) -> bool:
+        """Check exact ordered changes without creating or removing bodies."""
+        return self.changed == bodies and not self.created and not self.removed
+
 
 @dataclass(frozen=True)
 class ValidatedTransition:
@@ -206,9 +210,7 @@ def validate_transition(
             or target is None
             or tool is not None
             or identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Physical sheet cut must change only its exact receiver.")
         feature_identity(response, "Missing native sheet cut feature identity.")
@@ -216,9 +218,7 @@ def validate_transition(
         assert observed is not None
         if (
             identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Alignment must preserve both live bodies.")
         feature = feature_identity(
@@ -238,9 +238,7 @@ def validate_transition(
             or tool is not None
             or command.body != target
             or identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Draft must change only its exact receiver.")
         feature = feature_identity(response, "Missing Draft feature identity.")
@@ -269,9 +267,7 @@ def validate_transition(
             target is None
             or tool is not None
             or identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Sheet continuation must change only its exact receiver.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
@@ -283,9 +279,7 @@ def validate_transition(
             or target not in live
             or tool is not None
             or identities != (target,)
-            or observed.changed
-            or observed.created
-            or observed.removed
+            or not observed.changes_only()
             or set(observed.bodies) != live | completed
         ):
             raise _invalid("Perforation must preserve the exact body inventory.")
@@ -299,9 +293,7 @@ def validate_transition(
             or target not in live
             or tool is not None
             or identities != (target,)
-            or observed.changed != changed
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(*changed)
             or set(observed.bodies) != live | completed
         ):
             raise _invalid(
@@ -688,14 +680,12 @@ def _managed_transform_transition(
     if (
         target not in live
         or live & completed
-        or observed.created
-        or observed.removed
-        or (
-            observed.changed != (target,)
-            and not (
+        or not (
+            observed.changes_only(target)
+            or (
                 isinstance(command, ScaleCommand)
                 and command.identity
-                and not observed.changed
+                and observed.changes_only()
             )
         )
         or set(observed.bodies) != live | completed

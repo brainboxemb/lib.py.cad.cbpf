@@ -312,6 +312,28 @@ def test_normalized_body_response_owns_immutable_native_lists():
     assert observed == BodyResponse(("Target", "Other"), (), ("Target",), ("Tool",))
 
 
+@pytest.mark.parametrize(
+    ("changed", "created", "removed", "expected", "matches"),
+    [
+        (("Target",), (), (), ("Target",), True),
+        ((), (), (), (), True),
+        ((), (), (), ("Target",), False),
+        (("Target",), ("New",), (), ("Target",), False),
+        (("Target",), (), ("Other",), ("Target",), False),
+        (("Other",), (), (), ("Target",), False),
+        (("Other", "Target"), (), (), ("Target", "Other"), False),
+        ((), (), (), (None,), False),
+    ],
+)
+def test_exact_changed_body_effect(changed, created, removed, expected, matches):
+    """Given: Independently observed body identity lists.
+    When: Compare the exact changed-only effect with the expected identities.
+    Then: Creation, removal, missing or different changes are not accepted.
+    """
+    observed = BodyResponse(("Target", "Other"), created, changed, removed)
+    assert observed.changes_only(*expected) is matches
+
+
 @pytest.mark.verifies(
     "VER-BMIRROR-DEPENDENT-RESULT", id="TEST-BMIRROR-DEPENDENT-RESULT"
 )

@@ -85,7 +85,6 @@ from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.scalar import add_scalar, scalar_value
 from cbpf.ir.shape import (
-    AlignmentIR,
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
@@ -101,6 +100,7 @@ from cbpf.ir.shape import (
     HoleIR,
     JointCutIR,
     PlasticIR,
+    PrimitivePlacementIR,
     Reference,
     ScalarXYZ,
     ScaleIR,
@@ -820,7 +820,7 @@ class ShapeTranslator:
         geometry = shape.geometry
         if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
             raise _copy_error("Composite attachment needs its exact live support.")
-        if isinstance(geometry, (PrimitiveGeometryIR, AttachmentIR, AlignmentIR)):
+        if isinstance(geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
             name = shape.name
@@ -1074,7 +1074,7 @@ class _CopyPlan:
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         # Relative placement has its own support scheduling; do not treat its
         # child/support pair as independent material roots of this copy plan.
-        if not isinstance(geometry, (AttachmentIR, AlignmentIR)):
+        if not isinstance(geometry, PrimitivePlacementIR):
             for dependency in material_dependencies(shape):
                 self.collect(dependency)
 
@@ -1438,7 +1438,7 @@ def _primitive_position(
     shape: ShapeIR, parent: tuple[float, float, float]
 ) -> ScalarXYZ:
     x, y, z = parent
-    if isinstance(shape.geometry, (AttachmentIR, AlignmentIR)):
+    if isinstance(shape.geometry, PrimitivePlacementIR):
         return _position(shape, parent)
     px, py, pz = shape.primitive_center_coordinates()
     return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
