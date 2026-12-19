@@ -127,9 +127,7 @@ def bind_relationships(
         len(projected) != len(sketch.projections)
         or not all(isinstance(curve, str) and curve for curve in projected)
         or len(set(projected)) != len(projected)
-        or set(projected).intersection(
-            curve for boundary in boundaries for curve in boundary
-        )
+        or seen.intersection(projected)
     ):
         raise _invalid("Invalid observed projected curve inventory.")
     commands: list[SketchAlignmentCommand | SketchPairConstraintCommand] = []
