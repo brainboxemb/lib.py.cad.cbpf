@@ -72,7 +72,7 @@ The baseline timing table, job diagram, runner allocations, outcomes and causal 
 
 These records explain the current behavior. No single one of them established a separate measured budget for failing Draft feedback or prevented the supplemental jobs from becoming the longest part of that workflow.
 
-## 3. Source analysis
+## 3. CI architecture
 
 ### 3.1 Current workflow and runner allocation
 
@@ -122,125 +122,248 @@ All six executed jobs had distinct runner instances with the ubuntu-latest label
 
 The delay has two causes: module jobs wait for selection and their own runner allocation, and they perform installation and tests even after primary verification fails. The skipped publication jobs perform no work in this PR run.
 
-| Source | Current behavior | Defect or consequence |
-| --- | --- | --- |
-| [.github/workflows/ci.yml](../../../.github/workflows/ci.yml), module-tests | Depends only on module-select, not qualify-read-only. The matrix has fail-fast: false. | A failed primary check does not stop or prevent module tests. Matrix failure strategy only governs the matrix itself. |
-| [classify.py](../../../modules/ci/src/forge_dev_ci/classify.py), needs_build() and changed_paths() | On Draft synchronize, primary classification may compare the previous head with the new head. The comparison validates the checkout parents. | A Markdown-only follow-up can skip software verification while module selection still examines the whole PR. This explains why the same tooling jobs may repeat after a documentation edit. |
-| [module_selection.py](../../../modules/ci/src/forge_dev_ci/module_selection.py), select_modules() | Select direct owners by path and watch patterns, then every reverse dependency. API records are watched by Documentation. | It does not distinguish an API data change from a change to the Python Documentation implementation. Both select the same dependent owners. |
-| module_selection.py, execution_matrix() | Emits one row per selected module, including its transitive installation closure. | Dependencies are installed repeatedly in separate runners; selection does not inspect the purpose of the tests. |
-| [workflow.py](../../../modules/ci/src/forge_dev_ci/workflow.py), run_module_tests() | Creates a virtual environment, installs local distributions with pip, checks dependencies, then runs the full owner test suite. | There is no source feedback mode. The Pages job builds five local distributions on each iteration. |
-| [source_setup.py](../../../modules/common/src/forge_dev_tools/source_setup.py), external_requirements() and source_path() | Resolves declared external requirements and validates the explicit local dependency closure. | Already provides the dependency and import-path functions needed for source feedback. Do not write another resolver. |
-| [selection.py](../../../modules/build/src/forge_dev_tools/selection.py), select() | Ordinary automatic Draft selects static, unit and docs with fail-fast. A valid branch-owned build.yml can request other layers or complete verification. | The PR Draft flag alone cannot distinguish a focused source run from a complete Draft verification. Reuse this selection logic. |
-| [runner.py](../../../modules/build/src/forge_dev_tools/runner.py), run_step() | Disables aggregate tooling on ordinary automatic source Drafts; retains it for complete verification. | Source feedback relies on the separate module selection for additional tooling coverage. Removing the matrix without replacement would lose that feedback. |
-| [qualification_plan.py](../../../modules/build/src/forge_dev_tools/qualification_plan.py), build_checks() and _api_checks() | Runs the active API contract test during static checking. Complete verification also runs the aggregate tooling suites of the verification owners, excluding the separately selected API contract file. | API validity is already checked by the primary route. A complete owner suite may still have distinct assertions; it must not be discarded by assuming that one API test covers it. |
-| ci.yml, module-select | Runs on opened, synchronize and reopened, or explicit module dispatch. It does not run on ready_for_review. | Changing Draft module tests to source mode requires an explicit Ready installed route. Existing Ready transition does not provide it. |
-| [pages.yml](../../../.github/workflows/pages.yml) | Independently triggered by changes to Pages, Documentation, Verification, Common, Archive and website sources. | Website rendering is a separate concern. API-only metadata changes do not directly match these path filters, but the mixed A01 PR changes Pages and Verification sources. |
+### 3.2 Design decisions
 
-The primary check and independent module checks currently have different purposes and different selection rules. Fix the execution decisions, not the test assertions.
+The software checks and the independent module tests do not need each other's results. Start them in parallel on separate GitHub runners. Do not make a module test wait for the primary software checks. A failed software check is visible immediately; other relevant checks may finish independently.
 
-### 3.2 Use cases
-
-The table defines the proposed behavior. "Primary" means the existing verification runner. "Owner tests" means the existing independent module suites. Full verification and installed-distribution checks remain distinct from ordinary source feedback.
-
-| ID | Input | Expected execution |
-| --- | --- | --- |
-| UC01 | New ordinary Draft containing product source/tests only | Run primary source checks. No independent module suite unless a changed path matches an explicit owner watch. No CAD or website rendering unless explicitly requested or independently triggered. |
-| UC02 | Ordinary Draft fails a primary source check | Report failure and retain diagnostic evidence. Do not start supplemental owner tests. A new source revision is required for another attempt. |
-| UC03 | Ordinary Draft changes API metadata only | Run primary source and API contract checks. Select affected owner tests from the existing dependency rules; execute them from source after the primary succeeds. Do not rebuild local distributions. Narrow the selection only after proving which tests consume the changed records. |
-| UC04 | Ordinary Draft changes Pages Python code | Run primary source checks and selected Pages owner tests from source. The separate Pages workflow validates its templates and publication behavior. No CAD by default. |
-| UC05 | Ordinary Draft changes a shared tooling dependency or unknown infrastructure | Retain conservative full affected-owner selection; run the selected owner tests from source if primary succeeds. Do not infer safety from the absence of a known watch. |
-| UC06 | Markdown-only commit on an existing software Draft | Verify the new revision. If the primary classifier finds no software changes, do not repeat owner suites merely because the previous software changes remain in the full PR diff. Do not treat this skipped feedback as full verification of the new head. |
-| UC07 | Draft has an explicit focused backend request | Respect the existing branch-owned build.yml selection and failure strategy. Run requested checks; retain independent owner coverage in accordance with the selected scope. Never report the subset as full evidence. |
-| UC08 | Draft explicitly requests complete active verification | Run the existing full primary and installed owner checks. Keep canonical full Draft evidence eligible for exact reuse only under existing rules; the Draft remains unmergeable. |
-| UC09 | PR becomes Ready or a Ready PR receives a commit | Assess the complete PR diff. Run complete primary verification (or existing validated exact reuse) and installed affected-owner checks. No Draft-only skips. |
-| UC10 | Manual dispatch selects one module or all modules | Execute exactly the requested independent installed module checks, without requiring the primary job. Preserve the current manual route and test results. |
-| UC11 | Accepted DEV or MAIN source | Preserve existing permanent verification, evidence publication and archive behavior; no Draft scheduling or source-only evidence substitution. |
-| UC12 | Stale checkout, missing dependency, invalid selection or failed test | Fail closed. Never mark omitted or failed checks as passed. Preserve exact diagnostic output and current acceptance rules. |
-| UC13 | A newer commit supersedes an earlier PR run | Retain existing PR concurrency cancellation and exact head/base checks. No reuse of failed, cancelled or stale evidence. |
-
-### 3.3 Proposed execution flow
+The module matrix does need the list of affected modules. Keep the existing selection job and start it in parallel with the software checks. Start the selected module jobs as soon as the matrix is available. Starting every module runner before selection would also start machines for unaffected modules. Do not add a second selection job or wait for the software runner to finish.
 
 ```mermaid
-flowchart TD
-    EVENT["PR or manual request"] --> MODE["Resolve existing request and changed paths"]
-    MODE -->|Ordinary Draft, software| SOURCE["Primary focused checks"]
-    MODE -->|Markdown-only Draft update| SKIP["No new software checks"]
-    SOURCE -->|Failure| FAIL["Failed feedback"]
-    SOURCE -->|Success| OWNERS["Affected owners"]
-    OWNERS -->|None| DONE["Focused feedback complete"]
-    OWNERS -->|Selected| SRC["Owner tests from source"]
-    SRC --> DONE
-    MODE -->|Complete Draft or Ready| FULL["Full primary verification"]
-    MODE -->|Complete Draft or Ready| INST["Installed affected-owner tests"]
-    MODE -->|Manual module request| MAN["Requested installed owner tests"]
-    FULL --> RESULT["Complete results"]
-    INST --> RESULT
+flowchart LR
+    E["PR event"] --> P["Runner 1<br/>Software checks"]
+    E --> S["Runner 2<br/>Select affected modules"]
+    S --> B["Own runner<br/>Build tests"]
+    S --> D["Own runner<br/>Documentation tests"]
+    S --> V["Own runner<br/>Verification tests"]
+    S --> G["Own runner<br/>Pages tests"]
+    P --> R["Workflow result"]
+    B --> R
+    D --> R
+    V --> R
+    G --> R
 ```
 
-Permanent verification remains on its existing route. The diagram describes execution requirements, not a new workflow engine. Preserve the required check identity described in C00. Reuse the existing selector and runner. Preserve separate runner instances for the primary checks and each independent module suite. A source-only run never produces full acceptance.
+The four module boxes illustrate the affected owners in the baseline run. Other changes may select fewer or different owners. Each owner gets its own runner. The selection-to-matrix dependency is required to know which jobs to start. No dependency is added between the independent test jobs.
 
-## 4. Implementation changes
+The separate Pages workflow remains separate. It is not a prerequisite for the software runner. Publication and archive jobs retain their existing dependencies and do not run on a Draft PR.
 
-### C00 — Use the agreed CI names
+### 3.3 Code analysis
 
-The maintainer requires the existing Forge terminology for active workflows, jobs and new documentation. Do not introduce the old term again.
+| File and code | What it does today | Change |
+| --- | --- | --- |
+| `.github/workflows/ci.yml`: module-select, module-tests | Starts selection alongside the software job; starts the module matrix after selection. | Keep parallel execution. Add Ready selection and explicit test mode. |
+| `modules/ci/src/forge_dev_ci/classify.py`: changed_paths() | Can inspect only the latest Draft commit; Ready uses the full PR diff. | Reuse this function in the module selector. No change to this file. |
+| `modules/ci/src/forge_dev_ci/module_selection.py`: main(), select_modules(), execution_matrix() | Always selects from the full PR diff; creates the installation closure for each owner. | Skip repeated module suites on a Markdown-only Draft update; retain full owner selection for software changes; add the test mode to the matrix. |
+| `modules/ci/src/forge_dev_ci/workflow.py`: run_module_tests() | Builds and installs every local package before testing. | Use the existing source setup for ordinary Drafts. Keep installed tests for Ready and explicit requests. |
+| `modules/common/src/forge_dev_tools/source_setup.py`: main(), external_requirements(), source_path() | Installs external dependencies and returns explicit source roots without building local packages. | Reuse the existing command unchanged. |
+| `modules/build/src/forge_dev_tools/selection.py`: select() | Resolves the actual requested test layers and scope from build.yml and the event. | Keep this as the only software-test selection implementation. |
+| `modules/build/src/forge_dev_tools/runner.py`: main(), run() | Executes the selected tests and records their results. | Print the resolved run scope and layers at the start; keep the existing report. |
+| `modules/build/src/forge_dev_tools/qualification_plan.py`: _api_checks() | Validates the active API contract. | No change; keep the current API assertions. |
 
-| Name | Work performed |
+### 3.4 Run types
+
+The Actions run title must identify the request. The job output must identify the actual checks, since a Draft or Ready event alone does not determine the selected layers.
+
+| Run type | Software job | Independent module jobs | CAD |
+| --- | --- | --- | --- |
+| Draft — source feedback | Static, unit and docs checks as selected today | Affected owners, from source | No by default |
+| Draft — explicit request | Layers selected by branch-owned build.yml | Affected owners, installed route | If requested |
+| Ready PR | Existing full checks or valid exact reuse | Affected owners, installed route | As required by the existing complete checks |
+| Manual module test | None | Requested owner(s), installed route | No |
+| Manual software test | Existing requested layers | None unless separately requested | If requested |
+| DEV integration | Existing permanent checks and publication | Existing behavior | As required |
+| Pages | No product test job | Existing website checks | No |
+| Extended | Existing additional model tests | None | Yes |
+| Archive / agent / history | Existing publication or archive work | None | No new CAD execution by this Change |
+
+The actual scope of the software job comes from the existing RunSelection and report. Do not infer completion from a workflow title.
+
+## 4. Implementation
+
+There are three implementation steps. All work is on DEV. Keep the existing required workflow/check identity (`Step qualification / qualify-read-only`) until its separate naming change is approved. No MAIN, merge-policy or branch-protection change is included.
+
+### C01 — Names and visible run type
+
+Use the agreed names for the work:
+
+| Name | Meaning |
 | --- | --- |
-| tool_build | Build and static checks of the Python tool. |
-| tool_test | Unit and source tests of the tool. |
-| tool_verify | Verify representative examples, generated commands and tool behavior. |
-| model_verify | Execute and verify CAD models against the applicable backend. |
-| collect_results | Collect the results of the requested checks; not an additional test suite. |
+| tool_build | Build and static checks of the tool |
+| tool_test | Software tests |
+| tool_verify | Verify the tool and generated commands |
+| model_verify | Verify CAD models |
+| collect_results | Collect results |
 
-Use the applicable names for the work actually performed. A source-only Draft must not be called a model verification run. These names describe responsibilities; they do not require a separate runner for every check within a single existing test suite. Independent module jobs remain on their own runners.
+Do not introduce a new job just to rename a check. Use these terms in the new step labels and reports where the work matches the name.
 
-Use these terms in new descriptions, step labels and reports. The historical diagram retains the names recorded in the original run.
+| File | Code to change | Modification |
+| --- | --- | --- |
+| `.github/workflows/ci.yml` | Workflow header | Add a run-name that shows Draft, Ready, manual module/software request or integration. Keep the existing required check identity. |
+| `.github/workflows/ci.yml` | module-tests step label | Replace the generic installation/test label with a label that includes the actual source or installed mode. |
+| `.github/actions/qualify/action.yml` | Run selected checks | Show that this step runs the requested checks; do not call source-only feedback model verification. |
+| `modules/build/src/forge_dev_tools/runner.py` | main(), after select() | Print mode, scope, selected steps and layers, and failure strategy before running checks. |
+| `modules/ci/tests/test_workflow.py` | Workflow tests | Check the run-name, visible mode and unchanged required check name. |
+| `modules/build/tests/test_workflow.py` | Workflow tests | Verify the existing input modes and run labels. |
 
-This Change targets DEV only. Keep the existing required workflow/check identity (`Step qualification / qualify-read-only`) unchanged so that the current merge mechanism can still accept DEV PRs. The existing `require_primary_job()` function checks the exact job name. Renaming that required check is outside this Change. No change to MAIN, merge policy or branch protection is needed for C01–C04.
+Proposed workflow title expression (the workflow's existing name remains unchanged):
 
-### C01 — Correct Draft routing
+```yaml
+run-name: >-
+  ${{ github.event_name == 'pull_request' &&
+      format('{0} PR #{1}',
+        github.event.pull_request.draft && 'Draft' || 'Ready',
+        github.event.pull_request.number) ||
+      github.event_name == 'workflow_dispatch' &&
+      format('Manual {0} ({1})', inputs.module || 'none', inputs.mode) ||
+      format('{0} integration', github.ref_name) }}
+```
 
-Change ci.yml and the existing module-selection entry point so ordinary focused Draft module tests depend on successful primary feedback. Reuse the primary classifier's verified software decision for Markdown-only Draft updates. Retain the full PR owner diff for software Drafts; this avoids missing an affected owner from an earlier commit. Distinguish explicit complete Draft selection using the existing RunSelection logic, not a second parser of build.yml. A manual module request must still work when the primary job is skipped.
+A Draft with an explicit request remains visibly a Draft; the software job prints the actual selected layers, and the module selector prints source or installed mode. This avoids claiming that a model was tested just because the run is named Ready.
 
-Add installed-owner execution on ready_for_review because a preceding source-only Draft no longer supplies installed verification. Preserve complete Draft and Ready coverage and current failure handling. Check the existing merge policy and full workflow result before deciding how installed-owner failures participate in acceptance; do not silently introduce or remove a required gate.
+### C02 — Parallel job architecture
 
-Tests: existing modules/ci/tests/test_module_selection.py, modules/ci/tests/test_workflow.py, and the existing build selection tests. Cover UC01, UC02, UC06–UC13 with explicit event and result cases, including skipped and failed dependencies. Verify both failed and successful ordinary Draft runs; the dependency change must not simply make successful feedback unnecessarily sequential.
+The current module job already has the correct data dependency:
 
-### C02 — Reuse source setup for Draft owner tests
+```yaml
+module-tests:
+  needs: module-select
+  if: needs.module-select.outputs.run == 'true'
+```
 
-Extend run_module_tests() with an explicit source/installed mode. The existing execution_matrix() supplies the same ordered closure. In source mode, create the isolated interpreter, validate local versions using external_requirements(), install only external requirements and set source_path() for that closure. Use the existing pytest/unittest commands and artifacts. Check that imports resolve only to the intended tooling roots; preserve Pages isolation from the build runner.
+Keep these lines. Do not add a dependency on the software job. Keep `runs-on: ubuntu-latest` on every matrix job and keep the existing independent failure reporting.
 
-Keep the installed mode and pip check for complete Draft, Ready and manual module requests. Retain the current default for manual calls. No new dependency manifest or installer.
+The current module selector does not run on the Ready transition. Extend its existing event list:
 
-Tests: test_module_test_preserves_installation_and_failure and test_unittest_failure_is_not_hidden_by_log_capture in modules/ci/tests/test_workflow.py; add source-mode tests for package closure, import isolation, invalid mode and propagated installation/test failures. UC03–UC05, UC08–UC10 and UC12.
+```yaml
+contains(fromJSON('["opened", "synchronize", "reopened",
+                    "ready_for_review"]'), github.event.action)
+```
 
-### C03 — Check owner selection and repeated tests
+The existing manual module condition remains unchanged. This restores installed module checks on Ready after source-only Draft feedback. The existing required software check remains required; no new merge policy is proposed.
 
-Inspect API-record consumers and their tests before changing the owner selection. Compare the active API contract, Documentation, Verification, Build and Pages suites. Separate changes to API input data from changes to module source only if existing assertions demonstrate that a narrower feedback route is sufficient. Keep the full existing owner selection until that evidence is available. Preserve installed and complete verification coverage.
+| File | Code to change | Modification |
+| --- | --- | --- |
+| `.github/workflows/ci.yml` | module-select | Add ready_for_review to the existing event list. |
+| `modules/ci/tests/test_workflow.py` | Workflow tests | Assert that the software job and selector can start independently; assert that the matrix depends only on selection; check Ready and manual routing. |
+| `docs/dhf/architecture/development.md` | Continuous integration (CI) | Document the run types and runner diagram from Section 3. |
 
-Use the actual selection and test identities, not counts alone. Extend the current selector and its tests only; no second test-selection system. UC03–UC05, UC09 and UC12.
+The trade-off is explicit: a relevant independent module test can still finish after a failed software job. Do not serialize independent tests or cancel the whole workflow to make the failing run appear faster. Reduce unnecessary work in C03.
 
-### C04 — Verify the corrected flow and performance
+### C03 — Remove the work that caused the delay
 
-Use run 50487520675 as the existing baseline. Compare the affected use cases with actual before/after runs and existing workflow logs. Record elapsed time, internal execution time, test inventory and remaining delays in this Change. Do not require a separate measurement campaign, new timing service or reporting implementation. Repeat a comparison only where runner variability or incomplete evidence prevents a conclusion.
+#### C03.1 Select modules only when needed
 
-| Case | Expected performance |
+In `modules/ci/src/forge_dev_ci/module_selection.py`, change main() to reuse the existing verified comparisons in classify.py:
+
+```python
+# Proposed structure inside main(); manual selection is unchanged.
+paths = changed_paths(root, event)
+pr = event["pull_request"]
+if pr["draft"] and event.get("action") == "synchronize":
+    latest = changed_paths(root, event, incremental=True)
+    if all(path.endswith(".md") for path in latest):
+        selected = ()
+    else:
+        selected = select_modules(modules, paths)
+else:
+    selected = select_modules(modules, paths)
+```
+
+Retain the complete PR comparison for selecting owners when a software change is present. If the previous Draft revision cannot be fetched, changed_paths() already falls back to the full verified comparison. A stale checkout still fails.
+
+Select the module installation mode separately from the software-test layers:
+
+| Condition | Mode |
 | --- | --- |
-| Failed ordinary Draft | Proposed target: at most 60 s under normal runner conditions. No unnecessary owner suites. |
-| Successful product-only Draft | Proposed target: at most 60 s. |
-| Successful API/tooling Draft | Proposed target: at most 90 s, retaining the selected source tests. |
-| Fresh Ready verification | Existing Change 0296 objective: at most 120 s. Full acceptance remains mandatory even if the target is exceeded. |
+| Ordinary Draft, no build.yml change in full PR diff | source |
+| Draft with build.yml changed in full PR diff | installed |
+| Ready or manual module request | installed |
 
-The new Draft targets are proposed, not accepted limits. Record actual observed results and explain any exceeded target. Automated timing enforcement is not part of this implementation. Routing and coverage regression tests are required.
+The build.yml condition is deliberately conservative: any change to the request file uses installed module tests. It does not interpret the requested layers or replace select(). Log the reason and the selected owners. A Markdown-only follow-up with no software change does not repeat owner suites; Ready rechecks the full PR.
 
-## 5. Integration
+Extend execution_matrix() with a mode argument (default installed for existing callers). Add `mode` to each matrix row and pass `MODULE_MODE: ${{ matrix.mode }}` to workflow.py from ci.yml.
 
-1. Review the use cases and implementation changes. Keep this PR independent of Change 0455. Apply the agreed terminology in new descriptions, step labels and reports; retain the required check identity.
-2. Implement C01 and C02; verify the routing and the source/installed test routes. Perform C03 where assertion-level evidence permits a reduction.
-3. Verify C04 using existing CI evidence. Run independent CI tests and exact-head Ready verification. Record any unmet target and coverage limitation.
-4. Integrate into DEV through the existing owner-authorized merge policy after acceptance. Verify permanent DEV evidence.
-5. Update the Change 0455 branch from the accepted DEV revision. Resolve overlap, retain A01 and rerun its checks.
-6. Resume A01 acceptance. No A02 implementation, modeling milestone change, snapshot modification or MAIN promotion is included.
+Do not remove the four owners from the mixed baseline PR just because the primary job validates the API. The actual change includes Pages and Verification code. The Pages test `test_current_reader_distinguishes_creators_and_receivers` in `modules/pages/tests/test_modeling_api.py` reads the current API contract and bindings. It checks generated documentation, unlike `test_real_contracts_and_bindings` in Documentation. These are distinct checks. A narrower API-only matrix is not justified by this analysis; retain the current conservative selection and report it as a remaining cost if necessary.
+
+#### C03.2 Test the selected owner from source
+
+In `modules/ci/src/forge_dev_ci/workflow.py`, change run_module_tests(). Keep the existing venv creation and test commands. Add an explicit mode, reject unknown modes, and choose one setup route:
+
+```python
+mode = os.environ.get("MODULE_MODE", "installed")
+if mode == "installed":
+    # Existing pip install of local distributions.
+    ...
+elif mode == "source":
+    # Remove the [test] suffix from the owner path.
+    # Run source_setup.py with the same explicit closure.
+    ...
+else:
+    raise ValueError("Unknown module test mode")
+```
+
+The source branch calls the existing setup command using the new venv interpreter:
+
+```sh
+python -I modules/common/src/forge_dev_tools/source_setup.py \
+    --test --github-env "$RUNNER_TEMP/module-source.env" <package paths>
+```
+
+Read the PYTHONPATH value produced by this command and use it in the test subprocess environment, replacing any inherited PYTHONPATH. Validate that the paths are exactly the selected packages' source roots. The current module test extras all use the same pytest pin; the existing --test option can be reused without a new dependency resolver. Run pip check for installed external dependencies. Retain the Pages assertion that the build runner cannot be imported. Run the existing pytest or unittest suite with the same report paths. Failed setup or tests still fail the job.
+
+| File | Code to change | Modification |
+| --- | --- | --- |
+| `modules/ci/src/forge_dev_ci/module_selection.py` | main(), execution_matrix() | Skip Markdown-only Draft updates, select source/installed mode, add mode to matrix output. |
+| `.github/workflows/ci.yml` | module-tests | Pass MODULE_MODE to the existing command. |
+| `modules/ci/src/forge_dev_ci/workflow.py` | run_module_tests() | Add source setup branch; retain installed branch and test execution. |
+| `modules/ci/tests/test_module_selection.py` | Existing selection tests | Verify Markdown-only update, full diff fallback, explicit request, Ready, manual and matrix mode. |
+| `modules/ci/tests/test_workflow.py` | Existing module execution tests | Verify source and installed commands, exact source paths, Pages isolation and failure propagation. |
+
+Reuse `source_setup.py` without changes. No change to module package metadata, CAD tests or the existing API checks is planned.
+
+#### C03.3 Verify the correction
+
+Use the existing 108-second run as the baseline. Compare the actual equivalent failing and successful Draft cases after implementation. Record the selected test counts, setup time, job duration and workflow duration in this Change. Also run a fresh Ready check and retain the existing required evidence.
+
+| Case | Expected result |
+| --- | --- |
+| Failed Draft with mixed API/tooling changes | Failure remains visible; selected independent jobs run in parallel from source, without building local packages. Compare with 108 s. |
+| Markdown-only follow-up | No repeated module suites; no product tests unless the verified comparison falls back to a software change. |
+| Product-only Draft | No unrelated module tests. |
+| Ready | Installed module checks and the existing full software checks. |
+| Manual module request | Existing installed test route. |
+| Invalid/stale selection or test failure | Report failure; do not publish or reuse incomplete results. |
+
+The earlier proposed Draft targets of 60 s for simple/failed feedback and 90 s for mixed tooling feedback are comparison targets, not a reason to serialize or skip required tests. The existing 120-second full PR objective from Change 0296 remains unchanged. Actual improvement must be measured, not inferred from the design. No new timing software.
+
+## 5. Exact file list
+
+These are the files planned for editing. All are existing files. The list excludes unchanged files that are read or tested.
+
+| Step | File |
+| --- | --- |
+| C01–C03 | `.github/workflows/ci.yml` |
+| C01 | `.github/actions/qualify/action.yml` |
+| C01 | `modules/build/src/forge_dev_tools/runner.py` |
+| C01 | `modules/build/tests/test_workflow.py` |
+| C03 | `modules/ci/src/forge_dev_ci/module_selection.py` |
+| C03 | `modules/ci/src/forge_dev_ci/workflow.py` |
+| C03 | `modules/ci/tests/test_module_selection.py` |
+| C01–C03 | `modules/ci/tests/test_workflow.py` |
+| C02 | `docs/dhf/architecture/development.md` |
+| C02 | `docs/dhf/architecture/development-policy.md` |
+| C01–C03 | `docs/dhf/changes/0456-draft-qualification-performance.md` |
+
+No new files or deletions are planned. No CBPF product, IR, backend, MAIN, merge-policy, snapshot or active-step change. If a necessary implementation change falls outside this list, explain the reason in this Change before editing it.
+
+## 6. Step review evidence
+
+Every future Step review must contain a table of all Actions runs associated with that Step, not only the final successful run. The review records the purpose, run ID and link, exact source, result, elapsed time, relevant jobs and their measured durations, and an explanation of failures, repetitions and waiting time. Include Draft, Ready, permanent DEV, merge, archive, Pages, Extended, and any other associated work, even if it failed or was cancelled. Mark unrelated runs separately rather than presenting them as Step work.
+
+The review must retain the facts needed for later comparison, without relying on temporary Actions logs. This requirement belongs in the existing development policy; it does not require a new report generator.
+
+## 7. Integration
+
+Review the three implementation steps. Implement and verify on PR #1135, then integrate into DEV through the existing merge policy. Verify the accepted DEV revision. Bring that revision into Change 0455 / PR #1133 and resume A01. No MAIN promotion.
 
 No CI implementation changes have been made yet.
