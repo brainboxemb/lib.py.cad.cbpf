@@ -328,7 +328,13 @@ fresh-process import evidence in source integration. Splitting
 the invalid Boolean operand check by its actual owner adds one
 collected case, not an additional modeling scenario. Expect
 2,678 unit and 516 source integration cases, 4,714 total.
-Exact-head qualification remains required.
+Exact-head qualification remains required. Run 50368116326 passed
+unit and source integration but failed the reported Ruff formatting
+check; CAD was blocked and the final API evidence was incomplete.
+The current candidate applies the exact formatter correction, the
+measured scheduling weight refresh and the primitive-scale
+persistence checkpoint correction. No new measured speedup is
+claimed before full qualification.
 
 Before Ready:
 

@@ -56,6 +56,7 @@ def test_declaration_does_not_author_geometry():
     Then: Only the explicitly created witness is registered.
     """
     with collect_roots() as roots:
+
         @component
         class Part:
             def build(self):
@@ -101,7 +102,9 @@ def test_invalid_build_restores_root(body):
         with pytest.raises(ForgeError) as caught:
             Part()
         expected = (
-            "INVALID_COMPONENT_CONTEXT" if body == "empty" else "INVALID_COMPONENT_BUILD"
+            "INVALID_COMPONENT_CONTEXT"
+            if body == "empty"
+            else "INVALID_COMPONENT_BUILD"
         )
         assert caught.value.code == expected
         assert tuple(roots.values()) == (foreign,)
@@ -115,6 +118,7 @@ def test_failed_build_restores_root():
     Then: Propagate the original exception and discard the failed local scope.
     """
     with collect_roots() as roots:
+
         @component
         class Part:
             def build(self):

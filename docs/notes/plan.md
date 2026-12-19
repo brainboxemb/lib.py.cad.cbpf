@@ -98,8 +98,13 @@ composite reference ownership and 30 fewer persistence rounds
 passed. The current candidate removes five further legacy unit
 modules, retaining Boolean, profile and plane contracts and
 testing component scope/factory behavior directly instead of
-compiling fifteen files. The test review, R6 and downstream
-catalog verification remain open.
+compiling fifteen files. The [historical performance analysis](research/s185-qualification-performance.md)
+identifies the additional CAD case and command workload, stale module
+weights and hosted runner variation. Current target is approximately
+180 s fresh full qualification. Refresh measured weights and remove
+152 repeated primitive-scale persistence rounds; exact qualification
+is required. The test review, R6 and downstream catalog verification
+remain open.
 The [SolidCraft 0.61.0–0.67.1 source review](research/solidcraft-0671-s185-delta.md)
 identifies future simplification opportunities; S185 retains 0.61.0.
 
