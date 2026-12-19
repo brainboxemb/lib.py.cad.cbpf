@@ -528,3 +528,90 @@ associated after a saved path-length edit. Keep existing Path Pattern
 closed-contour tests and contour-flange open-chain tests unchanged.
 No runtime pin, numbered Step, or product implementation changed by
 this review.
+
+## 11. Reconcile the design with merged S185 (19 December 2026)
+
+S185 is merged as `65c25d96600187ce6a81e39b4b70af350705b545`
+(#1128); permanent acceptance is still running at this checkpoint.
+The runtime remains SolidCraft 0.61.0. This review does not change
+the product or assign a new milestone before permanent S185 acceptance.
+
+### Actual reuse, not another feature framework
+
+- `ShapeIR.geometry` is an OperationIR; its `producer` and
+  `operations` do not enumerate producer families. Sweep, Pipe and
+  Coil should be concrete creation operations, exposing their exact
+  sketch/axis operands through `auxiliary_operands()`. They must not
+  add a new material history, a synthetic receiver or a second
+  operation collection.
+- `frontend.authoring.register(result, *operands, intent=...)`
+  checks application ownership before removing roots. Validate all
+  completed owners and scalar input before that commit. For Sweep,
+  both source sketch roots are consumed by the registration, not
+  physically by a Boolean. Invalid input must leave the authoring
+  scope unchanged. Coil built-in has no profile operand.
+- `SectionFeaturePlanner` has the registered standalone/direct
+  lowering and `_emit_feature` already handles optional post-feature
+  placement. Its current `SectionFeaturePlan` accepts only nonempty
+  closed-section dependencies; the executor enforces exactly one
+  profile per section and records the feature identity. Custom Coil
+  fits the closed-section role; Sweep needs a closed section plus a
+  separate open guide; Pipe needs only the guide. A built-in Coil
+  requires neither. Do not feed these three distinct demands through
+  fake closed sections or a separate copy of the material planner.
+- `SketchExecutor.create` returns the sketch ID, ordered observed
+  boundary tuples, normal sign and selected profile data. The open
+  chain's zero-profile and curve-identity checks are already in this
+  owner. The path pattern loop in SolidExecutor currently caches the
+  one boundary and sketch ID by exact authored identity, local to the
+  owner execution. Extract/reuse that actual ordered path binding for
+  Sweep/Pipe if their evidence agrees. Closed pattern paths and open
+  feature guides retain their individual eligibility.
+- S185 `Command.result_role`, `target_demand` and
+  `preserves_target_result` are command-owned semantics;
+  `PlannedCommand.bind_material` resolves exact scalar/set/fixed
+  keys. Reuse these contracts and the observed transition and
+  BodyExecution ledger. A creation operation has no material target;
+  an applied feature changes only its explicit receiver. Do not
+  infer stable cardinality merely from a single observed body or
+  broaden the fixed-participant extrusion contract.
+- `AxisLineIR` is an existing normalized infinite owner-local line
+  with symbolic origin; RevolveIR owns its separate coplanarity check.
+  Reuse the line only where the Coil schema actually consumes it.
+  The measured initial Coil cases use the default Z axis; arbitrary
+  axis binding and direction controls are not yet proven.
+
+### Initial verification sequence
+
+| Layer | Concrete witness |
+| --- | --- |
+| Authoring and neutral intent | Exact completed source ownership, invalid-input atomicity; positive dimensional values; exactly two Coil quantities; built-in versus custom section distinction |
+| Planning and command mapping | One closed profile and one open guide for Sweep, guide only for Pipe, no fictional section for built-in Coil; bound path IDs in authored line/arc order; explicit receiver only |
+| SolidCraft geometry | Straight and tangent curved guide, solid/hollow Pipe, scaled Sweep, both Coil section modes and each measured quantity pair |
+| Persistence | Independent profile/path/wall/pitch/turn edits within measured scope; reopened feature and original reference identities; restoration and unchanged witness |
+| Composition | Existing join/cut lowering, no producer whitelist in common ShapeIR, no additional history or result ledger; do not claim new direct application modes without physical evidence |
+
+Keep the candidate signatures from section 8 for maintainer review;
+do not infer approval of twist, rails, arbitrary topology paths,
+axis variants or public sketch relation authoring from the measured
+research.
+
+### Remaining direct evidence
+
+Research #1122 was based on S182. It is not mergeable into current
+DEV and must not be used as a product integration path. Its 15
+successful cases remain historical evidence. The additional test
+source at `d4451ed9` adds a built-in circular pitch/turn pair and
+three line/tangent-arc guide cases with the same independent oracles
+as the original cases. A straight lead of 20 mm and a radius-30
+quarter arc have length 20 + 15*pi mm. The three curved features
+must retain both ordered curve IDs; the expected volume is the
+independent circular/annular area times that path length.
+The actual fixed guide is not a radius-edit proof.
+
+A separate current-base research PR #1131 runs these 19 cases on
+merged S185 without changing product code, runtime or active step.
+The first focused run 50474882019 refused formatting; its exact
+correction is `1768315e`. Do not claim measured acceptance until
+the corresponding complete selected run passes. No research merge
+or publication is requested.
