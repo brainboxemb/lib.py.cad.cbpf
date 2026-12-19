@@ -1028,7 +1028,13 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
         },
         "frontend/shapes/__init__.py": set(),
-        "frontend/shapes/shape.py": {"__future__", "abc", "typing", "cbpf.ir.shape", "cbpf.ir.primitives2d.profile"},
+        "frontend/shapes/shape.py": {
+            "__future__",
+            "abc",
+            "typing",
+            "cbpf.ir.shape",
+            "cbpf.ir.primitives2d.profile",
+        },
         "frontend/shapes/shape3d.py": {
             "cbpf.frontend.shapes.shape",
             "cbpf.frontend.pattern_inputs",
@@ -2552,12 +2558,17 @@ def test_retired_frontend_shape_modules_are_absent() -> None:
     """Require the new geometry package without forwarding modules."""
     assert not (SOURCE / "frontend/bodies").exists()
     assert not (SOURCE / "frontend/primitives2d/shape.py").exists()
-    retired = ("cbpf.frontend." + "bodies.shape", "cbpf.frontend." + "primitives2d.shape")
+    retired = (
+        "cbpf.frontend." + "bodies.shape",
+        "cbpf.frontend." + "primitives2d.shape",
+    )
     for root in (SOURCE, SOURCE.parents[1] / "tests"):
         for path in root.rglob("*.py"):
             if path == Path(__file__).resolve():
                 continue
-            assert not any(name in path.read_text(encoding="utf-8") for name in retired), path
+            assert not any(
+                name in path.read_text(encoding="utf-8") for name in retired
+            ), path
 
 
 def _allowed_boundary(module: str, imported: str) -> bool:

@@ -6,10 +6,10 @@ from copy import copy
 from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
-from cbpf.frontend.shapes.shape import Shape
-from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.operations.extrusion import create_extrusion, extrusion_distance
 from cbpf.frontend.parameters import Scalar, dimension_value
+from cbpf.frontend.shapes.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.sketch import _ACTIVE, _scope_error
 from cbpf.ir.sketch import (
     Boolean2DIR,

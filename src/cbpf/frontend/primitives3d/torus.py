@@ -1,7 +1,7 @@
 """Public ring torus primitive."""
 
-from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.parameters import Scalar, dimension_value
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir import ShapeIR, TorusIR
 from cbpf.shared.geometry import Anchor
 

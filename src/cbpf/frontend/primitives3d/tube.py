@@ -1,9 +1,9 @@
 """Production-compatible hollow sections composed from existing solid features."""
 
-from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.parameters import Scalar, dimension_value, half
 from cbpf.frontend.primitives3d.box import Box
 from cbpf.frontend.primitives3d.cylinder import Cylinder
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir.dimensions import positive_scalar_dimension
 from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError

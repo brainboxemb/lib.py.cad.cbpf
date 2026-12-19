@@ -25,7 +25,6 @@ from cbpf.frontend.authoring import (
     require_final_exploded,
     require_root_occurrence_pattern,
 )
-from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.components.parameters import (
     Declaration,
     instance_arguments,
@@ -39,6 +38,7 @@ from cbpf.frontend.features.feature import Feature, feature_reference
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.compensation import Compensation
 from cbpf.frontend.parameters.edits import parameter_edit
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.sketch import active_sketch
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.assembly_placement import resolve_relative

@@ -1526,7 +1526,10 @@ def _commit_exclusive(
 ) -> Shape3D:
     """Check prospective exclusive material ownership before committing."""
     validate_owner(
-        (*tuple(root.to_ir() for root in remaining if isinstance(root, Shape3D)), intent)
+        (
+            *tuple(root.to_ir() for root in remaining if isinstance(root, Shape3D)),
+            intent,
+        )
     )
     return _commit_application((intent,), *operands)
 
