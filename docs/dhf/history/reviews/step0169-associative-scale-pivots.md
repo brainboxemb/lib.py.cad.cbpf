@@ -2,7 +2,7 @@
 
 Date: 2026-12-15 UTC. Change 0438, PR #1071, issue #1048.
 
-## Accepted scope
+## Functional result and compatibility
 
 Maintainer-approved ScalePivot.center() and ScalePivot.vertex(Anchor...)
 extend the existing fixed-point Shape.scale origin. Current bounds
@@ -17,7 +17,7 @@ or consumer migration. Frustum-associated center, arbitrary geometry
 histories, dynamic sets, downstream geometry and post-placement direct
 editing remain outside acceptance.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -39,7 +39,22 @@ cases include file/memory source equivalence, all eight Box corners,
 alternating pivots, curved symmetric primitives and shared definitions.
 Existing literal XYZ intent and behavior remain unchanged.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S168](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0168/manifest.json) | [S169](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0169/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 283.1 | 446.9 |
+| CAD phase (s) | 217.5 | 356.1 |
+| CAD cases | 844 | 864 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1053 | 1054 |
+| Tooling (s) | 31.4 | 44.2 |
+| Unit (s) | 8.9 | 13.4 |
+| Source integration (s) | 2.9 | 4.3 |
+
+Qualification was 163.7 s longer; CAD was 138.6 s longer. The CAD inventory changes by 20 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (22.7 s) and `test_native_composed_seat_on_orthogonal_arms` (19.0 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Corrected candidate import, format and typing failures without relaxing
 gates. Corrected the focused library_tests selection to include only

@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 UTC. Change 0434, PR #1046, issues #947/#1044.
 
-## Accepted scope
+## Functional result and compatibility
 
 `Shape.split(plane)` consumes one exact current material source and
 retains the complete terminal partition, with a standard or transformed
@@ -23,7 +23,7 @@ owner inventory are validated before committing the material ledger.
 No new registry, backend identity in IR, synthetic cutting geometry,
 production SCPF changes, runtime upgrade or consumer migration.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -45,7 +45,22 @@ file/memory authoring cases passed. The geometry oracles independently
 check piece volumes, bounds, closed solids and unrelated witnesses.
 Exact saved feature identity is checked during replay.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S164](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0164/manifest.json) | [S165](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0165/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 395.1 | 271.6 |
+| CAD phase (s) | 308.1 | 207.5 |
+| CAD cases | 796 | 801 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1049 | 1050 |
+| Tooling (s) | 41.6 | 28.4 |
+| Unit (s) | 12.7 | 8.4 |
+| Source integration (s) | 4.2 | 3.1 |
+
+Qualification was 123.5 s shorter; CAD was 100.6 s shorter. The CAD inventory changes by 5 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (15.6 s) and `test_native_composed_seat_on_orthogonal_arms` (12.0 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Early feedback identified import/format issues and an exact adapter
 dependency declaration. A genuine planner failure requested a scalar

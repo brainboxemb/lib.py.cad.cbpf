@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 UTC. Change 0436, PR #1054, issue #1053.
 
-## Accepted scope
+## Functional result and compatibility
 
 Existing Shape signatures now support one stable box-rooted ordered
 Scale/Move/Rotate history, including repeated scale and scale after
@@ -23,7 +23,7 @@ dependency upgrade or signature changes. Other geometry consumers,
 external datums, associative pivots, non-box source histories,
 configuration and dynamic material sets remain unsupported.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -44,7 +44,22 @@ identity and rejection boundaries, independent affine corner bounds,
 determinant volumes, saved parameter edits, linked rotated definitions
 and the public example.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S166](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0166/manifest.json) | [S167](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0167/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 350.8 | 400.9 |
+| CAD phase (s) | 269.4 | 312.0 |
+| CAD cases | 807 | 815 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1051 | 1052 |
+| Tooling (s) | 36.2 | 42.9 |
+| Unit (s) | 11.2 | 12.9 |
+| Source integration (s) | 3.8 | 4.3 |
+
+Qualification was 50.1 s longer; CAD was 42.6 s longer. The CAD inventory changes by 8 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (24.4 s) and `test_native_composed_seat_on_orthogonal_arms` (19.8 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Early checks found import/format issues, a public helper after private
 helpers and two test modules with the same basename. Fixed source

@@ -2,7 +2,7 @@
 
 Date: 2026-12-14 UTC. Change 0437, PR #1063, issue #1062.
 
-## Accepted scope
+## Functional result and compatibility
 
 Extend the existing exact scalar receiver guard to Box, Cylinder,
 Sphere, Cone (including frustum) and ring Torus with exclusive ordered
@@ -17,7 +17,7 @@ Associative pivots, external datums, arbitrary extrusion/Boolean/sheet
 histories, dynamic material sets, other geometry consumers and MitCAD
 lowering remain outside this acceptance.
 
-## Evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -42,7 +42,22 @@ independent analytic bounds, determinant volume, editable dimensions,
 position, angle and factors, exact receiver/owner identity, unchanged
 witnesses and saved reopening.
 
-## Execution review
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+| Measurement | [S167](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0167/manifest.json) | [S168](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0168/manifest.json) |
+| --- | ---: | ---: |
+| Full qualification (s) | 400.9 | 283.1 |
+| CAD phase (s) | 312.0 | 217.5 |
+| CAD cases | 815 | 844 |
+| CAD workers | 4 | 4 |
+| CLI launches | 1052 | 1053 |
+| Tooling (s) | 42.9 | 31.4 |
+| Unit (s) | 12.9 | 8.9 |
+| Source integration (s) | 4.3 | 2.9 |
+
+Qualification was 117.7 s shorter; CAD was 94.5 s shorter. The CAD inventory changes by 29 cases and 1 launches; inspect the added geometry and replay work rather than treating case count as a cost model. The largest recorded CAD case costs were `test_combined_worktop_saved_geometry` (14.7 s) and `test_native_composed_seat_on_orthogonal_arms` (11.1 s). The timings are from separate hosted executions, not a causal benchmark; counts come from the corresponding backend JUnit inventories. No additional active work or interruption duration is inferred.
 
 Early candidate import and format failures were corrected without
 relaxing gates or assertions. Ready passed at the exact candidate
