@@ -348,6 +348,24 @@ and improvement** section with:
   to improve. Do not equate fewer lines or faster CI with productive
   delivery, and do not invent comparable active-work measurements.
 
+Maintainer clarification 2026-12-19: every final Step review shall include a
+complete **Actions run review**. Include every run associated with the Step:
+Draft and Ready PR checks, failed and cancelled attempts, manual tests,
+merge, permanent DEV verification, Pages, Extended, agent publication and
+archive/history work, plus relevant infrastructure PR runs. Do not select
+only the successful final run. Identify unrelated runs separately.
+
+For each run, retain the workflow and run type, run ID and link, tested
+source revision, start/end time, elapsed duration, outcome and relevant
+job names, runner allocations and durations. Explain what work was
+performed, why a run failed, repeated or was skipped, which dependencies
+required waiting, and which work ran in parallel. Identify unnecessary
+execution and record the actual correction or remaining limitation.
+Compare the relevant execution paths with the previous Step. Copy the
+important facts and measured values into the review itself so that expiry
+of Actions logs and artifacts does not remove the engineering evidence.
+Mark unavailable data explicitly; do not reconstruct it as fact.
+
 These measurements belong to the existing checkpoints and retrospective.
 Do not introduce a new milestone, reporting pipeline, additional CI gate
 or repetitive status-only work. Group coherent implementation, tests and
