@@ -4,8 +4,7 @@ Accepted 2026-12-16. Change 0450, #1111.
 
 ## Functional result and compatibility
 
-The four SolidCraft distance
-choices are now exposed through the existing Shape and Sketch linear
+The four SolidCraft distance choices are now exposed through the existing Shape and Sketch linear
 pattern methods. The ordinary signed count-spacing and count-extent
 forms remain compatible. Applied feature omission retains its logical
 slot with count-extent and the new modes. Observed nonuniform Sketch
@@ -18,6 +17,8 @@ There is no new operation hierarchy or separate distance translator.
 The strict dependency inventory records one exact additional import
 from backend pattern alignment to neutral station ordering. Existing
 material and occurrence paths remain unchanged.
+
+## Verification and release evidence
 
 | Check | Evidence |
 | --- | --- |
@@ -38,7 +39,7 @@ gates passed. Independently fetched archive tree
 DEV/Ready tree; the archive parents link S180 and accepted S181.
 All publication jobs passed.
 
-## Efficiency and follow-up
+## Execution efficiency and improvement
 
 ### Historical performance comparison (19 December 2026)
 
