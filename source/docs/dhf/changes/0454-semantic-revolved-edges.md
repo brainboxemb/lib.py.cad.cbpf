@@ -1,8 +1,8 @@
 # Change 0454 — Semantic revolved edges (S185)
 
-**Status:** Draft — functional implementation and current software
-candidate verified; bounded architecture and downstream review complete.
-Ready qualification and permanent acceptance remain open.
+**Status:** Accepted — DEV 65c25d96, permanent 50474387794, immutable
+snapshot 3177c3db; bounded R6 closed. See the [completion review](../history/reviews/step0185-semantic-revolved-edges.md)
+for exact permanent evidence, architecture impact and efficiency.
 
 **Decision:** Extend the existing semantic edge selectors to full-turn
 Revolve results, and correct the shared object model within the same
@@ -13,10 +13,10 @@ Updated 19 December 2026.
 **References:** #968, #972, #947, #948, #1127, [PR #1128](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1128).
 Accepted predecessor: S184, DEV `f902da01`, archive `eda3921b`.
 PR comparison base: `24f83b73` (historical review repair).
-Latest fully verified software and tests: `bd9a9136`, SolidCraft 0.61.0.
-The bounded test correction and current architecture changes passed full
-Draft verification. The separate Star Knob diagnostic passed its existing
-checks. Ready qualification, controlled DEV integration and archive remain open.
+Accepted software and tests: `65c25d96`, SolidCraft 0.61.0.
+Ready 50471787020, permanent 50474387794 and exact source archive passed.
+The separate Star Knob diagnostic passed its existing checks within the
+recorded replay bounds. The 180 s qualification objective remains open.
 
 ## 1. Context and objective
 
@@ -130,7 +130,7 @@ edge survived. Geometry-specific calculations and measured adapter
 capability checks remain legitimate responsibilities.
 
 The detailed class and object relationships are maintained in the
-[software architecture](../architecture/software-architecture.md#30-shape-and-operation-domain-model-s185-candidate).
+[software architecture](../architecture/software-architecture.md#30-shape-and-operation-domain-model-s185).
 The [object model review](../../notes/planning/s185-object-model-review.md)
 explains the original defects and cross-operation relationships.
 Do not create a second mutable history, dependency graph, execution
@@ -575,12 +575,11 @@ checks remain necessary, even though commands declare intended result
 semantics. These are retained boundaries, not claims that all backend
 combinations are supported.
 
-The bounded impact review now reconciles the known owners and retained
-exceptions against the verified product revision. The remaining gates
-are exact Ready qualification, controlled DEV integration, permanent
-evidence and immutable archive. Permanent catalog migration is a
-separate delivery. The performance target remains open and no
-qualification gate is weakened.
+The bounded impact review reconciles the known owners and retained
+exceptions against the verified product revision. Exact Ready,
+controlled DEV integration, permanent evidence and immutable archive
+are complete. Permanent catalog migration remains a separate delivery.
+The performance target remains open and no qualification gate is weakened.
 
 ### Final downstream verification
 
@@ -594,6 +593,10 @@ The [catalog diagnostic PR #587](https://github.com/brainboxemb/2026-011-04.cad.
 Both nominal geometry checks used the existing 0.0001 mm dimensional limit. Both drawings were exported. Standard's six relief axes, bevel, stem, bore and independent volume were checked after all saved edits, including restoration. CAD build and verification took 20.99 s with two workers and four process starts; the total build pipeline took 34.55 s. These are catalog timings, not library qualification timings. Luxury retains its known upper-grip saved-edit limitation and existing independent nominal tolerance. The diagnostic was closed without merging and [issue #586](https://github.com/brainboxemb/2026-011-04.cad.cbpf.catalog/issues/586) was closed with evidence. No permanent catalog pin, model or published output changed. The actual consumer migration is proven for the two lower selectors within these bounds; catalog adoption remains an independent delivery after library acceptance.
 
 Full Draft [50469791008](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50469791008) at `bd9a9136` passed 2,708 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,744), plus API evidence. CAD 284.6 s, total 365.6 s, four workers and 1,061 CLI launches. This verifies the common planned receiver traversal and remaining Boolean primitive placement reuse. No product or test changes follow this exact verified revision in the documentation checkpoint. The 180 s objective remains open.
+
+### Permanent acceptance — 19 December
+
+Ready [50471787020](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50471787020) at a5776b0b passed 4,744 primary cases and API evidence (302.2 s). The DEV squash merge is `65c25d96600187ce6a81e39b4b70af350705b545` with the exact Ready tree. Permanent [50474387794](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50474387794) passed all five gates; [published manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/44a29ad92c5352e79acc6690537faa4ab28d32f5/step0185/manifest.json) identifies the exact DEV source, 360.79 s overall and 280.57 s CAD. Snapshot `3177c3db440c8f46563b26f11a132bf37f90311f` matches tree eb8a422744f71c728d097c41f7087c31c6f3d9b7. Extended 50475106507 passed four selected cases. The completion review records the actual source delta, predecessor comparison, failed runs, interruptions and retained limits. R6 is closed within the bounded accepted scope; no additional physical topology claim or MAIN promotion.
 
 ## 7. Supporting records
 

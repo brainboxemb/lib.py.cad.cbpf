@@ -4,9 +4,9 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Step: **step0185** · Qualification: **passed**
+Step: **step0185** · Qualification: **passed (adopted)**
 
-Source revision: `65c25d96600187ce6a81e39b4b70af350705b545`
+Source revision: `44d1f9093d6591bb5ed4a2baac517a849f0960ec`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 

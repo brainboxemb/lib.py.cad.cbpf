@@ -7,9 +7,9 @@ type: "docs"
 
 Step: **step0185**
 
-Source revision: `65c25d96600187ce6a81e39b4b70af350705b545`
+Source revision: `44d1f9093d6591bb5ed4a2baac517a849f0960ec`
 
-Qualification: **passed**
+Qualification: **passed (adopted)**
 
 {{< forge-anchor "forge-api-cheatsheet-marker" "" >}}
 
