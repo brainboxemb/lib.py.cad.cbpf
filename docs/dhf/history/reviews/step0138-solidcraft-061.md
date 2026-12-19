@@ -2,7 +2,7 @@
 
 Accepted 2026-12-11. Issue #930, [implementation PR #931](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/931), [Change 0401](../../changes/0401-s138-solidcraft-061.md).
 
-## Accepted scope
+## Functional result and compatibility
 
 - SolidCraft 0.61.0 and Docker v0.3.14 replace 0.57.0 and v0.3.13.
   Runtime identity is centralized in ci.yml and checked before CAD execution.
@@ -21,7 +21,7 @@ Accepted 2026-12-11. Issue #930, [implementation PR #931](https://github.com/bra
   parameter reference walker is shared; no backend dependency is introduced
   into the frontend or IR.
 
-## Acceptance evidence
+## Verification and release evidence
 
 | Check | Result |
 | --- | --- |
@@ -38,7 +38,30 @@ added 32. Candidate Pages and Chromium passed; permanent agent projection
 publication passed. DEV Pages and history requests were issued independently;
 their final publication is not asserted here.
 
-## Execution efficiency and lessons
+## Execution efficiency and improvement
+
+### Historical performance comparison (19 December 2026)
+
+This is the runtime upgrade boundary, not a same-runtime test comparison.
+
+| Measurement | [S137](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0137/manifest.json) | [S138](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2af438b462796923bda7d83d504ba0325da3e1f4/step0138/manifest.json) |
+| --- | ---: | ---: |
+| SolidCraft | 0.57.0 | 0.61.0 |
+| Full qualification (s) | 227.0 | 237.5 |
+| CAD phase (s) | 151.2 | 152.5 |
+| CAD cases | 547 | 579 |
+| CAD workers | 4 | 4 |
+| CLI launches | 775 | 838 |
+| Tooling (s) | 34.9 | 40.0 |
+| Unit (s) | 9.3 | 10.3 |
+| Source integration (s) | 4.0 | 4.4 |
+
+The archive manifests and backend JUnit inventories show 32 additional
+CAD cases and 63 additional launches, yet the CAD phase changed by
+only 1.3 s. The runtime, test workload and host all differ, so this
+does not isolate an engine speedup. Later S155–S185 comparisons use
+the same 0.61.0 runtime. The earlier workflow summary below uses a
+slightly different elapsed boundary.
 
 Permanent qualification took 238.5 s, including 152.5 s for SolidCraft,
 40.0 s for tooling, 15.0 s for type checking, 10.3 s for unit tests and
