@@ -279,7 +279,7 @@ above. The current module combines scope, chain, pattern and selection
 responsibilities. This is an open source-organization defect tracked by
 [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842) and
 [Change 0455](../changes/0455-sketch-package-ownership.md); the proposed
-package structure is not yet implemented.
+common Shape hierarchy and geometry/operation ownership are proposed, not implemented.
 
 ## 3. Model intent, identity and history
 
