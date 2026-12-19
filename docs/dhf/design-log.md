@@ -1,18 +1,22 @@
 # Step0185 — Semantic revolved edges (Candidate)
 
 [Change 0454](changes/0454-semantic-revolved-edges.md), #968/#972.
-The approved functional change extends existing selectors to
-surviving full-turn revolved rings. The common Shape/Operation
-model removes competing source and feature history paths and
-preserves exact operand and result identity. Standard Star Knob
-replay verifies lower semantic selection and drill-point edits;
-Luxury upper-grip saved replay retains its independently reproduced
-existing limitation. Full Draft 50366395370 passed at 21cded0a after replacing the
-catalog model witness, consolidating test responsibilities and
-removing the mixed adapter imports. Complete the test efficiency review, then
-the remaining impact and removal review, downstream
-consumer verification and R6 acceptance before permanent DEV
-integration. No new public selector or runtime change.
+Extend existing selectors to surviving full-turn revolved rings. The
+common authored operation, receiver history, material result and command
+contracts remove competing selectors and preserve exact identities.
+Independent stepped-annulus, cut/repeat and saved-edit tests replace the
+catalog-specific library witness. Luxury upper-grip saved replay retains
+its independently reproduced limitation.
+
+Full Draft 50468838552 passed at `5af960de`: 4,741 primary tests,
+including 971 SolidCraft cases, plus API evidence. The bounded test
+correction is complete; 366.4 s qualification is still above the 180 s
+objective. The successor shares the planned receiver path and remaining
+Boolean placement admission. The current catalog source review found no
+retired references in 261 inspected Python files; actual model execution
+and Star Knob migration remain open. No new public selector or runtime
+change. Final Ready, controlled DEV integration, permanent evidence
+and immutable snapshot remain outstanding.
 
 # Step0184 — Blind-hole drill points (Candidate)
 

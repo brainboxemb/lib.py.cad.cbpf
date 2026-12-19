@@ -759,3 +759,44 @@ applied primitive plans are the regression witnesses.
 Full Draft [50468838552](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50468838552) at `5af960de` passed 2,705 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases (4,741), plus API evidence. CAD 281.3 s, total 366.4 s, four workers and 1,061 CLI launches. This verifies common primitive serialization and binding, command-owned result role and material demand, and shared logical source-result lifetime. The exact dependency correction is accepted by the existing static gate. The successor shares planned scalar receiver traversal and the remaining two Boolean primitive-placement classifications; exact-head qualification is required.
 
 Exact catalog DEV `df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1`: 152/152 model CBPF Python files inspected; zero retired identifiers, removed backend import paths or direct neutral IR import statements matching the review patterns, no fetch failures. Source compatibility is not physical downstream qualification. Catalog verification/build tooling and actual model migration remain separate.
+
+### Remaining ownership decisions and consumer source review
+
+The 76 model verification Python files and 33 catalog build source
+files at catalog DEV `df53812f8bca0f4ae52f8bbe5e5c8a2a7ebdf8b1`
+were also inspected against the same retired history identifiers,
+backend paths and direct neutral IR import patterns. All 109 reads
+succeeded without matches. Combined with the 152 model source files,
+261 files were inspected. No catalog source was edited, built or
+published. This is not a full consumer acceptance run.
+
+The owner serialization review retains one owner-local producer index
+map in component.py. SplitSideIR exposes its exact producer and role;
+material_ownership validates distinct sibling roles and the same owner
+using exact identity. _shape_role_dict serializes the original subtree
+once per root and _bind_role_payload binds its existing serialized
+producer field. The latter follows the concrete BodyMoveIR payload
+because ordered relative Move is the only supported continuation of a
+selected side; this is schema handling rather than a second material
+eligibility policy. The existing test_role_identity_and_serialization,
+test_role_parameter_dependencies, test_invalid_role_ownership and
+test_role_serialization_reuses_source_payload cover this distinction.
+No generalized serializer or new role representation is necessary.
+
+The remaining concrete checks in PlannedCommand.bind_material are
+for the actual fixed extrusion and complete-set pattern binding
+contracts. They preserve exact keys and observed material demands;
+command-owned role/demand classification is already verified. The
+Boolean historical-cap and composed-cut checks still describe the
+supported physical source families; do not broaden them into general
+lineage admission without measured evidence. Independent response
+checks remain necessary, even though commands declare intended result
+semantics. These are retained boundaries, not claims that all backend
+combinations are supported.
+
+The remaining exit evidence is the final exact candidate qualification,
+actual downstream catalog execution/migration (including the Star Knob
+lower rings and the documented upper-grip limitation), final source
+and diagram reconciliation, and controlled Ready/DEV/permanent/archive
+acceptance. The performance target remains open and no qualification
+gate is weakened.
