@@ -380,11 +380,9 @@ def test_planned_receiver_history_preserves_identity_and_role_boundary(boundary)
     stock = ShapeIR(BoxIR(10, 6, 4))
     other = ShapeIR(BoxIR(10, 6, 4))
     assert stock == other and stock is not other
-    applied = ShapeIR(BodyMoveIR(stock, (1, 0, 0)))
+    applied = ShapeIR(BooleanIR(stock, ShapeIR(CylinderIR(2, 8)), "cut"))
     command = BoxCommand(10, 6, 4, (0, 0, 0), "Stock")
-    first_target = {"root": None, "role": ResultRef(1, "positive"), "cycle": 2}[
-        boundary
-    ]
+    first_target = {"root": None, "role": ResultRef(1, "positive"), "cycle": 2}[boundary]
     steps = [
         plan.PlannedCommand(command, target=first_target, authored_result=stock),
         plan.PlannedCommand(command, authored_result=other),
