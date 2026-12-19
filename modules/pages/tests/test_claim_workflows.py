@@ -62,7 +62,7 @@ def test_claim_notification_wakes_only_the_existing_trusted_publisher() -> None:
         "github.event.workflow_run.event == 'pull_request' && "
         "github.event.workflow_run.conclusion == 'success'"
     ) in guard
-    assert "github.event.workflow_run.name == 'Step qualification'" in guard
+    assert "github.event.workflow_run.path == '.github/workflows/ci.yml'" in guard
     assert (
         "github.event.workflow_run.head_repository.full_name == github.repository"
     ) in guard
