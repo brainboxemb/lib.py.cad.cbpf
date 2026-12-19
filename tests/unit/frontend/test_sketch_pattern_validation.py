@@ -271,9 +271,7 @@ def test_pattern_retains_local_address_after_source_move():
     """
     with Sketch() as sketch:
         seed = Circle2D(d=8)
-        sketch.rectangular_pattern(
-            seed, count=(3, 3), spacing=20, suppress=[(1, 1)]
-        )
+        sketch.rectangular_pattern(seed, count=(3, 3), spacing=20, suppress=[(1, 1)])
         seed.move(x=5)
         seed.move(y=3)
     intent = sketch.to_ir()

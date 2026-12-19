@@ -291,9 +291,7 @@ def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
     "profile",
     [
         Boolean2DIR("cut", Circle2DIR(8), Circle2DIR(3)),
-        Move2DIR(
-            OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),)), (2, 3)
-        ),
+        Move2DIR(OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),)), (2, 3)),
     ],
 )
 def test_independent_planar_expression_is_not_a_sketch_entity(profile):
