@@ -15,10 +15,10 @@ from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import (
     BodyCopyIR,
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     Face,
+    Move3DIR,
     Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, SketchIR
@@ -122,7 +122,7 @@ def test_independent_tool_uses_are_refused(fault):
     elif fault == "seed-reuse":
         other = Shape3DIR(BooleanIR(other_plate, seed, "join"))
     elif fault == "ancestor":
-        other = Shape3DIR(BodyMoveIR(root, (80, 0, 0)))
+        other = Shape3DIR(Move3DIR(root, (80, 0, 0)))
     elif fault == "copy":
         other = Shape3DIR(BodyCopyIR(seed))
     else:
@@ -201,7 +201,7 @@ def test_ordinary_pattern_tool_scope(fault):
         offset = ParameterIR("seed_x_mm", LiteralIR(2), "mm")
         pattern = replace(
             pattern,
-            source=Shape3DIR(BodyMoveIR(seed, (offset, 0, 0))),
+            source=Shape3DIR(Move3DIR(seed, (offset, 0, 0))),
             direction=(0, 1, 0),
             direction2=(1, 0, 0),
         )

@@ -7,8 +7,8 @@ from cbpf.frontend.authoring import collect_roots
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import parameter_references
 from cbpf.ir.parameter_units import resolve_parameters
-from cbpf.ir.scalar import ScalarIR, scalar_value
-from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.ir.scalar import scalar_value, ScalarIR
+from cbpf.ir.shape import BodyRotateIR, Move3DIR, ScaleIR
 
 
 @pytest.mark.parametrize("explicit_units", [False, True])
@@ -35,7 +35,7 @@ def test_ordered_scale_transforms_affine_origin(explicit_units):
         assert geometry.source is repeated.to_ir()
         assert isinstance(repeated.to_ir().geometry, ScaleIR)
         assert repeated.to_ir().geometry.source is moved.to_ir()
-        assert isinstance(moved.to_ir().geometry, BodyMoveIR)
+        assert isinstance(moved.to_ir().geometry, Move3DIR)
         assert moved.to_ir().geometry.source is scaled.to_ir()
         origin = result.to_ir().origin_coordinates()
         assert tuple(scalar_value(value) for value in origin) == pytest.approx(

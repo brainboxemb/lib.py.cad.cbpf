@@ -25,7 +25,7 @@ from cbpf.ir import (
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BooleanIR, SplitIR
+from cbpf.ir.shape import BooleanIR, Move3DIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
@@ -156,7 +156,7 @@ def test_retained_move_plan(keep):
     stock = Shape3DIR(BoxIR(20, 8, 6), name="Stock")
     retained = Shape3DIR(SplitIR(stock, Plane.YZ, keep))
     distance = ParameterIR("move_mm", LiteralIR(15), "mm")
-    first = Shape3DIR(BodyMoveIR(retained, (0, distance, 0)))
+    first = Shape3DIR(Move3DIR(retained, (0, distance, 0)))
     second = first.translated(3, 0, 1)
     model = ModelIR((second,))
     before = model.to_dict()
@@ -194,7 +194,7 @@ def test_complete_partition_move_is_refused():
     complete = Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, 6)), Plane.YZ))
     for distance in (3, ParameterIR("move_mm", LiteralIR(3), "mm")):
         with pytest.raises(ForgeError):
-            BodyMoveIR(complete, (distance, 0, 0))
+            Move3DIR(complete, (distance, 0, 0))
 
 
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-MOVE-PLAN", id="TEST-KEEP-MOVE-EFFECT")

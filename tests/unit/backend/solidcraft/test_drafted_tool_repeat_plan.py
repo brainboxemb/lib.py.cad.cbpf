@@ -11,7 +11,7 @@ from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, DraftIR, Shape3DIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, FeatureMirrorIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, FeatureMirrorIR, Move3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces, Plane
 
@@ -90,7 +90,7 @@ def test_drafted_join_rejects_unqualified_repeat(fault):
     )
     if fault == "earlier":
         intent = replace(
-            intent, source=Shape3DIR(BodyMoveIR(joined, (0, 1, 0))), operation_refs=(1,)
+            intent, source=Shape3DIR(Move3DIR(joined, (0, 1, 0))), operation_refs=(1,)
         )
     elif fault == "rectangular":
         intent = replace(

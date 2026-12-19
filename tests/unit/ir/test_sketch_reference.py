@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError, dataclass, replace
 
 import pytest
 
-from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
+from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import (
@@ -17,13 +17,13 @@ from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
-from cbpf.ir.scalar import LiteralIR, ScalarIR, scalar_value
+from cbpf.ir.scalar import LiteralIR, scalar_value, ScalarIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_reference import (
-    SketchReferenceIR,
     endpoint_reference,
     resolve_sketch_reference,
     sketch_reference,
+    SketchReferenceIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
@@ -288,7 +288,7 @@ def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
     "profile",
     [
         Boolean2DIR("cut", Circle2DIR(8), Circle2DIR(3)),
-        ProfileMoveIR(Circle2DIR(8), (2, 3)),
+        Move2DIR(Circle2DIR(8), (2, 3)),
     ],
 )
 def test_independent_planar_expression_is_not_a_sketch_entity(profile):

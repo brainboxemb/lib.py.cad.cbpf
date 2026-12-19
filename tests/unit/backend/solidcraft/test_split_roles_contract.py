@@ -14,7 +14,7 @@ from cbpf.ir import BoxIR, ModelIR, Shape3DIR, SphereIR
 from cbpf.ir.component import material_ownership
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, SplitIR, SplitSideIR
+from cbpf.ir.shape import Move3DIR, SplitIR, SplitSideIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
@@ -27,11 +27,11 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
     When: Plan the model in either role order.
     Then: Emit one partition and bind each exact role once.
     """
-    shared_moves: list[BodyMoveIR] = []
+    shared_moves: list[Move3DIR] = []
     lower_transform = shape_translation.plan_transform
 
     def track_transform(shape, geometry, position, context):
-        if isinstance(geometry, BodyMoveIR):
+        if isinstance(geometry, Move3DIR):
             shared_moves.append(geometry)
         return lower_transform(shape, geometry, position, context)
 

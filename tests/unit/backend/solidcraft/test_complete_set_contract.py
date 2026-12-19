@@ -13,7 +13,7 @@ from cbpf.ir.component import ComponentIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyPatternIR, Face
+from cbpf.ir.shape import BodyCopyIR, BodyPatternIR, Face, Move3DIR
 from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
@@ -79,7 +79,7 @@ def test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy(coun
             execution.operand, execution.operands, execution.fixed_operands
         )
     for source in (first, root):
-        moved = Shape3DIR(BodyMoveIR(source, (0, 0, 2)))
+        moved = Shape3DIR(Move3DIR(source, (0, 0, 2)))
         with pytest.raises(ForgeError, match="terminal"):
             ShapeTranslator().translate_shape(moved)
     with pytest.raises(ForgeError, match="terminal"):

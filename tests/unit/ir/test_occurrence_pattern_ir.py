@@ -17,7 +17,7 @@ from cbpf.ir.operations.history import (
     OperationIR,
     Shape3DOperationIR,
 )
-from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
+from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.shape import BooleanIR
 from cbpf.ir.sketch import SketchIR
@@ -109,7 +109,7 @@ def test_planar_expressions_retain_common_operation_participants():
     """
     left, right = Circle2DIR(10), Circle2DIR(4)
     cut = Boolean2DIR("cut", left, right)
-    moved = ProfileMoveIR(cut, (2, 3))
+    moved = Move2DIR(cut, (2, 3))
     assert not isinstance(left, OperationIR)
     assert not isinstance(right, OperationIR)
     assert isinstance(cut, OperationIR)
@@ -120,7 +120,7 @@ def test_planar_expressions_retain_common_operation_participants():
     assert cut.operands().by_role("tool")[0] is right
     assert moved.operands().by_role("source")[0] is cut
     assert moved.to_dict() == {
-        "type": "profile_move",
+        "type": "move2d",
         "source": cut.to_dict(),
         "offset": [2, 3],
     }

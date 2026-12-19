@@ -15,10 +15,10 @@ from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import (
     BodyCopyIR,
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     Face,
+    Move3DIR,
     Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, SketchIR
@@ -31,8 +31,8 @@ def _intent(operation="join", axis=Axis.Z, multiple=True, x=None, count=None):
     cylinder = Shape3DIR(CylinderIR(4, 8, axis), anchor=Anchor.BOTTOM)
     if x is None:
         x = ParameterIR("x_mm", LiteralIR(-20), "mm")
-    inner = Shape3DIR(BodyMoveIR(cylinder, (x, -1, 3)), position=(0, 1, 0))
-    outer = Shape3DIR(BodyMoveIR(inner, (2, 0, 0))) if multiple else inner
+    inner = Shape3DIR(Move3DIR(cylinder, (x, -1, 3)), position=(0, 1, 0))
+    outer = Shape3DIR(Move3DIR(inner, (2, 0, 0))) if multiple else inner
     if count is None:
         count = ParameterIR("nx_count", LiteralIR(1), "")
     tool = Shape3DIR(

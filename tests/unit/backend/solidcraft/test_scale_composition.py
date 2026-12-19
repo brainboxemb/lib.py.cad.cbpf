@@ -9,23 +9,23 @@ from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ComponentIR, ModelIR, Shape3DIR
 from cbpf.ir.operations.history import (
-    MaterialUse,
-    RestrictedMaterial,
     lineage_of,
+    MaterialUse,
     restricted_material,
     restricted_origin,
+    RestrictedMaterial,
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.scalar import BinaryIR, LiteralIR, scale_length_by
 from cbpf.ir.shape import (
-    BodyMoveIR,
     BodyRotateIR,
     BooleanIR,
+    Move3DIR,
     ScaleIR,
+    split_history,
     SplitIR,
     SplitSideIR,
-    split_history,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
@@ -42,9 +42,9 @@ def test_scale_chain_uses_derived_rotation_pivot():
     x = ParameterIR("position", LiteralIR(10))
     f = ParameterIR("factor", LiteralIR(1.5))
     stock = Shape3DIR(BoxIR(6, 4, 6), position=(0, 3, 0), anchor="bottom")
-    shifted = Shape3DIR(BodyMoveIR(stock, (x, 0, 0)))
+    shifted = Shape3DIR(Move3DIR(stock, (x, 0, 0)))
     scaled = Shape3DIR(ScaleIR(shifted, (f, 0.5, 2), (2, -1, 1)))
-    moved = Shape3DIR(BodyMoveIR(scaled, (4, -2, 3)))
+    moved = Shape3DIR(Move3DIR(scaled, (4, -2, 3)))
     result = Shape3DIR(BodyRotateIR(moved, (0, 0, 30)))
     model = ModelIR((result,))
     commands, roots = ShapeTranslator().plan_model(model)
@@ -125,7 +125,7 @@ def test_existing_neutral_continuation_and_plan_agree(
 
     def construct():
         geometry = {
-            "move": lambda: BodyMoveIR(source, (3, 0, 0)),
+            "move": lambda: Move3DIR(source, (3, 0, 0)),
             "rotate": lambda: BodyRotateIR(source, (0, 0, 10)),
             "scale": lambda: ScaleIR(source, 2),
             "cut": lambda: BooleanIR(source, Shape3DIR(BoxIR(2, 2, 2)), "cut"),
@@ -159,7 +159,7 @@ def test_restricted_origin_preserves_exact_receiver_and_role():
     """
     stock = Shape3DIR(BoxIR(20, 8, 6))
     scale = Shape3DIR(ScaleIR(stock, 2))
-    moved_scale = Shape3DIR(BodyMoveIR(scale, (1, 0, 0)))
+    moved_scale = Shape3DIR(Move3DIR(scale, (1, 0, 0)))
     rotated_scale = Shape3DIR(BodyRotateIR(moved_scale, (0, 0, 10)))
     state, origin = restricted_origin(rotated_scale)
     assert state is RestrictedMaterial.SCALED and origin is scale
@@ -168,7 +168,7 @@ def test_restricted_origin_preserves_exact_receiver_and_role():
 
     producer = Shape3DIR(SplitIR(stock, Plane.YZ))
     role = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE))
-    moved_role = Shape3DIR(BodyMoveIR(role, (1, 0, 0)))
+    moved_role = Shape3DIR(Move3DIR(role, (1, 0, 0)))
     state, origin = restricted_origin(moved_role)
     assert state is RestrictedMaterial.RETAINED_SPLIT and origin is role
     assert split_history(moved_role) is role.geometry
@@ -224,7 +224,7 @@ def test_owner_and_planner_consult_shared_continuation_policy(
         partition = Shape3DIR(SplitIR(stock, Plane.YZ))
         source = Shape3DIR(SplitSideIR(partition, Keep.POSITIVE))
         siblings = (Shape3DIR(SplitSideIR(partition, Keep.NEGATIVE)),)
-    moved = Shape3DIR(BodyMoveIR(source, (1, 0, 0)))
+    moved = Shape3DIR(Move3DIR(source, (1, 0, 0)))
     roots = (moved, *siblings)
     model = ModelIR(roots)
     original = RestrictedMaterial.accepts
@@ -262,9 +262,9 @@ def test_split_move_authoring_preserves_exact_retained_side(symbolic, keep, sele
     )
     dx = ParameterIR("shift_mm", LiteralIR(4), "mm") if symbolic else 4
     moved = role.translated(dx, 0, 0)
-    assert isinstance(moved.geometry, BodyMoveIR)
+    assert isinstance(moved.geometry, Move3DIR)
     assert moved.geometry.source is role
-    assert moved.geometry == BodyMoveIR(role, (dx, 0, 0))
+    assert moved.geometry == Move3DIR(role, (dx, 0, 0))
     assert moved.name is None
     assert role.translated(0, 0, 0) is role
     assert moved.translated(0, 0, 0) is moved
@@ -283,7 +283,7 @@ def test_complete_partition_move_is_refused(symbolic):
     with pytest.raises(ForgeError) as convenience:
         partition.translated(dx, 0, 0)
     with pytest.raises(ForgeError) as direct:
-        BodyMoveIR(partition, (dx, 0, 0))
+        Move3DIR(partition, (dx, 0, 0))
     assert convenience.value.code == direct.value.code == "INVALID_SPLIT"
 
 
@@ -334,7 +334,7 @@ def test_independent_restricted_histories_and_ordinary_root():
     ordinary = Shape3DIR(BoxIR(20, 8, 6))
     dx = ParameterIR("shift_mm", LiteralIR(3), "mm")
     results = tuple(
-        Shape3DIR(BodyMoveIR(source, (dx, 0, 0)))
+        Shape3DIR(Move3DIR(source, (dx, 0, 0)))
         for source in (scaled, retained, ordinary)
     )
     commands, roots = ShapeTranslator().plan_model(ModelIR(results))
