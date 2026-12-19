@@ -8,9 +8,9 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.operations.history import (
-    AuthoredOperationIR,
     OperandCollection,
     OperandReference,
+    OperationIR,
 )
 from cbpf.ir.pattern_quantities import (
     grid_origin_index,
@@ -60,7 +60,7 @@ class PatternSourceIR:
         return {"kind": "pattern" if self.pattern else "entity", "index": self.index}
 
 
-class SketchOperationIR(AuthoredOperationIR):
+class SketchOperationIR(OperationIR):
     """Common contract for authored sketch-local copy operations."""
 
     source: PatternSourceIR

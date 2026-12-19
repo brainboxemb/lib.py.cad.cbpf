@@ -8,9 +8,9 @@ from cbpf.ir.operations.history import (
     Continuity,
     Lineage,
     MaterialUse,
-    OperationIR,
     Relation,
     RestrictedMaterial,
+    Shape3DOperationIR,
     ShapeOperationCollection,
     can_name,
     can_suppress,
@@ -592,7 +592,7 @@ def test_shape_owns_original_operations_and_operands():
         operation is node.geometry
         for operation, node in zip(operations, expected, strict=True)
     )
-    assert all(isinstance(operation, OperationIR) for operation in operations)
+    assert all(isinstance(operation, Shape3DOperationIR) for operation in operations)
     assert tuple(map(id, moved.operations.snapshots())) == tuple(
         map(id, reversed(expected))
     )
@@ -648,7 +648,7 @@ def test_shape_accepts_a_new_operation_without_a_concrete_type_list():
     Then: The common contract works without changing ShapeIR's type dispatch.
     """
 
-    class IndependentProducer(OperationIR):
+    class IndependentProducer(Shape3DOperationIR):
         def to_dict(self):
             return {"type": "independent_producer"}
 
@@ -673,7 +673,7 @@ def test_operation_policies_dispatch_without_concrete_family_checks():
     Then: Dispatch to the original object without expanding type lists.
     """
 
-    class IndependentOperation(OperationIR):
+    class IndependentOperation(Shape3DOperationIR):
         def __init__(self, source):
             self.source = source
 
@@ -723,7 +723,7 @@ def test_join_operand_history_uses_the_producer_contract():
     Then: Preserve exact operand identities and order without a family list.
     """
 
-    class IndependentProducer(OperationIR):
+    class IndependentProducer(Shape3DOperationIR):
         def to_dict(self):
             return {"type": "independent_producer"}
 
@@ -778,7 +778,7 @@ def test_pattern_and_mirror_resolve_unknown_neutral_cut_by_same_reference():
     Then: Pattern and Mirror resolve the same exact ordered snapshots.
     """
 
-    class OtherCut(OperationIR):
+    class OtherCut(Shape3DOperationIR):
         def __init__(self, source):
             self.source = source
 
@@ -851,7 +851,7 @@ def test_operation_name_uses_the_declared_exact_receiver():
           name fails and an independent primitive cannot receive a name.
     """
 
-    class NamedOperation(OperationIR):
+    class NamedOperation(Shape3DOperationIR):
         def __init__(self, source):
             self.source = source
 
@@ -889,7 +889,7 @@ def test_restricted_result_metadata_uses_exact_receiver_and_role():
           roles; reject each extra field with the original diagnostic.
     """
 
-    class OtherMove(OperationIR):
+    class OtherMove(Shape3DOperationIR):
         def __init__(self, source):
             self.source = source
 

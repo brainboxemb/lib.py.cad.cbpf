@@ -9,11 +9,11 @@ from dataclasses import dataclass, field
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.operations.history import (
-    AuthoredOperationIR,
     MaterialUse,
     OperandCollection,
     OperandReference,
     OperationCollection,
+    OperationIR,
     OrderedOperationCollection,
     RestrictedMaterial,
     lineage_of,
@@ -39,7 +39,7 @@ from cbpf.shared.geometry.keep import Keep
 from cbpf.shared.geometry.vector import Vector
 
 
-class OccurrenceOperationIR(AuthoredOperationIR):
+class OccurrenceOperationIR(OperationIR):
     """An authored occurrence action interpreted in its exact local owner."""
 
     @abstractmethod

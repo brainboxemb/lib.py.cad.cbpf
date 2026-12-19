@@ -19,9 +19,9 @@ from cbpf.ir import (
 from cbpf.ir.operations.history import (
     Lineage,
     MaterialUse,
-    OperationIR,
     Relation,
     RestrictedMaterial,
+    Shape3DOperationIR,
 )
 from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
 from cbpf.ir.parameter import ParameterIR
@@ -181,7 +181,7 @@ def test_result_datum_admission_uses_declared_restriction(restriction, datum_cod
     """
 
     @dataclass(frozen=True)
-    class IndependentRestrictedIR(OperationIR):
+    class IndependentRestrictedIR(Shape3DOperationIR):
         kind: RestrictedMaterial
 
         def material_restriction(self):

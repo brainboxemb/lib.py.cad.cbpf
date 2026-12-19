@@ -7,7 +7,11 @@ from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarValue, coordinate
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import OperandReference, OperationIR, SourceContinuity
+from cbpf.ir.operations.history import (
+    OperandReference,
+    Shape3DOperationIR,
+    SourceContinuity,
+)
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
@@ -63,7 +67,7 @@ class SheetRuleIR:
 
 
 @dataclass(frozen=True)
-class SheetBaseIR(OperationIR):
+class SheetBaseIR(Shape3DOperationIR):
     """One closed sketch blank and its native sheet rule intent."""
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
@@ -102,7 +106,7 @@ class SheetBaseIR(OperationIR):
 
 
 @dataclass(frozen=True)
-class SheetContourFlangeIR(OperationIR):
+class SheetContourFlangeIR(Shape3DOperationIR):
     """Native sheet swept along a connected open sketch chain."""
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:

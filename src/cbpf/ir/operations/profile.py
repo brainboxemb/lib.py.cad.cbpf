@@ -3,14 +3,14 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict
-from cbpf.ir.operations.history import OperandCollection, OperandReference
+from cbpf.ir.operations.history import OperandCollection, OperandReference, OperationIR
 from cbpf.ir.primitives2d.profile import ProfileIR, validate_position
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
-class Boolean2DIR(ProfileIR):
+class Boolean2DIR(ProfileIR, OperationIR):
     """Planar set operation, distinct from a collection of sketch contours."""
 
     operation: str
@@ -46,7 +46,7 @@ class Boolean2DIR(ProfileIR):
 
 
 @dataclass(frozen=True)
-class ProfileMoveIR(ProfileIR):
+class ProfileMoveIR(ProfileIR, OperationIR):
     """Translate a planar expression without changing either operand."""
 
     source: ProfileIR

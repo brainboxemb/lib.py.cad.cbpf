@@ -74,8 +74,8 @@ from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.operations.history import (
-    OperationIR,
     RestrictedMaterial,
+    Shape3DOperationIR,
     material_closure,
     material_dependencies,
     restricted_material,
@@ -1492,7 +1492,7 @@ def _stable_scale_source(shape: ShapeIR) -> bool:
 
 
 def _stable_source_root(
-    shape: ShapeIR, transforms: tuple[type[OperationIR], ...]
+    shape: ShapeIR, transforms: tuple[type[Shape3DOperationIR], ...]
 ) -> ShapeIR | None:
     """Resolve the first unannotated source outside the supported transforms."""
     for snapshot in shape.operations.snapshots():

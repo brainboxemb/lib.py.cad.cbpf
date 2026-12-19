@@ -3,7 +3,7 @@
 from abc import ABC, abstractmethod
 
 from cbpf.ir.coordinates import add_xyz, negate_xyz
-from cbpf.ir.operations.history import OperationIR
+from cbpf.ir.operations.history import Shape3DOperationIR
 from cbpf.ir.scalar import ScalarIR, scale_scalar
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor
@@ -14,7 +14,7 @@ Scalar = float | ScalarIR
 ScalarXYZ = tuple[Scalar, Scalar, Scalar]
 
 
-class PrimitiveGeometryIR(OperationIR, ABC):
+class PrimitiveGeometryIR(Shape3DOperationIR, ABC):
     """Common contract for authored primitives, not realized CAD topology."""
 
     def allows_join_operand_reference(self) -> bool:

@@ -6,9 +6,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
 from cbpf.ir.operations.history import (
-    AuthoredOperationIR,
     OperandCollection,
     OperandReference,
+    OperationIR,
 )
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
@@ -61,7 +61,7 @@ class SketchReferenceIR:
 
 
 @dataclass(frozen=True)
-class SketchProjectionIR(AuthoredOperationIR):
+class SketchProjectionIR(OperationIR):
     """One exact original curve of an independently retained source extrusion."""
 
     source: ShapeIR

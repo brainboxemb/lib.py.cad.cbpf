@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, project_xyz, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import OperandReference, OperationIR
+from cbpf.ir.operations.history import OperandReference, Shape3DOperationIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
@@ -35,7 +35,7 @@ class AxisLineIR:
 
 
 @dataclass(frozen=True)
-class RevolveIR(OperationIR):
+class RevolveIR(Shape3DOperationIR):
     """One closed sketch revolved about a coplanar owner-local line."""
 
     def allows_join_operand_reference(self) -> bool:

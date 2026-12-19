@@ -6,14 +6,14 @@ from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarXYZ, add_xyz
-from cbpf.ir.operations.history import Lineage, OperationIR, SourceContinuity
+from cbpf.ir.operations.history import Lineage, Shape3DOperationIR, SourceContinuity
 
 if TYPE_CHECKING:
     from cbpf.ir.shape import ShapeIR
     from cbpf.shared.geometry.frame import XYZ, Frame
 
 
-class AuthoredOriginIR(OperationIR, ABC):
+class AuthoredOriginIR(Shape3DOperationIR, ABC):
     """An operation that determines its authored origin from its operands."""
 
     @abstractmethod

@@ -34,9 +34,9 @@ from cbpf.ir.operations.history import (
     MaterialUse,
     OperandCollection,
     OperandReference,
-    OperationIR,
     Relation,
     RestrictedMaterial,
+    Shape3DOperationIR,
     ShapeOperationCollection,
     SourceContinuity,
     can_name,
@@ -125,7 +125,7 @@ class ShapeIR:
     """One primitive or composite geometry with local XYZ position."""
 
     @property
-    def producer(self) -> OperationIR:
+    def producer(self) -> Shape3DOperationIR:
         """Return the actual producing operation, including a partition role."""
         geometry = self.geometry
         if isinstance(geometry, SplitSideIR):
@@ -137,7 +137,7 @@ class ShapeIR:
         """Read the exact operation history of this material result."""
         return ShapeOperationCollection(self)
 
-    geometry: OperationIR | SplitSideIR
+    geometry: Shape3DOperationIR | SplitSideIR
     position: tuple[float, float, float] = (0, 0, 0)
     anchor: Anchor | str = Anchor.CENTER
     name: str | None = None
@@ -149,7 +149,7 @@ class ShapeIR:
 
     def __post_init__(self) -> None:
         """Validate geometry and normalize placement."""
-        if not isinstance(self.geometry, (OperationIR, SplitSideIR)):
+        if not isinstance(self.geometry, (Shape3DOperationIR, SplitSideIR)):
             raise ForgeError(
                 "INVALID_GEOMETRY", "Expected typed geometry.", "model_definition"
             )
@@ -422,14 +422,17 @@ class ShapeIR:
     def has_associative_datum(self) -> bool:
         """Ask the exact operation, not a concrete producer list."""
         geometry = self.geometry
-        return isinstance(geometry, OperationIR) and geometry.has_associative_datum()
+        return (
+            isinstance(geometry, Shape3DOperationIR)
+            and geometry.has_associative_datum()
+        )
 
     def associative_datum(self, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
         """Resolve the operation-owned datum in this exact shape's coordinates."""
         geometry = self.geometry
         datum = (
             geometry.associative_datum(self, normal)
-            if isinstance(geometry, OperationIR)
+            if isinstance(geometry, Shape3DOperationIR)
             else None
         )
         if datum is None:
@@ -667,7 +670,7 @@ class BooleanIR(AuthoredOriginIR):
 
 
 @dataclass(frozen=True)
-class JointCutIR(OperationIR):
+class JointCutIR(Shape3DOperationIR):
     """One material cut over ordered equal-status authored target results."""
 
     def material_restriction(self) -> RestrictedMaterial:
@@ -716,7 +719,7 @@ class JointCutIR(OperationIR):
 
 
 @dataclass(frozen=True)
-class SplitIR(OperationIR):
+class SplitIR(Shape3DOperationIR):
     """Partition one exact authored material source by an oriented owner-local plane."""
 
     def material_restriction(self) -> RestrictedMaterial:

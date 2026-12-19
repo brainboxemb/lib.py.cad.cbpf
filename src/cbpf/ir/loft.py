@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, add_xyz, scale_xyz
-from cbpf.ir.operations.history import OperandReference, OperationIR
+from cbpf.ir.operations.history import OperandReference, Shape3DOperationIR
 from cbpf.ir.scalar import maximum_scalar, scalar_value, scale_scalar
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True)
-class LoftIR(OperationIR):
+class LoftIR(Shape3DOperationIR):
     """Two distinct standalone closed sections in their authored order."""
 
     def has_associative_datum(self) -> bool:

@@ -12,9 +12,10 @@ from cbpf.ir import (
 )
 from cbpf.ir.component import PlacementIR
 from cbpf.ir.operations.history import (
-    AuthoredOperationIR,
     OperandCollection,
     OperationCollection,
+    OperationIR,
+    Shape3DOperationIR,
 )
 from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
@@ -76,8 +77,11 @@ def test_solid_sketch_and_occurrence_share_the_authored_operand_contract():
     assembly = ComponentIR("Assembly", (part, linked), assembly=True)
 
     for operation in (cut, mirror, linked):
-        assert isinstance(operation, AuthoredOperationIR)
+        assert isinstance(operation, OperationIR)
         assert isinstance(operation.operands(), OperandCollection)
+    assert isinstance(cut, Shape3DOperationIR)
+    assert not isinstance(mirror, Shape3DOperationIR)
+    assert not isinstance(linked, Shape3DOperationIR)
     assert cut.operands().by_role("receiver")[0] is stock
     assert cut.operands().by_role("tool")[0] is tool
     assert mirror.operands().by_role("source")[0] is mirror.source
@@ -106,8 +110,12 @@ def test_planar_expressions_retain_common_operation_participants():
     left, right = Circle2DIR(10), Circle2DIR(4)
     cut = Boolean2DIR("cut", left, right)
     moved = ProfileMoveIR(cut, (2, 3))
-    assert isinstance(left, AuthoredOperationIR)
-    assert left.operands().items == ()
+    assert not isinstance(left, OperationIR)
+    assert not isinstance(right, OperationIR)
+    assert isinstance(cut, OperationIR)
+    assert isinstance(moved, OperationIR)
+    assert not isinstance(cut, Shape3DOperationIR)
+    assert not isinstance(moved, Shape3DOperationIR)
     assert cut.operands().by_role("receiver")[0] is left
     assert cut.operands().by_role("tool")[0] is right
     assert moved.operands().by_role("source")[0] is cut

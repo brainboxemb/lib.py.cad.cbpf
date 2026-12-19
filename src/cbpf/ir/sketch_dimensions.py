@@ -10,9 +10,9 @@ from typing import TYPE_CHECKING, Literal
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.operations.history import (
-    AuthoredOperationIR,
     OperandCollection,
     OperandReference,
+    OperationIR,
 )
 from cbpf.ir.primitives2d.contour import ContourIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from cbpf.ir.sketch import SketchIR
 
 
-class SketchDimensionIR(AuthoredOperationIR):
+class SketchDimensionIR(OperationIR):
     """Driving relationship with an exact owner-local target and scalar value."""
 
     target: SketchReferenceIR
@@ -184,7 +184,7 @@ class SketchCoordinateDimensionIR(SketchDimensionIR):
 
 
 @dataclass(frozen=True)
-class SketchGeometricConstraintIR(AuthoredOperationIR):
+class SketchGeometricConstraintIR(OperationIR):
     """One explicit geometric relationship between authored references."""
 
     kind: Literal[

@@ -6,7 +6,7 @@ import pytest
 
 from cbpf.ir.coordinates import ScalarXYZ, add_xyz, scale_xyz
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.operations.history import OperationIR
+from cbpf.ir.operations.history import Shape3DOperationIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d.box import BoxIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
@@ -24,7 +24,7 @@ from cbpf.shared.geometry.frame import XYZ, Frame
 
 
 @dataclass(frozen=True)
-class IndependentDatumIR(OperationIR):
+class IndependentDatumIR(Shape3DOperationIR):
     """Neutral test producer with no ShapeIR-specific type case."""
 
     def has_associative_datum(self) -> bool:

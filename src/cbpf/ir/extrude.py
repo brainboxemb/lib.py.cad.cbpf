@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, add_xyz, scale_xyz
 from cbpf.ir.dimensions import dimension_dict
-from cbpf.ir.operations.history import OperandReference, OperationIR
+from cbpf.ir.operations.history import OperandReference, Shape3DOperationIR
 from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
@@ -61,7 +61,7 @@ ExtentSideIR = ScalarValue | ToObjectIR | None
 
 
 @dataclass(frozen=True)
-class ExtrudeIR(OperationIR):
+class ExtrudeIR(Shape3DOperationIR):
     """One solid extrusion from an immutable sketch or planar expression."""
 
     def has_associative_datum(self) -> bool:

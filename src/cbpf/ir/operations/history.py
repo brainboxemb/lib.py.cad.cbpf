@@ -118,7 +118,7 @@ class OperandCollection:
         return tuple(item.value for item in self.items if item.role == role)
 
 
-class AuthoredOperationIR(ABC):
+class OperationIR(ABC):
     """Common participant contract for authored operations in any domain."""
 
     @abstractmethod
@@ -127,7 +127,7 @@ class AuthoredOperationIR(ABC):
         ...
 
 
-OperationT = TypeVar("OperationT", bound=AuthoredOperationIR, covariant=True)
+OperationT = TypeVar("OperationT", bound=OperationIR, covariant=True)
 
 
 class OperationCollection(Generic[OperationT], ABC):
@@ -156,7 +156,7 @@ class OperationCollection(Generic[OperationT], ABC):
         """Inspect original operation identity in authored order."""
         return self.ordered()[index]
 
-    def index_of(self, operation: AuthoredOperationIR) -> int:
+    def index_of(self, operation: OperationIR) -> int:
         """Resolve one exact operation; equal or ambiguous objects do not match."""
         matches = [index for index, item in enumerate(self) if item is operation]
         if len(matches) != 1:
@@ -175,7 +175,7 @@ class OrderedOperationCollection(OperationCollection[OperationT]):
         return self.items
 
 
-class OperationIR(AuthoredOperationIR):
+class Shape3DOperationIR(OperationIR):
     """Common neutral solid operation; concrete geometry owns its inputs."""
 
     @abstractmethod
@@ -282,7 +282,7 @@ def is_material_application(node: ShapeIR) -> bool:
 
 
 @dataclass(frozen=True, eq=False)
-class ShapeOperationCollection(OperationCollection[OperationIR]):
+class ShapeOperationCollection(OperationCollection[Shape3DOperationIR]):
     """A read-only receiver-history view over one immutable material result."""
 
     result: ShapeIR
@@ -295,7 +295,7 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
             if lineage is not None or include_creation:
                 yield node
 
-    def ordered(self) -> tuple[OperationIR, ...]:
+    def ordered(self) -> tuple[Shape3DOperationIR, ...]:
         """Return the original operation objects in oldest-first order."""
         return tuple(node.producer for node in reversed(tuple(self.snapshots())))
 
