@@ -332,8 +332,9 @@ def test_independent_restricted_histories_and_ordinary_root():
     scaled = ShapeIR(ScaleIR(ShapeIR(BoxIR(20, 8, 6)), 2))
     retained = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ, Keep.POSITIVE))
     ordinary = ShapeIR(BoxIR(20, 8, 6))
+    dx = ParameterIR("shift_mm", LiteralIR(3), "mm")
     results = tuple(
-        ShapeIR(BodyMoveIR(source, (3, 0, 0)))
+        ShapeIR(BodyMoveIR(source, (dx, 0, 0)))
         for source in (scaled, retained, ordinary)
     )
     commands, roots = ShapeTranslator().plan_model(ModelIR(results))

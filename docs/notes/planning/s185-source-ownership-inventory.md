@@ -651,3 +651,5 @@ remain unchanged. No public API or MitCAD changes.
 
 
 Full Draft [50466280134](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50466280134) at `ed880161` passed all primary checks, including the unified sketch relationship binding: 2,690 unit, 516 source integration, 539 tooling, ten architecture and 971 SolidCraft cases, plus API evidence. CAD 273.5 s, total 349.0 s, four workers, 1,061 CLI launches. This is the latest fully verified candidate before the planned restricted-material continuation correction. Runner elapsed time varies; the 180 s objective remains open.
+
+Draft 50466913727 at `b799e335` passed lint, format, types and 2,692 unit cases. The new mixed-root regression constructed a literal ordered Move of a direct Box, which the existing neutral contract rejects (literal primitive displacement is placement). Correct the test to use one symbolic offset for all three roots; retain the exact plan and retained-role assertions. CAD was blocked; this run is not acceptance evidence.
