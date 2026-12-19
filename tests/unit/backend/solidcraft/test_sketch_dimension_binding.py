@@ -6,8 +6,7 @@ import pytest
 
 from cbpf.backend.solidcraft.commands.sketch import SketchPairConstraintCommand
 from cbpf.backend.solidcraft.sketch_dimensions import (
-    bind_constraints,
-    bind_dimensions,
+    bind_relationships,
     bind_seed_topology,
     observe_arc_order,
     verify_arc_constraints,
@@ -80,7 +79,7 @@ def test_observed_curve_binding():
     When: Bind anchors and dimensions in the opposite order to source creation.
     Then: The commands select the exact source, never an inferred ID or first curve.
     """
-    anchors, commands = bind_dimensions(_circles(), [["opaqueA"], ["opaqueB"]])
+    anchors, commands, _ = bind_relationships(_circles(), [["opaqueA"], ["opaqueB"]])
     assert anchors.to_dict() == {
         "command": "sketch.constraint.fix",
         "params": {"entities": ["opaqueA.center", "opaqueB.center"], "fixed": True},
@@ -124,7 +123,7 @@ def test_missing_or_reused_curves(boundaries):
     Then: Refuse before a relationship command can target the wrong curve.
     """
     with pytest.raises(ForgeError, match="observed dimension"):
-        bind_dimensions(_circles(), boundaries)
+        bind_relationships(_circles(), boundaries)
 
 
 @pytest.mark.parametrize(
@@ -152,7 +151,7 @@ def test_bad_driving_reply(change):
     Then: Refuse the reply rather than accepting a driven or substituted value.
     """
     sketch = _circles()
-    _, commands = bind_dimensions(sketch, [["a"], ["b"]])
+    _, commands, _ = bind_relationships(sketch, [["a"], ["b"]])
     dim = sketch.dimensions.dimensions[0]
     reply = {
         "param": "d17",
@@ -196,7 +195,7 @@ def test_seed_inference_is_disabled_only_when_explicitly_requested():
         **previous,
         "params": {**previous["params"], "infer": False, "connect": False},
     }
-    anchors, commands = bind_dimensions(sketch, [["alpha", "beta", "gamma"]])
+    anchors, commands, _ = bind_relationships(sketch, [["alpha", "beta", "gamma"]])
     assert anchors.points == ("alpha.start",)
     assert commands[0].curve == "alpha"
 
@@ -280,7 +279,7 @@ def test_observed_reversed_arc_roles():
         "opaque_arc.start",
         "opaque_arc.end",
     ]
-    anchor, _ = bind_dimensions(sketch, [["opaque_arc", "opaque_line"]], refs)
+    anchor, _, _ = bind_relationships(sketch, [["opaque_arc", "opaque_line"]], refs)
     assert anchor.points == ("opaque_arc.end",)
     with pytest.raises(ForgeError, match="endpoint roles"):
         observe_arc_order(
@@ -311,7 +310,7 @@ def test_geometric_binding_uses_observed_references():
         ),
     )
     sketch = replace(sketch, dimensions=relations)
-    commands = bind_constraints(sketch, [["opaqueA"], ["opaqueB"]])
+    _, _, commands = bind_relationships(sketch, [["opaqueA"], ["opaqueB"]])
     assert [command.to_dict() for command in commands] == [
         {
             "command": "sketch.constraint.horizontal_vertical",
@@ -379,7 +378,7 @@ def test_coordinate_command_binding():
     Then: Use its exact end alias, origin and explicit axis without scaling.
     """
     sketch = _coordinate_sketch()
-    _, commands = bind_dimensions(sketch, [["opaque"]])
+    _, commands, _ = bind_relationships(sketch, [["opaque"]])
     assert [command.to_dict() for command in commands] == [
         {
             "command": "sketch.dimension",
@@ -419,7 +418,7 @@ def test_wrong_or_missing_coordinate_observation(point, member, at):
     Then: Reject the wrong side, missing identity or invalid numbers.
     """
     sketch = _coordinate_sketch()
-    _, commands = bind_dimensions(sketch, [["opaque"]])
+    _, commands, _ = bind_relationships(sketch, [["opaque"]])
     good = {
         "curves": [{"id": "opaque", "end": "p9", "end_at": [12, 8]}],
         "points": [{"id": "p9", "at": [12, 8]}],
@@ -453,7 +452,7 @@ def test_coordinate_binding_uses_authored_arc_endpoint_order():
             (SketchCoordinateDimensionIR(SketchReferenceIR("vertex", 0, 0), "x", 10),),
         ),
     )
-    _, commands = bind_dimensions(sketch, [["arcID", "lineID"]], {"arcID"})
+    _, commands, _ = bind_relationships(sketch, [["arcID", "lineID"]], {"arcID"})
     assert commands[0].to_dict()["params"]["entities"] == ["origin", "arcID.end"]
 
 
@@ -474,7 +473,7 @@ def test_point_on_curve_preserves_typed_intent():
         ),
     )
     sketch = replace(sketch, dimensions=relations)
-    (command,) = bind_constraints(sketch, [["a"], ["b"]])
+    _, _, (command,) = bind_relationships(sketch, [["a"], ["b"]])
     assert command.to_dict() == {
         "command": "sketch.constraint.coincident",
         "params": {"a": "b.center", "b": "a", "if_redundant": "refuse"},
@@ -675,11 +674,13 @@ def test_projection_command_and_inspection_are_exact():
         observe_projection(command, {**reply, "already_projected": ["link"]})
     with pytest.raises(ForgeError):
         bind_projection(target.projections[0], 17, ((),))
-    (constraint,) = bind_constraints(target, [["own"]], projected=("projected",))
+    _, _, (constraint,) = bind_relationships(target, [["own"]], projected=("projected",))
     assert constraint.a == "own.center" and constraint.b == "projected"
     for projected in ((), ("own",), ("",)):
         with pytest.raises(ForgeError):
-            bind_constraints(target, [["own"]], projected=projected)
+            bind_relationships(target, [["own"]], projected=projected)
+    with pytest.raises(ForgeError, match="Missing observed dimension source"):
+        bind_relationships(target, [], projected=("projected",))
 
 
 def test_unregistered_driving_dimension_refuses_native_binding():
@@ -714,4 +715,4 @@ def test_unregistered_driving_dimension_refuses_native_binding():
         ),
     )
     with pytest.raises(ForgeError, match="Unsupported driving dimension binding."):
-        bind_dimensions(sketch, [["opaque"]])
+        bind_relationships(sketch, [["opaque"]])
