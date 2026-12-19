@@ -8,7 +8,7 @@ from cbpf.backend.solidcraft.faces import NativeFace
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
-from cbpf.ir.shape import BodyMoveIR, BooleanIR, Face, Reference, ScalarXYZ, ShapeIR
+from cbpf.ir.shape import BodyMoveIR, BooleanIR, Face, Reference, ScalarXYZ, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
 from cbpf.shared.geometry.frame import Frame, dot, sub
@@ -103,7 +103,7 @@ def plan_extrusion_datum(reference: Reference) -> CardinalDatumPlan:
     return CardinalDatumPlan(None, origin, 1, False, basis)
 
 
-def _box_center(owner: ShapeIR) -> tuple[ScalarXYZ, BoxIR]:
+def _box_center(owner: Shape3DIR) -> tuple[ScalarXYZ, BoxIR]:
     geometry = owner.geometry
     if isinstance(geometry, BoxIR):
         return owner.primitive_center_coordinates(), geometry

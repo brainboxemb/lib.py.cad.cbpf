@@ -1,10 +1,10 @@
 """Read authored contour definitions through the shared operation history."""
 
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sketch import ContourIR, ProfileMoveIR, SketchIR
 
 
-def contours(shape: ShapeIR) -> tuple[ContourIR, ...]:
+def contours(shape: Shape3DIR) -> tuple[ContourIR, ...]:
     """Resolve all original profile sources without guessing their identities."""
     path = shape.operations.source_path("profile", include_definition=True)
     if not path:

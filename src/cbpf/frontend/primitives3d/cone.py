@@ -2,7 +2,7 @@
 
 from cbpf.frontend.parameters import Scalar, dimension_value, round_dimension
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import ConeIR, ShapeIR
+from cbpf.ir import ConeIR, Shape3DIR
 from cbpf.shared.geometry import Anchor, Axis, Vector
 
 
@@ -34,7 +34,7 @@ class Cone(Shape3D):
             name: Optional authored body name.
         """
         super().__init__(
-            ShapeIR(
+            Shape3DIR(
                 ConeIR(
                     round_dimension(r, d, label="base size"),
                     dimension_value(h),

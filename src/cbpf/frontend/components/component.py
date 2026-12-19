@@ -73,7 +73,7 @@ from cbpf.ir.exploded_view import (
 )
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
 from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
@@ -1073,7 +1073,7 @@ def _datum(
     candidates = [
         item
         for item in definition_of(path[-1]).objects
-        if isinstance(item, ShapeIR) and (body is None or item.name == body)
+        if isinstance(item, Shape3DIR) and (body is None or item.name == body)
     ]
     if len(candidates) != 1:
         raise ForgeError(

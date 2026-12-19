@@ -14,7 +14,7 @@ from cbpf.ir.operations.history import MaterialUse, Relation, lineage_of
 from cbpf.ir.primitives2d.contour import LineSegmentIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sketch import ContourIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
@@ -180,7 +180,7 @@ class CircularBoundary(ContourBoundary):
 
 
 def plan_named_member(
-    source: ShapeIR,
+    source: Shape3DIR,
     selection: Edges,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
@@ -224,7 +224,7 @@ def plan_named_member(
 
 
 def plan_named_edges(
-    source: ShapeIR,
+    source: Shape3DIR,
     selection: Edges,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
@@ -430,7 +430,7 @@ def bind_named_edges(
 
 
 def _material_contour(
-    source: ShapeIR,
+    source: Shape3DIR,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
 ) -> tuple[ContourIR, ContourBoundary]:

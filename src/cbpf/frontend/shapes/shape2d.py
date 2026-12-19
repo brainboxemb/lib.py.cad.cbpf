@@ -13,9 +13,9 @@ from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.sketch import _ACTIVE, _scope_error
 from cbpf.ir.sketch import (
     Boolean2DIR,
-    ProfileIR,
+    Entity2DIR,
     ProfileMoveIR,
-    SketchEntityIR,
+    Shape2DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.direction import Direction
@@ -28,19 +28,19 @@ class Shape2D(Shape):
     sketch, movement updates the registered entity in place.
     """
 
-    def __init__(self, entity: ProfileIR) -> None:
+    def __init__(self, entity: Shape2DIR) -> None:
         """Register a primitive only when an explicit sketch is active."""
         self._owner = _ACTIVE.get()
         self._index: int | None = None
         self._entity = entity
         if self._owner is not None:
-            if not isinstance(entity, SketchEntityIR):
+            if not isinstance(entity, Entity2DIR):
                 raise _scope_error("Use planar Boolean expressions outside Sketch.")
             self._index = self._owner._append(entity)
         else:
             register(self)
 
-    def to_ir(self) -> ProfileIR:
+    def to_ir(self) -> Shape2DIR:
         """Return the immutable value or successfully completed sketch entity."""
         if self._owner is None:
             return self._entity

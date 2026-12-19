@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, coordinate, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.operations.history import OperationCollection, OrderedOperationCollection
 from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
@@ -19,7 +20,7 @@ from cbpf.ir.primitives2d.contour import (
 )
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
 from cbpf.ir.primitives2d.open_chain import OpenChainIR
-from cbpf.ir.primitives2d.profile import ProfileIR, SketchEntityIR
+from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.primitives2d.regular_polygon import RegularPolygon2DIR
 from cbpf.ir.primitives2d.rounded_rectangle import RoundedRectangle2DIR
@@ -46,12 +47,12 @@ __all__ = [
     "CurvedSlot2DIR",
     "Ellipse2DIR",
     "LineSegmentIR",
-    "ProfileIR",
+    "Shape2DIR",
     "ProfileMoveIR",
     "Rectangle2DIR",
     "RegularPolygon2DIR",
     "RoundedRectangle2DIR",
-    "SketchEntityIR",
+    "Entity2DIR",
     "SketchIR",
     "StraightSlot2DIR",
     "Text2DIR",
@@ -67,7 +68,7 @@ class SketchIR:
 
     name: str
     plane: Plane | ConstructionPlaneIR | Reference | Face
-    entities: tuple[SketchEntityIR, ...]
+    entities: tuple[Entity2DIR, ...]
     patterns: tuple[SketchOperationIR, ...] = ()
     offset: ScalarValue = 0
     origin: ScalarXYZ | None = None
@@ -123,7 +124,7 @@ class SketchIR:
                 (coordinate(x, "x"), coordinate(y, "y"), coordinate(z, "z")),
             )
         if not isinstance(self.entities, tuple) or not all(
-            isinstance(entity, SketchEntityIR) for entity in self.entities
+            isinstance(entity, Entity2DIR) for entity in self.entities
         ):
             raise ForgeError(
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
@@ -221,7 +222,7 @@ class SketchIR:
 
     def operation_source(
         self, operation: SketchOperationIR
-    ) -> ProfileIR | SketchOperationIR:
+    ) -> Shape2DIR | SketchOperationIR:
         """Resolve the source of one exact operation in this sketch."""
         try:
             index = self.operations.index_of(operation)

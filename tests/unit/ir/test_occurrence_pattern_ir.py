@@ -8,7 +8,7 @@ from cbpf.ir import (
     ModelIR,
     OccurrenceIR,
     OccurrencePatternIR,
-    ShapeIR,
+    Shape3DIR,
 )
 from cbpf.ir.component import PlacementIR
 from cbpf.ir.operations.history import (
@@ -31,7 +31,7 @@ def test_neutral_pattern_can_reference_exact_linked_occurrence():
     When: Construct a neutral pattern of that linked source.
     Then: Preserve its identity independently of adapter capability.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
     linked = OccurrenceIR(part)
     row = OccurrencePatternIR(linked, 3, 15, (3, 4, 0))
     model = ModelIR((part, linked, row))
@@ -46,7 +46,7 @@ def test_neutral_pattern_enforces_owner_chronology(case):
     When: Violate source chronology or add an incompatible later action.
     Then: Reject the invalid owner intent.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
     row = OccurrencePatternIR(part, 3, 15, (1, 0, 0))
     objects = {
         "missing": (row,),
@@ -65,15 +65,15 @@ def test_solid_sketch_and_occurrence_share_the_authored_operand_contract():
     When: Inspect their authored participants through the common contract.
     Then: Retain the original roles, identities and sketch-local source address.
     """
-    stock = ShapeIR(BoxIR(20, 20, 20))
-    tool = ShapeIR(BoxIR(2, 2, 2))
+    stock = Shape3DIR(BoxIR(20, 20, 20))
+    tool = Shape3DIR(BoxIR(2, 2, 2))
     cut = BooleanIR(stock, tool, "cut")
     seed = Circle2DIR(6)
     mirror = SketchMirrorIR(PatternSourceIR(0), "X")
     sketch = SketchIR("Owner", Plane.XY, (seed,), (mirror,))
     part = ComponentIR("Part", (stock,))
     linked = OccurrenceIR(part)
-    body = ShapeIR(cut)
+    body = Shape3DIR(cut)
     assembly = ComponentIR("Assembly", (part, linked), assembly=True)
 
     for operation in (cut, mirror, linked):

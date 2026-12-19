@@ -20,7 +20,7 @@ from cbpf import (
 )
 from cbpf.frontend.authoring import collect_component, collect_roots, register
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import BooleanIR, BoxIR, ShapeIR
+from cbpf.ir import BooleanIR, BoxIR, Shape3DIR
 from cbpf.ir.operations.history import MaterialUse, RestrictedMaterial
 from cbpf.ir.shape import SplitSideIR
 
@@ -266,13 +266,13 @@ def test_composite_preserves_order() -> None:
     a, b, c = Box(1, 2, 3), Box(2, 3, 4), Box(3, 4, 5)
     joined = a + b
     assert type(joined) is Shape3D
-    assert joined.to_ir() == ShapeIR(BooleanIR(a.to_ir(), b.to_ir()))
+    assert joined.to_ir() == Shape3DIR(BooleanIR(a.to_ir(), b.to_ir()))
     assert (a | b).to_ir() == joined.to_ir()
-    assert a.to_ir() == ShapeIR(BoxIR(1, 2, 3))
-    assert b.to_ir() == ShapeIR(BoxIR(2, 3, 4))
-    assert c.to_ir() == ShapeIR(BoxIR(3, 4, 5))
-    assert (a + b + c).to_ir() == ShapeIR(BooleanIR(joined.to_ir(), c.to_ir()))
-    assert (a + (b + c)).to_ir() == ShapeIR(BooleanIR(a.to_ir(), (b + c).to_ir()))
+    assert a.to_ir() == Shape3DIR(BoxIR(1, 2, 3))
+    assert b.to_ir() == Shape3DIR(BoxIR(2, 3, 4))
+    assert c.to_ir() == Shape3DIR(BoxIR(3, 4, 5))
+    assert (a + b + c).to_ir() == Shape3DIR(BooleanIR(joined.to_ir(), c.to_ir()))
+    assert (a + (b + c)).to_ir() == Shape3DIR(BooleanIR(a.to_ir(), (b + c).to_ir()))
     assert (b + a).to_ir() != joined.to_ir()
 
 
@@ -297,9 +297,9 @@ def test_ordered_cut_and_intersection() -> None:
     Then: The operators, grouping and operand order are retained.
     """
     a, b, c = Box(60, 40, 10), Box(20, 10, 20), Box(10, 10, 20)
-    assert (a - b).to_ir() == ShapeIR(BooleanIR(a.to_ir(), b.to_ir(), "cut"))
+    assert (a - b).to_ir() == Shape3DIR(BooleanIR(a.to_ir(), b.to_ir(), "cut"))
     assert (a - b).to_ir() != (b - a).to_ir()
-    assert (a & (b + c)).to_ir() == ShapeIR(
+    assert (a & (b + c)).to_ir() == Shape3DIR(
         BooleanIR(a.to_ir(), (b + c).to_ir(), "intersect")
     )
     assert ((a + b) - c).to_ir() != (a + (b - c)).to_ir()

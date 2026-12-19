@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
@@ -50,28 +50,28 @@ def test_repeated_associated_pivots(
         for key, value in values.items()
     }
     p = parameters
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(p["length_mm"], p["width_mm"], p["height_mm"]),
         position=(0, 3, -2),
         anchor="front_bottom_left",
         name="Stock",
     )
-    shifted = ShapeIR(BodyMoveIR(stock, (p["position_mm"], 0, 0)), name="Stock")
+    shifted = Shape3DIR(BodyMoveIR(stock, (p["position_mm"], 0, 0)), name="Stock")
     angles = (p["rx_deg"], p["ry_deg"], p["rz_deg"])
-    rotated = ShapeIR(BodyRotateIR(shifted, angles), name="Stock")
+    rotated = Shape3DIR(BodyRotateIR(shifted, angles), name="Stock")
     fixed = (2, -1, 1)
     first = (p["first_n"], 0.5, 2)
-    scaled = ShapeIR(ScaleIR(rotated, first, fixed), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    scaled = Shape3DIR(ScaleIR(rotated, first, fixed), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     center = ScalePivot.center()
     vertex = ScalePivot.vertex(Anchor.FRONT_TOP_RIGHT)
     first_pivot, second_pivot = (vertex, center) if first_vertex else (center, vertex)
-    associated_a = ShapeIR(ScaleIR(scaled, p["second_n"], first_pivot), name="Stock")
-    middle = ShapeIR(BodyRotateIR(associated_a, (0, p["middle_deg"], 0)), name="Stock")
-    associated_b = ShapeIR(
+    associated_a = Shape3DIR(ScaleIR(scaled, p["second_n"], first_pivot), name="Stock")
+    middle = Shape3DIR(BodyRotateIR(associated_a, (0, p["middle_deg"], 0)), name="Stock")
+    associated_b = Shape3DIR(
         ScaleIR(middle, (0.8, p["third_n"], 1.25), second_pivot), name="Stock"
     )
-    root = ShapeIR(BodyRotateIR(associated_b, (p["last_deg"], 0, 0)), name="Stock")
+    root = Shape3DIR(BodyRotateIR(associated_b, (p["last_deg"], 0, 0)), name="Stock")
     model = ModelIR((witness, root))
     authored = model.to_dict()
 

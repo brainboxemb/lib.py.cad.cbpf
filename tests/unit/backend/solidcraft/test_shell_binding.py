@@ -6,7 +6,7 @@ from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.faces import select_face
 from cbpf.backend.solidcraft.shell_faces import observe_shell_faces, shell_face_name
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ModelIR, ShapeIR, ShellIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR, ShellIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyRotateIR, BooleanIR, Face
@@ -23,9 +23,9 @@ def test_shell_binds_symbolic_thickness():
     Then: The solid.shell command retains wall_mm, both names and inward direction.
     """
     wall = ParameterIR("wall_mm", LiteralIR(2), "mm")
-    source = ShapeIR(BoxIR(80, 50, 30), name="Tray")
+    source = Shape3DIR(BoxIR(80, 50, 30), name="Tray")
     model = ModelIR(
-        (ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Tray"),)
+        (Shape3DIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Tray"),)
     )
 
     command = ShapeTranslator().translate(model)[-1].command
@@ -51,7 +51,7 @@ def test_shell_rejects_missing_or_duplicate_bound_faces(names):
     When: Bind missing, incomplete or duplicate SolidCraft face names.
     Then: ValueError rejects the binding before command serialization.
     """
-    source = ShapeIR(BoxIR(80, 50, 30))
+    source = Shape3DIR(BoxIR(80, 50, 30))
     command = ShellCommand(2, (Face(source, Faces.TOP), Face(source, Faces.BOTTOM)))
     with pytest.raises(ValueError, match="distinct exact shell faces"):
         command.bind("Tray", None).bind_faces(names)
@@ -66,7 +66,7 @@ def test_shell_requires_target_and_exact_face_bindings():
     When: Serialize without target or without exact face name.
     Then: ValueError rejects a missing body or face binding.
     """
-    source = ShapeIR(BoxIR(80, 50, 30))
+    source = Shape3DIR(BoxIR(80, 50, 30))
     command = ShellCommand(2, (Face(source, Faces.TOP),))
     with pytest.raises(ValueError, match="Expected one shell target"):
         command.bind(None, None)
@@ -83,9 +83,9 @@ def test_shell_lineage_distinguishes_floor_rim_and_stale_faces():
     Then: Floor, exterior and rim names resolve; a unique split descendant
           survives, while missing or ambiguous identities are rejected.
     """
-    source = ShapeIR(BoxIR(80, 50, 30))
+    source = Shape3DIR(BoxIR(80, 50, 30))
     shell = ShellIR(source, 2, (Faces.TOP,))
-    owner = ShapeIR(shell)
+    owner = Shape3DIR(shell)
     before = {
         "body": "Tray",
         "faces": [
@@ -141,15 +141,15 @@ def test_shell_face_provenance_preserves_native_history_boundaries():
     When: Resolve the shell-relative SolidCraft face name.
     Then: Follow the move but reject copied or unqualified rotated ancestry.
     """
-    source = ShapeIR(BoxIR(80, 50, 30))
+    source = Shape3DIR(BoxIR(80, 50, 30))
     shell = ShellIR(source, 2, (Faces.TOP,))
-    owner = ShapeIR(shell)
+    owner = Shape3DIR(shell)
     observed = {id(shell): {Faces.INNER_BOTTOM: ("F2:floor",)}}
-    moved = ShapeIR(BodyMoveIR(owner, (5, 0, 0)))
+    moved = Shape3DIR(BodyMoveIR(owner, (5, 0, 0)))
     assert shell_face_name(Face(moved, Faces.INNER_BOTTOM), observed) == "F2:floor"
     for geometry in (BodyCopyIR(owner), BodyRotateIR(owner, (0, 0, 90))):
         with pytest.raises(ForgeError) as caught:
-            shell_face_name(Face(ShapeIR(geometry), Faces.INNER_BOTTOM), observed)
+            shell_face_name(Face(Shape3DIR(geometry), Faces.INNER_BOTTOM), observed)
         assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
 
 
@@ -160,18 +160,18 @@ def test_shell_lineage_follows_only_the_exact_receiver():
     When: Query a Move after a receiver join, a tool join and the equal shell.
     Then: Retain the original shell name only on its receiver history.
     """
-    base = ShapeIR(BoxIR(80, 50, 30))
+    base = Shape3DIR(BoxIR(80, 50, 30))
     shell = ShellIR(base, 2, (Faces.TOP,))
-    owner = ShapeIR(shell)
+    owner = Shape3DIR(shell)
     observed = {id(shell): {Faces.INNER_BOTTOM: ("F2:floor",)}}
-    tool = ShapeIR(BoxIR(5, 5, 5))
-    joined = ShapeIR(BooleanIR(owner, tool, "join"))
-    moved = ShapeIR(BodyMoveIR(joined, (5, 0, 0)))
+    tool = Shape3DIR(BoxIR(5, 5, 5))
+    joined = Shape3DIR(BooleanIR(owner, tool, "join"))
+    moved = Shape3DIR(BodyMoveIR(joined, (5, 0, 0)))
     assert shell_face_name(Face(moved, Faces.INNER_BOTTOM), observed) == "F2:floor"
 
-    other = ShapeIR(ShellIR(base, 2, (Faces.TOP,)))
+    other = Shape3DIR(ShellIR(base, 2, (Faces.TOP,)))
     assert other == owner and other.geometry is not shell
-    for result in (ShapeIR(BooleanIR(tool, owner, "join")), other):
+    for result in (Shape3DIR(BooleanIR(tool, owner, "join")), other):
         with pytest.raises(ForgeError) as caught:
             shell_face_name(Face(result, Faces.INNER_BOTTOM), observed)
         assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"

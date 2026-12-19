@@ -2,7 +2,7 @@
 
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import BoxIR, ShapeIR
+from cbpf.ir import BoxIR, Shape3DIR
 from cbpf.shared.geometry import Anchor
 
 
@@ -34,7 +34,7 @@ class Box(Shape3D):
             ForgeError: A dimension is not a finite positive number.
         """
         super().__init__(
-            ShapeIR(
+            Shape3DIR(
                 BoxIR(
                     dimension_value(length),
                     dimension_value(width),

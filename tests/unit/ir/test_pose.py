@@ -8,7 +8,7 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.pose import OwnerPoses, Pose
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.scalar import BinaryIR, LiteralIR, scalar_value
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.rotation import rotation_matrix
 
@@ -41,7 +41,7 @@ def test_ordered_move_and_rotate_retain_translation_expression():
     When: Fold the ordered actions into one pose.
     Then: Rotation preserves position and the move keeps the parameter identity.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     spacing = ParameterIR("spacing_mm", LiteralIR(12), "mm")
     placed = Pose().apply(PlacementIR(part, "at", (spacing, 0, 0)))
     moved = placed.apply(PlacementIR(part, "move", (3, 0, 0)))
@@ -80,8 +80,8 @@ def test_owner_poses_preserve_copy_time_and_exact_occurrence_identity():
     When: Advance the same owner state before and after the source moves.
     Then: Preserve the original pose snapshot, parameter and exact identities.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
-    other = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
+    other = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     spacing = ParameterIR("spacing_mm", LiteralIR(12), "mm")
     initial = PlacementIR(part, "at", (spacing, 0, 0))
     linked = OccurrenceIR(part)
@@ -105,8 +105,8 @@ def test_owner_poses_reject_foreign_occurrence_before_use(linked):
     When: Fold a local owner prefix.
     Then: Reject missing exact source membership with the established diagnostic.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
-    foreign = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
+    foreign = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     action = OccurrenceIR(foreign) if linked else PlacementIR(foreign, "at", (10, 0, 0))
     message = (
         "Linked datum occurrence must retain its source."

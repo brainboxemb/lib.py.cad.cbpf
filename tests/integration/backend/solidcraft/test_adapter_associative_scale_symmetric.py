@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, CylinderIR, ModelIR, ShapeIR, SphereIR, TorusIR
+from cbpf.ir import BoxIR, CylinderIR, ModelIR, Shape3DIR, SphereIR, TorusIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.shape import BodyRotateIR, ScaleIR
@@ -50,18 +50,18 @@ def test_associated_centre_anchored_symmetric_primitive(
         geometry = TorusIR(p["size_mm"], p["minor_mm"])
     original_origin = (10, 3, -2)
     fixed = (2, -1, 1)
-    stock = ShapeIR(
+    stock = Shape3DIR(
         geometry, position=original_origin, anchor=Anchor.BACK_TOP_LEFT, name="Stock"
     )
     angles = (p["rx_deg"], 0, p["rz_deg"])
-    rotated = ShapeIR(BodyRotateIR(stock, angles), name="Stock")
-    scaled = ShapeIR(ScaleIR(rotated, (p["first_n"], 0.5, 2), fixed), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
-    associated = ShapeIR(
+    rotated = Shape3DIR(BodyRotateIR(stock, angles), name="Stock")
+    scaled = Shape3DIR(ScaleIR(rotated, (p["first_n"], 0.5, 2), fixed), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    associated = Shape3DIR(
         ScaleIR(scaled, (p["second_n"], 1.25, 0.75), ScalePivot.center()),
         name="Stock",
     )
-    root = ShapeIR(BodyRotateIR(associated, (0, p["last_deg"], 0)), name="Stock")
+    root = Shape3DIR(BodyRotateIR(associated, (0, p["last_deg"], 0)), name="Stock")
     model = ModelIR((witness, root))
     authored = model.to_dict()
 

@@ -9,7 +9,7 @@ from cbpf.ir.coordinates import ScalarXYZ, add_xyz
 from cbpf.ir.operations.history import Lineage, Shape3DOperationIR, SourceContinuity
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
+    from cbpf.ir.shape import Shape3DIR
     from cbpf.shared.geometry.frame import XYZ, Frame
 
 
@@ -24,7 +24,7 @@ class AuthoredOriginIR(Shape3DOperationIR, ABC):
 class SourceOperationIR(AuthoredOriginIR):
     """An operation whose authored origin follows its source by default."""
 
-    source: ShapeIR
+    source: Shape3DIR
     _source_continuity = SourceContinuity.STOP
 
     def lineage(self) -> Lineage:
@@ -43,7 +43,7 @@ class RigidDatumOperationIR(SourceOperationIR):
         """Preserve the source's eligibility without classifying its producer."""
         return self.source.has_associative_datum()
 
-    def associative_datum(self, owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
+    def associative_datum(self, owner: Shape3DIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
         """Resolve the source once and apply the operation and owner placement."""
         origin, basis = self.source.associative_datum(normal)
         origin, basis = self.transform_datum(origin, basis)

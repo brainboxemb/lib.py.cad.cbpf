@@ -1,23 +1,20 @@
 """Neutral planar profile interface and shared coordinate invariants."""
 
 import math
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from typing import Literal, Self
 
+from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 
-class ProfileIR(ABC):
-    """Base for immutable planar material expressions."""
-
-    @abstractmethod
-    def to_dict(self) -> dict[str, object]:
-        """Serialize the authored expression."""
-
-
-class SketchEntityIR(ProfileIR):
+class Entity2DIR(Shape2DIR):
     """Positioned closed entity with immutable local geometry."""
+
+    def is_profile_expression(self) -> bool:
+        """A closed planar entity defines a material expression."""
+        return True
 
     @property
     @abstractmethod

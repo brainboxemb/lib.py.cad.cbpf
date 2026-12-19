@@ -21,7 +21,7 @@ from cbpf.ir.parameter_edits import (
     resolve_parameter_edits,
 )
 from cbpf.ir.parameter_units import resolve_parameters
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 
 
 @dataclass(frozen=True)
@@ -66,7 +66,7 @@ class ModelIR:
                 for obj in self.objects
                 if not isinstance(obj, (PlacementIR, JointIR))
             )
-            if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
+            if len(roots) != 1 or not isinstance(roots[0], (Shape3DIR, ComponentIR)):
                 raise invalid_edit("Set parameters on one final body or component.")
             if self.configuration is not None and not self.configuration.switches:
                 raise invalid_edit("Combining configuration rows and set is deferred.")

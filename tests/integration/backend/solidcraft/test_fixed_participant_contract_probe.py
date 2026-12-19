@@ -5,7 +5,7 @@ import pytest
 from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.results import observe_fixed_owner, validate_transition
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyMoveIR
@@ -35,7 +35,7 @@ def test_fixed_participant_bound_cut_replay(
         sources += (("Sentinel", 30),)
     names = tuple(name for name, _ in sources)
     roots = tuple(
-        ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
+        Shape3DIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
         for name, x in sources
     )
 
@@ -184,9 +184,9 @@ def test_fixed_participants_with_independent_editable_moves(
     shift = ParameterIR("shift_mm", LiteralIR(30), "mm")
     targets = []
     for name, x in (("A", 0), ("B", 10)):
-        seed = ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
-        targets.append(ShapeIR(BodyMoveIR(seed, (shift, 0, 0)), name=name))
-    sentinel = ShapeIR(BoxIR(2, 2, 4), position=(7.5, 2.5, 2), name="Sentinel")
+        seed = Shape3DIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
+        targets.append(Shape3DIR(BodyMoveIR(seed, (shift, 0, 0)), name=name))
+    sentinel = Shape3DIR(BoxIR(2, 2, 4), position=(7.5, 2.5, 2), name="Sentinel")
     model = ModelIR((*targets, sentinel))
     values = {"shift_mm": 30, "depth_mm": 3}
     feature = None

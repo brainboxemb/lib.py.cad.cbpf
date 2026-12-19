@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
@@ -58,26 +58,26 @@ def test_exact_affine_corner_replay(corner, native_case, native_session, native_
         )
 
     point = pivot()
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(parameter("length_mm"), 4, parameter("height_mm")),
         position=(0, 3, 0),
         anchor="bottom",
         name="Stock",
     )
-    shifted = ShapeIR(BodyMoveIR(stock, (parameter("position_mm"), 0, 0)), name="Stock")
-    rotated = ShapeIR(
+    shifted = Shape3DIR(BodyMoveIR(stock, (parameter("position_mm"), 0, 0)), name="Stock")
+    rotated = Shape3DIR(
         BodyRotateIR(shifted, (0, 0, parameter("angle_deg"))), name="Stock"
     )
-    scaled = ShapeIR(
+    scaled = Shape3DIR(
         ScaleIR(rotated, (parameter("first_n"), 0.5, 2), (2, -1, 1)),
         name="Stock",
     )
-    moved = ShapeIR(BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock")
-    witness = ShapeIR(
+    moved = Shape3DIR(BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock")
+    witness = Shape3DIR(
         BoxIR(2, 2, 2), position=tuple(v + 1 for v in point), name="A_Witness"
     )
     anchor = next(a for a in Anchor if a.vector == (sx, sy, 2 * sz - 1))
-    associated = ShapeIR(
+    associated = Shape3DIR(
         ScaleIR(
             moved,
             (parameter("second_n"), 1.25, 0.75),
@@ -85,7 +85,7 @@ def test_exact_affine_corner_replay(corner, native_case, native_session, native_
         ),
         name="Stock",
     )
-    root = ShapeIR(
+    root = Shape3DIR(
         BodyRotateIR(associated, (0, 0, parameter("last_deg"))), name="Stock"
     )
     model = ModelIR((witness, root))

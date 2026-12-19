@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, DraftIR, ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, DraftIR, ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
@@ -26,11 +26,11 @@ def test_draft_saved_geometry(pull_sign, native_case, native_session, native_que
     length = ParameterIR("length_mm", LiteralIR(20), "mm")
     offset = ParameterIR("neutral_mm", LiteralIR(2), "mm")
     angle = ParameterIR("draft_deg", LiteralIR(5), "deg")
-    source = ShapeIR(BoxIR(length, width, 6), position=(10, 0, 0), name="Slide")
-    other = ShapeIR(BoxIR(5, 5, 5), position=(10, 30, 0), name="Other")
+    source = Shape3DIR(BoxIR(length, width, 6), position=(10, 0, 0), name="Slide")
+    other = Shape3DIR(BoxIR(5, 5, 5), position=(10, 30, 0), name="Other")
     model = ModelIR(
         (
-            ShapeIR(
+            Shape3DIR(
                 DraftIR(
                     source,
                     angle,
@@ -144,8 +144,8 @@ def test_draft_refuses_absent_cardinal_face(native_case, native_session):
             ),
         ),
     )
-    source = ShapeIR(ExtrudeIR(sketch, 20))
-    model = ModelIR((ShapeIR(DraftIR(source, 5, (Faces.FRONT,), Plane.YZ)),))
+    source = Shape3DIR(ExtrudeIR(sketch, 20))
+    model = ModelIR((Shape3DIR(DraftIR(source, 5, (Faces.FRONT,), Plane.YZ)),))
     with native_session(output, command) as backend:
         with pytest.raises(ForgeError) as caught:
             backend.execute(model)
@@ -169,8 +169,8 @@ def test_draft_standard_plane_default_pull(
     Then: The volume shrinks along the CBPF plane normal.
     """
     output, command = native_case(f"draft_standard_{plane.value}")
-    source = ShapeIR(BoxIR(20, 20, 20), position=position, name="Block")
-    model = ModelIR((ShapeIR(DraftIR(source, 5, faces, plane), name="Block"),))
+    source = Shape3DIR(BoxIR(20, 20, 20), position=position, name="Block")
+    model = ModelIR((Shape3DIR(DraftIR(source, 5, faces, plane), name="Block"),))
     with native_session(output, command) as backend:
         backend.execute(model)
         (body,) = backend.measure()
@@ -202,13 +202,13 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
         offset=24,
     )
     length = ParameterIR("length_mm", LiteralIR(20), "mm")
-    source = ShapeIR(
+    source = Shape3DIR(
         ExtrudeIR(sketch, length, direction=Direction.NEGATIVE), name="Slide"
     )
-    other = ShapeIR(BoxIR(5, 5, 5), position=(10, 30, 0), name="Other")
+    other = Shape3DIR(BoxIR(5, 5, 5), position=(10, 30, 0), name="Other")
     angle = ParameterIR("draft_deg", LiteralIR(-5), "deg")
     neutral = ParameterIR("neutral_mm", LiteralIR(24), "mm")
-    drafted = ShapeIR(
+    drafted = Shape3DIR(
         DraftIR(
             source,
             angle,
@@ -319,9 +319,9 @@ def test_named_and_cardinal_draft(duplicate, native_case, native_session):
         tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(name) for name in ("front", "right", "back", "left")),
     )
-    source = ShapeIR(ExtrudeIR(profile, 6), name="Slide")
+    source = Shape3DIR(ExtrudeIR(profile, 6), name="Slide")
     cardinal = Faces.RIGHT if duplicate else Faces.FRONT
-    root = ShapeIR(
+    root = Shape3DIR(
         DraftIR(source, 5, ("right", cardinal), Plane.XY),
         name="Slide",
     )
@@ -370,7 +370,7 @@ def test_draft_four_named_key_faces(native_case, native_session, native_query):
         tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(f"s{i}") for i in range(6)),
     )
-    source = ShapeIR(
+    source = Shape3DIR(
         ExtrudeIR(
             SketchIR("Key", Plane.YZ, (profile,), offset=outer),
             length,
@@ -380,7 +380,7 @@ def test_draft_four_named_key_faces(native_case, native_session, native_query):
     )
     model = ModelIR(
         (
-            ShapeIR(
+            Shape3DIR(
                 DraftIR(
                     source,
                     angle,

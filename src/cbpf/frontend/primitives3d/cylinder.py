@@ -2,7 +2,7 @@
 
 from cbpf.frontend.parameters import Scalar, dimension_value, round_dimension
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import CylinderIR, ShapeIR
+from cbpf.ir import CylinderIR, Shape3DIR
 from cbpf.shared.geometry import Anchor, Axis, Vector
 
 
@@ -30,7 +30,7 @@ class Cylinder(Shape3D):
             name: Optional authored body name.
         """
         super().__init__(
-            ShapeIR(
+            Shape3DIR(
                 CylinderIR(round_dimension(r, d), dimension_value(h), axis),
                 anchor=anchor,
                 name=name,

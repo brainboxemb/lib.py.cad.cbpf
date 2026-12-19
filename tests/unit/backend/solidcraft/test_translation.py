@@ -13,7 +13,7 @@ from cbpf.ir import (
     Circle2DIR,
     ModelIR,
     Rectangle2DIR,
-    ShapeIR,
+    Shape3DIR,
     SketchIR,
 )
 from cbpf.shared.geometry import Plane
@@ -33,7 +33,7 @@ def test_box_translation(dimensions, corner) -> None:
     When: The SolidCraft shape translator creates a command plan.
     Then: Both root and shape translation yield the exact expected BoxCommand.
     """
-    ir = ShapeIR(BoxIR(*dimensions))
+    ir = Shape3DIR(BoxIR(*dimensions))
     translator = ShapeTranslator()
     commands = translator.translate(ModelIR((ir,)))
     assert [step.command for step in commands] == [
@@ -49,15 +49,15 @@ def test_nested_placement() -> None:
     When: Each explicit IR tree is translated.
     Then: The ordered new/join targets, corners and final bound move are exact.
     """
-    a = ShapeIR(BoxIR(30, 30, 5))
-    b = ShapeIR(BoxIR(20, 20, 8), position=(0, 0, 6.5))
-    c = ShapeIR(BoxIR(10, 10, 5), position=(0, 0, 13))
-    left_join = ShapeIR(BooleanIR(ShapeIR(BooleanIR(a, b)), c))
-    right_join = ShapeIR(BooleanIR(a, ShapeIR(BooleanIR(b, c))))
+    a = Shape3DIR(BoxIR(30, 30, 5))
+    b = Shape3DIR(BoxIR(20, 20, 8), position=(0, 0, 6.5))
+    c = Shape3DIR(BoxIR(10, 10, 5), position=(0, 0, 13))
+    left_join = Shape3DIR(BooleanIR(Shape3DIR(BooleanIR(a, b)), c))
+    right_join = Shape3DIR(BooleanIR(a, Shape3DIR(BooleanIR(b, c))))
 
     translator = ShapeTranslator()
-    left = translator.translate_shape(ShapeIR(BodyMoveIR(left_join, (2, 0, 0))))
-    right = translator.translate_shape(ShapeIR(BodyMoveIR(right_join, (2, 0, 0))))
+    left = translator.translate_shape(Shape3DIR(BodyMoveIR(left_join, (2, 0, 0))))
+    right = translator.translate_shape(Shape3DIR(BodyMoveIR(right_join, (2, 0, 0))))
     for commands in (left, right):
         assert [step.command.operation for step in commands[:3]] == [
             "new",
@@ -87,10 +87,10 @@ def test_repeated_body_moves_preserve_history() -> None:
     When: The adapter translates the typed history.
     Then: Two separately bound native moves preserve order and offsets.
     """
-    a, b = ShapeIR(BoxIR(30, 30, 5)), ShapeIR(BoxIR(20, 20, 5))
-    joined = ShapeIR(BooleanIR(a, b))
-    moved_x = ShapeIR(BodyMoveIR(joined, (2, 0, 0)))
-    moved_y = ShapeIR(BodyMoveIR(moved_x, (0, 3, 0)))
+    a, b = Shape3DIR(BoxIR(30, 30, 5)), Shape3DIR(BoxIR(20, 20, 5))
+    joined = Shape3DIR(BooleanIR(a, b))
+    moved_x = Shape3DIR(BodyMoveIR(joined, (2, 0, 0)))
+    moved_y = Shape3DIR(BodyMoveIR(moved_x, (0, 3, 0)))
 
     plan = ShapeTranslator().translate_shape(moved_y)
     assert [step.target for step in plan] == [None, 0, 1, 2]
@@ -111,9 +111,9 @@ def test_two_composite_unions_are_not_flattened() -> None:
     When: The backend translates their final union.
     Then: Two new roots and three joins bind the correct target/tool indices.
     """
-    a, b, c, d = (ShapeIR(BoxIR(n, n, n)) for n in (30, 20, 10, 5))
-    left, right = ShapeIR(BooleanIR(a, b)), ShapeIR(BooleanIR(c, d))
-    intent = ShapeIR(BooleanIR(left, right))
+    a, b, c, d = (Shape3DIR(BoxIR(n, n, n)) for n in (30, 20, 10, 5))
+    left, right = Shape3DIR(BooleanIR(a, b)), Shape3DIR(BooleanIR(c, d))
+    intent = Shape3DIR(BooleanIR(left, right))
 
     plan = ShapeTranslator().translate_shape(intent)
     assert [step.command.operation for step in plan] == [
@@ -139,7 +139,7 @@ def test_plan_multiple_objects() -> None:
     When: The translator plans the model.
     Then: Two distinct named roots exist without target relationships.
     """
-    box = ShapeIR(BoxIR(1, 2, 3))
+    box = Shape3DIR(BoxIR(1, 2, 3))
     plan, roots = ShapeTranslator().plan_model(ModelIR((box, box)))
     assert roots == (0, 1)
     assert [step.command.body_name for step in plan] == ["Box", "Box2"]
@@ -153,11 +153,11 @@ def test_composite_tool_is_not_flattened() -> None:
     When: The adapter translates the intersection.
     Then: The final combine intersects A with the observed joined tool B.
     """
-    a = ShapeIR(BoxIR(60, 40, 10))
-    b = ShapeIR(BoxIR(20, 20, 20), position=(-5, 0, 0))
-    c = ShapeIR(BoxIR(20, 20, 20), position=(5, 0, 0))
-    tool = ShapeIR(BooleanIR(b, c))
-    intent = ShapeIR(BooleanIR(a, tool, "intersect"))
+    a = Shape3DIR(BoxIR(60, 40, 10))
+    b = Shape3DIR(BoxIR(20, 20, 20), position=(-5, 0, 0))
+    c = Shape3DIR(BoxIR(20, 20, 20), position=(5, 0, 0))
+    tool = Shape3DIR(BooleanIR(b, c))
+    intent = Shape3DIR(BooleanIR(a, tool, "intersect"))
 
     plan = ShapeTranslator().translate_shape(intent)
     assert [step.command.operation for step in plan] == [

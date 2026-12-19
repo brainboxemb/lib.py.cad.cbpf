@@ -3,28 +3,34 @@
 from dataclasses import dataclass
 
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.operations.history import OperandCollection, OperandReference, OperationIR
-from cbpf.ir.primitives2d.profile import ProfileIR, validate_position
+from cbpf.ir.primitives2d.profile import validate_position
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
-class Boolean2DIR(ProfileIR, OperationIR):
+class Boolean2DIR(Shape2DIR, OperationIR):
     """Planar set operation, distinct from a collection of sketch contours."""
 
     operation: str
-    left: ProfileIR
-    right: ProfileIR
+    left: Shape2DIR
+    right: Shape2DIR
 
     def __post_init__(self) -> None:
         """Reject invalid operations and non-planar operands."""
         if self.operation not in {"join", "cut", "intersect"} or not all(
-            isinstance(operand, ProfileIR) for operand in (self.left, self.right)
+            isinstance(operand, Shape2DIR) and operand.is_profile_expression()
+            for operand in (self.left, self.right)
         ):
             raise ForgeError(
                 "INVALID_BOOLEAN", "Expected two planar profiles.", "model_definition"
             )
+
+    def is_profile_expression(self) -> bool:
+        """Both operands must describe material regions."""
+        return self.left.is_profile_expression() and self.right.is_profile_expression()
 
     def operands(self) -> OperandCollection:
         """Retain the exact planar Boolean operands and their roles."""
@@ -46,15 +52,19 @@ class Boolean2DIR(ProfileIR, OperationIR):
 
 
 @dataclass(frozen=True)
-class ProfileMoveIR(ProfileIR, OperationIR):
+class ProfileMoveIR(Shape2DIR, OperationIR):
     """Translate a planar expression without changing either operand."""
 
-    source: ProfileIR
+    source: Shape2DIR
     offset: tuple[float | ScalarIR, float | ScalarIR]
 
     def __post_init__(self) -> None:
         """Validate local displacement."""
         validate_position(self.offset)
+
+    def is_profile_expression(self) -> bool:
+        """A move preserves the source's planar material classification."""
+        return self.source.is_profile_expression()
 
     def operands(self) -> OperandCollection:
         """Retain the original planar expression without a second history."""

@@ -28,6 +28,7 @@ from cbpf.ir.dimensions import (
     positive_scalar_dimension,
 )
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.geometry import ShapeIR
 from cbpf.ir.operations.history import (
     Continuity,
     Lineage,
@@ -115,13 +116,13 @@ __all__ = [
     "Reference",
     "ScalarValue",
     "ScalarXYZ",
-    "ShapeIR",
+    "Shape3DIR",
     "body_label",
 ]
 
 
 @dataclass(frozen=True)
-class ShapeIR:
+class Shape3DIR(ShapeIR):
     """One primitive or composite geometry with local XYZ position."""
 
     @property
@@ -221,11 +222,11 @@ class ShapeIR:
         """Return names on the supported ordered material history."""
         return tuple(name for name, _ in self.named_operations())
 
-    def named_operations(self) -> tuple[tuple[str, ShapeIR], ...]:
+    def named_operations(self) -> tuple[tuple[str, Shape3DIR], ...]:
         """Retain each named operation's exact authored result, newest first."""
         return self.operations.named_operations()
 
-    def join_operands(self) -> tuple[ShapeIR, ...]:
+    def join_operands(self) -> tuple[Shape3DIR, ...]:
         """Return the original receiver and the tools of a pure join spine."""
         return self.operations.join_operands()
 
@@ -249,7 +250,7 @@ class ShapeIR:
             )
         return names.index(second) - 1
 
-    def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
+    def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> Shape3DIR:
         """Return the same geometry at a relative displacement."""
         _require_move_source(self)
         offset = scalar_coordinates(x, y, z)
@@ -258,7 +259,7 @@ class ShapeIR:
         ):
             if offset == (0, 0, 0):
                 return self
-            return ShapeIR(BodyMoveIR(self, offset), name=self.name)
+            return Shape3DIR(BodyMoveIR(self, offset), name=self.name)
         px, py, pz = self.position
         return replace(
             self,
@@ -269,7 +270,7 @@ class ShapeIR:
             ),
         )
 
-    def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR:
+    def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> Shape3DIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
         if restricted_material(self) in (
             RestrictedMaterial.COMPLETE_SPLIT,
@@ -279,7 +280,7 @@ class ShapeIR:
         angles = scalar_rotation_angles(x, y, z)
         if angles == (0, 0, 0):
             return self
-        return ShapeIR(BodyRotateIR(self, angles), name=self.name)
+        return Shape3DIR(BodyRotateIR(self, angles), name=self.name)
 
     def positioned(
         self,
@@ -287,7 +288,7 @@ class ShapeIR:
         y: ScalarValue,
         z: ScalarValue,
         anchor: Anchor | str | None = None,
-    ) -> ShapeIR:
+    ) -> Shape3DIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
         restriction = restricted_material(self)
         if restriction is RestrictedMaterial.SCALED:
@@ -564,8 +565,8 @@ class BooleanIR(AuthoredOriginIR):
             and isinstance(geometry.source.plane, Face)
         )
 
-    left: ShapeIR
-    right: ShapeIR
+    left: Shape3DIR
+    right: Shape3DIR
     operation: Literal["join", "cut", "intersect"] = "join"
 
     def lineage(self) -> Lineage:
@@ -585,13 +586,13 @@ class BooleanIR(AuthoredOriginIR):
     def __post_init__(self) -> None:
         """Reject invalid direct IR input."""
         if (
-            not isinstance(self.left, ShapeIR)
-            or not isinstance(self.right, ShapeIR)
+            not isinstance(self.left, Shape3DIR)
+            or not isinstance(self.right, Shape3DIR)
             or self.operation not in {"join", "cut", "intersect"}
         ):
             raise ForgeError(
                 "INVALID_BOOLEAN",
-                "Expected two ShapeIR operands and join, cut or intersect.",
+                "Expected two Shape3DIR operands and join, cut or intersect.",
                 "model_definition",
             )
 
@@ -639,7 +640,7 @@ class BooleanIR(AuthoredOriginIR):
         )
 
     def associative_datum(
-        self, owner: ShapeIR, normal: XYZ
+        self, owner: Shape3DIR, normal: XYZ
     ) -> tuple[ScalarXYZ, Frame] | None:
         """Resolve the outermost support of an authored join."""
         if self.operation != "join":
@@ -686,21 +687,21 @@ class JointCutIR(Shape3DOperationIR):
             )
         )
 
-    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+    def material_dependencies(self) -> tuple[Shape3DIR, ...]:
         """All targets are dependencies; no arbitrary primary receiver."""
         return (*self.targets, self.tool)
 
-    targets: tuple[ShapeIR, ...]
-    tool: ShapeIR
+    targets: tuple[Shape3DIR, ...]
+    tool: Shape3DIR
 
     def __post_init__(self) -> None:
         """Validate identity without imposing an engine's supported scope."""
         if (
             not isinstance(self.targets, tuple)
             or len(self.targets) < 2
-            or not all(isinstance(target, ShapeIR) for target in self.targets)
+            or not all(isinstance(target, Shape3DIR) for target in self.targets)
             or len({id(target) for target in self.targets}) != len(self.targets)
-            or not isinstance(self.tool, ShapeIR)
+            or not isinstance(self.tool, Shape3DIR)
             or any(target is self.tool for target in self.targets)
         ):
             raise ForgeError(
@@ -732,13 +733,13 @@ class SplitIR(Shape3DOperationIR):
         """Expose the authored plane."""
         return (OperandReference("plane", self.plane),)
 
-    source: ShapeIR
+    source: Shape3DIR
     plane: Plane | ConstructionPlaneIR
     keep: Keep = Keep.BOTH
 
     def __post_init__(self) -> None:
         """Validate neutral intent without assigning a body count or engine identity."""
-        if not isinstance(self.source, ShapeIR) or not isinstance(
+        if not isinstance(self.source, Shape3DIR) or not isinstance(
             self.plane, (Plane, ConstructionPlaneIR)
         ):
             raise ForgeError(
@@ -783,17 +784,17 @@ class SplitSideIR:
         """This role is a retained result, not the complete partition."""
         return RestrictedMaterial.RETAINED_SPLIT
 
-    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+    def material_dependencies(self) -> tuple[Shape3DIR, ...]:
         """Retain the exact complete partition, not a copied stock."""
         return (self.producer,)
 
-    producer: ShapeIR
+    producer: Shape3DIR
     keep: Keep
 
     def __post_init__(self) -> None:
         """Require one complete producer and an explicit oriented role."""
         if (
-            not isinstance(self.producer, ShapeIR)
+            not isinstance(self.producer, Shape3DIR)
             or not isinstance(self.producer.geometry, SplitIR)
             or self.producer.geometry.keep is not Keep.BOTH
             or self.keep not in (Keep.POSITIVE, Keep.NEGATIVE)
@@ -828,13 +829,13 @@ class ScaleIR(AuthoredOriginIR):
         """Expose the authored pivot."""
         return (OperandReference("pivot", self.origin),)
 
-    source: ShapeIR
+    source: Shape3DIR
     factor: ScalarValue | ScalarXYZ = field(metadata={"unit_role": ""})
     origin: XYZ | ScalePivot = (0, 0, 0)
 
     def __post_init__(self) -> None:
         """Validate positive factors and the selected pivot."""
-        if not isinstance(self.source, ShapeIR):
+        if not isinstance(self.source, Shape3DIR):
             raise _invalid_scale("Expected one material source.")
         restriction = restricted_material(self.source)
         if restriction is not None and not restriction.accepts(MaterialUse.SCALE):
@@ -944,7 +945,7 @@ class ScaleIR(AuthoredOriginIR):
 class BodyMoveIR(RigidDatumOperationIR):
     """An ordered relative translation of a previously constructed body."""
 
-    source: ShapeIR
+    source: Shape3DIR
     offset: ScalarXYZ
 
     def lineage(self) -> Lineage:
@@ -962,7 +963,7 @@ class BodyMoveIR(RigidDatumOperationIR):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected XYZ offset.", "model_definition"
             )
-        if not isinstance(self.source, ShapeIR):
+        if not isinstance(self.source, Shape3DIR):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
@@ -1015,7 +1016,7 @@ class FeatureMirrorIR(SourceOperationIR):
             *(OperandReference("operation", node) for node in self.feature_sources()),
         )
 
-    source: ShapeIR
+    source: Shape3DIR
     plane: Plane | ConstructionPlaneIR
     operation_refs: tuple[int, ...]
 
@@ -1029,7 +1030,7 @@ class FeatureMirrorIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate exact authored references and the owner-local plane."""
-        if not isinstance(self.source, ShapeIR) or not isinstance(
+        if not isinstance(self.source, Shape3DIR) or not isinstance(
             self.plane, (Plane, ConstructionPlaneIR)
         ):
             raise ForgeError(
@@ -1042,7 +1043,7 @@ class FeatureMirrorIR(SourceOperationIR):
             self, "operation_refs", tuple(sorted(self.operation_refs, reverse=True))
         )
 
-    def feature_sources(self) -> tuple[ShapeIR, ...]:
+    def feature_sources(self) -> tuple[Shape3DIR, ...]:
         """Resolve the selected operations in their original timeline order."""
         return self.source.operations.resolve_refs(
             self.operation_refs, eligible=is_pattern_source
@@ -1070,7 +1071,7 @@ class BodyMirrorIR(SourceOperationIR):
         """Expose the authored plane."""
         return (OperandReference("plane", self.plane),)
 
-    source: ShapeIR
+    source: Shape3DIR
     plane: Plane | ConstructionPlaneIR
 
     def lineage(self) -> Lineage:
@@ -1084,7 +1085,7 @@ class BodyMirrorIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate one shape and an explicit named plane."""
-        if not isinstance(self.source, ShapeIR) or not isinstance(
+        if not isinstance(self.source, Shape3DIR) or not isinstance(
             self.plane, (Plane, ConstructionPlaneIR)
         ):
             raise ForgeError(
@@ -1126,7 +1127,7 @@ class BodyMirrorIR(SourceOperationIR):
 class BodyCopyIR(SourceOperationIR):
     """An independent native copy of an authored source body."""
 
-    source: ShapeIR
+    source: Shape3DIR
 
     def lineage(self) -> Lineage:
         """Expose the dependency without sharing its private receiver history."""
@@ -1139,7 +1140,7 @@ class BodyCopyIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate the source reference."""
-        if not isinstance(self.source, ShapeIR):
+        if not isinstance(self.source, Shape3DIR):
             raise ForgeError(
                 "INVALID_BODY_COPY", "Expected a source shape.", "model_definition"
             )
@@ -1153,7 +1154,7 @@ class BodyCopyIR(SourceOperationIR):
 class BodyRenameIR(RigidDatumOperationIR):
     """A native body rename retaining its source geometry."""
 
-    source: ShapeIR
+    source: Shape3DIR
     name: str
 
     def lineage(self) -> Lineage:
@@ -1166,7 +1167,7 @@ class BodyRenameIR(RigidDatumOperationIR):
 
     def __post_init__(self) -> None:
         """Require one source and an explicit nonempty label."""
-        if not isinstance(self.source, ShapeIR) or body_label(self.name) is None:
+        if not isinstance(self.source, Shape3DIR) or body_label(self.name) is None:
             raise ForgeError(
                 "INVALID_BODY_NAME", "Expected a source and name.", "model_definition"
             )
@@ -1191,7 +1192,7 @@ class BodyRenameIR(RigidDatumOperationIR):
 class BodyRotateIR(RigidDatumOperationIR):
     """Ordered rigid body rotation about the source's authored origin."""
 
-    source: ShapeIR
+    source: Shape3DIR
     angles: ScalarXYZ = field(metadata={"unit_role": "deg"})
 
     def lineage(self) -> Lineage:
@@ -1205,7 +1206,7 @@ class BodyRotateIR(RigidDatumOperationIR):
 
     def __post_init__(self) -> None:
         """Validate a typed source and finite nonzero XYZ degrees."""
-        if not isinstance(self.source, ShapeIR) or (
+        if not isinstance(self.source, Shape3DIR) or (
             not isinstance(self.angles, tuple) or len(self.angles) != 3
         ):
             raise ForgeError(
@@ -1273,7 +1274,7 @@ class BodyPatternIR(SourceOperationIR):
             result += (OperandReference("guide", self.path),)
         return result
 
-    source: ShapeIR
+    source: Shape3DIR
     kind: Literal["linear", "rectangular", "circular", "path"]
     counts: tuple[ScalarValue | None, ...] = field(metadata={"unit_role": ""})
     spacing: tuple[ScalarValue | None, ...]
@@ -1445,7 +1446,7 @@ class BodyPatternIR(SourceOperationIR):
                 self, "operation_refs", tuple(sorted(self.operation_refs, reverse=True))
             )
 
-    def feature_sources(self) -> tuple[ShapeIR, ...]:
+    def feature_sources(self) -> tuple[Shape3DIR, ...]:
         """Resolve the selected operations using the same offsets as FeatureMirrorIR."""
         if self.operation_refs is None:
             return ()
@@ -1453,7 +1454,7 @@ class BodyPatternIR(SourceOperationIR):
             self.operation_refs, eligible=is_pattern_source
         )
 
-    def feature_source(self) -> ShapeIR:
+    def feature_source(self) -> Shape3DIR:
         """Return the sole selected operation when a command requires one."""
         sources = self.feature_sources()
         if len(sources) != 1:
@@ -1555,14 +1556,14 @@ class BodyPatternIR(SourceOperationIR):
 class Face:
     """An unresolved native planar face on an exact authored Shape snapshot."""
 
-    owner: ShapeIR
+    owner: Shape3DIR
     selector: Faces
     local: bool = False
 
     def __post_init__(self) -> None:
         """Reject invalid face intent without consulting a kernel."""
         if (
-            not isinstance(self.owner, ShapeIR)
+            not isinstance(self.owner, Shape3DIR)
             or not isinstance(self.selector, Faces)
             or type(self.local) is not bool
         ):
@@ -1578,12 +1579,12 @@ class Face:
 class Reference:
     """A named reference point and orientation on a specific body definition."""
 
-    owner: ShapeIR
+    owner: Shape3DIR
     name: Literal["origin", "center", "top", "bottom", "left", "right", "front", "back"]
 
     def __post_init__(self) -> None:
         """Validate owner and authored reference name without resolving geometry."""
-        if not isinstance(self.owner, ShapeIR) or self.name not in {
+        if not isinstance(self.owner, Shape3DIR) or self.name not in {
             "origin",
             "center",
             "top",
@@ -1920,7 +1921,7 @@ class AlignmentIR(PrimitivePlacementIR):
 class EdgeModifierIR(SourceOperationIR):
     """One native edge modification and its authored selection."""
 
-    def operation_name_receiver(self) -> ShapeIR:
+    def operation_name_receiver(self) -> Shape3DIR:
         """Expose the exact material receiver of this named modifier."""
         return self.source
 
@@ -1934,7 +1935,7 @@ class EdgeModifierIR(SourceOperationIR):
 
     _source_continuity = SourceContinuity.RETAIN
 
-    source: ShapeIR
+    source: Shape3DIR
     size: ScalarValue
     edges: Edges
     kind: Literal["fillet", "chamfer"] = "fillet"
@@ -1945,7 +1946,7 @@ class EdgeModifierIR(SourceOperationIR):
     def __post_init__(self) -> None:
         """Validate the source, dimensions and asymmetric chamfer intent."""
         if (
-            not isinstance(self.source, ShapeIR)
+            not isinstance(self.source, Shape3DIR)
             or not isinstance(self.edges, Edges)
             or self.kind not in ("fillet", "chamfer")
             or type(self.flip) is not bool
@@ -2005,14 +2006,14 @@ class ShellIR(SourceOperationIR):
         """Expose the authored selection."""
         return (OperandReference("selection", self.open_faces),)
 
-    source: ShapeIR
+    source: Shape3DIR
     thickness: ScalarValue
     open_faces: tuple[Faces, ...]
 
     def __post_init__(self) -> None:
         """Validate positive wall thickness and distinct typed openings."""
         if (
-            not isinstance(self.source, ShapeIR)
+            not isinstance(self.source, Shape3DIR)
             or not isinstance(self.open_faces, tuple)
             or not self.open_faces
             or not all(face in CARDINAL_FACES for face in self.open_faces)
@@ -2048,7 +2049,7 @@ class DraftIR(SourceOperationIR):
             OperandReference("plane", self.neutral_plane),
         )
 
-    source: ShapeIR
+    source: Shape3DIR
     angle_deg: ScalarValue = field(metadata={"unit_role": "deg"})
     faces: tuple[Faces | str, ...]
     neutral_plane: Plane | ConstructionPlaneIR
@@ -2057,7 +2058,7 @@ class DraftIR(SourceOperationIR):
     def __post_init__(self) -> None:
         """Validate authored selection, signed angle and direction."""
         if (
-            not isinstance(self.source, ShapeIR)
+            not isinstance(self.source, Shape3DIR)
             or not isinstance(self.faces, tuple)
             or not self.faces
             or not all(
@@ -2196,7 +2197,7 @@ def body_label(name: str | None) -> str | None:
     return name.strip()
 
 
-def split_history(shape: ShapeIR) -> SplitIR | SplitSideIR | None:
+def split_history(shape: Shape3DIR) -> SplitIR | SplitSideIR | None:
     """Identify a partition reached through ordered relative moves."""
     origin = restricted_origin(shape)
     if origin is not None:
@@ -2221,12 +2222,12 @@ def _anchor_offset(geometry: PrimitiveGeometryIR, anchor: Anchor) -> XYZ:
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
 
 
-def _requires_ordered_literal_move(shape: ShapeIR) -> bool:
+def _requires_ordered_literal_move(shape: Shape3DIR) -> bool:
     """Keep ordered operations except direct analytic or attached placement."""
     return not isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
 
 
-def _require_move_source(shape: ShapeIR) -> None:
+def _require_move_source(shape: Shape3DIR) -> None:
     """Validate the material source shared by both Move authoring paths."""
     restriction = restricted_material(shape)
     if restriction is RestrictedMaterial.COMPLETE_SPLIT:

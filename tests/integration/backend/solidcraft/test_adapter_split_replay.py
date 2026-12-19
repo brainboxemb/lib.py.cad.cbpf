@@ -11,7 +11,7 @@ from cbpf.ir import (
     ExtrudeIR,
     LineSegmentIR,
     ModelIR,
-    ShapeIR,
+    Shape3DIR,
     SketchIR,
 )
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
@@ -32,15 +32,15 @@ def test_partition_saved_plane_and_height(native_case, native_session, native_qu
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(7), "mm")
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(20, 8, height),
         position=(10, 0, 0),
         anchor=Anchor.BOTTOM,
         name="Stock",
     )
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(40, 0, 0), name="Sentinel")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(40, 0, 0), name="Sentinel")
     plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0))
-    model = ModelIR((witness, ShapeIR(SplitIR(stock, plane))))
+    model = ModelIR((witness, Shape3DIR(SplitIR(stock, plane))))
     values = {"height_mm": 6, "section_mm": 7}
 
     def verify(backend):
@@ -132,12 +132,12 @@ def test_partition_concave_changes_cardinality(
         tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(f"s{i}") for i in range(len(points))),
     )
-    stock = ShapeIR(
+    stock = Shape3DIR(
         ExtrudeIR(SketchIR("StockProfile", Plane.XY, (contour,)), height),
         name="Stock",
     )
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    root = ShapeIR(SplitIR(stock, ConstructionPlaneIR(Plane.YZ, (section, 0, 0))))
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    root = Shape3DIR(SplitIR(stock, ConstructionPlaneIR(Plane.YZ, (section, 0, 0))))
     model = ModelIR((witness, root))
     values = {"height_mm": 6, "section_mm": 8}
 
@@ -224,13 +224,13 @@ def test_partition_linked_definition_before_placement(
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(7), "mm")
     offset = ParameterIR("offset_mm", LiteralIR(100), "mm")
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
     )
-    root = ShapeIR(SplitIR(stock, ConstructionPlaneIR(Plane.YZ, (section, 0, 0))))
+    root = Shape3DIR(SplitIR(stock, ConstructionPlaneIR(Plane.YZ, (section, 0, 0))))
     part = ComponentIR("Part", (root,))
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     model = ModelIR(
         (
             witness,
@@ -323,10 +323,10 @@ def test_partition_editable_angle(native_case, native_session, native_query):
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(2), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(30), "deg")
-    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    stock = Shape3DIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
-    model = ModelIR((witness, ShapeIR(SplitIR(stock, plane))))
+    model = ModelIR((witness, Shape3DIR(SplitIR(stock, plane))))
     values = {"height_mm": 6, "section_mm": 2, "angle_deg": 30}
 
     def expected(side):

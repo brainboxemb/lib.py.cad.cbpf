@@ -5,7 +5,7 @@ import pytest
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.edges import observe_join_inputs, validate_join_result
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BooleanIR, BoxIR, ExtrudeIR, Rectangle2DIR, ShapeIR
+from cbpf.ir import BooleanIR, BoxIR, ExtrudeIR, Rectangle2DIR, Shape3DIR
 from cbpf.ir.shape import BodyCopyIR, BodyMirrorIR, EdgeModifierIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Faces, Plane
@@ -17,20 +17,20 @@ def test_join_plan_binds_ordered_command_dependencies():
     When: Plan a modifier on two named join boundaries.
     Then: Retain the native join ordinals, not inherited names or tool handles.
     """
-    base = ShapeIR(ExtrudeIR(Rectangle2DIR(10, 10), 20), name="Base")
-    lip_y = ShapeIR(ExtrudeIR(Rectangle2DIR(6, 3), 16), name="LipY")
-    copy = ShapeIR(BodyCopyIR(lip_y), name="LipX").rotated(0, 0, 90)
-    lip_x = ShapeIR(BodyMirrorIR(copy, Plane.YZ), name="LipX")
-    lug = ShapeIR(ExtrudeIR(Rectangle2DIR(2, 2), 10), name="Lug")
-    first = ShapeIR(BooleanIR(base, lip_y), name="Base")
-    second = ShapeIR(BooleanIR(first, lip_x), name="Base")
-    body = ShapeIR(BooleanIR(second, lug), name="Base")
+    base = Shape3DIR(ExtrudeIR(Rectangle2DIR(10, 10), 20), name="Base")
+    lip_y = Shape3DIR(ExtrudeIR(Rectangle2DIR(6, 3), 16), name="LipY")
+    copy = Shape3DIR(BodyCopyIR(lip_y), name="LipX").rotated(0, 0, 90)
+    lip_x = Shape3DIR(BodyMirrorIR(copy, Plane.YZ), name="LipX")
+    lug = Shape3DIR(ExtrudeIR(Rectangle2DIR(2, 2), 10), name="Lug")
+    first = Shape3DIR(BooleanIR(base, lip_y), name="Base")
+    second = Shape3DIR(BooleanIR(first, lip_x), name="Base")
+    body = Shape3DIR(BooleanIR(second, lug), name="Base")
     selection = Edges.between(
         "Base", "LipY", faces=(Faces.RIGHT, Faces.BACK)
     ) + Edges.between("Base", "LipX", faces=(Faces.BACK, Faces.RIGHT))
 
     plan = ShapeTranslator().translate_shape(
-        ShapeIR(EdgeModifierIR(body, 0.8, selection), name="Base")
+        Shape3DIR(EdgeModifierIR(body, 0.8, selection), name="Base")
     )
     joins = tuple(
         i for i, step in enumerate(plan) if isinstance(step.command, CombineCommand)
@@ -47,7 +47,7 @@ def test_join_plan_binds_ordered_command_dependencies():
     assert not plan[-1].named_picks
 
     ordinary = ShapeTranslator().translate_shape(
-        ShapeIR(EdgeModifierIR(body, 0.8, Edges.VERTICAL), name="Base")
+        Shape3DIR(EdgeModifierIR(body, 0.8, Edges.VERTICAL), name="Base")
     )
     assert all(not step.join_edges for step in ordinary)
 
@@ -58,15 +58,15 @@ def test_direct_primitive_join_does_not_change_existing_lowering():
     When: Request cross-operand provenance or an existing selector.
     Then: The new request fails, without forcing a temporary tool body.
     """
-    base = ShapeIR(BoxIR(10, 10, 20), name="Base")
-    lip = ShapeIR(BoxIR(6, 3, 16), position=(2, -5, 0), name="Lip")
-    body = ShapeIR(BooleanIR(base, lip), name="Base")
+    base = Shape3DIR(BoxIR(10, 10, 20), name="Base")
+    lip = Shape3DIR(BoxIR(6, 3, 16), position=(2, -5, 0), name="Lip")
+    body = Shape3DIR(BooleanIR(base, lip), name="Base")
     scoped = Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK))
     with pytest.raises(ForgeError, match="separately realized join operands"):
-        ShapeTranslator().translate_shape(ShapeIR(EdgeModifierIR(body, 0.8, scoped)))
+        ShapeTranslator().translate_shape(Shape3DIR(EdgeModifierIR(body, 0.8, scoped)))
 
     plan = ShapeTranslator().translate_shape(
-        ShapeIR(EdgeModifierIR(body, 0.8, Edges.VERTICAL))
+        Shape3DIR(EdgeModifierIR(body, 0.8, Edges.VERTICAL))
     )
     assert not any(isinstance(step.command, CombineCommand) for step in plan)
 

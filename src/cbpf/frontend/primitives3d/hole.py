@@ -21,7 +21,7 @@ from cbpf.ir.primitives3d.hole import (
     validate_tip_angle,
 )
 from cbpf.ir.scalar import add_scalar, scalar_value, scale_scalar
-from cbpf.ir.shape import Face, Reference, ShapeIR
+from cbpf.ir.shape import Face, Reference, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Axis, Faces, Vector
 from cbpf.shared.geometry.frame import XYZ
@@ -130,7 +130,7 @@ class Hole:
             raise _invalid("Apply placed holes using +, not -.")
         return False
 
-    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+    def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
         raise _invalid("Place the hole first.")
 
     def _source_key(self) -> object:
@@ -326,7 +326,7 @@ class PlacedHole:
             )
         return _compose(tuple(members))
 
-    def to_ir(self, source: ShapeIR) -> HoleIR:
+    def to_ir(self, source: Shape3DIR) -> HoleIR:
         """Bind one operation to the exact authored receiver."""
         if self._following:
             raise _invalid("Apply a composition to a Shape, not one HoleIR.")
@@ -356,7 +356,7 @@ class PlacedHole:
             )
         return self._identity
 
-    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+    def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
         assert relation is Relation.JOIN
         members = self._members()
         require_owned(*(member._identity for member in members))
@@ -365,7 +365,7 @@ class PlacedHole:
                 require_owned(member.face.owner)
         steps = []
         for member in self._application_members():
-            receiver = ShapeIR(member.to_ir(receiver), name=receiver.name)
+            receiver = Shape3DIR(member.to_ir(receiver), name=receiver.name)
             steps.append(receiver)
         return Application(tuple(steps))
 

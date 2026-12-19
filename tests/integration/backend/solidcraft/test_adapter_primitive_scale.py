@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ConeIR, CylinderIR, ModelIR, ShapeIR, SphereIR, TorusIR
+from cbpf.ir import BoxIR, ConeIR, CylinderIR, ModelIR, Shape3DIR, SphereIR, TorusIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
@@ -33,13 +33,13 @@ def test_curved_scale_saved_replay(
         "frustum": ConeIR(size, 8, 2),
         "torus": TorusIR(size, 1.5),
     }[kind]
-    stock = ShapeIR(geometry, position=(0, 3, 0), name="Stock")
-    moved = ShapeIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    stock = Shape3DIR(geometry, position=(0, 3, 0), name="Stock")
+    moved = Shape3DIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     values = {"size_mm": 6, "position_mm": 10, "factor_n": 1.5}
     pivot = (2, -1, 1)
     factor = ParameterIR("factor_n", LiteralIR(1.5), "")
-    scaled = ShapeIR(
+    scaled = Shape3DIR(
         ScaleIR(moved, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"
     )
     model = ModelIR((witness, scaled))
@@ -152,9 +152,9 @@ def test_curved_scale_with_oblique_rotations(
         "frustum": ConeIR(size, 8, 2),
         "torus": TorusIR(size, 1.5),
     }[kind]
-    stock = ShapeIR(geometry, position=(0, 3, 0), name="Stock")
-    moved = ShapeIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    stock = Shape3DIR(geometry, position=(0, 3, 0), name="Stock")
+    moved = Shape3DIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     values = {
         "size_mm": 6,
         "position_mm": 10,
@@ -166,11 +166,11 @@ def test_curved_scale_with_oblique_rotations(
     first = ParameterIR("first_deg", LiteralIR(35), "deg")
     last = ParameterIR("last_deg", LiteralIR(-20), "deg")
     factor = ParameterIR("factor_n", LiteralIR(1.5), "")
-    rotated = ShapeIR(BodyRotateIR(moved, (0, first, 0)), name="Stock")
-    scaled = ShapeIR(
+    rotated = Shape3DIR(BodyRotateIR(moved, (0, first, 0)), name="Stock")
+    scaled = Shape3DIR(
         ScaleIR(rotated, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"
     )
-    root = ShapeIR(BodyRotateIR(scaled, (0, 0, last)), name="Stock")
+    root = Shape3DIR(BodyRotateIR(scaled, (0, 0, last)), name="Stock")
     model = ModelIR((witness, root))
 
     def verify(backend):
@@ -321,13 +321,13 @@ def test_oriented_primitive_scale_preserves_bounds_anchor(
         if kind == "cylinder"
         else ConeIR(size, height, 0 if kind == "cone" else 2, axis)
     )
-    source = ShapeIR(geometry, position=(0, 3, 0), anchor="back_top_left", name="Stock")
-    moved = ShapeIR(BodyMoveIR(source, (position, 0, 0)), name="Stock")
+    source = Shape3DIR(geometry, position=(0, 3, 0), anchor="back_top_left", name="Stock")
+    moved = Shape3DIR(BodyMoveIR(source, (position, 0, 0)), name="Stock")
     pivot = (2, -1, 1)
-    result_shape = ShapeIR(
+    result_shape = Shape3DIR(
         ScaleIR(moved, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"
     )
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     model = ModelIR((witness, result_shape))
     values = {"size_mm": 6, "height_mm": 8, "position_mm": 10, "factor_n": 1.5}
     unit = (

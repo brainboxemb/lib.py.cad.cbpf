@@ -10,7 +10,7 @@ from cbpf.backend.solidcraft.pattern_sources import (
 )
 from cbpf.ir.operations.history import Continuity, Relation, lineage_of
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, Face, ShapeIR, ShellIR
+from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, Face, Shape3DIR, ShellIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.faces import CARDINAL_FACES, Faces
 from cbpf.shared.geometry.frame import XYZ, dot
@@ -96,7 +96,7 @@ def shell_face_name(reference: Face, observed: dict[int, ShellFaceNames]) -> str
     return matches[0]
 
 
-def _shell_source(owner: ShapeIR) -> ShellIR | None:
+def _shell_source(owner: Shape3DIR) -> ShellIR | None:
     """Follow receiver-preserving history, never a copied or mirrored body."""
     for snapshot in owner.operations.snapshots():
         geometry = snapshot.geometry

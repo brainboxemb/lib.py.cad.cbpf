@@ -4,7 +4,7 @@ import pytest
 
 from cbpf.forge import Forge
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
-from cbpf.ir.shape import BodyMoveIR, ShapeIR, SplitIR
+from cbpf.ir.shape import BodyMoveIR, Shape3DIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep
 
@@ -31,9 +31,9 @@ def test_split_file_memory_and_explicit_selection(tmp_path):
     implicit = forge.load_model(SOURCE)
     assert forge.load_file_model(path).to_dict() == implicit.to_dict()
     partition, witness = implicit.objects
-    assert isinstance(partition, ShapeIR)
+    assert isinstance(partition, Shape3DIR)
     assert isinstance(partition.geometry, SplitIR)
-    assert isinstance(witness, ShapeIR) and witness.name == "Sentinel"
+    assert isinstance(witness, Shape3DIR) and witness.name == "Sentinel"
     selected = forge.load_model(SOURCE + "\nmodel = parts\n")
     assert selected.to_dict()["objects"] == implicit.to_dict()["objects"][:1]
     assert {p.name: p.unit for p in selected.parameters} == {
@@ -63,7 +63,7 @@ part.copy(name="Linked").move(x=60)
     assert isinstance(linked, OccurrenceIR) and linked.source is part
     assert isinstance(placement, PlacementIR) and placement.target is linked
     (root,) = part.objects
-    assert isinstance(root, ShapeIR) and isinstance(root.geometry, SplitIR)
+    assert isinstance(root, Shape3DIR) and isinstance(root.geometry, SplitIR)
     assert [(p.name, p.unit) for p in model.parameters] == [("section_mm", "mm")]
 
 
@@ -98,10 +98,10 @@ def test_retention_file_and_memory(tmp_path, keep):
     model = forge.load_model(source)
     assert forge.load_file_model(path).to_dict() == model.to_dict()
     partition, witness = model.objects
-    assert isinstance(partition, ShapeIR)
+    assert isinstance(partition, Shape3DIR)
     assert isinstance(partition.geometry, SplitIR)
     assert partition.geometry.keep is keep
-    assert isinstance(witness, ShapeIR) and witness.name == "Sentinel"
+    assert isinstance(witness, Shape3DIR) and witness.name == "Sentinel"
     assert {p.name: p.unit for p in model.parameters} == {
         "section_mm": "mm",
         "height_mm": "mm",
@@ -132,7 +132,7 @@ def test_retained_move_file_and_memory(tmp_path, keep):
     model = forge.load_model(source)
     assert forge.load_file_model(path).to_dict() == model.to_dict()
     (root,) = model.objects
-    assert isinstance(root, ShapeIR) and isinstance(root.geometry, BodyMoveIR)
+    assert isinstance(root, Shape3DIR) and isinstance(root.geometry, BodyMoveIR)
     first = root.geometry.source
     assert isinstance(first.geometry, BodyMoveIR)
     partition = first.geometry.source

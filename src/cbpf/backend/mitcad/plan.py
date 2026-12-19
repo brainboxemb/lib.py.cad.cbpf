@@ -6,7 +6,7 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.scalar import LiteralIR, ScalarIR
-from cbpf.ir.shape import Depth, EdgeModifierIR, HoleIR, ShapeIR
+from cbpf.ir.shape import Depth, EdgeModifierIR, HoleIR, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Faces
 
@@ -15,13 +15,13 @@ from cbpf.shared.geometry import Anchor, Faces
 class Plan:
     """One exact ordered source chain; all intent remains in the neutral IR."""
 
-    shapes: tuple[ShapeIR, ...]
+    shapes: tuple[Shape3DIR, ...]
     parameters: tuple[ParameterIR, ...]
 
     @classmethod
     def from_model(cls, model: ModelIR) -> "Plan":
         """Reject every unqualified combination before document mutation."""
-        if len(model.objects) != 1 or not isinstance(model.objects[0], ShapeIR):
+        if len(model.objects) != 1 or not isinstance(model.objects[0], Shape3DIR):
             raise unsupported("Mitcad first slice requires one solid root.")
         for parameter in model.parameters:
             if parameter.unit != "mm" or not isinstance(

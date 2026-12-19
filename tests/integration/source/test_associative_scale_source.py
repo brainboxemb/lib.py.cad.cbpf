@@ -4,7 +4,7 @@ import pytest
 
 from cbpf.forge import Forge
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BodyRotateIR, ScaleIR, ShapeIR
+from cbpf.ir.shape import BodyRotateIR, ScaleIR, Shape3DIR
 from cbpf.shared.geometry import Anchor
 from cbpf.shared.geometry.scale_pivot import ScalePivot
 
@@ -36,7 +36,7 @@ def test_associative_scale_file_and_memory(tmp_path):
     model = forge.load_model(SOURCE)
     assert forge.load_file_model(path).to_dict() == model.to_dict()
     (shape,) = model.objects
-    assert isinstance(shape, ShapeIR) and isinstance(shape.geometry, BodyRotateIR)
+    assert isinstance(shape, Shape3DIR) and isinstance(shape.geometry, BodyRotateIR)
     center = shape.geometry.source.geometry
     assert isinstance(center, ScaleIR) and center.origin == ScalePivot.center()
     corner = center.source.geometry

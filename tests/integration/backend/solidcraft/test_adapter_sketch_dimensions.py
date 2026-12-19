@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.contour import (
@@ -57,7 +57,7 @@ def test_circle_driving_size_and_solid_edit(
             (SketchLengthDimensionIR(SketchReferenceIR("curve", 0), kind, size),),
         ),
     )
-    model = ModelIR((ShapeIR(ExtrudeIR(sketch, 5)),))
+    model = ModelIR((Shape3DIR(ExtrudeIR(sketch, 5)),))
     path = output / "model.sc"
     with native_session(output, command) as backend:
         (identity,) = backend.execute(model).created_sketches
@@ -177,7 +177,7 @@ def test_related_arc_chord_edits(
         ),
     )
     path = output / "model.sc"
-    model = ModelIR((ShapeIR(ExtrudeIR(sketch, 5)),))
+    model = ModelIR((Shape3DIR(ExtrudeIR(sketch, 5)),))
     with native_session(output, command) as backend:
         (identity,) = backend.execute(model).created_sketches
         curves = _arc(backend, native_query, identity, 10, orientation * 90)
@@ -544,7 +544,7 @@ def test_geometric_arc_center_alignment(native_case, native_session, native_quer
         return curve["id"], chord["id"]
 
     with native_session(output, command) as backend:
-        model = ModelIR((ShapeIR(ExtrudeIR(sketch, 5)),))
+        model = ModelIR((Shape3DIR(ExtrudeIR(sketch, 5)),))
         (identity,) = backend.execute(model).created_sketches
         ids = check(backend, identity, 130)
         result = native_query(
@@ -614,7 +614,7 @@ def test_geometric_rectangle_extrusion(native_case, native_session, native_query
         return tuple(curve["id"] for curve in curves)
 
     with native_session(output, command) as backend:
-        model = ModelIR((ShapeIR(ExtrudeIR(sketch, 5)),))
+        model = ModelIR((Shape3DIR(ExtrudeIR(sketch, 5)),))
         (identity,) = backend.execute(model).created_sketches
         ids = check(backend, identity, 10, 15)
         for name, value in (("width_mm", 12), ("height_mm", 17)):
@@ -913,7 +913,7 @@ def _crown_model(
         ),
     )
     axis = AxisLineIR((0, 0, 0), (0, 0, 1))
-    return ModelIR((ShapeIR(RevolveIR(sketch, axis)),))
+    return ModelIR((Shape3DIR(RevolveIR(sketch, axis)),))
 
 
 def _crown(backend, query, identity, a, b, height, wall, radius, *, body=None):
@@ -1077,7 +1077,7 @@ def test_connected_line_arc_tangents(native_case, native_session, native_query):
         return tuple(curve["id"] for curve in (bottom, arc, top, closing))
 
     with native_session(output, command) as backend:
-        model = ModelIR((ShapeIR(ExtrudeIR(sketch, 5)),))
+        model = ModelIR((Shape3DIR(ExtrudeIR(sketch, 5)),))
         (identity,) = backend.execute(model).created_sketches
         ids = check(backend, identity, 10, 5)
         for name, value in (("radius_mm", 7), ("length_mm", 12)):
@@ -1173,7 +1173,7 @@ def test_connected_opposite_curvature_arcs(native_case, native_session, native_q
         return tuple(curve["id"] for curve in (first, second, right, bottom))
 
     with native_session(output, command) as backend:
-        model = ModelIR((ShapeIR(ExtrudeIR(sketch, 5)),))
+        model = ModelIR((Shape3DIR(ExtrudeIR(sketch, 5)),))
         (identity,) = backend.execute(model).created_sketches
         ids = check(backend, identity, 10, 6)
         for name, value in (("r1_mm", 12), ("r2_mm", 8)):
@@ -1539,7 +1539,7 @@ def test_related_major_roll_contour(native_case, native_session, native_query):
             ),
         ),
     )
-    sheet = ShapeIR(
+    sheet = Shape3DIR(
         SheetContourFlangeIR(sketch, SheetRuleIR("Roll Rule", 0.7, 0.8, 0.42), 8.4),
         name="Roll",
     )
@@ -1670,7 +1670,7 @@ def test_associative_projection_edits(kind, native_case, native_session, native_
             ),
         )
         reference = refs[1]
-    source = ShapeIR(ExtrudeIR(original, 2), name="SourceBody")
+    source = Shape3DIR(ExtrudeIR(original, 2), name="SourceBody")
     center = SketchReferenceIR("center", 0)
     target = SketchIR(
         "Target",
@@ -1691,7 +1691,7 @@ def test_associative_projection_edits(kind, native_case, native_session, native_
             ),
         ),
     )
-    model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3), name="TargetBody")))
+    model = ModelIR((source, Shape3DIR(ExtrudeIR(target, -3), name="TargetBody")))
     path = output / "model.sc"
 
     def check(backend, identities, value, target_radius):
@@ -1775,14 +1775,14 @@ def test_construction_projection_without_relation(
     output, command = native_case("projection_only")
     diameter = ParameterIR("diameter_mm", LiteralIR(10), "mm")
     original = SketchIR("Source", Plane.XY, (Circle2DIR(diameter),))
-    source = ShapeIR(ExtrudeIR(original, 2), name="SourceBody")
+    source = Shape3DIR(ExtrudeIR(original, 2), name="SourceBody")
     target = SketchIR(
         "Target",
         Plane.XY,
         (Circle2DIR(4, (20, 0)),),
         projections=(SketchProjectionIR(source, SketchReferenceIR("curve", 0)),),
     )
-    model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3), name="TargetBody")))
+    model = ModelIR((source, Shape3DIR(ExtrudeIR(target, -3), name="TargetBody")))
     path = output / "model.sc"
 
     def check(backend, identities, radius):
@@ -1873,7 +1873,7 @@ def test_two_projected_members_drive_one_center(
             ),
         ),
     )
-    source = ShapeIR(ExtrudeIR(original, 2), name="SourceBody")
+    source = Shape3DIR(ExtrudeIR(original, 2), name="SourceBody")
     center = SketchReferenceIR("center", 0)
     target = SketchIR(
         "TargetCircle",
@@ -1892,7 +1892,7 @@ def test_two_projected_members_drive_one_center(
         ),
         projections=tuple(SketchProjectionIR(source, refs[i]) for i in (1, 2)),
     )
-    model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3), name="TargetBody")))
+    model = ModelIR((source, Shape3DIR(ExtrudeIR(target, -3), name="TargetBody")))
     assert {parameter.name for parameter in model.parameters} == {
         "width_mm",
         "height_mm",
@@ -2040,11 +2040,11 @@ def test_related_extrusion_and_revolve_keep_independent_roots(
         ),
     )
     (crown,) = _crown_model().objects
-    assert isinstance(crown, ShapeIR)
+    assert isinstance(crown, Shape3DIR)
     model = ModelIR(
         (
-            ShapeIR(ExtrudeIR(disk, 4), name="DiskBody"),
-            ShapeIR(crown.geometry, name="CrownBody"),
+            Shape3DIR(ExtrudeIR(disk, 4), name="DiskBody"),
+            Shape3DIR(crown.geometry, name="CrownBody"),
         )
     )
     assert len(model.parameters) == 6

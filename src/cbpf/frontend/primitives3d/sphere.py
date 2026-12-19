@@ -2,7 +2,7 @@
 
 from cbpf.frontend.parameters import Scalar, round_dimension
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import ShapeIR, SphereIR
+from cbpf.ir import Shape3DIR, SphereIR
 from cbpf.shared.diagnostics import invalid_dimension
 from cbpf.shared.geometry import Anchor
 
@@ -31,4 +31,4 @@ class Sphere(Shape3D):
         if radius is not None and r is not None:
             raise invalid_dimension("size", "only one of radius, r or d")
         size = round_dimension(radius if radius is not None else r, d, as_radius=True)
-        super().__init__(ShapeIR(SphereIR(size), anchor=anchor, name=name))
+        super().__init__(Shape3DIR(SphereIR(size), anchor=anchor, name=name))

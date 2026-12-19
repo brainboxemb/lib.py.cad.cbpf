@@ -16,7 +16,7 @@ from cbpf.frontend.named_references import (
 from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.sketch import _scope_error, active_sketch
 from cbpf.ir.scalar import ScalarIR, scale_scalar
-from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, ProfileIR, ProfileMoveIR
+from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, Shape2DIR, ProfileMoveIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 
@@ -113,7 +113,7 @@ def allocate_names(
     return tuple(result)
 
 
-def _reflect(entity: ProfileIR, sx: int, sy: int) -> ProfileIR:
+def _reflect(entity: Shape2DIR, sx: int, sy: int) -> Shape2DIR:
     """Clone a contour and reflect coordinates without evaluating expressions."""
 
     def point(

@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import ParameterEditIR
@@ -23,7 +23,7 @@ def test_adapter_parameter_edit_save_reopen(
     length = ParameterIR("length_mm", LiteralIR(250), "mm")
     width = ParameterIR("width_mm", LiteralIR(27), "mm")
     driver = ParameterIR("target_length_mm", LiteralIR(50), "mm")
-    shape = ShapeIR(BoxIR(length, width, 4))
+    shape = Shape3DIR(BoxIR(length, width, 4))
     root = ComponentIR("Rail", (shape,)) if kind == "component" else shape
     value = driver if kind == "symbolic" else LiteralIR(50)
     edit = ParameterEditIR((("length_mm", value), ("width_mm", LiteralIR(30))))
@@ -81,7 +81,7 @@ def test_mixed_unit_parameter_batch(native_case, native_session, native_query):
     edit = ParameterEditIR(
         (("length_cm", BinaryIR("*", width, LiteralIR(2))), ("width_mm", driver))
     )
-    model = ModelIR((ShapeIR(BoxIR(length, width, 4)),), parameter_edits=(edit,))
+    model = ModelIR((Shape3DIR(BoxIR(length, width, 4)),), parameter_edits=(edit,))
     design = output / "model.sc"
     with native_session(output, command) as backend:
         backend.execute(model)
@@ -122,7 +122,7 @@ def test_failed_parameter_edit_invalidates_output(native_case, native_session):
     output, command = native_case("model_set_invalid")
     length = ParameterIR("length_mm", LiteralIR(250), "mm")
     model = ModelIR(
-        (ShapeIR(BoxIR(length, 27, 4)),),
+        (Shape3DIR(BoxIR(length, 27, 4)),),
         parameter_edits=(ParameterEditIR((("length_mm", LiteralIR(0)),)),),
     )
     with native_session(output, command) as backend:

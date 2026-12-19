@@ -21,7 +21,7 @@ from cbpf.ir.pattern_quantities import (
     validate_grid_indices,
 )
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.profile import ProfileIR
+from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
 
@@ -44,11 +44,11 @@ class PatternSourceIR:
 
     def resolve(
         self,
-        entities: tuple[ProfileIR, ...],
+        entities: tuple[Shape2DIR, ...],
         operations: tuple[SketchOperationIR, ...],
         *,
         before: int,
-    ) -> ProfileIR | SketchOperationIR:
+    ) -> Shape2DIR | SketchOperationIR:
         """Resolve the exact entity or an earlier operation in this owner."""
         limit = before if self.pattern else len(entities)
         if self.index >= limit:
@@ -73,7 +73,7 @@ class SketchOperationIR(OperationIR):
         """Retain the existing eligibility for a subsequent copy operation."""
         return True
 
-    def validate_source(self, source: ProfileIR | SketchOperationIR) -> None:
+    def validate_source(self, source: Shape2DIR | SketchOperationIR) -> None:
         """Validate the source resolved by the owning sketch."""
         if isinstance(source, SketchOperationIR) and not source.allows_copy_as_source():
             raise _invalid("Copying a suppressed grid is not yet supported.")
@@ -112,7 +112,7 @@ class RectangularPatternIR(SketchOperationIR):
         """A grid with omitted positions is not an eligible copy source."""
         return not self.suppress
 
-    def validate_source(self, source: ProfileIR | SketchOperationIR) -> None:
+    def validate_source(self, source: Shape2DIR | SketchOperationIR) -> None:
         """Keep the existing circle-only seed rule for omitted positions."""
         if self.suppress and (
             self.source.pattern or not isinstance(source, Circle2DIR)

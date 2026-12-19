@@ -32,7 +32,7 @@ from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import Face, Reference
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
-from cbpf.ir.sketch import SketchEntityIR, SketchIR
+from cbpf.ir.sketch import Entity2DIR, SketchIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
     PatternSourceIR,
@@ -99,7 +99,7 @@ class Sketch:
             require_owned(plane.owner)
         self._name = name
         self._plane = support
-        self._entities: list[SketchEntityIR] = []
+        self._entities: list[Entity2DIR] = []
         self._patterns: list[SketchOperationIR] = []
         self._intent: SketchIR | None = None
         self._chain: SketchChain | None = None
@@ -504,20 +504,20 @@ class Sketch:
         self._patterns.append(operation)
         return SketchPattern(self, len(self._patterns) - 1)
 
-    def _append(self, entity: SketchEntityIR) -> int:
+    def _append(self, entity: Entity2DIR) -> int:
         if self._chain is not None:
             raise _scope_error("Cannot mix an open chain with closed entities.")
         self._entities.append(entity)
         return len(self._entities) - 1
 
-    def _replace_entity(self, index: int, entity: SketchEntityIR) -> None:
+    def _replace_entity(self, index: int, entity: Entity2DIR) -> None:
         if _ACTIVE.get() is not self:
             raise _scope_error("Entity can only change in its active owner Sketch.")
         self._entities[index] = entity
 
     def _move(
         self, index: int, x: float | ScalarIR, y: float | ScalarIR
-    ) -> SketchEntityIR:
+    ) -> Entity2DIR:
         if _ACTIVE.get() is not self:
             raise _scope_error("Entity can only move in its active owner Sketch.")
         if (

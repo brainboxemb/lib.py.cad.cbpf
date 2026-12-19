@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir import BoxIR, Circle2DIR, ModelIR, Shape3DIR, SketchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
@@ -69,8 +69,8 @@ def test_adapter_independent_rectangular_replay(
         ("span_mm", 55, (0,), (0, -20, -40, -55)),
         ("row_count", 4, (0, -16, 16, -40), (0, -20, -40, -55)),
     )
-    stock = ShapeIR(BoxIR(240, 240, 8), name="Plate")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 200, 0), name="Witness")
+    stock = Shape3DIR(BoxIR(240, 240, 8), name="Plate")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(0, 200, 0), name="Witness")
     if is_sketch:
         row = RectangularPatternIR(
             PatternSourceIR(0),
@@ -99,14 +99,14 @@ def test_adapter_independent_rectangular_replay(
                 if kind == "select"
                 else None
             )
-            tool = ShapeIR(ExtrudeIR(sketch, None, through_all=True, profiles=profiles))
-            model = ModelIR((witness, ShapeIR(BooleanIR(stock, tool, "cut"))))
+            tool = Shape3DIR(ExtrudeIR(sketch, None, through_all=True, profiles=profiles))
+            model = ModelIR((witness, Shape3DIR(BooleanIR(stock, tool, "cut"))))
         else:
             model = ModelIR((sketch,))
     else:
-        source = ShapeIR(BoxIR(2, 2, 2), name="Seed")
+        source = Shape3DIR(BoxIR(2, 2, 2), name="Seed")
         if kind == "cut":
-            source = ShapeIR(BooleanIR(stock, ShapeIR(CylinderIR(2, 20)), "cut"))
+            source = Shape3DIR(BooleanIR(stock, Shape3DIR(CylinderIR(2, 20)), "cut"))
         pattern = BodyPatternIR(
             source,
             "rectangular",
@@ -120,7 +120,7 @@ def test_adapter_independent_rectangular_replay(
             suppress=omission if kind == "cut" else (),
             **options,
         )
-        model = ModelIR((witness, ShapeIR(pattern)))
+        model = ModelIR((witness, Shape3DIR(pattern)))
 
     def verify(backend, index):
         _, _, list_stations, extent_stations = states[index]

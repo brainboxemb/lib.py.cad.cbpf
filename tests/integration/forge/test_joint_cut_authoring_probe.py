@@ -7,7 +7,7 @@ from textwrap import indent
 import pytest
 
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
-from cbpf.ir.shape import JointCutIR, ShapeIR
+from cbpf.ir.shape import JointCutIR, Shape3DIR
 
 
 @pytest.mark.parametrize("linked", [False, True])
@@ -102,8 +102,8 @@ joint = cut(targets=(b, a), tool=tool)
             (root,) = part.objects
         else:
             sentinel, root = model.objects
-        assert isinstance(sentinel, ShapeIR) and sentinel.name == "Sentinel"
-        assert isinstance(root, ShapeIR)
+        assert isinstance(sentinel, Shape3DIR) and sentinel.name == "Sentinel"
+        assert isinstance(root, Shape3DIR)
         assert isinstance(root.geometry, JointCutIR)
         assert [target.name for target in root.geometry.targets] == ["B", "A"]
         authored = model.to_dict()

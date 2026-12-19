@@ -47,7 +47,7 @@ from cbpf.ir.component import (
 from cbpf.ir.model import ModelIR
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.shape import Face, Reference
-from cbpf.ir.sketch import ProfileIR, SketchIR
+from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.logging import Logger, get_logger
 
@@ -189,7 +189,7 @@ class SolidCraftBackend(Backend):
                         model.objects[0], execution_id, solids, sketches
                     ),
                 )
-            if len(model.objects) == 1 and isinstance(model.objects[0], ProfileIR):
+            if len(model.objects) == 1 and isinstance(model.objects[0], Shape2DIR):
                 raise ForgeError(
                     "BACKEND_UNSUPPORTED_OPERATION",
                     "Extrude an independent planar profile or use a named Sketch.",

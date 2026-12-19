@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR, add_scalar, scale_scalar
@@ -47,16 +47,16 @@ def test_symbolic_cylinder_grid(
         )
         for name, value in values.items()
     }
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(parameters["length_mm"], parameters["width_mm"], 5),
         anchor=Anchor.BOTTOM,
         name="Plate",
     )
-    cylinder = ShapeIR(
+    cylinder = Shape3DIR(
         CylinderIR(parameters["diameter_mm"], parameters["height_mm"], axis),
         anchor=Anchor.BOTTOM,
     )
-    moved = ShapeIR(
+    moved = Shape3DIR(
         BodyMoveIR(
             cylinder,
             (
@@ -219,15 +219,15 @@ def test_symbolic_cylinder_overlap_outside(
         )
         for name, value in initial.items()
     }
-    plate = ShapeIR(
+    plate = Shape3DIR(
         BoxIR(parameters["length_mm"], 40, 5), anchor=Anchor.BOTTOM, name="Plate"
     )
-    seed = ShapeIR(
+    seed = Shape3DIR(
         CylinderIR(parameters["diameter_mm"], parameters["height_mm"]),
         anchor=Anchor.BOTTOM,
     )
     seed_z = 3 if cut else 4
-    moved = ShapeIR(
+    moved = Shape3DIR(
         BodyMoveIR(
             seed,
             (
@@ -339,7 +339,7 @@ def test_symbolic_cylinder_overlap_outside(
 
 
 def _model(plate, moved, operation, counts, spacing):
-    tool = ShapeIR(
+    tool = Shape3DIR(
         BodyPatternIR(
             moved,
             "rectangular",
@@ -351,7 +351,7 @@ def _model(plate, moved, operation, counts, spacing):
             reversed=(False, False),
         )
     )
-    return ModelIR((ShapeIR(BooleanIR(plate, tool, operation)),))
+    return ModelIR((Shape3DIR(BooleanIR(plate, tool, operation)),))
 
 
 def _execute_grid(backend, model, operation, native_query):

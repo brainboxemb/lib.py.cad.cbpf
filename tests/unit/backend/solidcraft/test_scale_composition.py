@@ -7,7 +7,7 @@ from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, Shape3DIR
 from cbpf.ir.operations.history import (
     MaterialUse,
     RestrictedMaterial,
@@ -41,11 +41,11 @@ def test_scale_chain_uses_derived_rotation_pivot():
     """
     x = ParameterIR("position", LiteralIR(10))
     f = ParameterIR("factor", LiteralIR(1.5))
-    stock = ShapeIR(BoxIR(6, 4, 6), position=(0, 3, 0), anchor="bottom")
-    shifted = ShapeIR(BodyMoveIR(stock, (x, 0, 0)))
-    scaled = ShapeIR(ScaleIR(shifted, (f, 0.5, 2), (2, -1, 1)))
-    moved = ShapeIR(BodyMoveIR(scaled, (4, -2, 3)))
-    result = ShapeIR(BodyRotateIR(moved, (0, 0, 30)))
+    stock = Shape3DIR(BoxIR(6, 4, 6), position=(0, 3, 0), anchor="bottom")
+    shifted = Shape3DIR(BodyMoveIR(stock, (x, 0, 0)))
+    scaled = Shape3DIR(ScaleIR(shifted, (f, 0.5, 2), (2, -1, 1)))
+    moved = Shape3DIR(BodyMoveIR(scaled, (4, -2, 3)))
+    result = Shape3DIR(BodyRotateIR(moved, (0, 0, 30)))
     model = ModelIR((result,))
     commands, roots = ShapeTranslator().plan_model(model)
     assert roots == (4,)
@@ -116,21 +116,21 @@ def test_existing_neutral_continuation_and_plan_agree(
     When: Construct a consuming operation directly, bypassing the frontend.
     Then: Enforce the existing continuation matrix and preserve exact command use.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6))
+    stock = Shape3DIR(BoxIR(20, 8, 6))
     if history == "scale":
-        source = ShapeIR(ScaleIR(stock, 2))
+        source = Shape3DIR(ScaleIR(stock, 2))
     else:
         keep = Keep.POSITIVE if history == "retained" else Keep.BOTH
-        source = ShapeIR(SplitIR(stock, Plane.YZ, keep))
+        source = Shape3DIR(SplitIR(stock, Plane.YZ, keep))
 
     def construct():
         geometry = {
             "move": lambda: BodyMoveIR(source, (3, 0, 0)),
             "rotate": lambda: BodyRotateIR(source, (0, 0, 10)),
             "scale": lambda: ScaleIR(source, 2),
-            "cut": lambda: BooleanIR(source, ShapeIR(BoxIR(2, 2, 2)), "cut"),
+            "cut": lambda: BooleanIR(source, Shape3DIR(BoxIR(2, 2, 2)), "cut"),
         }[operation]()
-        result = ShapeIR(geometry)
+        result = Shape3DIR(geometry)
         owner = ComponentIR("Part", (result,)) if local else None
         ModelIR((owner,) if owner is not None else (result,))
         return result, owner
@@ -157,18 +157,18 @@ def test_restricted_origin_preserves_exact_receiver_and_role():
     When: Resolve the restriction and its authored origin.
     Then: Preserve the exact origin without crossing unrelated operations.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6))
-    scale = ShapeIR(ScaleIR(stock, 2))
-    moved_scale = ShapeIR(BodyMoveIR(scale, (1, 0, 0)))
-    rotated_scale = ShapeIR(BodyRotateIR(moved_scale, (0, 0, 10)))
+    stock = Shape3DIR(BoxIR(20, 8, 6))
+    scale = Shape3DIR(ScaleIR(stock, 2))
+    moved_scale = Shape3DIR(BodyMoveIR(scale, (1, 0, 0)))
+    rotated_scale = Shape3DIR(BodyRotateIR(moved_scale, (0, 0, 10)))
     state, origin = restricted_origin(rotated_scale)
     assert state is RestrictedMaterial.SCALED and origin is scale
     assert restricted_material(rotated_scale) is RestrictedMaterial.SCALED
     assert split_history(rotated_scale) is None
 
-    producer = ShapeIR(SplitIR(stock, Plane.YZ))
-    role = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
-    moved_role = ShapeIR(BodyMoveIR(role, (1, 0, 0)))
+    producer = Shape3DIR(SplitIR(stock, Plane.YZ))
+    role = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE))
+    moved_role = Shape3DIR(BodyMoveIR(role, (1, 0, 0)))
     state, origin = restricted_origin(moved_role)
     assert state is RestrictedMaterial.RETAINED_SPLIT and origin is role
     assert split_history(moved_role) is role.geometry
@@ -178,7 +178,7 @@ def test_restricted_origin_preserves_exact_receiver_and_role():
         producer,
     )
 
-    cut = ShapeIR(BooleanIR(scale, ShapeIR(BoxIR(2, 2, 2)), "cut"))
+    cut = Shape3DIR(BooleanIR(scale, Shape3DIR(BoxIR(2, 2, 2)), "cut"))
     assert restricted_origin(cut) is None
     with pytest.raises(ForgeError):
         ModelIR((cut,))
@@ -214,17 +214,17 @@ def test_owner_and_planner_consult_shared_continuation_policy(
     When: Validate ownership and separately plan the existing model.
     Then: Both independent checks consult the shared policy.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6))
-    siblings: tuple[ShapeIR, ...] = ()
+    stock = Shape3DIR(BoxIR(20, 8, 6))
+    siblings: tuple[Shape3DIR, ...] = ()
     if family == "scale":
-        source = ShapeIR(ScaleIR(stock, 2))
+        source = Shape3DIR(ScaleIR(stock, 2))
     elif family == "retained":
-        source = ShapeIR(SplitIR(stock, Plane.YZ, Keep.POSITIVE))
+        source = Shape3DIR(SplitIR(stock, Plane.YZ, Keep.POSITIVE))
     else:
-        partition = ShapeIR(SplitIR(stock, Plane.YZ))
-        source = ShapeIR(SplitSideIR(partition, Keep.POSITIVE))
-        siblings = (ShapeIR(SplitSideIR(partition, Keep.NEGATIVE)),)
-    moved = ShapeIR(BodyMoveIR(source, (1, 0, 0)))
+        partition = Shape3DIR(SplitIR(stock, Plane.YZ))
+        source = Shape3DIR(SplitSideIR(partition, Keep.POSITIVE))
+        siblings = (Shape3DIR(SplitSideIR(partition, Keep.NEGATIVE)),)
+    moved = Shape3DIR(BodyMoveIR(source, (1, 0, 0)))
     roots = (moved, *siblings)
     model = ModelIR(roots)
     original = RestrictedMaterial.accepts
@@ -253,12 +253,12 @@ def test_split_move_authoring_preserves_exact_retained_side(symbolic, keep, sele
     When: Move one retained or selected role with an authored offset.
     Then: Preserve exact role identity and the zero-offset identity rule.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6))
-    partition = ShapeIR(SplitIR(stock, Plane.YZ))
+    stock = Shape3DIR(BoxIR(20, 8, 6))
+    partition = Shape3DIR(SplitIR(stock, Plane.YZ))
     role = (
-        ShapeIR(SplitSideIR(partition, keep))
+        Shape3DIR(SplitSideIR(partition, keep))
         if selected
-        else ShapeIR(SplitIR(stock, Plane.YZ, keep))
+        else Shape3DIR(SplitIR(stock, Plane.YZ, keep))
     )
     dx = ParameterIR("shift_mm", LiteralIR(4), "mm") if symbolic else 4
     moved = role.translated(dx, 0, 0)
@@ -277,8 +277,8 @@ def test_complete_partition_move_is_refused(symbolic):
     When: Construct a Move through either neutral authoring path.
     Then: Both paths refuse the aggregate with the same diagnostic.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6))
-    partition = ShapeIR(SplitIR(stock, Plane.YZ))
+    stock = Shape3DIR(BoxIR(20, 8, 6))
+    partition = Shape3DIR(SplitIR(stock, Plane.YZ))
     dx = ParameterIR("shift_mm", LiteralIR(4), "mm") if symbolic else 4
     with pytest.raises(ForgeError) as convenience:
         partition.translated(dx, 0, 0)
@@ -296,12 +296,12 @@ def test_scale_and_split_share_stable_moved_stock_policy():
           annotated source before CAD execution.
     """
     dx = ParameterIR("shift_mm", LiteralIR(4), "mm")
-    stock = ShapeIR(BoxIR(20, 8, 6))
+    stock = Shape3DIR(BoxIR(20, 8, 6))
     moved = stock.translated(dx, 0, 0)
-    painted = ShapeIR(BoxIR(20, 8, 6), appearance="#AABBCC").translated(dx, 0, 0)
+    painted = Shape3DIR(BoxIR(20, 8, 6), appearance="#AABBCC").translated(dx, 0, 0)
 
-    scaled = ShapeIR(ScaleIR(moved, 2))
-    retained = ShapeIR(SplitIR(moved, Plane.YZ, Keep.POSITIVE))
+    scaled = Shape3DIR(ScaleIR(moved, 2))
+    retained = Shape3DIR(SplitIR(moved, Plane.YZ, Keep.POSITIVE))
     for result, command_name in (
         (scaled, "solid.scale"),
         (retained, "solid.split_body"),
@@ -317,8 +317,8 @@ def test_scale_and_split_share_stable_moved_stock_policy():
         assert model.to_dict() == before
 
     for result in (
-        ShapeIR(ScaleIR(painted, 2)),
-        ShapeIR(SplitIR(painted, Plane.YZ, Keep.POSITIVE)),
+        Shape3DIR(ScaleIR(painted, 2)),
+        Shape3DIR(SplitIR(painted, Plane.YZ, Keep.POSITIVE)),
     ):
         with pytest.raises(ForgeError, match="stable unannotated"):
             ShapeTranslator().plan_model(ModelIR((result,)))
@@ -329,12 +329,12 @@ def test_independent_restricted_histories_and_ordinary_root():
     When: Plan the same Move on all three.
     Then: Preserve the exact receivers and only mark the retained Split Move.
     """
-    scaled = ShapeIR(ScaleIR(ShapeIR(BoxIR(20, 8, 6)), 2))
-    retained = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ, Keep.POSITIVE))
-    ordinary = ShapeIR(BoxIR(20, 8, 6))
+    scaled = Shape3DIR(ScaleIR(Shape3DIR(BoxIR(20, 8, 6)), 2))
+    retained = Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, 6)), Plane.YZ, Keep.POSITIVE))
+    ordinary = Shape3DIR(BoxIR(20, 8, 6))
     dx = ParameterIR("shift_mm", LiteralIR(3), "mm")
     results = tuple(
-        ShapeIR(BodyMoveIR(source, (dx, 0, 0)))
+        Shape3DIR(BodyMoveIR(source, (dx, 0, 0)))
         for source in (scaled, retained, ordinary)
     )
     commands, roots = ShapeTranslator().plan_model(ModelIR(results))

@@ -31,7 +31,7 @@ from cbpf.ir.shape import (
     PrimitivePlacementIR,
     Reference,
     ScalarXYZ,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
 )
 from cbpf.ir.sheet_metal import is_direct_sheet_cut, valid_sheet_history
@@ -41,15 +41,15 @@ from cbpf.shared.geometry import Axis, Direction, Plane
 
 
 def plan_boolean(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: BooleanIR,
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
     *,
     sections: SectionFeaturePlanner,
-    moved_cylinder: tuple[ShapeIR, ...] | None = None,
-    pattern_tool_chain: tuple[ShapeIR, ...] | None = None,
+    moved_cylinder: tuple[Shape3DIR, ...] | None = None,
+    pattern_tool_chain: tuple[Shape3DIR, ...] | None = None,
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
     if moved_cylinder is not None:
@@ -229,7 +229,7 @@ def plan_boolean(
 
 
 def plan_joint_cut(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: JointCutIR,
     parent: tuple[float, float, float],
     context: PlanContext,
@@ -284,7 +284,7 @@ def plan_joint_cut(
     )
 
 
-def _stable_joint_target(node: ShapeIR) -> bool:
+def _stable_joint_target(node: Shape3DIR) -> bool:
     """Recognize only the measured stable scalar source history."""
     if (
         node.material is not None
@@ -301,13 +301,13 @@ def _stable_joint_target(node: ShapeIR) -> bool:
 
 
 def _plan_pattern_tool(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     boolean: BooleanIR,
     pattern: BodyPatternIR,
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
-    chain: tuple[ShapeIR, ...] | None,
+    chain: tuple[Shape3DIR, ...] | None,
 ) -> int:
     """Apply one eligible ordinary seed and repeat its observed material feature."""
     seed = pattern.source
@@ -372,8 +372,8 @@ def _plan_pattern_tool(
 
 
 def _moved_cylinder_center(
-    chain: tuple[ShapeIR, ...], position: tuple[float, float, float]
-) -> tuple[ShapeIR, ScalarXYZ]:
+    chain: tuple[Shape3DIR, ...], position: tuple[float, float, float]
+) -> tuple[Shape3DIR, ScalarXYZ]:
     """Compose relative offsets without evaluating the cylinder parameters."""
     offset: ScalarXYZ = position
     for node in chain[:-1]:
@@ -474,7 +474,7 @@ def _emit_face_extrusion(
 
 
 def _apply(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     parent: tuple[float, float, float],
     operation: str,
     target: int,
@@ -492,8 +492,8 @@ def _apply(
 
 
 def _composed_cut_leaves(
-    shape: ShapeIR, offset: ScalarXYZ, context: PlanContext
-) -> list[tuple[ShapeIR, ScalarXYZ]] | None:
+    shape: Shape3DIR, offset: ScalarXYZ, context: PlanContext
+) -> list[tuple[Shape3DIR, ScalarXYZ]] | None:
     """Distribute relative moves over an unnamed primitive union only."""
     if (
         context.is_copy_dependency(shape)
@@ -527,7 +527,7 @@ def _composed_cut_leaves(
     return None
 
 
-def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:
+def _has_material_owner(current: Shape3DIR, owner: Shape3DIR) -> bool:
     """Find an exact historical receiver before any later rigid transformation."""
     while current is not owner:
         if current.position != (0, 0, 0):

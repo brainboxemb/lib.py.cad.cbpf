@@ -17,7 +17,7 @@ from cbpf.shared.geometry.frame import XYZ, dot
 from cbpf.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import Face, ShapeIR
+    from cbpf.ir.shape import Face, Shape3DIR
 
 
 @dataclass(frozen=True)
@@ -122,7 +122,7 @@ class PlasticIR(SourceOperationIR):
             result += (OperandReference("support_face", self.face),)
         return result
 
-    source: ShapeIR
+    source: Shape3DIR
     feature: PlasticSpec
     position: XYZ
     face: Face | None = None
@@ -137,9 +137,9 @@ class PlasticIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""
-        from cbpf.ir.shape import Face, ShapeIR
+        from cbpf.ir.shape import Face, Shape3DIR
 
-        if not isinstance(self.source, ShapeIR) or not isinstance(
+        if not isinstance(self.source, Shape3DIR) or not isinstance(
             self.feature, (BossIR, LipIR, RestIR, SnapFitIR)
         ):
             raise _invalid("Expected one receiver and a typed plastic feature.")

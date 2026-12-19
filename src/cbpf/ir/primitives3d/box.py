@@ -12,7 +12,7 @@ from cbpf.shared.geometry import Anchor
 from cbpf.shared.geometry.frame import XYZ, Frame
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
+    from cbpf.ir.shape import Shape3DIR
 
 
 @dataclass(frozen=True)
@@ -57,7 +57,7 @@ class BoxIR(CentrallySymmetricPrimitiveIR):
         return self.half_extents()
 
     def associative_datum(
-        self, owner: "ShapeIR", normal: XYZ
+        self, owner: "Shape3DIR", normal: XYZ
     ) -> tuple[ScalarXYZ, Frame] | None:
         """Supply qualified analytic support when participating in a join."""
         return owner.primitive_cardinal_datum(normal, snap=False)

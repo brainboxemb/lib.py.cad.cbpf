@@ -26,7 +26,7 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
-    ShapeIR,
+    Shape3DIR,
 )
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import (
@@ -46,12 +46,12 @@ def test_named_pattern_binds_the_exact_earlier_command():
     When: Plan the pattern using the exact earlier operation reference.
     Then: Bind the same feature-producing command, not the later receiver result.
     """
-    base = ShapeIR(BoxIR(60, 40, 8))
-    tool = ShapeIR(CylinderIR(5, 20), position=(-10, 0, 0))
-    earlier = ShapeIR(BooleanIR(base, tool, "cut"), feature_name="Bore")
-    other = ShapeIR(CylinderIR(3, 20), position=(10, 0, 0))
-    receiver = ShapeIR(BooleanIR(earlier, other, "cut"))
-    direct = ShapeIR(
+    base = Shape3DIR(BoxIR(60, 40, 8))
+    tool = Shape3DIR(CylinderIR(5, 20), position=(-10, 0, 0))
+    earlier = Shape3DIR(BooleanIR(base, tool, "cut"), feature_name="Bore")
+    other = Shape3DIR(CylinderIR(3, 20), position=(10, 0, 0))
+    receiver = Shape3DIR(BooleanIR(earlier, other, "cut"))
+    direct = Shape3DIR(
         BodyPatternIR(receiver, "linear", (2,), (12,), (1, 0, 0), operation_refs=(1,))
     )
     direct_plan = ShapeTranslator().translate_shape(direct)
@@ -70,12 +70,12 @@ def test_named_composite_cut_retains_existing_native_combine_plan():
     When: Plan the named cut and an unnamed composed cut using exact offsets.
     Then: Preserve the named combine and refuse a linear multi-command cut span.
     """
-    base = ShapeIR(BoxIR(60, 40, 8))
-    first = ShapeIR(CylinderIR(5, 20), position=(-10, 0, 0))
-    second = ShapeIR(CylinderIR(3, 20), position=(-8, 0, 0))
-    tool = ShapeIR(BooleanIR(first, second, "join"))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"), feature_name="Bore")
-    named = ShapeIR(
+    base = Shape3DIR(BoxIR(60, 40, 8))
+    first = Shape3DIR(CylinderIR(5, 20), position=(-10, 0, 0))
+    second = Shape3DIR(CylinderIR(3, 20), position=(-8, 0, 0))
+    tool = Shape3DIR(BooleanIR(first, second, "join"))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"), feature_name="Bore")
+    named = Shape3DIR(
         BodyPatternIR(cut, "linear", (2,), (12,), (1, 0, 0), operation_refs=(0,))
     )
 
@@ -89,8 +89,8 @@ def test_named_composite_cut_retains_existing_native_combine_plan():
     assert selected.pattern_source
     assert selected.feature_target is cut
 
-    unnamed = ShapeIR(BooleanIR(base, tool, "cut"))
-    direct = ShapeIR(
+    unnamed = Shape3DIR(BooleanIR(base, tool, "cut"))
+    direct = Shape3DIR(
         BodyPatternIR(unnamed, "linear", (2,), (12,), (1, 0, 0), operation_refs=(0,))
     )
     with pytest.raises(ForgeError, match="Composed cut patterns require"):
@@ -103,16 +103,16 @@ def test_additive_pattern_binds_one_native_join(kind):
     When: Plan a rectangular pattern of the exact applied join.
     Then: Bind one native feature without creating or combining tool bodies.
     """
-    base = ShapeIR(BoxIR(60, 40, 8))
+    base = Shape3DIR(BoxIR(60, 40, 8))
     if kind == "cylinder":
-        tool = ShapeIR(CylinderIR(5, 6), position=(-10, -5, 6))
+        tool = Shape3DIR(CylinderIR(5, 6), position=(-10, -5, 6))
     else:
         sketch = SketchIR(
             "Seed", Face(base, Faces.TOP), (Rectangle2DIR(5, 4, (-10, -5)),)
         )
-        tool = ShapeIR(ExtrudeIR(sketch, 6))
-    applied = ShapeIR(BooleanIR(base, tool, "join"))
-    patterned = ShapeIR(
+        tool = Shape3DIR(ExtrudeIR(sketch, 6))
+    applied = Shape3DIR(BooleanIR(base, tool, "join"))
+    patterned = Shape3DIR(
         BodyPatternIR(
             applied,
             "rectangular",
@@ -143,10 +143,10 @@ def test_modifier_pattern_binds_exact_feature(kind):
     When: Plan the rectangular repetition of the exact modifier result.
     Then: Bind the modifier, not the preceding cut or its pattern.
     """
-    base = ShapeIR(BoxIR(80, 60, 8))
-    tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    grid = ShapeIR(
+    base = Shape3DIR(BoxIR(80, 60, 8))
+    tool = Shape3DIR(CylinderIR(6, 20), position=(-20, -15, 0))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    grid = Shape3DIR(
         BodyPatternIR(
             cut,
             "rectangular",
@@ -159,10 +159,10 @@ def test_modifier_pattern_binds_exact_feature(kind):
             operation_refs=(0,),
         )
     )
-    applied = ShapeIR(
+    applied = Shape3DIR(
         EdgeModifierIR(grid, 0.5, Edges("points", points=((-17, -15, 4),)), kind=kind)
     )
-    patterned = ShapeIR(
+    patterned = Shape3DIR(
         BodyPatternIR(
             applied,
             "rectangular",
@@ -192,12 +192,12 @@ def test_group_binds_supported_immediate_join():
     When: Plan a rectangular pattern selecting both exact operations.
     Then: Bind the two target-bound commands in their original order.
     """
-    base = ShapeIR(BoxIR(80, 60, 8))
-    cutter = ShapeIR(CylinderIR(2, 20), position=(-20, -15, 0))
-    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
-    tool = ShapeIR(CylinderIR(3, 5), position=(-10, -15, 5))
-    joined = ShapeIR(BooleanIR(cut, tool, "join"))
-    patterned = ShapeIR(
+    base = Shape3DIR(BoxIR(80, 60, 8))
+    cutter = Shape3DIR(CylinderIR(2, 20), position=(-20, -15, 0))
+    cut = Shape3DIR(BooleanIR(base, cutter, "cut"))
+    tool = Shape3DIR(CylinderIR(3, 5), position=(-10, -15, 5))
+    joined = Shape3DIR(BooleanIR(cut, tool, "join"))
+    patterned = Shape3DIR(
         BodyPatternIR(
             joined,
             "rectangular",
@@ -250,9 +250,9 @@ def test_pattern_omission_command_numbers(
     When: Translate a neutral feature pattern to its SolidCraft command.
     Then: Preserve symbolic quantities and exclude only the requested copies.
     """
-    base = ShapeIR(BoxIR(100, 100, 8))
-    tool = ShapeIR(CylinderIR(2, 20), position=(0, 0, 0))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    base = Shape3DIR(BoxIR(100, 100, 8))
+    tool = Shape3DIR(CylinderIR(2, 20), position=(0, 0, 0))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
     quantity = ParameterIR("copies_count", LiteralIR(count), "")
     extent = ParameterIR("extent_deg", LiteralIR(angle), "deg")
     args = {
@@ -286,7 +286,7 @@ def test_pattern_omission_command_numbers(
             direction2=(0, 1, 0),
         )
     pattern = BodyPatternIR(cut, kind, counts, spacing, (1, 0, 0), **args)
-    plan = ShapeTranslator().translate_shape(ShapeIR(pattern))
+    plan = ShapeTranslator().translate_shape(Shape3DIR(pattern))
     command = plan[-1].command
     assert isinstance(command, PatternCommand)
     assert command.feature_sources == (1,)
@@ -304,7 +304,7 @@ def test_sheet_feature_pattern_rejects_omission_before_execution():
     When: Plan the same rectangular cut pattern with and without omission.
     Then: Preserve the supported sheet pattern and reject sheet omission.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
             SheetRuleIR("Rule", 2, 2),
@@ -316,9 +316,9 @@ def test_sheet_feature_pattern_rejects_omission_before_execution():
         (Circle2DIR(4, (-15, -40)), Circle2DIR(4, (-15, -30))),
         offset=2,
     )
-    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    cut = Shape3DIR(BooleanIR(blank, Shape3DIR(ExtrudeIR(sketch, -4)), "cut"))
     for indices in ((), ((0, 1),)):
-        pattern = ShapeIR(
+        pattern = Shape3DIR(
             BodyPatternIR(
                 cut,
                 "rectangular",
@@ -350,15 +350,15 @@ def test_recursive_repeat_plan_binds_prior_command(prior, later):
     When: Repeat the generated features with another operation.
     Then: Bind only the prior repeat command on the exact receiver.
     """
-    base = ShapeIR(BoxIR(80, 60, 8))
-    tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    previous = ShapeIR(
+    base = Shape3DIR(BoxIR(80, 60, 8))
+    tool = Shape3DIR(CylinderIR(6, 20), position=(-20, -15, 0))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    previous = Shape3DIR(
         BodyPatternIR(cut, "linear", (2,), (10,), (1, 0, 0), operation_refs=(0,))
         if prior == "pattern"
         else FeatureMirrorIR(cut, Plane.YZ, (0,))
     )
-    root = ShapeIR(
+    root = Shape3DIR(
         BodyPatternIR(previous, "linear", (2,), (30,), (0, 1, 0), operation_refs=(0,))
         if later == "pattern"
         else FeatureMirrorIR(previous, Plane.XZ, (0,))
@@ -380,20 +380,20 @@ def test_recursive_full_group_plan_retains_explicit_seed_and_repeats():
     When: Mirror the complete group.
     Then: Bind the four exact preceding feature-producing commands.
     """
-    base = ShapeIR(BoxIR(80, 60, 8))
-    cut = ShapeIR(
-        BooleanIR(base, ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0)), "cut")
+    base = Shape3DIR(BoxIR(80, 60, 8))
+    cut = Shape3DIR(
+        BooleanIR(base, Shape3DIR(CylinderIR(6, 20), position=(-20, -15, 0)), "cut")
     )
-    bevel = ShapeIR(
+    bevel = Shape3DIR(
         EdgeModifierIR(
             cut, 0.5, Edges("points", points=((-17, -15, 4),)), kind="chamfer"
         )
     )
-    pair = ShapeIR(
+    pair = Shape3DIR(
         BodyPatternIR(bevel, "linear", (2,), (10,), (1, 0, 0), operation_refs=(1, 0))
     )
-    upper = ShapeIR(FeatureMirrorIR(pair, Plane.YZ, (2, 1, 0)))
-    root = ShapeIR(FeatureMirrorIR(upper, Plane.XZ, (3, 2, 1, 0)))
+    upper = Shape3DIR(FeatureMirrorIR(pair, Plane.YZ, (2, 1, 0)))
+    root = Shape3DIR(FeatureMirrorIR(upper, Plane.XZ, (3, 2, 1, 0)))
     plan = ShapeTranslator().translate_shape(root)
     assert len(plan) == 6
     assert all(step.pattern_source for step in plan[1:5])
@@ -413,10 +413,10 @@ def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(
     When: Select copies only or also select the original cut.
     Then: Expect an unchanged receiver only when every selected source is empty.
     """
-    base = ShapeIR(BoxIR(80, 60, 8))
-    tool = ShapeIR(CylinderIR(6, 20), position=(-20, -15, 0))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    prior = ShapeIR(
+    base = Shape3DIR(BoxIR(80, 60, 8))
+    tool = Shape3DIR(CylinderIR(6, 20), position=(-20, -15, 0))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    prior = Shape3DIR(
         BodyPatternIR(
             cut,
             "linear",
@@ -427,8 +427,8 @@ def test_empty_repeat_mirror_effect_is_derived_from_exact_selection(
             suppress=omit,
         )
     )
-    copies = ShapeIR(FeatureMirrorIR(prior, Plane.YZ, (0,)))
-    all_members = ShapeIR(FeatureMirrorIR(prior, Plane.YZ, (1, 0)))
+    copies = Shape3DIR(FeatureMirrorIR(prior, Plane.YZ, (0,)))
+    all_members = Shape3DIR(FeatureMirrorIR(prior, Plane.YZ, (1, 0)))
     command = ShapeTranslator().translate_shape(copies)[-1].command
     complete = ShapeTranslator().translate_shape(all_members)[-1].command
     assert isinstance(command, FeatureMirrorCommand)
@@ -468,9 +468,9 @@ def test_signed_pattern_omission_preserves_authored_wire(
     When: Translate signed pitches with authored alignment and reversal.
     Then: Preserve the signed values, reversal flags and exact omitted slots.
     """
-    base = ShapeIR(BoxIR(120, 100, 8))
-    tool = ShapeIR(CylinderIR(2, 20))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    base = Shape3DIR(BoxIR(120, 100, 8))
+    tool = Shape3DIR(CylinderIR(2, 20))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
     distances = tuple(
         ParameterIR(f"pitch{i}_mm", LiteralIR(p), "mm") if symbolic else p
         for i, p in enumerate(pitches)
@@ -488,7 +488,7 @@ def test_signed_pattern_omission_preserves_authored_wire(
         operation_refs=(0,),
         suppress=indices,
     )
-    command = ShapeTranslator().translate_shape(ShapeIR(pattern))[-1].command
+    command = ShapeTranslator().translate_shape(Shape3DIR(pattern))[-1].command
     assert command.params["skip"] == slots
     assert command.params["reversed"] is reverse[0]
     assert command.params["spacing1"] == ("pitch0_mm" if symbolic else pitches[0])
@@ -542,12 +542,12 @@ def test_feature_span_identity_is_independent_of_label(named, spans, accepted):
     When: Resolve complete, missing, unrelated or overlapping feature spans.
     Then: Admit only the exact nonoverlapping spans regardless of feature labels.
     """
-    base = ShapeIR(BoxIR(60, 40, 8))
-    first = ShapeIR(
-        BooleanIR(base, ShapeIR(CylinderIR(5, 20)), "cut"),
+    base = Shape3DIR(BoxIR(60, 40, 8))
+    first = Shape3DIR(
+        BooleanIR(base, Shape3DIR(CylinderIR(5, 20)), "cut"),
         feature_name="Bore" if named else None,
     )
-    second = ShapeIR(BooleanIR(first, ShapeIR(CylinderIR(3, 20)), "cut"))
+    second = Shape3DIR(BooleanIR(first, Shape3DIR(CylinderIR(3, 20)), "cut"))
     plan = ShapeTranslator().translate_shape(second)
     context = Mock(spec=PlanContext)
     context.step.side_effect = plan.__getitem__

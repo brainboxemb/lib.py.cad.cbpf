@@ -21,7 +21,7 @@ from cbpf.backend.solidcraft.sketch_projection import (
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
@@ -574,7 +574,7 @@ def test_open_arc_observed_continuation():
 
 
 def _projection_model():
-    source = ShapeIR(ExtrudeIR(SketchIR("Source", Plane.XY, (Circle2DIR(10),)), 2))
+    source = Shape3DIR(ExtrudeIR(SketchIR("Source", Plane.XY, (Circle2DIR(10),)), 2))
     projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
     target = SketchIR(
         "Target",
@@ -593,7 +593,7 @@ def _projection_model():
             ),
         ),
     )
-    return source, ShapeIR(ExtrudeIR(target, -3)), target
+    return source, Shape3DIR(ExtrudeIR(target, -3)), target
 
 
 @pytest.mark.verifies("VER-SKPROJ-BIND", id="TEST-SKPROJ-PLAN")

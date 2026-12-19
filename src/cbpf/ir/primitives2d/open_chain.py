@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, LineSegmentIR
 from cbpf.ir.primitives2d.profile import (
     invalid_contour,
@@ -42,7 +43,7 @@ class TangentArcSegmentIR:
 
 
 @dataclass(frozen=True)
-class OpenChainIR:
+class OpenChainIR(Shape2DIR):
     """Connected open path with one more point than segment."""
 
     points: tuple[tuple[float | ScalarIR, float | ScalarIR], ...]
@@ -80,6 +81,10 @@ class OpenChainIR:
                 raise invalid_contour(
                     "Tangent arc requires a preceding line and fixed endpoint."
                 )
+
+    def is_profile_expression(self) -> bool:
+        """An open path does not define a material region."""
+        return False
 
     def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
         """Expose the original open-path coordinates and segment seed values."""

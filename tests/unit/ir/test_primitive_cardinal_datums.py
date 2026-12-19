@@ -18,7 +18,7 @@ from cbpf.ir.shape import (
     PrimitivePlacementIR,
     Reference,
     ScaleIR,
-    ShapeIR,
+    Shape3DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
@@ -41,7 +41,7 @@ def test_rotated_cylinder_support_is_local(name, point, normal):
     When: Resolve the six authored local cardinal datums.
     Then: The axial and radial distances follow its orientation, not its AABB.
     """
-    owner = ShapeIR(CylinderIR(10, 40, Axis.X))
+    owner = Shape3DIR(CylinderIR(10, 40, Axis.X))
     reference = Reference(owner, name)
     datum = reference.primitive_datum()
     assert datum is not None
@@ -58,7 +58,7 @@ def test_symbolic_primitive_datum_retains_literal_inspection_boundary():
     Then: Support remains editable while numeric inspection still rejects.
     """
     height = ParameterIR("height_mm", LiteralIR(10), "mm")
-    owner = ShapeIR(BoxIR(20, 30, height), anchor=Anchor.BOTTOM)
+    owner = Shape3DIR(BoxIR(20, 30, height), anchor=Anchor.BOTTOM)
     reference = Reference(owner, "top")
     datum = reference.primitive_datum()
     assert datum is not None
@@ -77,7 +77,7 @@ def test_symbolic_sphere_support_preserves_qualified_expression():
     Then: Preserve the prior symbolic diameter/2 form and radius dependency.
     """
     radius = ParameterIR("radius_mm", LiteralIR(7), "mm")
-    datum = Reference(ShapeIR(SphereIR(radius)), "top").primitive_datum()
+    datum = Reference(Shape3DIR(SphereIR(radius)), "top").primitive_datum()
     assert datum is not None
     origin, _ = datum
     height = origin[2]
@@ -94,7 +94,7 @@ def test_unsupported_primitive_does_not_infer_support_from_bounds():
     When: Request a cardinal primitive support.
     Then: No qualified support is inferred and direct frame still rejects.
     """
-    owner = ShapeIR(ConeIR(10, 20, 2))
+    owner = Shape3DIR(ConeIR(10, 20, 2))
     reference = Reference(owner, "top")
     assert reference.primitive_datum() is None
     with pytest.raises(ForgeError, match="Expected a primitive datum"):
@@ -121,10 +121,10 @@ class _IndependentPrimitive(PrimitiveGeometryIR):
 def test_analytic_primitive_contract_is_not_a_closed_type_union():
     """Given: A test primitive implementing the analytic contract.
     When: Apply bounds anchors, movement and absolute placement.
-    Then: Resolve authored cardinal datums without a new ShapeIR type case.
+    Then: Resolve authored cardinal datums without a new Shape3DIR type case.
     """
     primitive = _IndependentPrimitive()
-    owner = ShapeIR(primitive, anchor=Anchor.BOTTOM)
+    owner = Shape3DIR(primitive, anchor=Anchor.BOTTOM)
     assert owner.primitive_geometry() is primitive
     assert owner.center_position() == (0, 0, 7)
     assert Reference(owner, "top").frame().point == (0, 0, 14)
@@ -142,8 +142,8 @@ def test_attachment_does_not_infer_a_mapping_for_an_unknown_primitive():
     When: Mate its bottom datum to an independent support.
     Then: Reject attachment without inferring an equivalent primitive.
     """
-    body = ShapeIR(_IndependentPrimitive())
-    support = ShapeIR(BoxIR(20, 20, 20))
+    body = Shape3DIR(_IndependentPrimitive())
+    support = Shape3DIR(BoxIR(20, 20, 20))
     with pytest.raises(ForgeError, match="Relative attachment is not qualified"):
         AttachmentIR(Reference(support, "right"), Reference(body, "bottom"))
 
@@ -162,8 +162,8 @@ def test_relative_primitive_placement_shares_exact_participants_and_frames(
     When: Apply the existing attachment or alignment and move the result.
     Then: Preserve the same participant contract and authored datum coordinates.
     """
-    child = ShapeIR(BoxIR(4, 6, 8), anchor=Anchor.BOTTOM)
-    support = ShapeIR(BoxIR(60, 40, 10))
+    child = Shape3DIR(BoxIR(4, 6, 8), anchor=Anchor.BOTTOM)
+    support = Shape3DIR(BoxIR(60, 40, 10))
     child_ref = Reference(child, "bottom")
     target_ref = Reference(support, "top")
     operation = operation_type(target_ref, child_ref)
@@ -181,7 +181,7 @@ def test_relative_primitive_placement_shares_exact_participants_and_frames(
         "child": child_ref.to_dict(),
     }
 
-    placed = ShapeIR(operation)
+    placed = Shape3DIR(operation)
     assert placed.origin_coordinates() == (0, 0, 5)
     assert placed.center_position() == (0, 0, 9)
     assert Reference(placed, "bottom").frame().point == (0, 0, 5)
@@ -207,7 +207,7 @@ def test_scale_pivot_anchored_center(primitive, expected):
     When: Resolve the associated center before scaling.
     Then: Preserve the exact relative center, not the constructor anchor.
     """
-    shape = ShapeIR(primitive, anchor=Anchor.FRONT_BOTTOM_LEFT)
+    shape = Shape3DIR(primitive, anchor=Anchor.FRONT_BOTTOM_LEFT)
     intent = ScaleIR(shape, 2, ScalePivot.center())
     assert intent.pivot_coordinates() == expected
 
@@ -219,7 +219,7 @@ def test_scale_pivot_nonmaterial_bounds_corner(primitive):
     Then: Refuse the corner instead of inferring material topology.
     """
     with pytest.raises(ForgeError, match="original Box") as error:
-        ScaleIR(ShapeIR(primitive), 2, ScalePivot.vertex(Anchor.BACK_TOP_RIGHT))
+        ScaleIR(Shape3DIR(primitive), 2, ScalePivot.vertex(Anchor.BACK_TOP_RIGHT))
     assert error.value.code == "INVALID_SCALE"
 
 
@@ -228,11 +228,11 @@ def test_scale_pivot_relative_vector_through_ordered_transforms():
     When: Resolve its original opposite corner.
     Then: Preserve the original material point through all three operations.
     """
-    stock = ShapeIR(BoxIR(6, 4, 8), anchor=Anchor.FRONT_BOTTOM_LEFT)
+    stock = Shape3DIR(BoxIR(6, 4, 8), anchor=Anchor.FRONT_BOTTOM_LEFT)
     shift = ParameterIR("shift_mm", LiteralIR(10), "mm")
-    moved = ShapeIR(BodyMoveIR(stock, (shift, 20, 30)))
-    rotated = ShapeIR(BodyRotateIR(moved, (0, 0, 90)))
-    scaled = ShapeIR(ScaleIR(rotated, (2, 3, 1), (10, 20, 30)))
+    moved = Shape3DIR(BodyMoveIR(stock, (shift, 20, 30)))
+    rotated = Shape3DIR(BodyRotateIR(moved, (0, 0, 90)))
+    scaled = Shape3DIR(ScaleIR(rotated, (2, 3, 1), (10, 20, 30)))
     point = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)
     actual = ScaleIR(scaled, 1, point).pivot_coordinates()
     assert tuple(map(scalar_value, actual)) == (2, 38, 38)
@@ -245,11 +245,11 @@ def test_scale_pivot_unsupported_producer(kind):
     Then: Refuse rather than following an arbitrary source dependency.
     """
     if kind == "cone":
-        shape = ShapeIR(ConeIR(6, 8))
+        shape = Shape3DIR(ConeIR(6, 8))
     elif kind == "rename":
-        shape = ShapeIR(BodyRenameIR(ShapeIR(BoxIR(6, 4, 8)), "Stock"))
+        shape = Shape3DIR(BodyRenameIR(Shape3DIR(BoxIR(6, 4, 8)), "Stock"))
     else:
-        shape = ShapeIR(_IndependentPrimitive())
+        shape = Shape3DIR(_IndependentPrimitive())
     with pytest.raises(ForgeError, match="stable symmetric primitive") as error:
         ScaleIR(shape, 2, ScalePivot.center())
     assert error.value.code == "INVALID_SCALE"

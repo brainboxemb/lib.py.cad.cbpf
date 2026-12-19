@@ -8,9 +8,9 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 def test_layer_dependencies() -> None:
     allowed = {
         "frontend/operations/extrusion.py": {
+            "cbpf.ir.geometry",
             "dataclasses",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.ir.primitives2d.profile",
             "cbpf.ir.profile_selection",
             "cbpf.ir.sketch",
             "cbpf.shared.geometry.direction",
@@ -54,6 +54,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/primitives2d/open_chain.py": {
+            "cbpf.ir.geometry",
             "dataclasses",
             "typing",
             "cbpf.ir.dimensions",
@@ -1021,11 +1022,10 @@ def test_layer_dependencies() -> None:
         },
         "frontend/shapes/__init__.py": set(),
         "frontend/shapes/shape.py": {
+            "cbpf.ir.geometry",
             "__future__",
             "abc",
             "typing",
-            "cbpf.ir.shape",
-            "cbpf.ir.primitives2d.profile",
         },
         "frontend/shapes/shape3d.py": {
             "cbpf.frontend.shapes.shape",
@@ -1131,6 +1131,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/extrude.py": {
+            "cbpf.ir.geometry",
             "typing",
             "cbpf.ir.profile_selection",
             "cbpf.ir.dimensions",
@@ -1212,6 +1213,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/__init__.py": {
+            "cbpf.ir.geometry",
             "cbpf.ir.loft",
             "cbpf.ir.revolve",
             "cbpf.ir.component",
@@ -1357,9 +1359,10 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/primitives2d/__init__.py": set(),
+        "ir/geometry.py": {"abc"},
         "ir/primitives2d/profile.py": {
+            "cbpf.ir.geometry",
             "typing",
-            "cbpf.ir.operations.history",
             "math",
             "abc",
             "cbpf.ir.scalar",
@@ -1446,6 +1449,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.scalar",
         },
         "ir/operations/profile.py": {
+            "cbpf.ir.geometry",
             "cbpf.ir.operations.history",
             "dataclasses",
             "cbpf.ir.dimensions",
@@ -1486,6 +1490,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry.plane",
         },
         "ir/sketch.py": {
+            "cbpf.ir.geometry",
             "cbpf.ir.operations.history",
             "cbpf.ir.sketch_reference",
             "cbpf.ir.sketch_dimensions",
@@ -1613,6 +1618,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "ir/shape.py": {
+            "cbpf.ir.geometry",
             "abc",
             "cbpf.ir.primitives3d.primitive",
             "cbpf.ir.pattern_quantities",

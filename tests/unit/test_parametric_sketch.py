@@ -19,7 +19,7 @@ from cbpf.backend.solidcraft.translators.primitives2d.contour import ContourTran
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.forge import Forge
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sketch import ContourIR
 
 
@@ -44,7 +44,7 @@ def test_script_retains_planar_dimensions_and_extrusion(tmp_path: Path):
         "height_mm",
     ]
     root = model.objects[0]
-    assert isinstance(root, ShapeIR)
+    assert isinstance(root, Shape3DIR)
     intent = root.geometry
     assert isinstance(intent, ExtrudeIR)
     plan = ExtrudeTranslator().translate(intent)

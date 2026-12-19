@@ -4,13 +4,13 @@ from dataclasses import dataclass, replace
 from typing import Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives2d.profile import SketchEntityIR, validate_position
+from cbpf.ir.primitives2d.profile import Entity2DIR, validate_position
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
-class Text2DIR(SketchEntityIR):
+class Text2DIR(Entity2DIR):
     """Literal lettering with scalar capital height and baseline position."""
 
     text: str

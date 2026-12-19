@@ -5,14 +5,14 @@ from dataclasses import fields, is_dataclass
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.configuration import (
     ConfigurationIR,
-    SuppressionSwitchIR,
     invalid_configuration,
+    SuppressionSwitchIR,
 )
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import receiver_history
 from cbpf.ir.parameter import parameter_references
 from cbpf.ir.scalar import LiteralIR, ScalarIR
-from cbpf.ir.shape import BooleanIR, ShapeIR
+from cbpf.ir.shape import BooleanIR, Shape3DIR
 from cbpf.ir.sheet_metal import is_optional_sheet_cut, valid_sheet_history
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_pattern import RectangularPatternIR
@@ -22,13 +22,13 @@ def automatic_pattern_configuration(
     objects: tuple[object, ...], config: ConfigurationIR | None
 ) -> ConfigurationIR | None:
     """Bind all opt-ins at the final owner; never split authored geometry."""
-    targets: dict[int, list[ShapeIR]] = {}
+    targets: dict[int, list[Shape3DIR]] = {}
 
     def collect(roots: tuple[object, ...]) -> None:
         for root in roots:
             if isinstance(root, ComponentIR):
                 collect(root.objects)
-            elif isinstance(root, ShapeIR):
+            elif isinstance(root, Shape3DIR):
                 for target in receiver_history(root):
                     geometry = target.geometry
                     if (

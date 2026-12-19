@@ -27,11 +27,11 @@ from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyMoveIR,
-    ShapeIR,
+    Shape3DIR,
     SplitSideIR,
     split_history,
 )
-from cbpf.ir.sketch import ProfileIR, SketchIR
+from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
 from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
@@ -61,7 +61,7 @@ class ComponentIR:
     """A local solid definition with one implicit identity occurrence."""
 
     name: str
-    objects: tuple[ShapeIR | ComponentIR | OccurrenceOperationIR, ...]
+    objects: tuple[Shape3DIR | ComponentIR | OccurrenceOperationIR, ...]
     occurrence_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
@@ -80,7 +80,7 @@ class ComponentIR:
             self, "occurrence_name", occurrence_label(self.occurrence_name)
         )
         if not self.objects or not all(
-            isinstance(obj, (ShapeIR, ComponentIR, OccurrenceOperationIR))
+            isinstance(obj, (Shape3DIR, ComponentIR, OccurrenceOperationIR))
             for obj in self.objects
         ):
             raise ForgeError(
@@ -283,7 +283,7 @@ class OccurrenceDatum:
     """A cardinal datum on one exact body in a semantic occurrence path."""
 
     path: tuple[ComponentIR | OccurrenceIR, ...]
-    shape: ShapeIR
+    shape: Shape3DIR
     anchor: Anchor
 
     def __post_init__(self) -> None:
@@ -300,7 +300,7 @@ class OccurrenceDatum:
         for parent, child in zip(self.path, self.path[1:]):
             if not any(item is child for item in definition_of(parent).objects):
                 raise _invalid_datum("Datum path must identify an exact child.")
-        if not isinstance(self.shape, ShapeIR) or not any(
+        if not isinstance(self.shape, Shape3DIR) or not any(
             item is self.shape for item in definition_of(self.path[-1]).objects
         ):
             raise _invalid_datum("Datum must refer to an exact final owned body.")
@@ -525,7 +525,7 @@ class JointIR(OccurrenceOperationIR):
         ):
             definition = definition_of(endpoint)
             if definition.assembly or any(
-                not isinstance(obj, ShapeIR) for obj in definition.objects
+                not isinstance(obj, Shape3DIR) for obj in definition.objects
             ):
                 raise invalid_joint(
                     "Revolute endpoints must be solid leaf occurrences."
@@ -585,7 +585,7 @@ class JointIR(OccurrenceOperationIR):
         return result
 
 
-OwnerObject = ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceOperationIR
+OwnerObject = Shape3DIR | SketchIR | Shape2DIR | ComponentIR | OccurrenceOperationIR
 
 
 def joint_frame(
@@ -647,7 +647,7 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
         obj.to_owner_dict(indices)
         if isinstance(obj, OccurrenceOperationIR)
         else _shape_role_dict(obj, producers)
-        if isinstance(obj, ShapeIR)
+        if isinstance(obj, Shape3DIR)
         else obj.to_dict()
         for obj in objects
     ]
@@ -655,10 +655,10 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
 
 def material_ownership(
     objects: tuple[OwnerObject, ...],
-) -> tuple[dict[int, int], dict[int, ShapeIR], set[int]]:
+) -> tuple[dict[int, int], dict[int, Shape3DIR], set[int]]:
     """Validate exclusive material use and return transient identity accounting."""
     paths: dict[int, int] = {}
-    nodes: dict[int, ShapeIR] = {}
+    nodes: dict[int, Shape3DIR] = {}
     partitions: set[int] = set()
     exclusive: dict[RestrictedMaterial, set[int]] = {
         RestrictedMaterial.JOINT: set(),
@@ -669,7 +669,7 @@ def material_ownership(
     role_uses: dict[int, tuple[int, set[Keep]]] = {}
 
     def visit(
-        node: ShapeIR,
+        node: Shape3DIR,
         *,
         owner: int,
         root: bool = False,
@@ -737,7 +737,7 @@ def material_ownership(
 
     def walk(roots: tuple[OwnerObject, ...], owner: int) -> None:
         for root in roots:
-            if isinstance(root, ShapeIR):
+            if isinstance(root, Shape3DIR):
                 visit(
                     root,
                     owner=owner,
@@ -805,7 +805,7 @@ class _OwnerChronology:
             self.labels.add(label)
 
 
-def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, object]:
+def _shape_role_dict(shape: Shape3DIR, producers: dict[int, int]) -> dict[str, object]:
     """Bind role references to deterministic first-use producer declarations."""
     result = shape.to_dict()
     if isinstance(split_history(shape), SplitSideIR):
@@ -814,7 +814,7 @@ def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, obj
 
 
 def _bind_role_payload(
-    shape: ShapeIR, result: dict[str, object], producers: dict[int, int]
+    shape: Shape3DIR, result: dict[str, object], producers: dict[int, int]
 ) -> None:
     """Bind role identity without repeating geometry serialization."""
     geometry = shape.geometry

@@ -46,8 +46,8 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.pose import Matrix4, Pose
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import ShapeIR
-from cbpf.ir.sketch import ProfileIR, SketchIR
+from cbpf.ir.shape import Shape3DIR
+from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -105,7 +105,7 @@ class AssemblyExecutor:
                 ModelIR | None,
             ]
         ] = []
-        root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
+        root_objects: list[Shape3DIR | SketchIR | Shape2DIR] = []
         for obj in model.objects:
             if isinstance(
                 obj,
@@ -122,7 +122,7 @@ class AssemblyExecutor:
                         else None,
                     )
                 )
-            elif isinstance(obj, (ShapeIR, SketchIR, ProfileIR)):
+            elif isinstance(obj, (Shape3DIR, SketchIR, Shape2DIR)):
                 root_objects.append(obj)
             else:
                 raise ForgeError(
@@ -321,7 +321,7 @@ class AssemblyExecutor:
                         "Joint endpoints require fixed pre-joint placement.",
                         "backend_translation",
                     )
-        roots: list[ShapeIR | SketchIR | ProfileIR] = []
+        roots: list[Shape3DIR | SketchIR | Shape2DIR] = []
         groups: list[ModelIR] = []
         placed: set[int] = set()
         symbolic: set[int] = set()
@@ -358,7 +358,7 @@ class AssemblyExecutor:
                     self.validate_plans(
                         ModelIR.for_local_plan(obj.objects), obj, switches=switches
                     )
-            elif isinstance(obj, (ShapeIR, SketchIR, ProfileIR)):
+            elif isinstance(obj, (Shape3DIR, SketchIR, Shape2DIR)):
                 roots.append(obj)
             else:
                 raise ForgeError(

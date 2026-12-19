@@ -1,6 +1,6 @@
 # Change 0455 — Shape, Sketch and model construction
 
-**Status:** A01 implementation and verification in progress; API ownership migration approved; A02–A10 proposed  
+**Status:** A01 source checks passed; API ownership migration remains approved; A02 implementation in progress; A03–A10 proposed  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`
@@ -345,7 +345,7 @@ A mechanical rename or a global replacement of Shape checks would therefore be i
 
 ### 5.3 Implementation changes
 
-Each step specifies the classes and code to add, change or remove. A01 is approved for implementation. A02–A10 are not part of this approval.
+Each step specifies the classes and code to add, change or remove. A01 and A02 are approved for implementation. A03–A10 remain proposed.
 
 | Step | Change | Main result |
 | --- | --- | --- |
@@ -460,7 +460,7 @@ A04 remains the separate review of the final typed construction functions. Do no
 
 #### A02 — IR geometry classes
 
-Use the same geometry terminology in the IR. The frontend and IR are not two copies of the model: a frontend object refers to its IR object. Separate the geometry hierarchy from the cross-domain operation hierarchy in the same step. Rename the existing operation contracts without introducing additional history structures. The maintainer agreed to record this design; implementation and verification remain separate.
+Use the same geometry terminology in the IR. The frontend and IR are not two copies of the model: a frontend object refers to its IR object. Separate the geometry hierarchy from the cross-domain operation hierarchy in the same step. Rename the existing operation contracts without introducing additional history structures. The maintainer approved implementation of A02 on 2026-12-19. Verification remains separate.
 
 ```mermaid
 classDiagram
@@ -568,6 +568,13 @@ Preserve the existing inspection JSON keys for unchanged definitions. Do not emi
 - Verify the common operand contract across solid, sketch and occurrence operations.
 - Verify original operand identity, ordered operation history and unchanged serialization for unaffected definitions.
 - Construct and validate IR objects without importing the frontend.
+
+##### Implementation checkpoint — 2026-12-19
+
+- Operation contracts renamed; planar seeds separated from operation inheritance: [d969979e](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/d969979e163443d696baccf58e918f3dd2dd3620).
+- The first Draft run exposed an A01 definition-order violation. Move `create_solid()` before private helpers without changing behavior: [1a540460](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/1a5404605ca641a383e7bf254b9d745f01134b98).
+- [Draft 50510155022](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50510155022): 31.7 s focused verification; 11 architecture tests and 2,710 unit tests passed. No CAD execution or permanent qualification was requested by this Draft.
+- The next candidate introduces the geometry hierarchy, migrates existing consumers and adds direct IR hierarchy and open-profile tests. Its verification is not yet complete.
 
 #### A03 — Transformations and operation history
 
@@ -837,7 +844,7 @@ Update each affected consumer as its corresponding implementation group changes,
 
 Review A01–A10 separately. The implementation sequence must respect the class and IR dependencies: A01/A02 first, A03 and A07's local reference contract together, A04/A05 with the agreed result and sketch ownership, A06 with its IR and backend consumers, then the remaining pattern/solid/component construction and A10 verification. A group that changes IR must include its required backend and test changes in the same implementation. No intermediate model with two authoritative histories is permitted.
 
-The implementation steps above replace the earlier list of open design questions. They are proposals requiring review, not approved implementation details. The remaining evidence work is an exhaustive import and serialized-output consumer scan (including tests, API metadata, tooling and catalog), and verification of the proposed operation ordering and lowering against the existing runtime behavior. The inspected product paths and test references are not proof that every affected consumer has been identified.
+A01 and A02 are approved implementation steps. A03–A10 remain proposals requiring review. The remaining evidence work is an exhaustive import and serialized-output consumer scan (including tests, API metadata, tooling and catalog), and verification of the proposed operation ordering and lowering against the existing runtime behavior. The inspected product paths and test references are not proof that every affected consumer has been identified.
 
 ## 6. Architecture consistency
 

@@ -7,13 +7,13 @@ from cbpf.ir.configuration import (
     Column,
     ConfigurationIR,
     DriveIR,
-    SuppressionSwitchIR,
     invalid_configuration,
+    SuppressionSwitchIR,
 )
 from cbpf.ir.parameter import ParameterIR, parameter_references
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -57,10 +57,10 @@ def configuration(
 
 
 def suppression_configuration(
-    target: ShapeIR, parameter: Scalar, below: float
+    target: Shape3DIR, parameter: Scalar, below: float
 ) -> ConfigurationIR:
     """Bind the exact editable declaration or fixed sheet length."""
-    if not isinstance(target, ShapeIR):
+    if not isinstance(target, Shape3DIR):
         raise invalid_configuration("Expected an applied cut.")
     if isinstance(parameter, Parameter):
         declaration = parameter.ir

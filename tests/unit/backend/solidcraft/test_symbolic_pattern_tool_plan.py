@@ -19,7 +19,7 @@ from cbpf.ir.shape import (
     BodyPatternIR,
     BooleanIR,
     Face,
-    ShapeIR,
+    Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -27,15 +27,15 @@ from cbpf.shared.geometry import Anchor, Axis, Faces
 
 
 def _intent(operation="join", axis=Axis.Z, multiple=True, x=None, count=None):
-    plate = ShapeIR(BoxIR(60, 40, 5), name="Plate", anchor=Anchor.BOTTOM)
-    cylinder = ShapeIR(CylinderIR(4, 8, axis), anchor=Anchor.BOTTOM)
+    plate = Shape3DIR(BoxIR(60, 40, 5), name="Plate", anchor=Anchor.BOTTOM)
+    cylinder = Shape3DIR(CylinderIR(4, 8, axis), anchor=Anchor.BOTTOM)
     if x is None:
         x = ParameterIR("x_mm", LiteralIR(-20), "mm")
-    inner = ShapeIR(BodyMoveIR(cylinder, (x, -1, 3)), position=(0, 1, 0))
-    outer = ShapeIR(BodyMoveIR(inner, (2, 0, 0))) if multiple else inner
+    inner = Shape3DIR(BodyMoveIR(cylinder, (x, -1, 3)), position=(0, 1, 0))
+    outer = Shape3DIR(BodyMoveIR(inner, (2, 0, 0))) if multiple else inner
     if count is None:
         count = ParameterIR("nx_count", LiteralIR(1), "")
-    tool = ShapeIR(
+    tool = Shape3DIR(
         BodyPatternIR(
             outer,
             "rectangular",
@@ -47,7 +47,7 @@ def _intent(operation="join", axis=Axis.Z, multiple=True, x=None, count=None):
             reversed=(False, False),
         )
     )
-    return ShapeIR(BooleanIR(plate, tool, operation)), tool, outer, inner, cylinder
+    return Shape3DIR(BooleanIR(plate, tool, operation)), tool, outer, inner, cylinder
 
 
 @pytest.mark.verifies(
@@ -87,8 +87,8 @@ def test_symbolic_ordinary_plan(operation, axis, multiple):
     assert repeat.command.params["count1"] == "nx_count"
     assert repeat.target == 1 and repeat.result_role == "single"
     if operation == "join":
-        applied = ShapeIR(BooleanIR(root.geometry.left, outer, operation))
-        explicit = ShapeIR(replace(tool.geometry, source=applied, operation_refs=(0,)))
+        applied = Shape3DIR(BooleanIR(root.geometry.left, outer, operation))
+        explicit = Shape3DIR(replace(tool.geometry, source=applied, operation_refs=(0,)))
         assert plan == ShapeTranslator().translate_shape(explicit)
 
 
@@ -129,11 +129,11 @@ def test_symbolic_pattern_references_and_independent_control():
     translator.validate_pattern_tool_uses(
         ModelIR((definition, OccurrenceIR(definition)))
     )
-    copy = ShapeIR(BodyCopyIR(cylinder))
+    copy = Shape3DIR(BodyCopyIR(cylinder))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         translator.validate_pattern_tool_uses(ModelIR((root, copy)))
     sketch = SketchIR("Other", Face(cylinder, Faces.TOP), (Circle2DIR(2),))
-    extrude = ShapeIR(ExtrudeIR(sketch, 2))
+    extrude = Shape3DIR(ExtrudeIR(sketch, 2))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         translator.validate_pattern_tool_uses(ModelIR((root, extrude)))
     equal_root, *_ = _intent(x=inner.geometry.offset[0], count=tool.geometry.counts[0])
@@ -142,7 +142,7 @@ def test_symbolic_pattern_references_and_independent_control():
         ModelIR((definition, ComponentIR("Other", (equal_root,))))
     )
     assert translator.translate_shape(tool)[-1].result_role == "terminal_pattern"
-    later = ShapeIR(BooleanIR(root, ShapeIR(CylinderIR(2, 20)), "cut"))
+    later = Shape3DIR(BooleanIR(root, Shape3DIR(CylinderIR(2, 20)), "cut"))
     assert translator.translate_shape(later)[-1].target == 2
 
 
@@ -197,7 +197,7 @@ def test_symbolic_pattern_scope(fault):
         ),
     )
     if fault == "selected-cut":
-        root = ShapeIR(
+        root = Shape3DIR(
             BodyPatternIR(root, "linear", (2,), (10,), (1, 0, 0), operation_refs=(0,))
         )
     with pytest.raises(ForgeError) as caught:

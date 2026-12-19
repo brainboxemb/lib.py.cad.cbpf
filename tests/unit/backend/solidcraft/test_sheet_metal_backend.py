@@ -20,7 +20,7 @@ from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR, ShapeIR
+from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR, Shape3DIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -45,7 +45,7 @@ def test_sheet_plan_binds_observed_sketch_and_explicit_rule():
     thickness = ParameterIR("thickness_mm", LiteralIR(2))
     rule = SheetRuleIR("Rule", thickness, 2, 0.44)
     blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
-    root = ShapeIR(SheetBaseIR(blank, rule), name="Sheet")
+    root = Shape3DIR(SheetBaseIR(blank, rule), name="Sheet")
     plan = ShapeTranslator().translate(ModelIR((root,)))
     assert len(plan) == 1
     assert plan[0].sheet.sketch is blank
@@ -76,9 +76,9 @@ def test_sheet_plan_rejects_multiple_roots_before_rule_execution():
     Then: Reject rather than mutate a document's implicit active rule.
     """
     blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
-    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
+    sheet = Shape3DIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
     with pytest.raises(ForgeError, match="one standalone sheet root"):
-        ShapeTranslator().translate(ModelIR((sheet, ShapeIR(BoxIR(5, 5, 5)))))
+        ShapeTranslator().translate(ModelIR((sheet, Shape3DIR(BoxIR(5, 5, 5)))))
 
 
 def test_native_sheet_rule_and_body_contracts_reject_wrong_observations():
@@ -87,7 +87,7 @@ def test_native_sheet_rule_and_body_contracts_reject_wrong_observations():
     Then: Reject every inconsistent observation before ledger mutation.
     """
     blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
-    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
+    sheet = Shape3DIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
     step = ShapeTranslator().translate(ModelIR((sheet,)))[0]
     rule = step.sheet.rule
     response = {
@@ -139,7 +139,7 @@ def test_contour_plan_binds_ordered_observed_native_curves():
     )
     sketch = SketchIR("Contour", Plane.XZ, (), open_chain=chain)
     sheet = SheetContourFlangeIR(sketch, SheetRuleIR("Rule", 2.5, 2.5), width)
-    (step,) = ShapeTranslator().translate(ModelIR((ShapeIR(sheet),)))
+    (step,) = ShapeTranslator().translate(ModelIR((Shape3DIR(sheet),)))
     assert step.sheet.sketch is sketch
     _, line, arc, end, _ = SketchTranslator().translate(sketch)
     assert line.to_dict()["params"]["points"] == [[0, 0], [35, 0]]
@@ -174,7 +174,7 @@ def test_sheet_rule_collision_does_not_authorize_native_rule_edit():
     Then: Permit only new rule creation, never an implicit existing-rule edit.
     """
     blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
-    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
+    sheet = Shape3DIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
     (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
     rule = step.sheet.rule
     validate_new_sheet_rule(
@@ -193,7 +193,7 @@ def test_fold_plan_binds_actual_receiver_and_line():
     When: Lower and bind the actual body, sketch and curve IDs.
     Then: Use one sheet rule and preserve exact native receiver and angle.
     """
-    sheet = ShapeIR(
+    sheet = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -207,7 +207,7 @@ def test_fold_plan_binds_actual_receiver_and_line():
         open_chain=OpenChainIR(((20, -20), (20, 20)), (LineSegmentIR("line1"),)),
     )
     angle = ParameterIR("angle_deg", LiteralIR(90))
-    folded = ShapeIR(SheetFoldIR(sheet, line, angle, (-30, 0)), name="Sheet")
+    folded = Shape3DIR(SheetFoldIR(sheet, line, angle, (-30, 0)), name="Sheet")
     plan = ShapeTranslator().translate(ModelIR((folded,)))
     assert len(plan) == 2
     assert plan[0].sheet is not None
@@ -233,15 +233,15 @@ def test_edge_flange_plan_preserves_exact_receiver_and_defaults():
     When: Plan the complete linear sheet history.
     Then: Bind the preceding receiver and omit unprovided native options.
     """
-    sheet = ShapeIR(
+    sheet = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
         )
     )
-    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    folded = Shape3DIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
     height = ParameterIR("height_mm", LiteralIR(20))
-    root = ShapeIR(SheetEdgeFlangeIR(folded, ((20, 0, 20),), height))
+    root = Shape3DIR(SheetEdgeFlangeIR(folded, ((20, 0, 20),), height))
     plan = ShapeTranslator().translate(ModelIR((root,)))
     assert [step.target for step in plan] == [None, 0, 1]
     assert sum(step.sheet is not None for step in plan) == 1
@@ -259,7 +259,7 @@ def test_edge_flange_plan_preserves_exact_receiver_and_defaults():
             "angle": 90,
         },
     }
-    negative = ShapeIR(SheetEdgeFlangeIR(sheet, ((40, 0, 2),), 20, -90))
+    negative = Shape3DIR(SheetEdgeFlangeIR(sheet, ((40, 0, 2),), 20, -90))
     with pytest.raises(ForgeError, match="positive angle"):
         ShapeTranslator().translate(ModelIR((negative,)))
 
@@ -269,13 +269,13 @@ def test_sheet_continuation_requires_exact_changed_body():
     When: Validate valid and conflicting native transition observations.
     Then: Accept exactly one changed receiver and valid feature identity.
     """
-    sheet = ShapeIR(
+    sheet = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
         )
     )
-    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    folded = Shape3DIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
     command = (
         ShapeTranslator().translate(ModelIR((folded,)))[1].command.bind("Sheet", None)
     )
@@ -311,21 +311,21 @@ def test_new_sheet_commands_preserve_receiver_and_defaults():
     When: Lower and bind the actual receiver and sketch.
     Then: Keep exact commands and omit only unprovided native defaults.
     """
-    sheet = ShapeIR(
+    sheet = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
         )
     )
-    hem = ShapeIR(SheetHemIR(sheet, ((40, 0, 2),), 12, 4))
+    hem = Shape3DIR(SheetHemIR(sheet, ((40, 0, 2),), 12, 4))
     path = SketchIR(
         "Path",
         Plane.XZ,
         (),
         open_chain=OpenChainIR(((40, 2), (40, 14)), (LineSegmentIR("path1"),)),
     )
-    flange = ShapeIR(SheetPathFlangeIR(hem, (40, 0, 2), path, 3))
-    final = ShapeIR(SheetPerforateIR(flange, 5, 10))
+    flange = Shape3DIR(SheetPathFlangeIR(hem, (40, 0, 2), path, 3))
+    final = Shape3DIR(SheetPerforateIR(flange, 5, 10))
     plan = ShapeTranslator().translate(ModelIR((final,)))
     assert [step.target for step in plan] == [None, 0, 1, 2]
     assert sum(step.sheet is not None for step in plan) == 1
@@ -351,7 +351,7 @@ def test_new_sheet_commands_preserve_receiver_and_defaults():
         "command": "sheet.perforate",
         "params": {"body": "Sheet", "diameter": 5, "pitch": 10},
     }
-    invalid = ShapeIR(SheetPerforateIR(sheet, 10, 5))
+    invalid = Shape3DIR(SheetPerforateIR(sheet, 10, 5))
     with pytest.raises(ForgeError, match="pitch must exceed"):
         ShapeTranslator().translate(ModelIR((invalid,)))
 
@@ -361,13 +361,13 @@ def test_perforation_requires_metadata_only_effect_and_new_field():
     When: Validate body effects and observed flat-pattern fields.
     Then: Require retained identity, exact feature and manufacturing metadata.
     """
-    sheet = ShapeIR(
+    sheet = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(60, 40),)),
             SheetRuleIR("Rule", 2, 2),
         )
     )
-    root = ShapeIR(SheetPerforateIR(sheet, 5, 10, pattern="square"))
+    root = Shape3DIR(SheetPerforateIR(sheet, 5, 10, pattern="square"))
     command = (
         ShapeTranslator().translate(ModelIR((root,)))[1].command.bind("Sheet", None)
     )
@@ -424,7 +424,7 @@ def test_sheet_cut_pattern_fold_reuses_direct_feature_plan():
     When: Pattern that exact applied extrusion, then fold the same sheet.
     Then: Plan one linear receiver with one observed cut feature source.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
             SheetRuleIR("Rule", 2, 2),
@@ -437,9 +437,9 @@ def test_sheet_cut_pattern_fold_reuses_direct_feature_plan():
         (Circle2DIR(4, (-15, -40)), Circle2DIR(4, (-15, -30))),
         offset=2,
     )
-    tool = ShapeIR(ExtrudeIR(sketch, -4))
-    cut = ShapeIR(BooleanIR(blank, tool, "cut"))
-    pattern = ShapeIR(
+    tool = Shape3DIR(ExtrudeIR(sketch, -4))
+    cut = Shape3DIR(BooleanIR(blank, tool, "cut"))
+    pattern = Shape3DIR(
         BodyPatternIR(
             cut,
             "rectangular",
@@ -452,7 +452,7 @@ def test_sheet_cut_pattern_fold_reuses_direct_feature_plan():
             operation_refs=(0,),
         )
     )
-    root = ShapeIR(SheetFoldIR(pattern, ((20, -60), (20, 60)), 90))
+    root = Shape3DIR(SheetFoldIR(pattern, ((20, -60), (20, 60)), 90))
     steps = ShapeTranslator().translate(ModelIR((root,)))
     assert len(steps) == 4
     assert [step.target for step in steps] == [None, 0, 1, 2]
@@ -471,13 +471,13 @@ def test_sheet_rejects_unqualified_solid_boolean(operation):
     When: Compose and try to fold that result.
     Then: Reject before any native execution or sheet rule mutation.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
         )
     )
-    result = ShapeIR(BooleanIR(blank, ShapeIR(BoxIR(5, 5, 5)), operation))
+    result = Shape3DIR(BooleanIR(blank, Shape3DIR(BoxIR(5, 5, 5)), operation))
     with pytest.raises(ForgeError, match="existing sheet material"):
         SheetFoldIR(result, ((20, -20), (20, 20)))
     with pytest.raises(ForgeError, match="one standalone sheet root"):
@@ -490,11 +490,11 @@ def test_component_sheet_scope_preserves_linear_local_history():
     Then: Preserve the native receiver and reject mixed raw sheet roots.
     """
     blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
-    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
-    folded = ShapeIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
+    sheet = Shape3DIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)))
+    folded = Shape3DIR(SheetFoldIR(sheet, ((20, -20), (20, 20))))
     part = ComponentIR("Sheet part", (folded,))
     copy = OccurrenceIR(part)
-    other = ComponentIR("Solid part", (ShapeIR(BoxIR(5, 5, 5)),))
+    other = ComponentIR("Solid part", (Shape3DIR(BoxIR(5, 5, 5)),))
     translator = ShapeTranslator()
     translator.validate_sheet_scope(
         ModelIR((ComponentIR("Assembly", (part, copy, other), assembly=True),))
@@ -515,7 +515,7 @@ def test_component_sheet_rule_collision_preserves_independent_expressions():
     """
     thickness = ParameterIR("thickness_mm", LiteralIR(2))
     blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
-    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", thickness, 2)))
+    sheet = Shape3DIR(SheetBaseIR(blank, SheetRuleIR("Rule", thickness, 2)))
     (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
     assert step.sheet is not None
     rule = step.sheet.rule
@@ -535,7 +535,7 @@ def test_component_sheet_creation_checks_owner_even_with_exact_name():
     Then: Require an independent check of actual body ownership.
     """
     blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
-    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
+    sheet = Shape3DIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
     (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
     transition = validate_transition(
         step.command.bind_sketch(17),
@@ -561,13 +561,13 @@ def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
     When: Plan the existing hole, fold, extrusion and cylinder operations.
     Then: Every feature binds to the same native material lineage.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
         )
     )
-    bore = ShapeIR(
+    bore = Shape3DIR(
         HoleIR(
             blank,
             3.2,
@@ -577,11 +577,11 @@ def test_standard_sheet_cuts_keep_one_receiver_before_and_after_fold():
             CounterboreIR(4, 0.4),
         )
     )
-    folded = ShapeIR(SheetFoldIR(bore, ((20, -20), (20, 20)), 90, (-30, 0, 0)))
+    folded = Shape3DIR(SheetFoldIR(bore, ((20, -20), (20, 20)), 90, (-30, 0, 0)))
     sketch = SketchIR("Trim", Plane.XY, (Circle2DIR(4, (0, 0)),), offset=2)
-    cut = ShapeIR(BooleanIR(folded, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
-    result = ShapeIR(
-        BooleanIR(cut, ShapeIR(CylinderIR(3, 4), position=(-10, 0, 1)), "cut")
+    cut = Shape3DIR(BooleanIR(folded, Shape3DIR(ExtrudeIR(sketch, -4)), "cut"))
+    result = Shape3DIR(
+        BooleanIR(cut, Shape3DIR(CylinderIR(3, 4), position=(-10, 0, 1)), "cut")
     )
     steps, roots = ShapeTranslator().plan_model(ModelIR((result,)))
     assert roots == (4,)
@@ -600,7 +600,7 @@ def test_sheet_direct_sketch_patterns_keep_one_cut_receiver():
     When: Apply their sketch as one full-depth cut and fold the sheet.
     Then: Plan one native all-profile extrusion on the exact sheet receiver.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 120),)),
             SheetRuleIR("Rule", 2, 2),
@@ -630,8 +630,8 @@ def test_sheet_direct_sketch_patterns_keep_one_cut_receiver():
         ),
         offset=2,
     )
-    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
-    folded = ShapeIR(SheetFoldIR(cut, ((20, -60), (20, 60)), 90))
+    cut = Shape3DIR(BooleanIR(blank, Shape3DIR(ExtrudeIR(sketch, -4)), "cut"))
+    folded = Shape3DIR(SheetFoldIR(cut, ((20, -60), (20, 60)), 90))
     steps, roots = ShapeTranslator().plan_model(ModelIR((folded,)))
     assert roots == (2,)
     assert [step.target for step in steps] == [None, 0, 1]
@@ -649,23 +649,23 @@ def test_component_independent_sheet_and_solid_roots():
     When: Plan the same functional component without creating child owners.
     Then: Preserve the individual sheet receiver chains and ordinary solid.
     """
-    first = ShapeIR(
+    first = Shape3DIR(
         SheetBaseIR(
             SketchIR("Foot", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
         ),
         name="Foot",
     )
-    second = ShapeIR(
+    second = Shape3DIR(
         SheetBaseIR(
             SketchIR("Spring", Plane.XY, (Rectangle2DIR(20, 30),)),
             SheetRuleIR("Rule", 3, 3),
         ),
         name="Spring",
     )
-    rotated = ShapeIR(BodyRotateIR(second, (180, 0, 0)), name="Spring")
-    placed = ShapeIR(BodyMoveIR(rotated, (0, 60, 0)), name="Spring")
-    pin = ShapeIR(CylinderIR(4, 8), name="Pin")
+    rotated = Shape3DIR(BodyRotateIR(second, (180, 0, 0)), name="Spring")
+    placed = Shape3DIR(BodyMoveIR(rotated, (0, 60, 0)), name="Spring")
+    pin = Shape3DIR(CylinderIR(4, 8), name="Pin")
     owner = ComponentIR("Base", (first, placed, pin))
     translator = ShapeTranslator()
     translator.validate_sheet_scope(ModelIR((owner,)))

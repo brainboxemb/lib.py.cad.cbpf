@@ -34,14 +34,14 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     FeatureMirrorIR,
     HoleIR,
-    ShapeIR,
+    Shape3DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.rotation import about_point
 
 
 def plan_transform(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: BodyMirrorIR | BodyMoveIR | BodyRenameIR | BodyRotateIR | FeatureMirrorIR,
     position: tuple[float, float, float],
     context: PlanContext,

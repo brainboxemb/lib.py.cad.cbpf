@@ -8,7 +8,7 @@ import pytest
 from cbpf import Box, ForgeError
 from cbpf.forge import Forge
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
-from cbpf.ir.shape import JointCutIR, ShapeIR
+from cbpf.ir.shape import JointCutIR, Shape3DIR
 
 
 @pytest.mark.parametrize(
@@ -96,7 +96,7 @@ joint = cut(targets=(right, left), tool=tool)
     }
     if mode == "linked":
         witness, part, linked, placement = model.objects
-        assert isinstance(witness, ShapeIR) and witness.name == "Witness"
+        assert isinstance(witness, Shape3DIR) and witness.name == "Witness"
         assert isinstance(part, ComponentIR)
         assert isinstance(linked, OccurrenceIR) and linked.source is part
         assert isinstance(placement, PlacementIR) and placement.target is linked
@@ -105,8 +105,8 @@ joint = cut(targets=(right, left), tool=tool)
         (root,) = model.objects
     else:
         witness, root = model.objects
-        assert isinstance(witness, ShapeIR) and witness.name == "Witness"
-    assert isinstance(root, ShapeIR)
+        assert isinstance(witness, Shape3DIR) and witness.name == "Witness"
+    assert isinstance(root, Shape3DIR)
     assert isinstance(root.geometry, JointCutIR)
     assert [target.name for target in root.geometry.targets] == ["Right", "Left"]
 
@@ -133,7 +133,7 @@ joint = cut(targets=(a, b), tool=tool)
     assert caught.value.location["path"] == "joint.py"
     fresh = forge.load_model("from cbpf import Box\nBox(1, 2, 3)\n")
     (root,) = fresh.objects
-    assert isinstance(root, ShapeIR)
+    assert isinstance(root, Shape3DIR)
     assert root.to_dict()["geometry"]["length"] == 1
 
 

@@ -18,8 +18,8 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
-    from cbpf.ir.sketch import SketchEntityIR, SketchIR
+    from cbpf.ir.shape import Shape3DIR
+    from cbpf.ir.sketch import Entity2DIR, SketchIR
 
 ReferenceKind = Literal["curve", "vertex", "center", "origin", "axis_x", "axis_y"]
 _DATUMS = ("origin", "axis_x", "axis_y")
@@ -64,17 +64,17 @@ class SketchReferenceIR:
 class SketchProjectionIR(OperationIR):
     """One exact original curve of an independently retained source extrusion."""
 
-    source: ShapeIR
+    source: Shape3DIR
     reference: SketchReferenceIR
 
     def __post_init__(self) -> None:
         """Refuse source geometry outside the initial one-curve projection scope."""
         from cbpf.ir.extrude import ExtrudeIR
-        from cbpf.ir.shape import ShapeIR
+        from cbpf.ir.shape import Shape3DIR
         from cbpf.ir.sketch import SketchIR
 
         if (
-            not isinstance(self.source, ShapeIR)
+            not isinstance(self.source, Shape3DIR)
             or not isinstance(self.source.geometry, ExtrudeIR)
             or self.source.position != (0, 0, 0)
             or self.source.geometry.profiles is not None
@@ -163,7 +163,7 @@ class ProjectedCurveReferenceIR:
 
 def sketch_reference(
     sketch: SketchIR,
-    source: SketchEntityIR | OpenChainIR | None,
+    source: Entity2DIR | OpenChainIR | None,
     kind: ReferenceKind,
     member: int | str | None = None,
 ) -> SketchReferenceIR:
@@ -194,11 +194,11 @@ def sketch_reference(
 
 def resolve_sketch_reference(
     sketch: SketchIR, reference: SketchReferenceIR
-) -> SketchEntityIR | OpenChainIR | None:
+) -> Entity2DIR | OpenChainIR | None:
     """Validate a relative address against its owner and return the source."""
     if reference.kind in _DATUMS:
         return None
-    source: SketchEntityIR | OpenChainIR | None
+    source: Entity2DIR | OpenChainIR | None
     if reference.entity is None:
         source = sketch.open_chain
     elif reference.entity < len(sketch.entities):
@@ -239,7 +239,7 @@ def resolve_sketch_reference(
 
 def resolve_sketch_curve(
     sketch: SketchIR, reference: SketchReferenceIR
-) -> SketchEntityIR | LineSegmentIR | ArcThroughSegmentIR | TangentArcSegmentIR:
+) -> Entity2DIR | LineSegmentIR | ArcThroughSegmentIR | TangentArcSegmentIR:
     """Resolve the actual original curve member rather than its containing path."""
     if reference.kind != "curve":
         raise _invalid("Expected an authored curve reference.")

@@ -71,7 +71,7 @@ def test_scale_transform_chain_does_not_enable_other_consumers(operation):
     Then: Refuse without consuming the chain or bypassing the original guard.
     """
     from cbpf import Plane
-    from cbpf.ir.shape import BooleanIR, ShapeIR
+    from cbpf.ir.shape import BooleanIR, Shape3DIR
 
     with collect_roots() as roots:
         chain = Box(6, 4, 6).scale(2).move(x=4).rotate(z=30)
@@ -92,5 +92,5 @@ def test_scale_transform_chain_does_not_enable_other_consumers(operation):
             elif operation == "split":
                 chain.split(Plane.YZ)
             else:
-                ModelIR((ShapeIR(BooleanIR(chain.to_ir(), witness.to_ir(), "cut")),))
+                ModelIR((Shape3DIR(BooleanIR(chain.to_ir(), witness.to_ir(), "cut")),))
         assert tuple(roots.values()) == (chain, witness)

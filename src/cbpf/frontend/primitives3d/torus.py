@@ -2,7 +2,7 @@
 
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import ShapeIR, TorusIR
+from cbpf.ir import Shape3DIR, TorusIR
 from cbpf.shared.geometry import Anchor
 
 
@@ -26,7 +26,7 @@ class Torus(Shape3D):
             name: Optional authored body name.
         """
         super().__init__(
-            ShapeIR(
+            Shape3DIR(
                 TorusIR(dimension_value(major), dimension_value(minor)),
                 anchor=anchor,
                 name=name,

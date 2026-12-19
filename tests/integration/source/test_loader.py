@@ -8,7 +8,7 @@ import pytest
 
 from cbpf import ForgeError
 from cbpf.forge import Forge
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 
 
 def test_load_user_dimensions(tmp_path: Path) -> None:
@@ -21,7 +21,7 @@ def test_load_user_dimensions(tmp_path: Path) -> None:
         "from cbpf import Box\nmodel = Box(7 * 2, 4, 3)\n",
         encoding="utf-8",
     )
-    assert Forge().load_file_model(script) == ModelIR((ShapeIR(BoxIR(14, 4, 3)),))
+    assert Forge().load_file_model(script) == ModelIR((Shape3DIR(BoxIR(14, 4, 3)),))
 
 
 @pytest.mark.parametrize(
@@ -70,11 +70,11 @@ def test_shape_substitution(tmp_path: Path) -> None:
     script = tmp_path / "model.py"
     script.write_text(
         "from cbpf.frontend.shapes.shape3d import Shape3D\n"
-        "from cbpf.ir.shape import ShapeIR\n"
+        "from cbpf.ir.shape import Shape3DIR\n"
         "from cbpf.ir import BoxIR\n"
         "class Other(Shape3D):\n"
         "    pass\n"
-        "model = Other(ShapeIR(BoxIR(2, 3, 4)))\n",
+        "model = Other(Shape3DIR(BoxIR(2, 3, 4)))\n",
         encoding="utf-8",
     )
     assert Forge().load_file_model(script).to_dict() == {
@@ -106,7 +106,7 @@ def test_loader_preserves_helpers_and_python_control_flow(tmp_path: Path):
         "model = Box(num(helper(width_mm)), 4, 3)\n",
         encoding="utf-8",
     )
-    assert Forge().load_file_model(script) == ModelIR((ShapeIR(BoxIR(62, 4, 3)),))
+    assert Forge().load_file_model(script) == ModelIR((Shape3DIR(BoxIR(62, 4, 3)),))
 
 
 @pytest.mark.parametrize(
@@ -219,13 +219,13 @@ def test_import_paths_isolate_same_module_name(tmp_path, monkeypatch):
     a.set_import_paths([first, second])
     b.set_import_paths([second, first])
     for forge, width in ((a, 12), (b, 24), (a, 12)):
-        assert forge.load_model(source) == ModelIR((ShapeIR(BoxIR(width, 4, 3)),))
+        assert forge.load_model(source) == ModelIR((Shape3DIR(BoxIR(width, 4, 3)),))
         assert sys.modules["SharedPart"] is original
     (first / "SharedPart.py").write_text("WIDTH = 36\n", encoding="utf-8")
-    assert a.load_model(source) == ModelIR((ShapeIR(BoxIR(36, 4, 3)),))
+    assert a.load_model(source) == ModelIR((Shape3DIR(BoxIR(36, 4, 3)),))
     a.set_import_paths([])
     assert a.get_import_paths() == ()
-    assert a.load_model(source) == ModelIR((ShapeIR(BoxIR(99, 4, 3)),))
+    assert a.load_model(source) == ModelIR((Shape3DIR(BoxIR(99, 4, 3)),))
 
 
 def test_import_paths_cleanup_on_model_failure(tmp_path, monkeypatch):

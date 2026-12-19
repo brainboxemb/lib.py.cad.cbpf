@@ -66,7 +66,7 @@ from cbpf.ir.shape import (
     ScalarValue,
     ScalarXYZ,
     ScaleIR,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
     SplitIR,
     SplitSideIR,
@@ -130,7 +130,7 @@ def cut(*, targets: tuple[Shape3D, ...], tool: Shape3D) -> Shape3D:
     remaining = _require_exclusive_roots(
         *operands, operation="Joint cut", code="INVALID_BOOLEAN"
     )
-    intent = ShapeIR(
+    intent = Shape3DIR(
         JointCutIR(tuple(target.to_ir() for target in targets), tool.to_ir())
     )
     return _commit_exclusive(intent, remaining, *operands)
@@ -142,7 +142,7 @@ class Shape3D(Shape):
     _split_views: tuple[Shape3D, Shape3D] | None = None
     _split_parent: Shape3D | None = None
 
-    def __init__(self, intent: ShapeIR) -> None:
+    def __init__(self, intent: Shape3DIR) -> None:
         """Own one immutable backend-neutral shape definition."""
         self._configuration: ConfigurationIR | None = None
         self._parameter_edits: tuple[ParameterEditIR, ...] = ()
@@ -361,7 +361,7 @@ class Shape3D(Shape):
             value = (dimension_value(x), dimension_value(y), dimension_value(z))
         else:
             value = dimension_value(factor)
-        intent = ShapeIR(ScaleIR(self._intent, value, origin), name=self.name)
+        intent = Shape3DIR(ScaleIR(self._intent, value, origin), name=self.name)
         return _commit_exclusive(intent, remaining, self)
 
     def split(
@@ -384,7 +384,7 @@ class Shape3D(Shape):
             self, operation="Split", code="INVALID_SPLIT"
         )
         support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
-        intent = ShapeIR(SplitIR(self._intent, support, keep))
+        intent = Shape3DIR(SplitIR(self._intent, support, keep))
         return _commit_exclusive(intent, remaining, self)
 
     @property
@@ -422,7 +422,7 @@ class Shape3D(Shape):
         require_owned(self)
         support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
         if source is None and feature is None:
-            intent = ShapeIR(BodyMirrorIR(self._intent, support), name=self.name)
+            intent = Shape3DIR(BodyMirrorIR(self._intent, support), name=self.name)
         else:
             if source is not None and feature is not None:
                 raise ForgeError(
@@ -430,7 +430,7 @@ class Shape3D(Shape):
                     "Pass an applied source, or a named feature, not both.",
                     "model_definition",
                 )
-            targets: tuple[ShapeIR, ...]
+            targets: tuple[Shape3DIR, ...]
             if feature is not None:
                 target = feature._configuration_target()
                 require_owned(self, target)
@@ -438,7 +438,7 @@ class Shape3D(Shape):
             else:
                 targets = self._applied_sources(source)
             refs = self._intent.operations.offsets(targets, eligible=is_pattern_source)
-            intent = ShapeIR(
+            intent = Shape3DIR(
                 FeatureMirrorIR(self._intent, support, refs), name=self.name
             )
         result = Shape3D(intent)
@@ -466,7 +466,7 @@ class Shape3D(Shape):
             raise ForgeError(
                 "INVALID_BODY_NAME", "Expected a body name.", "model_definition"
             )
-        result = Shape3D(ShapeIR(BodyRenameIR(self._intent, label), name=label))
+        result = Shape3D(Shape3DIR(BodyRenameIR(self._intent, label), name=label))
         register(result, self)
         return result
 
@@ -517,7 +517,7 @@ class Shape3D(Shape):
         """
         self._require_scalar_result()
         require_body_copy_source(self)
-        return Shape3D(ShapeIR(BodyCopyIR(self._intent), name=name))
+        return Shape3D(Shape3DIR(BodyCopyIR(self._intent), name=name))
 
     def at(
         self,
@@ -574,7 +574,7 @@ class Shape3D(Shape):
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape3D(ShapeIR(AttachmentIR(target, child), name=self.name))
+        result = Shape3D(Shape3DIR(AttachmentIR(target, child), name=self.name))
         register(result, self)
         return result
 
@@ -594,7 +594,7 @@ class Shape3D(Shape):
         if isinstance(target, Reference):
             require_owned(target.owner)
         result = Shape3D(
-            ShapeIR(
+            Shape3DIR(
                 AttachmentIR(
                     target, self.bottom, (dimension_value(x), dimension_value(y))
                 ),
@@ -627,7 +627,7 @@ class Shape3D(Shape):
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape3D(ShapeIR(AlignmentIR(target, child), name=self.name))
+        result = Shape3D(Shape3DIR(AlignmentIR(target, child), name=self.name))
         register(result, self)
         return result
 
@@ -871,7 +871,7 @@ class Shape3D(Shape):
             suppress=() if suppress is None else tuple(suppress),
             path=path.to_ir(),
         )
-        result = Shape3D(ShapeIR(intent))
+        result = Shape3D(Shape3DIR(intent))
         register(result, self, path)
         return result
 
@@ -988,7 +988,7 @@ class Shape3D(Shape):
             else neutral_plane
         )
         result = Shape3D(
-            ShapeIR(
+            Shape3DIR(
                 DraftIR(
                     self._intent,
                     dimension_value(angle_deg),
@@ -1029,7 +1029,7 @@ class Shape3D(Shape):
                 "INVALID_SHELL", "Expected cardinal Faces.", "model_definition"
             )
         result = Shape3D(
-            ShapeIR(
+            Shape3DIR(
                 ShellIR(self._intent, dimension_value(thickness), openings),
                 name=self.name,
             )
@@ -1075,7 +1075,7 @@ class Shape3D(Shape):
             intent = SheetFoldIR(
                 self._intent, sketch, dimension_value(angle), fixed, position, flip
             )
-            result = Shape3D(ShapeIR(intent, name=self.name))
+            result = Shape3D(Shape3DIR(intent, name=self.name))
             register(result, self, owner)
             return result
         if not isinstance(line, (list, tuple)) or len(line) != 2:
@@ -1092,7 +1092,7 @@ class Shape3D(Shape):
             position,
             flip,
         )
-        result = Shape3D(ShapeIR(intent, name=self.name))
+        result = Shape3D(Shape3DIR(intent, name=self.name))
         register(result, self)
         return result
 
@@ -1133,7 +1133,7 @@ class Shape3D(Shape):
             position,
             flip,
         )
-        result = Shape3D(ShapeIR(intent, name=self.name))
+        result = Shape3D(Shape3DIR(intent, name=self.name))
         register(result, self)
         return result
 
@@ -1168,7 +1168,7 @@ class Shape3D(Shape):
             None if gap is None else dimension_value(gap),
             flip,
         )
-        result = Shape3D(ShapeIR(intent, name=self.name))
+        result = Shape3D(Shape3DIR(intent, name=self.name))
         register(result, self)
         return result
 
@@ -1214,7 +1214,7 @@ class Shape3D(Shape):
             sketch,
             None if radius is None else dimension_value(radius),
         )
-        result = Shape3D(ShapeIR(intent, name=self.name))
+        result = Shape3D(Shape3DIR(intent, name=self.name))
         register(result, self, owner)
         return result
 
@@ -1247,11 +1247,11 @@ class Shape3D(Shape):
             None if margin is None else dimension_value(margin),
             pattern,
         )
-        result = Shape3D(ShapeIR(intent, name=self.name))
+        result = Shape3D(Shape3DIR(intent, name=self.name))
         register(result, self)
         return result
 
-    def to_ir(self) -> ShapeIR:
+    def to_ir(self) -> Shape3DIR:
         """Return the immutable intent; no second tree is built."""
         return self._intent
 
@@ -1271,7 +1271,7 @@ class Shape3D(Shape):
                 view = Shape3D.__new__(Shape3D)
                 view._configuration = None
                 view._parameter_edits = ()
-                view._intent = ShapeIR(SplitSideIR(self._intent, role))
+                view._intent = Shape3DIR(SplitSideIR(self._intent, role))
                 view._split_parent = self
                 views.append(view)
             self._split_views = (views[0], views[1])
@@ -1339,7 +1339,7 @@ class Shape3D(Shape):
         if isinstance(selection, Edges):
             selection = self._normalize_edges(selection)
         result = Shape3D(
-            ShapeIR(
+            Shape3DIR(
                 EdgeModifierIR(
                     self._intent,
                     dimension_value(size),
@@ -1403,7 +1403,7 @@ class Shape3D(Shape):
     def _source_key(self) -> object:
         return self.to_ir()
 
-    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+    def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
         self._require_scalar_result()
         require_application(self)
         operation: Literal["join", "cut", "intersect"]
@@ -1414,7 +1414,7 @@ class Shape3D(Shape):
         else:
             assert relation is Relation.INTERSECT
             operation = "intersect"
-        intent = ShapeIR(
+        intent = Shape3DIR(
             BooleanIR(receiver, self.to_ir(), operation), name=receiver.name
         )
         return Application((intent,), (self,))
@@ -1429,7 +1429,7 @@ class Shape3D(Shape):
             not isinstance(application, Application)
             or not isinstance(application.steps, tuple)
             or not application.steps
-            or not all(isinstance(step, ShapeIR) for step in application.steps)
+            or not all(isinstance(step, Shape3DIR) for step in application.steps)
             or not isinstance(application.consumed, tuple)
             or not all(isinstance(root, Shape3D) for root in application.consumed)
         ):
@@ -1479,7 +1479,7 @@ class Shape3D(Shape):
         )
         return self._intent.operations.offsets(targets, eligible=is_pattern_source)
 
-    def _applied_sources(self, source: object) -> tuple[ShapeIR, ...]:
+    def _applied_sources(self, source: object) -> tuple[Shape3DIR, ...]:
         """Normalize and resolve a nonempty selection for applied repetition."""
         sources = tuple(source) if isinstance(source, Sequence) else (source,)
         if not sources:
@@ -1488,7 +1488,7 @@ class Shape3D(Shape):
             )
         return tuple(self._resolve_applied_source(item) for item in sources)
 
-    def _resolve_applied_source(self, source: object) -> ShapeIR:
+    def _resolve_applied_source(self, source: object) -> Shape3DIR:
         """Resolve one exact authored operand or applied result."""
         if not isinstance(source, Operand):
             raise ForgeError(
@@ -1501,7 +1501,7 @@ class Shape3D(Shape):
     def _pattern(self, intent: BodyPatternIR) -> Shape3D:
         self._require_scalar_result()
         require_owned(self)
-        result = Shape3D(ShapeIR(intent))
+        result = Shape3D(Shape3DIR(intent))
         register(result, self)
         return result
 
@@ -1510,7 +1510,7 @@ def create_solid(
     operation: Shape3DOperationIR, *participants: object, name: str | None = None
 ) -> Shape3D:
     """Retain the prepared producer and consume its exact authored roots."""
-    return _commit_application((ShapeIR(operation, name=name),), *participants)
+    return _commit_application((Shape3DIR(operation, name=name),), *participants)
 
 
 def _require_exclusive_roots(
@@ -1530,7 +1530,7 @@ def _require_exclusive_roots(
 
 
 def _commit_exclusive(
-    intent: ShapeIR, remaining: tuple[object, ...], *operands: Shape3D
+    intent: Shape3DIR, remaining: tuple[object, ...], *operands: Shape3D
 ) -> Shape3D:
     """Check prospective exclusive material ownership before committing."""
     validate_owner(
@@ -1542,7 +1542,7 @@ def _commit_exclusive(
     return _commit_application((intent,), *operands)
 
 
-def _commit_application(steps: tuple[ShapeIR, ...], *operands: object) -> Shape3D:
+def _commit_application(steps: tuple[Shape3DIR, ...], *operands: object) -> Shape3D:
     """Commit prepared material intent and feature capture atomically."""
     intents, scope = prepare_capture(steps)
     results = []

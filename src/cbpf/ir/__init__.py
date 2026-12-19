@@ -7,6 +7,7 @@ from cbpf.ir.component import (
     PlacementIR,
 )
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.geometry import Shape2DIR, ShapeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
@@ -26,7 +27,7 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     HoleIR,
     ScaleIR,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
     SplitIR,
 )
@@ -73,6 +74,8 @@ __all__ = [
     "Rectangle2DIR",
     "RevolveIR",
     "ShapeIR",
+    "Shape2DIR",
+    "Shape3DIR",
     "ShellIR",
     "ScaleIR",
     "SplitIR",

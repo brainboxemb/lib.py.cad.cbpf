@@ -5,7 +5,7 @@ import pytest
 from cbpf.backend.solidcraft.faces import select_face, shell_descendants
 from cbpf.backend.solidcraft.hole_entry import validate_entry
 from cbpf.backend.solidcraft.translators.plastic import translate_plastic
-from cbpf.ir import BoxIR, ShapeIR, ShellIR
+from cbpf.ir import BoxIR, Shape3DIR, ShellIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d.plastic import BossIR, LipIR, PlasticIR, RestIR, SnapFitIR
 from cbpf.ir.scalar import LiteralIR
@@ -23,7 +23,7 @@ def test_plastic_point_selects_exact_coplanar_descendant():
     Then: Retain the selected descendant without weakening plain Face ambiguity
     or accepting a viewport observation.
     """
-    owner = ShapeIR(ShellIR(ShapeIR(BoxIR(80, 50, 30)), 2, (Faces.TOP,)))
+    owner = Shape3DIR(ShellIR(Shape3DIR(BoxIR(80, 50, 30)), 2, (Faces.TOP,)))
     face = Face(owner, Faces.INNER_BOTTOM)
     topology = {
         "body": "Tray",
@@ -60,7 +60,7 @@ def test_invalid_plastic_support(duplicate):
     When: Request the native support candidates.
     Then: Fail explicitly instead of guessing which plane to use.
     """
-    owner = ShapeIR(ShellIR(ShapeIR(BoxIR(80, 50, 30)), 2, (Faces.TOP,)))
+    owner = Shape3DIR(ShellIR(Shape3DIR(BoxIR(80, 50, 30)), 2, (Faces.TOP,)))
     face = Face(owner, Faces.INNER_BOTTOM)
     entries = [_face(3, "F4:unrelated")]
     if duplicate:
@@ -115,7 +115,7 @@ def test_plastic_spec_and_native_command_keep_exact_fields(
     When: Serialize its intent and bind the translated native command.
     Then: Preserve exact values, field order, omissions and wire kind.
     """
-    geometry = PlasticIR(ShapeIR(BoxIR(50, 40, 8)), spec, (0, 0, 4))
+    geometry = PlasticIR(Shape3DIR(BoxIR(50, 40, 8)), spec, (0, 0, 4))
     serialized = geometry.to_dict()
     assert serialized["kind"] == kind
     assert serialized["feature"] == {**dimensions, **vectors}
@@ -135,7 +135,7 @@ def test_plastic_translation_retains_symbolic_dimension_and_rejects_unknown():
     Then: Preserve the parameter reference and reject the unknown spec.
     """
     height = ParameterIR("boss_height_mm", LiteralIR(4), "mm")
-    geometry = PlasticIR(ShapeIR(BoxIR(50, 40, 8)), BossIR(6, height), (0, 0, 4))
+    geometry = PlasticIR(Shape3DIR(BoxIR(50, 40, 8)), BossIR(6, height), (0, 0, 4))
     assert geometry.feature.height is height
     assert translate_plastic(geometry, geometry.position).dimensions == (
         ("diameter", 6),

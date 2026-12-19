@@ -8,7 +8,7 @@ from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.extrude import ExtentSideIR, ExtrudeIR, ToObjectIR
-from cbpf.ir.primitives2d.profile import ProfileIR
+from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.profile_selection import ProfileSelectionIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -58,7 +58,7 @@ def extrusion_distance(
 
 
 def create_extrusion(
-    source: SketchIR | ProfileIR,
+    source: SketchIR | Shape2DIR,
     participant: object,
     extent: ScalarValue | tuple[ExtentSideIR, ExtentSideIR] | None,
     *,

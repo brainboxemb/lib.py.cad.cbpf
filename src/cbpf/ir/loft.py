@@ -12,7 +12,7 @@ from cbpf.shared.geometry.frame import XYZ, Frame, dot
 from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
+    from cbpf.ir.shape import Shape3DIR
 
 
 @dataclass(frozen=True)
@@ -24,7 +24,7 @@ class LoftIR(Shape3DOperationIR):
         return True
 
     def associative_datum(
-        self, owner: "ShapeIR", normal: XYZ
+        self, owner: "Shape3DIR", normal: XYZ
     ) -> tuple[ScalarXYZ, Frame]:
         """Resolve the exact authored support of the loft sections."""
         support = self.support_extent(normal)

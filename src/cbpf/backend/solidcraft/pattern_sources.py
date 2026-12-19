@@ -14,13 +14,13 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
-    ShapeIR,
+    Shape3DIR,
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.geometry import Plane
 
 
-def is_empty_applied_repeat(node: ShapeIR) -> bool:
+def is_empty_applied_repeat(node: Shape3DIR) -> bool:
     """Determine initially empty generated membership from authored quantities."""
     geometry = node.geometry
     if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
@@ -72,7 +72,7 @@ def is_immediate_additive_pattern(pattern: BodyPatternIR) -> bool:
     return is_eligible_additive_source(pattern, pattern.feature_source())
 
 
-def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bool:
+def is_eligible_additive_source(pattern: BodyPatternIR, selected: Shape3DIR) -> bool:
     """Apply the existing additive restriction to each selected source."""
     applied = selected.geometry
     if (
@@ -99,7 +99,7 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
     return False
 
 
-def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[ShapeIR, ...] | None:
+def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[Shape3DIR, ...] | None:
     """Recognize only an immediate singular repeat of a relative cylinder move."""
     if (
         len(pattern.operation_refs or ()) != 1
@@ -118,7 +118,7 @@ def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[ShapeIR, ...] 
     return moved_cylinder_chain(applied.right)
 
 
-def moved_cylinder_chain(node: ShapeIR) -> tuple[ShapeIR, ...] | None:
+def moved_cylinder_chain(node: Shape3DIR) -> tuple[Shape3DIR, ...] | None:
     """Recognize an unannotated relative move chain ending in a cylinder."""
     if not isinstance(node.geometry, BodyMoveIR):
         return None
@@ -152,7 +152,7 @@ def is_drafted_join_pattern(pattern: BodyPatternIR) -> bool:
 
 
 def is_drafted_cut_row_mirror(
-    mirror: FeatureMirrorIR, sources: tuple[ShapeIR, ...]
+    mirror: FeatureMirrorIR, sources: tuple[Shape3DIR, ...]
 ) -> bool:
     """Admit exactly the consuming cut and its own immediate linear row."""
     if len(sources) != 2 or mirror.plane is not Plane.YZ:
@@ -173,7 +173,7 @@ def is_drafted_cut_row_mirror(
 
 
 def is_eligible_additive_group(
-    receiver: ShapeIR, selected: ShapeIR, sources: tuple[ShapeIR, ...]
+    receiver: Shape3DIR, selected: Shape3DIR, sources: tuple[Shape3DIR, ...]
 ) -> bool:
     """Admit a cylinder join followed by its explicitly selected cut group."""
     geometry = selected.geometry
@@ -209,7 +209,7 @@ def _drafted_linear_row(pattern: BodyPatternIR) -> bool:
     )
 
 
-def _drafted_application(node: ShapeIR, operation: str) -> bool:
+def _drafted_application(node: Shape3DIR, operation: str) -> bool:
     geometry = node.geometry
     if not isinstance(geometry, BooleanIR) or geometry.operation != operation:
         return False

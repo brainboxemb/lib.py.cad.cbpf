@@ -9,7 +9,7 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import receiver_history
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BooleanIR, ShapeIR
+from cbpf.ir.shape import BooleanIR, Shape3DIR
 from cbpf.ir.sketch import SketchIR
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "s121_rail"
@@ -101,7 +101,7 @@ def test_actual_fixed_rail_argument_binding(tmp_path):
         strict=True,
     ):
         (body,) = definition.objects
-        assert isinstance(body, ShapeIR)
+        assert isinstance(body, Shape3DIR)
         cuts = [
             node
             for node in receiver_history(body)

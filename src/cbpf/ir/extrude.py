@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, add_xyz, scale_xyz
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.operations.history import OperandReference, Shape3DOperationIR
 from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
@@ -16,7 +17,6 @@ from cbpf.ir.profile_selection import (
 from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
 from cbpf.ir.sketch import (
     Circle2DIR,
-    ProfileIR,
     Rectangle2DIR,
     RoundedRectangle2DIR,
     SketchIR,
@@ -27,7 +27,7 @@ from cbpf.shared.geometry.frame import XYZ, Frame, dot
 from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
+    from cbpf.ir.shape import Shape3DIR
 
 
 @dataclass(frozen=True)
@@ -69,7 +69,7 @@ class ExtrudeIR(Shape3DOperationIR):
         return True
 
     def associative_datum(
-        self, owner: "ShapeIR", normal: XYZ
+        self, owner: "Shape3DIR", normal: XYZ
     ) -> tuple[ScalarXYZ, Frame] | None:
         """Resolve the supported authored cardinal extent in owner coordinates."""
         if self.is_unbounded or self.has_reference_extent:
@@ -119,7 +119,7 @@ class ExtrudeIR(Shape3DOperationIR):
             )
         return tuple(result)
 
-    source: SketchIR | ProfileIR
+    source: SketchIR | Shape2DIR
     distance: ScalarValue | tuple[ExtentSideIR, ExtentSideIR] | None
     direction: Direction | None = None
     through_all: bool = False
@@ -131,11 +131,14 @@ class ExtrudeIR(Shape3DOperationIR):
 
     def __post_init__(self) -> None:
         """Validate source and preserve scalar, symmetric or interval intent."""
-        if not isinstance(self.source, (SketchIR, ProfileIR)):
+        if not isinstance(self.source, (SketchIR, Shape2DIR)):
             raise ForgeError(
                 "INVALID_EXTRUDE", "Expected planar source.", "model_definition"
             )
-        if isinstance(self.source, SketchIR) and self.source.open_chain is not None:
+        if (
+            isinstance(self.source, Shape2DIR)
+            and not self.source.is_profile_expression()
+        ) or (isinstance(self.source, SketchIR) and self.source.open_chain is not None):
             raise ForgeError(
                 "INVALID_EXTRUDE",
                 "Open chain is not a closed profile.",

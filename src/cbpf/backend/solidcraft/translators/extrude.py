@@ -23,10 +23,10 @@ from cbpf.ir.shape import Reference
 from cbpf.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
-    ProfileIR,
+    Entity2DIR,
     ProfileMoveIR,
     Rectangle2DIR,
-    SketchEntityIR,
+    Shape2DIR,
     SketchIR,
     Text2DIR,
 )
@@ -35,7 +35,7 @@ from cbpf.shared.geometry.direction import Direction
 from cbpf.shared.geometry.frame import XYZ, dot
 from cbpf.shared.geometry.plane import Plane, standard_frame
 
-Entity = SketchEntityIR
+Entity = Entity2DIR
 
 
 @dataclass(frozen=True)
@@ -172,7 +172,7 @@ class ExtrudeTranslator:
         )
 
     def _material(
-        self, source: ProfileIR
+        self, source: Shape2DIR
     ) -> tuple[tuple[Entity, ...], tuple[int, ...]]:
         if isinstance(source, Boolean2DIR):
             left, right = _entity(source.left), _entity(source.right)
@@ -241,8 +241,8 @@ def _interval_command(
     )
 
 
-def _entity(source: ProfileIR) -> Entity:
-    if isinstance(source, SketchEntityIR):
+def _entity(source: Shape2DIR) -> Entity:
+    if isinstance(source, Entity2DIR):
         return source
     if isinstance(source, ProfileMoveIR):
         return _entity(source.source).translated(*source.offset)

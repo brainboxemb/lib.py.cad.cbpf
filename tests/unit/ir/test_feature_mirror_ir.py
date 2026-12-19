@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ShapeIR
+from cbpf.ir import BoxIR, Shape3DIR
 from cbpf.ir.operations.history import Continuity, Relation, lineage_of
 from cbpf.ir.shape import (
     BodyCopyIR,
@@ -16,10 +16,10 @@ from cbpf.shared.geometry import Edges, Plane
 
 
 def _receiver():
-    base = ShapeIR(BoxIR(120, 100, 10), position=(5, 0, 0), name="Plate")
-    cutter = ShapeIR(BoxIR(2, 2, 20), position=(20, 15, 0))
-    cut = ShapeIR(BooleanIR(base, cutter, "cut"), name="Plate")
-    bevel = ShapeIR(
+    base = Shape3DIR(BoxIR(120, 100, 10), position=(5, 0, 0), name="Plate")
+    cutter = Shape3DIR(BoxIR(2, 2, 20), position=(20, 15, 0))
+    cut = Shape3DIR(BooleanIR(base, cutter, "cut"), name="Plate")
+    bevel = Shape3DIR(
         EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"), name="Plate"
     )
     return cut, bevel
@@ -34,7 +34,7 @@ def test_feature_mirror_ir_normalizes_exact_operations(refs):
     """
     cut, bevel = _receiver()
     geometry = FeatureMirrorIR(bevel, Plane.YZ, refs)
-    result = ShapeIR(geometry, name="Plate")
+    result = Shape3DIR(geometry, name="Plate")
     first, second = geometry.feature_sources()
     assert first is cut
     assert second is bevel
@@ -84,7 +84,7 @@ def test_feature_mirror_ir_stops_at_independent_body_boundary():
     Then: Reject the inaccessible prior operation.
     """
     _, bevel = _receiver()
-    copy = ShapeIR(BodyCopyIR(bevel))
+    copy = Shape3DIR(BodyCopyIR(bevel))
     with pytest.raises(ForgeError) as caught:
         FeatureMirrorIR(copy, Plane.YZ, (1,))
     assert caught.value.code == "INVALID_FEATURE"
@@ -96,7 +96,7 @@ def test_feature_mirror_ir_selects_recursive_pattern_source():
     Then: Retain the prior pattern itself, not its original cut.
     """
     cut, _ = _receiver()
-    pattern = ShapeIR(
+    pattern = Shape3DIR(
         BodyPatternIR(cut, "linear", (2,), (20,), (1, 0, 0), operation_refs=(0,))
     )
     reflected = FeatureMirrorIR(pattern, Plane.YZ, (0,))

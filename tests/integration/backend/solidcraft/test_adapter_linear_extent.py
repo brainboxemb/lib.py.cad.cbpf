@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir import BoxIR, Circle2DIR, ModelIR, Shape3DIR, SketchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
@@ -77,7 +77,7 @@ def test_adapter_count_extent_original_only_replay(
         alignment = "center" if centered else "start"
         if kind == "body":
             pattern = BodyPatternIR(
-                ShapeIR(BoxIR(4, 3, 2), name="Seed"),
+                Shape3DIR(BoxIR(4, 3, 2), name="Seed"),
                 "linear",
                 (n,),
                 (),
@@ -86,8 +86,8 @@ def test_adapter_count_extent_original_only_replay(
                 reversed=(centered,),
                 extent=length,
             )
-            witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
-            executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
+            witness = Shape3DIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
+            executed = backend.execute(ModelIR((witness, Shape3DIR(pattern))))
             feature = executed.created_features[-1]
             feature_name = query(backend, "timeline.inspect", {"feature": feature})[
                 "name"
@@ -169,8 +169,8 @@ def test_adapter_count_extent_applied_cut_replay(
     output, command = native_case(f"count_extent_applied_{centered}")
     path = output / "model.sc"
     query = native_query
-    plate = ShapeIR(BoxIR(240, 40, 8), name="Plate")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
+    plate = Shape3DIR(BoxIR(240, 40, 8), name="Plate")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
     count, extent = 1, 60
 
     def verify(backend):
@@ -202,8 +202,8 @@ def test_adapter_count_extent_applied_cut_replay(
     with native_session(output, command, role="build") as backend:
         n = ParameterIR("copies_count", LiteralIR(count), "")
         length = ParameterIR("extent_mm", LiteralIR(extent), "mm")
-        cutter = ShapeIR(CylinderIR(4, 20))
-        bore = ShapeIR(BooleanIR(plate, cutter, "cut"))
+        cutter = Shape3DIR(CylinderIR(4, 20))
+        bore = Shape3DIR(BooleanIR(plate, cutter, "cut"))
         pattern = BodyPatternIR(
             bore,
             "linear",
@@ -215,7 +215,7 @@ def test_adapter_count_extent_applied_cut_replay(
             operation_refs=(0,),
             extent=length,
         )
-        executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
+        executed = backend.execute(ModelIR((witness, Shape3DIR(pattern))))
         feature = executed.created_features[-1]
         feature_name = query(backend, "timeline.inspect", {"feature": feature})["name"]
         params = _verify_wire(backend, "body")
@@ -278,7 +278,7 @@ def test_adapter_extent_selected_profiles(
     """
     output, command = native_case(f"extent_profiles_{count}")
     path = output / "model.sc"
-    stock = ShapeIR(BoxIR(240, 40, 8), name="Plate")
+    stock = Shape3DIR(BoxIR(240, 40, 8), name="Plate")
     length = ParameterIR("extent_mm", LiteralIR(90), "mm")
     pattern = RectangularPatternIR(
         PatternSourceIR(0),
@@ -298,7 +298,7 @@ def test_adapter_extent_selected_profiles(
         "Selected row", Face(stock, Faces.TOP), (Circle2DIR(4),), patterns=(pattern,)
     )
     indices = ((0, 0),) if count == 1 else ((0, 0), (2, 0))
-    cut = ShapeIR(
+    cut = Shape3DIR(
         ExtrudeIR(
             sketch,
             None,
@@ -306,7 +306,7 @@ def test_adapter_extent_selected_profiles(
             profiles=PatternProfileSelectionIR(0, indices),
         )
     )
-    model = ModelIR((ShapeIR(BooleanIR(stock, cut, "cut")),))
+    model = ModelIR((Shape3DIR(BooleanIR(stock, cut, "cut")),))
 
     def verify(backend, extent):
         (body,) = backend.measure()
@@ -414,8 +414,8 @@ def test_adapter_linear_distance_replay(
     query = native_query
     centered = kind == "sketch"
     alignment = "center" if centered else "start"
-    stock = ShapeIR(BoxIR(480, 40, 8), name="Plate")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
+    stock = Shape3DIR(BoxIR(480, 40, 8), name="Plate")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(0, 100, 0), name="Witness")
     if mode == "count_list":
         n = ParameterIR("copies_count", LiteralIR(5), "")
         gap = ParameterIR("gap_mm", LiteralIR(10), "mm")
@@ -559,9 +559,9 @@ def test_adapter_linear_distance_replay(
                 curve["id"] for curve in curves if curve["center_at"] == [0, 0]
             )
         else:
-            source = ShapeIR(BoxIR(4, 3, 2), name="Seed")
+            source = Shape3DIR(BoxIR(4, 3, 2), name="Seed")
             if kind == "cut":
-                source = ShapeIR(BooleanIR(stock, ShapeIR(CylinderIR(4, 20)), "cut"))
+                source = Shape3DIR(BooleanIR(stock, Shape3DIR(CylinderIR(4, 20)), "cut"))
             pattern = BodyPatternIR(
                 source,
                 "linear",
@@ -572,7 +572,7 @@ def test_adapter_linear_distance_replay(
                 suppress=(omitted,) if kind == "cut" else (),
                 **options,
             )
-            executed = backend.execute(ModelIR((witness, ShapeIR(pattern))))
+            executed = backend.execute(ModelIR((witness, Shape3DIR(pattern))))
             feature = executed.created_features[-1]
             feature_name = query(backend, "timeline.inspect", {"feature": feature})[
                 "name"
@@ -640,7 +640,7 @@ def test_adapter_nonuniform_selected_profiles(
     """
     output, command = native_case(f"nonuniform_profiles_{mode}")
     path = output / "model.sc"
-    stock = ShapeIR(BoxIR(480, 40, 8), name="Plate")
+    stock = Shape3DIR(BoxIR(480, 40, 8), name="Plate")
     if mode == "count_list":
         count = ParameterIR("copies_count", LiteralIR(5), "")
         gap = ParameterIR("gap_mm", LiteralIR(10), "mm")
@@ -679,7 +679,7 @@ def test_adapter_nonuniform_selected_profiles(
     sketch = SketchIR(
         "Selected row", Face(stock, Faces.TOP), (Circle2DIR(4),), patterns=(row,)
     )
-    cut = ShapeIR(
+    cut = Shape3DIR(
         ExtrudeIR(
             sketch,
             None,
@@ -687,7 +687,7 @@ def test_adapter_nonuniform_selected_profiles(
             profiles=PatternProfileSelectionIR(0, indices),
         )
     )
-    model = ModelIR((ShapeIR(BooleanIR(stock, cut, "cut")),))
+    model = ModelIR((Shape3DIR(BooleanIR(stock, cut, "cut")),))
 
     def verify(backend, selected_x):
         (body,) = backend.measure()

@@ -25,7 +25,7 @@ from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
     from cbpf.ir.extrude import ExtrudeIR
-    from cbpf.ir.shape import BooleanIR, ShapeIR
+    from cbpf.ir.shape import BooleanIR, Shape3DIR
 
 FixedPoint = tuple[float, float] | XYZ
 FoldPoints = tuple[FixedPoint, FixedPoint]
@@ -156,7 +156,7 @@ class SheetFoldIR(SourceOperationIR):
 
     _source_continuity = SourceContinuity.RETAIN
 
-    source: ShapeIR
+    source: Shape3DIR
     line: SketchIR | FoldPoints
     angle: ScalarValue = field(default=90, metadata={"unit_role": "deg"})
     fixed: FixedPoint | None = None
@@ -217,7 +217,7 @@ class SheetEdgeFlangeIR(SourceOperationIR):
 
     _source_continuity = SourceContinuity.RETAIN
 
-    source: ShapeIR
+    source: Shape3DIR
     edges: tuple[XYZ, ...] | Edges
     height: ScalarValue
     angle: ScalarValue = field(default=90, metadata={"unit_role": "deg"})
@@ -275,7 +275,7 @@ class SheetHemIR(SourceOperationIR):
 
     _source_continuity = SourceContinuity.RETAIN
 
-    source: ShapeIR
+    source: Shape3DIR
     edges: tuple[XYZ, ...] | Edges
     length: ScalarValue
     gap: ScalarValue | None = None
@@ -319,7 +319,7 @@ class SheetPathFlangeIR(SourceOperationIR):
 
     _source_continuity = SourceContinuity.RETAIN
 
-    source: ShapeIR
+    source: Shape3DIR
     edge: XYZ
     path: SketchIR
     radius: ScalarValue | None = None
@@ -360,7 +360,7 @@ class SheetPerforateIR(SourceOperationIR):
 
     _source_continuity = SourceContinuity.RETAIN
 
-    source: ShapeIR
+    source: Shape3DIR
     diameter: ScalarValue
     pitch: ScalarValue
     margin: ScalarValue | None = None
@@ -392,12 +392,12 @@ class SheetPerforateIR(SourceOperationIR):
         }
 
 
-def valid_sheet_history(root: ShapeIR) -> bool:
+def valid_sheet_history(root: Shape3DIR) -> bool:
     """Recognize one unshifted sheet and qualified receiver-preserving history."""
     from cbpf.ir.primitives3d.hole import CounterboreIR, HoleIR
-    from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
+    from cbpf.ir.shape import BodyPatternIR, BooleanIR, Shape3DIR
 
-    if not isinstance(root, ShapeIR):
+    if not isinstance(root, Shape3DIR):
         return False
     current = root
     seen: set[int] = set()
@@ -503,7 +503,7 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
     return _full_depth_cut(cut, sketch, blank)
 
 
-def is_optional_sheet_cut(root: ShapeIR) -> bool:
+def is_optional_sheet_cut(root: Shape3DIR) -> bool:
     """Bound a switch to an ordinary full-depth cut before forming the sheet."""
     from cbpf.ir.extrude import ExtrudeIR
     from cbpf.ir.shape import BooleanIR
@@ -523,7 +523,7 @@ def is_optional_sheet_cut(root: ShapeIR) -> bool:
     )
 
 
-def _flat_sheet_base(root: ShapeIR) -> SheetBaseIR | None:
+def _flat_sheet_base(root: Shape3DIR) -> SheetBaseIR | None:
     """Find the original blank through flat cuts, never through forming."""
     from cbpf.ir.shape import BooleanIR
 
@@ -591,7 +591,7 @@ def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
     )
 
 
-def _require_sheet(source: ShapeIR) -> None:
+def _require_sheet(source: Shape3DIR) -> None:
     if not valid_sheet_history(source):
         raise _invalid("Sheet continuation requires existing sheet material.")
 

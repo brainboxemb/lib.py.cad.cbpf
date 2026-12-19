@@ -9,7 +9,7 @@ from cbpf.backend.solidcraft.commands.command import Command
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.exploded_view import ExplodedViewIR
 from cbpf.ir.presentation import MaterialIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -27,14 +27,14 @@ class PresentationCommand(Command):
 
 def presentation_owners(
     value: object, seen: set[int] | None = None
-) -> Iterator[ShapeIR | ComponentIR]:
+) -> Iterator[Shape3DIR | ComponentIR]:
     """Find exact annotated body and component identities throughout a model."""
     if seen is None:
         seen = set()
     if id(value) in seen:
         return
     seen.add(id(value))
-    if isinstance(value, (ShapeIR, ComponentIR)) and (
+    if isinstance(value, (Shape3DIR, ComponentIR)) and (
         value.material is not None or value.appearance is not None
     ):
         yield value

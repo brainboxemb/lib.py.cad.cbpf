@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 import pytest
 
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
@@ -30,10 +30,10 @@ from cbpf.ir.sketch_dimensions import (
 )
 from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
-    SketchProjectionIR,
-    SketchReferenceIR,
     resolve_sketch_curve,
     resolve_sketch_reference,
+    SketchProjectionIR,
+    SketchReferenceIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
@@ -647,7 +647,7 @@ def test_linked_projection_intent_and_parameter_discovery():
     """
     diameter = ParameterIR("diameter_mm", LiteralIR(10), "mm")
     original = SketchIR("Source", Plane.XY, (Circle2DIR(diameter),))
-    source = ShapeIR(ExtrudeIR(original, 2))
+    source = Shape3DIR(ExtrudeIR(original, 2))
     projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
     point = SketchReferenceIR("center", 0)
     curve = ProjectedCurveReferenceIR(0)
@@ -668,7 +668,7 @@ def test_linked_projection_intent_and_parameter_discovery():
         ),
         projections=(projection,),
     )
-    model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3))))
+    model = ModelIR((source, Shape3DIR(ExtrudeIR(target, -3))))
     assert projection.source is source and projection.sketch is original
     assert target.to_dict()["projections"] == [
         {
@@ -692,7 +692,7 @@ def test_projection_scope_and_reference_roles():
     Then: Reject them without implicit source selection.
     """
     original = SketchIR("Source", Plane.XY, (Circle2DIR(10),))
-    source = ShapeIR(ExtrudeIR(original, 2))
+    source = Shape3DIR(ExtrudeIR(original, 2))
     projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
     target = SketchIR("Target", Plane.XY, (Circle2DIR(4),), projections=(projection,))
     with pytest.raises(ForgeError):
@@ -723,13 +723,13 @@ def test_projection_rejects_transformed_source_and_dimension_roles():
     Then: Refuse those combinations at the neutral contract.
     """
     original = SketchIR("Source", Plane.XY, (Circle2DIR(10),))
-    source = ShapeIR(ExtrudeIR(original, 2))
+    source = Shape3DIR(ExtrudeIR(original, 2))
     reference = SketchReferenceIR("curve", 0)
     for invalid in (
         replace(source, position=(1, 0, 0)),
-        ShapeIR(ExtrudeIR(replace(original, offset=1), 2)),
-        ShapeIR(ExtrudeIR(original.entities[0], 2)),
-        ShapeIR(ExtrudeIR(SketchIR("Arc", Plane.XY, (_contour(),)), 2)),
+        Shape3DIR(ExtrudeIR(replace(original, offset=1), 2)),
+        Shape3DIR(ExtrudeIR(original.entities[0], 2)),
+        Shape3DIR(ExtrudeIR(SketchIR("Arc", Plane.XY, (_contour(),)), 2)),
     ):
         with pytest.raises(ForgeError):
             SketchProjectionIR(invalid, reference)
@@ -844,7 +844,7 @@ def test_projection_operands_retain_exact_source_curve_and_serialization():
     """
     contour = _contour()
     sketch = SketchIR("Source", Plane.XY, (contour,))
-    source = ShapeIR(ExtrudeIR(sketch, 5))
+    source = Shape3DIR(ExtrudeIR(sketch, 5))
     reference = SketchReferenceIR("curve", 0, 1)
     projection = SketchProjectionIR(source, reference)
     assert projection.operands().by_role("source")[0] is source

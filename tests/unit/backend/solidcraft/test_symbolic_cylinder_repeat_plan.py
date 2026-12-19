@@ -21,7 +21,7 @@ from cbpf.ir.shape import (
     BodyPatternIR,
     BooleanIR,
     Face,
-    ShapeIR,
+    Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -29,16 +29,16 @@ from cbpf.shared.geometry import Anchor, Axis, Faces
 
 
 def _intent(axis=Axis.Z, multiple=False, x=None, count=None):
-    plate = ShapeIR(BoxIR(60, 40, 2), name="Plate", anchor=Anchor.BOTTOM)
-    cylinder = ShapeIR(CylinderIR(8, 4, axis), anchor=Anchor.BOTTOM)
+    plate = Shape3DIR(BoxIR(60, 40, 2), name="Plate", anchor=Anchor.BOTTOM)
+    cylinder = Shape3DIR(CylinderIR(8, 4, axis), anchor=Anchor.BOTTOM)
     if x is None:
         x = ParameterIR("x_mm", LiteralIR(-20), "mm")
-    inner = ShapeIR(BodyMoveIR(cylinder, (x, -1, 2)), position=(0, 1, 0))
-    tool = ShapeIR(BodyMoveIR(inner, (2, 0, 0))) if multiple else inner
-    joined = ShapeIR(BooleanIR(plate, tool, "join"))
+    inner = Shape3DIR(BodyMoveIR(cylinder, (x, -1, 2)), position=(0, 1, 0))
+    tool = Shape3DIR(BodyMoveIR(inner, (2, 0, 0))) if multiple else inner
+    joined = Shape3DIR(BooleanIR(plate, tool, "join"))
     if count is None:
         count = ParameterIR("nx_count", LiteralIR(1), "")
-    root = ShapeIR(
+    root = Shape3DIR(
         BodyPatternIR(
             joined,
             "rectangular",
@@ -125,11 +125,11 @@ def test_symbolic_cylinder_repeat_copy_and_link():
     translator.validate_pattern_tool_uses(
         ModelIR((definition, OccurrenceIR(definition)))
     )
-    copy = ShapeIR(BodyCopyIR(cylinder))
+    copy = Shape3DIR(BodyCopyIR(cylinder))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         translator.validate_pattern_tool_uses(ModelIR((root, copy)))
     sketch = SketchIR("Other", Face(cylinder, Faces.TOP), (Circle2DIR(2),))
-    extrude = ShapeIR(ExtrudeIR(sketch, 2))
+    extrude = Shape3DIR(ExtrudeIR(sketch, 2))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         translator.validate_pattern_tool_uses(ModelIR((root, extrude)))
     equal_root, _, _, _ = _intent(
@@ -172,7 +172,7 @@ def test_symbolic_cylinder_repeat_limits(fault):
     elif fault == "other-grid":
         pattern = replace(pattern, direction=(0, 1, 0), direction2=(1, 0, 0))
     else:
-        cut = ShapeIR(BooleanIR(pattern.source, ShapeIR(CylinderIR(2, 8)), "cut"))
+        cut = Shape3DIR(BooleanIR(pattern.source, Shape3DIR(CylinderIR(2, 8)), "cut"))
         pattern = replace(pattern, source=cut, operation_refs=(1, 0))
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(replace(root, geometry=pattern))
@@ -207,9 +207,9 @@ def test_moved_cylinder_chain_retains_exact_snapshots_and_boundaries():
     assert tuple(map(id, chain)) == tuple(map(id, (outer, inner, cylinder)))
     assert moved_cylinder_chain(cylinder) is None
     assert moved_cylinder_chain(replace(outer, name="Tool")) is None
-    named_inner = ShapeIR(BodyMoveIR(replace(inner, name="Tool"), (2, 0, 0)))
+    named_inner = Shape3DIR(BodyMoveIR(replace(inner, name="Tool"), (2, 0, 0)))
     assert moved_cylinder_chain(named_inner) is None
 
-    copied = ShapeIR(BodyCopyIR(cylinder))
-    moved_copy = ShapeIR(BodyMoveIR(copied, (3, 0, 0)))
+    copied = Shape3DIR(BodyCopyIR(cylinder))
+    moved_copy = Shape3DIR(BodyMoveIR(copied, (3, 0, 0)))
     assert moved_cylinder_chain(moved_copy) is None

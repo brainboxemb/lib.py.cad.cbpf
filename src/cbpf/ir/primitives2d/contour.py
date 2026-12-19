@@ -5,7 +5,7 @@ from typing import Literal, Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
-    SketchEntityIR,
+    Entity2DIR,
     invalid_contour,
     invalid_solver_seed,
     numeric_point,
@@ -97,7 +97,7 @@ class ArcThroughSegmentIR:
 
 
 @dataclass(frozen=True)
-class ContourIR(SketchEntityIR):
+class ContourIR(Entity2DIR):
     """One closed ordered contour, with names local to this owner."""
 
     vertices: tuple[ContourVertexIR, ...]
