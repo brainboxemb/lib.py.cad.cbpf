@@ -59,7 +59,9 @@ The earlier proposed name Profile2D is not a general 2D base class. A profile me
 
 | Current IR class | Proposed change |
 | --- | --- |
-| ProfileIR | Replace its role as a general planar base with Shape2DIR. Use the term profile only where a closed region is required. |
+| ProfileIR | Replace its role as a general planar base with Shape2DIR. Use the term profile only where a closed region is required. Separate geometry from the common operation contract. |
+| AuthoredOperationIR | Rename to OperationIR: the existing cross-domain abstract operand contract (A02). |
+| OperationIR | Rename the existing solid-specific producer contract to Shape3DOperationIR (A02), consistent with SketchOperationIR and OccurrenceOperationIR. Retain its solid-specific behavior. |
 | SketchIR | Remain a separate definition of a completed work area. Store the workplane, geometry definitions, relationships and operations. Do not inherit Shape2DIR. |
 | ShapeIR | Currently represents a 3D result. Separate its solid-specific responsibilities from any common IR geometry interface. Rename the current solid class to Shape3DIR and use ShapeIR as the common geometry base (A02). |
 | SketchEntityIR | Review its role as the base for positioned sketch entities. A primitive must not become sketch-specific merely because it can be used inside a sketch. |
@@ -70,22 +72,31 @@ classDiagram
     class Shape2DIR
     class SketchIR
     class Shape3DIR
-    class AuthoredOperationIR
+    class OperationIR {
+        <<abstract>>
+        +operands() OperandCollection
+    }
     class MoveIR
     class OperationCollection
     class OperandCollection
     SketchIR --> "0..*" Shape2DIR : contains definitions
     Shape2DIR <|-- Circle2DIR
     Shape2DIR <|-- Rectangle2DIR
-    AuthoredOperationIR <|-- MoveIR
-    AuthoredOperationIR ..> OperandCollection
+    OperationIR <|-- MoveIR
+    OperationIR <|-- Shape3DOperationIR
+    OperationIR <|-- SketchOperationIR
+    OperationIR <|-- OccurrenceOperationIR
+    OperationIR ..> OperandCollection
+    Shape3DIR --> Shape3DOperationIR : producer
     SketchIR ..> OperationCollection
     Shape3DIR ..> OperationCollection
 ```
 
 The complete proposed geometry and Move class diagrams are in A02 and A03. They distinguish geometry from the operations that produce it.
 
-The current [AuthoredOperationIR, OperandCollection and OperationCollection](../../../src/cbpf/ir/operations/history.py) already describe operation inputs and ordered history. Reuse these contracts instead of adding another operation tree.
+The current [AuthoredOperationIR, OperationIR, OperandCollection and OperationCollection](../../../src/cbpf/ir/operations/history.py) already describe operation inputs and ordered history. AuthoredOperationIR declares only operands(); the current OperationIR adds solid-specific behavior. Use OperationIR for the general contract and Shape3DOperationIR for the solid producer. Reuse the existing contracts instead of adding another operation tree.
+
+Geometry describes a shape; an operation describes its creation or modification and exposes the original operands. A primitive planar seed (Circle2DIR, Rectangle2DIR or PathIR) is geometry, not an operation solely because it can be created in a sketch. A planar Boolean or transformation expression can represent both a shape and the operation producing that shape: retain the single expression object with both contracts rather than introduce a second result wrapper or duplicate its operands. Solid results retain their separate producer reference. SketchIR and ComponentIR retain their own ordered operation views.
 
 #### Workplane and sketch relationships
 
@@ -108,7 +119,7 @@ classDiagram
     SketchIR --> Reference : associative support
     SketchIR --> Face : associative support
     SketchIR --> "0..*" Shape2DIR : local geometry
-    SketchIR --> "0..*" AuthoredOperationIR : operations
+    SketchIR --> "0..*" OperationIR : operations
     SketchIR --> "0..1" SketchDimensionsIR : relationships
     ExtrudeIR --> SketchIR : explicit sketch source
     ExtrudeIR --> Shape2DIR : independent planar source
@@ -339,7 +350,7 @@ Each step specifies the classes and code to add, change or remove. A01 is approv
 | Step | Change | Main result |
 | --- | --- | --- |
 | [A01](#a01--frontend-shape-classes) | Frontend Shape classes and API ownership | Shape, Shape2D, Shape3D; retire Body API category |
-| [A02](#a02--ir-geometry-classes) | IR geometry classes | ShapeIR, Shape2DIR, Shape3DIR, Entity2DIR |
+| [A02](#a02--ir-geometry-classes) | IR geometry and operation contracts | ShapeIR, Shape2DIR, Shape3DIR, Entity2DIR; OperationIR and Shape3DOperationIR |
 | [A03](#a03--transformations-and-operation-history) | Transformations and operation history | MoveIR, Move2DIR, Move3DIR; ordered sketch operations |
 | [A04](#a04--builder-and-primitive-creation) | Builder and primitive creation | Typed construction functions and one result commit |
 | [A05](#a05--sketch-construction) | Sketch construction | Separate Sketch work area, one temporary construction state |
@@ -449,7 +460,7 @@ A04 remains the separate review of the final typed construction functions. Do no
 
 #### A02 — IR geometry classes
 
-Use the same geometry terminology in the IR. The frontend and IR are not two copies of the model: a frontend object refers to its IR object.
+Use the same geometry terminology in the IR. The frontend and IR are not two copies of the model: a frontend object refers to its IR object. Separate the geometry hierarchy from the cross-domain operation hierarchy in the same step. Rename the existing operation contracts without introducing additional history structures. The maintainer agreed to record this design; implementation and verification remain separate.
 
 ```mermaid
 classDiagram
@@ -466,28 +477,42 @@ classDiagram
     Entity2DIR <|-- Circle2DIR
     Entity2DIR <|-- Rectangle2DIR
     Entity2DIR <|-- PathIR
-    AuthoredOperationIR <|-- Entity2DIR
-    AuthoredOperationIR <|-- Boolean2DIR
-    AuthoredOperationIR <|-- MoveIR
-    Shape3DIR --> OperationIR : producer
+    class OperationIR {
+        <<abstract>>
+        +operands() OperandCollection
+    }
+    OperationIR <|-- Boolean2DIR
+    OperationIR <|-- MoveIR
+    OperationIR <|-- Shape3DOperationIR
+    OperationIR <|-- SketchOperationIR
+    OperationIR <|-- OccurrenceOperationIR
+    MoveIR <|-- Move2DIR
+    Shape3DIR --> Shape3DOperationIR : producer
+    OperationIR ..> OperandCollection
+    OperationCollection ..> OperationIR : ordered originals
 ```
 
 | Current class | Proposed change |
 | --- | --- |
 | ShapeIR in ir/shape.py | Rename the existing solid dataclass to Shape3DIR. Keep its geometry, position, anchor, metadata, producer and history behavior. Add a fieldless abstract ShapeIR base with to_dict(). |
 | ProfileIR in ir/primitives2d/profile.py | Replace with Shape2DIR as the planar geometry base. It is not necessarily a closed region. |
-| SketchEntityIR | Rename to Entity2DIR. Keep position, with_position(), translated() and solver seed methods for positioned geometry. Primitives do not belong exclusively to Sketch. |
+| SketchEntityIR | Rename to Entity2DIR. Keep position, with_position(), translated() and solver seed methods for positioned geometry. Primitives do not belong exclusively to Sketch and do not inherit OperationIR. |
 | SketchIR | Retain as a separate work-area definition. Keep plane, ordered geometry, operations, constraints and projections. A03 changes the history representation. |
-| Boolean2DIR | Inherit Shape2DIR and AuthoredOperationIR. Retain receiver and tool. Reject open paths and a whole Sketch as planar Boolean operands. |
-| AuthoredOperationIR, OperationIR, OperandCollection, OperationCollection | Retain. OperationIR is the existing solid producer contract; ShapeIR is geometry, not an operation. Do not copy operation history into the frontend. |
+| Boolean2DIR | Inherit Shape2DIR and OperationIR. Retain receiver and tool in the same planar expression. Reject open paths and a whole Sketch as planar Boolean operands. |
+| AuthoredOperationIR | Rename to OperationIR. Retain its abstract operands() contract across planar expressions, solid producers, sketch operations and occurrence operations. |
+| OperationIR (existing solid producer) | Rename to Shape3DOperationIR. Retain to_dict(), lineage, material dependencies, named feature eligibility, datum and other existing solid-specific behavior. Shape3DIR refers to this producer. |
+| SketchOperationIR, OccurrenceOperationIR | Retain their domain-specific contracts and inherit the renamed general OperationIR. |
+| OperandCollection, OperationCollection | Retain ordered original operand and operation identity. General operation collections use OperationIR; solid-specific collections use Shape3DOperationIR. Do not copy operation history into the frontend. |
 
-Put common geometry bases in ir/geometry.py, keep the current solid implementation in ir/shape.py initially, and move planar coordinate helpers to the existing planar geometry owner. Remove ProfileIR and SketchEntityIR from the target source and imports. In A03 replace ProfileMoveIR; in A06 replace the separate path types. Do not change class names alone and leave two meanings of ProfileIR.
+Put common geometry bases in ir/geometry.py, keep the current solid implementation in ir/shape.py initially, and move planar coordinate helpers to the existing planar geometry owner. Keep both operation contracts in ir/operations/history.py initially. Remove ProfileIR, SketchEntityIR and AuthoredOperationIR from the target source and imports; migrate each use of the former solid OperationIR to Shape3DOperationIR. In A02 retain ProfileMoveIR as a planar operation expression until A03 replaces it; in A06 replace the separate path types. The diagrams include the planned A03/A06 names for context. Do not change class names alone and leave two meanings of ProfileIR or OperationIR.
+
+Audit each planar subclass and consumer of operands() before removing operation inheritance from the geometry base. Primitive definitions and sketch seeds must remain directly traversable for parameter, reference, serialization and backend processing. Do not invent a creation operation solely to satisfy the common interface. Explicit operation expressions must continue to expose their exact source operands. Preserve necessary geometry traversal behavior separately from operation classification. No new universal Node, Shape2DOperationIR base, additional producer tree or compatibility aliases are introduced by this naming change; a dedicated planar operation base requires a demonstrated shared contract.
 
 Shape2DIR provides a semantic method is_profile_expression(): true for the existing standalone material expressions, false for an open path. SketchIR is a separate accepted source, not a Shape2DIR. Boolean2DIR derives its validity from its operands. This method describes the expression, not whether a backend can solve the region. A closed Sketch remains a valid explicit extrusion source through its sketch-specific rules. No unsupported CAD operation becomes valid merely through inheritance.
 
-Update ir/component.py OwnerObject and owner_dict, ModelIR validation, ExtrudeIR.source, neutral references, parameter traversal, configuration and drawing consumers. Solid history and result references use Shape3DIR. Preserve existing inspection JSON keys for unchanged definitions. The old Python names are removed, not emitted as alternate model types.
+Update ir/component.py OwnerObject and owner_dict, ModelIR validation, ExtrudeIR.source, neutral references, parameter traversal, configuration and drawing consumers. Solid history and result references use Shape3DIR; solid producer annotations, subclasses, type checks, exports, translators and history collection bounds use Shape3DOperationIR. Cross-domain annotations, exports and collections use OperationIR. Scan all imports, runtime type checks and generic bounds for both former operation names. Preserve existing inspection JSON keys for unchanged definitions. The old Python names are removed, not emitted as alternate model types.
 
-**Verification:** test_profiles.py:test_load_profile_expression, test_reject_mixed_dimensions; test_sketch_reference.py:TEST-SKREF-IDENTITY and TEST-SKREF-FOREIGN; test_sketch_dimensions.py:TEST-SKDIM-INTENT; test_extrude.py:TEST-EXTRUDE-SOURCE. Add direct IR tests for open/closed source restrictions and class identity. Retain direct IR construction and validation without importing the frontend.
+**Verification:** test_profiles.py:test_load_profile_expression, test_reject_mixed_dimensions; test_sketch_reference.py:TEST-SKREF-IDENTITY and TEST-SKREF-FOREIGN; test_sketch_dimensions.py:TEST-SKDIM-INTENT; test_extrude.py:TEST-EXTRUDE-SOURCE. Add direct IR tests for open/closed source restrictions and class identity. Verify that primitive geometry seeds are not OperationIR instances, planar Boolean and transformation expressions are OperationIR instances, and solid, sketch and occurrence operations implement the same operand contract. Assert exact original operand identity, ordered history and unchanged serialization for unaffected definitions. Retain direct IR construction and validation without importing the frontend.
 
 #### A03 — Transformations and operation history
 
@@ -498,7 +523,9 @@ classDiagram
         source
         offset
     }
-    AuthoredOperationIR <|-- MoveIR
+    OperationIR <|-- MoveIR
+    OperationIR <|-- Shape3DOperationIR
+    Shape3DOperationIR <|-- RigidDatumOperationIR
     MoveIR <|-- Move2DIR
     MoveIR <|-- Move3DIR
     Shape2DIR <|-- Move2DIR
@@ -566,7 +593,7 @@ classDiagram
     Shape2D --> "0..1" Sketch : owner and index
     Shape2D --> "0..1" Shape2DIR : independent value
     SketchBuilder --> Entity2DIR : original seeds
-    SketchBuilder --> AuthoredOperationIR : ordered operations
+    SketchBuilder --> OperationIR : ordered operations
 ```
 
 | Class or function | Change |
@@ -645,7 +672,7 @@ classDiagram
     ProfileSelection --> Sketch : owner
     Feature --> Shape3DIR : exact history result
     OccurrencePattern --> OccurrencePatternIR : occurrence producer
-    AuthoredOperationIR ..> OperandCollection
+    OperationIR ..> OperandCollection
 ```
 
 There is no new common frontend reference base for these three handles: their consumers and identity semantics differ. Generalize the existing IR operand and operation-collection contracts instead of wrapping every reference in another object. PatternProfileSelectionIR refers to the index in SketchIR.operations, not an index in a second pattern history. Backend planning derives the required pattern command indices from the ordered collection. Preserve original-inclusive count, independent spacing/extent choices, suppression, complement selection and parameter identity.
@@ -743,6 +770,7 @@ Update each affected consumer as its corresponding implementation group changes,
 | Old Shape/Shape2D imports | Move the implementation once, update callers and retire old internal paths. Do not keep ambiguous Shape aliases. Existing root modeling constructors are unchanged. |
 | Shape2D storage and Sketch ownership | Shape2D is the concrete geometry handle. Sketch is a separate work area using temporary construction state. No additional planar handle class is required. |
 | IR names | ShapeIR is the common geometry base; Shape2DIR and Shape3DIR are its domains. ProfileIR is retired; Entity2DIR replaces SketchEntityIR. SketchIR remains separate. |
+| Operation contract names | OperationIR replaces AuthoredOperationIR as the common operand contract. Shape3DOperationIR replaces the former solid-specific OperationIR, consistent with the domain-first names SketchOperationIR and OccurrenceOperationIR. Keep primitive geometry separate from operations; retain the single expression object for explicit planar operations. |
 | Workplane and relationships | Retain Plane, ConstructionPlaneIR, Reference, Face and the existing sketch dimension/constraint definitions. Preserve local XY geometry and associative support; no new Node or Workplane base is proposed. |
 | Move history | Shared MoveIR contract; Move2DIR for standalone and sketch entities, Move3DIR for solid results. Preserve original sources and ordered moves. Retain PlacementIR for occurrence actions. |
 | Sketch pattern order | One ordered operations collection; stable entity indices and exact operation references. Keep current associative seed behavior. |
@@ -781,6 +809,7 @@ The [software architecture](../architecture/software-architecture.md) describes 
 | Pattern quantities and exact sources remain correct in each domain. | [test_pattern_quantities.py](../../../tests/unit/ir/test_pattern_quantities.py): `test_original_inclusive_count_is_shared`, `test_signed_pitch_is_shared`, `test_symbolic_quantities_preserve_units_and_identity`; [test_generic_pattern_source.py](../../../tests/unit/frontend/test_generic_pattern_source.py): `TEST-SOLPAT-GENERIC-SOURCE`; [test_sketch_pattern_validation.py](../../../tests/unit/frontend/test_sketch_pattern_validation.py): `TEST-SKPAT-INVALID-OWNER`; [test_occurrence_pattern.py](../../../tests/unit/frontend/test_occurrence_pattern.py): `TEST-OCCURRENCE-PATTERN-INTENT`. |
 | Profile selection retains owner and exact grid index. | [test_profile_selection.py](../../../tests/unit/test_profile_selection.py): `TEST-PROFSEL-GRID-INTENT`, `TEST-PROFSEL-FOREIGN-GRID`; [test_profile_selection_validation.py](../../../tests/unit/frontend/test_profile_selection_validation.py): `TEST-PROFSEL-INVALID-GRID`. |
 | Solid creation retains original operands, root consumption and history. | [test_extrude.py](../../../tests/unit/frontend/test_extrude.py): `TEST-EXTRUDE-SOURCE`; [test_revolve.py](../../../tests/unit/test_revolve.py): `TEST-REVOLVE-INTENT`; [test_loft.py](../../../tests/unit/test_loft.py): `TEST-LOFT-INTENT`; [test_sheet_metal_frontend.py](../../../tests/unit/frontend/test_sheet_metal_frontend.py): `test_sheet_base_replaces_sketch_root`, `test_fold_line_consumes_exact_sketch_and_sheet_roots`. |
+| OperationIR is the common operation contract; Shape3DOperationIR retains solid-specific semantics; primitive geometry does not inherit OperationIR. | Add A02 hierarchy, operand identity, traversal and history regression assertions across planar, solid, sketch and occurrence domains. Verify the retired operation name and solid-only uses of the general base are absent. |
 | Common bases contain only shared contracts; retired paths and private scope imports are absent. | [test_architecture.py](../../../tests/static/test_architecture.py): `test_layer_dependencies`, `test_package_dependency_boundaries`; revise dependency inventory and add checks for the agreed source structure. |
 
 Existing geometry regression references: [pattern and mirror](../../../tests/integration/forge/test_sketch_patterns_native.py), [sheet creation](../../../tests/integration/forge/test_sheet_metal_native.py), [Revolve](../../../tests/integration/forge/test_revolve_native.py), [Loft](../../../tests/integration/forge/test_loft_native.py). These are baseline test references, not results from an implementation of this Change.
