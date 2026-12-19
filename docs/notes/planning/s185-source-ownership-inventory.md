@@ -578,3 +578,16 @@ tag at eda3921b and accepted DEV f902da01 have identical tree
 ## R6 — result observation and primitive placement review (19 December)
 
 Exact review input `de5c962a`. Shape translator `_realize_geometry`, `_CopyPlan.collect` and `_primitive_position` duplicate the AttachmentIR/AlignmentIR type pair despite the existing PrimitivePlacementIR contract. Replace the pair only where behavior is already shared; retain the AttachmentIR-specific observed support route and explicit physical primitive translation. In `results.py`, the same no-create/no-remove and exact changed-body observation is repeated across seven result families. Make the existing BodyResponse own that predicate; keep the command-specific scope, result identities, feature handle, expected document inventory and owner checks outside it. Existing `BodyExecution` owns live identity and role commits; do not merge observation and ledger state. `PlannedCommand.result_role` remains distinct from observed cardinality because a variable or terminal result can contain one body initially without satisfying stable scalar eligibility. `OccurrenceDatum` retains owner-path validation and occurrence-specific diagnostics; reference admission and authored material ownership remain open for further source review. No new public contract or backend capability.
+
+
+The neutral owner also maintains three equivalent exclusive-material
+closure accumulators for Joint cut, Split and Scale. Share the existing
+identity accounting and closure check, keyed by RestrictedMaterial,
+with both Split restrictions using the same membership set. Preserve
+validation precedence, exact diagnostic codes and messages, and the
+explicit paired-role admission and ownership check. OccurrenceDatum
+can use the same restricted receiver classification for Joint cut as
+for Scale and Split, instead of importing a concrete JointCutIR.
+Verify independent equal-valued material remains admissible and exact
+source reuse is refused in the same or different component owners for
+all four restriction values. No additional operation or backend rule.

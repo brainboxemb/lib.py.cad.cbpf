@@ -369,6 +369,18 @@ Finish the bounded test correction with the affine-corner and repeated-pivot mat
 
 Resume R6 at the two already identified ownership boundaries. The SolidCraft shape translator still enumerates AttachmentIR and AlignmentIR in three common paths (primitive realization, copy dependency collection and numeric position), although both inherit PrimitivePlacementIR and ShapeIR already uses that owner. Use PrimitivePlacementIR in those paths; retain the distinct observed-support AttachmentIR eligibility and explicit primitive translator registration. The observed BodyResponse lists are also checked separately for the same exact changed-only effect in physical sheet cuts, alignment, Draft, sheet continuations, perforation, feature mirror and managed transforms. Give the existing immutable BodyResponse the exact effect predicate (changed names in order, no created or removed bodies). Preserve target/ownership checks, command-specific feature identity and inventory rules and the permitted identity-scale or empty-mirror no-change cases. Do not move physical observations into neutral IR or introduce another ledger. Check the existing adapter and neutral tests and add an independent direct response regression. Update the class diagrams to show PrimitivePlacementIR as the actual common owner.
 
+The neutral owner also maintains three equivalent exclusive-material
+closure accumulators for Joint cut, Split and Scale. Share the existing
+identity accounting and closure check, keyed by RestrictedMaterial,
+with both Split restrictions using the same membership set. Preserve
+validation precedence, exact diagnostic codes and messages, and the
+explicit paired-role admission and ownership check. OccurrenceDatum
+can use the same restricted receiver classification for Joint cut as
+for Scale and Split, instead of importing a concrete JointCutIR.
+Verify independent equal-valued material remains admissible and exact
+source reuse is refused in the same or different component owners for
+all four restriction values. No additional operation or backend rule.
+
 ## 7. Supporting records
 
 This change document contains the current decision, scope, impact
