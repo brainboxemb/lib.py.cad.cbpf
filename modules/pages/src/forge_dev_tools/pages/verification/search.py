@@ -92,7 +92,7 @@ def audit_google_indexing(output: Path, base_path: str, lane: str) -> None:
         namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         for loc in root.findall(f"{namespace}url/{namespace}loc"):
             path = urlsplit(loc.text or "").path
-            if not path.startswith(base_path) or path.removeprefix(base_path).split("/")[0] in {
-                "dev", "test", "pr", "candidate-specification-preview"
-            }:
+            if not path.startswith(base_path) or path.removeprefix(base_path).split(
+                "/"
+            )[0] in {"dev", "test", "pr", "candidate-specification-preview"}:
                 raise ValueError(f"Nonproduction URL in MAIN sitemap: {loc.text}")
