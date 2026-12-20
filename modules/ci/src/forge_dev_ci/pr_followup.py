@@ -68,52 +68,122 @@ def successful_software_job(repo, run):
     return route
 
 
-def resolve(repo, parent):
+def fork_run_matches(repo, pr, run):
+    """Match the authenticated fork head, with an optional service PR record."""
+    head = pr["head"]
+    origin = head.get("repo") or {}
+    recorded = run.get("pull_requests", [])
+    return (
+        run.get("event") == "pull_request"
+        and run.get("path") == CI_PATH
+        and (run.get("repository") or {}).get("full_name") == repo
+        and type(origin.get("id")) is int
+        and origin["id"] > 0
+        and (run.get("head_repository") or {}).get("id") == origin["id"]
+        and (run.get("head_repository") or {}).get("full_name") == origin.get("full_name")
+        and run.get("head_branch") == head["ref"]
+        and run.get("head_sha") == head["sha"]
+        and isinstance(recorded, list)
+        and (
+            not recorded or any(
+                item.get("number") == pr["number"]
+                and all(
+                    item.get(side, {}).get(key) == pr[side][key]
+                    for side in ("base", "head") for key in ("sha", "ref")
+                )
+                for item in recorded
+            )
+        )
+    )
+
+
+def unique_fork_pr(repo, run):
+    """Resolve a unique open fork PR even if the run has no PR association."""
+    origin = run.get("head_repository") or {}
+    name, branch = origin.get("full_name"), run.get("head_branch")
+    if (
+        not isinstance(name, str) or name == repo
+        or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", name)
+        or type(origin.get("id")) is not int or origin["id"] < 1
+        or not isinstance(branch, str) or not re.fullmatch(r"[A-Za-z0-9._/-]+", branch)
+    ):
+        raise NotEligible("Invalid fork source identity")
+    exact_sha(run.get("head_sha"))
+    query = urlencode({
+        "state": "open", "head": f"{name.split('/')[0]}:{branch}", "per_page": 100,
+    })
+    pages = api(repo, f"pulls?{query}", paginate=True)
+    candidates = [
+        pr for page in pages for pr in page
+        if pr.get("state") == "open"
+        and (pr.get("head", {}).get("repo") or {}).get("id") == origin["id"]
+        and (pr.get("head", {}).get("repo") or {}).get("full_name") == name
+        and pr["head"].get("ref") == branch
+        and pr["head"].get("sha") == run["head_sha"]
+        and pr.get("base", {}).get("ref") in {"main", "dev"}
+        and (pr["base"].get("repo") or {}).get("full_name") == repo
+    ]
+    if len(candidates) != 1 or not fork_run_matches(repo, candidates[0], run):
+        raise NotEligible("No unique current fork PR at the software source")
+    return candidates[0]
+
+
+def resolve(repo, parent, *, allow_fork=False):
     """Resolve current source from server metadata, never a candidate artifact."""
     if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", parent):
         raise NotEligible("Invalid parent run ID and attempt")
     run_id, attempt = map(int, parent.split(":"))
     run = api(repo, f"actions/runs/{run_id}")
+    foreign = (run.get("head_repository") or {}).get("full_name") != repo
     if (
         run.get("id") != run_id or run.get("run_attempt") != attempt
         or run.get("path") != CI_PATH or run.get("event") != "pull_request"
         or run.get("status") != "completed" or run.get("conclusion") != "success"
-        or (run.get("head_repository") or {}).get("full_name") != repo
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (foreign and not allow_fork)
     ):
-        raise NotEligible("Parent is not a successful same-repository software run")
-    matches = [
-        item for item in run.get("pull_requests", [])
-        if item.get("base", {}).get("ref") in {"main", "dev"}
-        and item.get("head", {}).get("sha") == run.get("head_sha")
-    ]
-    if len(matches) != 1:
-        raise NotEligible("No unique supported PR at the parent source")
-    record = matches[0]
-    number = int(record["number"])
-    pr = api(repo, f"pulls/{number}")
-    if (
-        pr.get("state") != "open" or pr["base"]["ref"] not in {"main", "dev"}
-        or (pr["head"].get("repo") or {}).get("full_name") != repo
-        or (pr["base"].get("repo") or {}).get("full_name") != repo
-        or not re.fullmatch(r"[A-Za-z0-9._/-]+", pr["head"]["ref"])
-        or any(pr[side][key] != record[side][key]
-               for side in ("base", "head") for key in ("sha", "ref"))
-    ):
-        raise NotEligible("PR moved, closed or is outside the approved repository scope")
+        raise NotEligible("Parent is not an eligible successful software PR run")
+    if foreign:
+        pr = unique_fork_pr(repo, run)
+        number = pr["number"]
+    else:
+        matches = [
+            item for item in run.get("pull_requests", [])
+            if item.get("base", {}).get("ref") in {"main", "dev"}
+            and item.get("head", {}).get("sha") == run.get("head_sha")
+        ]
+        if len(matches) != 1:
+            raise NotEligible("No unique supported PR at the parent source")
+        record = matches[0]
+        number = int(record["number"])
+        pr = api(repo, f"pulls/{number}")
+        if (
+            pr.get("state") != "open" or pr["base"]["ref"] not in {"main", "dev"}
+            or (pr["head"].get("repo") or {}).get("full_name") != repo
+            or (pr["base"].get("repo") or {}).get("full_name") != repo
+            or not re.fullmatch(r"[A-Za-z0-9._/-]+", pr["head"]["ref"])
+            or any(pr[side][key] != record[side][key]
+                   for side in ("base", "head") for key in ("sha", "ref"))
+        ):
+            raise NotEligible("PR moved, closed or is outside the approved repository scope")
     query = urlencode({
         "event": "pull_request", "head_sha": run["head_sha"], "per_page": 100,
     })
     pages = api(repo, f"actions/workflows/ci.yml/runs?{query}", paginate=True)
     runs = [
         item for page in pages for item in page["workflow_runs"]
-        if item.get("head_sha") == run["head_sha"]
-        and any(p.get("number") == number for p in item.get("pull_requests", []))
+        if (
+            fork_run_matches(repo, pr, item) if foreign else (
+                item.get("head_sha") == run["head_sha"]
+                and any(p.get("number") == number for p in item.get("pull_requests", []))
+            )
+        )
     ]
     if not runs or max(runs, key=lambda item: item["run_number"])["id"] != run_id:
         raise NotEligible("A newer software run exists")
     route = successful_software_job(repo, run)
     if route == "legacy" and (
-        pr["base"]["ref"] != "dev" or not pr["head"]["ref"].startswith("issue/")
+        foreign or pr["base"]["ref"] != "dev" or not pr["head"]["ref"].startswith("issue/")
     ):
         raise NotEligible("Legacy follow-up is restricted to internal DEV issue PRs")
     source = exact_sha(pr.get("merge_commit_sha"))
@@ -184,10 +254,11 @@ def parent_context(repo, parent):
         or run.get("conclusion") != "success"
         or (run.get("repository") or {}).get("full_name") != repo
         or (run.get("head_repository") or {}).get("full_name") != repo
+        and run.get("event") != "pull_request"
     ):
         raise NotEligible("Parent is not a successful repository software run")
     if run["event"] == "pull_request":
-        pr = resolve(repo, parent)
+        pr = resolve(repo, parent, allow_fork=True)
         if pr["route"] != "resolved":
             raise NotEligible("Parent does not use the resolved workflow contract")
         source = pr["source"]
@@ -223,6 +294,7 @@ def parent_context(repo, parent):
     else:
         raise NotEligible("Unsupported parent event")
     commit = api(repo, f"git/commits/{source}")
+    context["head_repository"] = run["head_repository"]["full_name"]
     context["tree_sha"] = exact_sha(commit.get("tree", {}).get("sha"))
     return run, context
 
@@ -288,7 +360,10 @@ def load_parent_plan(repo, parent):
         repo, f"actions/runs/{run['id']}/artifacts?per_page=100", paginate=True
     )
     artifacts = [artifact for page in pages for artifact in page["artifacts"]]
-    artifact = run_artifact(artifacts, run, name, max_bytes=64 * 1024)
+    artifact = run_artifact(
+        artifacts, run, name, max_bytes=64 * 1024,
+        allow_fork_plan=context["head_repository"] != repo,
+    )
     archive = subprocess.check_output([
         "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
     ])
@@ -368,12 +443,22 @@ def verify_owner_report(name, data):
         raise NotEligible("Unknown package report type")
 
 
+def package_target(plan):
+    """Return the receiver branch and, for internal dispatch, its exact SHA."""
+    if plan["head_repository"] != plan["repository"]:
+        if plan["event"] != "pull_request":
+            raise NotEligible("Only a fork PR may use the trusted receiver ref")
+        return "main", None
+    return plan["ref"], plan["head_sha"]
+
+
 def verify_module_results(repo, parent_plan, module_run):
     """Bind all selected owner results to the successful exact parent attempt."""
     if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", module_run):
         raise NotEligible("Invalid package run ID and attempt")
     run_id, attempt = map(int, module_run.split(":"))
     run = api(repo, f"actions/runs/{run_id}")
+    ref, expected_sha = package_target(parent_plan)
     if (
         run.get("id") != run_id or run.get("run_attempt") != attempt
         or run.get("path") != MODULE_PATH
@@ -381,8 +466,9 @@ def verify_module_results(repo, parent_plan, module_run):
         or run.get("status") != "completed" or run.get("conclusion") != "success"
         or (run.get("repository") or {}).get("full_name") != repo
         or (run.get("head_repository") or {}).get("full_name") != repo
-        or run.get("head_branch") != parent_plan["ref"]
-        or run.get("head_sha") != parent_plan["head_sha"]
+        or run.get("head_branch") != ref
+        or not re.fullmatch(r"[a-f0-9]{40}", run.get("head_sha") or "")
+        or (expected_sha is not None and run.get("head_sha") != expected_sha)
     ):
         raise NotEligible("Package workflow result does not match the parent")
     suites = parent_plan["module_names"]
@@ -469,7 +555,8 @@ def request_once(repo, plan, workflow, ref, title, **inputs):
     from forge_dev_ci.workflow import request_workflow
 
     query = {"event": "workflow_dispatch", "branch": ref, "per_page": 100}
-    if ref == plan["ref"]:
+    bound_head = ref == plan["ref"] and plan.get("head_repository", repo) == repo
+    if bound_head:
         query["head_sha"] = plan["head_sha"]
     pages = api(repo, f"actions/workflows/{workflow}/runs?{urlencode(query)}", paginate=True)
     for page in pages:
@@ -480,7 +567,7 @@ def request_once(repo, plan, workflow, ref, title, **inputs):
                 and run.get("event") == "workflow_dispatch"
                 and (run.get("repository") or {}).get("full_name") == repo
                 and (run.get("head_repository") or {}).get("full_name") == repo
-                and (ref != plan["ref"] or run.get("head_sha") == plan["head_sha"])
+                and (not bound_head or run.get("head_sha") == plan["head_sha"])
             ):
                 print(f"{workflow} already requested: {run['id']}", flush=True)
                 return
@@ -493,6 +580,9 @@ def deliver(repo, plan, module_run=""):
     """Request only the applicable next work after all selected checks pass."""
     parent = parent_identity(plan)
     if plan["event"] == "pull_request":
+        if plan["head_repository"] != repo:
+            # External fork preview retains the existing read-only PR route.
+            return
         if plan["pages_preview"]:
             request_once(
                 repo, plan, "pages.yml", plan["ref"],
@@ -530,7 +620,7 @@ def dispatch_resolved(repo, plan):
     if has_packages(plan):
         parent = parent_identity(plan)
         request_once(
-            repo, plan, "module-tests.yml", plan["ref"],
+            repo, plan, "module-tests.yml", package_target(plan)[0],
             f"Packages after {parent}", parent_run=parent,
         )
     else:
@@ -576,8 +666,9 @@ def complete(repo, parent):
     if (
         run.get("id") != run_id or run.get("run_attempt") != attempt
         or run.get("status") != "completed" or run.get("conclusion") != "success"
-        or (run.get("head_repository") or {}).get("full_name") != repo
         or (run.get("repository") or {}).get("full_name") != repo
+        or ((run.get("head_repository") or {}).get("full_name") != repo
+            and not (run.get("path") == CI_PATH and run.get("event") == "pull_request"))
     ):
         raise NotEligible("Not a successful current repository run")
     if run.get("path") == MODULE_PATH:
@@ -606,10 +697,11 @@ def complete(repo, parent):
 def write_plan_context(repo, parent):
     """Retain verified plan data before checking out the exact tested source."""
     plan = load_parent_plan(repo, parent)
-    expected = plan["head_sha"]
-    if os.environ.get("GITHUB_REF_NAME") != plan["ref"]:
+    ref, expected = package_target(plan)
+    if os.environ.get("GITHUB_REF_NAME") != ref:
         raise NotEligible("Package workflow dispatched on the wrong branch")
-    if os.environ.get("GITHUB_SHA") != expected:
+    dispatched = exact_sha(os.environ.get("GITHUB_SHA"))
+    if expected is not None and dispatched != expected:
         raise NotEligible("Package workflow source branch moved")
     output = Path(os.environ["RUNNER_TEMP"]) / "parent-test-plan.json"
     output.write_text(json.dumps(plan), encoding="utf-8")

@@ -98,7 +98,8 @@ def extract_evidence(
 
 
 def run_artifact(
-    artifacts: list[dict], run: dict, name: str, *, max_bytes: int
+    artifacts: list[dict], run: dict, name: str, *, max_bytes: int,
+    allow_fork_plan: bool = False,
 ) -> dict:
     """Bind a named artifact to authenticated workflow-run metadata."""
     matches = [item for item in artifacts if item.get("name") == name]
@@ -121,7 +122,15 @@ def run_artifact(
         or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest)
         or type(repository) is not int
         or repository < 1
-        or repository != head_repository
+        or type(head_repository) is not int
+        or head_repository < 1
+        or (
+            repository != head_repository
+            and not (
+                allow_fork_plan and run.get("event") == "pull_request"
+                and re.fullmatch(r"test-plan-a[1-9][0-9]*", name)
+            )
+        )
         or origin.get("id") != run["id"]
         or origin.get("repository_id") != repository
         or origin.get("head_repository_id") != head_repository

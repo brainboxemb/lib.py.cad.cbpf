@@ -641,7 +641,7 @@ def require_module_acceptance(repo, pr, run, commit):
     paths = pr_paths(repo, pr)
     if paths is not None and all(path.endswith(".md") for path in paths):
         return
-    from forge_dev_ci.pr_followup import load_parent_plan, verify_module_results
+    from forge_dev_ci.pr_followup import load_parent_plan, package_target, verify_module_results
     from forge_dev_tools.evidence_archive import plan_digest
 
     active = candidate_config.get("active_step")
@@ -664,17 +664,19 @@ def require_module_acceptance(repo, pr, run, commit):
             raise Refused("Ready package plan differs from the mandatory scope.")
         if not expected and not static:
             return
-        query = urlencode({
-            "event": "workflow_dispatch", "head_sha": pr["head"]["sha"], "per_page": 100,
-        })
+        ref, expected_sha = package_target(plan)
+        parameters = {"event": "workflow_dispatch", "branch": ref, "per_page": 100}
+        if expected_sha is not None:
+            parameters["head_sha"] = expected_sha
+        query = urlencode(parameters)
         runs = collection(
             repo, f"actions/workflows/module-tests.yml/runs?{query}", "workflow_runs",
         )
         matching = [
             item for item in runs
             if item.get("display_title") == f"Packages after {parent}"
-            and item.get("head_branch") == pr["head"]["ref"]
-            and item.get("head_sha") == pr["head"]["sha"]
+            and item.get("head_branch") == ref
+            and (expected_sha is None or item.get("head_sha") == expected_sha)
         ]
         if not matching:
             raise Refused("Required package tests have not completed for this Ready run.")
@@ -715,7 +717,29 @@ def primary_evidence(repo, pr):
         "event": "pull_request", "head_sha": pr["head"]["sha"], "per_page": 100,
     })
     runs = collection(repo, f"actions/workflows/ci.yml/runs?{query}", "workflow_runs")
-    run = primary_run(runs, pr)
+    if (
+        (pr["head"].get("repo") or {}).get("full_name") != repo
+        and "modules" in ci_config(repo, exact_sha(pr["merge_commit_sha"]))
+    ):
+        from forge_dev_ci.pr_followup import fork_run_matches, load_parent_plan
+
+        matching = [run for run in runs if fork_run_matches(repo, pr, run)]
+        if not matching:
+            raise Refused("Missing software verification for the exact fork head.")
+        run = max(matching, key=lambda item: item["run_number"])
+        try:
+            plan = load_parent_plan(repo, f"{run['id']}:{run['run_attempt']}")
+            if (
+                plan["pr"] != pr["number"] or plan["draft"]
+                or plan["source_sha"] != pr["merge_commit_sha"]
+                or plan["head_sha"] != pr["head"]["sha"]
+                or plan["base_sha"] != pr["base"]["sha"]
+            ):
+                raise ValueError("Fork plan differs from the current Ready PR")
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+            raise Refused(f"Invalid fork software plan: {error}") from error
+    else:
+        run = primary_run(runs, pr)
     jobs = collection(
         repo, f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100", "jobs",
     )
