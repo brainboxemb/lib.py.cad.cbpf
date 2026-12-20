@@ -14,8 +14,8 @@ from cbpf.backend.solidcraft.results import (
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import (
     BoxIR,
-    ContourIR,
-    ContourVertexIR,
+    PathIR,
+    PathVertexIR,
     ExtrudeIR,
     LineSegmentIR,
     ModelIR,
@@ -132,8 +132,8 @@ def test_retention_rejects_dynamic_side_membership(keep):
     Then: Preserve the former and reject the latter before CAD execution.
     """
     points = ((0, -6), (20, -6), (20, -2), (5, -2), (5, 2), (20, 2), (20, 6), (0, 6))
-    contour = ContourIR(
-        tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+    contour = PathIR(
+        tuple(PathVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(f"s{i}") for i in range(len(points))),
     )
     stock = Shape3DIR(ExtrudeIR(SketchIR("StockProfile", Plane.XY, (contour,)), 6))

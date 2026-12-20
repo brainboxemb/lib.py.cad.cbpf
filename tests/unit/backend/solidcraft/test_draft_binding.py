@@ -11,7 +11,7 @@ from cbpf.ir import BoxIR, DraftIR, ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Direction, Faces, Plane
 
@@ -66,9 +66,9 @@ def test_named_draft_plans_exact_cap_observations():
         "Section",
         Plane.YZ,
         (
-            ContourIR(
+            PathIR(
                 tuple(
-                    ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)
+                    PathVertexIR(point, f"v{i}") for i, point in enumerate(points)
                 ),
                 tuple(LineSegmentIR(f"s{i}") for i in range(4)),
             ),

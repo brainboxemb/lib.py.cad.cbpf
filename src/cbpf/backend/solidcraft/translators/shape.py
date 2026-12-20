@@ -1535,9 +1535,7 @@ def _stable_split_source(shape: Shape3DIR) -> bool:
         isinstance(sketch, SketchIR)
         and sketch.plane is Plane.XY
         and len(sketch.entities) == 1
-        and isinstance(
-            sketch.entity_geometry(0), (Circle2DIR, PathIR, Rectangle2DIR)
-        )
+        and isinstance(sketch.entity_geometry(0), (Circle2DIR, PathIR, Rectangle2DIR))
         and not sketch.patterns
         and not sketch.projections
         and sketch.dimensions is None

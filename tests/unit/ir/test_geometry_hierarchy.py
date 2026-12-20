@@ -7,13 +7,12 @@ from cbpf.ir.operations.history import MoveIR, OperationIR, Shape3DOperationIR
 from cbpf.ir.operations.profile import Boolean2DIR, Copy2DIR, Mirror2DIR, Move2DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import (
+from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
     LineSegmentIR,
+    PathIR,
+    PathVertexIR,
 )
-from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.sketch import SketchIR
@@ -67,7 +66,11 @@ def test_open_planar_geometry_is_not_a_material_profile() -> None:
     When: Attempt to use the open path as a Boolean or extrusion source.
     Then: Reject material operations without excluding the chain from geometry.
     """
-    chain = OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),))
+    chain = PathIR(
+        (PathVertexIR((0, 0)), PathVertexIR((2, 0))),
+        (LineSegmentIR("edge"),),
+        closed=False,
+    )
     circle = Circle2DIR(10)
     assert isinstance(chain, Shape2DIR)
     assert not isinstance(chain, OperationIR)
@@ -115,7 +118,11 @@ def test_open_planar_geometry_exposes_its_own_operations():
     When: Read their histories through the common geometry interface.
     Then: The path remains a primitive and the move retains its original source.
     """
-    path = OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),))
+    path = PathIR(
+        (PathVertexIR((0, 0)), PathVertexIR((2, 0))),
+        (LineSegmentIR("edge"),),
+        closed=False,
+    )
     moved: ShapeIR = Move2DIR(path, (2, 3))
     assert len(path.operations) == 0
     assert len(moved.operations) == 1
@@ -147,13 +154,18 @@ def test_entity_geometry_evaluates_moves_without_replacing_history():
 
 def test_entity_geometry_does_not_infer_unsupported_single_entities():
     """Given: A planar Boolean result and an open path.
-    When: Ask for a single positioned closed entity.
-    Then: Do not invent a geometry result for the existing unsupported cases.
+    When: Ask for a single entity and then move each expression.
+    Then: Expose the original open path but do not infer unsupported positions.
     """
     result = Boolean2DIR("cut", Circle2DIR(20), Circle2DIR(4))
-    path = OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),))
+    path = PathIR(
+        (PathVertexIR((0, 0)), PathVertexIR((2, 0))),
+        (LineSegmentIR("edge"),),
+        closed=False,
+    )
+    assert result.entity_geometry() is None
+    assert path.entity_geometry() is path
     for expression in (result, path):
-        assert expression.entity_geometry() is None
         assert Move2DIR(expression, (2, 3)).entity_geometry() is None
 
 
@@ -163,8 +175,8 @@ def test_contour_copy_and_mirror_retain_original_operations():
     Then: Retain the source, separate copy history and symbolic reflection.
     """
     width = ParameterIR("width_mm", LiteralIR(10), "mm")
-    original = ContourIR(
-        (ContourVertexIR((0, 0), "a"), ContourVertexIR((width, 0), "b")),
+    original = PathIR(
+        (PathVertexIR((0, 0), "a"), PathVertexIR((width, 0), "b")),
         (ArcThroughSegmentIR("arc", (5, 5)), LineSegmentIR("closing")),
         (2, 0),
     )
@@ -208,11 +220,11 @@ def test_contour_operations_keep_existing_scope():
     Then: Refuse the new capability and the nonplanar axis.
     """
     circle = Circle2DIR(20)
-    contour = ContourIR(
+    contour = PathIR(
         (
-            ContourVertexIR((0, 0), "a"),
-            ContourVertexIR((2, 0), "b"),
-            ContourVertexIR((0, 2), "c"),
+            PathVertexIR((0, 0), "a"),
+            PathVertexIR((2, 0), "b"),
+            PathVertexIR((0, 2), "c"),
         ),
         (LineSegmentIR("ab"), LineSegmentIR("bc"), LineSegmentIR("ca")),
     )

@@ -32,8 +32,8 @@ from cbpf.ir.shape import (
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import (
     Circle2DIR,
-    ContourIR,
-    ContourVertexIR,
+    PathIR,
+    PathVertexIR,
     LineSegmentIR,
     Rectangle2DIR,
     SketchIR,
@@ -272,8 +272,8 @@ def test_pattern_omission_command_numbers(
             "Guide",
             Plane.XY,
             (
-                ContourIR(
-                    tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                PathIR(
+                    tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
                     tuple(LineSegmentIR(f"s{i}") for i in range(4)),
                 ),
             ),

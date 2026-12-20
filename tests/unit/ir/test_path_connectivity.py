@@ -14,6 +14,10 @@ from cbpf.shared.geometry.plane import Plane
 
 
 def test_open_and_closed_paths_share_vertices_and_segments() -> None:
+    """Given: The same ordered vertices and segments in two paths.
+    When: Construct open and closed connectivity.
+    Then: Preserve the authored identity and distinct material roles.
+    """
     vertices = (
         PathVertexIR((0, 0), "a"),
         PathVertexIR((10, 0), "b"),
@@ -43,6 +47,10 @@ def test_open_and_closed_paths_share_vertices_and_segments() -> None:
 
 
 def test_tangent_arc_remains_open_only() -> None:
+    """Given: A line followed by a tangent arc.
+    When: Inspect the path and request unsupported solver seeds.
+    Then: Retain the open path and refuse unsupported construction.
+    """
     vertices = (
         PathVertexIR((0, 0)),
         PathVertexIR((10, 0)),
@@ -63,6 +71,10 @@ def test_tangent_arc_remains_open_only() -> None:
 
 
 def test_open_path_has_one_sketch_entity_and_derived_role() -> None:
+    """Given: One open path in a sketch.
+    When: Inspect and serialize the sketch.
+    Then: Derive the role from one authored entity without duplication.
+    """
     path = PathIR(
         (PathVertexIR((0, 0)), PathVertexIR((10, 0))),
         (LineSegmentIR("line1"),),

@@ -24,11 +24,11 @@ from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR, Move2DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.presentation import MaterialIR
-from cbpf.ir.primitives2d.contour import (
+from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
     LineSegmentIR,
+    PathIR,
+    PathVertexIR,
 )
 from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.shape import BodyCopyIR
@@ -270,15 +270,15 @@ def test_transformed_contour_extrusion_plan() -> None:
     When: Translate its standalone extrusion using neutral IR.
     Then: Preserve the transformed position and exact arc coordinates.
     """
-    contour = ContourIR(
-        (ContourVertexIR((0, 0), "a"), ContourVertexIR((10, 0), "b")),
+    contour = PathIR(
+        (PathVertexIR((0, 0), "a"), PathVertexIR((10, 0), "b")),
         (ArcThroughSegmentIR("arc", (5, 5)), LineSegmentIR("closing")),
     )
     moved = Move2DIR(contour, (12, 4))
     reflected = Mirror2DIR(Copy2DIR(moved), Axis.X)
     plan = ExtrudeTranslator().translate(ExtrudeIR(reflected, 5))
     entity = plan.sketch.entities[0]
-    assert isinstance(entity, ContourIR)
+    assert isinstance(entity, PathIR)
     assert entity.position == (12, -4)
     assert isinstance(entity.segments[0], ArcThroughSegmentIR)
     assert entity.segments[0].through == (5, -5)

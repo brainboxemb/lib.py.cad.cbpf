@@ -16,7 +16,7 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     Shape3DIR,
 )
-from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
 from cbpf.shared.geometry import Edges, Plane
 
 
@@ -61,9 +61,9 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
                 "Guide",
                 Plane.XY,
                 (
-                    ContourIR(
+                    PathIR(
                         tuple(
-                            ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)
+                            PathVertexIR(p, f"v{i}") for i, p in enumerate(points)
                         ),
                         tuple(LineSegmentIR(f"s{i}") for i in range(4)),
                     ),
