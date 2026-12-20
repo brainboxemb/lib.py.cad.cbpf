@@ -3,6 +3,10 @@
 Hugo extended 0.169.0, Go 1.25 and Hextra 0.13.0 match the CAD library
 template. No model execution or CAD qualification is performed by Pages.
 
+## Google Search indexing
+
+The stable site remains eligible for Google Search. The shared Hextra head hook emits `noindex, follow` for Googlebot on DEV and TEST routes, including development history. Legacy TEST and history redirects also emit noindex. Local site search and canonical links are unchanged. The central domain sitemap links to the stable current sitemap only.
+
 ## Independent publication (Change 0242)
 
 | Lane | Evidence | Documents | Published route |
