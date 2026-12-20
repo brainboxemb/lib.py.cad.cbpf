@@ -193,9 +193,7 @@ def validate_primary_receipt(
         or not selected["selected"]
     ):
         raise ValueError("Expected full native selection")
-    suites = _suites(
-        output, {}, require_counts=True, separate_modules=separate_modules
-    )
+    suites = _suites(output, {}, require_counts=True, separate_modules=separate_modules)
     if "api_contract" in expected_checks and "docs-contract.xml" not in suites:
         raise ValueError("Missing source documentation contract report")
     if any(
@@ -500,7 +498,9 @@ def _suites(
                 "passed",
             )
         result[report.name] = cases
-    required = _REQUIRED_REPORTS - {"tooling.xml"} if separate_modules else _REQUIRED_REPORTS
+    required = (
+        _REQUIRED_REPORTS - {"tooling.xml"} if separate_modules else _REQUIRED_REPORTS
+    )
     if not required <= result.keys():
         raise ValueError("Missing required full-primary JUnit report")
     if separate_modules and "tooling.xml" in result:
