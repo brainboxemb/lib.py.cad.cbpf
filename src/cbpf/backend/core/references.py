@@ -14,9 +14,9 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     Face,
     HoleIR,
-    Move3DIR,
     PlasticIR,
     ShellIR,
+    Translation3DIR,
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -129,7 +129,7 @@ def local_owner_orientation(reference: Face) -> Frame:
             geometry,
             (
                 BodyCopyIR,
-                Move3DIR,
+                Translation3DIR,
                 BodyPatternIR,
                 BodyRenameIR,
                 EdgeModifierIR,

@@ -21,6 +21,7 @@ from cbpf.ir.coordinates import (
     scalar_coordinates,
     scalar_rotation_angles,
     scale_xyz,
+    subtract_xyz,
 )
 from cbpf.ir.dimensions import (
     dimension_dict,
@@ -93,6 +94,8 @@ __all__ = [
     "BodyMirrorIR",
     "FeatureMirrorIR",
     "Move3DIR",
+    "Position3DIR",
+    "Translation3DIR",
     "BodyPatternIR",
     "BodyRenameIR",
     "BodyRotateIR",
@@ -288,6 +291,25 @@ class Shape3DIR(ShapeIR):
         anchor: Anchor | str | None = None,
     ) -> Shape3DIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
+        authored = scalar_coordinates(x, y, z)
+        wanted, datum = self.absolute_placement_coordinates(authored, anchor)
+        if isinstance(self.geometry, PrimitiveGeometryIR) and not any(
+            isinstance(value, ScalarIR) for value in wanted
+        ):
+            return replace(
+                self,
+                position=(
+                    literal_dimension(wanted[0]),
+                    literal_dimension(wanted[1]),
+                    literal_dimension(wanted[2]),
+                ),
+            )
+        return self.translated(*subtract_xyz(wanted, datum))
+
+    def absolute_placement_coordinates(
+        self, target: ScalarXYZ, anchor: Anchor | str | None
+    ) -> tuple[ScalarXYZ, ScalarXYZ]:
+        """Resolve the requested and current coordinates of the same datum."""
         restriction = restricted_material(self)
         if restriction is RestrictedMaterial.SCALED:
             raise _scale_result_reference()
@@ -296,7 +318,6 @@ class Shape3DIR(ShapeIR):
             RestrictedMaterial.RETAINED_SPLIT,
         ):
             raise _split_result_reference()
-        authored = scalar_coordinates(x, y, z)
         primitive = self
         for primitive in self.operations.snapshots():
             lineage = primitive.geometry.lineage()
@@ -304,25 +325,12 @@ class Shape3DIR(ShapeIR):
                 break
         if isinstance(primitive.geometry, PrimitiveGeometryIR):
             selected = primitive.anchor if anchor is None else _anchor(anchor)
-            wanted = authored
+            wanted = target
             if selected is not primitive.anchor:
                 own = primitive.geometry.anchor_offset(_anchor(primitive.anchor))
                 chosen = primitive.geometry.anchor_offset(_anchor(selected))
-                wanted = add_xyz(add_xyz(authored, own), negate_xyz(chosen))
-            if primitive is self and not any(
-                isinstance(value, ScalarIR) for value in wanted
-            ):
-                return replace(
-                    self,
-                    position=(
-                        literal_dimension(wanted[0]),
-                        literal_dimension(wanted[1]),
-                        literal_dimension(wanted[2]),
-                    ),
-                )
-            return self.translated(
-                *add_xyz(wanted, negate_xyz(self.origin_coordinates()))
-            )
+                wanted = add_xyz(add_xyz(target, own), negate_xyz(chosen))
+            return wanted, self.origin_coordinates()
         if anchor is not None:
             if self.relative_placement() is None:
                 raise ForgeError(
@@ -336,7 +344,7 @@ class Shape3DIR(ShapeIR):
             )
         else:
             datum = self.origin_coordinates()
-        return self.translated(*add_xyz(authored, negate_xyz(datum)))
+        return target, datum
 
     def scale_pivot_relative(self, pivot: ScalePivot) -> ScalarXYZ:
         """Ask the exact producer for a point relative to the authored origin."""
@@ -372,11 +380,12 @@ class Shape3DIR(ShapeIR):
         """
         current = self
         displacement: XYZ = (0, 0, 0)
-        while isinstance(current.geometry, Move3DIR):
+        while isinstance(current.geometry, Translation3DIR):
             move = current.geometry
-            if any(isinstance(value, ScalarIR) for value in move.offset):
+            delta = move.displacement()
+            if any(isinstance(value, ScalarIR) for value in delta):
                 return None
-            dx, dy, dz = move.offset
+            dx, dy, dz = delta
             offset = (
                 literal_dimension(dx),
                 literal_dimension(dy),
@@ -429,7 +438,7 @@ class Shape3DIR(ShapeIR):
             raise _joint_result_reference()
         if isinstance(self.geometry, PrimitivePlacementIR):
             return self.local_frame().point
-        if isinstance(self.geometry, Move3DIR):
+        if isinstance(self.geometry, Translation3DIR):
             placement = self.literal_placement_source()
             if placement is not None:
                 seed, displacement = placement
@@ -1009,12 +1018,13 @@ class ScaleIR(Shape3DOperationIR):
         }
 
 
-@dataclass(frozen=True)
-class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
-    """An ordered relative translation of a previously constructed body."""
+class Translation3DIR(DatumPreservingOperationIR):
+    """Common solid translation using a derived relative displacement."""
 
-    source: Shape3DIR
-    offset: ScalarXYZ
+    @abstractmethod
+    def displacement(self) -> ScalarXYZ:
+        """Calculate the displacement without changing the authored operation."""
+        ...
 
     def lineage(self) -> Lineage:
         """Preserve the authored receiver through a transformation."""
@@ -1024,6 +1034,35 @@ class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
             use=MaterialUse.MOVE,
             source_continuity=SourceContinuity.RETAIN,
         )
+
+    def allows_feature_name(self) -> bool:
+        """Retain the naming rule for a literal initial primitive placement."""
+        if any(isinstance(value, ScalarIR) for value in self.displacement()):
+            return False
+        primitive = self.source.literal_primitive_geometry()
+        return primitive is not None and primitive.allows_feature_name()
+
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Translate the authored source datum without evaluating expressions."""
+        return add_xyz(self.source.origin_coordinates(), self.displacement())
+
+    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
+        """Translation preserves a point relative to the authored origin."""
+        return self.source.scale_pivot_relative(pivot)
+
+    def transform_datum(
+        self, origin: ScalarXYZ, basis: Frame
+    ) -> tuple[ScalarXYZ, Frame]:
+        """Translate the authored point without changing the datum orientation."""
+        return add_xyz(origin, self.displacement()), basis
+
+
+@dataclass(frozen=True)
+class Move3DIR(Translation3DIR, MoveIR[Shape3DIR, ScalarXYZ]):
+    """An ordered relative translation of a previously constructed body."""
+
+    source: Shape3DIR
+    offset: ScalarXYZ
 
     def __post_init__(self) -> None:
         """Validate source and preserve an ordered symbolic or literal displacement."""
@@ -1044,26 +1083,9 @@ class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
             )
         object.__setattr__(self, "offset", offset)
 
-    def allows_feature_name(self) -> bool:
-        """Retain the naming rule for a literal initial primitive placement."""
-        if any(isinstance(value, ScalarIR) for value in self.offset):
-            return False
-        primitive = self.source.literal_primitive_geometry()
-        return primitive is not None and primitive.allows_feature_name()
-
-    def origin_coordinates(self) -> ScalarXYZ:
-        """Translate the authored source datum without evaluating expressions."""
-        return add_xyz(self.source.origin_coordinates(), self.offset)
-
-    def scale_pivot_relative(self, anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ:
-        """Translation preserves a point relative to the authored origin."""
-        return self.source.scale_pivot_relative(pivot)
-
-    def transform_datum(
-        self, origin: ScalarXYZ, basis: Frame
-    ) -> tuple[ScalarXYZ, Frame]:
-        """Translate the authored point without changing the datum orientation."""
-        return add_xyz(origin, self.offset), basis
+    def displacement(self) -> ScalarXYZ:
+        """Return the originally authored relative offset."""
+        return self.offset
 
     def to_dict(self) -> dict[str, object]:
         """Retain the source history and relative displacement."""
@@ -1072,6 +1094,51 @@ class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
             "source": self.source.to_dict(),
             "offset": self.offset_dict(),
         }
+
+
+@dataclass(frozen=True)
+class Position3DIR(Translation3DIR):
+    """An absolute target for a selected datum on the original shape."""
+
+    source: Shape3DIR
+    target: ScalarXYZ
+    anchor: Anchor | str | None = None
+
+    def __post_init__(self) -> None:
+        """Validate the exact source, coordinates and selected datum."""
+        if not isinstance(self.source, Shape3DIR):
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
+            )
+        if not isinstance(self.target, tuple) or len(self.target) != 3:
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected XYZ target.", "model_definition"
+            )
+        object.__setattr__(self, "target", scalar_coordinates(*self.target))
+        if self.anchor is not None:
+            object.__setattr__(self, "anchor", _anchor(self.anchor))
+        if self.displacement() == (0, 0, 0):
+            raise ForgeError(
+                "INVALID_TRANSLATION", "Expected nonzero offset.", "model_definition"
+            )
+
+    def displacement(self) -> ScalarXYZ:
+        """Derive a relative offset from the requested absolute datum."""
+        wanted, datum = self.source.absolute_placement_coordinates(
+            self.target, self.anchor
+        )
+        return subtract_xyz(wanted, datum)
+
+    def to_dict(self) -> dict[str, object]:
+        """Retain the absolute coordinates and selected datum, not a derived offset."""
+        result: dict[str, object] = {
+            "type": "position3d",
+            "source": self.source.to_dict(),
+            "target": [dimension_dict(value) for value in self.target],
+        }
+        if self.anchor is not None:
+            result["anchor"] = _anchor(self.anchor).value
+        return result
 
 
 @dataclass(frozen=True)
@@ -1865,7 +1932,7 @@ class AttachmentIR(PrimitivePlacementIR):
                     BodyPatternIR,
                     EdgeModifierIR,
                     ShellIR,
-                    Move3DIR,
+                    Translation3DIR,
                     BodyRenameIR,
                     BodyCopyIR,
                 ),

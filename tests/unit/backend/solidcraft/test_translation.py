@@ -13,6 +13,7 @@ from cbpf.ir import (
     Circle2DIR,
     ModelIR,
     Move3DIR,
+    Position3DIR,
     Rectangle2DIR,
     Shape3DIR,
     SketchIR,
@@ -26,7 +27,7 @@ from cbpf.ir.primitives2d.contour import (
     LineSegmentIR,
 )
 from cbpf.ir.sketch_pattern import CircularPatternIR, PatternSourceIR, SketchMirrorIR
-from cbpf.shared.geometry import Axis, Plane
+from cbpf.shared.geometry import Anchor, Axis, Plane
 
 
 @pytest.mark.parametrize(
@@ -338,3 +339,50 @@ def test_named_box_move_keeps_original_feature_binding() -> None:
     assert plan[2].named_feature is None
     assert plan[1].bind(["Box"]).to_dict()["params"]["translate"] == [6, 0, 0]
     assert plan[2].bind(["Box", "Box"]).to_dict()["params"]["translate"] == [0, 3, 0]
+
+
+def test_absolute_primitive_target_uses_the_same_translation_plan() -> None:
+    """Given: A bottom-anchored Box and a relative Move.
+    When: Place its top at an explicit absolute target using neutral IR.
+    Then: Retain the target, datum and source; create the same calculated Box.
+    """
+    seed = Shape3DIR(BoxIR(10, 12, 8), anchor=Anchor.BOTTOM)
+    moved = Shape3DIR(Move3DIR(seed, (3, 4, 5)))
+    operation = Position3DIR(moved, (10, 20, 30), Anchor.TOP)
+    placed = Shape3DIR(operation)
+    assert operation.source is moved
+    assert operation.target == (10, 20, 30)
+    assert operation.anchor is Anchor.TOP
+    assert operation.displacement() == (7, 16, 17)
+    assert placed.origin_position() == (10, 20, 22)
+    assert placed.center_position() == (10, 20, 26)
+    assert placed.operations.ordered() == (seed.geometry, moved.geometry, operation)
+    assert operation.to_dict() == {
+        "type": "position3d",
+        "source": moved.to_dict(),
+        "target": [10, 20, 30],
+        "anchor": "top",
+    }
+    plan = ShapeTranslator().translate_shape(placed)
+    assert [step.command for step in plan] == [
+        BoxCommand(10, 12, 8, (5, 14, 22), "Box")
+    ]
+
+
+def test_absolute_composite_target_uses_existing_move_command() -> None:
+    """Given: A composite with a nonzero inherited origin.
+    When: Author an absolute target without a bounds anchor.
+    Then: Preserve the original composite and lower the derived displacement.
+    """
+    base = Shape3DIR(BoxIR(20, 20, 4), position=(1, 2, 3))
+    tool = Shape3DIR(BoxIR(10, 10, 6), position=(1, 2, 5))
+    joined = Shape3DIR(BooleanIR(base, tool))
+    operation = Position3DIR(joined, (10, 20, 30))
+    placed = Shape3DIR(operation)
+    assert operation.displacement() == (9, 18, 27)
+    assert placed.origin_position() == (10, 20, 30)
+    assert operation.operands().by_role("receiver")[0] is joined
+    plan = ShapeTranslator().translate_shape(placed)
+    assert plan == ShapeTranslator().translate_shape(
+        Shape3DIR(Move3DIR(joined, (9, 18, 27)))
+    )

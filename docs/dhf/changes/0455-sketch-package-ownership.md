@@ -580,6 +580,32 @@ Migrate the remaining presentation-annotated literal placement path
 without discarding material or appearance or relaxing ownership checks.
 Keep absolute at() separate from relative Move; retain the absolute
 target and anchor.
+
+```mermaid
+classDiagram
+    DatumPreservingOperationIR <|-- Translation3DIR
+    Translation3DIR <|-- Move3DIR
+    Translation3DIR <|-- Position3DIR
+    MoveIR <|-- Move3DIR
+    Translation3DIR --> Shape3DIR : source
+    Move3DIR : offset
+    Position3DIR : target
+    Position3DIR : anchor
+    Translation3DIR : displacement()
+```
+
+Position3DIR stores the original source, absolute XYZ target and optional
+bounds anchor. Shape3DIR.absolute_placement_coordinates resolves the
+requested and current coordinates of the same datum. Translation3DIR
+shares the source lineage, origin, scale pivot and datum calculation
+between the relative and absolute operations. The two forms use the
+same SolidCraft command planner and literal initial placement calculation.
+
+First verify Position3DIR directly with existing neutral IR and the
+shared command plan; then switch public at() and migrate its example
+contracts. Preserve exact zero displacement as a no-op, symbolic
+coordinates, constructor anchors, supported relative placements and
+existing refusals for composite bounds anchors, Scale and Split.
 The design of these two remaining cases must satisfy the same source
 and ownership rules before their implementation is accepted.
 

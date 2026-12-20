@@ -33,8 +33,8 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     FeatureMirrorIR,
     HoleIR,
-    Move3DIR,
     Shape3DIR,
+    Translation3DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.rotation import about_point
@@ -42,7 +42,7 @@ from cbpf.shared.geometry.rotation import about_point
 
 def plan_transform(
     shape: Shape3DIR,
-    geometry: BodyMirrorIR | Move3DIR | BodyRenameIR | BodyRotateIR | FeatureMirrorIR,
+    geometry: BodyMirrorIR | Translation3DIR | BodyRenameIR | BodyRotateIR | FeatureMirrorIR,
     position: tuple[float, float, float],
     context: PlanContext,
 ) -> int:
@@ -167,9 +167,9 @@ def plan_transform(
         if position != (0, 0, 0):
             return context.emit(PlannedCommand(MoveCommand(position, None), mirrored))
         return mirrored
-    assert isinstance(geometry, Move3DIR)
+    assert isinstance(geometry, Translation3DIR)
     material = context.realize_material(geometry.source, position)
-    dx, dy, dz = geometry.offset
+    dx, dy, dz = geometry.displacement()
     move = MoveCommand((native_scalar(dx), native_scalar(dy), native_scalar(dz)), None)
     return context.emit(PlannedCommand(move, material))
 
