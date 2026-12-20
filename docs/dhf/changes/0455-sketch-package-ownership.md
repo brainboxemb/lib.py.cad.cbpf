@@ -1,6 +1,6 @@
-# Change 0455 — Shape, Sketch and model construction
+# Change Request 0455 — Shape, Sketch and model construction
 
-**Status:** A01 and A02 implemented; A03 in progress; A04–A10 proposed. Permanent verification and DEV integration remain open.  
+**Status:** Approved work plan under implementation; see PR #1133 for progress and evidence.  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`  
@@ -18,22 +18,26 @@ This change has three objectives:
 
 The public modeling methods and existing CAD capabilities must remain available. Change an existing implementation rather than keep two versions of it. Do not add a new CAD capability unless it is approved separately.
 
-## 2. Implementation status
+## 2. Scope and implementation order
 
-| Step | Scope | Status |
+| Step | Scope | Dependency |
 | --- | --- | --- |
-| [A01](#a01--frontend-shape-classes) | Frontend classes and API names | Implemented; Draft software, module and browser checks passed |
-| [A02](#a02--ir-geometry-classes) | IR geometry and operation classes | Implemented; Draft software checks passed |
-| [A03](#a03--operation-ownership-history-and-ir-evaluation) | Operation ownership, history and IR evaluation across all types | In progress; A03.01–A03.07 passed Draft software checks |
-| [A04](#a04--builder-and-primitive-creation) | Primitive construction and result registration | Proposed |
-| [A05](#a05--sketch-construction) | Sketch construction and ownership | Proposed |
-| [A06](#a06--paths) | Open and closed paths | Proposed |
-| [A07](#a07--patterns-and-references) | Patterns and local references | Proposed |
-| [A08](#a08--solid-operations) | Solid operation functions | Proposed |
-| [A09](#a09--components-and-occurrences) | Component construction and placement | Proposed |
-| [A10](#a10--compiler-and-backend) | Compiler, backend and final verification | Proposed |
+| [A01](#a01--frontend-shape-classes) | Frontend classes and API names | Baseline |
+| [A02](#a02--ir-geometry-classes) | IR geometry and operation classes | A01 |
+| [A03](#a03--operation-ownership-history-and-ir-evaluation) | Operation ownership, history and IR evaluation | A02 |
+| [A04](#a04--builder-and-primitive-creation) | Primitive construction and result registration | A01–A03 |
+| [A05](#a05--sketch-construction) | Sketch construction and ownership | A03–A04 |
+| [A06](#a06--paths) | Open and closed paths | A03, A05 |
+| [A07](#a07--patterns-and-references) | Patterns and local references | A03, A05–A06 |
+| [A08](#a08--solid-operations) | Solid operation functions | A03–A07 |
+| [A09](#a09--components-and-occurrences) | Component construction and placement | A03–A04 |
+| [A10](#a10--compiler-and-backend) | Compiler, backend and final verification | A01–A09 |
 
-A01 and A02 have passed focused software verification. A03 is not complete. A green documentation-only run is not evidence that changed software passed. No permanent qualification or DEV merge is recorded for Change 0455.
+Update consumers together with their owning classes. A10 is not a place to
+postpone corrections required by earlier steps. Coordinate the sketch
+reference rules in A03.13 and A07 before changing local addresses.
+The PR records implementation progress and test results; this Change
+Request defines the intended change, dependencies and acceptance criteria.
 
 ## 3. Design overview
 
@@ -116,8 +120,6 @@ The following sources were reviewed for the original design. CBPF constructs a m
 
 ### A01 — Frontend Shape classes
 
-**Status:** implemented; focused software, module and browser checks passed.
-
 #### A01.01 — Common Shape base
 
 - Add an abstract `Shape` with `to_ir()` only.
@@ -161,30 +163,18 @@ Move all eleven records from `api/modeling/body/` to `api/modeling/shape3d/`:
 
 Use `shape3d/` for the current Shape3D overview and API category. Update the bindings, specifications, verification links, operation inventory, website links and browser tests. Retain the old route only when rendering historical API inventories. Do not duplicate active API records.
 
-#### A01.04 — Verification results
+#### A01.04 — Verification criteria
 
-| Check | Result | Evidence |
-| --- | --- | --- |
-| Software | 12 architecture tests; 2,712 unit tests; 35.8 s | [50517913638](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50517913638) |
-| Module tests | 8 modules passed | [50518042911](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50518042911) |
-| Website and Chromium | Passed after correcting the browser route | [50526515009](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50526515009) |
-
-Implementation and corrections:
-
-- Frontend class changes: `073f838f`. Removed imports and dependency inventory entries were corrected after [50487520675](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50487520675), [50501316663](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50501316663) and [50507551388](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50507551388).
-- API migration: [b5fbb245](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/b5fbb24592be3f2101e91157d0feae553e12ebe5). Three JSON-formatted API files still contained old IDs; corrected in `b0ed8a31`.
-- Browser preview [50518045156](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50518045156) failed because the test requested the removed Body route. Commit `4b556729` corrected the URL and checks the HTTP response before inspecting the page. The next preview passed.
-- Change 0456 was integrated separately through PR #1135 at DEV `44d1f9093d6591bb5ed4a2baac517a849f0960ec`; the changes did not overlap.
-
-Keep the existing hierarchy, compiler, Component, Split and atomic registration tests. No change to model geometry is intended in A01. External catalog consumers and permanent verification remain open.
+Verify the frontend hierarchy, compiler root recognition, component and
+Split ownership, atomic registration and rollback. Check the API category
+and generated links, including the Shape3D page in Chromium. Check external
+catalog imports before release. No change to measured geometry is intended.
 
 ### A02 — IR geometry classes
 
-**Status:** implemented; focused software checks passed.
-
 #### A02.01 — Geometry class names
 
-| Previous class | Implemented class | Purpose |
+| Previous class | Target class | Purpose |
 | --- | --- | --- |
 | ShapeIR (solid dataclass) | Shape3DIR | Solid geometry, producer, position and metadata. |
 | — | ShapeIR | Abstract geometry base with to_dict(). |
@@ -230,34 +220,22 @@ classDiagram
 
 The separate path types remain until A06. A03 replaces the old Move classes.
 
-#### A02.04 — Verification results
+#### A02.04 — Verification criteria
 
-| Check | Result | Evidence |
-| --- | --- | --- |
-| Operation class migration | 11 architecture tests; 2,710 unit tests; 31.7 s | [50510155022](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50510155022) |
-| Geometry and API contracts | 12 architecture tests; 2,712 unit tests; 31.9 s | [50512213135](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50512213135) |
-
-Operation contracts: `d969979e`. Geometry hierarchy and ownership: `3e6c5cdd`, `a923653e`. API concept inventory and architecture document: `fa36c555`.
-
-An A01 definition-order error was corrected in `1a540460`. The API concept inventory was also corrected to match the new exports.
-
-The tests cover class inheritance, closed/open profiles, original operand identity, ordered solid operations and retired class names. A02 requires no new CAD operation. Permanent verification remains open.
+Verify class inheritance, closed/open profile admission, exact operand
+identity, ordered solid operations and absence of retired class names in
+active imports, API bindings and inspection metadata. Preserve unaffected
+JSON and existing geometry behavior. No new CAD operation is required.
 
 ### A03 — Operation ownership, history and IR evaluation
 
-**Status:** A03.01–A03.07 implemented and software tested. A03.08 in progress; A03.09–A03.16 remain open. The earlier completed checkpoints retain their original scope and evidence.
-
 #### A03.01 — Remove AuthoredOriginIR
-
-**Status:** Draft software checks passed.
 
 Move `origin_coordinates()` to Shape3DOperationIR. If the operation supplies no origin, Shape3DIR uses its own position.
 
 SourceOperationIR obtains its origin from the source shape. BooleanIR, ScaleIR and PrimitivePlacementIR keep their existing origin calculations. Remove the old AuthoredOriginIR type check.
 
 #### A03.02 — Rename RigidDatumOperationIR
-
-**Status:** Draft software checks passed.
 
 Rename RigidDatumOperationIR to DatumPreservingOperationIR. The class keeps a geometric reference associated with its source object.
 
@@ -267,17 +245,11 @@ Rename RigidDatumOperationIR to DatumPreservingOperationIR. The class keeps a ge
 
 Retain SourceOperationIR and the existing rules for supported datums and restricted material results.
 
-A03.01 and A03.02: [commit 35e37d82](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/35e37d82b29b72e4137cd21600edbe80678efb0c). [Draft 50515141917](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50515141917) passed in 26.1 s: 12 architecture tests and 2,712 unit tests.
-
 #### A03.03 — Common MoveIR class
-
-**Status:** Draft software checks passed.
 
 Add MoveIR with the original source and displacement. It implements OperationIR. Keep XY and XYZ validation in the respective concrete classes.
 
 #### A03.04 — Move2DIR and Move3DIR
-
-**Status:** Draft software checks passed.
 
 Replace ProfileMoveIR with Move2DIR and BodyMoveIR with Move3DIR. Move2DIR is a planar expression; Move3DIR produces a solid result and preserves its associative datum rules.
 
@@ -297,11 +269,7 @@ classDiagram
 
 Keep PlacementIR for component and occurrence placement. Reuse coordinate validation, not the geometry result type. Rotation, mirror and scale retain their own parameters.
 
-Implementation: [2cfb15ed](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/2cfb15ed871194db845d804da1b64e0dd127d41d).
-
 #### A03.05 — JSON and API inspection names
-
-**Status:** Draft software checks passed.
 
 | Old JSON type | New JSON type |
 | --- | --- |
@@ -310,11 +278,7 @@ Implementation: [2cfb15ed](https://github.com/brainboxemb/lib.py.cad.cbpf/commit
 
 Update expected example IR, API evidence and test assertions. Do not emit both names or introduce compatibility aliases. Check A01 and A02 as well: frontend classes and abstract IR bases do not require new JSON objects. Solid inspection references use Shape3DIR.
 
-A03.03–A03.05: [Draft 50517529545](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50517529545) passed in 42.3 s (12 architecture tests, 2,712 unit tests). Earlier runs found old imports in unit tests and formatting errors; these were corrected. The architecture test now rejects retired class names in both product code and unit tests. Run 50517218291 was documentation-only and did not verify the software.
-
 #### A03.06 — Retain literal primitive moves in IR
-
-**Status:** Draft software checks passed; public Move migration is separate.
 
 Allow explicit Move3DIR objects to refer to an analytic primitive, for example a Box. Keep the original primitive, anchor and each nonzero displacement.
 
@@ -326,13 +290,11 @@ flowchart LR
 
 The IR can calculate the final primitive position from these objects. SolidCraft can create the Box directly at that position when no intermediate result or metadata requires a separate CAD operation. The original IR still contains both moves. Keep ordered native moves when the intermediate result is needed.
 
-Implemented in [02abdc36](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/02abdc364cd01f0439a373ca564a017e48fd49a4). New tests check the original Box and Move objects, anchors, cardinal reference points and the single Box creation command. The existing test that rejected explicit literal primitive moves was updated to check the new contract.
-
-[Draft 50527457540](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50527457540) passed in 28.4 s: 12 architecture tests and 2,714 unit tests. No actual CAD model was built in this Draft.
+Verify the original Box and Move objects, anchors, cardinal reference
+points and the single Box creation command. Replace the former rejection
+of explicit literal primitive moves with checks for this contract.
 
 #### A03.07 — Operation history belongs to the object
-
-**Status:** implemented for the current Shape2DIR and Shape3DIR classes; Draft software checks passed.
 
 Establish the common rule for every geometry and operation type.
 
@@ -415,27 +377,30 @@ and occurrence actions. It does not own SketchIR as an independent child.
 Both domains may use OperationCollection without sharing a common owner
 class or occupying the same place in the model.
 
-Implementation: [8cb7c3ef](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/8cb7c3ef80f2375c7e84da97c591c80349977b8b). ShapeIR declares operations. Shape2DIR reads its existing expression history, following the original Move source or Boolean receiver. Shape3DIR retains its existing collection. Two new direct IR tests check exact identity, operation order, independent Boolean tools and open paths. No geometry or JSON format changes were needed. The first run failed the public/private method ordering check; the helper placement was corrected.
-
-[Draft 50532190412](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50532190412) passed in 40.5 s: 12 architecture tests and 2,716 unit tests.
+Verify exact identity, operation order, independent Boolean tools and
+open paths. The shared collection must not require another JSON history.
 
 #### A03.08 — Calculate geometry properties in IR
-
-**Status:** in progress; the first planar evaluation change passed Draft software verification.
 
 The frontend creates and registers the IR operation. The IR calculates properties such as position, orientation and reference coordinates when requested. Preserve symbolic parameters and the original source objects. Do not change the stored history to calculate a property.
 
 Review every existing position, datum and geometry calculation in the frontend and backend. Move CAD-independent calculations to their IR owner where needed. Keep actual CAD topology, measured properties, solver results and engine-specific decisions in the backend.
 
-First implementation: Shape2DIR.entity_geometry() returns a calculated closed entity where supported. Entity2DIR returns itself; Move2DIR calculates the displaced entity through its source. ExtrudeTranslator now uses this calculation rather than handling Move2DIR itself. A Boolean or open path does not resolve to a single closed entity under the current contract. Tests check the original parameter, source and operation identities. Sketch-owned authoring and the remaining evaluation review are still open.
+Use Shape2DIR.entity_geometry() to calculate a closed entity where supported.
+Entity2DIR returns itself; Move2DIR calculates the displacement through
+its source. Copy2DIR and Mirror2DIR use one reflection calculation in
+ContourIR. Remove frontend coordinate reconstruction. A Boolean or open
+path does not resolve to a single closed entity under the existing contract.
+ExtrudeTranslator and other geometry consumers use the same evaluation.
 
-Implementation: [61bfa25a](https://github.com/brainboxemb/lib.py.cad.cbpf/commit/61bfa25ab4b6e82dd00479e5a2b5b744c7d4389e). [Draft 50532526682](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50532526682) passed in 42.3 s (12 architecture tests and 2,718 unit tests). The preceding run found an import formatting error, corrected in `9c593539`. Existing extrusion planning tests pass; no actual CAD execution was performed.
+The compiler collects and validates the original definitions. The backend
+may create a primitive directly at its calculated final location. No
+separate optimizer class or second model is required.
 
-The compiler collects and validates the original definitions. The backend may use the calculated position to create a primitive directly at its final location. No separate optimizer class or second model is required.
+Verify original parameter, source and operation identities, evaluated
+coordinates, named references and unchanged CAD command arguments.
 
 #### A03.09 — Review all existing operation types
-
-**Status:** in progress. The current IR classes and their operand contracts have been inspected. The method, serialization, consumer and test review is not complete.
 
 | Existing family | Required review |
 | --- | --- |
@@ -456,9 +421,9 @@ The compiler collects and validates the original definitions. The backend may us
 
 For each family record its public methods, IR type, owner, original operands, history access, any calculated properties, serialization, backend consumers and tests. Mark the existing behavior as correct or identify a concrete change. Include all existing variants and supported types; an operation that already meets the rule does not need to be rewritten.
 
-##### First source review
+##### Baseline operation assessment
 
-The following findings describe the current code, not completed CAD verification.
+The following findings identify the existing responsibilities and intended corrections. They are design inputs, not implementation status.
 
 | Source inspected | Finding | Action |
 | --- | --- | --- |
@@ -476,13 +441,13 @@ The following findings describe the current code, not completed CAD verification
 | `plane_intent` and `ConstructionPlaneIR` | The frontend adds the individual plane moves into one origin. Rotations remain ordered. The original displacement calls are not retained in the plane IR. | Review explicitly in A03.08/A03.09; a construction plane is a reference definition, not ShapeIR. No automatic new Shape subclass. |
 | `ComponentIR.operations`, `OccurrenceIR`, `OccurrencePatternIR`, `PlacementIR`, `JointIR` | Component derives ordered actions from its stored objects; each action retains the exact source, target or joint endpoints. | Retain definition identity and assembly-level ordering. Review per-occurrence access and CAD-independent pose calculation in A03.14. |
 
-Next complete the method-to-IR inventory, including every public variant, its actual translator and verification references. The initial inspection is not evidence that every operation already complies.
+Complete the method-to-IR inventory, including every public variant, its actual translator and required verification. Retain the existing implementation wherever it already meets the target contract.
 
-##### Planar consumer review
+##### Planar consumer impact
 
-Reviewed source revision `4daaa855`. The current planar authoring and backend
-paths use two different representations. Independent Move is an operation;
-a Move inside Sketch currently replaces a concrete entity.
+At design input revision `4daaa855`, independent Move is an operation while
+a Move inside Sketch replaces a concrete entity. The following table defines
+the affected consumers and their required target behavior.
 
 | Public operation or consumer | Current source and contract | Required change or verification |
 | --- | --- | --- |
@@ -500,22 +465,8 @@ Existing regression anchors: `test_contour_transformations.py`
 `test_parameter_sketch_move.py`, `test_sketch_patterns.py`,
 `test_sketch_reference.py`, `test_sketch_dimensions.py`,
 `test_sketch_dimension_binding.py` and `test_detached_multi_profile_cut.py`.
-These tests have not been rerun for this review.
-
-**Next implementation checkpoint (A03.08):** relocate the current contour
-reflection calculation from the frontend to `ir/operations/profile.py`.
-Both contour copy and mirror will use that single function. Keep the existing
-input, result, scalar and registration contracts for this checkpoint; no JSON
-change is intended. This removes coordinate calculation from the frontend
-without changing sketch storage before its consumers are migrated. The
-calculation remains temporary in its current form: A03.10 must retain the
-original expression as an operand of Copy2DIR or Mirror2DIR instead of
-storing the reconstructed expression as the authored result. Verify the
-existing contour tests and add direct IR evaluation coverage.
 
 #### A03.10 — Planar geometry operations
-
-**Status:** direct IR software checks passed; standalone and sketch-owned contour migration implemented; Draft software checks passed.
 
 Apply A03.07 and A03.08 to all supported planar operations, not just Move.
 
@@ -525,84 +476,39 @@ Apply A03.07 and A03.08 to all supported planar operations, not just Move.
 - A copy refers to the source expression at the time of copying. Later changes to the original must not move the copy.
 - Check every planar primitive and supported path type. A06 handles the later path-class consolidation; it must follow the same history rules.
 
-The first implementation adds Copy2DIR and Mirror2DIR for the existing closed
-contour scope. Copy starts an independent operation history but keeps the
-exact source expression as an operand. Mirror continues that contour's
-history; its axis is stored explicitly. Neither calculates geometry when
-constructed. ContourIR owns the shared reflection calculation used by these
-operations and the temporary existing frontend path. Direct IR tests check
-source identity, independent history, symbolic coordinates, arc geometry,
-serialization and the existing scope restrictions.
+Copy starts an independent operation history but retains the exact source
+expression as an operand. Mirror continues that contour's history and
+stores its axis. Neither operation calculates geometry when constructed.
 
-The frontend continues to use the previous representation until the sketch
-entity collection and named reference consumers can accept the new
-expressions. In particular, a calculated contour returned for inspection
-must not replace the exact authored reference owner. No public method has
-been added or changed. Draft 50534150424 stopped at formatting before
-typing and unit tests; the affected formatting is corrected in this
-implementation. The next software run must verify both checkpoints.
+Resolve named members from the original contour definition. Copy and
+Mirror identify the new contour for ownership; Move preserves that
+identity. Use the same lookup for Shape3D profile provenance, accepting
+references from the transformed contour on its extrusion but rejecting
+references from an independent copy. Preserve the existing direct named
+Draft restriction for moved standalone profiles.
 
-Standalone contour migration checkpoint: use the explicit Copy2DIR and
-Mirror2DIR in Contour2D outside Sketch. Resolve named members from the
-original contour definition, using Copy2DIR or Mirror2DIR as the reference
-owner when they create an independent contour identity. Move preserves
-that identity. The same lookup must be used by Shape3D profile provenance
-so a reference from a transformed contour is accepted on its extrusion,
-but not on an independent copy. Preserve the existing direct named Draft
-restriction: an independently moved standalone profile remains outside
-its supported scope. Standalone extrusion already obtains calculated
-coordinates through entity_geometry(). Check exact source and operation
-identity, named selection, arc coordinates and the existing Draft
-restriction. Sketch-owned authoring remains the separate A03.11 checkpoint.
-
-Direct IR verification: [Draft 50534606214](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50534606214)
-passed (12 architecture tests and 2,720 unit tests). Run 50534494765
-stopped at a docstring formatting rule; corrected in `fabac325`.
-No measured CAD geometry was checked in these Draft runs.
-
-Standalone implementation: Contour2D creates Copy2DIR and Mirror2DIR
-outside Sketch. The named-reference collection and solid provenance now
-use the original contour definition for names and the exact operation
-that identifies the contour for ownership. Draft validation preserves
-its existing standalone restriction on moved profiles. The temporary
-coordinate reconstruction function remains only for sketch-owned
-authoring; remove it in A03.11. The new and updated frontend tests passed in [Draft 50535971359](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50535971359). Draft 50535503537 rejected a backend import in a
-frontend test. The translation assertion has been moved to the SolidCraft
-unit tests, using direct IR inputs. Frontend tests only inspect authored IR.
+Use the same explicit operations inside and outside Sketch. Remove the
+temporary reflection reconstruction path in A03.11. Verify source and
+operation identity, independent copies, symbolic coordinates, arc
+geometry, serialization, named selection and existing scope restrictions.
+Frontend tests inspect authored IR; backend tests use direct IR inputs.
 
 #### A03.11 — Sketch entity ownership
 
-**Status:** source storage and consumer migration implemented; Draft software checks passed.
+Introduce `entity_source`, `entity_geometry` and `entity_geometries` and
+migrate geometry consumers before changing entity storage. SketchIR stores
+Shape2DIR expressions that evaluate to one closed entity. Move, independent
+contour Copy and in-place contour Mirror use the same classes inside and
+outside Sketch. Remove the temporary contour reconstruction function.
+Preserve existing entity and pattern source indices.
 
-First checkpoint: introduce `entity_source`, `entity_geometry` and
-`entity_geometries` and migrate geometry consumers before changing the
-stored entities. This keeps the current serialization unchanged during
-consumer migration. The geometry accessors calculate on demand; no
-second entity collection is stored. The second checkpoint changes frontend registration to retain operations.
-SketchIR stores Shape2DIR expressions and validates that each evaluates to
-one closed entity. Move, independent contour Copy and in-place contour
-Mirror use the same operation classes inside and outside Sketch. The
-old contour reconstruction function is removed. Existing entity indices
-and pattern source indices are unchanged. Tests now inspect the original
-operations separately from calculated geometry. Twelve affected example IR contracts now record the original operations.
-The example source files and intended geometry are unchanged. More
-contracts, if reported by verification, must be migrated in the same way.
-The consumer-only checkpoint passed Draft 50536435092 after corrections
-to import indentation and formatting. Draft 50536537193 found one
-remaining Entity2DIR annotation in the frontend; corrected in 37882f48.
-Draft 50536704818 passed the static checks but stopped at the OvalTube
-frontend test, which still inspected a calculated position directly on
-an authored expression. Updated the assertion to use entity_geometry;
-added direct reference and associative pattern tests. The centered
-OvalTube factory explicitly calls Move with zero offsets, so its example
-also retains that operation. Draft 50536961803 stopped on two formatting
-corrections in the new tests; Draft 50537052071 reached 2,704 passing unit
-tests before the text test asserted the old flattened serialization. The
-text test now checks the Move and calculated Text2DIR separately. The
-SolidCraft Split source check also uses calculated sketch geometry.
-Draft 50537219576 stopped on formatting of that check; corrected in 39c6fe91. Draft 50537337972 passed with 2,724 unit and 12 architecture tests. CAD execution remains open.
+Migrate example IR contracts to record authored operations rather than
+calculated coordinates, without changing example source or intended geometry.
+Check explicitly authored zero-offset moves, symbolic slots, text, tube
+construction, sketch references, associative patterns and Split source checks.
+Keep existing measured geometry and coordinate assertions.
 
-Before this change, the frontend method Sketch._move() called Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. The completed SketchIR did not contain the individual moves.
+The baseline Sketch._move() calls Entity2DIR.translated() and replaces an entry in Sketch._entities with an entity at the calculated position. That representation does not retain individual moves.
 
 Keep each entity's existing local index. The frontend creates an IR operation and updates that index to refer to the current expression. The expression retains its own history. SketchIR stores the current expressions and sketch-level relationships. It does not keep a second list of the individual entity operations or a separate collection of original primitives.
 
@@ -624,13 +530,12 @@ The circle's history contains both Move objects; its calculated position is (5, 
 
 `entity_source(index)` returns the current expression; `entity_geometry(index)` calculates the positioned entity when needed. A05 removes duplicate frontend geometry storage. Reject absent, foreign or ambiguous sources.
 
-##### Solid consumer review
+##### Solid consumer impact
 
-Reviewed the solid authoring and SolidCraft planning paths at `43bf82fa`.
-The outstanding issue is not a new operation family. The public Move
-method still chooses between explicit Move3DIR and a replacement position
-based on the current producer. This loses the original primitive or
-relative placement object for literal moves.
+At design input revision `43bf82fa`, the public Move method chooses between
+explicit Move3DIR and a replacement position based on the producer. This
+loses the original primitive or relative placement object for literal
+moves. The intended correction does not introduce a new CAD capability.
 
 | Source and use | Existing behavior | Required change or verification |
 | --- | --- | --- |
@@ -643,76 +548,41 @@ relative placement object for literal moves.
 | Scale, Split, joint targets | Their existing checks already walk supported Move histories in several paths. | Retain restrictions and verify original source identity, output roles and command arguments; no new material capability. |
 | Rotate, rename, copy, mirror, features and sheet metal | Explicit operation objects already keep exact typed sources. Material/appearance are result metadata. | Do not replace these operations. Review all direct consumers affected by the new primitive Move representation. |
 
-First implementation checkpoint (implemented; Draft passed): consolidate the existing literal primitive
-planning eligibility so both standalone creation and direct Boolean tools
-can use the same calculated primitive without losing intermediate
-dependencies. The shared eligibility is owned by the SolidCraft plan's existing copy and
-feature dependency collection. Both standalone creation and direct
-Boolean tools use it; neither creates a replacement shape. Added direct
-IR tests for Join, Cut and Intersect with two retained literal moves. Draft 50537470296 passed with 2,727 unit and 12 architecture tests.
-Public authoring remains unchanged for this checkpoint. The
-subsequent change to Shape3DIR.translated must update the public and
-backend tests and the affected example IR contracts. Absolute at() and
-relative placement are separate checkpoints within A03.12.
-
-Second consumer checkpoint: inspect the original analytic primitive through literal Move operations for attachment, naming and additive pattern eligibility. Keep the existing symbolic pattern restrictions and exact ownership checks. Direct IR attachment and a retained literal cylinder on a non-default rectangular grid passed Draft 50538423639 (2,730 unit and 12 architecture tests). Earlier Draft 50538198743 identified the remaining immediate-child type check in Reference.frame; 17139fe0 resolves the original primitive there. Add coverage for the same-owner attachment plan and exact applied join spans, including a selected cut/join group, before changing public Move authoring.
+Migrate the shared planning eligibility before public Move authoring.
+The existing SolidCraft copy and feature dependency collection determines
+whether a standalone primitive or direct Boolean tool can be created at
+its calculated position without losing intermediate dependencies.
 
 #### A03.12 — Solid geometry operations
 
-**Status:** public analytic primitive and relative placement Move passed Draft and source integration; full CAD verification requested. Absolute placement and annotated initial placement remain open.
+Use Move3DIR for nonzero relative displacement of analytic primitives,
+composites and Attach/Align results. Keep exact zero displacement as a
+no-op under the existing solid contract. Preserve constructor anchors,
+original source identity and body names.
 
-Draft 50538637585 passed with 2,733 unit and 12 architecture tests before
-the public authoring change. For an ordinary analytic primitive, translated()
-now creates the same Move3DIR used by composite and symbolic movement.
-Zero displacement retains the current IR. The source retains its constructor
-anchor and exact identity; the result retains the body name. The existing
-SolidCraft plan can calculate a single initial primitive command without
-discarding the IR operation. The primitive constructor and public API
-signatures are unchanged. Direct frontend tests cover Box, Cylinder, Cone,
-Sphere and Torus, with two moves, zero displacement and exact source identity.
+Use Shape3DIR.literal_placement_source to calculate the position of a
+direct primitive or an existing relative placement through literal
+moves. Keep the primitive-only accessor's meaning. Reference.frame,
+center, orientation, anchor selection and repeated-placement checks
+must read the original Attach/Align operation. Reuse the calculation
+for standalone and directly applied Boolean tools; do not use the
+initial-creation shortcut for an attachment requiring observed support.
 
-Draft 50593060510 passed with 2,738 unit and 12 architecture tests.
+Preserve presentation and feature ownership for annotated initial
+placements. Migrate the remaining literal placement path without
+discarding annotations or relaxing ownership checks. Keep absolute
+at() separate from relative Move; retain the absolute target and anchor.
+The design of these two remaining cases must satisfy the same source
+and ownership rules before their implementation is accepted.
 
-The next checkpoint applies the same Move3DIR to Attach and Align results.
-Shape3DIR.literal_placement_source now provides the single literal Move
-calculation for a directly constructed primitive or an existing relative
-placement. The primitive-only accessor retains its previous meaning.
-Reference.frame, center and orientation resolution, absolute anchor
-selection and repeated-placement checks read the original Attach/Align
-operation. SolidCraft uses that same calculation when it can create the
-placed primitive directly; an attachment that requires observed support
-cannot use this shortcut. Existing symbolic displacement behavior is not
-expanded. A literal placement with existing feature, material or
-appearance annotations still uses the previous representation until
-presentation ownership and feature capture are migrated.
-Draft 50593479083 passed 2,740 unit and 12 architecture tests; this
-includes the exact Attach/Align source and command comparison tests.
-The preceding two Draft runs stopped on formatting, corrected in f0872120
-and b0206ff3. Four additional example contracts were migrated in b0206ff3,
-bringing the primitive Move example count to 31. Request the existing
-source integration layer in the branch-owned build.yml to check recorded
-SolidCraft requests and the clean-install examples before starting CAD
-execution. This does not change the required Ready or permanent checks.
-Draft 50593584543 passed the 2,740 unit tests but source integration
-collection found an obsolete BodyMoveIR import in test_split_source.py.
-The clean-install API examples also found obsolete body_move tags in
-Split Move and scale composition. Update the old import and serialization
-tags without changing the existing assertions about partition identities,
-parameters and relative displacement. Draft 50593772133 passed the clean-install
-API examples and 513 source integration tests. Three slot translation tests
-still inspected the old flattened sketch entity. Check the original Move2DIR
-and evaluate its geometry before translating the slot; retain all existing
-coordinate and dimension assertions. Draft [50593932355](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50593932355) passed 2,740 unit tests, 12 architecture tests, 516 source integration tests and the clean-install API examples. The branch-local build request now includes the backend layer to verify CAD execution with the existing complete test selection. No permanent verification or merge has been performed.
-Do not enable those paths by dropping annotations or relaxing SolidCraft
-ownership checks. Absolute at() remains a separate checkpoint; after a
-retained primitive Move it still computes a relative displacement from the
-requested datum. Example IR contracts must be migrated to record actual
-authored moves, not every nonzero position. Twenty-seven example contracts
-were migrated in 85cb6837 and b882b9b4; direct at() positions and the
-recorded connector requests are unchanged. Draft 50592746852 and
-50592900792 identified assertions that still expected a flattened Box.
-The updated tests retain the calculated position checks and assert the
-original source and individual displacement.
+Verify Box, Cylinder, Cone, Sphere and Torus with successive moves and
+zero displacement, exact source and name. Verify original Attach/Align
+support and child identity, center, orientation and named datums.
+Compare standalone and applied command plans with equivalent baseline
+placements. Check non-default grids, selected cut/join groups and feature
+spans, copy dependencies, analytic and observed support, Split and Scale.
+Keep existing symbolic restrictions. Migrate authored Move example IR
+contracts, not unrelated nonzero positions.
 
 Apply the reviewed rule to all solid operation families from A03.09. Finish the public primitive Move migration and retain Moves after Attach or Align. Keep an exact zero move as a no-op where the existing contract requires it.
 
@@ -722,15 +592,11 @@ Reuse the existing Shape3DIR operation collection. Do not replace working solid 
 
 #### A03.13 — Sketch operations and relationships
 
-**Status:** open; coordinate with A07.
-
 SketchIR.operations contains operations that belong to the sketch, such as associative patterns and mirrors. The individual Move, Mirror or Copy history of an entity belongs to that entity.
 
 A sketch pattern references the current source entity by its stable local index, or an earlier sketch-level operation. Moving the source later must update the associated pattern as today. Retain constraints, dimensions and projections with their actual owners. Do not insert entity Move operations into the pattern index or keep a second copy of the entity history.
 
 #### A03.14 — Component and occurrence operations
-
-**Status:** open; coordinate with A09.
 
 **Component and assembly structure**
 
@@ -758,15 +624,11 @@ Preserve ordered occurrence actions and exact target identity. Keep assembly-lev
 
 #### A03.15 — IR serialization and consumers
 
-**Status:** open.
-
 Review the JSON representation of every affected type, not just Move. Retain existing fields and tags when their meaning is unchanged; migrate names that no longer match their concrete types. Serialize the original operands and operations without a duplicate editable history or calculated geometry. Use move2d, move3d, mirror2d and copy2d as applicable. Define any necessary owner-local JSON references together with A07; do not introduce a general graph serialization format without a concrete requirement.
 
 Update affected inspection metadata, examples, parameters, references, profile selection, compiler and CAD translators as each operation family changes.
 
 #### A03.16 — Verify all operation families
-
-**Status:** open.
 
 For every family in A03.09, identify an existing test or add a new one. Check the original operation and operand identities, operation order, parameter expressions, ownership boundaries, serialization and calculated geometry. Verify that the frontend does not discard an authored operation.
 
@@ -775,8 +637,6 @@ Use the same geometry and supported-operation regression tests before and after 
 Retain the existing tests in test_parameter_sketch_move.py, test_sketch_patterns.py (TEST-SKPAT-CHAIN-SOURCE), test_placement.py, test_split_roles_authoring.py and test_contour_transformations.py (TEST-CMIRROR-OWNED-COPY, TEST-CMIRROR-STANDALONE). Update old flattened-IR assertions without removing geometry or parameter checks. The remaining test references for paths, solid operations, assemblies and backend execution are in A06–A10.
 
 ### A04 — Builder and primitive creation
-
-**Status:** proposed.
 
 | Step | Proposed change |
 | --- | --- |
@@ -791,8 +651,6 @@ Do not add a public Builder API or one class containing every CAD operation. Ske
 
 ### A05 — Sketch construction
 
-**Status:** proposed.
-
 | Step | Proposed change |
 | --- | --- |
 | A05.01 | Move Sketch into frontend/sketches/sketch.py. Keep its public workplane arguments, context manager, chain/pattern methods and solid operation methods. |
@@ -806,8 +664,6 @@ A sketch context remains single-use and cannot nest. A completed entity handle r
 **Verification:** test_sketch_context.py (entity collection, context restoration, invalid entity); test_contour_transformations.py (owned copy and invalid owner); test_parameter_sketch_move.py. Add a forced registration failure and identity checks before and after completion. Check that the duplicate frontend geometry fields are gone.
 
 ### A06 — Paths
-
-**Status:** proposed.
 
 | Step | Proposed change |
 | --- | --- |
@@ -838,8 +694,6 @@ Review the contour/open_chain JSON tags when implementing the common class; the 
 
 ### A07 — Patterns and references
 
-**Status:** proposed; local address rules are required by A03.13.
-
 | Step | Proposed change |
 | --- | --- |
 | A07.01 | Replace PatternSourceIR(index, pattern) with LocalSourceIR(kind, index). Kind is entity or operation. Resolve entity references by local index and operation references in the ordered sketch-level collection. Do not include an entity's own history in that index. Reject foreign, out-of-range and forward operation references. |
@@ -853,8 +707,6 @@ Preserve original-inclusive count, independent spacing/extent modes, signed spac
 **Verification:** test_sketch_patterns.py, test_sketch_pattern_validation.py, test_profile_selection.py, test_generic_pattern_source.py, test_occurrence_pattern.py and test_pattern_quantities.py. Check that an entity Move does not change sketch-level pattern indices. Retain rejection of invalid selection references.
 
 ### A08 — Solid operations
-
-**Status:** proposed.
 
 Move argument conversion and IR construction out of public methods into the existing or proposed typed operation functions. Keep the method names and signatures. Keep neutral validation in IR and CAD capability checks in the backend.
 
@@ -875,8 +727,6 @@ All solid construction uses the result commit selected in A04. Remove the replac
 
 ### A09 — Components and occurrences
 
-**Status:** proposed.
-
 | Step | Proposed change |
 | --- | --- |
 | A09.01 | Move component definition construction to construction/component.py. Reuse collect_component() and the existing scope. Finish ComponentIR from the original registered definitions and actions. |
@@ -890,8 +740,6 @@ Component and Occurrence are not Shape subclasses. A failed component or instanc
 **Verification:** test_component_authoring.py, test_component_instances.py, test_placement.py, test_occurrence_pattern.py and test_nested_components.py. Retain pose, linked definition, rollback, joint endpoint and actual CAD geometry tests.
 
 ### A10 — Compiler and backend
-
-**Status:** proposed.
 
 | Step | Proposed change |
 | --- | --- |
@@ -909,7 +757,7 @@ Update affected consumers in the step that changes the IR; do not defer necessar
 
 ## 5. Release verification
 
-The following remain required before acceptance:
+The following evidence is required before acceptance:
 
 | Area | Required evidence |
 | --- | --- |
@@ -921,7 +769,7 @@ The following remain required before acceptance:
 | External consumers | Check the catalog, tooling and external imports or changed JSON consumers before release. |
 | Permanent verification | Ready/permanent qualification and DEV integration according to the existing process. |
 
-A03 and the local reference part of A07 must agree before sketch-level operation references are migrated. A04/A05 share the result and sketch construction rules. A06 changes both the path representation and its consumers. A10 verifies the completed work; it does not postpone required fixes from earlier steps.
+A03 and the local reference part of A07 must agree before sketch-level operation references are migrated. A04/A05 share the result and sketch construction rules. A06 changes both the path representation and its consumers. A10 verifies the completed work; it does not postpone required fixes from earlier steps. Record actual verification and deviations in PR #1133; write the final review only after acceptance.
 
 Historical snapshots and accepted change records remain unchanged. The current IR has one representation for each definition. Preserve unaffected JSON fields and migrate changed names, references and tests together.
 
