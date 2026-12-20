@@ -255,7 +255,9 @@ def select(
         elif auto_focus:
             read_module_policy(config, "draft")
             module_names = resolve_module_request(modules, "auto", paths)
-            pages_preview = event_name == "pull_request" and preview_paths_changed(paths)
+            pages_preview = event_name == "pull_request" and preview_paths_changed(
+                paths
+            )
         elif not (focus or explicit or all_steps):
             policy = read_module_policy(
                 config, "ready" if event_name == "pull_request" else "permanent"
@@ -268,7 +270,9 @@ def select(
             )
             module_names = tuple(sorted(set(required) | set(affected)))
             module_mode = "installed"
-            pages_preview = event_name == "pull_request" and preview_paths_changed(paths)
+            pages_preview = event_name == "pull_request" and preview_paths_changed(
+                paths
+            )
         if not steps and not module_names:
             raise ValueError("Empty resolved build request")
     return RunSelection(
