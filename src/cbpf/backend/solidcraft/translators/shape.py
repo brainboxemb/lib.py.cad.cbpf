@@ -1078,12 +1078,13 @@ class _CopyPlan:
     def can_inline_move(self, shape: Shape3DIR) -> bool:
         """Use initial primitive placement only when no earlier result is required."""
         placement = shape.literal_placement_source()
-        relative = shape.relative_placement()
+        relative = placement[0].geometry if placement is not None else None
         return (
             isinstance(shape.geometry, Move3DIR)
             and placement is not None
             and not (
-                isinstance(relative, AttachmentIR) and relative.requires_observed_support
+                isinstance(relative, AttachmentIR)
+                and relative.requires_observed_support
             )
             and all(
                 id(node) not in self.dependencies

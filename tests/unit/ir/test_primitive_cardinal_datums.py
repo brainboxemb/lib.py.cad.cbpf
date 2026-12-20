@@ -206,6 +206,8 @@ def test_relative_primitive_placement_shares_exact_participants_and_frames(
     assert moved_again.geometry.source is moved
     assert Reference(moved_again, "top").frame().point == (3, 1, 20)
     assert child.origin_coordinates() == (0, 0, 0)
+    with pytest.raises(ForgeError, match="Reattachment|Repeated relative placement"):
+        operation_type(Reference(support, "top"), Reference(moved, "bottom"))
 
 
 @pytest.mark.parametrize(

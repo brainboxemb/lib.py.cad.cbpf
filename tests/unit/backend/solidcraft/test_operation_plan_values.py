@@ -29,6 +29,7 @@ from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
+    AlignmentIR,
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
@@ -444,3 +445,27 @@ def test_literal_moved_boxes_keep_exact_attachment_plan():
     assert alignment.attachment.target_face.owner is support
     assert alignment.attachment.child_face.owner is child
     assert actual[3].command.offset == (5, 6, 0)
+
+
+@pytest.mark.parametrize("operation", [AttachmentIR, AlignmentIR])
+def test_literal_move_after_relative_placement_preserves_command(operation):
+    """Given: A placed analytic child and two relative translations.
+    When: Compare its retained history with the previous position representation.
+    Then: The standalone and applied tool plans have the same commands.
+    """
+    support = Shape3DIR(BoxIR(60, 40, 10))
+    child = Shape3DIR(BoxIR(4, 6, 8))
+    placed = Shape3DIR(
+        operation(Reference(support, "top"), Reference(child, "bottom"))
+    )
+    first = placed.translated(2, 3, 4)
+    moved = first.translated(1, -2, 3)
+    old = replace(placed, position=(3, 1, 7))
+    translator = shape.ShapeTranslator()
+    assert translator.translate_shape(moved) == translator.translate_shape(old)
+    assert translator.translate_shape(
+        Shape3DIR(BooleanIR(support, moved, "join"))
+    ) == translator.translate_shape(Shape3DIR(BooleanIR(support, old, "join")))
+    assert moved.relative_placement() is placed.geometry
+    assert moved.geometry.source is first
+    assert first.geometry.source is placed
