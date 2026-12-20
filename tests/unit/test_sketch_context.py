@@ -115,7 +115,10 @@ def test_unfinished_chain_releases_builder() -> None:
 
 
 def test_finished_open_path_uses_one_owner_index() -> None:
-    """An open path is an entity, not a second sketch or standalone root."""
+    """Given: A finished incremental open path inside a sketch.
+    When: Inspect its owner, operations and serialized geometry.
+    Then: Keep one sketch entity and refuse unsupported edits or reuse.
+    """
     with collect_roots() as roots:
         with Sketch("Guide") as sketch:
             builder = sketch.chain(start=(0, 0)).line_to((10, 0))
