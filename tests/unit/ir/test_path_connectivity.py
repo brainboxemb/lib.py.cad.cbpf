@@ -8,7 +8,9 @@ from cbpf.ir.primitives2d.path import (
     PathVertexIR,
     TangentArcSegmentIR,
 )
+from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.plane import Plane
 
 
 def test_open_and_closed_paths_share_vertices_and_segments() -> None:
@@ -58,3 +60,19 @@ def test_tangent_arc_remains_open_only() -> None:
             (TangentArcSegmentIR("arc1"), LineSegmentIR("line2")),
             closed=False,
         )
+
+
+def test_open_path_has_one_sketch_entity_and_derived_role() -> None:
+    path = PathIR(
+        (PathVertexIR((0, 0)), PathVertexIR((10, 0))),
+        (LineSegmentIR("line1"),),
+        closed=False,
+    )
+    sketch = SketchIR("Open", Plane.XY, (path,))
+    assert sketch.open_path is path
+    assert sketch.entity_source(0) is path
+    assert sketch.entity_geometry(0) is path
+    assert sketch.to_dict()["entities"] == [path.to_dict()]
+    assert "open_chain" not in sketch.to_dict()
+    with pytest.raises(ForgeError):
+        SketchIR("Mixed", Plane.XY, (path, path))

@@ -12,14 +12,13 @@ from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.operations.history import OperationCollection, OrderedOperationCollection
 from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import (
-    ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
-    LineSegmentIR,
-)
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR
+from cbpf.ir.primitives2d.path import (
+    ArcThroughSegmentIR,
+    LineSegmentIR,
+    PathIR,
+    PathVertexIR,
+)
 from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.primitives2d.regular_polygon import RegularPolygon2DIR
@@ -42,13 +41,13 @@ __all__ = [
     "ArcThroughSegmentIR",
     "Boolean2DIR",
     "Circle2DIR",
-    "ContourIR",
-    "ContourVertexIR",
     "CurvedSlot2DIR",
     "Ellipse2DIR",
     "LineSegmentIR",
     "Shape2DIR",
     "Move2DIR",
+    "PathIR",
+    "PathVertexIR",
     "Rectangle2DIR",
     "RegularPolygon2DIR",
     "RoundedRectangle2DIR",
@@ -73,7 +72,6 @@ class SketchIR:
     offset: ScalarValue = 0
     origin: ScalarXYZ | None = None
     rotation: XYZ | None = None
-    open_chain: OpenChainIR | None = None
     dimensions: SketchDimensionsIR | None = None
     projections: tuple[SketchProjectionIR, ...] = ()
 
@@ -131,9 +129,13 @@ class SketchIR:
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
             )
 
-        if self.open_chain is not None and (
-            not isinstance(self.open_chain, OpenChainIR)
-            or self.entities
+        open_paths = tuple(
+            entity
+            for entity in self.entities
+            if isinstance(entity, PathIR) and not entity.closed
+        )
+        if open_paths and (
+            len(self.entities) != 1
             or self.patterns
             or not isinstance(self.plane, Plane)
             or self.origin is not None
@@ -162,11 +164,11 @@ class SketchIR:
             pattern.validate_source(source)
 
         if (
-            self.open_chain is not None
+            self.open_path is not None
             and self.dimensions is None
             and any(
                 isinstance(segment, ArcThroughSegmentIR)
-                for segment in self.open_chain.segments
+                for segment in self.open_path.segments
             )
         ):
             raise ForgeError(
@@ -190,7 +192,7 @@ class SketchIR:
                 or self.origin is not None
                 or self.rotation is not None
                 or self.patterns
-                or self.open_chain is not None
+                or self.open_path is not None
                 or len(self.entities) != 1
                 or not isinstance(self.entity_geometry(0), Circle2DIR)
                 or any(item.sketch.plane is not self.plane for item in self.projections)
@@ -217,6 +219,15 @@ class SketchIR:
             self.dimensions.validate(self)
 
     @property
+    def open_path(self) -> PathIR | None:
+        """Derive the open role from the single original entity."""
+        if len(self.entities) == 1:
+            entity = self.entities[0]
+            if isinstance(entity, PathIR) and not entity.closed:
+                return entity
+        return None
+
+    @property
     def operations(self) -> OperationCollection[SketchOperationIR]:
         """Expose the exact ordered authored sketch operations."""
         return OrderedOperationCollection(self.patterns)
@@ -232,16 +243,16 @@ class SketchIR:
         return self.entities[index]
 
     def entity_geometry(self, index: int) -> Entity2DIR:
-        """Calculate one closed entity without changing its authored expression."""
+        """Calculate one entity without changing its authored expression."""
         entity = self.entity_source(index).entity_geometry()
         if entity is None:
             raise ForgeError(
-                "INVALID_SKETCH", "Expected one closed entity.", "model_definition"
+                "INVALID_SKETCH", "Expected one entity.", "model_definition"
             )
         return entity
 
     def entity_geometries(self) -> tuple[Entity2DIR, ...]:
-        """Calculate the closed entities in their existing owner order."""
+        """Calculate entities in their existing owner order."""
         return tuple(self.entity_geometry(i) for i in range(len(self.entities)))
 
     def operation_source(
@@ -332,8 +343,6 @@ class SketchIR:
             "plane": plane,
             "entities": [entity.to_dict() for entity in self.entities],
         }
-        if self.open_chain is not None:
-            result["open_chain"] = self.open_chain.to_dict()
         if self.offset != 0:
             result["offset"] = dimension_dict(self.offset)
         if self.origin is not None:
