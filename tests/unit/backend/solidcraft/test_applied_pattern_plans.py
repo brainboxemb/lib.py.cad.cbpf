@@ -32,9 +32,9 @@ from cbpf.ir.shape import (
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import (
     Circle2DIR,
+    LineSegmentIR,
     PathIR,
     PathVertexIR,
-    LineSegmentIR,
     Rectangle2DIR,
     SketchIR,
 )

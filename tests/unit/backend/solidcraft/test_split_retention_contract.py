@@ -14,11 +14,11 @@ from cbpf.backend.solidcraft.results import (
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import (
     BoxIR,
-    PathIR,
-    PathVertexIR,
     ExtrudeIR,
     LineSegmentIR,
     ModelIR,
+    PathIR,
+    PathVertexIR,
     Shape3DIR,
     SketchIR,
     SphereIR,

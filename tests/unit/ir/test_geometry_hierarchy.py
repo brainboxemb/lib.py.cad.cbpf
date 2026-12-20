@@ -152,7 +152,7 @@ def test_entity_geometry_evaluates_moves_without_replacing_history():
     assert first.source is original
 
 
-def test_entity_geometry_does_not_infer_unsupported_single_entities():
+def test_entity_geometry_preserves_open_path_without_inventing_positions():
     """Given: A planar Boolean result and an open path.
     When: Ask for a single entity and then move each expression.
     Then: Expose the original open path but do not infer unsupported positions.
