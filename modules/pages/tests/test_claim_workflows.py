@@ -363,9 +363,7 @@ def test_history_is_independently_dispatched_from_new_acceptance():
         "cancel-in-progress": "false",
     }
     history_request = next(
-        step
-        for step in receiver["steps"]
-        if "history append" in step.get("name", "")
+        step for step in receiver["steps"] if "history append" in step.get("name", "")
     )
     assert history_request["if"] == "steps.archive.outputs.new_step != ''"
     assert history_request["env"]["STEP"] == "${{ steps.archive.outputs.new_step }}"

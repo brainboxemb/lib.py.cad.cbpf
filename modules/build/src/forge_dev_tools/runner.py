@@ -56,6 +56,7 @@ from forge_dev_tools.selection import (
     select,
 )
 from forge_dev_tools.specifications import load_specifications
+from forge_dev_tools.test_plan import write_plan
 from forge_dev_tools.verification_links import collect_results, declarations
 
 
@@ -137,52 +138,21 @@ def write_test_plan(
     root: Path, selection: RunSelection, source: str, branch: str
 ) -> None:
     """Retain the resolved request before any selected checks execute."""
-    event_name = os.environ.get("GITHUB_EVENT_NAME", "local")
-    event = {}
-    if event_name == "pull_request":
-        event = json.loads(
-            Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")
-        )
-    pr = event.get("pull_request")
-    tree = subprocess.check_output(
-        ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
-    ).strip()
-    if pr is not None:
-        head = pr["head"]["sha"]
-        base = pr["base"]["sha"]
-    else:
-        head = source
-        parents = subprocess.check_output(
-            ["git", "rev-list", "--parents", "-n1", "HEAD"], cwd=root, text=True
-        ).split()
-        base = parents[1] if len(parents) > 1 else None
-    run_id = os.environ.get("GITHUB_RUN_ID")
-    attempt = os.environ.get("GITHUB_RUN_ATTEMPT")
-    plan = {
-        "schema": 1,
-        "repository": os.environ.get("GITHUB_REPOSITORY"),
-        "run_id": int(run_id) if run_id is not None else None,
-        "run_attempt": int(attempt) if attempt is not None else None,
-        "event": event_name,
-        "source_sha": source,
-        "tree_sha": tree,
-        "head_sha": head,
-        "base_sha": base,
-        "ref": branch,
-        "pr": event.get("number"),
-        "draft": bool(pr and pr.get("draft")),
-        "steps": selection.steps,
-        "library_tests": list(selection.library_tests),
-        "strategy": selection.strategy,
-        "module_names": list(selection.module_names),
-        "module_static_names": list(selection.module_static_names),
-        "module_mode": selection.module_mode,
-        "pages_preview": selection.pages_preview,
-        "request_source": selection.request_source,
-    }
-    output = root / "build"
-    output.mkdir(exist_ok=True)
-    _write_json(output / "test-plan.json", plan)
+    write_plan(
+        root,
+        source,
+        branch,
+        {
+            "steps": selection.steps,
+            "library_tests": list(selection.library_tests),
+            "strategy": selection.strategy,
+            "module_names": list(selection.module_names),
+            "module_static_names": list(selection.module_static_names),
+            "module_mode": selection.module_mode,
+            "pages_preview": selection.pages_preview,
+            "request_source": selection.request_source,
+        },
+    )
 
 
 def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:

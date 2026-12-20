@@ -105,15 +105,23 @@ def dispatch_qualification(
         ["git", "diff", "--no-renames", "--name-only", "-z", "HEAD^1", "HEAD"],
         cwd=source,
     ).split(b"\0")
-    if not any(path and not path.endswith(b".md") for path in paths):
+    ci = source / ".github/workflows/ci.yml"
+    supports_integration = ci.is_file() and bool(
+        re.search(rb"(?m)^      integration_source:", ci.read_bytes())
+    )
+    software = any(path and not path.endswith(b".md") for path in paths)
+    if not software and not supports_integration:
         print("Markdown-only or empty merge; no software qualification.")
         return
     require_ref(repository, target, expected)
     base_command = ["gh", "workflow", "run", "ci.yml", "--repo", repository]
-    command = [*base_command, "--ref", target, "-f", "mode=qualification"]
-    ci = source / ".github/workflows/ci.yml"
+    options = ["-f", "mode=qualification"]
+    if supports_integration:
+        options.extend(("-f", f"integration_source={expected}"))
+    command = [*base_command, "--ref", target, *options]
     if (
-        target == "dev"
+        software
+        and target == "dev"
         and re.fullmatch(r"[1-9][0-9]*", adoption_id)
         and ci.is_file()
         and re.search(rb"(?m)^      adoption_artifact_id:", ci.read_bytes())
@@ -132,7 +140,7 @@ def dispatch_qualification(
         # does not trigger a push workflow, so request qualification explicitly.
         require_ref(repository, "dev", expected)
         subprocess.run(
-            [*base_command, "--ref", "dev", "-f", "mode=qualification"],
+            [*base_command, "--ref", "dev", *options],
             check=True,
         )
 
