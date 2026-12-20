@@ -100,7 +100,7 @@ def text_entity(text: str, height: Scalar, font: str) -> Text2DIR:
     """Prepare literal text; the public constructor checks sketch ownership."""
     return Text2DIR(text, dimension_value(height), font)
 
+
 def _point(point: tuple[Scalar, Scalar]) -> tuple[ScalarValue, ScalarValue]:
     """Convert both coordinates without evaluating parameter expressions."""
     return dimension_value(point[0]), dimension_value(point[1])
-

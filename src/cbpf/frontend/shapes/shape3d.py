@@ -438,8 +438,7 @@ class Shape3D(Shape):
             intent = Shape3DIR(
                 FeatureMirrorIR(self._intent, support, refs), name=self.name
             )
-        prepared = intent
-        return _commit_application((prepared,), self)
+        return _commit_application((intent,), self)
 
     @property
     def name(self) -> str | None:
@@ -581,9 +580,7 @@ class Shape3D(Shape):
         if isinstance(target, Reference):
             require_owned(target.owner)
         prepared = Shape3DIR(
-            AttachmentIR(
-                target, self.bottom, (dimension_value(x), dimension_value(y))
-            ),
+            AttachmentIR(target, self.bottom, (dimension_value(x), dimension_value(y))),
             name=self.name,
         )
         return _commit_application((prepared,), self)
