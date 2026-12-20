@@ -8,7 +8,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forge_dev_ci.classify import changed_paths, main, needs_build
+from forge_dev_ci.classify import main, needs_build
+from forge_dev_tools.change_paths import changed_paths
 
 
 class ChangeGuardTests(unittest.TestCase):
@@ -51,6 +52,21 @@ class ChangeGuardTests(unittest.TestCase):
         self.assertFalse(needs_build("push", {"before": self.base, "after": doc}))
         contract = self.commit("step0082/api/contract.yml", "schema: 1")
         self.assertTrue(needs_build("push", {"before": doc, "after": contract}))
+
+    def test_integration_dispatch_compares_exact_first_parent_only(self):
+        doc = self.commit("README.md", "documentation")
+        with patch.dict(os.environ, {"GITHUB_REF_NAME": "dev"}):
+            self.assertFalse(needs_build("workflow_dispatch", {}, integration_source=doc))
+            self.assertTrue(needs_build("workflow_dispatch", {}))
+            with self.assertRaisesRegex(ValueError, "checkout differs"):
+                needs_build("workflow_dispatch", {}, integration_source=self.base)
+            code = self.commit("main.py", "x = 2")
+            self.assertTrue(needs_build("workflow_dispatch", {}, integration_source=code))
+            with self.assertRaisesRegex(ValueError, "permanent source"):
+                needs_build("pull_request", {}, integration_source=code)
+        with patch.dict(os.environ, {"GITHUB_REF_NAME": "issue/7"}):
+            with self.assertRaisesRegex(ValueError, "permanent source"):
+                needs_build("workflow_dispatch", {}, integration_source=code)
 
     def test_docs_only_pr_excludes_unrelated_base_changes(self):
         self.git("checkout", "-qb", "docs")
@@ -107,7 +123,7 @@ class ChangeGuardTests(unittest.TestCase):
         head = self.commit("docs/plan.md", "report")
         self.git("checkout", "-q", self.branch)
         self.git("merge", "--no-ff", "-qm", "merge docs", "docs")
-        with patch("forge_dev_ci.classify._diff_paths", side_effect=OSError):
+        with patch("forge_dev_tools.change_paths._diff_paths", side_effect=OSError):
             with self.assertRaisesRegex(
                 ValueError, "Cannot compare verified PR revisions"
             ):

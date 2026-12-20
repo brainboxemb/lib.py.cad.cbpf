@@ -2,16 +2,19 @@ name: PR follow-up trigger
 
 on:
   workflow_run:
-    workflows: ["Step qualification"]
+    workflows: ["Step qualification", "Package tests"]
     types: [completed]
 
 permissions:
   contents: read
 
+concurrency:
+  group: completion-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+  cancel-in-progress: false
+
 jobs:
   dispatch:
     if: >-
-      github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
@@ -25,10 +28,12 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: modules/ci/src/forge_dev_ci/pr_followup.py
-          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            modules/common
+            modules/ci
       - name: Trigger independent runs
         env:
           GH_TOKEN: ${{ github.token }}
           PARENT_RUN: ${{ format('{0}:{1}', github.event.workflow_run.id, github.event.workflow_run.run_attempt) }}
-        run: python3 modules/ci/src/forge_dev_ci/pr_followup.py dispatch
+          PYTHONPATH: modules/common/src:modules/ci/src
+        run: python3 -m forge_dev_ci.pr_followup complete

@@ -330,7 +330,19 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert validation["steps"][0]["with"]["persist-credentials"] == "false"
     assert "needs" not in validation
     assert not (WORKFLOWS / "history-validation.yml").exists()
-    assert not (WORKFLOWS / "archive.yml").exists()
+    # The independent receiver is staged before the old accepted route is removed.
+    receiver = _workflow("archive.yml")["jobs"]["archive-accepted"]
+    assert receiver["concurrency"] == {
+        "group": "archive-steps",
+        "cancel-in-progress": "false",
+    }
+    history_request = next(
+        step for step in receiver["steps"] if "history append" in step.get("name", "")
+    )
+    assert history_request["if"] == "steps.archive.outputs.new_step != ''"
+    assert history_request["env"]["STEP"] == "${{ steps.archive.outputs.new_step }}"
+    assert history_request["run"].endswith("workflow.py history dev")
+    assert receiver["steps"][-1]["if"] == "inputs.mode == 'automatic'"
     workflow = _workflow("ci.yml")
     ci = workflow["jobs"]
     archive = ci["archive-accepted"]

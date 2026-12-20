@@ -5,11 +5,14 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlencode
 
 CI_PATH = ".github/workflows/ci.yml"
 SIGNAL = "Follow-up enabled"
+RESOLVED_SIGNAL = "Resolved follow-up enabled"
+MODULE_PATH = ".github/workflows/module-tests.yml"
 PAGE_PATHS = (
     "site/", "modules/pages/", "modules/common/", "modules/verification/",
     "modules/documentation/", "modules/archive/", ".github/actions/render-pages/",
@@ -34,6 +37,37 @@ def exact_sha(value):
     return value
 
 
+def software_route(repo, run):
+    """Read the exact attempt and distinguish the legacy and new contracts."""
+    pages = api(
+        repo, f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100",
+        paginate=True,
+    )
+    jobs = [job for page in pages for job in page["jobs"]]
+    primary = [job for job in jobs if job.get("name") == "qualify-read-only"]
+    if len(primary) != 1 or primary[0].get("conclusion") != "success":
+        return None
+    signals = {
+        step.get("name") for step in primary[0].get("steps", [])
+        if step.get("conclusion") == "success"
+    }
+    if RESOLVED_SIGNAL in signals:
+        if SIGNAL in signals or len(jobs) != 1:
+            raise NotEligible("Mixed software workflow contracts")
+        return "resolved"
+    if SIGNAL in signals:
+        return "legacy"
+    return None
+
+
+def successful_software_job(repo, run):
+    """Require the exact successful software job and an explicit route."""
+    route = software_route(repo, run)
+    if route is None:
+        raise NotEligible("No follow-up signal: old route or no software changes")
+    return route
+
+
 def resolve(repo, parent):
     """Resolve current source from server metadata, never a candidate artifact."""
     if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", parent):
@@ -49,23 +83,23 @@ def resolve(repo, parent):
         raise NotEligible("Parent is not a successful same-repository software run")
     matches = [
         item for item in run.get("pull_requests", [])
-        if item.get("base", {}).get("ref") == "dev"
+        if item.get("base", {}).get("ref") in {"main", "dev"}
         and item.get("head", {}).get("sha") == run.get("head_sha")
     ]
     if len(matches) != 1:
-        raise NotEligible("No unique DEV PR at the parent source")
+        raise NotEligible("No unique supported PR at the parent source")
     record = matches[0]
     number = int(record["number"])
     pr = api(repo, f"pulls/{number}")
     if (
-        pr.get("state") != "open" or pr["base"]["ref"] != "dev"
+        pr.get("state") != "open" or pr["base"]["ref"] not in {"main", "dev"}
         or (pr["head"].get("repo") or {}).get("full_name") != repo
         or (pr["base"].get("repo") or {}).get("full_name") != repo
-        or not re.fullmatch(r"issue/[A-Za-z0-9._/-]+", pr["head"]["ref"])
+        or not re.fullmatch(r"[A-Za-z0-9._/-]+", pr["head"]["ref"])
         or any(pr[side][key] != record[side][key]
                for side in ("base", "head") for key in ("sha", "ref"))
     ):
-        raise NotEligible("PR moved, closed or is outside the approved DEV scope")
+        raise NotEligible("PR moved, closed or is outside the approved repository scope")
     query = urlencode({
         "event": "pull_request", "head_sha": run["head_sha"], "per_page": 100,
     })
@@ -77,21 +111,11 @@ def resolve(repo, parent):
     ]
     if not runs or max(runs, key=lambda item: item["run_number"])["id"] != run_id:
         raise NotEligible("A newer software run exists")
-    job_pages = api(
-        repo, f"actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100",
-        paginate=True,
-    )
-    jobs = [
-        job for page in job_pages for job in page["jobs"]
-        if job.get("name") == "qualify-read-only"
-    ]
-    if len(jobs) != 1 or jobs[0].get("conclusion") != "success":
-        raise NotEligible("Primary software job did not pass")
-    if not any(
-        step.get("name") == SIGNAL and step.get("conclusion") == "success"
-        for step in jobs[0].get("steps", [])
+    route = successful_software_job(repo, run)
+    if route == "legacy" and (
+        pr["base"]["ref"] != "dev" or not pr["head"]["ref"].startswith("issue/")
     ):
-        raise NotEligible("No follow-up signal: old route or no software changes")
+        raise NotEligible("Legacy follow-up is restricted to internal DEV issue PRs")
     source = exact_sha(pr.get("merge_commit_sha"))
     base, head = (exact_sha(pr[side]["sha"]) for side in ("base", "head"))
     commit = api(repo, f"git/commits/{source}")
@@ -99,8 +123,8 @@ def resolve(repo, parent):
         raise NotEligible("Test merge parents differ")
     return {
         "source": source, "base_sha": base, "head_sha": head,
-        "head_ref": pr["head"]["ref"], "pr": str(number),
-        "draft": str(bool(pr["draft"])).lower(), "parent": parent,
+        "head_ref": pr["head"]["ref"], "pr": str(number), "base_ref": pr["base"]["ref"],
+        "draft": str(bool(pr["draft"])).lower(), "parent": parent, "route": route,
     }
 
 
@@ -141,10 +165,435 @@ def dispatch(repo, context):
         print(f"Requested {workflow} for parent {inputs}", flush=True)
 
 
+def plan_digest(plan):
+    """Return a stable digest of the resolved plan, not a workflow result."""
+    from forge_dev_tools.evidence_archive import plan_digest as digest
+
+    return digest(plan)
+
+
+def parent_context(repo, parent):
+    """Resolve the successful product run against current service identities."""
+    if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", parent):
+        raise NotEligible("Invalid parent run ID and attempt")
+    run_id, attempt = map(int, parent.split(":"))
+    run = api(repo, f"actions/runs/{run_id}")
+    if (
+        run.get("id") != run_id or run.get("run_attempt") != attempt
+        or run.get("path") != CI_PATH or run.get("status") != "completed"
+        or run.get("conclusion") != "success"
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+    ):
+        raise NotEligible("Parent is not a successful repository software run")
+    if run["event"] == "pull_request":
+        pr = resolve(repo, parent)
+        if pr["route"] != "resolved":
+            raise NotEligible("Parent does not use the resolved workflow contract")
+        source = pr["source"]
+        context = {
+            "repository": repo, "run_id": run_id, "run_attempt": attempt,
+            "event": "pull_request", "source_sha": source,
+            "head_sha": pr["head_sha"], "base_sha": pr["base_sha"],
+            "ref": pr["head_ref"], "pr": int(pr["pr"]),
+            "draft": pr["draft"] == "true",
+        }
+    elif run["event"] in {"push", "workflow_dispatch"}:
+        ref = run.get("head_branch")
+        source = exact_sha(run.get("head_sha"))
+        if not isinstance(ref, str) or not re.fullmatch(r"[A-Za-z0-9._/-]+", ref):
+            raise NotEligible("Invalid software source ref")
+        if run["event"] == "push" and ref not in {"main", "dev"}:
+            raise NotEligible("Parent is not a permanent lane")
+        current = api(repo, f"git/ref/heads/{ref}")
+        if current.get("object", {}).get("sha") != source:
+            raise NotEligible("Permanent source moved")
+        if successful_software_job(repo, run) != "resolved":
+            raise NotEligible("Parent does not use the resolved workflow contract")
+        commit = api(repo, f"git/commits/{source}")
+        parents = commit.get("parents", [])
+        if not parents:
+            raise NotEligible("Missing permanent source parent")
+        context = {
+            "repository": repo, "run_id": run_id, "run_attempt": attempt,
+            "event": run["event"], "source_sha": source, "head_sha": source,
+            "base_sha": exact_sha(parents[0].get("sha")), "ref": ref,
+            "pr": None, "draft": False,
+        }
+    else:
+        raise NotEligible("Unsupported parent event")
+    commit = api(repo, f"git/commits/{source}")
+    context["tree_sha"] = exact_sha(commit.get("tree", {}).get("sha"))
+    return run, context
+
+
+def validate_parent_plan(plan, context):
+    """Validate the request shape and bind it to independently obtained identity."""
+    selection = {
+        "schema", "steps", "library_tests", "strategy", "module_names", "module_static_names",
+        "module_mode", "pages_preview", "request_source",
+    }
+    if set(plan) != set(context) | selection or plan["schema"] != 1:
+        raise NotEligible("Unexpected test-plan schema")
+    if any(plan[key] != value for key, value in context.items()):
+        raise NotEligible("Test-plan source or run identity differs")
+    for key in ("module_names", "module_static_names"):
+        owners = plan[key]
+        if (
+            not isinstance(owners, list)
+            or any(not isinstance(name, str) or not re.fullmatch(
+                r"[a-z][a-z0-9-]*", name
+            ) for name in owners)
+            or owners != sorted(set(owners))
+        ):
+            raise NotEligible("Invalid resolved module owners")
+    if (
+        (context["draft"] and not set(plan["module_static_names"]) <= set(plan["module_names"]))
+        or plan["module_mode"] not in {"source", "installed"}
+        or (
+            not context["draft"]
+            and (context["event"] == "pull_request" or context["ref"] in {"main", "dev"})
+            and plan["module_mode"] != "installed"
+        )
+        or type(plan["pages_preview"]) is not bool
+        or plan["request_source"] not in {"build.yml", "ci.yml"}
+        or plan["strategy"] not in {"fail-fast", "continue-on-error"}
+    ):
+        raise NotEligible("Invalid resolved module selection")
+    steps = plan["steps"]
+    if not isinstance(steps, dict) or any(
+        not re.fullmatch(r"step[0-9]{4}", name)
+        or not isinstance(layers, list) or not layers
+        or any(layer not in {"static", "unit", "docs", "integration", "backend"}
+               for layer in layers)
+        or len(layers) != len(set(layers))
+        for name, layers in steps.items()
+    ):
+        raise NotEligible("Invalid resolved product selection")
+    if not isinstance(plan["library_tests"], list) or any(
+        not isinstance(path, str) for path in plan["library_tests"]
+    ):
+        raise NotEligible("Invalid selected test paths")
+    return plan
+
+
+def load_parent_plan(repo, parent):
+    """Download only the exact attempt's bounded, service-bound plan."""
+    # The old standalone listener stays dependency-free until activation.
+    from forge_dev_tools.evidence_archive import read_json_artifact, run_artifact
+
+    run, context = parent_context(repo, parent)
+    name = f"test-plan-a{context['run_attempt']}"
+    pages = api(
+        repo, f"actions/runs/{run['id']}/artifacts?per_page=100", paginate=True
+    )
+    artifacts = [artifact for page in pages for artifact in page["artifacts"]]
+    artifact = run_artifact(artifacts, run, name, max_bytes=64 * 1024)
+    archive = subprocess.check_output([
+        "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
+    ])
+    plan = read_json_artifact(
+        artifact, archive, "test-plan.json", max_bytes=64 * 1024
+    )
+    return validate_parent_plan(plan, context)
+
+
+def download_report(repo, artifacts, run, name, allowed, limit):
+    """Fetch one authenticated artifact and return its bounded report bytes."""
+    from forge_dev_tools.evidence_archive import read_artifact_files, run_artifact
+
+    artifact = run_artifact(artifacts, run, name, max_bytes=limit)
+    archive = subprocess.check_output([
+        "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
+    ])
+    files = read_artifact_files(artifact, archive, allowed, max_bytes=limit)
+    return artifact, files
+
+
+def verify_owner_report(name, data):
+    """Require a nonempty successful test report in addition to the job result."""
+    if name == "static.log":
+        log = data.decode("utf-8")
+        if not log.endswith("Static checks passed\n") or any(
+            label not in log.splitlines() for label in ("ruff check", "ruff format", "mypy")
+        ):
+            raise NotEligible("Incomplete package static report")
+    elif name.endswith(".xml"):
+        cases = list(ET.fromstring(data).iter("testcase"))
+        if not cases or any(
+            case.find("failure") is not None or case.find("error") is not None
+            for case in cases
+        ):
+            raise NotEligible("Incomplete or failed package JUnit report")
+    elif name.endswith(".log"):
+        log = data.decode("utf-8")
+        if not re.search(r"^Ran [1-9][0-9]* tests? in ", log, re.MULTILINE) or not re.search(
+            r"^OK(?: \([^\n]*\))?\s*$", log, re.MULTILINE
+        ):
+            raise NotEligible("Incomplete or failed package unittest report")
+    else:
+        raise NotEligible("Unknown package report type")
+
+
+def verify_module_results(repo, parent_plan, module_run):
+    """Bind all selected owner results to the successful exact parent attempt."""
+    if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", module_run):
+        raise NotEligible("Invalid package run ID and attempt")
+    run_id, attempt = map(int, module_run.split(":"))
+    run = api(repo, f"actions/runs/{run_id}")
+    if (
+        run.get("id") != run_id or run.get("run_attempt") != attempt
+        or run.get("path") != MODULE_PATH
+        or run.get("event") != "workflow_dispatch"
+        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or run.get("head_branch") != parent_plan["ref"]
+        or run.get("head_sha") != parent_plan["head_sha"]
+    ):
+        raise NotEligible("Package workflow result does not match the parent")
+    suites = parent_plan["module_names"]
+    static = parent_plan["module_static_names"]
+    owners = sorted(set(suites) | set(static))
+    if not owners:
+        raise NotEligible("No package work was selected")
+    pages = api(
+        repo, f"actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100",
+        paginate=True,
+    )
+    jobs = [job for page in pages for job in page["jobs"]]
+    if (
+        len(jobs) != len(owners) + 1
+        or {job.get("name") for job in jobs} != {"Select affected modules", *owners}
+        or any(
+            job.get("run_id") != run_id or job.get("run_attempt") != attempt
+            or job.get("status") != "completed" or job.get("conclusion") != "success"
+            for job in jobs
+        )
+    ):
+        raise NotEligible("Expected exact successful package job set")
+    pages = api(repo, f"actions/runs/{run_id}/artifacts?per_page=100", paginate=True)
+    artifacts = [artifact for page in pages for artifact in page["artifacts"]]
+    digest = plan_digest(parent_plan)
+    expected = {
+        "schema": 1,
+        "parent_run": f"{parent_plan['run_id']}:{parent_plan['run_attempt']}",
+        "plan_digest": digest, "source_sha": parent_plan["source_sha"],
+        "tree_sha": parent_plan["tree_sha"], "module_run_id": run_id,
+        "module_run_attempt": attempt, "module_names": suites,
+        "module_static_names": static, "module_mode": parent_plan["module_mode"],
+    }
+    artifact, files = download_report(
+        repo, artifacts, run, f"module-plan-a{attempt}",
+        {"module-plan.json"}, 64 * 1024,
+    )
+    if json.loads(files["module-plan.json"]) != expected:
+        raise NotEligible("Package matrix plan differs from its parent")
+    results = {}
+    for owner in owners:
+        artifact, files = download_report(
+            repo, artifacts, run, f"module-{owner}-a{attempt}",
+            {"result.json", "static.log", f"{owner}.xml", f"{owner}.log"}, 32 * 1024 * 1024,
+        )
+        receipt = {
+            "schema": 1, "parent_run": expected["parent_run"],
+            "plan_digest": digest, "source_sha": expected["source_sha"],
+            "module_run_id": run_id, "module_run_attempt": attempt,
+            "owner": owner, "mode": expected["module_mode"], "result": "passed",
+            "checks": (["static"] if owner in static else []) + (["tests"] if owner in suites else []),
+        }
+        reports = set(files) - {"result.json"}
+        suite_reports = reports - {"static.log"}
+        if (
+            len(suite_reports) != int(owner in suites)
+            or ("static.log" in reports) != (owner in static)
+            or "result.json" not in files
+            or json.loads(files["result.json"]) != receipt
+        ):
+            raise NotEligible("Package owner receipt differs from the plan")
+        for name in sorted(reports):
+            verify_owner_report(name, files[name])
+        results[owner] = {
+            "receipt": receipt, "artifact_id": artifact["id"],
+            "digest": artifact["digest"],
+            "reports": {name: files[name] for name in sorted(reports)},
+        }
+    return {"plan": expected, "results": results}
+
+
+def has_packages(plan):
+    """The matrix includes both suite and static-only owners."""
+    return bool(plan["module_names"] or plan["module_static_names"])
+
+
+def parent_identity(plan):
+    """The producer attempt, not the listener's own run."""
+    return f"{plan['run_id']}:{plan['run_attempt']}"
+
+
+def request_once(repo, plan, workflow, ref, title, **inputs):
+    """Do not automatically repeat an already requested exact parent attempt."""
+    from forge_dev_ci.workflow import request_workflow
+
+    query = {"event": "workflow_dispatch", "branch": ref, "per_page": 100}
+    if ref == plan["ref"]:
+        query["head_sha"] = plan["head_sha"]
+    pages = api(repo, f"actions/workflows/{workflow}/runs?{urlencode(query)}", paginate=True)
+    for page in pages:
+        for run in page["workflow_runs"]:
+            if (
+                run.get("display_title") == title
+                and run.get("head_branch") == ref
+                and run.get("event") == "workflow_dispatch"
+                and (run.get("repository") or {}).get("full_name") == repo
+                and (run.get("head_repository") or {}).get("full_name") == repo
+                and (ref != plan["ref"] or run.get("head_sha") == plan["head_sha"])
+            ):
+                print(f"{workflow} already requested: {run['id']}", flush=True)
+                return
+    if load_parent_plan(repo, parent_identity(plan)) != plan:
+        raise NotEligible("Software parent changed before dispatch")
+    request_workflow(workflow, ref, repository=repo, strict=True, **inputs)
+
+
+def deliver(repo, plan, module_run=""):
+    """Request only the applicable next work after all selected checks pass."""
+    parent = parent_identity(plan)
+    if plan["event"] == "pull_request":
+        if plan["pages_preview"]:
+            request_once(
+                repo, plan, "pages.yml", plan["ref"],
+                f"Pages preview after {parent}", lane="preview", parent_run=parent,
+            )
+        return
+    if plan["ref"] not in {"main", "dev"}:
+        # Manual focused software feedback has no permanent delivery.
+        return
+    if plan["steps"]:
+        request_once(
+            repo, plan, "publish-results.yml", "main",
+            f"Publish results after {parent}", parent_run=parent, module_run=module_run,
+        )
+    elif has_packages(plan):
+        raise NotEligible("Permanent publication requires product evidence")
+    elif plan["ref"] == "dev":
+        request_once(
+            repo, plan, "publish-agent.yml", "main",
+            f"Publish agent after {parent}", parent_run=parent,
+            source_sha=plan["source_sha"], evidence_sha="", software="false",
+        )
+    else:
+        # No product evidence was produced; only the existing stable Pages lane.
+        from forge_dev_ci.workflow import request_workflow
+
+        if load_parent_plan(repo, parent) != plan:
+            raise NotEligible("Documentation source changed before dispatch")
+        request_workflow("pages.yml", "main", repository=repo, strict=True, lane="main")
+
+
+def dispatch_resolved(repo, plan):
+    """Finish the software run before starting the selected package matrix."""
+    if has_packages(plan):
+        parent = parent_identity(plan)
+        request_once(
+            repo, plan, "module-tests.yml", plan["ref"],
+            f"Packages after {parent}", parent_run=parent,
+        )
+    else:
+        deliver(repo, plan)
+
+
+def complete_modules(repo, module_run):
+    """Recover the verified parent from the completed independent matrix."""
+    if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", module_run):
+        raise NotEligible("Invalid package run ID and attempt")
+    run_id, attempt = map(int, module_run.split(":"))
+    run = api(repo, f"actions/runs/{run_id}")
+    if (
+        run.get("id") != run_id or run.get("run_attempt") != attempt
+        or run.get("path") != MODULE_PATH or run.get("event") != "workflow_dispatch"
+        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+    ):
+        raise NotEligible("Not a successful repository package run")
+    pages = api(repo, f"actions/runs/{run_id}/artifacts?per_page=100", paginate=True)
+    artifacts = [artifact for page in pages for artifact in page["artifacts"]]
+    _, files = download_report(
+        repo, artifacts, run, f"module-plan-a{attempt}",
+        {"module-plan.json"}, 64 * 1024,
+    )
+    module_plan = json.loads(files["module-plan.json"])
+    parent = module_plan["parent_run"]
+    if parent == "":
+        print("Manual package result has no dependent delivery", flush=True)
+        return
+    plan = load_parent_plan(repo, parent)
+    verify_module_results(repo, plan, module_run)
+    deliver(repo, plan, module_run)
+
+
+def complete(repo, parent):
+    """Handle a completed event using trusted service metadata, not candidate code."""
+    if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", parent):
+        raise NotEligible("Invalid completion run ID and attempt")
+    run_id, attempt = map(int, parent.split(":"))
+    run = api(repo, f"actions/runs/{run_id}")
+    if (
+        run.get("id") != run_id or run.get("run_attempt") != attempt
+        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or (run.get("repository") or {}).get("full_name") != repo
+    ):
+        raise NotEligible("Not a successful current repository run")
+    if run.get("path") == MODULE_PATH:
+        complete_modules(repo, parent)
+    elif run.get("path") == CI_PATH:
+        route = software_route(repo, run)
+        if route is None:
+            # Historical combined publication, manual package runs and
+            # Markdown-only legacy PRs have no work for this listener.
+            print("No independent follow-up signal", flush=True)
+            return
+        if route == "legacy":
+            if run["event"] != "pull_request":
+                return
+            try:
+                context = resolve(repo, parent)
+                dispatch(repo, context)
+            except NotEligible as error:
+                print(f"No legacy follow-up: {error}", flush=True)
+            return
+        dispatch_resolved(repo, load_parent_plan(repo, parent))
+    else:
+        raise NotEligible("Unsupported completion workflow")
+
+
+def write_plan_context(repo, parent):
+    """Retain verified plan data before checking out the exact tested source."""
+    plan = load_parent_plan(repo, parent)
+    expected = plan["head_sha"]
+    if os.environ.get("GITHUB_REF_NAME") != plan["ref"]:
+        raise NotEligible("Package workflow dispatched on the wrong branch")
+    if os.environ.get("GITHUB_SHA") != expected:
+        raise NotEligible("Package workflow source branch moved")
+    output = Path(os.environ["RUNNER_TEMP"]) / "parent-test-plan.json"
+    output.write_text(json.dumps(plan), encoding="utf-8")
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+        stream.write(f"source={plan['source_sha']}\n")
+        stream.write(f"plan_digest={plan_digest(plan)}\n")
+
+
 def main():
     repo = os.environ["GITHUB_REPOSITORY"]
     parent = os.environ["PARENT_RUN"]
     command = sys.argv[1]
+    if command == "complete":
+        complete(repo, parent)
+        return
+    if command == "plan-context":
+        write_plan_context(repo, parent)
+        return
     if command not in {"dispatch", "context"}:
         raise ValueError("Unknown follow-up operation")
     try:

@@ -1,0 +1,101 @@
+name: Archive accepted step
+run-name: Archive ${{ inputs.source_sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Automatic accepted step or explicit recovery
+        type: choice
+        options: [automatic, archive]
+        required: true
+      source_sha:
+        description: Exact accepted DEV source
+        type: string
+        required: true
+      evidence_sha:
+        description: Exact published evidence
+        type: string
+        required: true
+      parent_run:
+        description: Completed permanent software run and attempt (automatic)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  archive-accepted:
+    if: github.ref_name == 'main' && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+      pull-requests: read
+    concurrency:
+      group: archive-steps
+      cancel-in-progress: false
+    env:
+      MODE: ${{ inputs.mode }}
+      PARENT_RUN: ${{ inputs.parent_run }}
+      SOURCE: ${{ inputs.source_sha }}
+      EVIDENCE: ${{ inputs.evidence_sha }}
+    steps:
+      - name: Checkout trusted archive entry point
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: workflow-source
+          persist-credentials: false
+          sparse-checkout: |
+            modules/common
+            modules/archive
+            modules/ci/src
+      - name: Validate immutable inputs
+        id: identity
+        env:
+          MANUAL_SOURCE: ${{ inputs.source_sha }}
+          MANUAL_EVIDENCE: ${{ inputs.evidence_sha }}
+          AUTO_SOURCE: ${{ inputs.source_sha }}
+          AUTO_EVIDENCE: ${{ inputs.evidence_sha }}
+        run: python3 workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py identity
+      - name: Verify automatic archive origin
+        if: inputs.mode == 'automatic'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python3 -m forge_dev_ci.delivery archive
+      - name: Verify explicit recovery ancestry
+        if: inputs.mode == 'archive'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python3 -m forge_dev_ci.delivery recovery
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.identity.outputs.source }}
+          path: accepted-source
+          fetch-depth: 1
+          fetch-tags: false
+          filter: blob:none
+      - name: Fetch required archive ancestry only
+        run: python3 workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py fetch accepted-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Append verified snapshot and tags
+        id: archive
+        run: python workflow-source/modules/archive/src/forge_dev_tools/archive_workflow.py archive accepted-source
+      - name: Request independent history append for new acceptance
+        if: steps.archive.outputs.new_step != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ steps.archive.outputs.new_step }}
+        run: python workflow-source/modules/ci/src/forge_dev_ci/workflow.py history dev
+      - name: Request agent delivery after verified archive
+        if: inputs.mode == 'automatic'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python -m forge_dev_ci.delivery after-archive
