@@ -21,18 +21,18 @@ flowchart TD
         direction TB
         P["Prepare and build as needed"] --> T["Run selected software checks<br/>static / unit / docs / integration"]
         T --> V["Run selected CAD model tests<br/>backend, only when requested"]
-        V --> R["Record product result and finish run"]
+        V --> R["Upload product result and finish test job"]
     end
 
     Q -->|Yes| P
     R -->|Failed| F["Stop — failed result"]
-    R -. Successful completion .-> M
+    R -. Successful test job .-> M
     Q -->|No| M{"Python package tests selected?"}
 
     subgraph PACKAGES["2. Python package tests — module-tests.yml"]
         direction TB
         X["Use selected owners from the same plan"] --> Y["Prepare / install and test each owner in parallel"]
-        Y --> Z["Record package results and finish run"]
+        Y --> Z["Upload package results and finish test jobs"]
     end
 
     M -->|Yes| X
@@ -48,7 +48,7 @@ flowchart TD
 
 The two outlined software execution blocks are independent Actions runs, not jobs within one run. Within the first block, only the selected layers run, in their configured order; environment preparation and report collection are performed as required. Selecting the backend layer alone does not silently select the other layers. An ordinary automatic Draft without an explicit request uses the defaults in ci.yml.
 
-The package block is also software testing, not a publication activity. For a combined request, it starts after the product run succeeds and ends. For a package-only request, skip product execution; a normal PR still records the plan in its required check, whereas a direct package dispatch needs no product run. A failed product run starts no package or delivery work. A failed package result prevents complete acceptance.
+The package block is also software testing, not a publication activity. For a combined request, it starts after the product test job succeeds and its evidence is uploaded. An ordinary PR also finishes its software workflow before dispatch. A dispatched software run may still be closing its short dispatch job; all test work is already finished. For a package-only request, skip product execution; a normal PR still records the plan in its required check, whereas a direct package dispatch needs no product run. A failed product run starts no package or delivery work. A failed package result prevents complete acceptance.
 
 "All requested software checks passed" is a condition evaluated from exact results, not an additional runner or a waiting job. Draft success is feedback, not permission to merge. Ready success requires all mandatory checks. Permanent success starts the separate publication work. The product and package runs never wait for publication. The last delivery box is expanded in §7; an archive-required DEV agent publication waits for the archive outcome, not the software runner.
 
@@ -86,7 +86,7 @@ The four aggregate paths are returned by source_setup.qualification_packages(), 
 1. Explicit build.yml requests control all developer software test work. A request for only a SolidCraft adapter test must not start unrelated package tests.
 2. The root ci.yml supplies automatic Draft defaults and mandatory Ready/permanent scope. A temporary request cannot waive acceptance.
 3. Product and package tests use one resolved request. Package test execution remains independent and parallel; package dependencies are installed as dependencies, not automatically tested for an explicit owner request.
-4. Product feedback ends before independent package work. All required software results must pass before permanent evidence publication or merge. No software run waits for publication, archive, agent or Pages delivery.
+4. Product tests and evidence upload finish before independent package work. All required software results must pass before permanent evidence publication or merge. A final dispatch job may submit the next run but never waits for it. No software runner waits for publication, archive, agent or Pages delivery.
 5. Keep existing product and API checks, package isolation, runtime pins, exact source checks and frozen archives. Do not remove assertions to meet the elapsed-time objective.
 6. GitHub YAML only wires existing Python commands, permissions, inputs, outputs and jobs. No new service, scheduler, branch family, separate request file or second test selector.
 
@@ -239,9 +239,9 @@ Installed package tests must pass the same test inventory as the replaced source
 
 ### 5.1 Software workflow — .github/workflows/ci.yml
 
-Keep workflow name **Step qualification** and required job ID/name **qualify-read-only**. Use that single software job for PR, manual software requests and MAIN/DEV integration. Remove qualify-and-publish, archive-accepted, publish-agent, request-dev-pages, module-select and module-tests from this workflow. The former permanent job becomes read-only software steps in the same job. No job in this workflow writes a Git branch or dispatches delivery.
+Keep workflow name **Step qualification** and required job ID/name **qualify-read-only**. Use that single software test job for PR, manual software requests and MAIN/DEV integration. Add only the short dispatch job specified in §5.3 for non-PR runs with follow-up work. Remove qualify-and-publish, archive-accepted, publish-agent, request-dev-pages, module-select and module-tests from this workflow. The former permanent job becomes read-only software steps in the same job. No job in this workflow writes a Git branch. Only the separate dispatch job has actions:write; the test job stays read-only.
 
-Retain pull_request opened/synchronize/reopened/ready_for_review/converted_to_draft, push main/dev and workflow_dispatch. Keep mode (focused/qualification), step, layer, run_strategy and adoption_artifact_id inputs. Add optional integration_source (exact accepted permanent SHA), passed only by the automatic merge-policy qualification request. With this input compare the checked-out revision with its first parent; reject a moved source. A documentation-only integration records an empty test plan without running product or package checks. A manual qualification request omits this input and still runs the requested checks, even at a documentation-only revision. A focused manual request cannot supply integration_source, and its source-mode result never triggers permanent publication, even on MAIN or DEV. Remove module, parent_run, archive mode, source_sha and evidence_sha inputs. The job has contents: read, actions: read, pull-requests: read; no contents/actions write. Checkout exact tested revision with persist-credentials:false. Preserve existing required branch and software-change checks, Draft auto-focus, Ready active-step and permanent adoption paths. Conditional work is within the one software job, not unrelated graph jobs.
+Retain pull_request opened/synchronize/reopened/ready_for_review/converted_to_draft, push main/dev and workflow_dispatch. Keep mode (focused/qualification), step, layer, run_strategy and adoption_artifact_id inputs. Add optional integration_source (exact accepted permanent SHA), passed only by the automatic merge-policy qualification request. With this input compare the checked-out revision with its first parent; reject a moved source. A documentation-only integration records an empty test plan without running product or package checks. A manual qualification request omits this input and still runs the requested checks, even at a documentation-only revision. A focused manual request cannot supply integration_source, and its source-mode result never triggers permanent publication, even on MAIN or DEV. Remove module, parent_run, archive mode, source_sha and evidence_sha inputs. The job has contents: read, actions: read, pull-requests: read; no contents/actions write. Checkout exact tested revision with persist-credentials:false. Preserve existing required branch and software-change checks, Draft auto-focus, Ready active-step and permanent adoption paths. Conditional test work is within the one software job. The dispatch job is skipped for PRs and for requests with no follow-up work.
 
 ~~~mermaid
 flowchart TD
@@ -249,15 +249,18 @@ flowchart TD
     subgraph SW["ci.yml — Step qualification"]
         C["qualify-read-only: validate request and source"] --> S["Resolve request and retain test plan"]
         S --> P["Execute selected product checks, if any"]
-        P --> R["Retain existing step-evidence and finish"]
+        P --> R["Upload evidence; test job succeeds"]
+        R -->|"Non-PR, follow-up required"| N["dispatch-next"]
     end
-    R -. "Completed successfully" .-> L["Trusted follow-up listener"]
+    R -. "PR: workflow_run after completion" .-> L["Trusted MAIN dispatcher"]
+    N -. "Explicit workflow_dispatch" .-> L
     L -. "Selected package owners" .-> M
     subgraph MOD["module-tests.yml — Module Tests"]
         M["module-select: validate parent plan"] --> T["module-tests: parallel owner matrix"]
+        T -->|"All selected jobs passed; follow-up required"| H["dispatch-next"]
     end
-    T -. "Completed successfully" .-> L
-    L -. "All required permanent results available" .-> D["publish-results.yml"]
+    H -. "Explicit workflow_dispatch" .-> L
+    L -. "Verified permanent results" .-> D["publish-results.yml"]
     L -. "Applicable PR preview" .-> W["pages.yml"]
 ~~~
 
@@ -267,7 +270,7 @@ For an automatic PR with only a module request, the required PR job validates an
 
 Workflow name **Module Tests**. Trigger workflow_dispatch only, optional parent_run string in id:attempt format. Without parent_run read the branch-owned module-only build.yml from the exact dispatch SHA (manual module tests); reject a mixed/product request and use ci.yml instead. No independent module/all input; the developer changes build.yml. Automatic dispatch passes only parent_run.
 
-Move existing module-select and module-tests jobs from ci.yml into this file. Keep names Select affected modules and matrix.module, separate runners, fail-fast:false, existing packages/runner/mode matrix and artifact uploads. The selector checks the branch and exact source; for parent requests downloads and validates the parent plan and checks out its exact tested merge or permanent source SHA. The matrix consumes that source and emits per-owner reports. Both jobs have read-only permissions. There are exactly two job definitions, no software, archive or publication job.
+Move existing module-select and module-tests jobs from ci.yml into this file. Keep names Select affected modules and matrix.module, separate runners, fail-fast:false, existing packages/runner/mode matrix and artifact uploads. The selector checks the branch and exact source; for parent requests downloads and validates the parent plan and checks out its exact tested merge or permanent source SHA. The matrix consumes that source and emits per-owner reports. Both test jobs have read-only permissions. Add the short dispatch-next job in §5.3, which runs only for a successful parent-backed matrix with applicable follow-up. No product, archive or publication job is added.
 
 Manual example:
 
@@ -277,25 +280,56 @@ gh workflow run module-tests.yml --ref issue/1140-ci-workflow-separation
 
 A combined or product-only request uses the normal PR event or the existing focused ci.yml dispatch. A manual module-only result does not satisfy Ready/permanent acceptance.
 
-### 5.3 Trusted completion — .github/workflows/pr-follow-up.yml
+### 5.3 Trusted completion and explicit dispatch — .github/workflows/pr-follow-up.yml
 
-Retain filename and trusted MAIN completion listener; extend workflows from ["Step qualification"] to ["Step qualification", "Module Tests"]. Trigger completed only. One dispatch job using trusted workflow source, contents/actions read as necessary plus actions:write. Do not execute candidate files on this runner. Keep existing pr_followup.resolve() same-repository, open PR, exact head/base, latest run, successful job and merge-parent checks; factor service run/job/artifact validation into shared functions. Keep explicit legacy opt-in marker and current compatibility paths until activation.
+**Problem to solve:** a successful dispatched Module Tests run does not reliably start the next completion listener. The missing listener run is observed; its cause has not been established. GitHub documents that workflow_dispatch and repository_dispatch are exceptions to GITHUB_TOKEN event suppression, and that workflow_run chains have a depth limit. Neither fact proves why this particular completion is missing. Do not make the implementation depend on an assumed root cause.
 
-| Completed event | Dispatch decision |
+References: [Triggering a workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) and [workflow_run](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run).
+
+**Required change:** retain the existing trusted MAIN dispatcher and make handoff explicit after the software or package test jobs. The dispatcher has two entry points:
+
+| Entry point | Source and behavior |
 | --- | --- |
-| Failed/cancelled software | None. |
-| Successful current PR software, selected modules | Dispatch module-tests.yml on exact current head ref with parent_run. |
-| Successful current PR, no modules | Dispatch applicable preview if requested/automatic; otherwise none. |
-| Successful current PR module run | Validate parent identity; dispatch applicable preview only after the selected software tests pass. No permanent publication. |
-| Successful permanent software with selected modules | Dispatch module-tests.yml on the same exact permanent ref and bind parent_run. |
-| Successful permanent software with no selected modules | Dispatch publish-results.yml with exact software parent. |
-| Successful permanent module run | Validate all expected owner outcomes; dispatch publish-results.yml with software parent and module run. |
-| Markdown-only PR | No automatic module or preview work; explicit valid build request changes are software-relevant. |
-| Markdown-only permanent integration | No product/package suite; retain existing MAIN Pages or DEV agent/Pages documentation delivery route without publishing fresh test evidence. |
+| workflow_run, completed, Step qualification | First hop for a successful PR. No actions:write in the PR software job. Preserve the existing legacy PR route until promotion. Do not rely on this event for permanent integration or Module Tests. |
+| workflow_dispatch | Explicit notification with required string inputs producer_run (run ID:attempt) and source_sha (exact tested commit). Run the dispatcher on MAIN; independently resolve producer type, verify identity and choose the next allowed operation. No caller-supplied workflow name, branch, command or publication authority. |
 
-The completion listener exits after dispatch. It does not poll a downstream run. module-tests.yml completion carries its parent identity through its retained module-plan artifact. Keep dispatch idempotent for a parent attempt: use a stable run name "Packages after <id:attempt>", concurrency group per parent and an authenticated lookup of previous matching completed/running requests. A stale parent/source or duplicate already-successful request does not start a second matrix. A failed or expired run is retried using a fresh explicit request bound to the exact original parent; no stale results accepted.
+Add dispatch-next to the following workflows. These jobs submit a request, not execute tests, publish files or wait for another runner.
 
-Same-repository PRs targeting MAIN or DEV use the same resolved plan and independent preview dispatch regardless of temporary branch name. The new Pages workflow must not also render a direct preview for these PRs. During migration, the old MAIN Pages workflow retains its existing direct route until the new product contract is promoted there. The external-fork direct Pages checks remain read-only during migration; external-fork package dispatch and merge evidence must be resolved before DEV adoption.
+| File / job | Condition and needs | Permissions and operation |
+| --- | --- | --- |
+| ci.yml / dispatch-next | needs: qualify-read-only; successful non-PR test job with applicable follow-up. A PR never uses this job. | actions:write only; no checkout, no candidate scripts, no secrets. Pass the successful test job's exact source_sha and this run ID:attempt. |
+| module-tests.yml / dispatch-next | needs: [module-select, module-tests]; parent-backed run, all selected matrix jobs and uploads successful, applicable follow-up. No always() or continue-on-error. Manual module-only tests and PRs without preview need no notification. | actions:write only; no checkout, no candidate scripts, no secrets. Pass module-select's verified source output and this run ID:attempt. |
+
+Both jobs use a fixed destination:
+
+~~~sh
+gh workflow run pr-follow-up.yml --ref main \
+  -f producer_run="$PRODUCER_RUN" -f source_sha="$SOURCE_SHA"
+~~~
+
+Set GH_TOKEN and GH_REPO using the GitHub job context. PRODUCER_RUN comes from github.run_id and github.run_attempt. SOURCE_SHA comes from the successful test job or module-select output, not the current tip of the dispatch target. The test job exposes the exact plan source and whether follow-up is needed; module-select derives these outputs from the verified parent plan. Keep workflow registration/input names identical on MAIN and DEV.
+
+A dispatch job without checkout does not make an unreviewed workflow definition trusted. The PR first hop runs exclusively on MAIN. For PRs requiring a package handoff, the dispatch-capable package workflow definition must come from the reviewed receiver ref (accepted DEV after activation; the exact owner-reviewed implementation ref during C05). If a PR changes its own workflow definition, do not give that definition dispatch authority; execute the PR's test source in read-only jobs from the reviewed receiver. The owner-reviewed activation ref is a bounded migration exception, not a new permanent branch. Direct manual non-PR requests with dispatch authority must likewise be owner-controlled; external fork code never runs in such a job.
+
+| Verified source | Next operation |
+| --- | --- |
+| Failed or cancelled required test job, incomplete or stale evidence | None. |
+| Successful current PR software, selected modules | Dispatch module-tests.yml with parent_run and exact source validation. |
+| Successful current PR, no modules | Dispatch preview if requested; otherwise none. |
+| Successful current PR module tests | Preview if requested; no permanent publication. |
+| Successful permanent software with selected modules | Dispatch module-tests.yml on the accepted producer ref with parent_run. |
+| Successful permanent software with no selected modules | Dispatch publish-results.yml with exact software parent, if product evidence exists. |
+| Successful permanent module tests | Dispatch publish-results.yml with exact software parent and module run. |
+| Markdown-only PR | No automatic module or preview work. |
+| Markdown-only permanent integration | Existing MAIN Pages or DEV agent/Pages documentation delivery route; no fake test evidence. |
+
+**Verification at the handoff:** the explicit notification can arrive before dispatch-next finishes. Do not require the producer's entire workflow to be completed at this point. Require the exact service run ID, attempt, workflow path, repository, tested source/tree and expected successful test jobs, including evidence uploads. The only permitted unfinished job is the identified dispatch-next job. Reject failed/cancelled tests, unknown jobs, stale or mismatched identities and missing artifacts. For PR workflow_run, require the completed successful software run. For merge and reuse, keep the full existing completed-run acceptance rules.
+
+In pr_followup.py, separate handoff verification from completed-run acceptance while reusing the existing service and artifact validation. Update software_route(), parent_context(), load_parent_plan(), verify_module_results() and complete_modules() so the expected graph includes the one conditional dispatch-next job. The publication and preview receivers use the same validated handoff contract when a dispatch job is still finishing; they do not wait or accept a notification as proof of tests. Merge policy continues to require exact completed mandatory test evidence. In delivery.py, retain all existing accepted-source and immutable evidence checks; do not infer the product source from the receiver's github.sha.
+
+The dispatcher uses the existing allowlist, exact source/ref validation and duplicate guard for a producer ID:attempt. Use the same concurrency key for an explicit notification and a legacy event referring to the same producer. A request to a stub or moved source is rejected. Subsequent publication, archive and agent steps already explicitly dispatch their successors as specified in §7. A failed downstream run does not change the earlier test result; a failed submission is visible in the dispatch job and can be retried with the same exact identities. No polling, additional credential, service or scheduler.
+
+Same-repository PRs targeting MAIN or DEV use the same resolved plan. The new Pages workflow must not also render a direct preview for these PRs. During migration, the old MAIN Pages workflow retains its existing direct route until the new product contract is promoted there. The external-fork direct Pages checks remain read-only during migration; external-fork package dispatch and merge evidence must be resolved before DEV adoption.
 
 ### 5.4 External fork PR compatibility
 
@@ -362,7 +396,7 @@ Selector uploads module-plan-a<attempt>: parent_run, parent plan digest, exact s
 }
 ~~~
 
-The result field reflects actual command exit status; upload failure fails the job. The trusted verifier checks service path .github/workflows/module-tests.yml, run/attempt, successful selection and every exact expected owner job and report. It checks matching parent and plan, not just a green overall conclusion. Require nonempty JUnit inventories with unique case identities and declared totals matching observed cases; reject failed or entirely skipped suites. Unittest summaries must contain at least one passing case. A static-only owner retains only its static report. Unknown extra owner, missing owner, stale/failed parent, wrong mode, report mismatch or inconsistent source means incomplete acceptance. Existing installed setup checks remain in the job log. Use a single shared read-only verify_module_results(repo, parent_plan, module_run) function in CI trusted helper code, called by both merge policy and publication listener.
+The result field reflects actual command exit status; upload failure fails the job. The trusted verifier checks service path .github/workflows/module-tests.yml, run/attempt, successful selection and every exact expected owner job and report. For explicit handoff, apply §5.3 to the additional dispatch-next job; for merge acceptance require the completed run. It checks matching parent and plan, not just a green overall conclusion. Require nonempty JUnit inventories with unique case identities and declared totals matching observed cases; reject failed or entirely skipped suites. Unittest summaries must contain at least one passing case. A static-only owner retains only its static report. Unknown extra owner, missing owner, stale/failed parent, wrong mode, report mismatch or inconsistent source means incomplete acceptance. Existing installed setup checks remain in the job log. Use a single shared read-only verify_module_results(repo, parent_plan, module_run) function in CI trusted helper code, called by both merge policy and publication listener.
 
 ### 6.3 Merge and product reuse
 
@@ -406,7 +440,7 @@ flowchart TD
 | --- | --- |
 | .github/workflows/publish-results.yml / publish-results | workflow_dispatch on the accepted producer ref (MAIN or DEV); parent_run (required), module_run (empty only when no modules). One job validates current successful permanent ci.yml run, plan and installed module results; checks out exact reviewed MAIN/DEV source, downloads product evidence by artifact ID/digest, runs existing publisher, requests downstream workflows without waiting. contents:write, actions:write, read inputs only from authenticated service. |
 | .github/workflows/archive.yml / archive-accepted | workflow_dispatch on accepted DEV; source_sha, evidence_sha, mode (automatic/archive), parent_run for automatic. Move the current archive-accepted steps, retain concurrency group archive-steps with cancel-in-progress:false, exact archive checks, fetch ancestry and history request. Automatic successful archive requests agent delivery. Explicit recovery retains existing history-only behavior. |
-| .github/workflows/publish-agent.yml / publish-agent | workflow_dispatch on trusted MAIN; source_sha, evidence_sha (empty for documented no-new-evidence route), parent_run, software (boolean from verified plan). Validate current DEV and evidence/required archive; check out exact accepted source and call existing publish_agent(). After the agent attempt, request DEV Pages if software=true or agent passed; retain existing rule that an agent failure does not block software-triggered Pages delivery. No agent or Pages work on MAIN. |
+| .github/workflows/publish-agent.yml / publish-agent | workflow_dispatch on accepted DEV; source_sha, evidence_sha (empty for documented no-new-evidence route), parent_run, software (boolean from verified plan). Validate current DEV and evidence/required archive; check out exact accepted source and call existing publish_agent(). After the agent attempt, request DEV Pages if software=true or agent passed; retain existing rule that an agent failure does not block software-triggered Pages delivery. No agent or Pages work on MAIN. |
 
 The trusted completion listener handles the permanent Markdown-only route without creating a fake successful product receipt. All write-authorized jobs independently validate the originating permanent service identity and source. Reviewed accepted permanent code may be executed only after that validation; candidate PR checkout is never executed in a write-authorized publication job.
 
@@ -419,7 +453,7 @@ The trusted completion listener handles the permanent Markdown-only route withou
 - modules/archive/src/forge_dev_tools/archive_workflow.py: keep resolve_identity(), fetch_ancestry(), archive_checkout(); map explicit workflow inputs to its existing source/evidence/mode contract. Validate automatic archive origin before using it. Recovery continues to use trusted current archive code for historical source.
 - modules/verification/src/forge_dev_tools/publish_agent.py: keep publish_agent(repo, source); CLI accepts explicit validated source for delivery instead of inferring it from a MAIN workflow checkout. Preserve current DEV ref and clean checkout guards.
 - modules/ci/src/forge_dev_ci/workflow.py: retain request_workflow() and existing Pages/history/Extended dispatch; supply the validated source/lane/evidence instead of the delivery workflow's own ref/SHA when requesting Extended. Add archive and agent dispatch calls to the existing helper, no second dispatch implementation. Preserve exact request logging and retry inputs.
-- modules/merge-policy/src/forge_dev_merge_policy/workflow.py: qualification dispatch remains ci.yml --ref target -f mode=qualification with existing optional adoption binding; for an accepted workflow supporting integration_source, also pass -f integration_source=<exact accepted SHA>. This includes documentation-only integration; the old receiver continues to skip these requests until migration. Change parse-dispatch for /build dev archive <source> <evidence> to archive.yml --ref main -f mode=archive with the same exact SHAs. Retain owner authorization. During migration select old/new route based on trusted accepted source support.
+- modules/merge-policy/src/forge_dev_merge_policy/workflow.py: qualification dispatch remains ci.yml --ref target -f mode=qualification with existing optional adoption binding; for an accepted workflow supporting integration_source, also pass -f integration_source=<exact accepted SHA>. This includes documentation-only integration; the old receiver continues to skip these requests until migration. Change parse-dispatch for /build dev archive <source> <evidence> to archive.yml --ref dev -f mode=archive with the same exact SHAs. Retain owner authorization. During migration select old/new route based on trusted accepted source support.
 
 ## 8. Implementation changes, in order
 
@@ -429,7 +463,7 @@ These are implementation packages, not investigation tasks. The design above def
 | --- | --- | --- |
 | C01 — Shared request | Extract existing request/owner/diff functions to the three Common paths in §4.1; update imports, dependency metadata, selectors, configuration and module watch files. Extend RunSelection and add plan output; do not activate the new root policy yet. | Existing selection behavior retained for legacy inputs; new focused examples and mandatory policy resolve exact plans. No duplicate parser. |
 | C02 — Package execution | Add module-tests.yml with existing matrix; change ci.module_selection.main and workflow.run_module_tests to consume the plan; add exact receipt fields. Add trusted result validation and merge gate; move aggregate and governance suite into selected package owners when new root policy is enabled. Update product report/reuse validators and static-check ownership. | Same-source node-ID comparison of old and new suite paths; no loss of test assertions, installed isolation or mandatory gate. Product-only/module-only/mixed requests pass. |
-| C03 — Software workflow | Replace seven-job ci.yml graph with single read-only software job, retain required name; remove old module inputs and legacy combined publication steps on activated revisions. Extend pr-follow-up listener to dispatch exact module/preview requests and validate their completion. | Actual software and package runs show only relevant jobs; failed/stale parent produces no follow-up. No product job for direct manual module-only execution. |
+| C03 — Software workflow | Replace seven-job ci.yml graph with one read-only test job and conditional dispatch-next, retain required name; remove old module inputs and legacy combined publication steps on activated revisions. Implement §5.3: PR first hop via trusted MAIN workflow_run, explicit dispatcher notifications for non-PR and package handoff, exact test job and source validation before downstream work. | Actual software and package runs show only relevant jobs; failed/stale parent produces no follow-up. No product job for direct manual module-only execution. |
 | C04 — Permanent delivery | Add publish-results.yml, archive.yml, publish-agent.yml with the exact contracts in §7. Update publisher origin and module evidence tree, archive/agent CLI and merge-policy archive request. Migrate Pages artifact attempt lookup. | Real-Git publisher/lease, exact origin/adoption, frozen/archive, agent failure/Pages and manual recovery tests pass. No publication from PR/partial result. |
 | C05 — Activate and integrate | Register only the four workflow stubs under a separate MAIN-only PR; adapt and verify the existing trusted dispatcher and merge gate before enabling the new route. Retain the old event route for old accepted sources. Enable new DEV config/workflow together in CR 0457 once receivers and trusted merge gate exist; remove obsolete DEV routes. Coordinate #1133 and archive barrier. | Live Draft/Ready/manual/permanent run cases below, exact DEV evidence, unchanged historical tags. Remove transitional fallback once accepted bases use new contract. MAIN product promotion remains separate. |
 
@@ -437,7 +471,7 @@ Bootstrap the four new filenames on MAIN with temporary dispatch-only stub files
 
 Use kebab-case workflow filenames and job ids, Title Case workflow names matching the filename, snake_case dispatch inputs and UPPER_SNAKE_CASE environment variables. New dispatchers use `dispatch-`, reusable workflows use `reusable-` and only workflow_call. Maintain one explicit allowlist of dispatchable filenames in the trusted dispatcher; never derive an unrestricted filename or command from a candidate plan. Locate remaining bootstrap files with `grep -l '^# STUB' .github/workflows/*`. Keep existing protected workflow/check identities and exact parent-attempt run names and artifact names during this migration; changing these interfaces requires coordinated consumer changes. For ordinary display names use `<Name> · <ref> · <sha7>` when the short SHA is available. The stub run name is `<Name> (stub) · ${{ github.ref_name }}`. Use function-based environments and preserve separate preview and production publishing authority. Do not change Pages environment settings for a registration PR.
 
-Registration does not activate the new dispatcher or merge gate. Before DEV integration, adapt the trusted routing to select an implementation ref for each operation and independently verify permissions and exact source identity. Never dispatch a write-authorized candidate workflow from an unreviewed PR. Dispatch permanent results on the exact accepted producer ref, and archive and agent on accepted DEV. A fork package receiver uses accepted DEV, read-only. Check the target workflow is implemented and the source is current before dispatch. The existing stable Pages publisher stays on MAIN. Preserve old accepted routing until the new route is proven, and keep MAIN product/runtime config and S186 unchanged.
+Registration does not activate the new dispatcher or merge gate. Before DEV integration, adapt the trusted routing to select an implementation ref for each operation and independently verify permissions and exact source identity. Never dispatch a write-authorized candidate workflow from an unreviewed PR. Dispatch permanent results on the exact accepted producer ref, and archive and agent on accepted DEV. The reviewed package receiver uses accepted DEV for a fork, with read-only test jobs. For internal PR handoffs apply the same reviewed-workflow requirement in §5.3. Check the target workflow is implemented and the source is current before dispatch. The existing stable Pages publisher stays on MAIN. Preserve old accepted routing until the new route is proven, and keep MAIN product/runtime config and S186 unchanged.
 
 ## 9. Required tests and evidence
 
@@ -447,8 +481,8 @@ Extend existing tests rather than introducing a second framework.
 | --- | --- |
 | modules/build/tests/test_selection.py | Product-only, module-only and mixed YAML; omitted/empty/all/auto modules; unknown and duplicate owners; invalid product pair; inherited request; Ready/permanent ignore build.yml; full backend path selection unchanged. |
 | modules/ci/tests/test_module_selection.py (pure selection tests move to Common) | Exact list does not test dependencies, auto reverse closure, build.yml alone does not select Build, mandatory union, deterministic matrix, source/installed policy, reject stale source and parent plan mismatch. |
-| modules/ci/tests/test_pr_followup.py | Software failure, no work, empty module set, mixed selected set, module completion, old/new route, missing/duplicate/stale plan, parent attempt/digest mismatch, duplicate dispatch, invalid permanent/PR origin. |
-| modules/ci/tests/test_workflow.py | Assert ci.yml job set equals {qualify-read-only}; module-tests.yml job set equals {module-select,module-tests}; delivery jobs not in software YAML; permissions and exact dispatch targets; independent matrix and source/installed test commands, package isolation and failure propagation. |
+| modules/ci/tests/test_pr_followup.py | Software failure, no work, empty module set, mixed selected set, module completion, old/new route, missing/duplicate/stale plan, parent attempt/digest mismatch, duplicate dispatch, invalid permanent/PR origin. Test explicit handoff before producer workflow completion with all required test jobs successful; reject unfinished tests, extra jobs, failed uploads, mismatched source, unreviewed receiver and notifications from a stub. Completed-run merge rules unchanged. |
+| modules/ci/tests/test_workflow.py | Assert ci.yml job set equals {qualify-read-only,dispatch-next}; module-tests.yml job set equals {module-select,module-tests,dispatch-next}; no delivery jobs in test YAML. Check needs, successful-only guards, no checkout in dispatch jobs, actions:write only there, fixed MAIN receiver and exact inputs. Check independent matrix and source/installed test commands, package isolation and failure propagation. |
 | modules/build/tests/test_checks.py, test_test_layout.py, test_workflow.py | Modern product static omits general tooling_tests, legacy retains; active product API check retained; product static/type and CAD prerequisites; exact plan emitted and module-only avoids run(); unchanged required check name. |
 | modules/build/tests/test_migration_audit.py, test_publish_evidence.py | Legacy/new report contracts; exact product plan and reuse; validated separate package receipt; adoption origin differs from delivery workflow; reject wrong source/run/attempt/tree/artifact, missing module result and stale refs; no rewrite of frozen evidence; new module evidence subtree atomic with product evidence. |
 | modules/merge-policy/tests/test_merge.py and existing workflow tests | Ready success only when required installed owner results match exact parent; missing, failed, stale, source-mode and mismatched module result reject; legacy merge route; explicit archive dispatch; preserve adoption and merge authorization. |
@@ -463,10 +497,11 @@ Live acceptance cases:
 | Draft module-only build.yml | Required PR plan validation only, then selected package matrix; direct manual workflow shows only selection and matrix; no CBPF or CAD. |
 | Draft mixed explicit request | Product result first; exact requested owners, no independent expansion; optional preview as requested. |
 | Automatic Draft / Markdown-only update | Existing cheap product default and affected package policy once; Markdown-only starts no supplementary tests. |
-| Failed product / failed package | No dependent delivery; failed required package prevents Ready merge/permanent publication. |
+| Failed product / failed package | No dispatch-next request and no dependent delivery; failed required package prevents Ready merge/permanent publication. |
+| Explicit handoff | Test jobs finish, dispatch-next submits the exact producer run/attempt and tested SHA to MAIN, downstream work starts without relying on another workflow_run event. Verify actual event, exact job/receipt identities, one request per parent, and no wait. |
 | Ready PR | Full product checks or valid product reuse; exact installed mandatory/affected package union; protected check identity unchanged. |
 | External fork Ready PR | Exact fork software plan; trusted read-only package receiver on DEV; required package result bound to the tested PR merge; no fork publication. |
-| Ordinary permanent DEV | Product run ends; required package matrix completes; separate publish-results publishes current evidence; agent/Pages independent. |
+| Ordinary permanent DEV | Product test job succeeds; explicit handoff starts package matrix; explicit handoff starts separate publish-results with current evidence; agent/Pages independent. |
 | New accepted DEV step | Same exact source/tree/archive/tag and frozen evidence requirements; archive finishes before dependent agent delivery; no duplicate archive. |
 | MAIN integration and docs-only permanent | Correct existing stable Pages/history/Extended routes; no DEV agent; docs-only delivery creates no fake test result. |
 | Manual archive and invalid origin | Exact source/evidence recovery works; stale or forged publication request rejected. |
