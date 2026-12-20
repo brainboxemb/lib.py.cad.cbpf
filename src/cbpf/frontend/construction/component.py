@@ -26,12 +26,12 @@ if TYPE_CHECKING:
 @contextmanager
 def component_scope(owner: Component) -> Iterator[dict[int, object]]:
     """Collect temporary roots and register only a successful completed owner."""
+    with collect_component() as roots:
+        try:
+            yield roots
+        finally:
+            roots.clear()
     with atomic_registration():
-        with collect_component() as roots:
-            try:
-                yield roots
-            finally:
-                roots.clear()
         register(owner)
 
 

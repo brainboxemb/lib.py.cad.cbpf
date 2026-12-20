@@ -202,7 +202,7 @@ def test_failed_scope_restores_root():
         first = Box(1, 2, 3)
         with pytest.raises(ValueError, match="failed scope"):
             with Component("Failed") as failed:
-                Box(1, 2, 3)
+                escaped = Box(1, 2, 3)
                 temporary_roots = failed._roots
                 raise ValueError("failed scope")
         assert not temporary_roots
@@ -210,6 +210,9 @@ def test_failed_scope_restores_root():
         assert failed._scope is None
         with pytest.raises(ForgeError, match="Complete the Component context"):
             failed.to_ir()
+        with pytest.raises(ForgeError) as caught:
+            escaped.move(x=1)
+        assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
         assert tuple(roots.values()) == (first,)
         second = Box(4, 5, 6)
         assert tuple(roots.values()) == (first, second)
