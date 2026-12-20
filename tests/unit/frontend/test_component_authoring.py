@@ -2,8 +2,9 @@
 
 import pytest
 
+import cbpf.frontend.construction.component as construction
 from cbpf import Box, Component, ForgeError, Rectangle2D, component
-from cbpf.frontend.authoring import collect_roots
+from cbpf.frontend.authoring import collect_roots, register
 from cbpf.ir import ComponentIR
 
 
@@ -13,10 +14,17 @@ def test_component_direct_context():
     Then: The component contains both body definitions.
     """
     with Component("Part") as part:
-        Box(1, 2, 3)
-        Box(2, 3, 4)
-    assert isinstance(part.to_ir(), ComponentIR)
-    assert len(part.to_ir().objects) == 2
+        first = Box(1, 2, 3)
+        second = Box(2, 3, 4)
+        temporary_roots = part._roots
+    intent = part.to_ir()
+    assert isinstance(intent, ComponentIR)
+    assert len(intent.objects) == 2
+    assert intent.objects[0] is first.to_ir()
+    assert intent.objects[1] is second.to_ir()
+    assert not temporary_roots
+    assert not part._roots
+    assert part._scope is None
 
 
 def test_constructor_and_single_shape():
@@ -192,9 +200,61 @@ def test_failed_scope_restores_root():
     with collect_roots() as roots:
         first = Box(1, 2, 3)
         with pytest.raises(ValueError, match="failed scope"):
-            with Component("Failed"):
-                Box(1, 2, 3)
+            with Component("Failed") as failed:
+                escaped = Box(1, 2, 3)
+                temporary_roots = failed._roots
                 raise ValueError("failed scope")
+        assert not temporary_roots
+        assert not failed._roots
+        assert failed._scope is None
+        with pytest.raises(ForgeError, match="Complete the Component context"):
+            failed.to_ir()
+        with pytest.raises(ForgeError) as caught:
+            escaped.move(x=1)
+        assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
         assert tuple(roots.values()) == (first,)
         second = Box(4, 5, 6)
         assert tuple(roots.values()) == (first, second)
+
+
+def test_invalid_component_completion_releases_temporary_roots():
+    """Given: A component containing an unsupported planar root.
+    When: Validate the definition on context exit.
+    Then: Reject publication, release temporary roots and preserve parent roots.
+    """
+    with collect_roots() as roots:
+        witness = Box(1, 2, 3)
+        with pytest.raises(ForgeError, match="Only solid or component roots"):
+            with Component("Invalid") as failed:
+                Rectangle2D(2, 3)
+                temporary_roots = failed._roots
+        assert tuple(roots.values()) == (witness,)
+        assert not temporary_roots
+        assert failed._scope is None
+        assert not failed._roots
+        with pytest.raises(ForgeError, match="Complete the Component context"):
+            failed.to_ir()
+
+
+def test_component_registration_failure_does_not_publish_definition(monkeypatch):
+    """Given: A completed local definition and an unrelated parent root.
+    When: Registration of the definition fails after changing the parent.
+    Then: Restore parent roots and discard the failed completed definition.
+    """
+    with collect_roots() as roots:
+        witness = Box(1, 2, 3)
+
+        def fail(result):
+            register(result)
+            raise RuntimeError("registration failed")
+
+        monkeypatch.setattr(construction, "register", fail)
+        with pytest.raises(RuntimeError, match="registration failed"):
+            with Component("Failed") as failed:
+                Box(2, 3, 4)
+                temporary_roots = failed._roots
+        assert tuple(roots.values()) == (witness,)
+        assert not temporary_roots
+        assert failed._scope is None
+        with pytest.raises(ForgeError, match="Complete the Component context"):
+            failed.to_ir()

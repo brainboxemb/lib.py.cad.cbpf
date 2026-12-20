@@ -3,7 +3,7 @@
 import pytest
 
 from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -14,7 +14,7 @@ def test_grid_binding_uses_observed_positions_not_return_order():
     Then: Resolve the exact original and corner indices and retain omission intent.
     """
     pattern = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         3,
         20,
         3,
@@ -50,7 +50,7 @@ def test_nonuniform_grid_refuses_ambiguous_station_binding(axis):
     """
     gap = 0.0000005
     pattern = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         2 if axis == 0 else 1,
         None if axis == 0 else 10,
         1 if axis == 0 else 2,

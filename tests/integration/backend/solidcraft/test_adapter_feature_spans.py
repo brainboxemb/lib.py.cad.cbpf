@@ -5,20 +5,20 @@ import math
 import pytest
 
 from cbpf.backend.solidcraft.edges import adjacent_faces
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, FeatureMirrorIR
-from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
 from cbpf.shared.geometry import Edges, Plane
 
 
 def _repeat(seed, mode, refs):
     if mode == "mirror":
-        return ShapeIR(FeatureMirrorIR(seed, Plane.YZ, refs))
+        return Shape3DIR(FeatureMirrorIR(seed, Plane.YZ, refs))
     if mode == "rectangular":
-        return ShapeIR(
+        return Shape3DIR(
             BodyPatternIR(
                 seed,
                 mode,
@@ -32,7 +32,7 @@ def _repeat(seed, mode, refs):
             )
         )
     if mode == "circular":
-        return ShapeIR(
+        return Shape3DIR(
             BodyPatternIR(seed, mode, (2,), (), (0, 0, 1), operation_refs=refs)
         )
     guide = None
@@ -44,13 +44,13 @@ def _repeat(seed, mode, refs):
             "Guide",
             Plane.XY,
             (
-                ContourIR(
-                    tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                PathIR(
+                    tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
                     tuple(LineSegmentIR(f"s{i}") for i in range(4)),
                 ),
             ),
         )
-    return ShapeIR(
+    return Shape3DIR(
         BodyPatternIR(
             seed, mode, (2,), (20,), (1, 0, 0), path=guide, operation_refs=refs
         )
@@ -105,12 +105,12 @@ def test_composite_span_geometry(mode, native_case, native_session, native_query
         name: ParameterIR(name, LiteralIR(value), "mm")
         for name, value in values.items()
     }
-    plate = ShapeIR(BoxIR(120, 100, parameters["thickness_mm"]), name="Plate")
-    a = ShapeIR(CylinderIR(parameters["diameter_mm"], 30), position=(15, 15, 0))
-    b = ShapeIR(CylinderIR(4, 30), position=(25, 15, 0))
-    tool = ShapeIR(BooleanIR(a, b, "join"))
-    cut = ShapeIR(BooleanIR(plate, tool, "cut"))
-    bevel = ShapeIR(
+    plate = Shape3DIR(BoxIR(120, 100, parameters["thickness_mm"]), name="Plate")
+    a = Shape3DIR(CylinderIR(parameters["diameter_mm"], 30), position=(15, 15, 0))
+    b = Shape3DIR(CylinderIR(4, 30), position=(25, 15, 0))
+    tool = Shape3DIR(BooleanIR(a, b, "join"))
+    cut = Shape3DIR(BooleanIR(plate, tool, "cut"))
+    bevel = Shape3DIR(
         EdgeModifierIR(
             cut,
             parameters["chamfer_mm"],
@@ -231,12 +231,12 @@ def test_dependent_join_cut_span_geometry(
         name: ParameterIR(name, LiteralIR(value), "mm")
         for name, value in values.items()
     }
-    plate = ShapeIR(BoxIR(120, 100, 10), name="Plate")
-    boss = ShapeIR(CylinderIR(12, 6), position=(20, 15, 7))
-    raised = ShapeIR(BooleanIR(plate, boss, "join"))
-    tool = ShapeIR(CylinderIR(parameters["diameter_mm"], 30), position=(20, 15, 0))
-    cut = ShapeIR(BooleanIR(raised, tool, "cut"))
-    bevel = ShapeIR(
+    plate = Shape3DIR(BoxIR(120, 100, 10), name="Plate")
+    boss = Shape3DIR(CylinderIR(12, 6), position=(20, 15, 7))
+    raised = Shape3DIR(BooleanIR(plate, boss, "join"))
+    tool = Shape3DIR(CylinderIR(parameters["diameter_mm"], 30), position=(20, 15, 0))
+    cut = Shape3DIR(BooleanIR(raised, tool, "cut"))
+    bevel = Shape3DIR(
         EdgeModifierIR(
             cut,
             parameters["chamfer_mm"],
@@ -245,9 +245,9 @@ def test_dependent_join_cut_span_geometry(
         )
     )
     root = (
-        ShapeIR(FeatureMirrorIR(bevel, Plane.YZ, (2, 1, 0)))
+        Shape3DIR(FeatureMirrorIR(bevel, Plane.YZ, (2, 1, 0)))
         if mode == "mirror"
-        else ShapeIR(
+        else Shape3DIR(
             BodyPatternIR(
                 bevel,
                 "rectangular",

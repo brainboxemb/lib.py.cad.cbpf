@@ -7,11 +7,11 @@ import pytest
 from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.faces import select_named_planar_face
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, DraftIR, ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, DraftIR, ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Direction, Faces, Plane
 
@@ -22,11 +22,15 @@ def test_draft_binds_exact_receiver_faces_and_plane():
     When: Translate and bind the actual receiver, face names and plane ID.
     Then: One solid.draft request retains these exact bindings.
     """
-    source = ShapeIR(BoxIR(20, 12, 6), name="Slide")
+    source = Shape3DIR(BoxIR(20, 12, 6), name="Slide")
     angle = ParameterIR("draft_deg", LiteralIR(5), "deg")
-    plane = ConstructionPlaneIR(Plane.YZ, (-10, 0, 0))
+    plane = ConstructionPlaneIR(Plane.YZ, moves=((-10, 0, 0),))
     model = ModelIR(
-        (ShapeIR(DraftIR(source, angle, (Faces.FRONT, Faces.BACK), plane, (1, 0, 0))),)
+        (
+            Shape3DIR(
+                DraftIR(source, angle, (Faces.FRONT, Faces.BACK), plane, (1, 0, 0))
+            ),
+        )
     )
     command = ShapeTranslator().translate(model)[-1].command
     assert isinstance(command, DraftCommand)
@@ -62,17 +66,17 @@ def test_named_draft_plans_exact_cap_observations():
         "Section",
         Plane.YZ,
         (
-            ContourIR(
-                tuple(
-                    ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)
-                ),
+            PathIR(
+                tuple(PathVertexIR(point, f"v{i}") for i, point in enumerate(points)),
                 tuple(LineSegmentIR(f"s{i}") for i in range(4)),
             ),
         ),
         offset=24,
     )
-    source = ShapeIR(ExtrudeIR(sketch, 12, direction=Direction.NEGATIVE))
-    model = ModelIR((ShapeIR(DraftIR(source, -5, ("s1", "s3"), Plane.YZ, (-1, 0, 0))),))
+    source = Shape3DIR(ExtrudeIR(sketch, 12, direction=Direction.NEGATIVE))
+    model = ModelIR(
+        (Shape3DIR(DraftIR(source, -5, ("s1", "s3"), Plane.YZ, (-1, 0, 0))),)
+    )
     plan = ShapeTranslator().translate(model)
     step = plan[-1]
     assert isinstance(step.command, DraftCommand)

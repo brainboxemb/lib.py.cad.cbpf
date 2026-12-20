@@ -14,9 +14,9 @@ from cbpf.ir.shape import (
     BooleanIR,
     EdgeModifierIR,
     FeatureMirrorIR,
-    ShapeIR,
+    Shape3DIR,
 )
-from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
 from cbpf.shared.geometry import Edges, Plane
 
 
@@ -30,12 +30,12 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
     When: Repeat both logical sources in either order.
     Then: Bind the three actual commands in timeline order on one receiver.
     """
-    base = ShapeIR(BoxIR(120, 100, 10))
-    a = ShapeIR(CylinderIR(6, 20), position=(15, 15, 0))
-    b = ShapeIR(CylinderIR(4, 20), position=(25, 15, 0))
-    tool = ShapeIR(BooleanIR(a, b, "join"))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    bevel = ShapeIR(
+    base = Shape3DIR(BoxIR(120, 100, 10))
+    a = Shape3DIR(CylinderIR(6, 20), position=(15, 15, 0))
+    b = Shape3DIR(CylinderIR(4, 20), position=(25, 15, 0))
+    tool = Shape3DIR(BooleanIR(a, b, "join"))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    bevel = Shape3DIR(
         EdgeModifierIR(cut, 0.5, Edges("points", points=((18, 15, 5),)), kind="chamfer")
     )
     refs = (0, 1) if reverse else (1, 0)
@@ -61,10 +61,8 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
                 "Guide",
                 Plane.XY,
                 (
-                    ContourIR(
-                        tuple(
-                            ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)
-                        ),
+                    PathIR(
+                        tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
                         tuple(LineSegmentIR(f"s{i}") for i in range(4)),
                     ),
                 ),
@@ -72,7 +70,7 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
         direction = (0, 0, 1) if kind == "circular" else (1, 0, 0)
         intent = BodyPatternIR(bevel, kind, counts, spacing, direction, **args)
     assert intent.to_dict()["operation_refs"] == [1, 0]
-    plan = ShapeTranslator().translate_shape(ShapeIR(intent))
+    plan = ShapeTranslator().translate_shape(Shape3DIR(intent))
     assert len(plan) == 5
     assert tuple(step.target for step in plan[1:]) == (0, 1, 2, 3)
     assert all(step.tool is None for step in plan)
@@ -90,12 +88,12 @@ def test_dependent_additive_group_preserves_join_cut_modifier(kind):
     When: Repeat the entire dependent group.
     Then: Bind the exact join, cut and modifier, without independent tool bodies.
     """
-    base = ShapeIR(BoxIR(120, 100, 10))
-    boss = ShapeIR(CylinderIR(12, 6), position=(20, 15, 7))
-    raised = ShapeIR(BooleanIR(base, boss, "join"))
-    cutter = ShapeIR(CylinderIR(4, 30), position=(20, 15, 0))
-    drilled = ShapeIR(BooleanIR(raised, cutter, "cut"))
-    bevel = ShapeIR(
+    base = Shape3DIR(BoxIR(120, 100, 10))
+    boss = Shape3DIR(CylinderIR(12, 6), position=(20, 15, 7))
+    raised = Shape3DIR(BooleanIR(base, boss, "join"))
+    cutter = Shape3DIR(CylinderIR(4, 30), position=(20, 15, 0))
+    drilled = Shape3DIR(BooleanIR(raised, cutter, "cut"))
+    bevel = Shape3DIR(
         EdgeModifierIR(
             drilled, 0.5, Edges("points", points=((22, 15, 10),)), kind="chamfer"
         )
@@ -115,7 +113,7 @@ def test_dependent_additive_group_preserves_join_cut_modifier(kind):
             operation_refs=(2, 1, 0),
         )
     )
-    plan = ShapeTranslator().translate_shape(ShapeIR(intent))
+    plan = ShapeTranslator().translate_shape(Shape3DIR(intent))
     assert len(plan) == 5
     assert tuple(step.target for step in plan[1:]) == (0, 1, 2, 3)
     assert all(step.tool is None for step in plan)

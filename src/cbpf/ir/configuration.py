@@ -13,12 +13,12 @@ from cbpf.ir.operations.history import (
 from cbpf.ir.parameter import ParameterIR, parameter_references
 from cbpf.ir.primitives3d.box import BoxIR
 from cbpf.ir.scalar import LiteralIR, ScalarIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sheet_metal import is_optional_sheet_cut, valid_sheet_history
 from cbpf.shared.diagnostics import ForgeError
 
 Cell = int | float | str | bool
-Column = ParameterIR | ShapeIR
+Column = ParameterIR | Shape3DIR
 
 
 @dataclass(frozen=True)
@@ -34,7 +34,7 @@ class DriveIR:
 class SuppressionSwitchIR:
     """An applied cut switches off below a threshold or at logical count zero."""
 
-    feature: ShapeIR
+    feature: Shape3DIR
     parameter: ParameterIR | float
     below: float
     count_expression: ScalarIR | None = None
@@ -143,7 +143,7 @@ class ConfigurationIR:
     ) -> None:
         """Require a final design and exact reachable authored column identities."""
         roots = tuple(obj for obj in objects if not isinstance(obj, PlacementIR))
-        if len(roots) != 1 or not isinstance(roots[0], (ShapeIR, ComponentIR)):
+        if len(roots) != 1 or not isinstance(roots[0], (Shape3DIR, ComponentIR)):
             raise invalid_configuration("Configure one final body or component.")
         for switch in self.switches:
             if (
@@ -211,11 +211,11 @@ class ConfigurationIR:
         )
 
 
-def local_features(objects: tuple[object, ...]) -> tuple[ShapeIR, ...]:
+def local_features(objects: tuple[object, ...]) -> tuple[Shape3DIR, ...]:
     """Collect named material history operations of the current definition."""
     result = []
     for obj in objects:
-        if not isinstance(obj, ShapeIR):
+        if not isinstance(obj, Shape3DIR):
             continue
         current = obj
         while True:
@@ -251,10 +251,10 @@ def column_key(column: Column, *, automatic: bool = False) -> str:
     """Return a stable semantic column key."""
     if isinstance(column, ParameterIR):
         return f"parameter:{column.name}"
-    if automatic and isinstance(column, ShapeIR) and can_suppress(column):
+    if automatic and isinstance(column, Shape3DIR) and can_suppress(column):
         return "feature:@final"
     if (
-        isinstance(column, ShapeIR)
+        isinstance(column, Shape3DIR)
         and column.feature_name is not None
         and not automatic
         and (can_suppress(column) or isinstance(column.geometry, BoxIR))
@@ -295,7 +295,7 @@ def _component_box_targets(objects: tuple[object, ...]) -> set[int]:
         if isinstance(obj, ComponentIR):
             if len(obj.objects) == 1:
                 child = obj.objects[0]
-                if isinstance(child, ShapeIR) and isinstance(child.geometry, BoxIR):
+                if isinstance(child, Shape3DIR) and isinstance(child.geometry, BoxIR):
                     targets.add(id(child))
             targets.update(_component_box_targets(obj.objects))
     return targets
@@ -326,7 +326,7 @@ def _nominal_columns(
     for switch in switches:
         if (
             not isinstance(switch, SuppressionSwitchIR)
-            or not isinstance(switch.feature, ShapeIR)
+            or not isinstance(switch.feature, Shape3DIR)
             or not can_suppress(switch.feature)
             or switch.feature.feature_suppressed
             or type(switch.below) not in (int, float)
@@ -369,7 +369,7 @@ def _nominal_columns(
 
 
 def _sheet_switch_path(
-    objects: tuple[object, ...], target: ShapeIR, owner: tuple[int, ...] = ()
+    objects: tuple[object, ...], target: Shape3DIR, owner: tuple[int, ...] = ()
 ) -> str | None:
     """Find an exact optional flat cut in one authored final sheet history."""
     if not is_optional_sheet_cut(target):
@@ -381,7 +381,7 @@ def _sheet_switch_path(
             nested = _sheet_switch_path(obj.objects, target, path)
             if nested is not None:
                 matches.append(nested)
-        elif isinstance(obj, ShapeIR) and valid_sheet_history(obj):
+        elif isinstance(obj, Shape3DIR) and valid_sheet_history(obj):
             for offset, operation in enumerate(receiver_history(obj)):
                 if operation is target:
                     prefix = "/".join(str(item) for item in path)

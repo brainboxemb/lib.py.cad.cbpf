@@ -95,7 +95,7 @@ def translate_sheet_continuation(
             None,
         )
     if isinstance(intent, SheetPathFlangeIR):
-        chain = intent.path.open_chain
+        chain = intent.path.open_path
         if chain is None or not 1 <= len(chain.segments) <= 64:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",

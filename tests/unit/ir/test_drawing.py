@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, Shape3DIR
 from cbpf.ir.drawing import DrawingDimension, DrawingIR, DrawingNote, DrawingView
 from cbpf.shared.diagnostics import ForgeError
 
@@ -12,8 +12,8 @@ def test_drawing_exact_root_identity():
     When: Attach a drawing to the first, then select the second.
     Then: Reject the different identity, not merely compare geometry.
     """
-    first = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8)),))
-    other = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8)),))
+    first = ComponentIR("Plate", (Shape3DIR(BoxIR(80, 50, 8)),))
+    other = ComponentIR("Plate", (Shape3DIR(BoxIR(80, 50, 8)),))
     drawing = DrawingIR(first, "Plate drawing")
     assert (
         ModelIR((first,), drawings=(drawing,)).to_dict()["drawings"][0]["target"] == 0
@@ -27,7 +27,7 @@ def test_drawing_duplicate_artifact_paths():
     When: Construct the final model.
     Then: Reject the duplicate artifact path.
     """
-    first = ComponentIR("Plate", (ShapeIR(BoxIR(80, 50, 8)),))
+    first = ComponentIR("Plate", (Shape3DIR(BoxIR(80, 50, 8)),))
     with pytest.raises(ForgeError, match="Duplicate drawing"):
         ModelIR((first,), drawings=(DrawingIR(first, "A B"), DrawingIR(first, "A-B")))
 
@@ -57,7 +57,7 @@ def test_drawing_tangent_edge_intent():
     When: Serialize the neutral drawing and its views.
     Then: Preserve booleans and omit only the unset new fields.
     """
-    target = ComponentIR("Plate", (ShapeIR(BoxIR(40, 20, 10)),))
+    target = ComponentIR("Plate", (Shape3DIR(BoxIR(40, 20, 10)),))
     inherited = DrawingIR(target, "Default", views=(("front", DrawingView()),))
     encoded = inherited.to_dict(0)
     assert "tangent_edges" not in encoded

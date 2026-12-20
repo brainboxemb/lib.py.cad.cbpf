@@ -33,7 +33,7 @@ from cbpf.ir.shape import (
     HoleIR,
     HoleThreadIR,
     PlasticIR,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -43,7 +43,7 @@ from cbpf.shared.geometry.rotation import Matrix4
 
 
 def plan_modifier(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: PlasticIR | HoleIR | ShellIR | DraftIR | EdgeModifierIR,
     position: tuple[float, float, float],
     context: PlanContext,
@@ -211,7 +211,7 @@ def plan_modifier(
 
 
 def _join_edge_plan(
-    context: PlanContext, source: int, owner: ShapeIR, selection: Edges
+    context: PlanContext, source: int, owner: Shape3DIR, selection: Edges
 ) -> JoinEdgePlan:
     """Map the authored join ordinal to independently realized native bodies."""
     selected = owner.join_edge_index(selection)
@@ -234,7 +234,7 @@ def _join_edge_plan(
 
 
 def _operation_source(
-    context: PlanContext, source: int, receiver: ShapeIR, name: str
+    context: PlanContext, source: int, receiver: Shape3DIR, name: str
 ) -> int:
     """Bind the exact authored operation, then check its physical lowering."""
     matches = [node for label, node in receiver.named_operations() if label == name]
@@ -277,7 +277,7 @@ def _operation_source(
 def _face_pair(
     context: PlanContext,
     source: int,
-    receiver: ShapeIR,
+    receiver: Shape3DIR,
     names: tuple[object, ...],
     operations: tuple[str, ...],
 ) -> tuple[int | str, int | str]:
@@ -296,7 +296,7 @@ def _face_pair(
 
 
 def _named_origin(
-    context: PlanContext, source: int, receiver: ShapeIR
+    context: PlanContext, source: int, receiver: Shape3DIR
 ) -> tuple[int, tuple[Matrix4, ...]]:
     """Bind the resolved authored origin, collecting only rigid wire transforms."""
     authored = receiver.operations.source_path("profile")

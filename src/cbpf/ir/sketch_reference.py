@@ -6,20 +6,25 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
 from cbpf.ir.operations.history import (
-    AuthoredOperationIR,
     OperandCollection,
     OperandReference,
+    OperationIR,
 )
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import ArcThroughSegmentIR, ContourIR, LineSegmentIR
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.path import (
+    ArcThroughSegmentIR,
+    LineSegmentIR,
+    PathIR,
+    TangentArcSegmentIR,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
-    from cbpf.ir.sketch import SketchEntityIR, SketchIR
+    from cbpf.ir.geometry import Shape2DIR
+    from cbpf.ir.shape import Shape3DIR
+    from cbpf.ir.sketch import Entity2DIR, SketchIR
 
 ReferenceKind = Literal["curve", "vertex", "center", "origin", "axis_x", "axis_y"]
 _DATUMS = ("origin", "axis_x", "axis_y")
@@ -30,7 +35,7 @@ class SketchReferenceIR:
     """Identify authored geometry relative to its containing sketch.
 
     Entity indices refer to original entities, not generated patterns.
-    A geometric reference without an entity refers to the sole open chain.
+    Every geometric reference uses its owner's entity index.
     Datum references have neither an entity nor a member.
     """
 
@@ -61,20 +66,20 @@ class SketchReferenceIR:
 
 
 @dataclass(frozen=True)
-class SketchProjectionIR(AuthoredOperationIR):
+class SketchProjectionIR(OperationIR):
     """One exact original curve of an independently retained source extrusion."""
 
-    source: ShapeIR
+    source: Shape3DIR
     reference: SketchReferenceIR
 
     def __post_init__(self) -> None:
         """Refuse source geometry outside the initial one-curve projection scope."""
         from cbpf.ir.extrude import ExtrudeIR
-        from cbpf.ir.shape import ShapeIR
+        from cbpf.ir.shape import Shape3DIR
         from cbpf.ir.sketch import SketchIR
 
         if (
-            not isinstance(self.source, ShapeIR)
+            not isinstance(self.source, Shape3DIR)
             or not isinstance(self.source.geometry, ExtrudeIR)
             or self.source.position != (0, 0, 0)
             or self.source.geometry.profiles is not None
@@ -91,7 +96,7 @@ class SketchProjectionIR(AuthoredOperationIR):
             or sketch.rotation is not None
             or sketch.patterns
             or sketch.projections
-            or sketch.open_chain is not None
+            or sketch.open_path is not None
             or len(sketch.entities) != 1
             or not isinstance(self.reference, SketchReferenceIR)
             or self.reference.kind != "curve"
@@ -119,8 +124,10 @@ class SketchProjectionIR(AuthoredOperationIR):
             return "circle"
         if isinstance(curve, LineSegmentIR):
             entity = resolve_sketch_reference(sketch, self.reference)
-            if isinstance(entity, ContourIR) and not any(
-                vertex.radius is not None for vertex in entity.vertices
+            if (
+                isinstance(entity, PathIR)
+                and entity.closed
+                and not any(vertex.radius is not None for vertex in entity.vertices)
             ):
                 return "line"
         raise _invalid(
@@ -163,25 +170,24 @@ class ProjectedCurveReferenceIR:
 
 def sketch_reference(
     sketch: SketchIR,
-    source: SketchEntityIR | OpenChainIR | None,
+    source: Shape2DIR | None,
     kind: ReferenceKind,
     member: int | str | None = None,
 ) -> SketchReferenceIR:
     """Bind the exact owned source, optionally by its authored member name."""
     entity = None
-    if source is not None and source is not sketch.open_chain:
+    if source is not None:
         matches = [i for i, item in enumerate(sketch.entities) if item is source]
         if len(matches) != 1:
             raise _invalid("Expected exactly one owned sketch entity.")
         entity = matches[0]
+        source = sketch.entity_geometry(entity)
     if (source is None) != (kind in _DATUMS):
         raise _invalid("Expected a sketch datum or an owned geometric source.")
     if isinstance(member, str):
-        if isinstance(source, ContourIR):
+        if isinstance(source, PathIR) and (source.closed or kind != "vertex"):
             elements = source.vertices if kind == "vertex" else source.segments
             names = tuple(item.name for item in elements)
-        elif isinstance(source, OpenChainIR) and kind in ("curve", "center"):
-            names = tuple(item.name for item in source.segments)
         else:
             raise _invalid("This source has no authored member names.")
         if member not in names:
@@ -194,31 +200,22 @@ def sketch_reference(
 
 def resolve_sketch_reference(
     sketch: SketchIR, reference: SketchReferenceIR
-) -> SketchEntityIR | OpenChainIR | None:
+) -> Entity2DIR | None:
     """Validate a relative address against its owner and return the source."""
     if reference.kind in _DATUMS:
         return None
-    source: SketchEntityIR | OpenChainIR | None
-    if reference.entity is None:
-        source = sketch.open_chain
-    elif reference.entity < len(sketch.entities):
-        source = sketch.entities[reference.entity]
+    source: Entity2DIR | None
+    if reference.entity is not None and reference.entity < len(sketch.entities):
+        source = sketch.entity_geometry(reference.entity)
     else:
         raise _invalid("Unknown sketch entity index.")
     member = reference.member
-    if isinstance(source, (ContourIR, OpenChainIR)):
+    if isinstance(source, PathIR):
         if reference.kind == "vertex":
-            count = (
-                len(source.vertices)
-                if isinstance(source, ContourIR)
-                else len(source.points)
-            )
+            count = len(source.vertices)
             if member is None or member >= count:
                 raise _invalid("Unknown sketch vertex index.")
-            if (
-                isinstance(source, ContourIR)
-                and source.vertices[member].radius is not None
-            ):
+            if source.vertices[member].radius is not None:
                 raise _invalid("A rounded theoretical vertex is not a curve endpoint.")
         else:
             if member is None or member >= len(source.segments):
@@ -239,12 +236,12 @@ def resolve_sketch_reference(
 
 def resolve_sketch_curve(
     sketch: SketchIR, reference: SketchReferenceIR
-) -> SketchEntityIR | LineSegmentIR | ArcThroughSegmentIR | TangentArcSegmentIR:
+) -> Entity2DIR | LineSegmentIR | ArcThroughSegmentIR | TangentArcSegmentIR:
     """Resolve the actual original curve member rather than its containing path."""
     if reference.kind != "curve":
         raise _invalid("Expected an authored curve reference.")
     source = resolve_sketch_reference(sketch, reference)
-    if isinstance(source, (ContourIR, OpenChainIR)):
+    if isinstance(source, PathIR):
         assert reference.member is not None
         return source.segments[reference.member]
     assert source is not None
@@ -258,13 +255,13 @@ def endpoint_reference(
     source = resolve_sketch_reference(sketch, curve)
     if (
         curve.kind != "curve"
-        or not isinstance(source, (ContourIR, OpenChainIR))
+        or not isinstance(source, PathIR)
         or curve.member is None
         or type(end) is not bool
     ):
         raise _invalid("Expected a connected curve and a start or end choice.")
     member = curve.member + int(end)
-    if isinstance(source, ContourIR):
+    if isinstance(source, PathIR) and source.closed:
         member %= len(source.vertices)
     reference = SketchReferenceIR("vertex", curve.entity, member)
     resolve_sketch_reference(sketch, reference)

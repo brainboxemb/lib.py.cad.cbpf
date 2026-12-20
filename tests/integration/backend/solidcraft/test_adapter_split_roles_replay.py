@@ -2,12 +2,12 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, SplitIR, SplitSideIR
+from cbpf.ir.shape import Move3DIR, SplitIR, SplitSideIR
 from cbpf.shared.geometry import Keep, Plane
 
 
@@ -27,14 +27,16 @@ def test_move_independent_roles(
     section = ParameterIR("section_mm", LiteralIR(2), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
     shift = ParameterIR("stock_x_mm", LiteralIR(1), "mm")
-    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
-    stock = ShapeIR(BodyMoveIR(stock, (shift, 0, 0)), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
-    producer = ShapeIR(SplitIR(stock, plane))
+    stock = Shape3DIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    stock = Shape3DIR(Move3DIR(stock, (shift, 0, 0)), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
+    producer = Shape3DIR(SplitIR(stock, plane))
     sides = {
-        1: ShapeIR(SplitSideIR(producer, Keep.POSITIVE)),
-        -1: ShapeIR(SplitSideIR(producer, Keep.NEGATIVE)),
+        1: Shape3DIR(SplitSideIR(producer, Keep.POSITIVE)),
+        -1: Shape3DIR(SplitSideIR(producer, Keep.NEGATIVE)),
     }
     names = {1: "positive_y_mm", -1: "negative_y_mm"}
     values = {"height_mm": 6, "section_mm": 2, "angle_deg": 0, "stock_x_mm": 1}
@@ -198,12 +200,12 @@ def test_independent_equal_partitions(native_case, native_session, native_query)
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     producers = tuple(
-        ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, height), anchor="bottom"), Plane.YZ))
+        Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, height), anchor="bottom"), Plane.YZ))
         for _ in range(2)
     )
     assert producers[0] == producers[1] and producers[0] is not producers[1]
     roots = tuple(
-        ShapeIR(SplitSideIR(producer, role)).translated(dx, dy, 0)
+        Shape3DIR(SplitSideIR(producer, role)).translated(dx, dy, 0)
         for producer, dy in zip(producers, (-20, 20), strict=True)
         for role, dx in ((Keep.NEGATIVE, -15), (Keep.POSITIVE, 15))
     )

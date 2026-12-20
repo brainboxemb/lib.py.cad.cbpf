@@ -20,7 +20,10 @@ def test_symbolic_text_intent():
     result = body + sketch.extrude(1)
     model = ModelIR((result.to_ir(),))
     assert model.parameters[0].name == "height_mm"
-    assert sketch.to_ir().entities[0].to_dict()["type"] == "text2d"
+    source = sketch.to_ir().entity_source(0).to_dict()
+    assert source["type"] == "move2d"
+    assert source["offset"] == [-10, -3]
+    assert sketch.to_ir().entity_geometry(0).to_dict()["type"] == "text2d"
     ShapeTranslator().plan_model(model)
 
 

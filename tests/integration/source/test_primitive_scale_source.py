@@ -4,7 +4,7 @@ import pytest
 
 from cbpf.forge import Forge
 from cbpf.ir import SphereIR
-from cbpf.ir.shape import ScaleIR, ShapeIR
+from cbpf.ir.shape import ScaleIR, Shape3DIR
 
 SOURCE = """\
 from cbpf import Sphere, Parameter
@@ -29,7 +29,7 @@ def test_primitive_scale_file_memory(tmp_path):
     model = forge.load_model(SOURCE)
     assert forge.load_file_model(path).to_dict() == model.to_dict()
     (shape,) = model.objects
-    assert isinstance(shape, ShapeIR)
+    assert isinstance(shape, Shape3DIR)
     assert isinstance(shape.geometry, ScaleIR)
     assert isinstance(shape.geometry.source.geometry, SphereIR)
     assert {p.name: p.unit for p in model.parameters} == {

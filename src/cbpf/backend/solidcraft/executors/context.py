@@ -12,7 +12,7 @@ from cbpf.backend.solidcraft.commands import Command
 from cbpf.backend.solidcraft.embedded_connector import EmbeddedConnector
 from cbpf.backend.solidcraft.session import SolidCraftSession
 from cbpf.backend.solidcraft.translators.construction_plane import plane_commands
-from cbpf.ir.construction_plane import ConstructionPlaneIR
+from cbpf.ir.construction_plane import ConstructionPlaneIR, PlaneFrameKey
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.logging import Logger
 
@@ -32,7 +32,7 @@ class ExecutionContext:
         self.removed_body_names: set[str] = set()
         self.parameter_edit_failed = False
         self.plane_owner: int | None = None
-        self._planes: dict[tuple[int | None, ConstructionPlaneIR], int] = {}
+        self._planes: dict[tuple[int | None, PlaneFrameKey], int] = {}
 
     def execute(self, command: Command) -> dict[str, Any]:
         """Record one typed mutation before its native request."""
@@ -45,7 +45,7 @@ class ExecutionContext:
 
     def plane_reference(self, plane: ConstructionPlaneIR) -> int:
         """Bind one shared native plane within the active definition."""
-        key = (self.plane_owner, plane)
+        key = (self.plane_owner, plane.frame_key())
         if key in self._planes:
             return self._planes[key]
         identity: int | None = None

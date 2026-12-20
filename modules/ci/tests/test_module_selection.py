@@ -136,7 +136,7 @@ class ModuleSelectionTests(unittest.TestCase):
         self.assertEqual(resolve_module_request(modules, "auto", ("build.yml",)), ())
         self.assertEqual(resolve_module_request(modules, "auto", paths), ("build",))
         self.assertEqual(
-            resolve_module_request(modules, "auto", paths + ("api/modeling/body/box.yml",)),
+            resolve_module_request(modules, "auto", paths + ("api/modeling/shape3d/box.yml",)),
             ("build", "documentation", "pages", "verification"),
         )
         self.assertEqual(

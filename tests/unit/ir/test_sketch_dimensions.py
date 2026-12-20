@@ -4,19 +4,19 @@ from dataclasses import dataclass, replace
 
 import pytest
 
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import (
-    ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
-    LineSegmentIR,
-)
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.path import (
+    ArcThroughSegmentIR,
+    LineSegmentIR,
+    PathIR,
+    PathVertexIR,
+    TangentArcSegmentIR,
+)
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import SketchIR
@@ -40,8 +40,8 @@ from cbpf.shared.geometry.plane import Plane
 
 
 def _contour():
-    return ContourIR(
-        (ContourVertexIR((10, 0), "a"), ContourVertexIR((0, 10), "b")),
+    return PathIR(
+        (PathVertexIR((10, 0), "a"), PathVertexIR((0, 10), "b")),
         (ArcThroughSegmentIR("arc", (7, 7)), LineSegmentIR("chord")),
     )
 
@@ -228,24 +228,30 @@ def test_open_line_dimensions():
     When: Author independent length and heading.
     Then: Preserve the open-chain relative reference and seed coordinates.
     """
-    chain = OpenChainIR(((2, 3), (12, 3)), (LineSegmentIR("line"),))
-    target = SketchReferenceIR("curve", member=0)
+    chain = PathIR(
+        (
+            PathVertexIR((2, 3)),
+            PathVertexIR((12, 3)),
+        ),
+        (LineSegmentIR("line"),),
+        closed=False,
+    )
+    target = SketchReferenceIR("curve", 0, 0)
     sketch = SketchIR(
         "Line",
         Plane.XY,
-        (),
-        open_chain=chain,
+        (chain,),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchLengthDimensionIR(target, "length", 20),
                 SketchAngleDimensionIR(target, "angle", 135),
             ),
         ),
     )
-    assert sketch.to_dict()["open_chain"] == chain.to_dict()
-    assert sketch.to_dict()["dimensions"]["seed_sources"] == [None]
+    assert sketch.to_dict()["entities"][0] == chain.to_dict()
+    assert sketch.to_dict()["dimensions"]["seed_sources"] == [0]
 
 
 @pytest.mark.parametrize("seeds", [(), (1,), (False,), (0, 0)])
@@ -274,13 +280,18 @@ def test_geometric_constraints_keep_owner_local_intent():
     When: Serialize the typed relationships.
     Then: Preserve the exact operands and explicit origin reference.
     """
-    first = SketchReferenceIR("curve", member=0)
-    second = SketchReferenceIR("curve", member=1)
-    start = SketchReferenceIR("vertex", member=0)
+    first = SketchReferenceIR("curve", 0, 0)
+    second = SketchReferenceIR("curve", 0, 1)
+    start = SketchReferenceIR("vertex", 0, 0)
     origin = SketchReferenceIR("origin")
-    chain = OpenChainIR(
-        ((1, 1), (10, 2), (11, 12)),
+    chain = PathIR(
+        (
+            PathVertexIR((1, 1)),
+            PathVertexIR((10, 2)),
+            PathVertexIR((11, 12)),
+        ),
         (LineSegmentIR("first"), LineSegmentIR("second")),
+        closed=False,
     )
     constraints = (
         SketchGeometricConstraintIR("coincident", (start, origin)),
@@ -291,14 +302,13 @@ def test_geometric_constraints_keep_owner_local_intent():
     sketch = SketchIR(
         "Chain",
         Plane.XY,
-        (),
-        open_chain=chain,
+        (chain,),
         dimensions=SketchDimensionsIR(
-            (None,), (), (SketchLengthDimensionIR(first, "length", 10),), constraints
+            (0,), (), (SketchLengthDimensionIR(first, "length", 10),), constraints
         ),
     )
     assert sketch.to_dict()["dimensions"] == {
-        "seed_sources": [None],
+        "seed_sources": [0],
         "anchors": [],
         "dimensions": [{"kind": "length", "target": first.to_dict(), "value": 10}],
         "constraints": [
@@ -367,17 +377,25 @@ def test_independent_point_coordinates():
     When: Serialize the sketch and resolve parameter declarations.
     Then: Preserve both axis roles, the target and the original expressions.
     """
-    target = SketchReferenceIR("vertex", member=1)
+    target = SketchReferenceIR("vertex", 0, 1)
     x = ParameterIR("end_x", LiteralIR(12))
     y = ParameterIR("end_y", LiteralIR(8))
     sketch = SketchIR(
         "Coordinates",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+        (
+            PathIR(
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((11, 7)),
+                ),
+                (LineSegmentIR("line"),),
+                closed=False,
+            ),
+        ),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchCoordinateDimensionIR(target, "x", x),
                 SketchCoordinateDimensionIR(target, "y", y),
@@ -412,7 +430,7 @@ def test_unqualified_coordinate_values(value):
     Then: Refuse the unsupported value rather than silently normalize it.
     """
     with pytest.raises(ForgeError):
-        SketchCoordinateDimensionIR(SketchReferenceIR("vertex", member=1), "x", value)
+        SketchCoordinateDimensionIR(SketchReferenceIR("vertex", 0, 1), "x", value)
 
 
 @pytest.mark.parametrize("kind", ["curve", "origin", "axis_x", "axis_y"])
@@ -432,16 +450,24 @@ def test_duplicate_coordinate_axis():
     When: Validate the complete sketch.
     Then: Reject the duplicate axis even if both values agree.
     """
-    target = SketchReferenceIR("vertex", member=1)
+    target = SketchReferenceIR("vertex", 0, 1)
     with pytest.raises(ForgeError, match="Duplicate driving point coordinate"):
         SketchIR(
             "Coordinates",
             Plane.XY,
-            (),
-            open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+            (
+                PathIR(
+                    (
+                        PathVertexIR((0, 0)),
+                        PathVertexIR((11, 7)),
+                    ),
+                    (LineSegmentIR("line"),),
+                    closed=False,
+                ),
+            ),
             dimensions=SketchDimensionsIR(
-                (None,),
-                (SketchReferenceIR("vertex", member=0),),
+                (0,),
+                (SketchReferenceIR("vertex", 0, 0),),
                 (
                     SketchCoordinateDimensionIR(target, "x", 12),
                     SketchCoordinateDimensionIR(target, "x", 12),
@@ -491,17 +517,25 @@ def test_coordinate_parameter_cannot_also_drive_angle():
     sketch = SketchIR(
         "CoordinateAngle",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(((0, 0), (12, 8)), (LineSegmentIR("line"),)),
+        (
+            PathIR(
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((12, 8)),
+                ),
+                (LineSegmentIR("line"),),
+                closed=False,
+            ),
+        ),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchCoordinateDimensionIR(
-                    SketchReferenceIR("vertex", member=1), "x", value
+                    SketchReferenceIR("vertex", 0, 1), "x", value
                 ),
                 SketchAngleDimensionIR(
-                    SketchReferenceIR("curve", member=0), "angle", value
+                    SketchReferenceIR("curve", 0, 0), "angle", value
                 ),
             ),
         ),
@@ -521,14 +555,22 @@ def test_coordinate_requires_existing_vertex(member):
         SketchIR(
             "Coordinate",
             Plane.XY,
-            (),
-            open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+            (
+                PathIR(
+                    (
+                        PathVertexIR((0, 0)),
+                        PathVertexIR((11, 7)),
+                    ),
+                    (LineSegmentIR("line"),),
+                    closed=False,
+                ),
+            ),
             dimensions=SketchDimensionsIR(
-                (None,),
-                (SketchReferenceIR("vertex", member=0),),
+                (0,),
+                (SketchReferenceIR("vertex", 0, 0),),
                 (
                     SketchCoordinateDimensionIR(
-                        SketchReferenceIR("vertex", member=member), "x", 12
+                        SketchReferenceIR("vertex", 0, member), "x", 12
                     ),
                 ),
             ),
@@ -542,12 +584,12 @@ def test_tangent_requires_adjacent_arc_and_curve(pair):
     When: Request line-line or disconnected line-arc tangency.
     Then: Reject an unsupported pair even within the same owner.
     """
-    contour = ContourIR(
+    contour = PathIR(
         (
-            ContourVertexIR((0, 0), "a"),
-            ContourVertexIR((10, 0), "b"),
-            ContourVertexIR((10, 10), "c"),
-            ContourVertexIR((0, 10), "d"),
+            PathVertexIR((0, 0), "a"),
+            PathVertexIR((10, 0), "b"),
+            PathVertexIR((10, 10), "c"),
+            PathVertexIR((0, 10), "d"),
         ),
         (
             LineSegmentIR("bottom"),
@@ -574,18 +616,23 @@ def test_related_open_arc_intent():
     When: Construct the related sketch.
     Then: Preserve the shared arc wire form and exact open owner.
     """
-    chain = OpenChainIR(
-        ((0, 0), (10, 0), (15, 5)),
+    chain = PathIR(
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((10, 0)),
+            PathVertexIR((15, 5)),
+        ),
         (LineSegmentIR("lead"), ArcThroughSegmentIR("arc", (13, 1))),
+        closed=False,
     )
-    arc = SketchReferenceIR("curve", member=1)
+    arc = SketchReferenceIR("curve", 0, 1)
     relation = SketchDimensionsIR(
-        (None,),
-        (SketchReferenceIR("vertex", member=0),),
+        (0,),
+        (SketchReferenceIR("vertex", 0, 0),),
         (SketchLengthDimensionIR(arc, "radius", 5),),
     )
-    sketch = SketchIR("OpenArc", Plane.XY, (), open_chain=chain, dimensions=relation)
-    assert sketch.to_dict()["open_chain"] == {
+    sketch = SketchIR("OpenArc", Plane.XY, (chain,), dimensions=relation)
+    assert sketch.to_dict()["entities"][0] == {
         "type": "open_chain",
         "points": [[0, 0], [10, 0], [15, 5]],
         "segments": [
@@ -594,7 +641,7 @@ def test_related_open_arc_intent():
         ],
     }
     with pytest.raises(ForgeError, match="explicit related seeds"):
-        SketchIR("Unqualified", Plane.XY, (), open_chain=chain)
+        SketchIR("Unqualified", Plane.XY, (chain,))
 
 
 @pytest.mark.parametrize("through", [(10, 0), (15, 5), (12, 2)])
@@ -606,10 +653,17 @@ def test_open_and_closed_three_point_validity(through):
     """
     arc = ArcThroughSegmentIR("arc", through)
     with pytest.raises(ForgeError, match="Arc"):
-        OpenChainIR(((10, 0), (15, 5)), (arc,))
+        PathIR(
+            (
+                PathVertexIR((10, 0)),
+                PathVertexIR((15, 5)),
+            ),
+            (arc,),
+            closed=False,
+        )
     with pytest.raises(ForgeError, match="Arc"):
-        ContourIR(
-            (ContourVertexIR((10, 0), "a"), ContourVertexIR((15, 5), "b")),
+        PathIR(
+            (PathVertexIR((10, 0), "a"), PathVertexIR((15, 5), "b")),
             (arc, LineSegmentIR("chord")),
         )
 
@@ -622,21 +676,29 @@ def test_open_arc_seed_boundaries():
     """
     points = ((0, 0), (10, 0), (15, 5))
     relation = SketchDimensionsIR(
-        (None,),
-        (SketchReferenceIR("vertex", member=0),),
-        (SketchLengthDimensionIR(SketchReferenceIR("curve", member=0), "length", 10),),
+        (0,),
+        (SketchReferenceIR("vertex", 0, 0),),
+        (SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 0), "length", 10),),
     )
     for segment, message in (
         (ArcThroughSegmentIR("arc", (ParameterIR("x", LiteralIR(13)), 1)), "Symbolic"),
         (TangentArcSegmentIR("arc"), "three-point arc seeds"),
     ):
-        chain = OpenChainIR(points, (LineSegmentIR("lead"), segment))
+        chain = PathIR(
+            tuple(PathVertexIR(point) for point in points),
+            (LineSegmentIR("lead"), segment),
+            closed=False,
+        )
         with pytest.raises(ForgeError, match=message):
-            SketchIR("Rejected", Plane.XY, (), open_chain=chain, dimensions=relation)
-    legacy = OpenChainIR(points, (LineSegmentIR("lead"), TangentArcSegmentIR("arc")))
-    assert SketchIR("Legacy", Plane.XY, (), open_chain=legacy).to_dict()["open_chain"][
-        "segments"
-    ][1] == {"type": "arc_tangent", "name": "arc"}
+            SketchIR("Rejected", Plane.XY, (chain,), dimensions=relation)
+    legacy = PathIR(
+        tuple(PathVertexIR(point) for point in points),
+        (LineSegmentIR("lead"), TangentArcSegmentIR("arc")),
+        closed=False,
+    )
+    assert SketchIR("Legacy", Plane.XY, (legacy,)).to_dict()["entities"][0]["segments"][
+        1
+    ] == {"type": "arc_tangent", "name": "arc"}
 
 
 @pytest.mark.verifies("VER-SKPROJ-INTENT", id="TEST-SKPROJ-INTENT")
@@ -647,7 +709,7 @@ def test_linked_projection_intent_and_parameter_discovery():
     """
     diameter = ParameterIR("diameter_mm", LiteralIR(10), "mm")
     original = SketchIR("Source", Plane.XY, (Circle2DIR(diameter),))
-    source = ShapeIR(ExtrudeIR(original, 2))
+    source = Shape3DIR(ExtrudeIR(original, 2))
     projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
     point = SketchReferenceIR("center", 0)
     curve = ProjectedCurveReferenceIR(0)
@@ -668,7 +730,7 @@ def test_linked_projection_intent_and_parameter_discovery():
         ),
         projections=(projection,),
     )
-    model = ModelIR((source, ShapeIR(ExtrudeIR(target, -3))))
+    model = ModelIR((source, Shape3DIR(ExtrudeIR(target, -3))))
     assert projection.source is source and projection.sketch is original
     assert target.to_dict()["projections"] == [
         {
@@ -692,7 +754,7 @@ def test_projection_scope_and_reference_roles():
     Then: Reject them without implicit source selection.
     """
     original = SketchIR("Source", Plane.XY, (Circle2DIR(10),))
-    source = ShapeIR(ExtrudeIR(original, 2))
+    source = Shape3DIR(ExtrudeIR(original, 2))
     projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
     target = SketchIR("Target", Plane.XY, (Circle2DIR(4),), projections=(projection,))
     with pytest.raises(ForgeError):
@@ -723,13 +785,13 @@ def test_projection_rejects_transformed_source_and_dimension_roles():
     Then: Refuse those combinations at the neutral contract.
     """
     original = SketchIR("Source", Plane.XY, (Circle2DIR(10),))
-    source = ShapeIR(ExtrudeIR(original, 2))
+    source = Shape3DIR(ExtrudeIR(original, 2))
     reference = SketchReferenceIR("curve", 0)
     for invalid in (
         replace(source, position=(1, 0, 0)),
-        ShapeIR(ExtrudeIR(replace(original, offset=1), 2)),
-        ShapeIR(ExtrudeIR(original.entities[0], 2)),
-        ShapeIR(ExtrudeIR(SketchIR("Arc", Plane.XY, (_contour(),)), 2)),
+        Shape3DIR(ExtrudeIR(replace(original, offset=1), 2)),
+        Shape3DIR(ExtrudeIR(original.entities[0], 2)),
+        Shape3DIR(ExtrudeIR(SketchIR("Arc", Plane.XY, (_contour(),)), 2)),
     ):
         with pytest.raises(ForgeError):
             SketchProjectionIR(invalid, reference)
@@ -814,7 +876,14 @@ def test_related_seed_values_retain_original_geometry_and_expressions():
     contour = _contour()
     assert contour.solver_seed_values() == (0, 0, 10, 0, 0, 10, 7, 7)
     arc = ArcThroughSegmentIR("arc", (7, 7))
-    chain = OpenChainIR(((10, 0), (0, 10)), (arc,))
+    chain = PathIR(
+        (
+            PathVertexIR((10, 0)),
+            PathVertexIR((0, 10)),
+        ),
+        (arc,),
+        closed=False,
+    )
     assert chain.solver_seed_values() == (10, 0, 0, 10, 7, 7)
     assert arc.solver_seed_values() is arc.through
 
@@ -844,7 +913,7 @@ def test_projection_operands_retain_exact_source_curve_and_serialization():
     """
     contour = _contour()
     sketch = SketchIR("Source", Plane.XY, (contour,))
-    source = ShapeIR(ExtrudeIR(sketch, 5))
+    source = Shape3DIR(ExtrudeIR(sketch, 5))
     reference = SketchReferenceIR("curve", 0, 1)
     projection = SketchProjectionIR(source, reference)
     assert projection.operands().by_role("source")[0] is source
@@ -871,7 +940,15 @@ def test_sketch_relationships_share_authored_curve_classification():
     circle = Circle2DIR(10)
     ellipse = Ellipse2DIR(10, 6)
     tangent = TangentArcSegmentIR("tangent")
-    chain = OpenChainIR(((0, 0), (10, 0), (15, 5)), (LineSegmentIR("lead"), tangent))
+    chain = PathIR(
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((10, 0)),
+            PathVertexIR((15, 5)),
+        ),
+        (LineSegmentIR("lead"), tangent),
+        closed=False,
+    )
     cases = (
         (
             closed,
@@ -898,8 +975,8 @@ def test_sketch_relationships_share_authored_curve_classification():
             (),
         ),
         (
-            SketchIR("Tangent", Plane.XY, (), open_chain=chain),
-            SketchReferenceIR("curve", member=1),
+            SketchIR("Tangent", Plane.XY, (chain,)),
+            SketchReferenceIR("curve", 0, 1),
             tangent,
             (),
         ),

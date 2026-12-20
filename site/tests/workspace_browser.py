@@ -219,8 +219,9 @@ def _check_api_navigation_alignment(page, url: str) -> None:
     for width in (390, 768, 1024, 1279, 1280, 1440, 1600, 1920):
         page.set_viewport_size({"width": width, "height": 1000})
         positions = []
-        for category in ("", "body/", "geometry/axis/", "../cheatsheet/"):
-            page.goto(url + category, wait_until="load")
+        for category in ("", "shape3d/", "geometry/axis/", "../cheatsheet/"):
+            response = page.goto(url + category, wait_until="load")
+            assert response is not None and response.ok, f"Missing API route: {category}"
             positions.append(
                 page.locator("main .content").evaluate(
                     """element => {

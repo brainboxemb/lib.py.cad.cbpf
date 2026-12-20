@@ -6,7 +6,7 @@ summary: Complete an open sequence of connected segments.
 description: |
   Complete the chain while its sketch is active. The starting and ending points must be different. No line is added to close the contour.
 
-  The resulting OpenSketchChain can be used after the sketch is completed, for example to define a sheet-metal contour flange.
+  The resulting Path2D can be used after the sketch is completed, for example to define a sheet-metal contour flange.
 usage:
   - description: Create an open contour flange.
     code: |
@@ -25,7 +25,7 @@ usage:
           distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
       )
 parameters: []
-returns: OpenSketchChain
+returns: Path2D
 return_description: The completed open chain.
 examples:
   - name: Contour flange

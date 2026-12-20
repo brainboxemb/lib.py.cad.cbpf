@@ -4,25 +4,21 @@ import math
 from abc import abstractmethod
 from typing import Literal, Self
 
-from cbpf.ir.operations.history import AuthoredOperationIR, OperandCollection
+from cbpf.ir.geometry import Shape2DIR
 from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 
-class ProfileIR(AuthoredOperationIR):
-    """Base for immutable planar material expressions."""
+class Entity2DIR(Shape2DIR):
+    """Positioned planar entity with immutable local geometry."""
 
-    def operands(self) -> OperandCollection:
-        """Primitive planar creation has no earlier material operands."""
-        return OperandCollection()
+    def entity_geometry(self) -> Self:
+        """Return this already positioned entity without copying it."""
+        return self
 
-    @abstractmethod
-    def to_dict(self) -> dict[str, object]:
-        """Serialize the authored expression."""
-
-
-class SketchEntityIR(ProfileIR):
-    """Positioned closed entity with immutable local geometry."""
+    def is_profile_expression(self) -> bool:
+        """Ordinary planar entities define material; paths may override this role."""
+        return True
 
     @property
     @abstractmethod

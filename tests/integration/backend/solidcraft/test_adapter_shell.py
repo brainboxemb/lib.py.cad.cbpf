@@ -7,7 +7,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, CylinderIR, ModelIR, ShapeIR, ShellIR
+from cbpf.ir import BoxIR, CylinderIR, ModelIR, Shape3DIR, ShellIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.shared.diagnostics import ForgeError
@@ -31,9 +31,9 @@ def test_adapter_shell_saved_edits(kind, native_case, native_session, native_que
     height = ParameterIR("height_mm", LiteralIR(30), "mm")
     wall = ParameterIR("wall_mm", LiteralIR(2), "mm")
     primitive = CylinderIR(40, height) if kind == "round" else BoxIR(80, 50, height)
-    source = ShapeIR(primitive, name="Tube")
+    source = Shape3DIR(primitive, name="Tube")
     model = ModelIR(
-        (ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Tube"),)
+        (Shape3DIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Tube"),)
     )
 
     with native_session(output, command, role="build") as backend:
@@ -71,8 +71,8 @@ def test_adapter_shell_impossible_thickness(native_case, native_session):
     Then: ForgeError is raised without an earlier successful shell command.
     """
     output, command = native_case("shell_impossible")
-    source = ShapeIR(BoxIR(80, 50, 30), name="Tray")
-    model = ModelIR((ShapeIR(ShellIR(source, 40, (Faces.TOP,)), name="Tray"),))
+    source = Shape3DIR(BoxIR(80, 50, 30), name="Tray")
+    model = ModelIR((Shape3DIR(ShellIR(source, 40, (Faces.TOP,)), name="Tray"),))
     with native_session(output, command) as backend:
         with pytest.raises(ForgeError):
             backend.execute(model)

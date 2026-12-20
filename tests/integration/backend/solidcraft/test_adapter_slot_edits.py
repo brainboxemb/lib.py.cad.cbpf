@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import BinaryIR, LiteralIR
 from cbpf.ir.sketch import CurvedSlot2DIR, StraightSlot2DIR
@@ -30,7 +30,7 @@ def test_curved_slot_literal_width_after_reopen(
         LiteralIR(2),
     )
     slot = CurvedSlot2DIR("arc_center", (radius, 0), 2, center=(0, 0), sweep=270)
-    model = ModelIR((ShapeIR(ExtrudeIR(slot, 12)),))
+    model = ModelIR((Shape3DIR(ExtrudeIR(slot, 12)),))
     path = output / "model.sc"
     with native_session(output, command) as backend:
         executed = backend.execute(model)
@@ -78,7 +78,7 @@ def test_direct_slot_points_after_reopen(
     )
     width = ParameterIR("width_mm", LiteralIR(4), "mm") if symbolic_width else 4
     slot = StraightSlot2DIR(kind, (x, -6), (18, y), width)
-    model = ModelIR((ShapeIR(ExtrudeIR(slot, 5)),))
+    model = ModelIR((Shape3DIR(ExtrudeIR(slot, 5)),))
     path = output / "model.sc"
     with native_session(output, command) as backend:
         executed = backend.execute(model)

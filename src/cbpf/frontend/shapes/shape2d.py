@@ -6,55 +6,58 @@ from copy import copy
 from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
-from cbpf.frontend.bodies.shape import Shape
-from cbpf.frontend.operations.extrusion import create_extrusion, extrusion_distance
+from cbpf.frontend.construction.sketch import _scope_error, active_sketch
+from cbpf.frontend.operations.extrusion import extrude_planar
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.sketch import _ACTIVE, _scope_error
+from cbpf.frontend.shapes.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir.sketch import (
     Boolean2DIR,
-    ProfileIR,
-    ProfileMoveIR,
-    SketchEntityIR,
+    Entity2DIR,
+    Move2DIR,
+    Shape2DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.direction import Direction
 
 
-class Shape2D:
+class Shape2D(Shape):
     """Independent planar value or handle owned by an explicit sketch.
 
     Outside a sketch, transformations return new values. Inside an active
     sketch, movement updates the registered entity in place.
     """
 
-    def __init__(self, entity: ProfileIR) -> None:
+    _entity: Shape2DIR
+
+    def __init__(self, entity: Shape2DIR) -> None:
         """Register a primitive only when an explicit sketch is active."""
-        self._owner = _ACTIVE.get()
+        self._owner = active_sketch()
         self._index: int | None = None
-        self._entity = entity
         if self._owner is not None:
-            if not isinstance(entity, SketchEntityIR):
+            if not isinstance(entity, Entity2DIR):
                 raise _scope_error("Use planar Boolean expressions outside Sketch.")
             self._index = self._owner._append(entity)
         else:
+            self._entity = entity
             register(self)
 
-    def to_ir(self) -> ProfileIR:
+    def to_ir(self) -> Shape2DIR:
         """Return the immutable value or successfully completed sketch entity."""
         if self._owner is None:
             return self._entity
         assert self._index is not None
-        return self._owner.to_ir().entities[self._index]
+        return self._owner.to_ir().entity_source(self._index)
 
     def move(self, x: Scalar = 0, y: Scalar = 0) -> Self:
         """Translate locally; return a new value unless owned by a sketch."""
         dx, dy = dimension_value(x), dimension_value(y)
         if self._owner is not None:
             assert self._index is not None
-            self._entity = self._owner._move(self._index, dx, dy)
+            self._owner._move(self._index, dx, dy)
             return self
         require_owned(self)
-        moved = ProfileMoveIR(self._entity, (dx, dy))
+        moved = Move2DIR(self._entity, (dx, dy))
         result = copy(self)
         result._entity = moved
         register(result, self)
@@ -83,7 +86,7 @@ class Shape2D:
         dir: Direction | None = None,
         name: str | None = None,
         taper_deg: Scalar = 0,
-    ) -> Shape:
+    ) -> Shape3D:
         """Extrude this completed planar source into a solid.
 
         Args:
@@ -96,15 +99,18 @@ class Shape2D:
         Returns:
             A new solid preserving the authored extrusion intent.
         """
-        require_owned(self)
-        extent = extrusion_distance(distance)
-        return create_extrusion(
-            self.to_ir(), self, extent, dir=dir, name=name, taper_deg=taper_deg
-        )
+        return extrude_planar(self, distance, dir=dir, name=name, taper_deg=taper_deg)
+
+    def _current_entity(self) -> Shape2DIR:
+        """Resolve the current authored expression without keeping a second copy."""
+        if self._owner is None:
+            return self._entity
+        assert self._index is not None
+        return self._owner._resolve_entity(self._index)
 
     def _boolean(self, operation: str, other: Shape2D) -> Shape2D:
         """Keep material expressions separate from contour collection."""
-        if _ACTIVE.get() is not None:
+        if active_sketch() is not None:
             raise _scope_error("Use planar Boolean expressions outside Sketch.")
         if not isinstance(other, Shape2D):
             raise ForgeError(

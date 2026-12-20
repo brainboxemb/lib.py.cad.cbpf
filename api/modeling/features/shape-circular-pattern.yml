@@ -44,7 +44,7 @@ usage:
       grid = seed.rectangular_pattern(count=(2, 2), spacing=(10, 10))
       model = grid.circular_pattern(count=2, angle=360)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body or a supported complete body set."}
+  - {name: source, type: "Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body or a supported complete body set."}
   - {name: count, type: "Scalar", kind: keyword-only, description: Number of instances including the original.}
   - {name: angle, type: "Scalar", kind: keyword-only, default: 360, description: Angular extent in degrees.}
   - {name: axis, type: "Axis | Vector", kind: keyword-only, default: Axis.Z, default_kind: symbol, description: Axis through owner origin.}
@@ -52,7 +52,7 @@ parameters:
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional completed named Feature reference; mutually exclusive with source.}
   - {name: suppress, type: "list[int] | None", kind: keyword-only, default: null, description: Initial zero-based feature positions to omit.}
-returns: Shape
+returns: Shape3D
 return_description: Pattern result.
 examples:
   - name: circular pattern

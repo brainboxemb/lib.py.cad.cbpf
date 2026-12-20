@@ -27,12 +27,12 @@ from cbpf.backend.solidcraft.translators.plan import (
     resolve_feature_spans,
 )
 from cbpf.ir.operations.history import is_applied_repeat
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
 def plan_pattern(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: BodyPatternIR,
     parent: tuple[float, float, float],
     context: PlanContext,

@@ -20,12 +20,12 @@ from cbpf.ir import (
     ComponentIR,
     ModelIR,
     OccurrencePatternIR,
-    ShapeIR,
+    Shape3DIR,
 )
 from cbpf.ir.component import PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -35,7 +35,7 @@ def test_pattern_plan_and_exact_wire_binding():
     When: Plan and bind the observed root identity.
     Then: Keep authored intent separate from observed wire identities.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
     place = PlacementIR(part, "at", (20, 5, 0))
     row = OccurrencePatternIR(part, 3, 15, (0, 1, 0))
     model = ModelIR((part, place, row))
@@ -72,7 +72,7 @@ def test_shared_row_wire_retains_existing_command_fields(
     distance = ParameterIR("distance_mm", LiteralIR(distance_value), "mm")
     spacing = None if extent_mode else distance
     extent = distance if extent_mode else None
-    seed = ShapeIR(BoxIR(6, 4, 4))
+    seed = Shape3DIR(BoxIR(6, 4, 4))
     body = BodyPatternIR(
         seed,
         "linear",
@@ -82,7 +82,7 @@ def test_shared_row_wire_retains_existing_command_fields(
         extent=extent,
     )
     sketch = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         quantity,
         spacing,
         1,
@@ -95,7 +95,7 @@ def test_shared_row_wire_retains_existing_command_fields(
         False,
         extent=extent,
     )
-    shape_fields = ShapeTranslator().translate_shape(ShapeIR(body))[-1].command.params
+    shape_fields = ShapeTranslator().translate_shape(Shape3DIR(body))[-1].command.params
     command = translate_pattern(sketch)
     for fields, count_key, pitch_key in (
         (shape_fields, "count1", "spacing1"),

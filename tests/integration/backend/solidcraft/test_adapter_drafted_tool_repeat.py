@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, DraftIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, DraftIR, ModelIR, Shape3DIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
@@ -44,29 +44,33 @@ def _verify_repeat(operation, initial_count, native_case, native_session, native
     output, command = native_case(f"draft_combine_replay_{operation}_{initial_count}")
     design = output / "model.sc"
     cut = operation == "cut"
-    stock = ShapeIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
-    blank = ShapeIR(BoxIR(20, 8, 6), position=(12, -15, 7 if cut else 14), name="Tool")
+    stock = Shape3DIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
+    blank = Shape3DIR(
+        BoxIR(20, 8, 6), position=(12, -15, 7 if cut else 14), name="Tool"
+    )
     angle = ParameterIR("draft_deg", LiteralIR(3), "deg")
-    tool = ShapeIR(
+    tool = Shape3DIR(
         DraftIR(
             blank,
             angle,
             (Faces.FRONT, Faces.BACK),
-            ConstructionPlaneIR(Plane.YZ, (2, 0, 0)),
+            ConstructionPlaneIR(Plane.YZ, moves=((2, 0, 0),)),
             (1, 0, 0),
         ),
         name="Tool",
     )
-    combined = ShapeIR(BooleanIR(stock, tool, operation), name="Stock")
+    combined = Shape3DIR(BooleanIR(stock, tool, operation), name="Stock")
     count = ParameterIR("repeat_count", LiteralIR(initial_count), "")
     pitch = ParameterIR("pitch_mm", LiteralIR(15), "mm")
     selector = {"operation_refs": (0,)}
-    row = ShapeIR(
+    row = Shape3DIR(
         BodyPatternIR(combined, "linear", (count,), (pitch,), (0, 1, 0), **selector),
         name="Stock",
     )
-    root = ShapeIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)), name="Stock") if cut else row
-    other = ShapeIR(BoxIR(5, 5, 5), position=(50, 0, 0), name="Other")
+    root = (
+        Shape3DIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)), name="Stock") if cut else row
+    )
+    other = Shape3DIR(BoxIR(5, 5, 5), position=(50, 0, 0), name="Other")
 
     def verify(backend, angle, count, mirrored, pitch=15):
         measured = {body.name: body for body in backend.measure()}

@@ -6,6 +6,7 @@ import math
 import pytest
 
 from cbpf import Anchor, Axis, Box, Cylinder, ForgeError, Sphere, Vector
+from cbpf.ir.shape import Move3DIR, Position3DIR
 
 
 @pytest.mark.verifies("VER-BOX-ANCHOR-SELECTION", id="TEST-BOX-ANCHOR-SELECTION")
@@ -68,15 +69,27 @@ def test_absolute_placement_and_relative_move() -> None:
     Then: The centers and persistent authored anchor match the requested positions.
     """
     box = Box(60, 40, 10, anchor=Anchor.BOTTOM)
-    placed = box.move(z=5).at(z=20)
-    assert placed.to_ir().position == (0, 0, 20)
+    moved = box.move(z=5)
+    placed = moved.at(z=20)
+    operation = placed.to_ir().geometry
+    assert isinstance(operation, Position3DIR)
+    assert operation.source is moved.to_ir()
+    assert operation.target == (0, 0, 20)
+    assert operation.anchor is None
+    assert isinstance(moved.to_ir().geometry, Move3DIR)
+    assert moved.to_ir().geometry.source is box.to_ir()
+    assert placed.to_ir().origin_position() == (0, 0, 20)
     assert placed.to_ir().center_position() == (0, 0, 25)
     assert placed.at(z=30).to_ir().center_position() == (0, 0, 35)
     assert placed.move(z=3).to_ir().center_position() == (0, 0, 28)
     assert box.to_ir().center_position() == (0, 0, 5)
     explicit = box.at(z=20, anchor=Anchor.CENTER)
     assert explicit.to_ir().center_position() == (0, 0, 20)
-    assert explicit.to_ir().anchor is Anchor.BOTTOM
+    operation = explicit.to_ir().geometry
+    assert isinstance(operation, Position3DIR)
+    assert operation.anchor is Anchor.CENTER
+    assert operation.source is box.to_ir()
+    assert operation.source.anchor is Anchor.BOTTOM
     assert explicit.at(z=20).to_ir().center_position() == (0, 0, 25)
 
 
@@ -141,11 +154,20 @@ def test_composite_inherits_authored_left_origin() -> None:
         assert ir.origin_position() == (3, 4, 5)
         placed = shape.at(10, 20, 30)
         assert placed.to_ir().origin_position() == (10, 20, 30)
-        assert placed.to_ir().geometry.offset == (7, 16, 25)
-        assert placed.at(10, 20, 30).to_ir() == placed.to_ir()
-        moved = placed.move(x=2, z=4).at(z=12)
+        operation = placed.to_ir().geometry
+        assert isinstance(operation, Position3DIR)
+        assert operation.source is ir
+        assert operation.target == (10, 20, 30)
+        assert operation.displacement() == (7, 16, 25)
+        assert placed.at(10, 20, 30).to_ir() is placed.to_ir()
+        intermediate = placed.move(x=2, z=4)
+        moved = intermediate.at(z=12)
         assert moved.to_ir().origin_position() == (0, 0, 12)
-        assert moved.to_ir().geometry.offset == (-12, -20, -22)
+        operation = moved.to_ir().geometry
+        assert isinstance(operation, Position3DIR)
+        assert operation.source is intermediate.to_ir()
+        assert operation.target == (0, 0, 12)
+        assert operation.displacement() == (-12, -20, -22)
         assert ir.origin_position() == (3, 4, 5)
     assert (b + a).to_ir().origin_position() == (3, 4, 20)
     assert (a.move(z=2) + b).to_ir().origin_position() == (3, 4, 7)

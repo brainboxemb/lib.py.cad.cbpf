@@ -1,4 +1,9 @@
 type: model
 objects:
-  - geometry: {type: box, length: 10, width: 10, height: 5}
-    position: [3, -2, 6.5]
+  - geometry:
+      type: move3d
+      source:
+        geometry: {type: box, length: 10, width: 10, height: 5}
+        position: [0, 0, 0]
+      offset: [3, -2, 6.5]
+    position: [0, 0, 0]

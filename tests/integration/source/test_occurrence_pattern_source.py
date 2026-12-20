@@ -3,7 +3,7 @@
 import pytest
 
 from cbpf.compilation.compiler import compile_model_source
-from cbpf.ir import ComponentIR, OccurrencePatternIR, PlacementIR, ShapeIR
+from cbpf.ir import ComponentIR, OccurrencePatternIR, PlacementIR, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 SOURCE = """\
@@ -32,7 +32,7 @@ def test_implicit_and_explicit_pattern_selection():
     assert isinstance(part, ComponentIR)
     assert isinstance(placement, PlacementIR) and placement.target is part
     assert isinstance(row, OccurrencePatternIR) and row.source is part
-    assert isinstance(witness, ShapeIR) and witness.name == "Sentinel"
+    assert isinstance(witness, Shape3DIR) and witness.name == "Sentinel"
     selected = compile_model_source(SOURCE + "\nmodel = row\n", "pattern.py")
     assert selected.to_dict()["objects"] == implicit.to_dict()["objects"][:3]
     assert {p.name: p.unit for p in selected.parameters} == {

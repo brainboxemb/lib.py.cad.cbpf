@@ -5,7 +5,7 @@ import math
 import pytest
 
 from cbpf.ir.component import ComponentIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, Shape3DIR
 
 
 @pytest.mark.verifies(
@@ -115,7 +115,7 @@ model = owner
         (definition,) = model.objects
         assert isinstance(definition, ComponentIR)
         (body,) = definition.objects
-        assert isinstance(body, ShapeIR)
+        assert isinstance(body, Shape3DIR)
         assert isinstance(body.geometry, BooleanIR)
         joined = body.geometry.left
         assert isinstance(joined.geometry, BooleanIR)

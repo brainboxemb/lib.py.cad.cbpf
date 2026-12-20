@@ -1,8 +1,8 @@
 """Public rounded rectangle primitive."""
 
-from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives2d.shape import Shape2D
-from cbpf.ir.sketch import RoundedRectangle2DIR
+from cbpf.frontend.construction.primitives2d import rounded_rectangle
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape2d import Shape2D
 
 
 class RoundedRectangle2D(Shape2D):
@@ -10,8 +10,4 @@ class RoundedRectangle2D(Shape2D):
 
     def __init__(self, length: Scalar, width: Scalar, *, radius: Scalar) -> None:
         """Local X size, local Y size and positive corner radius in mm."""
-        super().__init__(
-            RoundedRectangle2DIR(
-                dimension_value(length), dimension_value(width), dimension_value(radius)
-            )
-        )
+        super().__init__(rounded_rectangle(length, width, radius=radius))

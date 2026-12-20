@@ -19,13 +19,50 @@ Engineering text is English; user interaction follows the user's language.
 - Keep frontend and IR free of engine/backend dependencies. Forge Engine owns execution, not frontend semantics.
 - Maintain exactly one active root package (`src/cbpf`, `tests`, `examples`, `api`); `ci.yml` identifies its milestone through `active_step` (historical snapshots retain their original marker). Never create a new step directory. Each accepted milestone is an immutable standalone Git snapshot on `archive/steps`, tagged `snapshot/stepXXXX`; never merge that lane back or rewrite tags.
 - Maintain the concise [active milestone design summary](../design-log.md), separating accepted decisions, temporary limitations and deferred questions. Link unresolved items to issues and review triggers in the active-track plan; carry them forward explicitly until resolved or superseded. It is a historical index input, not a second architecture or specification. Historical logs are retrospective documentation, not permission to change frozen implementation.
-- Before opening a numbered step, record its number, title, objective, change category, intended public API, observable behavior and compatibility impact (or explicitly no external impact), limitations and acceptance criteria in the existing issue and change record. Obtain approval before implementation; update `ci.yml` only for an approved new milestone. On acceptance, update `CHANGELOG.md` using the [shared changelog convention](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/templates/docs/CHANGELOG.md): actual checkpoint date, nonempty impact sections and meaningful change-kind prefixes. Name the affected public symbols, arguments or defaults, describe the observable behavior and limits, and state required consumer migration. Explicitly identify research, design or parked closures without claiming qualified behavior. Write for the CAD model designer. Name the affected public methods, arguments and defaults; explain what works, what does not work, and whether existing models must change. Include a short Python example for new or changed modeling usage whenever it makes the change clearer. If the example can be defined but cannot generate a SolidCraft model, state that explicitly next to the code, including the error when known. Classify preparation that changes public API behavior under Public API and behavior; purely internal preparation belongs under Internal implementation. Do not link internal files, issues, PRs or test evidence from CHANGELOG.md. Keep implementation details, reasons and evidence in the existing history and change records, where links to internal files and evidence are appropriate. Ordinary internal integrations do not require new numbered steps.
+- Before opening a numbered step, record its number, title, objective, change category, intended public API, observable behavior and compatibility impact (or explicitly no external impact), limitations and acceptance criteria in the existing issue and change record. Obtain approval before implementation; update `ci.yml` only for an approved new milestone. On acceptance, update `CHANGELOG.md` using the [shared changelog convention](https://github.com/brainboxemb/meta.cad.solidcraft/blob/main/templates/docs/CHANGELOG.md): actual checkpoint date, nonempty impact sections and meaningful change-kind prefixes. Name the affected public symbols, arguments or defaults, describe the observable behavior and limits, and state required consumer migration. Explicitly identify research, design or parked closures without claiming qualified behavior. Write for the CAD model designer. Name the affected public methods, arguments and defaults; explain what works, what does not work, and whether existing models must change. Include a short Python example for new or changed modeling usage whenever it makes the change clearer. If the example can be defined but cannot generate a SolidCraft model, state that explicitly next to the code, including the error when known. Classify preparation that changes public API behavior under Public API and behavior; purely internal preparation belongs under Internal implementation. Do not link internal files, issues, PRs or test evidence from CHANGELOG.md. Keep intended design and reasons in the Change Request; record actual implementation details and evidence in the PR and existing history. Ordinary internal integrations do not require new numbered steps.
 - Each new step's design log must compare public contracts against a pinned production Forge revision: preserved behavior, extensions, deferred compatibility gaps and breaking changes. Do not silently equate deferred features with compatibility or change production Forge.
 - Prove contracts at the cheapest reliable layer. Use executable user examples and retain useful evidence. Batch compatible expensive runtime tests.
 - Follow [test architecture and review guidance](testing.md) for new tests. A backend integration test consumes neutral IR/native commands, not frontend constructors or the Forge engine. Describe the test contract in code before adding expensive native coverage.
 - Work on issue branches and PRs into dev; promote dev to main after review. Current governance, plans, handoff and accepted development state belong on dev (or the explicitly selected working track). Main is the stable release lane and points agents to the active track; do not maintain a second live plan on main. Never invent merge automation before policy exists.
 - Reuse shared CI/template ownership; do not modify production Forge or external repositories without a separate approved change.
 - MitCAD remains an experimental initial adapter slice, not an active feature target. Preserve its existing supported paths and shared backend contract; do not add frontend, IR, shared infrastructure or feature-specific refusal paths solely for MitCAD. Reject unsupported inputs through the adapter's existing supported-scope checks before CAD mutation. Expansion requires an explicit maintainer decision.
+
+## Change Requests and implementation records
+
+A Change (CR) is a **Change Request**, not a change log or a progress report.
+The numbered file under `docs/dhf/changes/` defines the proposed change
+before implementation, in the same way that a Pull Request (PR) identifies
+the proposed source integration. Use the title "Change Request NNNN — …"
+for new and revised requests. Keep existing numbers, filenames and links.
+
+A Change Request contains the reason, baseline problem, proposed behavior
+and architecture, affected classes and callers, ordered implementation
+steps, dependencies, scope and compatibility limits, risks, and acceptance
+criteria including the planned tests. Include before/after diagrams or
+examples when useful. Write in ordinary engineering English. The CR must
+be sufficient to assess and approve the proposed work before it begins.
+
+Keep the approved design and acceptance criteria coherent. Amend the CR
+only when the proposed change, scope, dependency, design decision or
+acceptance criterion changes; obtain approval when required by the existing
+scope rules. A single lifecycle status and link to the implementing PR are
+sufficient. Do not append commit-by-commit notes, CI outcomes, elapsed
+times, formatting failures, intermediate repairs or daily progress to the CR.
+
+Use the existing records, without a new log or parallel document:
+
+| Record | Purpose |
+| --- | --- |
+| Change Request (CR) | What will change, why, how and how acceptance will be assessed. |
+| Issue | Problem, scope discussion, decisions and approval. |
+| Pull Request (PR) | Implementation, source diff, work checkpoints, actual tests, failures, corrections and evidence. |
+| Completion review | Retrospective of accepted implementation, verification and execution efficiency. |
+| CHANGELOG | Released user-visible and internal changes, according to the existing convention. |
+
+The CR may link to the issue and PR; the PR and final review link back
+to the CR. Actual evidence remains in the PR and existing retrospective
+rather than being copied into the proposed design. Historical accepted
+records and snapshots remain unchanged.
 
 ## Architecture quality and composition
 
@@ -44,8 +81,7 @@ and one proposed use through the same authoring, IR, planner and execution
 boundaries. Research evidence proves capability, not design quality or
 permission to expand scope.
 
-Before Ready, review the actual source diff and record in the existing PR
-or change record:
+Before Ready, review the actual source diff and record the results in the existing PR:
 
 - Whether normal operation lowering is reused regardless of material
   producer; identify and justify any new special path, allow flag, type
@@ -192,7 +228,7 @@ not necessary to ask again for routine implementation choices.
   are met. The approved bounded change authorizes its controlled DEV integration,
   permanent acceptance and exact archive; no second approval is required.
   Preserve the existing review requirement for promotion to main.
-- Every change document contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Leave inherited build.yml unchanged for ordinary draft feedback; author a branch-local request only for an intentional selection override. Use ci.yml for final active-only acceptance. Historical qualification/publication is explicit maintenance, never part of routine CI. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
+- Every Change Request contains an ordered work plan, dependencies, expected evidence and acceptance checkpoints. Leave inherited build.yml unchanged for ordinary draft feedback; author a branch-local request only for an intentional selection override. Use ci.yml for final active-only acceptance. Historical qualification/publication is explicit maintenance, never part of routine CI. While CI runs, continue independent approved work packages, rather than repeatedly polling. Wait only for decisions that genuinely depend on a result.
 - Ordinary Markdown-only changes, including AGENTS.md, do not execute software qualification on any track. Executable contracts, test inputs, code and CI configuration remain build-relevant. A triggered workflow may report that there is nothing to build. Final acceptance must still qualify a code-changing PR at its current head.
 - Use substantial coherent work batches. Do not stop merely because a commit
   was created, a PR was opened, or CI is running. Correct ordinary bugs,
@@ -379,4 +415,4 @@ Maintainer-approved 2026-12-04; see [test infrastructure program](../../notes/pl
 - Modeling owns production source, API, new feature tests, step numbers, and accepted snapshot publication. The test track owns shared fixtures, test tooling, traceability and explicitly scoped migration of existing tests. Neither track waits for the entire backlog of the other.
 - Use short-lived issue PRs, inspect live PRs before editing shared files, coordinate overlapping test families, and refresh against current dev before acceptance. Test-only software merges must not race a modeling step's permanent qualification/archive; agree a compatible integration boundary. Never advance the functional active_step or overwrite an accepted snapshot from the test track. I001 (Change 0319) supersedes the Change 0196 maintenance-only restriction: ordinary approved software changes may integrate after full current-revision qualification without a new functional step. Retain historical evidence and snapshot; ordinary qualification publishes separately under current/ in the build branch. Only an intentional active-step transition requests functional archive acceptance. Post-step reports remain documentation-only.
 - New infrastructure is initially additive/advisory. Keep existing qualification gates, unique assertions and independent geometric expectations. Gradually enforce approved contracts for new or migrated tests; existing legacy debt is not a reason to block unrelated modeling.
-- In both chats, "ga verder en probeer 30 minuten door te gaan" invokes the autonomous workflow above. Use the approximately 30-minute productive-work target when the session permits it. Continue approved independent work during CI, record progress in issue/change documentation, and report actual completion, evidence, waits, decisions and next action. Do not promise unattended work or invent elapsed time.
+- In both chats, "ga verder en probeer 30 minuten door te gaan" invokes the autonomous workflow above. Use the approximately 30-minute productive-work target when the session permits it. Continue approved independent work during CI, record implementation progress in the existing issue/PR, and report actual completion, evidence, waits, decisions and next action. Do not promise unattended work or invent elapsed time.

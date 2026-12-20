@@ -10,12 +10,11 @@ from typing import TYPE_CHECKING, Literal
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.operations.history import (
-    AuthoredOperationIR,
     OperandCollection,
     OperandReference,
+    OperationIR,
 )
-from cbpf.ir.primitives2d.contour import ContourIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR
+from cbpf.ir.primitives2d.path import PathIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.sketch_reference import (
     ProjectedCurveReferenceIR,
@@ -31,7 +30,7 @@ if TYPE_CHECKING:
     from cbpf.ir.sketch import SketchIR
 
 
-class SketchDimensionIR(AuthoredOperationIR):
+class SketchDimensionIR(OperationIR):
     """Driving relationship with an exact owner-local target and scalar value."""
 
     target: SketchReferenceIR
@@ -184,7 +183,7 @@ class SketchCoordinateDimensionIR(SketchDimensionIR):
 
 
 @dataclass(frozen=True)
-class SketchGeometricConstraintIR(AuthoredOperationIR):
+class SketchGeometricConstraintIR(OperationIR):
     """One explicit geometric relationship between authored references."""
 
     kind: Literal[
@@ -307,7 +306,7 @@ class SketchDimensionsIR:
     explicitly anchored points.
     """
 
-    seed_sources: tuple[int | None, ...]
+    seed_sources: tuple[int, ...]
     anchors: tuple[SketchReferenceIR, ...]
     dimensions: tuple[SketchDimensionIR, ...]
     constraints: tuple[SketchGeometricConstraintIR, ...] = ()
@@ -322,21 +321,15 @@ class SketchDimensionsIR:
             or sketch.patterns
         ):
             raise _invalid("Related sketch requires an unpatterned standard plane.")
-        expected = (
-            (None,)
-            if sketch.open_chain is not None
-            else tuple(range(len(sketch.entities)))
-        )
+        expected = tuple(range(len(sketch.entities)))
         if (
             not isinstance(self.seed_sources, tuple)
             or not expected
             or self.seed_sources != expected
-            or any(i is not None and type(i) is not int for i in self.seed_sources)
+            or any(type(i) is not int for i in self.seed_sources)
         ):
             raise _invalid("Explicitly declare every initial source as a numeric seed.")
-        if sketch.open_chain is not None:
-            _validate_seed_values(sketch.open_chain.solver_seed_values())
-        for entity in sketch.entities:
+        for entity in sketch.entity_geometries():
             _validate_seed_values(entity.solver_seed_values())
         if not isinstance(self.constraints, tuple) or not all(
             isinstance(c, SketchGeometricConstraintIR) for c in self.constraints
@@ -391,7 +384,7 @@ def _connected_curves(
 ) -> bool:
     """Require one exact shared authored joint, not coincident seed coordinates."""
     source = resolve_sketch_reference(sketch, a)
-    if a.entity != b.entity or not isinstance(source, (ContourIR, OpenChainIR)):
+    if a.entity != b.entity or not isinstance(source, PathIR):
         return False
     first = {endpoint_reference(sketch, a, end=end) for end in (False, True)}
     second = {endpoint_reference(sketch, b, end=end) for end in (False, True)}

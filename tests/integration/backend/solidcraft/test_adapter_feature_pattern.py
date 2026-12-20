@@ -5,12 +5,12 @@ import math
 import pytest
 
 from cbpf.backend.solidcraft.edges import adjacent_faces
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d.hole import Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, EdgeModifierIR, FeatureMirrorIR
-from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
 from cbpf.shared.geometry import Anchor, Edges, Plane
 
 
@@ -67,11 +67,11 @@ def test_adapter_direct_feature_mirror(
     }
     thickness = parameters["thickness_mm"]
     diameter = parameters["diameter_mm"]
-    base = ShapeIR(BoxIR(80, 60, thickness), anchor=Anchor.BOTTOM, name="Plate")
-    bore = ShapeIR(
+    base = Shape3DIR(BoxIR(80, 60, thickness), anchor=Anchor.BOTTOM, name="Plate")
+    bore = Shape3DIR(
         HoleIR(base, diameter, Depth.THROUGH_ALL, (-20, -15, thickness), (0, 0, -1))
     )
-    seed = ShapeIR(
+    seed = Shape3DIR(
         EdgeModifierIR(
             bore,
             parameters["modifier_mm"],
@@ -80,7 +80,7 @@ def test_adapter_direct_feature_mirror(
         ),
         operation_name="BoreModifier",
     )
-    model = ModelIR((ShapeIR(FeatureMirrorIR(seed, Plane.YZ, (1, 0))),))
+    model = ModelIR((Shape3DIR(FeatureMirrorIR(seed, Plane.YZ, (1, 0))),))
     design = output / "model.sc"
     stations = {(-20, -15), (20, -15)}
     with native_session(output, command, role="build") as backend:
@@ -185,11 +185,11 @@ def test_adapter_recursive_feature_group(
     thickness = parameters["thickness_mm"]
     diameter = parameters["diameter_mm"]
     pitch = parameters["pitch_x_mm"]
-    base = ShapeIR(BoxIR(80, 60, thickness), anchor=Anchor.BOTTOM, name="Plate")
-    bore = ShapeIR(
+    base = Shape3DIR(BoxIR(80, 60, thickness), anchor=Anchor.BOTTOM, name="Plate")
+    bore = Shape3DIR(
         HoleIR(base, diameter, Depth.THROUGH_ALL, (-20, -15, thickness), (0, 0, -1))
     )
-    seed = ShapeIR(
+    seed = Shape3DIR(
         EdgeModifierIR(
             bore,
             parameters["modifier_mm"],
@@ -199,10 +199,10 @@ def test_adapter_recursive_feature_group(
         operation_name="BoreModifier",
     )
     if case in ("mirror-mirror", "pattern-mirror"):
-        first = ShapeIR(FeatureMirrorIR(seed, Plane.YZ, (1, 0)))
+        first = Shape3DIR(FeatureMirrorIR(seed, Plane.YZ, (1, 0)))
         stations = {(-20, -15), (20, -15), (20, 15)}
     else:
-        first = ShapeIR(
+        first = Shape3DIR(
             BodyPatternIR(
                 seed,
                 "linear",
@@ -215,25 +215,25 @@ def test_adapter_recursive_feature_group(
         )
         stations = {(-20, -15), (-10, -15)}
     if case in ("mirror-copies", "suppressed"):
-        root = ShapeIR(FeatureMirrorIR(first, Plane.YZ, (0,)))
+        root = Shape3DIR(FeatureMirrorIR(first, Plane.YZ, (0,)))
         stations.add((10, -15))
     elif case == "mirror-seed":
-        root = ShapeIR(FeatureMirrorIR(first, Plane.YZ, (2, 1, 0)))
+        root = Shape3DIR(FeatureMirrorIR(first, Plane.YZ, (2, 1, 0)))
         stations.update({(10, -15), (20, -15)})
     elif case == "complete":
-        upper = ShapeIR(FeatureMirrorIR(first, Plane.YZ, (2, 1, 0)))
-        root = ShapeIR(FeatureMirrorIR(upper, Plane.XZ, (3, 2, 1, 0)))
+        upper = Shape3DIR(FeatureMirrorIR(first, Plane.YZ, (2, 1, 0)))
+        root = Shape3DIR(FeatureMirrorIR(upper, Plane.XZ, (3, 2, 1, 0)))
         stations = {(x, y) for x in (-20, -10, 10, 20) for y in (-15, 15)}
     elif case == "mirror-mirror":
-        root = ShapeIR(FeatureMirrorIR(first, Plane.XZ, (0,)))
+        root = Shape3DIR(FeatureMirrorIR(first, Plane.XZ, (0,)))
     elif case in ("linear", "pattern-mirror"):
-        root = ShapeIR(
+        root = Shape3DIR(
             BodyPatternIR(first, "linear", (2,), (30,), (0, 1, 0), operation_refs=(0,))
         )
         if case == "linear":
             stations.add((-10, 15))
     elif case == "rectangular":
-        root = ShapeIR(
+        root = Shape3DIR(
             BodyPatternIR(
                 first,
                 "rectangular",
@@ -248,7 +248,7 @@ def test_adapter_recursive_feature_group(
         )
         stations.add((-10, 15))
     elif case == "circular":
-        root = ShapeIR(
+        root = Shape3DIR(
             BodyPatternIR(first, "circular", (2,), (), (0, 0, 1), operation_refs=(0,))
         )
         stations.add((10, 15))
@@ -258,13 +258,13 @@ def test_adapter_recursive_feature_group(
             "Guide",
             Plane.XY,
             (
-                ContourIR(
-                    tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                PathIR(
+                    tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
                     tuple(LineSegmentIR(f"s{i}") for i in range(4)),
                 ),
             ),
         )
-        root = ShapeIR(
+        root = Shape3DIR(
             BodyPatternIR(
                 first, "path", (2,), (30,), (1, 0, 0), path=guide, operation_refs=(0,)
             )
@@ -354,14 +354,14 @@ def test_adapter_empty_repeat_preserves_seed(
         "pitch_x_mm": 8,
         "pitch_y_mm": 30,
     }
-    base = ShapeIR(BoxIR(80, 60, 8), anchor=Anchor.BOTTOM, name="Plate")
-    bore = ShapeIR(HoleIR(base, 6, Depth.THROUGH_ALL, (-20, -15, 8), (0, 0, -1)))
-    seed = ShapeIR(
+    base = Shape3DIR(BoxIR(80, 60, 8), anchor=Anchor.BOTTOM, name="Plate")
+    bore = Shape3DIR(HoleIR(base, 6, Depth.THROUGH_ALL, (-20, -15, 8), (0, 0, -1)))
+    seed = Shape3DIR(
         EdgeModifierIR(
             bore, 0.5, Edges("points", points=((-17, -15, 8),)), kind="chamfer"
         )
     )
-    prior = ShapeIR(
+    prior = Shape3DIR(
         BodyPatternIR(
             seed,
             "linear",
@@ -372,7 +372,7 @@ def test_adapter_empty_repeat_preserves_seed(
             suppress=(1,) if suppressed else (),
         )
     )
-    root = ShapeIR(
+    root = Shape3DIR(
         FeatureMirrorIR(prior, Plane.YZ, (0,))
         if later == "mirror"
         else BodyPatternIR(prior, "linear", (2,), (30,), (0, 1, 0), operation_refs=(0,))
@@ -443,12 +443,12 @@ def _exercise_modifier_pattern(
     diameter = parameters["diameter_mm"]
     size = parameters["modifier_mm"]
     spacing = (parameters["pitch_x_mm"], parameters["pitch_y_mm"])
-    base = ShapeIR(BoxIR(80, 60, thickness), anchor=Anchor.BOTTOM, name="Plate")
-    bore = ShapeIR(
+    base = Shape3DIR(BoxIR(80, 60, thickness), anchor=Anchor.BOTTOM, name="Plate")
+    bore = Shape3DIR(
         HoleIR(base, diameter, Depth.THROUGH_ALL, (-20, -15, thickness), (0, 0, -1))
     )
     grid = bore if combined else _grid(bore, spacing, operation_refs=(0,))
-    seed = ShapeIR(
+    seed = Shape3DIR(
         EdgeModifierIR(
             grid, size, Edges("points", points=((-17, -15, 8),)), kind=modifier
         ),
@@ -508,7 +508,7 @@ def _exercise_modifier_pattern(
 
 
 def _grid(source, spacing, **selectors):
-    return ShapeIR(
+    return Shape3DIR(
         BodyPatternIR(
             source,
             "rectangular",

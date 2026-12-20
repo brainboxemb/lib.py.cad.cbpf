@@ -9,7 +9,7 @@ from cbpf.ir import (
     ComponentIR,
     ModelIR,
     OccurrencePatternIR,
-    ShapeIR,
+    Shape3DIR,
     SketchIR,
 )
 from cbpf.ir.parameter import ParameterIR
@@ -18,7 +18,7 @@ from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import BinaryIR, LiteralIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
-    PatternSourceIR,
+    LocalSourceIR,
     RectangularPatternIR,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -106,9 +106,11 @@ def test_grid_limit_and_circular_minimum_are_preserved(domain):
         _row(domain, 25, 15, count2=21)
     with pytest.raises(ForgeError):
         if domain == "shape":
-            BodyPatternIR(ShapeIR(BoxIR(6, 4, 4)), "circular", (1,), (), (0, 0, 1))
+            BodyPatternIR(Shape3DIR(BoxIR(6, 4, 4)), "circular", (1,), (), (0, 0, 1))
         else:
-            CircularPatternIR(PatternSourceIR(0), 1, (0, 0), 180, "start", False)
+            CircularPatternIR(
+                LocalSourceIR("entity", 0), 1, (0, 0), 180, "start", False
+            )
 
 
 @pytest.mark.parametrize("domain", ["shape", "sketch", "occurrence"])
@@ -135,7 +137,7 @@ def test_symbolic_quantities_preserve_units_and_identity(domain, sign):
     row = _row(domain, count, pitch)
     if domain == "shape":
         assert row.counts[0] is count and row.spacing[0] is pitch
-        model = ModelIR((ShapeIR(row),))
+        model = ModelIR((Shape3DIR(row),))
         data = row.to_dict()
         assert data["counts"] == [count.to_dict()]
         assert data["spacing"] == [pitch.to_dict()]
@@ -175,7 +177,7 @@ def test_signed_sketch_seed_is_not_an_omission_but_can_be_selected(
 
     def row(suppress=()):
         return RectangularPatternIR(
-            PatternSourceIR(0),
+            LocalSourceIR("entity", 0),
             counts[0],
             pitch,
             counts[1],
@@ -205,7 +207,7 @@ def _row(domain, count, spacing, *, count2=None):
     if domain == "shape":
         pitches = (spacing,) if count2 is None else (spacing, spacing)
         return BodyPatternIR(
-            ShapeIR(BoxIR(6, 4, 4)),
+            Shape3DIR(BoxIR(6, 4, 4)),
             "linear" if count2 is None else "rectangular",
             (count,) if count2 is None else (count, count2),
             pitches,
@@ -216,7 +218,7 @@ def _row(domain, count, spacing, *, count2=None):
         )
     if domain == "sketch":
         return RectangularPatternIR(
-            PatternSourceIR(0),
+            LocalSourceIR("entity", 0),
             count,
             spacing,
             1 if count2 is None else count2,
@@ -228,7 +230,7 @@ def _row(domain, count, spacing, *, count2=None):
             False,
             False,
         )
-    part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
     return OccurrencePatternIR(part, count, spacing, (1, 0, 0))
 
 

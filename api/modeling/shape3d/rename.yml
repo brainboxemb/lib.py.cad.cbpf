@@ -1,4 +1,4 @@
-id: body.rename
+id: shape3d.rename
 name: rename
 form: method
 summary: Assign a new name to a body.
@@ -15,7 +15,7 @@ usage:
       plate = plate.rename("BasePlate")
 parameters:
   - {name: name, type: str, description: Nonempty new body name.}
-returns: Shape
+returns: Shape3D
 return_description: A new named shape with unchanged geometry.
 examples:
   - name: Independent named copy

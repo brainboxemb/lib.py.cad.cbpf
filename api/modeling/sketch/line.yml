@@ -24,7 +24,7 @@ usage:
 parameters:
   - {name: start, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: "Initial local XY point in mm."}
   - {name: end, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: "Final local XY point in mm."}
-returns: OpenSketchChain
+returns: Path2D
 return_description: The completed open line.
 examples:
   - name: Sheet-metal fold

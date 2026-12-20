@@ -5,7 +5,7 @@ import pytest
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.executors.topology import scale_vertex_edges
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyRotateIR, ScaleIR
@@ -23,9 +23,9 @@ def test_associative_scale_plan(vertex):
     When: Plan and bind the scale command.
     Then: Preserve the receiver and require the complete vertex wire binding.
     """
-    source = ShapeIR(BoxIR(6, 4, 8), name="Stock")
+    source = Shape3DIR(BoxIR(6, 4, 8), name="Stock")
     pivot = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT) if vertex else ScalePivot.center()
-    result = ShapeIR(ScaleIR(source, 1, pivot), name="Stock")
+    result = Shape3DIR(ScaleIR(source, 1, pivot), name="Stock")
     commands, roots = ShapeTranslator().plan_model(ModelIR((result,)))
     assert roots == (1,)
     assert commands[-1].target == 0
@@ -110,10 +110,10 @@ def test_associated_origin_expression_preflight():
     """
     size = ParameterIR("length_mm", LiteralIR(6), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(20), "deg")
-    shape = ShapeIR(BoxIR(size, 4, 8), anchor=Anchor.FRONT_BOTTOM_LEFT)
+    shape = Shape3DIR(BoxIR(size, 4, 8), anchor=Anchor.FRONT_BOTTOM_LEFT)
     for _ in range(5):
-        shape = ShapeIR(BodyRotateIR(shape, (angle, angle, angle)))
-    shape = ShapeIR(ScaleIR(shape, 2, ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)))
-    shape = ShapeIR(BodyRotateIR(shape, (0, 0, angle)))
+        shape = Shape3DIR(BodyRotateIR(shape, (angle, angle, angle)))
+    shape = Shape3DIR(ScaleIR(shape, 2, ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)))
+    shape = Shape3DIR(BodyRotateIR(shape, (0, 0, angle)))
     with pytest.raises(ForgeError, match="4096"):
         ShapeTranslator().plan_model(ModelIR((shape,)))

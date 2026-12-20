@@ -45,9 +45,10 @@ from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.pose import Matrix4, Pose
+from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import ShapeIR
-from cbpf.ir.sketch import ProfileIR, SketchIR
+from cbpf.ir.shape import Shape3DIR
+from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -105,7 +106,7 @@ class AssemblyExecutor:
                 ModelIR | None,
             ]
         ] = []
-        root_objects: list[ShapeIR | SketchIR | ProfileIR] = []
+        root_objects: list[Shape3DIR | SketchIR | Shape2DIR] = []
         for obj in model.objects:
             if isinstance(
                 obj,
@@ -122,7 +123,7 @@ class AssemblyExecutor:
                         else None,
                     )
                 )
-            elif isinstance(obj, (ShapeIR, SketchIR, ProfileIR)):
+            elif isinstance(obj, (Shape3DIR, SketchIR, Shape2DIR)):
                 root_objects.append(obj)
             else:
                 raise ForgeError(
@@ -234,8 +235,8 @@ class AssemblyExecutor:
                 occurrence = native_instances[id(intent.target)][1]
                 translation = None
                 action = intent.action
-                if action is not None and resolve_parameters(action.xyz):
-                    x, y, z = (native_scalar(value) for value in action.xyz)
+                if action is not None and resolve_parameters(intent.pose.position):
+                    x, y, z = (native_scalar(value) for value in intent.pose.position)
                     translation = (x, y, z)
                 observed_pose = self._place_occurrence(
                     occurrence, intent.pose, translation
@@ -304,13 +305,21 @@ class AssemblyExecutor:
         owner: ComponentIR | None = None,
         *,
         switches: tuple[SuppressionSwitchIR, ...] = (),
-    ) -> None:
-        """Validate every solid/planar group before native edits."""
+        _placement_poses: dict[int, Pose] | None = None,
+    ) -> tuple[MaterialIR, ...]:
+        """Validate each group and return the material assignments it will use."""
+        materials: list[MaterialIR] = []
         if owner is None:
             self._shape_translator.validate_pattern_tool_uses(model)
             if model.configuration is not None:
                 switches = model.configuration.switches
+        if _placement_poses is None:
             plan = plan_assembly(model.objects)
+            _placement_poses = {
+                id(item.action): item.pose
+                for item in plan.placements
+                if item.action is not None
+            }
             self._validate_occurrence_patterns(model, plan)
             for joint in plan.joints:
                 if resolve_parameters(
@@ -321,7 +330,7 @@ class AssemblyExecutor:
                         "Joint endpoints require fixed pre-joint placement.",
                         "backend_translation",
                     )
-        roots: list[ShapeIR | SketchIR | ProfileIR] = []
+        roots: list[Shape3DIR | SketchIR | Shape2DIR] = []
         groups: list[ModelIR] = []
         placed: set[int] = set()
         symbolic: set[int] = set()
@@ -337,7 +346,7 @@ class AssemblyExecutor:
                     placed.add(id(obj))
             elif isinstance(obj, PlacementIR):
                 key = id(obj.target)
-                editable = bool(resolve_parameters(obj.xyz))
+                editable = bool(resolve_parameters(_placement_poses[id(obj)].position))
                 if key in symbolic or (editable and key in placed):
                     raise ForgeError(
                         "SYMBOLIC_OCCURRENCE_PLACEMENT_DEFERRED",
@@ -355,10 +364,15 @@ class AssemblyExecutor:
                     groups.append(ModelIR.for_local_plan(tuple(roots)))
                     roots = []
                 if isinstance(obj, ComponentIR):
-                    self.validate_plans(
-                        ModelIR.for_local_plan(obj.objects), obj, switches=switches
+                    materials.extend(
+                        self.validate_plans(
+                            ModelIR.for_local_plan(obj.objects),
+                            obj,
+                            switches=switches,
+                            _placement_poses=_placement_poses,
+                        )
                     )
-            elif isinstance(obj, (ShapeIR, SketchIR, ProfileIR)):
+            elif isinstance(obj, (Shape3DIR, SketchIR, Shape2DIR)):
                 roots.append(obj)
             else:
                 raise ForgeError(
@@ -370,7 +384,13 @@ class AssemblyExecutor:
             groups.append(ModelIR.for_local_plan(tuple(roots)))
         self._shape_translator.validate_copy_groups(groups)
         for group in groups:
-            self._shape_translator.plan_model(group, owner=owner, switches=switches)
+            commands, _ = self._shape_translator.plan_model(
+                group, owner=owner, switches=switches
+            )
+            materials.extend(
+                step.material for step in commands if step.material is not None
+            )
+        return tuple(materials)
 
     def _validate_occurrence_patterns(self, model: ModelIR, plan: AssemblyPlan) -> None:
         """Preflight the bounded exact first-root producer before any edits."""

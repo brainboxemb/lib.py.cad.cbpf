@@ -11,7 +11,7 @@ from cbpf.backend.solidcraft import (
     SolidCraftConnector,
     StubConnector,
 )
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 STEP = Path(__file__).resolve().parents[4]
@@ -36,7 +36,7 @@ def test_notifications_are_not_responses():
 
     backend.open()
     try:
-        result = backend.execute(ModelIR((ShapeIR(BoxIR(60, 40, 10)),)))
+        result = backend.execute(ModelIR((Shape3DIR(BoxIR(60, 40, 10)),)))
     finally:
         backend.close()
 
@@ -83,7 +83,7 @@ def test_invalid_or_mismatched_message_still_fails(message):
     backend.open()
     try:
         with pytest.raises(ForgeError) as caught:
-            backend.execute(ModelIR((ShapeIR(BoxIR(60, 40, 10)),)))
+            backend.execute(ModelIR((Shape3DIR(BoxIR(60, 40, 10)),)))
     finally:
         backend.close()
 
@@ -104,7 +104,7 @@ def test_notification_flood_is_bounded():
 
     backend.open()
     with pytest.raises(ForgeError, match="Too many notifications"):
-        backend.execute(ModelIR((ShapeIR(BoxIR(60, 40, 10)),)))
+        backend.execute(ModelIR((Shape3DIR(BoxIR(60, 40, 10)),)))
 
     with pytest.raises(ForgeError, match="unread response"):
         backend.close()

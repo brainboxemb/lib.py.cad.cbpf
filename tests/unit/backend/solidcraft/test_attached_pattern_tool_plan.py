@@ -12,14 +12,14 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face, ShapeIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face, Shape3DIR
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Direction, Faces, Plane
 
 
 def _intent(kind, count=1):
-    plate = ShapeIR(BoxIR(60, 40, 5), name="Plate")
+    plate = Shape3DIR(BoxIR(60, 40, 5), name="Plate")
     entities = (
         (Rectangle2DIR(4, 6, (-20, -10)),)
         if kind == "rectangle"
@@ -27,8 +27,8 @@ def _intent(kind, count=1):
     )
     sketch = SketchIR("Post", Face(plate, Faces.TOP), entities)
     height = ParameterIR("height_mm", LiteralIR(4), "mm")
-    seed = ShapeIR(ExtrudeIR(sketch, height))
-    tool = ShapeIR(
+    seed = Shape3DIR(ExtrudeIR(sketch, height))
+    tool = Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -40,7 +40,7 @@ def _intent(kind, count=1):
             reversed=(False, False),
         )
     )
-    return ShapeIR(BooleanIR(plate, tool, "join")), tool, seed
+    return Shape3DIR(BooleanIR(plate, tool, "join")), tool, seed
 
 
 @pytest.mark.verifies(
@@ -60,8 +60,8 @@ def test_attached_pattern_equivalent_plan(kind, count):
     assert root.geometry.right is tool
     assert tool.geometry.source is seed
     assert not tool.geometry.has_feature_source
-    applied = ShapeIR(BooleanIR(root.geometry.left, seed, "join"))
-    equivalent = ShapeIR(replace(tool.geometry, source=applied, operation_refs=(0,)))
+    applied = Shape3DIR(BooleanIR(root.geometry.left, seed, "join"))
+    equivalent = Shape3DIR(replace(tool.geometry, source=applied, operation_refs=(0,)))
     assert plan == ShapeTranslator().translate_shape(equivalent)
     assert len(plan) == 3
     assert isinstance(plan[1].command, ExtrudeCommand)
@@ -73,7 +73,7 @@ def test_attached_pattern_equivalent_plan(kind, count):
     assert plan[2].command.feature_sources == (1,)
     assert plan[2].target == 1 and plan[2].result_role == "single"
     sketch = SketchIR("Port", Face(root, Faces.FRONT), (Rectangle2DIR(2, 2),))
-    later = ShapeIR(BooleanIR(root, ShapeIR(ExtrudeIR(sketch, -2)), "cut"))
+    later = Shape3DIR(BooleanIR(root, Shape3DIR(ExtrudeIR(sketch, -2)), "cut"))
     next_plan = ShapeTranslator().translate_shape(later)
     assert next_plan[:3] == plan
     assert next_plan[-1].target == 2

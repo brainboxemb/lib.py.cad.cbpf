@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir import BoxIR, Circle2DIR, ModelIR, Shape3DIR, SketchIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR, ToObjectIR
 from cbpf.ir.parameter import ParameterIR
@@ -55,8 +55,8 @@ def test_finite_side_edits(initial, native_case, native_session, native_query):
     back, front = initial
     lower = _parameter("back_mm", back)
     upper = _parameter("front_mm", front)
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
-    cylinder = ShapeIR(
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
+    cylinder = Shape3DIR(
         ExtrudeIR(_profile(), (scale_scalar(lower, -1), upper)), name="Cylinder"
     )
     with native_session(output, command, role="build") as backend:
@@ -101,8 +101,8 @@ def test_reference_and_start_replay(mode, native_case, native_session, native_qu
     reach = _parameter("reach_mm", 20)
     extra = _parameter("extra_mm", 3)
     distance = _parameter("length_mm", 10)
-    upper = ConstructionPlaneIR(Plane.XY, origin=(0, 0, reach))
-    lower = ConstructionPlaneIR(Plane.XY, origin=(0, 0, scale_scalar(reach, -1)))
+    upper = ConstructionPlaneIR(Plane.XY, moves=((0, 0, reach),))
+    lower = ConstructionPlaneIR(Plane.XY, moves=((0, 0, scale_scalar(reach, -1)),))
     source = _profile()
     if mode == "positive":
         intent = ExtrudeIR(source, (0, ToObjectIR(upper, extra)))
@@ -114,8 +114,8 @@ def test_reference_and_start_replay(mode, native_case, native_session, native_qu
         intent = ExtrudeIR(source, distance, start_offset=extra, from_object=upper)
     else:
         intent = ExtrudeIR(source, distance, Direction.BOTH, start_offset=extra)
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
-    cylinder = ShapeIR(intent, name="Cylinder")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
+    cylinder = Shape3DIR(intent, name="Cylinder")
 
     def check(backend, reach, extra, distance):
         lo, hi = {
@@ -176,15 +176,15 @@ def test_exact_support_open_interval(both, native_case, native_session, native_q
     query = native_query
     height = _parameter("height_mm", 40)
     finite = _parameter("outward_mm", 0)
-    stock = ShapeIR(BoxIR(40, 40, height), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
-    tool = ShapeIR(
+    stock = Shape3DIR(BoxIR(40, 40, height), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(100, 0, 0), name="Witness")
+    tool = Shape3DIR(
         ExtrudeIR(
             _profile("Bore", Face(stock, Faces.TOP)),
             (None, None if both else finite),
         )
     )
-    result = ShapeIR(BooleanIR(stock, tool, "cut"))
+    result = Shape3DIR(BooleanIR(stock, tool, "cut"))
 
     def check(backend, height):
         bodies = {body.name: body for body in backend.measure()}
@@ -230,9 +230,11 @@ def test_to_next_tracks_nearest_body(native_case, native_session, native_query):
     path = output / "model.sc"
     query = native_query
     near = _parameter("near_mm", 20)
-    slab = ShapeIR(BoxIR(20, 20, 2), name="Near").translated(0, 0, add_scalar(near, 1))
-    far = ShapeIR(BoxIR(20, 20, 2), position=(0, 0, 41), name="Far")
-    cylinder = ShapeIR(ExtrudeIR(_profile(), None, to_next=True), name="Cylinder")
+    slab = Shape3DIR(BoxIR(20, 20, 2), name="Near").translated(
+        0, 0, add_scalar(near, 1)
+    )
+    far = Shape3DIR(BoxIR(20, 20, 2), position=(0, 0, 41), name="Far")
+    cylinder = Shape3DIR(ExtrudeIR(_profile(), None, to_next=True), name="Cylinder")
 
     def check(backend, distance):
         bodies = {body.name: body for body in backend.measure()}
@@ -280,13 +282,15 @@ def test_reference_join_keeps_stop_independent(
     path = output / "model.sc"
     query = native_query
     reach = _parameter("reach_mm", 30)
-    stock = ShapeIR(BoxIR(40, 40, 10), position=(0, 0, 5), name="Stock")
-    stop = ShapeIR(BoxIR(20, 20, 2), name="Stop").translated(0, 0, add_scalar(reach, 1))
-    plane = ConstructionPlaneIR(Plane.XY, origin=(0, 0, reach))
-    tool = ShapeIR(
+    stock = Shape3DIR(BoxIR(40, 40, 10), position=(0, 0, 5), name="Stock")
+    stop = Shape3DIR(BoxIR(20, 20, 2), name="Stop").translated(
+        0, 0, add_scalar(reach, 1)
+    )
+    plane = ConstructionPlaneIR(Plane.XY, moves=((0, 0, reach),))
+    tool = Shape3DIR(
         ExtrudeIR(_profile("Boss", Face(stock, Faces.TOP)), (0, ToObjectIR(plane)))
     )
-    result = ShapeIR(BooleanIR(stock, tool, "join"))
+    result = Shape3DIR(BooleanIR(stock, tool, "join"))
 
     def check(backend, height):
         bodies = {body.name: body for body in backend.measure()}
@@ -335,13 +339,13 @@ def test_exact_receiver_additional_modes(
     query = native_query
     height = _parameter("height_mm", 40)
     depth = _parameter("depth_mm", 5)
-    stock = ShapeIR(BoxIR(40, 40, height), name="Stock")
-    above = ShapeIR(BoxIR(20, 20, 2), position=(0, 0, 81), name="Above")
-    below = ShapeIR(BoxIR(20, 20, 2), position=(0, 0, -81), name="Below")
+    stock = Shape3DIR(BoxIR(40, 40, height), name="Stock")
+    above = Shape3DIR(BoxIR(20, 20, 2), position=(0, 0, 81), name="Above")
+    below = Shape3DIR(BoxIR(20, 20, 2), position=(0, 0, -81), name="Below")
     source = _profile("Bore", Face(stock, Faces.TOP))
     stop = ConstructionPlaneIR(
         Plane.XY,
-        origin=(0, 0, add_scalar(scale_scalar(height, 0.5), scale_scalar(depth, -1))),
+        moves=((0, 0, add_scalar(scale_scalar(height, 0.5), scale_scalar(depth, -1))),),
     )
     if mode == "outward_open":
         intent = ExtrudeIR(source, (scale_scalar(depth, -1), None))
@@ -351,7 +355,7 @@ def test_exact_receiver_additional_modes(
         intent = ExtrudeIR(source, None, Direction.NEGATIVE, to_next=True)
     else:
         intent = ExtrudeIR(source, (ToObjectIR(stop), 0))
-    result = ShapeIR(BooleanIR(stock, ShapeIR(intent), "cut"))
+    result = Shape3DIR(BooleanIR(stock, Shape3DIR(intent), "cut"))
 
     def check(backend, height_value, depth_value):
         bodies = {body.name: body for body in backend.measure()}

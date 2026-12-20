@@ -23,10 +23,9 @@ from cbpf.ir.shape import Reference
 from cbpf.ir.sketch import (
     Boolean2DIR,
     Circle2DIR,
-    ProfileIR,
-    ProfileMoveIR,
+    Entity2DIR,
     Rectangle2DIR,
-    SketchEntityIR,
+    Shape2DIR,
     SketchIR,
     Text2DIR,
 )
@@ -35,7 +34,7 @@ from cbpf.shared.geometry.direction import Direction
 from cbpf.shared.geometry.frame import XYZ, dot
 from cbpf.shared.geometry.plane import Plane, standard_frame
 
-Entity = SketchEntityIR
+Entity = Entity2DIR
 
 
 @dataclass(frozen=True)
@@ -81,7 +80,7 @@ class ExtrudePlan:
     def independent_text(self) -> bool:
         """Identify the independent lettering result from the authored sketch."""
         return isinstance(self.sketch.plane, Plane) and any(
-            isinstance(entity, Text2DIR) for entity in self.sketch.entities
+            isinstance(entity, Text2DIR) for entity in self.sketch.entity_geometries()
         )
 
 
@@ -152,7 +151,7 @@ class ExtrudeTranslator:
             command = replace(command, points=intent.profiles.points)
         elif isinstance(intent.profiles, PatternProfileSelectionIR):
             pattern_selection = intent.profiles
-        elif sketch.patterns:
+        elif sketch.operations:
             command = replace(command, all_profiles=True)
         datum = None
         if isinstance(sketch.plane, Reference):
@@ -172,7 +171,7 @@ class ExtrudeTranslator:
         )
 
     def _material(
-        self, source: ProfileIR
+        self, source: Shape2DIR
     ) -> tuple[tuple[Entity, ...], tuple[int, ...]]:
         if isinstance(source, Boolean2DIR):
             left, right = _entity(source.left), _entity(source.right)
@@ -241,12 +240,11 @@ def _interval_command(
     )
 
 
-def _entity(source: ProfileIR) -> Entity:
-    if isinstance(source, SketchEntityIR):
-        return source
-    if isinstance(source, ProfileMoveIR):
-        return _entity(source.source).translated(*source.offset)
-    raise _unsupported()
+def _entity(source: Shape2DIR) -> Entity:
+    entity = source.entity_geometry()
+    if entity is None:
+        raise _unsupported()
+    return entity
 
 
 def _contains(outer: Entity, inner: Entity) -> bool:

@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir.shape import BodyPatternIR, ShapeIR
+from cbpf.ir.shape import BodyPatternIR, Shape3DIR
 
 
 @pytest.mark.verifies(
@@ -50,7 +50,7 @@ model = group.circular_pattern(count=2, angle=360)
     with forge_session(output, command) as (forge, backend):
         model = forge.load_model(source, filename="complete_set.py")
         (root,) = model.objects
-        assert isinstance(root, ShapeIR)
+        assert isinstance(root, Shape3DIR)
         assert isinstance(root.geometry, BodyPatternIR)
         assert isinstance(root.geometry.source.geometry, BodyPatternIR)
         assert not root.geometry.has_feature_source
@@ -144,7 +144,7 @@ model = grid.circular_pattern(count=copies, angle=sweep)
     with forge_session(output, command) as (forge, backend):
         model = forge.load_model(source, filename="complete_set_outer.py")
         (root,) = model.objects
-        assert isinstance(root, ShapeIR)
+        assert isinstance(root, Shape3DIR)
         assert isinstance(root.geometry, BodyPatternIR)
         assert not root.geometry.has_feature_source
         authored = model.to_dict()

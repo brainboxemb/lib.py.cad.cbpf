@@ -41,7 +41,7 @@ parameters:
   - {name: length, type: Scalar, kind: keyword-only, unit: mm, description: "Positive hem length."}
   - {name: gap, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive gap."}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse hem direction."}
-returns: Shape
+returns: Shape3D
 return_description: The sheet with its added hems.
 examples:
   - name: Hem

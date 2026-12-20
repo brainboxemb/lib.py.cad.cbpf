@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.primitives3d import ConeIR, CylinderIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR
 from cbpf.shared.diagnostics import ForgeError
@@ -22,10 +22,10 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
     """
     operation = "join" if kind == "cylinder-join" else "cut"
     kind = kind.split("-")[0]
-    base = ShapeIR(BoxIR(60, 40, 8), name="Plate")
+    base = Shape3DIR(BoxIR(60, 40, 8), name="Plate")
     primitive = CylinderIR(5, 20) if kind == "cylinder" else ConeIR(5, 20, 2)
-    tool = ShapeIR(primitive, position=(-10, 0, 0))
-    applied = ShapeIR(BooleanIR(base, tool, operation))
+    tool = Shape3DIR(primitive, position=(-10, 0, 0))
+    applied = Shape3DIR(BooleanIR(base, tool, operation))
     if operation == "join":
         intent = BodyPatternIR(
             applied,
@@ -42,7 +42,7 @@ def test_direct_cut_pattern_uses_native_feature_response(kind, fault):
         intent = BodyPatternIR(
             applied, "linear", (2,), (12,), (1, 0, 0), operation_refs=(0,)
         )
-    root = ShapeIR(intent)
+    root = Shape3DIR(intent)
 
     box = {
         "command": "solid.box",

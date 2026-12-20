@@ -4,6 +4,8 @@ import pytest
 
 from cbpf import Axis, Box, Circle2D, ForgeError, Hole, Parameter, Sketch, Vector
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.profile import Move2DIR
+from cbpf.ir.primitives2d.circle import Circle2DIR
 
 
 @pytest.mark.parametrize("count", [0, -1, 2.5, True, 501])
@@ -260,3 +262,53 @@ def test_generated_position_remains_authorable(domain):
                 circle, count=(4, 3), spacing=12, alignment="center", suppress=[(2, 1)]
             )
         assert sketch.to_ir().patterns[0].suppress == ((2, 1),)
+
+
+def test_pattern_retains_local_address_after_source_move():
+    """Given: A circle and an associative grid with one omitted position.
+    When: Move the circle after authoring the grid.
+    Then: The grid resolves the current expression and its evaluated circle.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.rectangular_pattern(seed, count=(3, 3), spacing=20, suppress=[(1, 1)])
+        seed.move(x=5)
+        seed.move(y=3)
+    intent = sketch.to_ir()
+    (pattern,) = intent.operations
+    moved = intent.entity_source(0)
+    assert isinstance(moved, Move2DIR)
+    assert isinstance(moved.source, Move2DIR)
+    assert intent.operation_source(pattern) is moved
+    assert pattern.source.index == 0
+    assert pattern.source.kind == "entity"
+    assert intent.entity_geometry(0) == Circle2DIR(8, (5, 3))
+
+
+def test_chained_pattern_keeps_operation_indices_after_entity_moves():
+    """Given: A circle and an associative circular pattern followed by a mirror.
+    When: Move the seed again and append another independent entity.
+    Then: Preserve the entity address, pattern address and exact history.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=8).move(x=30)
+        row = sketch.circular_pattern(seed, count=3, angle=180)
+        sketch.mirror(row, Axis.X)
+        seed.move(y=5)
+        Circle2D(d=4).move(x=-20)
+    intent = sketch.to_ir()
+    pattern, mirror = intent.operations
+    moved = intent.entity_source(0)
+    assert isinstance(moved, Move2DIR)
+    assert isinstance(moved.source, Move2DIR)
+    assert moved.source.offset == (30, 0)
+    assert moved.offset == (0, 5)
+    assert moved.operations[0] is moved.source
+    assert moved.operations[1] is moved
+    assert seed.to_ir() is moved
+    assert intent.entity_source(1) is not moved
+    assert intent.operation_source(pattern) is moved
+    assert intent.operation_source(mirror) is pattern
+    assert pattern.source.to_dict() == {"kind": "entity", "index": 0}
+    assert mirror.source.to_dict() == {"kind": "operation", "index": 0}
+    assert intent.entity_geometry(0) == Circle2DIR(8, (30, 5))

@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BooleanIR, Circle2DIR, ExtrudeIR, Rectangle2DIR, ShapeIR, SketchIR
+from cbpf.ir import BooleanIR, Circle2DIR, ExtrudeIR, Rectangle2DIR, Shape3DIR, SketchIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR, ScalarIR, scalar_value
 from cbpf.ir.shape import Reference
@@ -36,7 +36,7 @@ def test_standard_plane_caps(plane, positive, negative, axis, sign, direction, e
     """
     distance = ParameterIR("depth_mm", LiteralIR(12), "mm")
     sketch = SketchIR("Base", plane, (Rectangle2DIR(40, 30),), offset=3)
-    owner = ShapeIR(ExtrudeIR(sketch, distance, direction))
+    owner = Shape3DIR(ExtrudeIR(sketch, distance, direction))
 
     for name, extent, outward in (
         (positive, extents[1], sign),
@@ -60,7 +60,7 @@ def test_translated_cap_keeps_symbolic_offset():
     depth = ParameterIR("depth_mm", LiteralIR(12), "mm")
     shift = ParameterIR("shift_mm", LiteralIR(5), "mm")
     sketch = SketchIR("Base", Plane.XZ, (Rectangle2DIR(40, 30),))
-    owner = ShapeIR(ExtrudeIR(sketch, depth)).translated(0, shift, 0)
+    owner = Shape3DIR(ExtrudeIR(sketch, depth)).translated(0, shift, 0)
 
     origin, basis = Reference(owner, "front").extrusion_datum()
 
@@ -77,7 +77,7 @@ def test_side_datum_is_not_frozen_from_initial_profile():
     Then: Unsupported material extrema are rejected without numeric fallback.
     """
     sketch = SketchIR("Base", Plane.XZ, (Rectangle2DIR(40, 30), Circle2DIR(10)))
-    owner = ShapeIR(ExtrudeIR(sketch, 12))
+    owner = Shape3DIR(ExtrudeIR(sketch, 12))
 
     with pytest.raises(ForgeError, match="Side datums"):
         Reference(owner, "top").extrusion_datum()
@@ -113,7 +113,7 @@ def test_symbolic_rectangle_side_datums(plane, name, point, normal):
     sketch = SketchIR(
         "Base", plane, (Rectangle2DIR(width, height, (position, -2)),), offset=3
     )
-    owner = ShapeIR(ExtrudeIR(sketch, 12))
+    owner = Shape3DIR(ExtrudeIR(sketch, 12))
 
     origin, basis = Reference(owner, name).extrusion_datum()
 
@@ -130,7 +130,7 @@ def test_other_exact_side_profiles(profile):
     When: The right datum is resolved.
     Then: The plane is exactly 20 mm from the profile origin.
     """
-    owner = ShapeIR(ExtrudeIR(profile, 12))
+    owner = Shape3DIR(ExtrudeIR(profile, 12))
     assert Reference(owner, "right").frame().point == (20, 0, 0)
 
 
@@ -143,7 +143,7 @@ def test_literal_rotation_preserves_symbolic_datum_origin():
     """
     depth = ParameterIR("depth_mm", LiteralIR(12), "mm")
     shift = ParameterIR("shift_mm", LiteralIR(5), "mm")
-    owner = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), depth))
+    owner = Shape3DIR(ExtrudeIR(Rectangle2DIR(40, 30), depth))
     owner = owner.translated(shift, 0, 0).rotated(0, 90, 0)
 
     origin, basis = Reference(owner, "top").extrusion_datum()
@@ -163,7 +163,7 @@ def test_symbolic_rotation_is_explicitly_unsupported():
     Then: The unqualified symbolic orientation is rejected explicitly.
     """
     angle = ParameterIR("angle_deg", LiteralIR(90), "deg")
-    owner = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 12)).rotated(0, angle, 0)
+    owner = Shape3DIR(ExtrudeIR(Rectangle2DIR(40, 30), 12)).rotated(0, angle, 0)
     with pytest.raises(ForgeError, match="Symbolic angular datum orientation"):
         Reference(owner, "top").extrusion_datum()
 
@@ -176,7 +176,7 @@ def test_literal_interval_caps():
     Then: Their X coordinates are -2 and +7, respectively.
     """
     sketch = SketchIR("Base", Plane.YZ, (Rectangle2DIR(40, 30),))
-    owner = ShapeIR(ExtrudeIR(sketch, (-2, 7)))
+    owner = Shape3DIR(ExtrudeIR(sketch, (-2, 7)))
 
     assert Reference(owner, "left").frame().point == (-2, 0, 0)
     assert Reference(owner, "right").frame().point == (7, 0, 0)
@@ -191,16 +191,16 @@ def test_joined_datum_is_current_not_historical():
     """
     depth = ParameterIR("depth_mm", LiteralIR(10), "mm")
     extension = ParameterIR("extension_mm", LiteralIR(3), "mm")
-    base = ShapeIR(
+    base = Shape3DIR(
         ExtrudeIR(SketchIR("Base", Plane.XZ, (Rectangle2DIR(60, 40),)), depth)
     )
-    guide = ShapeIR(
+    guide = Shape3DIR(
         ExtrudeIR(
             SketchIR("Guide", Reference(base, "back"), (Rectangle2DIR(20, 10),)),
             extension,
         )
     )
-    joined = ShapeIR(BooleanIR(base, guide))
+    joined = Shape3DIR(BooleanIR(base, guide))
 
     origin, basis = Reference(joined, "back").extrusion_datum()
 
@@ -218,9 +218,9 @@ def test_current_cut_datum_does_not_inherit_the_left_bound():
     When: The current body top frame is requested.
     Then: No left-operand bound is silently substituted.
     """
-    base = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 12))
-    tool = ShapeIR(ExtrudeIR(Rectangle2DIR(40, 30), 4))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    base = Shape3DIR(ExtrudeIR(Rectangle2DIR(40, 30), 12))
+    tool = Shape3DIR(ExtrudeIR(Rectangle2DIR(40, 30), 4))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
 
     with pytest.raises(ForgeError, match="Composite references"):
         Reference(cut, "top").frame()

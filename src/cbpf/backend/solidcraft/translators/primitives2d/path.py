@@ -1,25 +1,33 @@
-"""Native contour translation: batched lines, exact arcs and fillets."""
+"""Native path translation: closed contours and open guides."""
 
 from cbpf.backend.solidcraft.commands.sketch import (
     SketchArcCommand,
     SketchEntityCommand,
     SketchFilletCommand,
     SketchPolylineCommand,
+    SketchTangentArcCommand,
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
-from cbpf.ir.scalar import ScalarIR, add_scalar
-from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, LineSegmentIR
+from cbpf.ir.primitives2d.path import (
+    ArcThroughSegmentIR,
+    LineSegmentIR,
+    PathIR,
+    TangentArcSegmentIR,
+)
+from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 
-class ContourTranslator(EntityTranslator[ContourIR]):
-    """Translate a closed contour without approximating its geometry."""
+class PathTranslator(EntityTranslator[PathIR]):
+    """Translate exact closed or open paths without approximating geometry."""
 
-    geometry_type = ContourIR
+    geometry_type = PathIR
 
-    def translate(self, entity: ContourIR) -> tuple[SketchEntityCommand, ...]:
+    def translate(self, entity: PathIR) -> tuple[SketchEntityCommand, ...]:
         """Batch straight runs, emit exact arcs, then bind native fillets."""
+        if not entity.closed:
+            return _translate_open_chain(entity)
         if len(entity.vertices) > 10000:
             raise ForgeError(
                 "BACKEND_UNSUPPORTED_OPERATION",
@@ -89,3 +97,44 @@ def _point(
         native_scalar(add_scalar(point[0], dx)),
         native_scalar(add_scalar(point[1], dy)),
     )
+
+
+def _translate_open_chain(chain: PathIR) -> tuple[SketchEntityCommand, ...]:
+    commands: list[SketchEntityCommand] = []
+    for i, segment in enumerate(chain.segments):
+        start, end = chain.vertices[i].point, chain.vertices[i + 1].point
+        if isinstance(segment, TangentArcSegmentIR):
+            commands.append(
+                SketchTangentArcCommand(
+                    chain.segments[i - 1].name,
+                    (scalar_value(end[0]), scalar_value(end[1])),
+                    segment.name,
+                )
+            )
+        elif isinstance(segment, ArcThroughSegmentIR):
+            commands.append(
+                SketchArcCommand(
+                    (native_scalar(start[0]), native_scalar(start[1])),
+                    (native_scalar(end[0]), native_scalar(end[1])),
+                    (
+                        native_scalar(segment.through[0]),
+                        native_scalar(segment.through[1]),
+                    ),
+                    segment.name,
+                    continuation=bool(commands),
+                )
+            )
+        else:
+            points = tuple(
+                (native_scalar(p[0]), native_scalar(p[1])) for p in (start, end)
+            )
+            commands.append(
+                SketchPolylineCommand(
+                    points,
+                    (segment.name,),
+                    closed=False,
+                    continuation=bool(commands),
+                    connect=True,
+                )
+            )
+    return tuple(commands)

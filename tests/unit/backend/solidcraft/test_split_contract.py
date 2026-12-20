@@ -9,7 +9,7 @@ from cbpf.backend.solidcraft.results import (
     validate_transition,
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.shape import SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
@@ -21,9 +21,9 @@ def test_partition_plan_and_exact_binding():
     When: Plan the neutral partition.
     Then: Bind one exact source to one plane operation and retain all results.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), name="Sentinel")
-    model = ModelIR((witness, ShapeIR(SplitIR(stock, Plane.YZ))))
+    stock = Shape3DIR(BoxIR(20, 8, 6), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), name="Sentinel")
+    model = ModelIR((witness, Shape3DIR(SplitIR(stock, Plane.YZ))))
     commands, roots = ShapeTranslator().plan_model(model)
     assert len(commands) == 3
     assert roots == (0, 2)

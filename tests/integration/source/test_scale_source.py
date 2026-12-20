@@ -3,7 +3,7 @@
 import pytest
 
 from cbpf.forge import Forge
-from cbpf.ir.shape import ScaleIR, ShapeIR
+from cbpf.ir.shape import ScaleIR, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 SOURCE = """\
@@ -29,8 +29,8 @@ def test_scale_file_memory_and_explicit_selection(tmp_path):
     implicit = forge.load_model(SOURCE)
     assert forge.load_file_model(path).to_dict() == implicit.to_dict()
     scaled, witness = implicit.objects
-    assert isinstance(scaled, ShapeIR) and isinstance(scaled.geometry, ScaleIR)
-    assert isinstance(witness, ShapeIR) and witness.name == "Sentinel"
+    assert isinstance(scaled, Shape3DIR) and isinstance(scaled.geometry, ScaleIR)
+    assert isinstance(witness, Shape3DIR) and witness.name == "Sentinel"
     selected = forge.load_model(SOURCE + "\nmodel = scaled\n")
     assert selected.to_dict()["objects"] == implicit.to_dict()["objects"][:1]
     assert {p.name: p.unit for p in selected.parameters} == {

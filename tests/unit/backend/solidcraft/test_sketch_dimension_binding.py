@@ -21,17 +21,16 @@ from cbpf.backend.solidcraft.sketch_projection import (
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import (
+from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
     LineSegmentIR,
+    PathIR,
+    PathVertexIR,
 )
-from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_dimensions import (
@@ -172,11 +171,11 @@ def test_seed_inference_is_disabled_only_when_explicitly_requested():
     When: Translate both through the existing sketch translator.
     Then: Only the related seed suppresses inferred line constraints.
     """
-    path = ContourIR(
+    path = PathIR(
         (
-            ContourVertexIR((2, 3), "a"),
-            ContourVertexIR((12, 3), "b"),
-            ContourVertexIR((12, 13), "c"),
+            PathVertexIR((2, 3), "a"),
+            PathVertexIR((12, 3), "b"),
+            PathVertexIR((12, 13), "c"),
         ),
         (LineSegmentIR("floor"), LineSegmentIR("side"), LineSegmentIR("diagonal")),
     )
@@ -206,8 +205,8 @@ def test_arc_seed_joins_only_observed_authored_endpoints():
     When: Bind its drawing runs to the returned curve identities.
     Then: Disable proximity joins and explicitly share the two vertices.
     """
-    path = ContourIR(
-        (ContourVertexIR((10, 0), "a"), ContourVertexIR((0, 10), "b")),
+    path = PathIR(
+        (PathVertexIR((10, 0), "a"), PathVertexIR((0, 10), "b")),
         (ArcThroughSegmentIR("arc", (7, 7)), LineSegmentIR("chord")),
     )
     sketch = SketchIR(
@@ -247,8 +246,8 @@ def test_observed_reversed_arc_roles():
     When: Bind the arc and its closing chord.
     Then: Use the observed reversed endpoint aliases for both joins and anchors.
     """
-    path = ContourIR(
-        (ContourVertexIR((10, 0), "a"), ContourVertexIR((0, -10), "b")),
+    path = PathIR(
+        (PathVertexIR((10, 0), "a"), PathVertexIR((0, -10), "b")),
         (ArcThroughSegmentIR("arc", (7, -7)), LineSegmentIR("chord")),
     )
     sketch = SketchIR(
@@ -354,15 +353,23 @@ def test_geometric_reply_must_prove_new_constraint(change):
 
 
 def _coordinate_sketch():
-    end = SketchReferenceIR("vertex", member=1)
+    end = SketchReferenceIR("vertex", 0, 1)
     return SketchIR(
         "Coordinate",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(((0, 0), (11, 7)), (LineSegmentIR("line"),)),
+        (
+            PathIR(
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((11, 7)),
+                ),
+                (LineSegmentIR("line"),),
+                closed=False,
+            ),
+        ),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchCoordinateDimensionIR(end, "x", 12),
                 SketchCoordinateDimensionIR(end, "y", 8),
@@ -438,8 +445,8 @@ def test_coordinate_binding_uses_authored_arc_endpoint_order():
     When: Bind a coordinate on its authored first vertex.
     Then: Use the actual reversed member alias rather than a guessed start.
     """
-    path = ContourIR(
-        (ContourVertexIR((10, 0), "a"), ContourVertexIR((0, -10), "b")),
+    path = PathIR(
+        (PathVertexIR((10, 0), "a"), PathVertexIR((0, -10), "b")),
         (ArcThroughSegmentIR("arc", (7, -7)), LineSegmentIR("chord")),
     )
     sketch = SketchIR(
@@ -540,27 +547,28 @@ def test_open_arc_observed_continuation():
     When: Bind the adjacent drawing commands.
     Then: Join only the actual shared endpoint; never close the path.
     """
-    chain = OpenChainIR(
-        ((0, 0), (10, 0), (15, -5), (15, -15)),
+    chain = PathIR(
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((10, 0)),
+            PathVertexIR((15, -5)),
+            PathVertexIR((15, -15)),
+        ),
         (
             LineSegmentIR("lead"),
             ArcThroughSegmentIR("arc", (13, -1)),
             LineSegmentIR("tail"),
         ),
+        closed=False,
     )
     sketch = SketchIR(
         "OpenArc",
         Plane.XY,
-        (),
-        open_chain=chain,
+        (chain,),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
-            (
-                SketchLengthDimensionIR(
-                    SketchReferenceIR("curve", member=1), "radius", 5
-                ),
-            ),
+            (0,),
+            (SketchReferenceIR("vertex", 0, 0),),
+            (SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 1), "radius", 5),),
         ),
     )
     _, first, arc, tail, _ = SketchTranslator().translate(sketch)
@@ -574,7 +582,7 @@ def test_open_arc_observed_continuation():
 
 
 def _projection_model():
-    source = ShapeIR(ExtrudeIR(SketchIR("Source", Plane.XY, (Circle2DIR(10),)), 2))
+    source = Shape3DIR(ExtrudeIR(SketchIR("Source", Plane.XY, (Circle2DIR(10),)), 2))
     projection = SketchProjectionIR(source, SketchReferenceIR("curve", 0))
     target = SketchIR(
         "Target",
@@ -593,7 +601,7 @@ def _projection_model():
             ),
         ),
     )
-    return source, ShapeIR(ExtrudeIR(target, -3)), target
+    return source, Shape3DIR(ExtrudeIR(target, -3)), target
 
 
 @pytest.mark.verifies("VER-SKPROJ-BIND", id="TEST-SKPROJ-PLAN")

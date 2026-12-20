@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ComponentIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, Shape3DIR
 from cbpf.ir.component import OccurrenceIR, OccurrencePatternIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
@@ -28,13 +28,13 @@ def test_root_occurrence_row_in_parent_axes(
     height = ParameterIR("height_mm", LiteralIR(4), "mm")
     offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
     part = ComponentIR(
-        "Part", (ShapeIR(BoxIR(6, 4, height), anchor="bottom", name="Block"),)
+        "Part", (Shape3DIR(BoxIR(6, 4, height), anchor="bottom", name="Block"),)
     )
     sibling = OccurrenceIR(part, "Sibling", inherit_pose=False)
     other = ComponentIR(
-        "Other", (ShapeIR(BoxIR(3, 5, 2), anchor="bottom", name="OtherBlock"),)
+        "Other", (Shape3DIR(BoxIR(3, 5, 2), anchor="bottom", name="OtherBlock"),)
     )
-    sentinel = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
+    sentinel = Shape3DIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
     directions = (
         (1, 0, 0),
         (0, 1, 0),
@@ -222,13 +222,15 @@ def test_root_subassembly_pattern_preserves_nested_definitions(
     height = ParameterIR("height_mm", LiteralIR(4), "mm")
     offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
     a = ComponentIR(
-        "PartA", (ShapeIR(BoxIR(6, 4, height), anchor="bottom", name="BlockA"),)
+        "PartA", (Shape3DIR(BoxIR(6, 4, height), anchor="bottom", name="BlockA"),)
     )
-    b = ComponentIR("PartB", (ShapeIR(BoxIR(3, 5, 2), anchor="bottom", name="BlockB"),))
+    b = ComponentIR(
+        "PartB", (Shape3DIR(BoxIR(3, 5, 2), anchor="bottom", name="BlockB"),)
+    )
     group = ComponentIR(
         "Group", (a, b, PlacementIR(b, "at", (12, 0, 0))), assembly=True
     )
-    sentinel = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
+    sentinel = Shape3DIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
     count = ParameterIR("count_n", LiteralIR(initial_count), "")
     pitch = ParameterIR("pitch_mm", LiteralIR(15), "mm")
     model = ModelIR(
@@ -373,10 +375,10 @@ def test_root_pattern_retained_member_identity(
     height = ParameterIR("height_mm", LiteralIR(4), "mm")
     offset = ParameterIR("offset_mm", LiteralIR(20), "mm")
     part = ComponentIR(
-        "Part", (ShapeIR(BoxIR(6, 4, height), anchor="bottom", name="Block"),)
+        "Part", (Shape3DIR(BoxIR(6, 4, height), anchor="bottom", name="Block"),)
     )
     sibling = OccurrenceIR(part, "Sibling", inherit_pose=False)
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(0, 100, 1), name="Sentinel")
     count = ParameterIR("count_n", LiteralIR(2), "")
     pitch = ParameterIR("pitch_mm", LiteralIR(15), "mm")
     model = ModelIR(

@@ -21,7 +21,8 @@ class Pose:
     rotation: Matrix3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 
     def apply(self, action: PlacementIR) -> Pose:
-        """Apply one ordered placement action without freezing translations."""
+        """Apply an action with authored coordinates, not relative datums."""
+        assert action.xyz is not None, "Relative placement requires owner context."
         if action.operation == "move":
             return Pose(add_xyz(self.position, action.xyz), self.rotation)
         if action.operation == "rotate":

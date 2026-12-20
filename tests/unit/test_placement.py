@@ -15,9 +15,10 @@ from cbpf import (
 )
 from cbpf.forge import Forge
 from cbpf.frontend.authoring import collect_roots
+from cbpf.frontend.components.component import ordered_occurrence_roots
 from cbpf.ir import ModelIR, PlacementIR
 from cbpf.ir.component import JointIR
-from cbpf.ir.pose import Pose
+from cbpf.ir.pose import OwnerPoses, Pose
 
 
 def test_pose_order_and_absolute_position():
@@ -148,14 +149,17 @@ def test_shared_placement_preserves_action_and_reference_identity(linked):
             "move",
             "rotate",
             "at",
-            "at",
-            "at",
+            "align",
+            "on",
         ]
         assert all(action.target is intent for action in actions)
         assert actions[3].relative.child.path[0] is intent
         assert actions[4].relative.support.path[0] is support.to_ir()
         assert actions[4].relative.child.path[0] is intent
-        assert actions[4].xyz == (2, 3, 7)
+        assert actions[4].xyz is None
+        poses = OwnerPoses.from_objects(ordered_occurrence_roots(roots.values()))
+        assert poses.pose_of(intent).position == (2, 3, 7)
+        assert poses.pose_of(copy.to_ir()).position == (2, 3, 7)
         before = tuple(roots.values())
         with Component("Other"):
             Box(2, 2, 2)

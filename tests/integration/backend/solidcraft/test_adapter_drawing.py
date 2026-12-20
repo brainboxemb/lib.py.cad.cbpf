@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from cbpf.ir import BooleanIR, BoxIR, ComponentIR, CylinderIR, ModelIR, ShapeIR
+from cbpf.ir import BooleanIR, BoxIR, ComponentIR, CylinderIR, ModelIR, Shape3DIR
 from cbpf.ir.drawing import (
     DrawingDimension,
     DrawingIR,
@@ -25,10 +25,10 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
           metadata, export options and persisted sheets match the declaration.
     """
     output, command = native_case("drawing_native")
-    blank = ShapeIR(BoxIR(80, 50, 8), name="PlateBody")
-    bore = ShapeIR(CylinderIR(10, 12))
-    plate = ComponentIR("Plate", (ShapeIR(BooleanIR(blank, bore, "cut")),))
-    other = ComponentIR("Other", (ShapeIR(BoxIR(20, 20, 20), name="OtherBody"),))
+    blank = Shape3DIR(BoxIR(80, 50, 8), name="PlateBody")
+    bore = Shape3DIR(CylinderIR(10, 12))
+    plate = ComponentIR("Plate", (Shape3DIR(BooleanIR(blank, bore, "cut")),))
+    other = ComponentIR("Other", (Shape3DIR(BoxIR(20, 20, 20), name="OtherBody"),))
     first = DrawingIR(plate, "SamplePlate")
     second = DrawingIR(
         plate,

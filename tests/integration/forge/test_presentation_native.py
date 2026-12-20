@@ -6,7 +6,7 @@ from dataclasses import asdict
 
 import pytest
 
-from cbpf import Box, Cylinder, ForgeError, Parameter
+from cbpf import Anchor, Box, Cylinder, ForgeError, Parameter, feature
 from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
@@ -216,3 +216,45 @@ def _check_body(query, backend, name, volume, color):
     assert part["material"] == "PETG prototype"
     look = query(backend, "appearance.list", {"body": name})
     assert look["body"]["appearance"]["color"].upper() == color
+
+
+def test_literal_placement_preserves_final_material_and_appearance(
+    native_case, native_query
+):
+    """Given: Two annotated Boxes, one with an independently named creation.
+    When: Replace an earlier material, position both and execute the model.
+    Then: The final bounds, mass and appearance agree, with one material definition.
+    """
+    output, command = native_case("public_placed_presentation")
+    ordinary = Box(20, 10, 5, name="Ordinary")
+    with feature("Blank"):
+        named = Box(20, 10, 5, name="Named")
+    roots = []
+    for shape, x in ((ordinary, 20), (named, 60)):
+        moved = (
+            shape.with_material("PETG prototype", density_g_cm3=1.5)
+            .with_appearance("#B80D0A")
+            .move(x=5)
+        )
+        final = moved.with_material(
+            "PETG prototype", density_g_cm3=1.27, color="#30343B"
+        ).at(x=x, z=10, anchor=Anchor.TOP)
+        roots.append(final.to_ir())
+    forge = Forge()
+    backend = SolidCraftBackend(command, workspace=output)
+    forge.configure_backend(backend)
+    with forge:
+        forge.execute(ModelIR(tuple(roots)))
+        bodies = {body.name: body for body in forge.measure()}
+        for name, x in (("Ordinary", 20), ("Named", 60)):
+            body = bodies[name]
+            assert body.minimum == pytest.approx((x - 10, -5, 5))
+            assert body.maximum == pytest.approx((x + 10, 5, 10))
+            _check_body(native_query, backend, name, 1000, "#B80D0A")
+        material_commands = [
+            item.to_dict()
+            for item in backend.last_commands
+            if item.to_dict()["command"] == "material.create"
+        ]
+        assert len(material_commands) == 1
+        forge.save(output / "model.sc")

@@ -7,6 +7,7 @@ from cbpf.ir.component import (
     PlacementIR,
 )
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.geometry import Shape2DIR, ShapeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR, SphereIR, TorusIR
@@ -16,7 +17,6 @@ from cbpf.ir.shape import (
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BodyRotateIR,
@@ -25,17 +25,19 @@ from cbpf.ir.shape import (
     EdgeModifierIR,
     FeatureMirrorIR,
     HoleIR,
+    Move3DIR,
+    Position3DIR,
     ScaleIR,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
     SplitIR,
 )
 from cbpf.ir.sketch import (
     ArcThroughSegmentIR,
     Circle2DIR,
-    ContourIR,
-    ContourVertexIR,
     LineSegmentIR,
+    PathIR,
+    PathVertexIR,
     Rectangle2DIR,
     SketchIR,
 )
@@ -47,7 +49,8 @@ __all__ = [
     "AttachmentIR",
     "BodyCopyIR",
     "BodyMirrorIR",
-    "BodyMoveIR",
+    "Move3DIR",
+    "Position3DIR",
     "BodyPatternIR",
     "BodyRenameIR",
     "BodyRotateIR",
@@ -59,12 +62,12 @@ __all__ = [
     "BoxIR",
     "Circle2DIR",
     "ComponentIR",
-    "ContourIR",
-    "ContourVertexIR",
     "ConeIR",
     "CylinderIR",
     "ExtrudeIR",
     "LineSegmentIR",
+    "PathIR",
+    "PathVertexIR",
     "LoftIR",
     "ModelIR",
     "OccurrenceIR",
@@ -73,6 +76,8 @@ __all__ = [
     "Rectangle2DIR",
     "RevolveIR",
     "ShapeIR",
+    "Shape2DIR",
+    "Shape3DIR",
     "ShellIR",
     "ScaleIR",
     "SplitIR",

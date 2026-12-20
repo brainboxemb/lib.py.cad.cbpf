@@ -97,8 +97,8 @@ def test_oval_keeps_own_origin_and_symbolic_anchor():
     assert isinstance(intent.geometry, ShellIR)
     extrusion = intent.geometry.source.geometry
     assert extrusion.direction.value == "negative"
-    assert extrusion.source.entities[0].position[0].evaluate() == -30
-    assert extrusion.source.entities[0].position[1].evaluate() == 20
+    assert extrusion.source.entity_geometry(0).position[0].evaluate() == -30
+    assert extrusion.source.entity_geometry(0).position[1].evaluate() == 20
 
 
 @pytest.mark.verifies("VER-TUBE-RECT-INTENT", id="TEST-TUBE-RECT-INTENT")

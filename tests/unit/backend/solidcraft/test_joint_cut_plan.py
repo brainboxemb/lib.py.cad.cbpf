@@ -14,7 +14,7 @@ from cbpf.ir import (
     ModelIR,
     OccurrenceIR,
     Rectangle2DIR,
-    ShapeIR,
+    Shape3DIR,
     SketchIR,
 )
 from cbpf.ir.component import OccurrenceDatum
@@ -27,11 +27,11 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.profile_selection import PointProfileSelectionIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import (
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     Face,
     JointCutIR,
+    Move3DIR,
     Reference,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -41,10 +41,10 @@ from cbpf.shared.geometry import Anchor, Direction, Faces, Plane
 def _operands():
     depth = ParameterIR("depth_mm", LiteralIR(2), "mm")
     width = ParameterIR("width_mm", LiteralIR(5), "mm")
-    left = ShapeIR(BoxIR(width, 5, 10), position=(2.5, 2.5, 5), name="A")
-    right = ShapeIR(BoxIR(5, 5, 10), position=(12.5, 2.5, 5), name="B")
+    left = Shape3DIR(BoxIR(width, 5, 10), position=(2.5, 2.5, 5), name="A")
+    right = Shape3DIR(BoxIR(5, 5, 10), position=(12.5, 2.5, 5), name="B")
     sketch = SketchIR("Cutters", Plane.XY, (Rectangle2DIR(40, 7, (18, 2.5)),))
-    tool = ShapeIR(ExtrudeIR(sketch, depth))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth))
     return left, right, tool
 
 
@@ -55,7 +55,7 @@ def test_joint_cut_has_no_privileged_receiver():
     Then: Retain ordered dependencies and no scalar receiver or engine handles.
     """
     left, right, tool = _operands()
-    root = ShapeIR(JointCutIR((right, left), tool))
+    root = Shape3DIR(JointCutIR((right, left), tool))
     model = ModelIR((root,))
     assert lineage_of(root) is None
     assert tuple(receiver_history(root)) == ()
@@ -108,7 +108,7 @@ def test_equal_distinct_targets_are_not_duplicate_identity():
     left, _, tool = _operands()
     duplicate = replace(left)
     assert duplicate == left and duplicate is not left
-    root = ShapeIR(JointCutIR((left, duplicate), tool))
+    root = Shape3DIR(JointCutIR((left, duplicate), tool))
     ModelIR((root,))
     assert material_dependencies(root)[0] is left
     assert material_dependencies(root)[1] is duplicate
@@ -124,13 +124,13 @@ def test_joint_cut_rejects_independent_reuse(shared):
     Then: Reject shared material ownership including across component definitions.
     """
     left, right, tool = _operands()
-    root = ShapeIR(JointCutIR((left, right), tool))
+    root = Shape3DIR(JointCutIR((left, right), tool))
     other = {
         "target": left,
         "tool": tool,
         "joint": root,
         "other-owner": ComponentIR("Other", (left,)),
-        "other-cut": ShapeIR(BooleanIR(left, ShapeIR(BoxIR(1, 1, 1)), "cut")),
+        "other-cut": Shape3DIR(BooleanIR(left, Shape3DIR(BoxIR(1, 1, 1)), "cut")),
     }[shared]
     with pytest.raises(ForgeError, match="exclusive material dependencies"):
         ModelIR((root, other))
@@ -143,8 +143,8 @@ def test_joint_cut_plan_preserves_exact_order_and_terminal_result():
     Then: Produce one cut, no temporary tool, and an explicitly terminal result.
     """
     left, right, tool = _operands()
-    root = ShapeIR(JointCutIR((right, left), tool))
-    sentinel = ShapeIR(BoxIR(5, 5, 10), position=(32.5, 2.5, 5), name="Sentinel")
+    root = Shape3DIR(JointCutIR((right, left), tool))
+    sentinel = Shape3DIR(BoxIR(5, 5, 10), position=(32.5, 2.5, 5), name="Sentinel")
     model = ModelIR((sentinel, root))
     authored = model.to_dict()
     plan, roots = ShapeTranslator().plan_model(model)
@@ -219,14 +219,14 @@ def test_joint_cut_scope_rejects_unproven_histories(kind):
     left, right, tool = _operands()
     if kind in {"pattern", "singleton-pattern"}:
         count = 2 if kind == "pattern" else 1
-        left = ShapeIR(BodyPatternIR(left, "linear", (count,), (10,), (1, 0, 0)))
+        left = Shape3DIR(BodyPatternIR(left, "linear", (count,), (10,), (1, 0, 0)))
     elif kind == "prior-cut":
-        left = ShapeIR(BooleanIR(left, ShapeIR(BoxIR(1, 1, 1)), "cut"))
-    root = ShapeIR(JointCutIR((left, right), tool))
+        left = Shape3DIR(BooleanIR(left, Shape3DIR(BoxIR(1, 1, 1)), "cut"))
+    root = Shape3DIR(JointCutIR((left, right), tool))
     if kind == "annotation":
         root = replace(root, name="Joint")
     elif kind == "continuation":
-        root = ShapeIR(BooleanIR(root, ShapeIR(BoxIR(1, 1, 1)), "cut"))
+        root = Shape3DIR(BooleanIR(root, Shape3DIR(BoxIR(1, 1, 1)), "cut"))
     owner = (
         ComponentIR("Local", (root,), appearance="#FF0000") if kind == "owner" else None
     )
@@ -264,7 +264,7 @@ def test_joint_cut_rejects_unproven_tool_families(kind):
     sketch = intent.source
     assert isinstance(sketch, SketchIR)
     if kind == "primitive":
-        tool = ShapeIR(BoxIR(40, 7, 2))
+        tool = Shape3DIR(BoxIR(40, 7, 2))
     elif kind == "shifted":
         tool = replace(tool, position=(0, 0, 1))
     elif kind == "named":
@@ -284,7 +284,7 @@ def test_joint_cut_rejects_unproven_tool_families(kind):
             "shifted-sketch": {"source": replace(sketch, origin=(1, 0, 0))},
         }
         tool = replace(tool, geometry=replace(intent, **changes[kind]))
-    model = ModelIR((ShapeIR(JointCutIR((left, right), tool)),))
+    model = ModelIR((Shape3DIR(JointCutIR((left, right), tool)),))
     authored = model.to_dict()
     with pytest.raises(ForgeError, match="Joint cut requires") as caught:
         ShapeTranslator().plan_model(model)
@@ -299,7 +299,7 @@ def test_linked_occurrences_do_not_duplicate_neutral_material_definition():
     Then: Count material dependencies only in the definition, not per occurrence.
     """
     left, right, tool = _operands()
-    root = ShapeIR(JointCutIR((left, right), tool))
+    root = Shape3DIR(JointCutIR((left, right), tool))
     definition = ComponentIR("JointBody", (root,))
     occurrence = OccurrenceIR(definition, "Linked")
     other = OccurrenceIR(occurrence, "Second")
@@ -318,9 +318,9 @@ def test_joint_cut_rejects_shared_material_ancestor():
     Then: Reject double consumption even though the target snapshots differ.
     """
     left, _, tool = _operands()
-    first = ShapeIR(BodyMoveIR(left, (ParameterIR("dx", LiteralIR(1), "mm"), 0, 0)))
-    second = ShapeIR(BodyMoveIR(left, (ParameterIR("dy", LiteralIR(2), "mm"), 0, 0)))
-    root = ShapeIR(JointCutIR((first, second), tool))
+    first = Shape3DIR(Move3DIR(left, (ParameterIR("dx", LiteralIR(1), "mm"), 0, 0)))
+    second = Shape3DIR(Move3DIR(left, (ParameterIR("dy", LiteralIR(2), "mm"), 0, 0)))
+    root = Shape3DIR(JointCutIR((first, second), tool))
     with pytest.raises(ForgeError, match="exclusive material dependencies"):
         ModelIR((root,))
 
@@ -334,9 +334,9 @@ def test_joint_cut_rejects_external_datum_reference_before_execution():
     Then: Refuse the unresolved external dependency before any CAD commands.
     """
     left, right, tool = _operands()
-    root = ShapeIR(JointCutIR((left, right), tool))
+    root = Shape3DIR(JointCutIR((left, right), tool))
     supported_sketch = SketchIR("Other", Face(left, Faces.TOP), (Rectangle2DIR(2, 2),))
-    other = ShapeIR(ExtrudeIR(supported_sketch, 2))
+    other = Shape3DIR(ExtrudeIR(supported_sketch, 2))
     model = ModelIR((root, other))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         ShapeTranslator().plan_model(model)
@@ -349,7 +349,7 @@ def test_component_local_joint_cut_plan_retains_neutral_dependencies():
     Then: Retain the same fixed targets and terminal result as at root.
     """
     left, right, tool = _operands()
-    root = ShapeIR(JointCutIR((right, left), tool))
+    root = Shape3DIR(JointCutIR((right, left), tool))
     part = ComponentIR("Local", (root,))
     local = ModelIR.for_local_plan(part.objects)
     plan, roots = ShapeTranslator().plan_model(local, owner=part)
@@ -365,10 +365,10 @@ def test_joint_result_move_is_refused_by_both_authoring_paths(symbolic):
     Then: Both neutral paths reject the same unsupported continuation.
     """
     left, right, tool = _operands()
-    root = ShapeIR(JointCutIR((left, right), tool))
+    root = Shape3DIR(JointCutIR((left, right), tool))
     dx = ParameterIR("shift_mm", LiteralIR(3), "mm") if symbolic else 3
     with pytest.raises(ForgeError, match="single body datum") as convenience:
         root.translated(dx, 0, 0)
     with pytest.raises(ForgeError, match="single body datum") as direct:
-        BodyMoveIR(root, (dx, 0, 0))
+        Move3DIR(root, (dx, 0, 0))
     assert convenience.value.code == direct.value.code == "UNSUPPORTED_REFERENCE"

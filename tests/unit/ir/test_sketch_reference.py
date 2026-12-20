@@ -4,18 +4,18 @@ from dataclasses import FrozenInstanceError, dataclass, replace
 
 import pytest
 
-from cbpf.ir.operations.profile import Boolean2DIR, ProfileMoveIR
+from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import (
-    ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
-    LineSegmentIR,
-)
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
-from cbpf.ir.primitives2d.profile import SketchEntityIR
+from cbpf.ir.primitives2d.path import (
+    ArcThroughSegmentIR,
+    LineSegmentIR,
+    PathIR,
+    PathVertexIR,
+    TangentArcSegmentIR,
+)
+from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.scalar import LiteralIR, ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR
@@ -30,12 +30,12 @@ from cbpf.shared.geometry.plane import Plane
 
 
 def _path():
-    return ContourIR(
+    return PathIR(
         (
-            ContourVertexIR((0, 0), "a"),
-            ContourVertexIR((10, 0), "b"),
-            ContourVertexIR((10, 10), "c"),
-            ContourVertexIR((0, 10), "d"),
+            PathVertexIR((0, 0), "a"),
+            PathVertexIR((10, 0), "b"),
+            PathVertexIR((10, 10), "c"),
+            PathVertexIR((0, 10), "d"),
         ),
         (
             LineSegmentIR("floor"),
@@ -108,23 +108,29 @@ def test_open_chain_terminal_and_arc_center():
     When: Resolve shared and terminal points and the arc center.
     Then: The terminal point does not wrap and the center is distinct.
     """
-    chain = OpenChainIR(
-        ((0, 0), (10, 0), (15, 5)),
+    chain = PathIR(
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((10, 0)),
+            PathVertexIR((15, 5)),
+        ),
         (LineSegmentIR("lead"), TangentArcSegmentIR("round")),
+        closed=False,
     )
-    sketch = SketchIR("Chain", Plane.XZ, (), open_chain=chain)
+    sketch = SketchIR("Chain", Plane.XZ, (chain,))
     a = sketch_reference(sketch, chain, "curve", "lead")
     b = sketch_reference(sketch, chain, "curve", "round")
-    assert a.to_dict() == {"kind": "curve", "member": 0}
+    assert a.to_dict() == {"kind": "curve", "entity": 0, "member": 0}
     assert endpoint_reference(sketch, a, end=True) == endpoint_reference(
         sketch, b, end=False
     )
     assert endpoint_reference(sketch, b, end=True).to_dict() == {
         "kind": "vertex",
+        "entity": 0,
         "member": 2,
     }
     assert sketch_reference(sketch, chain, "center", 1) == SketchReferenceIR(
-        "center", member=1
+        "center", 0, 1
     )
     assert resolve_sketch_reference(sketch, b) is chain
 
@@ -262,7 +268,7 @@ def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
     """
 
     @dataclass(frozen=True)
-    class IndependentEntity(SketchEntityIR):
+    class IndependentEntity(Entity2DIR):
         position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
         def with_position(self, position):
@@ -273,30 +279,43 @@ def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
 
     offset = ParameterIR("offset_mm", LiteralIR(8), "mm")
     original = IndependentEntity((2, 3))
-    moved = original.translated(offset, 4)
+    moved = Move2DIR(original, (offset, 4))
     sketch = SketchIR("Owner", Plane.XY, (original, moved))
-    assert sketch.entities[0] is original
-    assert sketch.entities[1] is moved
+    assert sketch.entity_source(0) is original
+    assert sketch.entity_source(1) is moved
+    assert moved.source is original
+    assert moved.operations[0] is moved
     assert original.position == (2, 3)
-    assert scalar_value(moved.position[0]) == 10
-    assert moved.position[1] == 7
-    assert isinstance(moved.position[0], ScalarIR)
-    assert isinstance(moved, IndependentEntity)
+    evaluated = sketch.entity_geometry(1)
+    assert isinstance(evaluated, IndependentEntity)
+    assert scalar_value(evaluated.position[0]) == 10
+    assert evaluated.position[1] == 7
+    assert isinstance(evaluated.position[0], ScalarIR)
 
 
 @pytest.mark.parametrize(
     "profile",
     [
         Boolean2DIR("cut", Circle2DIR(8), Circle2DIR(3)),
-        ProfileMoveIR(Circle2DIR(8), (2, 3)),
+        Move2DIR(
+            PathIR(
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((2, 0)),
+                ),
+                (LineSegmentIR("edge"),),
+                closed=False,
+            ),
+            (2, 3),
+        ),
     ],
 )
 def test_independent_planar_expression_is_not_a_sketch_entity(profile):
-    """Given: An independent planar Boolean or Move expression.
+    """Given: An independent planar Boolean or moved open path.
     When: Use it as a directly authored closed sketch entity.
-    Then: Reject that membership without expanding the sketch contract.
+    Then: Reject expressions that do not evaluate to one closed entity.
     """
-    assert not isinstance(profile, SketchEntityIR)
+    assert not isinstance(profile, Entity2DIR)
     with pytest.raises(ForgeError, match="Expected typed entities"):
         SketchIR("Owner", Plane.XY, (profile,))
 
@@ -315,3 +334,23 @@ def test_sketch_entity_translation_preserves_positional_constructor_and_payload(
         "width": 6,
         "position": [4, 6],
     }
+
+
+def test_transformed_sketch_reference_uses_exact_expression():
+    """Given: A contour with a retained Move operation.
+    When: Bind a named curve and evaluate the owned geometry.
+    Then: The current expression identifies the owner, not its calculated contour.
+    """
+    original = _path()
+    moved = Move2DIR(original, (5, 3))
+    sketch = SketchIR("Owner", Plane.XY, (moved,))
+    reference = sketch_reference(sketch, moved, "curve", "round")
+    assert reference.entity == 0
+    assert reference.member == 1
+    geometry = resolve_sketch_reference(sketch, reference)
+    assert isinstance(geometry, PathIR)
+    assert geometry.position == (5, 3)
+    assert sketch.entity_source(0) is moved
+    for other in (original, geometry, Move2DIR(original, (5, 3))):
+        with pytest.raises(ForgeError, match="exactly one owned"):
+            sketch_reference(sketch, other, "curve", "round")

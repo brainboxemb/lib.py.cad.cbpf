@@ -3,7 +3,9 @@
 import pytest
 
 from cbpf import Box, Cylinder, Parameter, feature
+from cbpf.ir.configuration import local_features
 from cbpf.ir.model import ModelIR
+from cbpf.ir.shape import Move3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -69,3 +71,25 @@ def test_initial_suppression_preserves_named_cut():
     assert pin._configuration_target() is body.to_ir()
     assert body.to_ir().feature_suppressed
     assert body.to_ir().to_dict()["feature_suppressed"] is True
+
+
+def test_move_preserves_exact_named_box_feature():
+    """Given: A Box captured by a completed feature context.
+    When: Move the Box twice outside that context.
+    Then: The creation feature remains the exact original named operation.
+    """
+    with feature("Blank") as blank:
+        box = Box(20, 10, 4)
+    first = box.move(x=6)
+    moved = first.move(y=3)
+    source = box.to_ir()
+    result = moved.to_ir()
+    assert isinstance(result.geometry, Move3DIR)
+    assert result.geometry.source is first.to_ir()
+    assert first.to_ir().geometry.source is source
+    assert result.feature_name is None
+    assert blank._configuration_target() is source
+    assert local_features((result,)) == (source,)
+    assert local_features((result,))[0] is source
+    assert source.feature_name == "Blank"
+    assert result.center_position() == (6, 3, 0)

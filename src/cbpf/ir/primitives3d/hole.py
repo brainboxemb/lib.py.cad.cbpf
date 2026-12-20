@@ -21,7 +21,7 @@ from cbpf.shared.geometry import Vector
 from cbpf.shared.geometry.frame import XYZ
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import Face, ShapeIR
+    from cbpf.ir.shape import Face, Shape3DIR
 
 
 class Depth(Enum):
@@ -192,7 +192,7 @@ class HoleIR(SourceOperationIR):
             return ()
         return (OperandReference("support_face", self.face),)
 
-    source: ShapeIR
+    source: Shape3DIR
     diameter: ScalarValue | None
     depth: ScalarValue | Depth
     entry: ScalarXYZ
@@ -216,9 +216,9 @@ class HoleIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate initial dimensions and retain symbolic entry coordinates."""
-        from cbpf.ir.shape import Face, ShapeIR
+        from cbpf.ir.shape import Face, Shape3DIR
 
-        if not isinstance(self.source, ShapeIR):
+        if not isinstance(self.source, Shape3DIR):
             raise ForgeError(
                 "INVALID_HOLE", "Expected one receiver body.", "model_definition"
             )

@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
@@ -57,18 +57,18 @@ def test_ordinary_pattern_tool(
     }
     x0 = -5 if layout == "outside" else 10
     z = 3 if cut else 4
-    plate = ShapeIR(
+    plate = Shape3DIR(
         BoxIR(60, 40, 5),
         position=(30, 20, 0),
         anchor=Anchor.BOTTOM,
         name="Plate",
     )
-    seed = ShapeIR(
+    seed = Shape3DIR(
         CylinderIR(params["diameter_mm"], params["height_mm"]),
         position=(x0, 15, z),
         anchor=Anchor.BOTTOM,
     )
-    tools = ShapeIR(
+    tools = Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -80,7 +80,7 @@ def test_ordinary_pattern_tool(
             reversed=(False, False),
         )
     )
-    root = ShapeIR(BooleanIR(plate, tools, operation))
+    root = Shape3DIR(BooleanIR(plate, tools, operation))
     model = ModelIR((root,))
     authored = model.to_dict()
 

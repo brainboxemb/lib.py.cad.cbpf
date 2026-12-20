@@ -27,14 +27,29 @@
             },
             "right": {
               "geometry": {
-                "type": "cylinder",
-                "diameter": 8,
-                "height": 20,
-                "axis": "Z"
+                "type": "move3d",
+                "source": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": 8,
+                    "height": 20,
+                    "axis": "Z"
+                  },
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "offset": [
+                  15,
+                  8,
+                  0
+                ]
               },
               "position": [
-                15,
-                8,
+                0,
+                0,
                 0
               ]
             }

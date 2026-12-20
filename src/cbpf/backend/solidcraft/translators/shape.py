@@ -37,7 +37,10 @@ from cbpf.backend.solidcraft.pattern_sources import (
     moved_cylinder_chain,
     symbolic_cylinder_join_chain,
 )
-from cbpf.backend.solidcraft.presentation import presentation_owners
+from cbpf.backend.solidcraft.presentation import (
+    placement_presentation_sources,
+    presentation_owners,
+)
 from cbpf.backend.solidcraft.translators.booleans import plan_boolean, plan_joint_cut
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from cbpf.backend.solidcraft.translators.modifiers import plan_modifier
@@ -74,8 +77,8 @@ from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.operations.history import (
-    OperationIR,
     RestrictedMaterial,
+    Shape3DOperationIR,
     material_closure,
     material_dependencies,
     restricted_material,
@@ -88,7 +91,6 @@ from cbpf.ir.shape import (
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BodyRotateIR,
@@ -104,10 +106,11 @@ from cbpf.ir.shape import (
     Reference,
     ScalarXYZ,
     ScaleIR,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
     SplitIR,
     SplitSideIR,
+    Translation3DIR,
 )
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
@@ -120,7 +123,7 @@ from cbpf.ir.sheet_metal import (
     is_optional_sheet_cut,
     valid_sheet_history,
 )
-from cbpf.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import Circle2DIR, PathIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Direction, Edges, Faces, Keep, Plane
 from cbpf.shared.geometry.frame import Frame
@@ -180,7 +183,7 @@ class ShapeTranslator:
         copies = _CopyPlan(switches={id(switch.feature): switch for switch in switches})
         names = set()
         for obj in model.objects:
-            if isinstance(obj, ShapeIR):
+            if isinstance(obj, Shape3DIR):
                 if obj.name is not None:
                     if obj.name in names:
                         raise ForgeError(
@@ -199,7 +202,7 @@ class ShapeTranslator:
         realized: dict[int, int] = {}
         root_ids = {id(obj) for obj in model.objects}
         for obj in model.objects:
-            if not isinstance(obj, ShapeIR):
+            if not isinstance(obj, Shape3DIR):
                 raise ForgeError(
                     "BACKEND_UNSUPPORTED_OPERATION",
                     "Mixed or multiple planar roots are not supported.",
@@ -230,6 +233,12 @@ class ShapeTranslator:
                 and (owner.material is not None or owner.appearance is not None)
             )
         )
+        deferred_presentation: set[int] = set()
+        copy_sources = {
+            step.target_index
+            for step in commands
+            if isinstance(step.command, CopyBodyCommand)
+        }
         for index, step in enumerate(commands):
             target_index = step.target_index
             if isinstance(step.tool, ResultRef) or any(
@@ -355,12 +364,21 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Independent lettering is not a single-body operand."
                     )
-                if source.presentation_owner is not None and not isinstance(
+                if source.presentation_sources and not isinstance(
                     step.command, (CopyBodyCommand, RemoveCommand)
                 ):
-                    raise _copy_error(
-                        "Apply material and appearance after geometry operations."
-                    )
+                    if not (
+                        dependency == step.target
+                        and isinstance(step.command, MoveCommand)
+                        and set(source.presentation_sources).issubset(
+                            step.presentation_sources
+                        )
+                    ):
+                        raise _copy_error(
+                            "Apply material and appearance after geometry operations."
+                        )
+                    if result_producer(dependency) not in copy_sources:
+                        deferred_presentation.add(result_producer(dependency))
                 if source.result_role == "terminal_pattern" and not (
                     step.target == dependency
                     and step.tool is None
@@ -415,13 +433,16 @@ class ShapeTranslator:
         expected = {
             id(shape)
             for shape in presentation_owners(model)
-            if isinstance(shape, ShapeIR)
+            if isinstance(shape, Shape3DIR)
         }
-        assigned = {
-            step.presentation_owner
-            for step in commands
-            if step.presentation_owner is not None
-        }
+        for index in deferred_presentation:
+            commands[index] = replace(
+                commands[index],
+                material=None,
+                appearance=None,
+                presentation_sources=(),
+            )
+        assigned = {source for step in commands for source in step.presentation_sources}
         if assigned != expected:
             raise _copy_error(
                 "Presentation must belong to an exact final body or copy source."
@@ -435,11 +456,11 @@ class ShapeTranslator:
     def validate_pattern_tool_uses(self, model: ModelIR) -> None:
         """Audit exclusive authored use of tools, complete sets and joint results."""
         paths, nodes, role_producers = material_ownership(model.objects)
-        candidates: dict[int, tuple[ShapeIR, ...]] = {}
-        complete_sets: dict[int, tuple[ShapeIR, ...]] = {}
-        joint_results: dict[int, tuple[ShapeIR, ...]] = {}
-        split_results: dict[int, tuple[ShapeIR, ...]] = {}
-        scale_results: dict[int, tuple[ShapeIR, ...]] = {}
+        candidates: dict[int, tuple[Shape3DIR, ...]] = {}
+        complete_sets: dict[int, tuple[Shape3DIR, ...]] = {}
+        joint_results: dict[int, tuple[Shape3DIR, ...]] = {}
+        split_results: dict[int, tuple[Shape3DIR, ...]] = {}
+        scale_results: dict[int, tuple[Shape3DIR, ...]] = {}
 
         for key, node in nodes.items():
             geometry = node.geometry
@@ -481,7 +502,7 @@ class ShapeTranslator:
 
         def references(value: object) -> None:
             key = id(value)
-            if isinstance(value, ShapeIR):
+            if isinstance(value, Shape3DIR):
                 incoming[key] = incoming.get(key, 0) + 1
             if key in seen:
                 return
@@ -534,7 +555,7 @@ class ShapeTranslator:
         for group in groups:
             copies = _CopyPlan()
             for obj in group.objects:
-                if isinstance(obj, ShapeIR):
+                if isinstance(obj, Shape3DIR):
                     copies.collect(obj)
             current = set(copies.dependencies)
             current.update(
@@ -550,13 +571,13 @@ class ShapeTranslator:
             seen.update(copies.seen)
             tracked.update(current)
 
-    def translate_shape(self, shape: ShapeIR) -> list[PlannedCommand]:
+    def translate_shape(self, shape: Shape3DIR) -> list[PlannedCommand]:
         """Plan one root, including any source cleanup operations."""
         return self.translate(ModelIR((shape,)))
 
     def _native_root_attachment(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         realized: dict[int, int],
         root_ids: set[int],
         commands: list[PlannedCommand],
@@ -574,8 +595,8 @@ class ShapeTranslator:
             return self._native_attachment(shape, support_index, commands, copies)
         if (
             support_index is None
-            or not isinstance(support.geometry, BoxIR)
-            or not isinstance(child.geometry, BoxIR)
+            or not isinstance(support.literal_primitive_geometry(), BoxIR)
+            or not isinstance(child.literal_primitive_geometry(), BoxIR)
             or geometry.target.name != "top"
             or geometry.child.name != "bottom"
             or shape.position != (0, 0, 0)
@@ -589,7 +610,7 @@ class ShapeTranslator:
 
     def _native_attachment(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         support_index: int,
         commands: list[PlannedCommand],
         copies: "_CopyPlan",
@@ -603,7 +624,7 @@ class ShapeTranslator:
             support, Faces.TOP, local=geometry.requires_observed_support
         )
         if geometry.requires_observed_support and (
-            not isinstance(child.geometry, (BoxIR, CylinderIR))
+            not isinstance(child.literal_primitive_geometry(), (BoxIR, CylinderIR))
             or shape.position != (0, 0, 0)
             or shape.name != child.name
             or id(child) in copies.dependencies
@@ -637,7 +658,7 @@ class ShapeTranslator:
 
     def _realize(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         parent: tuple[float, float, float],
         commands: list[PlannedCommand],
         copies: "_CopyPlan",
@@ -751,7 +772,7 @@ class ShapeTranslator:
 
     def _realize_material(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         parent: tuple[float, float, float],
         commands: list[PlannedCommand],
         copies: "_CopyPlan",
@@ -781,7 +802,7 @@ class ShapeTranslator:
 
     def _emit_copies(
         self,
-        source: ShapeIR,
+        source: Shape3DIR,
         index: int,
         commands: list[PlannedCommand],
         copies: "_CopyPlan",
@@ -800,7 +821,7 @@ class ShapeTranslator:
 
     def _realize_geometry(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         parent: tuple[float, float, float],
         commands: list[PlannedCommand],
         copies: "_CopyPlan",
@@ -813,7 +834,9 @@ class ShapeTranslator:
         geometry = shape.geometry
         if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
             raise _copy_error("Composite attachment needs its exact live support.")
-        if isinstance(geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)):
+        if copies.can_inline_translation(shape) or isinstance(
+            geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)
+        ):
             primitive = shape.primitive_geometry()
             translator = self._primitive_translator(primitive)
             name = shape.name
@@ -897,7 +920,7 @@ class ShapeTranslator:
             )
             return len(commands) - 1
         if (
-            isinstance(geometry, BodyMoveIR)
+            isinstance(geometry, Translation3DIR)
             and restricted_material(shape) is RestrictedMaterial.RETAINED_SPLIT
         ):
             if parent != (0, 0, 0):
@@ -911,7 +934,13 @@ class ShapeTranslator:
             )
         if isinstance(
             geometry,
-            (BodyMirrorIR, BodyMoveIR, BodyRenameIR, BodyRotateIR, FeatureMirrorIR),
+            (
+                BodyMirrorIR,
+                Translation3DIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                FeatureMirrorIR,
+            ),
         ):
             return plan_transform(
                 shape, geometry, position, _PlanContext(self, commands, copies)
@@ -1035,20 +1064,20 @@ class ShapeTranslator:
 class _CopyPlan:
     """Track only explicit copy dependencies by authored object identity."""
 
-    dependencies: dict[int, list[ShapeIR]] = field(default_factory=dict)
+    dependencies: dict[int, list[Shape3DIR]] = field(default_factory=dict)
     results: dict[int, int] = field(default_factory=dict)
     role_producers: dict[int, int] = field(default_factory=dict)
     seen: set[int] = field(default_factory=set)
     names: set[str] = field(default_factory=set)
     named_features: set[str] = field(default_factory=set)
     pattern_sources: set[int] = field(default_factory=set)
-    symbolic_cylinder_joins: dict[int, tuple[ShapeIR, ...]] = field(
+    symbolic_cylinder_joins: dict[int, tuple[Shape3DIR, ...]] = field(
         default_factory=dict
     )
     applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
     switches: dict[int, SuppressionSwitchIR] = field(default_factory=dict)
 
-    def collect(self, shape: ShapeIR) -> None:
+    def collect(self, shape: Shape3DIR) -> None:
         if id(shape) in self.seen:
             return
         self.seen.add(id(shape))
@@ -1073,6 +1102,29 @@ class _CopyPlan:
             for dependency in material_dependencies(shape):
                 self.collect(dependency)
 
+    def can_inline_translation(self, shape: Shape3DIR) -> bool:
+        """Use initial primitive placement only when no earlier result is required."""
+        placement = shape.literal_placement_source()
+        relative = placement[0].geometry if placement is not None else None
+        return (
+            isinstance(shape.geometry, Translation3DIR)
+            and placement is not None
+            and not (
+                isinstance(relative, AttachmentIR)
+                and relative.requires_observed_support
+            )
+            and all(
+                id(node) not in self.dependencies
+                and id(node) not in self.pattern_sources
+                and id(node) not in self.switches
+                and node.feature_name is None
+                and node.operation_name is None
+                and node.name == shape.name
+                for node in shape.operations.snapshots()
+                if node is not shape
+            )
+        )
+
     def mirror_source_name(self, name: str, index: int) -> str:
         """Reserve a deterministic temporary historical source label."""
         while True:
@@ -1091,14 +1143,14 @@ class _PlanContext:
     commands: list[PlannedCommand]
     copies: _CopyPlan
 
-    def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
+    def realize(self, shape: Shape3DIR, parent: tuple[float, float, float]) -> int:
         result = self.realize_material(shape, parent)
         if not isinstance(result, int):
             raise _copy_error("Operation requires a scalar command result.")
         return result
 
     def realize_material(
-        self, shape: ShapeIR, parent: tuple[float, float, float]
+        self, shape: Shape3DIR, parent: tuple[float, float, float]
     ) -> ResultKey:
         return self.translator._realize_material(
             shape, parent, self.commands, self.copies
@@ -1114,29 +1166,40 @@ class _PlanContext:
     def step(self, index: int) -> PlannedCommand:
         return self.commands[index]
 
-    def feature_indices(self, node: ShapeIR) -> tuple[int, ...]:
+    def feature_indices(self, node: Shape3DIR) -> tuple[int, ...]:
         return self.copies.applied_results.get(id(node), ())
 
     def mirror_source_name(self, name: str) -> str:
         return self.copies.mirror_source_name(name, len(self.commands))
 
-    def is_copy_dependency(self, node: ShapeIR) -> bool:
+    def is_copy_dependency(self, node: Shape3DIR) -> bool:
         return id(node) in self.copies.dependencies
 
-    def is_pattern_source(self, node: ShapeIR) -> bool:
+    def is_pattern_source(self, node: Shape3DIR) -> bool:
         return id(node) in self.copies.pattern_sources
 
-    def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
+    def can_apply_primitive(self, shape: Shape3DIR) -> bool:
+        """Check the same initial placement rule for a direct primitive tool."""
+        return (
+            not self.is_copy_dependency(shape)
+            and not placement_presentation_sources(shape)
+            and (
+                isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
+                or self.copies.can_inline_translation(shape)
+            )
+        )
+
+    def record_feature_indices(self, node: Shape3DIR, indices: tuple[int, ...]) -> None:
         self.copies.applied_results[id(node)] = indices
 
-    def attach(self, shape: ShapeIR, support: int) -> int:
+    def attach(self, shape: Shape3DIR, support: int) -> int:
         return self.translator._native_attachment(
             shape, support, self.commands, self.copies
         )
 
     def apply_primitive(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         parent: tuple[float, float, float],
         operation: str,
         target: int,
@@ -1181,8 +1244,9 @@ def _component_presentation(
         )
 
 
-def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
-    if shape.material is None and shape.appearance is None:
+def _presentation(step: PlannedCommand, shape: Shape3DIR) -> PlannedCommand:
+    sources = placement_presentation_sources(shape)
+    if not sources:
         return step
     if isinstance(step.command, PatternCommand) and (
         step.command.complete_set or not step.command.feature_sources
@@ -1190,9 +1254,13 @@ def _presentation(step: PlannedCommand, shape: ShapeIR) -> PlannedCommand:
         raise _copy_error("Presentation requires exactly one final body.")
     return replace(
         step,
-        material=shape.material,
-        appearance=shape.appearance,
-        presentation_owner=id(shape),
+        material=next(
+            (node.material for node in sources if node.material is not None), None
+        ),
+        appearance=next(
+            (node.appearance for node in sources if node.appearance is not None), None
+        ),
+        presentation_sources=tuple(id(node) for node in sources),
     )
 
 
@@ -1205,9 +1273,10 @@ def _validate_sheet_owner(objects: tuple[object, ...], *, local: bool = False) -
     )
     if sheets and (
         (not local and len(objects) != 1)
-        or not all(isinstance(obj, ShapeIR) for obj in objects)
+        or not all(isinstance(obj, Shape3DIR) for obj in objects)
         or not all(
-            isinstance(obj, ShapeIR) and _valid_final_sheet_root(obj) for obj in sheets
+            isinstance(obj, Shape3DIR) and _valid_final_sheet_root(obj)
+            for obj in sheets
         )
     ):
         raise _copy_error(
@@ -1219,10 +1288,10 @@ def _validate_sheet_owner(objects: tuple[object, ...], *, local: bool = False) -
             _validate_sheet_owner(obj.objects, local=True)
 
 
-def _valid_final_sheet_root(root: ShapeIR) -> bool:
+def _valid_final_sheet_root(root: Shape3DIR) -> bool:
     """Allow rigid placement only after the completed native sheet history."""
     current = root
-    while isinstance(current.geometry, (BodyMoveIR, BodyRotateIR)):
+    while isinstance(current.geometry, (Translation3DIR, BodyRotateIR)):
         if current.position != (0, 0, 0):
             return False
         current = current.geometry.source
@@ -1327,7 +1396,7 @@ def _bind_projection_sources(
             obj
             for obj, root in zip(objects, roots, strict=True)
             if root == index
-            and isinstance(obj, ShapeIR)
+            and isinstance(obj, Shape3DIR)
             and isinstance(obj.geometry, ExtrudeIR)
             and obj.geometry.source is sketch
             and obj.position == (0, 0, 0)
@@ -1369,7 +1438,7 @@ def _contains_sheet(value: object, seen: set[int]) -> bool:
     if id(value) in seen:
         return False
     seen.add(id(value))
-    if isinstance(value, ShapeIR):
+    if isinstance(value, Shape3DIR):
         if isinstance(
             value.geometry,
             (
@@ -1406,17 +1475,21 @@ def _available(key: ResultKey, commands: list[PlannedCommand]) -> bool:
 
 
 def _position(
-    shape: ShapeIR, parent: tuple[float, float, float]
+    shape: Shape3DIR, parent: tuple[float, float, float]
 ) -> tuple[float, float, float]:
-    if not isinstance(shape, ShapeIR):
+    if not isinstance(shape, Shape3DIR):
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION",
-            "Expected a typed ShapeIR.",
+            "Expected a typed Shape3DIR.",
             "backend_translation",
         )
     x, y, z = parent
     try:
-        px, py, pz = shape.center_position()
+        px, py, pz = (
+            shape.position
+            if isinstance(shape.geometry, Translation3DIR)
+            else shape.center_position()
+        )
     except ForgeError as error:
         if error.code != "SYMBOLIC_GEOMETRY_UNSUPPORTED":
             raise
@@ -1430,7 +1503,7 @@ def _position(
 
 
 def _primitive_position(
-    shape: ShapeIR, parent: tuple[float, float, float]
+    shape: Shape3DIR, parent: tuple[float, float, float]
 ) -> ScalarXYZ:
     x, y, z = parent
     if isinstance(shape.geometry, PrimitivePlacementIR):
@@ -1439,17 +1512,17 @@ def _primitive_position(
     return (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
 
 
-def _box_split_source(shape: ShapeIR) -> bool:
+def _box_split_source(shape: Shape3DIR) -> bool:
     """Recognize the bounded convex family independently of initial result count."""
     for snapshot in shape.operations.snapshots():
-        if not isinstance(snapshot.geometry, BodyMoveIR):
+        if not isinstance(snapshot.geometry, Translation3DIR):
             return isinstance(snapshot.geometry, BoxIR)
     return False
 
 
-def _stable_split_source(shape: ShapeIR) -> bool:
+def _stable_split_source(shape: Shape3DIR) -> bool:
     """Bound initial material participation independently of observed body count."""
-    source = _stable_source_root(shape, (BodyMoveIR,))
+    source = _stable_source_root(shape, (Translation3DIR,))
     if source is None:
         return False
     geometry = source.geometry
@@ -1462,8 +1535,8 @@ def _stable_split_source(shape: ShapeIR) -> bool:
         isinstance(sketch, SketchIR)
         and sketch.plane is Plane.XY
         and len(sketch.entities) == 1
-        and isinstance(sketch.entities[0], (Circle2DIR, ContourIR, Rectangle2DIR))
-        and not sketch.patterns
+        and isinstance(sketch.entity_geometry(0), (Circle2DIR, PathIR, Rectangle2DIR))
+        and not sketch.operations
         and not sketch.projections
         and sketch.dimensions is None
         and sketch.offset == 0
@@ -1479,9 +1552,9 @@ def _stable_split_source(shape: ShapeIR) -> bool:
     )
 
 
-def _stable_scale_source(shape: ShapeIR) -> bool:
+def _stable_scale_source(shape: Shape3DIR) -> bool:
     """Require a stable analytic primitive history, not an observed singleton."""
-    source = _stable_source_root(shape, (BodyMoveIR, BodyRotateIR, ScaleIR))
+    source = _stable_source_root(shape, (Translation3DIR, BodyRotateIR, ScaleIR))
     return source is not None and type(source.geometry) in (
         BoxIR,
         CylinderIR,
@@ -1492,8 +1565,8 @@ def _stable_scale_source(shape: ShapeIR) -> bool:
 
 
 def _stable_source_root(
-    shape: ShapeIR, transforms: tuple[type[OperationIR], ...]
-) -> ShapeIR | None:
+    shape: Shape3DIR, transforms: tuple[type[Shape3DOperationIR], ...]
+) -> Shape3DIR | None:
     """Resolve the first unannotated source outside the supported transforms."""
     for snapshot in shape.operations.snapshots():
         if (
