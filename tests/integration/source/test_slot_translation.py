@@ -19,6 +19,7 @@ from cbpf.backend.solidcraft.translators.primitives2d.slot import (
     StraightSlotTranslator,
 )
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.profile import Move2DIR
 
 
 def test_symbolic_radius_and_sweep():
@@ -134,7 +135,11 @@ def test_fixed_diagonal_symbolic_translation_preserves_native_dimensions(angle):
     end = (80 * math.cos(math.radians(angle)), 80 * math.sin(math.radians(angle)))
     with Sketch() as sketch:
         SlotCenterToCenter2D((0, 0), end, 24).move(x=x, y=y)
-    intent = sketch.to_ir().entities[0]
+    sketch_ir = sketch.to_ir()
+    move = sketch_ir.entity_source(0)
+    assert isinstance(move, Move2DIR)
+    assert move.offset == (x.ir, y.ir)
+    intent = sketch_ir.entity_geometry(0)
     assert intent.p0 == (0, 0)
     assert intent.p1 == end
     command = StraightSlotTranslator().translate(intent)

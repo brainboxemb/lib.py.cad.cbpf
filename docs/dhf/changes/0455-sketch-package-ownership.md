@@ -698,7 +698,11 @@ collection found an obsolete BodyMoveIR import in test_split_source.py.
 The clean-install API examples also found obsolete body_move tags in
 Split Move and scale composition. Update the old import and serialization
 tags without changing the existing assertions about partition identities,
-parameters and relative displacement.
+parameters and relative displacement. Draft 50593772133 passed the clean-install
+API examples and 513 source integration tests. Three slot translation tests
+still inspected the old flattened sketch entity. Check the original Move2DIR
+and evaluate its geometry before translating the slot; retain all existing
+coordinate and dimension assertions.
 Do not enable those paths by dropping annotations or relaxing SolidCraft
 ownership checks. Absolute at() remains a separate checkpoint; after a
 retained primitive Move it still computes a relative displacement from the
