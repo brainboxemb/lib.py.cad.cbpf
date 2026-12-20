@@ -659,7 +659,7 @@ Second consumer checkpoint: inspect the original analytic primitive through lite
 
 #### A03.12 — Solid geometry operations
 
-**Status:** public analytic primitive Move passed Draft; relative placement Move passed Draft; source integration open.
+**Status:** public analytic primitive and relative placement Move passed Draft and source integration; full CAD verification requested. Absolute placement and annotated initial placement remain open.
 
 Draft 50538637585 passed with 2,733 unit and 12 architecture tests before
 the public authoring change. For an ordinary analytic primitive, translated()
@@ -702,7 +702,7 @@ parameters and relative displacement. Draft 50593772133 passed the clean-install
 API examples and 513 source integration tests. Three slot translation tests
 still inspected the old flattened sketch entity. Check the original Move2DIR
 and evaluate its geometry before translating the slot; retain all existing
-coordinate and dimension assertions.
+coordinate and dimension assertions. Draft [50593932355](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50593932355) passed 2,740 unit tests, 12 architecture tests, 516 source integration tests and the clean-install API examples. The branch-local build request now includes the backend layer to verify CAD execution with the existing complete test selection. No permanent verification or merge has been performed.
 Do not enable those paths by dropping annotations or relaxing SolidCraft
 ownership checks. Absolute at() remains a separate checkpoint; after a
 retained primitive Move it still computes a relative displacement from the
