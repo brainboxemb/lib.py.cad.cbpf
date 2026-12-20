@@ -150,9 +150,7 @@ def extrude_sketch(
         selection = profiles._intent
     elif profiles is not None:
         if not isinstance(profiles, list):
-            raise _scope_error(
-                "Expected a list of profile points or grid selection."
-            )
+            raise _scope_error("Expected a list of profile points or grid selection.")
         selection = PointProfileSelectionIR(tuple(profiles))
     return create_extrusion(
         owner.to_ir(),

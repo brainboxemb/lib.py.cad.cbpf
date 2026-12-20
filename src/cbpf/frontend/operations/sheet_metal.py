@@ -28,31 +28,6 @@ if TYPE_CHECKING:
     from cbpf.frontend.sketches.sketch import Sketch
 
 
-def _rule(
-    rule_name: str, thickness: Scalar, bend_radius: Scalar, k_factor: Scalar
-) -> SheetRuleIR:
-    return SheetRuleIR(
-        rule_name,
-        dimension_value(thickness),
-        dimension_value(bend_radius),
-        dimension_value(k_factor),
-    )
-
-
-def _require_sheet_receiver(body: Shape3D) -> None:
-    body._require_scalar_result()
-    require_application(body)
-
-
-def _sheet_edges(
-    body: Shape3D, edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges
-) -> tuple[XYZ, ...] | Edges:
-    selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
-    if isinstance(selection, Edges):
-        selection = body._normalize_edges(selection)
-    return tuple(selection) if isinstance(selection, (tuple, list)) else selection
-
-
 def sheet_from_sketch(
     owner: Sketch,
     *,
@@ -239,3 +214,28 @@ def perforate_sheet(
     )
     prepared = Shape3DIR(intent, name=body.name)
     return _commit_application((prepared,), body)
+
+
+def _rule(
+    rule_name: str, thickness: Scalar, bend_radius: Scalar, k_factor: Scalar
+) -> SheetRuleIR:
+    return SheetRuleIR(
+        rule_name,
+        dimension_value(thickness),
+        dimension_value(bend_radius),
+        dimension_value(k_factor),
+    )
+
+
+def _require_sheet_receiver(body: Shape3D) -> None:
+    body._require_scalar_result()
+    require_application(body)
+
+
+def _sheet_edges(
+    body: Shape3D, edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges
+) -> tuple[XYZ, ...] | Edges:
+    selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
+    if isinstance(selection, Edges):
+        selection = body._normalize_edges(selection)
+    return tuple(selection) if isinstance(selection, (tuple, list)) else selection
