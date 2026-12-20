@@ -3,9 +3,9 @@ from pathlib import Path
 import pytest
 
 from cbpf import Circle2D, ForgeError, Plane, Rectangle2D, Sketch
+from cbpf.forge import Forge
 from cbpf.frontend.authoring import collect_roots
 from cbpf.frontend.construction.sketch import active_sketch
-from cbpf.forge import Forge
 from cbpf.ir import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.ir.operations.profile import Move2DIR
 
