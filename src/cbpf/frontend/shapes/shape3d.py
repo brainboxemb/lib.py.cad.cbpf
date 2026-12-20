@@ -4,20 +4,18 @@ from __future__ import annotations
 
 from dataclasses import replace
 from fnmatch import fnmatchcase
-from typing import TYPE_CHECKING, Literal, Sequence, overload
+from typing import TYPE_CHECKING, Sequence, overload
 
 from cbpf.frontend.authoring import (
     active_owner_roots,
     atomic_registration,
     register,
-    require_body_copy_source,
     require_final_configuration,
     require_material_roots,
     require_owned,
     track_owned,
 )
 from cbpf.frontend.configuration import configuration, suppression_configuration
-from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.features.feature import Feature, prepare_capture
 from cbpf.frontend.named_references import (
     NamedReferences,
@@ -32,12 +30,10 @@ from cbpf.frontend.operations.application import (
     joint_cut,
     prepare_boolean,
 )
-from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
+from cbpf.frontend.parameters import Parameter, Scalar
 from cbpf.frontend.parameters.edits import parameter_edit
-from cbpf.frontend.pattern_inputs import rectangular_inputs
 from cbpf.frontend.provenance import contours
 from cbpf.frontend.shapes.shape import Shape
-from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.component import validate_owner
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
@@ -52,26 +48,13 @@ from cbpf.ir.operations.history import (
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import (
-    AlignmentIR,
-    AttachmentIR,
-    BodyCopyIR,
-    BodyMirrorIR,
-    BodyPatternIR,
     BodyRenameIR,
-    DraftIR,
-    EdgeModifierIR,
     Face,
-    FeatureMirrorIR,
     Reference,
-    ScalarValue,
-    ScalarXYZ,
-    ScaleIR,
     Shape3DIR,
-    ShellIR,
     SplitIR,
     SplitSideIR,
     body_label,
-    split_history,
 )
 from cbpf.ir.sheet_metal import (
     FixedPoint,
@@ -242,26 +225,9 @@ class Shape3D(Shape):
         Returns:
             A translated shape without modifying the original.
         """
-        self._require_scalar_result(MaterialUse.MOVE)
-        partition = split_history(self._intent)
-        if isinstance(partition, SplitSideIR):
-            intent = self._intent.translated(
-                dimension_value(x), dimension_value(y), dimension_value(z)
-            )
-            with atomic_registration():
-                self._activate_split_side()
-                require_material_roots(self, operation="Move", code="INVALID_SPLIT")
-                if intent is self._intent:
-                    return self
-                return _commit_application((intent,), self)
-        if partition is not None:
-            require_material_roots(self, operation="Move", code="INVALID_SPLIT")
-        else:
-            require_owned(self)
-        intent = self._intent.translated(
-            dimension_value(x), dimension_value(y), dimension_value(z)
-        )
-        return _commit_application((intent,), self)
+        from cbpf.frontend.operations.transforms import move_solid
+
+        return move_solid(self, x=x, y=y, z=z)
 
     @overload
     def rotate(self, axis: Axis, angle: Scalar) -> Shape3D: ...
@@ -293,15 +259,9 @@ class Shape3D(Shape):
         Raises:
             ForgeError: Invalid or mixed rotation forms, or invalid angles.
         """
-        self._require_scalar_result(MaterialUse.ROTATE)
-        require_owned(self)
-        angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
-        prepared = self._intent.rotated(
-            dimension_value(angles[0]),
-            dimension_value(angles[1]),
-            dimension_value(angles[2]),
-        )
-        return _commit_application((prepared,), self)
+        from cbpf.frontend.operations.transforms import rotate_solid
+
+        return rotate_solid(self, axis, angle, x=x, y=y, z=z)
 
     def scale(
         self,
@@ -318,22 +278,9 @@ class Shape3D(Shape):
         Returns:
             The same material receiver, retaining ordered rigid-transform composition.
         """
-        self._require_scalar_result(MaterialUse.SCALE)
-        remaining = _require_exclusive_roots(
-            self, operation="Scale", code="INVALID_SCALE"
-        )
-        value: ScalarValue | ScalarXYZ
-        if isinstance(factor, tuple):
-            if len(factor) != 3:
-                raise ForgeError(
-                    "INVALID_SCALE", "Expected three XYZ factors.", "model_definition"
-                )
-            x, y, z = factor
-            value = (dimension_value(x), dimension_value(y), dimension_value(z))
-        else:
-            value = dimension_value(factor)
-        intent = Shape3DIR(ScaleIR(self._intent, value, origin), name=self.name)
-        return _commit_exclusive(intent, remaining, self)
+        from cbpf.frontend.operations.transforms import scale_solid
+
+        return scale_solid(self, factor, origin=origin)
 
     def split(
         self, plane: Plane | ConstructionPlane, *, keep: Keep = Keep.BOTH
@@ -350,13 +297,9 @@ class Shape3D(Shape):
         Raises:
             ForgeError: Invalid ownership, plane or terminal result use.
         """
-        self._require_scalar_result()
-        remaining = _require_exclusive_roots(
-            self, operation="Split", code="INVALID_SPLIT"
-        )
-        support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
-        intent = Shape3DIR(SplitIR(self._intent, support, keep))
-        return _commit_exclusive(intent, remaining, self)
+        from cbpf.frontend.operations.modifiers import split_solid
+
+        return split_solid(self, plane, keep=keep)
 
     @property
     def positive(self) -> Shape3D:
@@ -389,30 +332,9 @@ class Shape3D(Shape):
         Returns:
             Reflected body, or the same receiver with reflected features.
         """
-        self._require_scalar_result()
-        require_owned(self)
-        support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
-        if source is None and feature is None:
-            intent = Shape3DIR(BodyMirrorIR(self._intent, support), name=self.name)
-        else:
-            if source is not None and feature is not None:
-                raise ForgeError(
-                    "INVALID_FEATURE",
-                    "Pass an applied source, or a named feature, not both.",
-                    "model_definition",
-                )
-            targets: tuple[Shape3DIR, ...]
-            if feature is not None:
-                target = feature._configuration_target()
-                require_owned(self, target)
-                targets = (target,)
-            else:
-                targets = self._applied_sources(source)
-            refs = self._intent.operations.offsets(targets, eligible=is_pattern_source)
-            intent = Shape3DIR(
-                FeatureMirrorIR(self._intent, support, refs), name=self.name
-            )
-        return _commit_application((intent,), self)
+        from cbpf.frontend.operations.transforms import mirror_solid
+
+        return mirror_solid(self, plane, source=source, feature=feature)
 
     @property
     def name(self) -> str | None:
@@ -481,9 +403,9 @@ class Shape3D(Shape):
         Returns:
             A new shape retaining an explicit source dependency.
         """
-        self._require_scalar_result()
-        require_body_copy_source(self)
-        return Shape3D(Shape3DIR(BodyCopyIR(self._intent), name=name))
+        from cbpf.frontend.operations.transforms import copy_solid
+
+        return copy_solid(self, name=name)
 
     def at(
         self,
@@ -507,12 +429,9 @@ class Shape3D(Shape):
         Raises:
             ForgeError: Invalid coordinates or an explicit composite anchor.
         """
-        self._require_scalar_result()
-        require_owned(self)
-        prepared = self._intent.positioned(
-            dimension_value(x), dimension_value(y), dimension_value(z), anchor
-        )
-        return _commit_application((prepared,), self)
+        from cbpf.frontend.operations.transforms import position_solid
+
+        return position_solid(self, x=x, y=y, z=z, anchor=anchor)
 
     def attach(self, target: Reference, child: Reference) -> Shape3D:
         """Mate two object-owned datums, returning a new positioned child.
@@ -527,18 +446,9 @@ class Shape3D(Shape):
         Raises:
             ForgeError: Invalid ownership or unsupported attachment.
         """
-        if not isinstance(child, Reference) or child.owner is not self._intent:
-            raise ForgeError(
-                "INVALID_REFERENCE",
-                "Child reference must belong to this shape.",
-                "model_definition",
-            )
-        self._require_scalar_result()
-        require_owned(self)
-        if isinstance(target, Reference):
-            require_owned(target.owner)
-        prepared = Shape3DIR(AttachmentIR(target, child), name=self.name)
-        return _commit_application((prepared,), self)
+        from cbpf.frontend.operations.transforms import attach_solid
+
+        return attach_solid(self, target, child)
 
     def on(self, target: Reference, *, x: Scalar = 0, y: Scalar = 0) -> Shape3D:
         """Place the local bottom on a target datum with local XY offsets.
@@ -551,15 +461,9 @@ class Shape3D(Shape):
         Returns:
             A new oriented child, without an implicit Boolean.
         """
-        self._require_scalar_result()
-        require_owned(self)
-        if isinstance(target, Reference):
-            require_owned(target.owner)
-        prepared = Shape3DIR(
-            AttachmentIR(target, self.bottom, (dimension_value(x), dimension_value(y))),
-            name=self.name,
-        )
-        return _commit_application((prepared,), self)
+        from cbpf.frontend.operations.transforms import place_on_solid
+
+        return place_on_solid(self, target, x=x, y=y)
 
     def align(self, target: Reference, child: Reference) -> Shape3D:
         """Align parallel datum planes while retaining child orientation.
@@ -574,18 +478,9 @@ class Shape3D(Shape):
         Raises:
             ForgeError: Invalid ownership or nonparallel datum planes.
         """
-        if not isinstance(child, Reference) or child.owner is not self._intent:
-            raise ForgeError(
-                "INVALID_REFERENCE",
-                "Child reference must belong to this shape.",
-                "model_definition",
-            )
-        self._require_scalar_result()
-        require_owned(self)
-        if isinstance(target, Reference):
-            require_owned(target.owner)
-        prepared = Shape3DIR(AlignmentIR(target, child), name=self.name)
-        return _commit_application((prepared,), self)
+        from cbpf.frontend.operations.transforms import align_solid
+
+        return align_solid(self, target, child)
 
     def face(self, selector: Faces) -> Face:
         """Select a planar cardinal or exact shell-relative face.
@@ -665,30 +560,21 @@ class Shape3D(Shape):
         or spacing and extent with an optional final copy at the end.
         Count includes the original; count one retains an editable pattern.
         """
-        if spacing_list is not None and not isinstance(spacing_list, list):
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN", "Expected a spacing list.", "model_definition"
-            )
-        operation_refs = self._pattern_source(source, feature)
-        return self._pattern(
-            BodyPatternIR(
-                self._intent,
-                "linear",
-                () if count is None else (dimension_value(count),),
-                () if spacing is None else (dimension_value(spacing),),
-                direction.unit_vector(),
-                alignment=(alignment,),
-                reversed=(reversed,),
-                operation_refs=operation_refs,
-                suppress=() if suppress is None else tuple(suppress),
-                extent=None if extent is None else dimension_value(extent),
-                spacing_list=(
-                    None
-                    if spacing_list is None
-                    else tuple(dimension_value(v) for v in spacing_list)
-                ),
-                copy_at_end=copy_at_end,
-            )
+        from cbpf.frontend.operations.pattern import solid_linear_pattern
+
+        return solid_linear_pattern(
+            self,
+            source,
+            count=count,
+            spacing=spacing,
+            extent=extent,
+            spacing_list=spacing_list,
+            copy_at_end=copy_at_end,
+            direction=direction,
+            alignment=alignment,
+            reversed=reversed,
+            feature=feature,
+            suppress=suppress,
         )
 
     def rectangular_pattern(
@@ -711,46 +597,21 @@ class Shape3D(Shape):
         suppress: list[tuple[int, int]] | None = None,
     ) -> Shape3D:
         """Repeat the body or an applied operation on two local plane axes."""
-        if not isinstance(plane, Plane):
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN", "Expected Plane.", "model_definition"
-            )
-        counts, pitches, extents, gaps, ends = rectangular_inputs(
-            count,
-            spacing,
-            extent,
-            spacing_list,
-            copy_at_end,
-            code="INVALID_SHAPE_PATTERN",
-        )
-        align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
-        reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
-        axes = {
-            Plane.XY: (Axis.X, Axis.Y),
-            Plane.XZ: (Axis.X, Axis.Z),
-            Plane.YZ: (Axis.Y, Axis.Z),
-        }
-        first, second = axes[plane]
-        operation_refs = self._pattern_source(source, feature)
-        return self._pattern(
-            BodyPatternIR(
-                self._intent,
-                "rectangular",
-                counts,
-                pitches,
-                first.unit_vector(),
-                second.unit_vector(),
-                alignment=align,
-                reversed=reverse,
-                operation_refs=operation_refs,
-                suppress=() if suppress is None else tuple(suppress),
-                extent=extents[0],
-                spacing_list=gaps[0],
-                copy_at_end=ends[0],
-                extent2=extents[1],
-                spacing_list2=gaps[1],
-                copy_at_end2=ends[1],
-            )
+        from cbpf.frontend.operations.pattern import solid_rectangular_pattern
+
+        return solid_rectangular_pattern(
+            self,
+            source,
+            count=count,
+            spacing=spacing,
+            extent=extent,
+            spacing_list=spacing_list,
+            copy_at_end=copy_at_end,
+            plane=plane,
+            alignment=alignment,
+            reversed=reversed,
+            feature=feature,
+            suppress=suppress,
         )
 
     def circular_pattern(
@@ -770,20 +631,18 @@ class Shape3D(Shape):
         suppress: list[int] | None = None,
     ) -> Shape3D:
         """Repeat the body or an applied operation around the owner origin."""
-        operation_refs = self._pattern_source(source, feature)
-        return self._pattern(
-            BodyPatternIR(
-                self._intent,
-                "circular",
-                (dimension_value(count),),
-                (),
-                axis.unit_vector(),
-                angle=dimension_value(angle),
-                alignment=(alignment,),
-                reversed=(reversed,),
-                operation_refs=operation_refs,
-                suppress=() if suppress is None else tuple(suppress),
-            )
+        from cbpf.frontend.operations.pattern import solid_circular_pattern
+
+        return solid_circular_pattern(
+            self,
+            source,
+            count=count,
+            angle=angle,
+            axis=axis,
+            alignment=alignment,
+            reversed=reversed,
+            feature=feature,
+            suppress=suppress,
         )
 
     def path_pattern(
@@ -806,29 +665,17 @@ class Shape3D(Shape):
         The initial contract retains identical orientation and uses a
         principal-plane, unrounded, closed Polygon2D/Path2D contour.
         """
-        from cbpf.frontend.sketches.sketch import Sketch
+        from cbpf.frontend.operations.pattern import solid_path_pattern
 
-        if not isinstance(path, Sketch):
-            raise ForgeError(
-                "INVALID_SHAPE_PATTERN",
-                "Expected a completed Sketch path.",
-                "model_definition",
-            )
-        self._require_scalar_result()
-        require_owned(self, path)
-        operation_refs = self._pattern_source(source, feature)
-        intent = BodyPatternIR(
-            self._intent,
-            "path",
-            (dimension_value(count),),
-            (dimension_value(spacing),),
-            (1, 0, 0),
-            operation_refs=operation_refs,
-            suppress=() if suppress is None else tuple(suppress),
-            path=path.to_ir(),
+        return solid_path_pattern(
+            self,
+            source,
+            path=path,
+            count=count,
+            spacing=spacing,
+            feature=feature,
+            suppress=suppress,
         )
-        prepared = Shape3DIR(intent)
-        return _commit_application((prepared,), self, path)
 
     def fillet(
         self,
@@ -846,8 +693,10 @@ class Shape3D(Shape):
         A list of XYZ points selects
         fixed locations in the owning component's coordinates.
         """
-        return self._edge_modifier(
-            "fillet", radius, edges, tangent_chain=tangent_chain, name=name
+        from cbpf.frontend.operations.modifiers import modify_edges
+
+        return modify_edges(
+            self, "fillet", radius, edges, tangent_chain=tangent_chain, name=name
         )
 
     def chamfer(
@@ -868,8 +717,10 @@ class Shape3D(Shape):
         Set tangent_chain=True to include native tangent continuations.
         The optional name labels this operation, not the result body.
         """
-        return self._edge_modifier(
-            "chamfer", distance, edges, distance2, flip, tangent_chain, name
+        from cbpf.frontend.operations.modifiers import modify_edges
+
+        return modify_edges(
+            self, "chamfer", distance, edges, distance2, flip, tangent_chain, name
         )
 
     def draft(
@@ -897,62 +748,11 @@ class Shape3D(Shape):
         Returns:
             The same body history with the Draft operation.
         """
-        self._require_scalar_result()
-        require_owned(self)
-        requested: tuple[Faces | SegmentReference, ...]
-        if isinstance(faces, (Faces, SegmentReference)):
-            requested = (faces,)
-        elif isinstance(faces, (tuple, list)):
-            requested = tuple(faces)
-        else:
-            raise ForgeError(
-                "INVALID_DRAFT",
-                "Expected cardinal Faces or authored segment references.",
-                "model_definition",
-            )
-        selection: list[Faces | str] = []
-        for face in requested:
-            if isinstance(face, Faces):
-                selection.append(face)
-            elif isinstance(face, SegmentReference):
-                actual = self.segments.get(face.name)
-                if (
-                    actual is None
-                    or actual.source is not face.source
-                    or actual.index != face.index
-                ):
-                    raise ForgeError(
-                        "INVALID_DRAFT",
-                        "Segment reference does not belong to the authored contour.",
-                        "model_definition",
-                    )
-                selection.append(face.name)
-            else:
-                raise ForgeError(
-                    "INVALID_DRAFT",
-                    "Expected cardinal Faces or authored segment references.",
-                    "model_definition",
-                )
-        if pull is not None and not isinstance(pull, (Axis, Vector)):
-            raise ForgeError(
-                "INVALID_DRAFT", "Expected Axis or Vector pull.", "model_definition"
-            )
-        support = (
-            plane_intent(neutral_plane)
-            if isinstance(neutral_plane, ConstructionPlane)
-            else neutral_plane
+        from cbpf.frontend.operations.modifiers import draft_solid
+
+        return draft_solid(
+            self, angle_deg, faces=faces, neutral_plane=neutral_plane, pull=pull
         )
-        prepared = Shape3DIR(
-            DraftIR(
-                self._intent,
-                dimension_value(angle_deg),
-                tuple(selection),
-                support,
-                None if pull is None else pull.unit_vector(),
-            ),
-            name=self.name,
-        )
-        return _commit_application((prepared,), self)
 
     def shell(
         self,
@@ -969,22 +769,9 @@ class Shape3D(Shape):
         Returns:
             The same body history with the native shell operation.
         """
-        self._require_scalar_result()
-        require_owned(self)
-        openings: tuple[Faces, ...]
-        if isinstance(open, Faces):
-            openings = (open,)
-        elif isinstance(open, (list, tuple)):
-            openings = tuple(open)
-        else:
-            raise ForgeError(
-                "INVALID_SHELL", "Expected cardinal Faces.", "model_definition"
-            )
-        prepared = Shape3DIR(
-            ShellIR(self._intent, dimension_value(thickness), openings),
-            name=self.name,
-        )
-        return _commit_application((prepared,), self)
+        from cbpf.frontend.operations.modifiers import shell_solid
+
+        return shell_solid(self, thickness, open=open)
 
     def fold(
         self,
@@ -1190,41 +977,6 @@ class Shape3D(Shape):
             "model_definition",
         )
 
-    def _edge_modifier(
-        self,
-        kind: Literal["fillet", "chamfer"],
-        size: Scalar,
-        edges: Edges | Anchor | list[tuple[float, float, float]],
-        distance2: Scalar | None = None,
-        flip: bool = False,
-        tangent_chain: bool = False,
-        name: str | None = None,
-    ) -> Shape3D:
-        self._require_scalar_result()
-        require_owned(self)
-        if isinstance(edges, list):
-            selection = Edges("points", points=tuple(edges))
-        elif isinstance(edges, Anchor):
-            selection = Edges.from_anchor(edges)
-        else:
-            selection = edges
-        if isinstance(selection, Edges):
-            selection = self._normalize_edges(selection)
-        prepared = Shape3DIR(
-            EdgeModifierIR(
-                self._intent,
-                dimension_value(size),
-                selection,
-                kind=kind,
-                distance2=None if distance2 is None else dimension_value(distance2),
-                flip=flip,
-                tangent_chain=tangent_chain,
-            ),
-            name=self.name,
-            operation_name=name,
-        )
-        return _commit_application((prepared,), self)
-
     def _normalize_edges(self, selection: Edges) -> Edges:
         """Resolve authored names and ownership independently for each member."""
         if selection.kind == "union":
@@ -1278,32 +1030,6 @@ class Shape3D(Shape):
     def _apply_operand(self, other: object, relation: Relation) -> Shape3D:
         return apply_operand(self, other, relation)
 
-    def _pattern_source(
-        self,
-        source: Shape3D
-        | PlacedHole
-        | PlacedPlasticFeature
-        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
-        | None,
-        feature: Feature | None,
-    ) -> tuple[int, ...] | None:
-        """Resolve either public handle to the same exact operation offsets."""
-        self._require_scalar_result()
-        if source is None and feature is None:
-            return None
-        if source is not None and feature is not None:
-            raise ForgeError(
-                "INVALID_FEATURE",
-                "Pass an applied source, or a named feature, not both.",
-                "model_definition",
-            )
-        targets = (
-            (feature._configuration_target(),)
-            if feature is not None
-            else self._applied_sources(source)
-        )
-        return self._intent.operations.offsets(targets, eligible=is_pattern_source)
-
     def _applied_sources(self, source: object) -> tuple[Shape3DIR, ...]:
         """Normalize and resolve a nonempty selection for applied repetition."""
         sources = tuple(source) if isinstance(source, Sequence) else (source,)
@@ -1322,12 +1048,6 @@ class Shape3D(Shape):
         key = source._source_key()
         require_owned(self, key)
         return resolve_applied(self._intent, key, eligible=is_pattern_source)
-
-    def _pattern(self, intent: BodyPatternIR) -> Shape3D:
-        self._require_scalar_result()
-        require_owned(self)
-        prepared = Shape3DIR(intent)
-        return _commit_application((prepared,), self)
 
 
 def create_solid(

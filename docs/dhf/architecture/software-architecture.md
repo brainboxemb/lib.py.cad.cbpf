@@ -279,7 +279,8 @@ contour reads resolve the current expression during construction or in the
 completed IR. Operation references use a separate operation index; profile selection
 keeps the exact sketch owner and typed selection intent. The frontend and IR
 use the same selectable-grid rule. Sketch methods delegate pattern construction
-to `frontend/operations/pattern.py`, which reuses the existing rectangular
+to `frontend/operations/pattern.py`. Solid body and applied pattern methods
+use the same module, retaining their own result and source semantics. It reuses the existing rectangular
 input conversion and neutral pattern quantities.
 
 ```mermaid
@@ -1820,6 +1821,13 @@ sequenceDiagram
 | shapes/shape3d.py | Adapt a prepared solid operation to the existing atomic material commit |
 | operations/extrusion.py | Planar and sketch extrusion authoring, shared extent/reference conversion and exact profile selection |
 | operations/revolve.py | Completed sketch, axis and sweep conversion |
+| operations/transforms.py | Solid transforms, Split-side activation and shared datum ownership checks for Attach, Align and On |
+| operations/modifiers.py | Fillet, Chamfer, Draft, Shell and Split construction; exact edge/face and material ownership |
+
+Configuration and parameter edits retain their existing typed owners in
+`frontend/configuration.py` and `frontend/parameters/edits.py`. Body naming,
+material and appearance retain the existing typed IR and material commit;
+these metadata operations do not need a new construction owner.
 | operations/loft.py | Existing public Loft factory and exact ordered section validation |
 | operations/sheet_metal.py | Sheet creation, shared rule and receiver validation, and typed sheet operation construction |
 
