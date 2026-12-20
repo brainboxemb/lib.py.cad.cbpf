@@ -461,6 +461,7 @@ Live acceptance cases:
 | Automatic Draft / Markdown-only update | Existing cheap product default and affected package policy once; Markdown-only starts no supplementary tests. |
 | Failed product / failed package | No dependent delivery; failed required package prevents Ready merge/permanent publication. |
 | Ready PR | Full product checks or valid product reuse; exact installed mandatory/affected package union; protected check identity unchanged. |
+| External fork Ready PR | Exact fork software plan; trusted read-only package receiver on MAIN; required package result bound to the tested PR merge; no fork publication. |
 | Ordinary permanent DEV | Product run ends; required package matrix completes; separate publish-results publishes current evidence; agent/Pages independent. |
 | New accepted DEV step | Same exact source/tree/archive/tag and frozen evidence requirements; archive finishes before dependent agent delivery; no duplicate archive. |
 | MAIN integration and docs-only permanent | Correct existing stable Pages/history/Extended routes; no DEV agent; docs-only delivery creates no fake test result. |
@@ -470,4 +471,4 @@ Compare CR 0456's actual elapsed and queue times against the new product and pac
 
 ## 10. Scope boundaries
 
-CR 0456 remains unchanged. No modeling/API change, new CAD test scope, new milestone, new scheduler or service. The new explicit module selection, installed acceptance policy, merge gate for required package results, evidence layout and removal of the aggregate tooling prerequisite before CAD are deliberate design changes subject to review. The exact case-by-case equivalence and GitHub default-branch activation have not yet been executed; they are acceptance tests of this design, not unresolved design decisions.
+CR 0456 remains unchanged. No modeling/API change, new CAD test scope, new milestone, new scheduler or service. The new explicit module selection, installed acceptance policy, merge gate for required package results, evidence layout and removal of the aggregate tooling prerequisite before CAD are deliberate design changes subject to review. Exact case-by-case equivalence, default-branch activation and live external-fork verification are acceptance tests of this design. Record execution evidence in the PR review rather than here.
