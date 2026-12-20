@@ -68,7 +68,7 @@ def test_google_indexing_audit_checks_metadata_and_stable_sitemap(tmp_path):
     def sitemap_with(route):
         sitemap.write_text(
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-            f'<url><loc>https://brainboxemb.github.io{base}{route}</loc></url></urlset>'
+            f"<url><loc>https://brainboxemb.github.io{base}{route}</loc></url></urlset>"
         )
 
     sitemap_with("api/")
