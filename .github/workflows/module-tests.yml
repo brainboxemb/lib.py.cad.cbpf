@@ -1,0 +1,101 @@
+name: Module Tests
+run-name: Packages after ${{ inputs.parent_run }}
+
+# CR 0457 C05b: read-only receiver before DEV policy activation.
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run:
+        description: Exact software run and attempt (id:attempt)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-tests-${{ inputs.parent_run }}
+  cancel-in-progress: false
+
+jobs:
+  module-select:
+    name: Select affected modules
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      source: ${{ steps.context.outputs.source }}
+      plan_digest: ${{ steps.context.outputs.plan_digest }}
+      matrix: ${{ steps.selection.outputs.matrix }}
+    steps:
+      - name: Checkout reviewed MAIN verifier
+        uses: actions/checkout@v4
+        with:
+          ref: cbbf48d7cbce87d3c062305ed4a52414604459f1
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Resolve verified parent plan
+        id: context
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARENT_RUN: ${{ inputs.parent_run }}
+          PYTHONPATH: modules/common/src:modules/ci/src
+        run: python3 -m forge_dev_ci.pr_followup plan-context
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.context.outputs.source }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare selection source tooling
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,ci}
+      - id: selection
+        env:
+          MODULE_PLAN_MODE: resolved
+          PARENT_RUN: ${{ inputs.parent_run }}
+          PARENT_PLAN_DIGEST: ${{ steps.context.outputs.plan_digest }}
+        run: python -m forge_dev_ci.module_selection
+      - uses: actions/upload-artifact@v4
+        with:
+          name: module-plan-a${{ github.run_attempt }}
+          path: build/module-plan.json
+          if-no-files-found: error
+
+  module-tests:
+    needs: module-select
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.module-select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.module-select.outputs.source }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: tool_test — ${{ matrix.mode }} module
+        env:
+          MODULE: ${{ matrix.module }}
+          MODULE_MODE: ${{ matrix.mode }}
+          PACKAGES: ${{ matrix.packages }}
+          RUNNER: ${{ matrix.runner }}
+          PARENT_RUN: ${{ inputs.parent_run }}
+          MODULE_SOURCE: ${{ needs.module-select.outputs.source }}
+          MODULE_PLAN_DIGEST: ${{ needs.module-select.outputs.plan_digest }}
+          MODULE_SUITE: ${{ matrix.suite }}
+          MODULE_STATIC: ${{ matrix.static }}
+        run: python modules/ci/src/forge_dev_ci/workflow.py module-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: module-${{ matrix.module }}-a${{ github.run_attempt }}
+          path: build/module-tests/
+          if-no-files-found: error
