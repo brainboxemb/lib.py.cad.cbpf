@@ -134,7 +134,7 @@ def owner_checks() -> list[str]:
 
 def run_owner_static(
     root: Path, python: str, env: dict, module: str,
-    packages: list[str], output: Path,
+    output: Path,
 ) -> None:
     """Run the existing static audit tools against only the selected owner."""
     metadata = tomllib.loads((root / "modules/build/pyproject.toml").read_text(
@@ -150,18 +150,19 @@ def run_owner_static(
         pins.extend(found)
     subprocess.run([python, "-m", "pip", "install", *pins], cwd=root,
                    env=env, check=True)
-    roots = []
-    for package in packages:
-        if not re.fullmatch(r"\./modules/[a-z][a-z0-9-]*(\[test\])?", package):
-            raise ValueError(f"Invalid static-check dependency: {package}")
-        roots.append(str((root / package.removesuffix("[test]") / "src").resolve()))
-    static_env = {**env, "MYPYPATH": os.pathsep.join(roots)}
+    # Build's model probe and Archive's maintenance command resolve optional
+    # product/tool imports. Expose source roots to mypy only, not to the suite.
+    # Imported source is available for types; only this owner's diagnostics count.
+    roots = [root / "src", *sorted((root / "modules").glob("*/src"))]
+    static_env = {
+        **env, "MYPYPATH": os.pathsep.join(str(path.resolve()) for path in roots),
+    }
     source = f"modules/{module}/src"
     tests = f"modules/{module}/tests"
     commands = [
         ("ruff check", [python, "-m", "ruff", "check", source, tests]),
         ("ruff format", [python, "-m", "ruff", "format", "--diff", source, tests]),
-        ("mypy", [python, "-m", "mypy", "--explicit-package-bases", source]),
+        ("mypy", [python, "-m", "mypy", "--explicit-package-bases", "--follow-imports=silent", source]),
     ]
     with (output / "static.log").open("w", encoding="utf-8") as log:
         for name, command in commands:
@@ -192,7 +193,13 @@ def _run_module_tests(root: Path) -> None:
     packages = os.environ["PACKAGES"].split()
     if not packages:
         raise ValueError("Missing module installation closure")
+    checks = owner_checks()
     env = {**os.environ, "VIRTUAL_ENV": str(prefix)}
+    audit = env.pop("CR0457_STATIC_VALIDATION", "") == "1"
+    # The outer workflow receipt must not change tests of the runner itself.
+    for key in ("MODULE_PLAN_DIGEST", "MODULE_SOURCE", "PARENT_RUN",
+                "MODULE_SUITE", "MODULE_STATIC", "MODULE_PLAN_MODE", "PARENT_PLAN_DIGEST"):
+        env.pop(key, None)
     env["PATH"] = str(Path(python).parent) + os.pathsep + env["PATH"]
     print(f"tool_test: {module} ({mode})", flush=True)
     env.pop("PYTHONPATH", None)
@@ -247,13 +254,12 @@ def _run_module_tests(root: Path) -> None:
     output = root / "build/module-tests"
     output.mkdir(parents=True, exist_ok=True)
     tests = f"modules/{module}/tests"
-    checks = owner_checks()
-    if os.environ.get("CR0457_STATIC_VALIDATION") == "1" and module in {
+    if audit and module in {
         "common", "verification", "documentation", "build", "archive", "pages",
     }:
         checks = ["static", *checks]
     if "static" in checks:
-        run_owner_static(root, python, env, module, packages, output)
+        run_owner_static(root, python, env, module, output)
     if "tests" not in checks:
         return
     if runner == "pytest":
