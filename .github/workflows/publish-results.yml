@@ -1,6 +1,6 @@
-# Registration only. The workflow implementation belongs to its selected ref.
+# STUB — real implementation on DEV
 name: Publish results
-run-name: Registration only - select an implementation branch
+run-name: Publish results (stub) · ${{ github.ref_name }}
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ on:
 permissions: {}
 
 jobs:
-  registration-only:
+  stub:
     runs-on: ubuntu-latest
     steps:
       - name: No tests or publication on this ref

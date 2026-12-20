@@ -332,7 +332,7 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert not (WORKFLOWS / "history-validation.yml").exists()
     # The independent archive name is registered without replacing this
     # stable archive implementation.
-    assert set(_workflow("archive.yml")["jobs"]) == {"registration-only"}
+    assert set(_workflow("archive.yml")["jobs"]) == {"stub"}
     workflow = _workflow("ci.yml")
     ci = workflow["jobs"]
     archive = ci["archive-accepted"]
@@ -473,13 +473,17 @@ def test_future_workflow_registrations_have_no_execution_authority():
         },
     }
     for filename, types in expected.items():
+        assert (WORKFLOWS / filename).read_text().startswith("# STUB")
         workflow = _workflow(filename)
+        assert workflow["run-name"] == (
+            f'{workflow["name"]} (stub) · ${{{{ github.ref_name }}}}'
+        )
         assert set(workflow["on"]) == {"workflow_dispatch"}
         inputs = workflow["on"]["workflow_dispatch"]["inputs"]
         assert {name: value["type"] for name, value in inputs.items()} == types
         assert workflow["permissions"] == {}
-        assert set(workflow["jobs"]) == {"registration-only"}
-        job = workflow["jobs"]["registration-only"]
+        assert set(workflow["jobs"]) == {"stub"}
+        job = workflow["jobs"]["stub"]
         assert set(job) == {"runs-on", "steps"}
         assert len(job["steps"]) == 1
         assert set(job["steps"][0]) == {"name", "run"}
