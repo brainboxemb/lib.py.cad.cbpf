@@ -71,7 +71,6 @@ from cbpf.ir.exploded_view import (
     validate_exploded_views,
 )
 from cbpf.ir.parameter_edits import ParameterEditIR
-from cbpf.ir.pose import OwnerPoses
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
@@ -1115,9 +1114,7 @@ def _relative_place(
         )
     _require_before_pattern(receiver.to_ir(), "Place")
     action = PlacementIR(receiver.to_ir(), mode, relative=relative)
-    action.evaluate(
-        OwnerPoses.from_objects(ordered_occurrence_roots(active_owner_roots()))
-    )
+    validate_owner((*ordered_occurrence_roots(active_owner_roots()), action))
     register_placement(receiver, action)
 
 

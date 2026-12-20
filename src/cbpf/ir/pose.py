@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, Self
 
 from cbpf.ir.coordinates import ScalarXYZ, add_xyz, rotate_xyz
 from cbpf.ir.scalar import scalar_value
-from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.rotation import Matrix3, Matrix4, multiply, rotation_matrix
 
 if TYPE_CHECKING:
@@ -23,12 +22,7 @@ class Pose:
 
     def apply(self, action: PlacementIR) -> Pose:
         """Apply an action with authored coordinates, not relative datums."""
-        if action.xyz is None:
-            raise ForgeError(
-                "INVALID_PLACEMENT",
-                "Relative placement requires the preceding owner poses.",
-                "model_definition",
-            )
+        assert action.xyz is not None, "Relative placement requires owner context."
         if action.operation == "move":
             return Pose(add_xyz(self.position, action.xyz), self.rotation)
         if action.operation == "rotate":
