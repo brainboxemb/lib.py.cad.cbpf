@@ -209,20 +209,25 @@ def parent_context(repo, parent):
 def validate_parent_plan(plan, context):
     """Validate the request shape and bind it to independently obtained identity."""
     selection = {
-        "schema", "steps", "library_tests", "strategy", "module_names",
+        "schema", "steps", "library_tests", "strategy", "module_names", "module_static_names",
         "module_mode", "pages_preview", "request_source",
     }
     if set(plan) != set(context) | selection or plan["schema"] != 1:
         raise NotEligible("Unexpected test-plan schema")
     if any(plan[key] != value for key, value in context.items()):
         raise NotEligible("Test-plan source or run identity differs")
-    owners = plan["module_names"]
+    for key in ("module_names", "module_static_names"):
+        owners = plan[key]
+        if (
+            not isinstance(owners, list)
+            or any(not isinstance(name, str) or not re.fullmatch(
+                r"[a-z][a-z0-9-]*", name
+            ) for name in owners)
+            or owners != sorted(set(owners))
+        ):
+            raise NotEligible("Invalid resolved module owners")
     if (
-        not isinstance(owners, list)
-        or any(not isinstance(name, str) or not re.fullmatch(
-            r"[a-z][a-z0-9-]*", name
-        ) for name in owners)
-        or owners != sorted(set(owners))
+        (context["draft"] and not set(plan["module_static_names"]) <= set(plan["module_names"]))
         or plan["module_mode"] not in {"source", "installed"}
         or (not context["draft"] and plan["module_mode"] != "installed")
         or type(plan["pages_preview"]) is not bool
@@ -282,7 +287,13 @@ def download_report(repo, artifacts, run, name, allowed, limit):
 
 def verify_owner_report(name, data):
     """Require a nonempty successful test report in addition to the job result."""
-    if name.endswith(".xml"):
+    if name == "static.log":
+        log = data.decode("utf-8")
+        if not log.endswith("Static checks passed\n") or any(
+            label not in log.splitlines() for label in ("ruff check", "ruff format", "mypy")
+        ):
+            raise NotEligible("Incomplete package static report")
+    elif name.endswith(".xml"):
         cases = list(ET.fromstring(data).iter("testcase"))
         if not cases or any(
             case.find("failure") is not None or case.find("error") is not None
@@ -316,7 +327,9 @@ def verify_module_results(repo, parent_plan, module_run):
         or run.get("head_sha") != parent_plan["head_sha"]
     ):
         raise NotEligible("Package workflow result does not match the parent")
-    owners = parent_plan["module_names"]
+    suites = parent_plan["module_names"]
+    static = parent_plan["module_static_names"]
+    owners = sorted(set(suites) | set(static))
     if not owners:
         raise NotEligible("No package work was selected")
     pages = api(
@@ -342,8 +355,8 @@ def verify_module_results(repo, parent_plan, module_run):
         "parent_run": f"{parent_plan['run_id']}:{parent_plan['run_attempt']}",
         "plan_digest": digest, "source_sha": parent_plan["source_sha"],
         "tree_sha": parent_plan["tree_sha"], "module_run_id": run_id,
-        "module_run_attempt": attempt, "module_names": owners,
-        "module_mode": parent_plan["module_mode"],
+        "module_run_attempt": attempt, "module_names": suites,
+        "module_static_names": static, "module_mode": parent_plan["module_mode"],
     }
     artifact, files = download_report(
         repo, artifacts, run, f"module-plan-a{attempt}",
@@ -355,26 +368,30 @@ def verify_module_results(repo, parent_plan, module_run):
     for owner in owners:
         artifact, files = download_report(
             repo, artifacts, run, f"module-{owner}-a{attempt}",
-            {"result.json", f"{owner}.xml", f"{owner}.log"}, 32 * 1024 * 1024,
+            {"result.json", "static.log", f"{owner}.xml", f"{owner}.log"}, 32 * 1024 * 1024,
         )
         receipt = {
             "schema": 1, "parent_run": expected["parent_run"],
             "plan_digest": digest, "source_sha": expected["source_sha"],
             "module_run_id": run_id, "module_run_attempt": attempt,
             "owner": owner, "mode": expected["module_mode"], "result": "passed",
+            "checks": (["static"] if owner in static else []) + (["tests"] if owner in suites else []),
         }
         reports = set(files) - {"result.json"}
+        suite_reports = reports - {"static.log"}
         if (
-            len(reports) != 1 or "result.json" not in files
+            len(suite_reports) != int(owner in suites)
+            or ("static.log" in reports) != (owner in static)
+            or "result.json" not in files
             or json.loads(files["result.json"]) != receipt
         ):
             raise NotEligible("Package owner receipt differs from the plan")
-        name, = reports
-        verify_owner_report(name, files[name])
+        for name in sorted(reports):
+            verify_owner_report(name, files[name])
         results[owner] = {
             "receipt": receipt, "artifact_id": artifact["id"],
-            "digest": artifact["digest"], "report_name": name,
-            "report": files[name],
+            "digest": artifact["digest"],
+            "reports": {name: files[name] for name in sorted(reports)},
         }
     return {"plan": expected, "results": results}
 

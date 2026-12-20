@@ -121,7 +121,8 @@ def main() -> None:
     if selection.module_policy:
         write_test_plan(root, selection, source, branch)
         print(
-            f"Selected package checks: {', '.join(selection.module_names) or 'none'} "
+            f"Package suites: {', '.join(selection.module_names) or 'none'}; "
+            f"static: {', '.join(selection.module_static_names) or 'none'} "
             f"({selection.module_mode}); Pages preview: {selection.pages_preview}",
             flush=True,
         )
@@ -174,6 +175,7 @@ def write_test_plan(
         "library_tests": list(selection.library_tests),
         "strategy": selection.strategy,
         "module_names": list(selection.module_names),
+        "module_static_names": list(selection.module_static_names),
         "module_mode": selection.module_mode,
         "pages_preview": selection.pages_preview,
         "request_source": selection.request_source,

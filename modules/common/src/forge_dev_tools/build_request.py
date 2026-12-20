@@ -57,10 +57,12 @@ def read_module_policy(config: dict[str, Any], mode: str) -> dict[str, Any]:
     policy = config.get("modules")
     if (
         not isinstance(policy, dict)
-        or set(policy) != {"draft", "ready", "permanent"}
+        or set(policy) != {"draft", "ready", "permanent", "static"}
         or policy["draft"] != "auto"
+        or not isinstance(policy["static"], list)
     ):
         raise ValueError("Invalid CI module policy")
+    validate_module_request(policy["static"])
     for name in ("ready", "permanent"):
         row = policy[name]
         if (
@@ -72,10 +74,10 @@ def read_module_policy(config: dict[str, Any], mode: str) -> dict[str, Any]:
             raise ValueError(f"Invalid CI module policy: {name}")
         validate_module_request(row["required"])
     if mode == "draft":
-        return {"required": [], "affected": True}
+        return {"required": [], "affected": True, "static": policy["static"]}
     if mode not in {"ready", "permanent"}:
         raise ValueError("Unknown CI module policy mode")
-    return policy[mode]
+    return {**policy[mode], "static": policy["static"]}
 
 
 def inherited_override(root: Path, override: Path, branch: str) -> bool:

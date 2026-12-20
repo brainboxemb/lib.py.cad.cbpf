@@ -601,6 +601,7 @@ def package_request_root(tmp_path):
         "steps: {step0131: [static, unit, docs, integration, backend]}\n"
         "modules:\n"
         "  draft: auto\n"
+        "  static: [common, build]\n"
         "  ready: {required: [build], affected: true}\n"
         "  permanent: {required: [build], affected: false}\n"
     )
@@ -643,11 +644,13 @@ def test_explicit_request_resolves_one_plan(
     plan = select(root, "issue/1140", False, auto_focus=True)
     assert plan.steps == expected_steps
     assert plan.module_names == expected_modules
+    assert plan.module_static_names == expected_modules
     assert plan.module_mode == "source"
     assert plan.request_source == "build.yml"
     assert not plan.pages_preview
     permanent = select(root, "dev", False, active_step=True)
     assert permanent.module_names == ("build",)
+    assert permanent.module_static_names == ("build", "common")
     assert permanent.module_mode == "installed"
     assert permanent.steps == {
         "step0131": ["static", "unit", "docs", "integration", "backend"]
@@ -688,6 +691,7 @@ def test_module_only_plan_retains_exact_checkout(package_request_root, monkeypat
     result = json.loads((root / "build/test-plan.json").read_text())
     assert result["steps"] == {}
     assert result["module_names"] == ["build"]
+    assert result["module_static_names"] == ["build"]
     assert result["module_mode"] == "source"
     assert result["source_sha"] == "a" * 40
     assert result["tree_sha"] == "b" * 40

@@ -191,6 +191,19 @@ class WorkflowTests(unittest.TestCase):
                         evidence_sha=env["EVIDENCE_SHA"],
                     )
 
+    def test_resolved_owner_scope_allows_static_only_without_suite(self):
+        with patch.dict(os.environ, {
+            "MODULE_PLAN_DIGEST": "sha256:" + "a" * 64,
+            "MODULE_STATIC": "true", "MODULE_SUITE": "false",
+        }):
+            self.assertEqual(workflow.owner_checks(), ["static"])
+            os.environ["MODULE_SUITE"] = "true"
+            self.assertEqual(workflow.owner_checks(), ["static", "tests"])
+            os.environ["MODULE_SUITE"] = "false"
+            os.environ["MODULE_STATIC"] = "false"
+            with self.assertRaises(ValueError):
+                workflow.owner_checks()
+
     def test_module_test_preserves_installation_and_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

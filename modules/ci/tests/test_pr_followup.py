@@ -58,7 +58,8 @@ class FollowupTests(unittest.TestCase):
         plan = {
             **context, "schema": 1, "steps": {"step0185": ["unit"]},
             "library_tests": [], "strategy": "fail-fast",
-            "module_names": ["build", "ci"], "module_mode": "source",
+            "module_names": ["build", "ci"], "module_static_names": ["build"],
+            "module_mode": "source",
             "pages_preview": False, "request_source": "build.yml",
         }
         self.assertEqual(followup.validate_parent_plan(plan, context), plan)
@@ -76,7 +77,7 @@ class FollowupTests(unittest.TestCase):
         plan = {
             "run_id": 123, "run_attempt": 1, "ref": "issue/45-test",
             "source_sha": self.source, "tree_sha": "d" * 40,
-            "head_sha": self.head, "module_names": ["ci"],
+            "head_sha": self.head, "module_names": ["ci"], "module_static_names": [],
             "module_mode": "installed",
         }
         digest = followup.plan_digest(plan)
@@ -95,12 +96,12 @@ class FollowupTests(unittest.TestCase):
             "schema": 1, "parent_run": "123:1", "plan_digest": digest,
             "source_sha": self.source, "tree_sha": "d" * 40,
             "module_run_id": 124, "module_run_attempt": 1,
-            "module_names": ["ci"], "module_mode": "installed",
+            "module_names": ["ci"], "module_static_names": [], "module_mode": "installed",
         }
         receipt = {
             "schema": 1, "parent_run": "123:1", "plan_digest": digest,
             "source_sha": self.source, "module_run_id": 124, "module_run_attempt": 1,
-            "owner": "ci", "mode": "installed", "result": "passed",
+            "owner": "ci", "mode": "installed", "result": "passed", "checks": ["tests"],
         }
 
         def api(repo, path, *, paginate=False):

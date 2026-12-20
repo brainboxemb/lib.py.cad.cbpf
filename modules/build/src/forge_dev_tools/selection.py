@@ -18,6 +18,7 @@ from forge_dev_tools.module_selection import (
     load_modules,
     resolve_module_request,
     resolve_policy_modules,
+    resolve_static_owners,
 )
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_modules
@@ -45,6 +46,7 @@ class RunSelection:
     pages_preview: bool = False
     request_source: str = "ci.yml"
     module_policy: bool = False
+    module_static_names: tuple[str, ...] = ()
 
 
 def select(
@@ -236,6 +238,7 @@ def select(
         else "all-steps"
     )
     module_names: tuple[str, ...] = ()
+    module_static_names: tuple[str, ...] = ()
     module_mode = "source"
     pages_preview = False
     request_source = "build.yml" if request is not None else "ci.yml"
@@ -271,7 +274,15 @@ def select(
             pages_preview = event_name == "pull_request" and preview_paths_changed(
                 paths
             )
-        if not steps and not module_names:
+        static_mode = (
+            ("ready" if event_name == "pull_request" else "permanent")
+            if module_mode == "installed"
+            else "draft"
+        )
+        module_static_names = resolve_static_owners(
+            modules, config, static_mode, module_names
+        )
+        if not steps and not module_names and not module_static_names:
             raise ValueError("Empty resolved build request")
     return RunSelection(
         steps,
@@ -289,6 +300,7 @@ def select(
         pages_preview,
         request_source,
         module_policy,
+        module_static_names,
     )
 
 

@@ -143,6 +143,7 @@ Preserve runtime pins, active_step, steps and run_strategy. Add the following ex
 ~~~yaml
 modules:
   draft: auto
+  static: [common, verification, documentation, build, archive, pages]
   ready:
     required: [common, verification, documentation, build, merge-policy]
     affected: true
@@ -150,6 +151,8 @@ modules:
     required: [common, verification, documentation, build]
     affected: false
 ~~~
+
+The static list explicitly preserves the existing lint, format and typing coverage of six infrastructure owners without selecting extra package test suites. A focused or automatic Draft runs static checks only for the selected owners in this list. Ready/permanent runs all six static checks; an owner not selected for its suite has a static-only matrix entry. No extra suite is implied by a static-only entry.
 
 This retains the current mandatory four aggregate owners in Ready/permanent, the unconditional Ready merge-governance suite and the Ready affected-owner checks. The union is deduplicated. Mandatory acceptance uses this policy, never build.yml. Automatic Draft retains cheap product feedback and selects affected packages, but does not automatically run the governance unit suite for unrelated focused work. The lightweight branch-role and live governance validation remain where necessary. Permanent does not repeat unrelated additional Ready suites.
 
@@ -318,6 +321,7 @@ Add build/test-plan.json to the software run, uploaded separately as test-plan-a
   "library_tests": [],
   "strategy": "fail-fast",
   "module_names": ["documentation", "verification"],
+  "module_static_names": ["documentation", "verification"],
   "module_mode": "source",
   "pages_preview": true,
   "request_source": "build.yml"
@@ -330,7 +334,7 @@ Keep the existing product step-evidence archive layout: build/summary.json and b
 
 ### 6.2 Package results
 
-Selector uploads module-plan-a<attempt>: parent_run, parent plan digest, exact source/tree, module run/attempt, selected owners and mode. Each existing matrix job uploads module-<owner>-a<attempt> containing its JUnit or unittest log plus result.json:
+Selector uploads module-plan-a<attempt>: parent_run, parent plan digest, exact source/tree, module run/attempt, selected owners and mode. The matrix is the union of suite and static owners. Each owner runs only its indicated checks and uploads module-<owner>-a<attempt> containing JUnit or unittest output when a suite is selected, static.log when static checks are selected, and result.json:
 
 ~~~json
 {
@@ -342,6 +346,7 @@ Selector uploads module-plan-a<attempt>: parent_run, parent plan digest, exact s
   "module_run_attempt": 1,
   "owner": "build",
   "mode": "installed",
+  "checks": ["static", "tests"],
   "result": "passed"
 }
 ~~~

@@ -577,10 +577,10 @@ def pr_paths(repo, pr):
     )
 
 
-def expected_module_owners(repo, source, paths, base_config, candidate_config):
+def expected_module_scope(repo, source, paths, base_config, candidate_config):
     """Resolve required scope from metadata only, preserving the accepted minimum."""
     from forge_dev_tools.module_selection import (
-        load_modules, resolve_module_request, resolve_policy_modules,
+        load_modules, resolve_module_request, resolve_policy_modules, resolve_static_owners,
     )
 
     folders = request(repo, f"contents/modules?ref={exact_sha(source)}")
@@ -603,15 +603,18 @@ def expected_module_owners(repo, source, paths, base_config, candidate_config):
                 )
         modules = load_modules(root)
         selected = set(resolve_policy_modules(modules, candidate_config, "ready", paths))
+        static = set(resolve_static_owners(modules, candidate_config, "ready", tuple(selected)))
         if "modules" in base_config:
             selected.update(resolve_policy_modules(modules, base_config, "ready", paths))
+            static.update(resolve_static_owners(modules, base_config, "ready", tuple(selected)))
         else:
             # First activation must not weaken the existing Ready gate.
             selected.update(("common", "verification", "documentation", "build", "merge-policy"))
             selected.update(resolve_module_request(modules, "auto", paths))
-        if not selected <= modules.keys():
+            static.update(("common", "verification", "documentation", "build", "archive", "pages"))
+        if not (selected | static) <= modules.keys():
             raise Refused("An accepted required package owner is missing.")
-        return tuple(sorted(selected))
+        return tuple(sorted(selected)), tuple(sorted(static))
 
 
 def require_module_acceptance(repo, pr, run, commit):
@@ -629,7 +632,7 @@ def require_module_acceptance(repo, pr, run, commit):
     from forge_dev_ci.pr_followup import load_parent_plan, verify_module_results
 
     parent = f"{run['id']}:{run['run_attempt']}"
-    expected = expected_module_owners(repo, source, paths, base_config, candidate_config)
+    expected, static = expected_module_scope(repo, source, paths, base_config, candidate_config)
     try:
         plan = load_parent_plan(repo, parent)
         if (
@@ -637,9 +640,10 @@ def require_module_acceptance(repo, pr, run, commit):
             or plan["draft"] is not False or plan["module_mode"] != "installed"
             or plan["request_source"] != "ci.yml"
             or tuple(plan["module_names"]) != expected
+            or tuple(plan["module_static_names"]) != static
         ):
             raise Refused("Ready package plan differs from the mandatory scope.")
-        if not expected:
+        if not expected and not static:
             return
         query = urlencode({
             "event": "workflow_dispatch", "head_sha": pr["head"]["sha"], "per_page": 100,

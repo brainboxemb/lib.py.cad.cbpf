@@ -128,7 +128,12 @@ def manual_selection(modules: dict[str, Module], name: str) -> tuple[str, ...]:
 
 
 def execution_matrix(
-    modules: dict[str, Module], selected: tuple[str, ...], *, mode: str = "installed"
+    modules: dict[str, Module],
+    selected: tuple[str, ...],
+    *,
+    mode: str = "installed",
+    suite_owners: tuple[str, ...] | None = None,
+    static_owners: tuple[str, ...] = (),
 ) -> list[dict[str, str]]:
     """Provide each job its independent dependency closure and test mode."""
     if mode not in {"source", "installed"}:
@@ -137,13 +142,24 @@ def execution_matrix(
     for name in selected:
         module = modules[name]
         packages = [f"./modules/{dep}" for dep in dependency_closure(modules, name)]
-        packages.append(f"./modules/{name}" + ("[test]" if module.pytest else ""))
+        suite = suite_owners is None or name in suite_owners
+        packages.append(
+            f"./modules/{name}" + ("[test]" if module.pytest and suite else "")
+        )
         result.append(
             {
                 "module": name,
                 "packages": " ".join(packages),
                 "runner": "pytest" if module.pytest else "unittest",
                 "mode": mode,
+                **(
+                    {
+                        "suite": str(suite).lower(),
+                        "static": str(name in static_owners).lower(),
+                    }
+                    if suite_owners is not None
+                    else {}
+                ),
             }
         )
     return result
@@ -198,3 +214,17 @@ def resolve_policy_modules(
         resolve_module_request(modules, "auto", paths) if policy["affected"] else ()
     )
     return tuple(sorted(set(required) | set(affected)))
+
+
+def resolve_static_owners(
+    modules: dict[str, Module],
+    config: dict[str, Any],
+    mode: str,
+    suite_owners: tuple[str, ...],
+) -> tuple[str, ...]:
+    """Preserve mandatory static coverage without selecting extra test suites."""
+    policy = read_module_policy(config, mode)
+    static = resolve_module_request(modules, policy["static"])
+    if mode == "draft":
+        return tuple(owner for owner in static if owner in suite_owners)
+    return static

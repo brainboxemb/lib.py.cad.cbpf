@@ -307,6 +307,7 @@ class ModuleAcceptanceTests(unittest.TestCase):
             "source_sha": TEST_MERGE, "tree_sha": TREE,
             "draft": False, "module_mode": "installed",
             "request_source": "ci.yml", "module_names": ["build", "ci"],
+            "module_static_names": ["build"],
         }
 
     def test_legacy_policy_and_removal(self):
@@ -334,7 +335,7 @@ class ModuleAcceptanceTests(unittest.TestCase):
         ]
         with patch.object(policy, "ci_config", return_value=self.config), \
              patch.object(policy, "pr_paths", return_value=("modules/ci/src/a.py",)), \
-             patch.object(policy, "expected_module_owners", return_value=("build", "ci")), \
+             patch.object(policy, "expected_module_scope", return_value=(("build", "ci"), ("build",))), \
              patch.object(policy, "collection", return_value=runs), \
              patch.object(pr_followup, "load_parent_plan", return_value=self.plan), \
              patch.object(pr_followup, "verify_module_results") as verify:

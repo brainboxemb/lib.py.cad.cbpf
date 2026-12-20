@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import tempfile
+import tomllib
 import venv
 from pathlib import Path
 
@@ -95,6 +96,7 @@ def run_module_tests(root: Path) -> None:
         "module_run_id": int(os.environ["GITHUB_RUN_ID"]),
         "module_run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
         "owner": os.environ["MODULE"], "mode": os.environ["MODULE_MODE"],
+        "checks": owner_checks(),
         "result": "failed",
     }
     try:
@@ -104,6 +106,68 @@ def run_module_tests(root: Path) -> None:
         output = root / "build/module-tests"
         output.mkdir(parents=True, exist_ok=True)
         (output / "result.json").write_text(json.dumps(record), encoding="utf-8")
+
+
+def owner_checks() -> list[str]:
+    """Return only the work selected for the owner by the resolved matrix."""
+    if not os.environ.get("MODULE_PLAN_DIGEST"):
+        return ["tests"]
+    flags = {
+        name: os.environ.get(f"MODULE_{name.upper()}")
+        for name in ("static", "suite")
+    }
+    if any(value not in {"true", "false"} for value in flags.values()):
+        raise ValueError("Invalid selected package checks")
+    checks = [
+        label for name, label in (("static", "static"), ("suite", "tests"))
+        if flags[name] == "true"
+    ]
+    if not checks:
+        raise ValueError("No selected package checks")
+    return checks
+
+
+def run_owner_static(
+    root: Path, python: str, env: dict, module: str,
+    packages: list[str], output: Path,
+) -> None:
+    """Run the existing static audit tools against only the selected owner."""
+    metadata = tomllib.loads((root / "modules/build/pyproject.toml").read_text(
+        encoding="utf-8"
+    ))
+    requirements = metadata["project"]["dependencies"]
+    pins = []
+    for tool in ("ruff", "mypy", "types-PyYAML"):
+        found = [requirement for requirement in requirements
+                 if requirement.startswith(tool + "==")]
+        if len(found) != 1:
+            raise ValueError(f"Missing exact static tool pin: {tool}")
+        pins.extend(found)
+    subprocess.run([python, "-m", "pip", "install", *pins], cwd=root,
+                   env=env, check=True)
+    roots = []
+    for package in packages:
+        if not re.fullmatch(r"\./modules/[a-z][a-z0-9-]*(\[test\])?", package):
+            raise ValueError(f"Invalid static-check dependency: {package}")
+        roots.append(str((root / package.removesuffix("[test]") / "src").resolve()))
+    static_env = {**env, "MYPYPATH": os.pathsep.join(roots)}
+    source = f"modules/{module}/src"
+    tests = f"modules/{module}/tests"
+    commands = [
+        ("ruff check", [python, "-m", "ruff", "check", source, tests]),
+        ("ruff format", [python, "-m", "ruff", "format", "--diff", source, tests]),
+        ("mypy", [python, "-m", "mypy", "--explicit-package-bases", source]),
+    ]
+    with (output / "static.log").open("w", encoding="utf-8") as log:
+        for name, command in commands:
+            result = subprocess.run(
+                command, cwd=root, env=static_env, text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False,
+            )
+            print(f"{name}: {result.stdout}", flush=True)
+            log.write(f"{name}\n{result.stdout}\n")
+            result.check_returncode()
+        log.write("Static checks passed\n")
 
 
 def _run_module_tests(root: Path) -> None:
@@ -178,6 +242,11 @@ def _run_module_tests(root: Path) -> None:
     output = root / "build/module-tests"
     output.mkdir(parents=True, exist_ok=True)
     tests = f"modules/{module}/tests"
+    checks = owner_checks()
+    if "static" in checks:
+        run_owner_static(root, python, env, module, packages, output)
+    if "tests" not in checks:
+        return
     if runner == "pytest":
         subprocess.run(
             [

@@ -16,6 +16,7 @@ from forge_dev_tools.module_selection import (
     manual_selection,
     resolve_module_request,
     resolve_policy_modules,
+    resolve_static_owners,
     select_modules,
 )
 
@@ -72,6 +73,7 @@ class ModuleSelectionTests(unittest.TestCase):
         modules = load_modules(self.root)
         config = {"modules": {
             "draft": "auto",
+            "static": ["common", "build", "pages"],
             "ready": {"required": ["ci", "build"], "affected": True},
             "permanent": {"required": ["build"], "affected": False},
         }}
@@ -82,6 +84,12 @@ class ModuleSelectionTests(unittest.TestCase):
             ("build", "ci", "pages"),
         )
         self.assertEqual(resolve_policy_modules(modules, config, "permanent", paths), ("build",))
+        self.assertEqual(resolve_static_owners(modules, config, "draft", ("pages",)), ("pages",))
+        static = resolve_static_owners(modules, config, "permanent", ("build",))
+        self.assertEqual(static, ("build", "common", "pages"))
+        matrix = execution_matrix(modules, static, suite_owners=("build",), static_owners=static)
+        self.assertEqual([(row["module"], row["suite"], row["static"]) for row in matrix],
+                         [("build", "true", "true"), ("common", "false", "true"), ("pages", "false", "true")])
 
     def test_self_and_watch_include_reverse_dependency_closure(self):
         modules = load_modules(self.root)

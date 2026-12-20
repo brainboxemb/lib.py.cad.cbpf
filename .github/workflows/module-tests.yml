@@ -92,6 +92,8 @@ jobs:
           PARENT_RUN: ${{ inputs.parent_run }}
           MODULE_SOURCE: ${{ needs.module-select.outputs.source }}
           MODULE_PLAN_DIGEST: ${{ needs.module-select.outputs.plan_digest }}
+          MODULE_SUITE: ${{ matrix.suite }}
+          MODULE_STATIC: ${{ matrix.static }}
         run: python modules/ci/src/forge_dev_ci/workflow.py module-test
       - uses: actions/upload-artifact@v4
         if: always()
