@@ -39,6 +39,7 @@ class FollowupTests(unittest.TestCase):
         }
         self.job = {
             "name": "qualify-read-only", "conclusion": "success",
+            "status": "completed", "run_id": 123, "run_attempt": 1,
             "steps": [{"name": followup.SIGNAL, "conclusion": "success"}],
         }
 
@@ -98,7 +99,7 @@ class FollowupTests(unittest.TestCase):
             "id": 124, "run_attempt": 1, "path": ".github/workflows/module-tests.yml",
             "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
             "repository": {"full_name": self.repo}, "head_repository": {"full_name": self.repo},
-            "head_branch": plan["ref"], "head_sha": self.head,
+            "head_branch": "dev", "head_sha": "e" * 40,
         }
         jobs = [
             {"name": name, "run_id": 124, "run_attempt": 1,
@@ -148,6 +149,7 @@ class FollowupTests(unittest.TestCase):
                 jobs[1]["conclusion"] = "success"
                 fork = {**plan, "head_repository": "contributor/repo"}
                 module_plan["plan_digest"] = receipt["plan_digest"] = followup.plan_digest(fork)
+                run.update(head_branch=plan["ref"], head_sha=self.head)
                 with self.assertRaisesRegex(followup.NotEligible, "does not match"):
                     followup.verify_module_results(self.repo, fork, "124:1")
                 run.update(head_branch="dev", head_sha="e" * 40)
@@ -155,6 +157,24 @@ class FollowupTests(unittest.TestCase):
                     followup.verify_module_results(self.repo, fork, "124:1")["results"]["ci"]["receipt"],
                     receipt,
                 )
+                dispatch = {"name": "dispatch-next", "run_id": 124, "run_attempt": 1,
+                            "status": "in_progress", "conclusion": None}
+                jobs.append(dispatch)
+                run.update(status="in_progress", conclusion=None)
+                with self.assertRaises(followup.NotEligible):
+                    followup.verify_module_results(self.repo, fork, "124:1")
+                followup.verify_module_results(self.repo, fork, "124:1", allow_handoff=True)
+                jobs[1]["conclusion"] = None
+                with self.assertRaises(followup.NotEligible):
+                    followup.verify_module_results(self.repo, fork, "124:1", allow_handoff=True)
+                jobs[1]["conclusion"] = "success"
+                jobs.append({**dispatch, "name": "unknown"})
+                with self.assertRaises(followup.NotEligible):
+                    followup.verify_module_results(self.repo, fork, "124:1", allow_handoff=True)
+                jobs.pop()
+                dispatch.update(status="completed", conclusion="success")
+                run.update(status="completed", conclusion="success")
+                followup.verify_module_results(self.repo, fork, "124:1")
                 module_plan["source_sha"] = "f" * 40
                 with self.assertRaisesRegex(followup.NotEligible, "plan differs"):
                     followup.verify_module_results(self.repo, fork, "124:1")
@@ -297,7 +317,7 @@ class FollowupTests(unittest.TestCase):
         with patch.object(followup, "request_once") as request:
             followup.dispatch_resolved(self.repo, plan)
             request.assert_called_once_with(
-                self.repo, plan, "module-tests.yml", plan["ref"],
+                self.repo, plan, "module-tests.yml", "dev",
                 "Packages after 123:1", parent_run="123:1",
             )
             request.reset_mock()
@@ -388,6 +408,55 @@ class FollowupTests(unittest.TestCase):
         with patch.object(followup, "api", return_value={"object": {"sha": self.head}}):
             with self.assertRaisesRegex(followup.NotEligible, "moved"):
                 followup.require_implementation(self.repo, "module-tests.yml", "dev", self.base)
+
+    def test_nonpermanent_manual_plan_requires_owner(self):
+        self.run.update(event="workflow_dispatch", actor={"login": "contributor"})
+        with patch.object(followup, "api", side_effect=self.api):
+            with self.assertRaisesRegex(followup.NotEligible, "repository owner"):
+                followup.parent_context(self.repo, "123:1")
+
+    def test_explicit_software_handoff_requires_successful_tests_and_exact_source(self):
+        self.run.update(event="workflow_dispatch", status="in_progress", conclusion=None)
+        self.job["steps"] = [{"name": followup.RESOLVED_SIGNAL, "conclusion": "success"}]
+        dispatch = {"name": "dispatch-next", "run_id": 123, "run_attempt": 1,
+                    "status": "in_progress", "conclusion": None}
+        plan = {"source_sha": self.source}
+
+        def api(repo, path, *, paginate=False):
+            if "/jobs?" in path:
+                return [{"jobs": [self.job, dispatch]}]
+            return self.api(repo, path, paginate=paginate)
+
+        with patch.object(followup, "api", side_effect=api), \
+             patch.object(followup, "load_parent_plan", return_value=plan), \
+             patch.object(followup, "dispatch_resolved") as request:
+            with self.assertRaises(followup.NotEligible):
+                followup.complete(self.repo, "123:1")
+            with self.assertRaisesRegex(followup.NotEligible, "source differs"):
+                followup.complete(self.repo, "123:1", source=self.head)
+            request.assert_not_called()
+            followup.complete(self.repo, "123:1", source=self.source)
+            request.assert_called_once_with(self.repo, plan)
+            dispatch["run_attempt"] = 2
+            with self.assertRaisesRegex(followup.NotEligible, "identity differs"):
+                followup.complete(self.repo, "123:1", source=self.source)
+
+    def test_bootstrap_receiver_requires_explicit_exact_approval(self):
+        plan = {
+            "repository": self.repo, "head_repository": self.repo,
+            "event": "pull_request", "ref": "issue/45-test", "head_sha": self.head,
+        }
+        with patch.object(followup, "BOOTSTRAP_PACKAGE_SHA", ""):
+            self.assertEqual(followup.package_target(plan), ("dev", None))
+        with patch.object(followup, "BOOTSTRAP_PACKAGE_SHA", self.head):
+            self.assertEqual(followup.package_target(plan), (plan["ref"], self.head))
+            self.assertEqual(
+                followup.package_target({**plan, "head_sha": self.base}), ("dev", None)
+            )
+            self.assertEqual(
+                followup.package_target({**plan, "head_repository": "fork/repo"}),
+                ("dev", None),
+            )
 
     def test_completion_never_falls_back_when_resolved_plan_is_missing(self):
         self.job["steps"] = [{"name": followup.RESOLVED_SIGNAL, "conclusion": "success"}]
