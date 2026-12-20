@@ -281,7 +281,7 @@ def test_pattern_retains_local_address_after_source_move():
     assert isinstance(moved.source, Move2DIR)
     assert intent.operation_source(pattern) is moved
     assert pattern.source.index == 0
-    assert not pattern.source.pattern
+    assert pattern.source.kind == "entity"
     assert intent.entity_geometry(0) == Circle2DIR(8, (5, 3))
 
 
@@ -310,5 +310,5 @@ def test_chained_pattern_keeps_operation_indices_after_entity_moves():
     assert intent.operation_source(pattern) is moved
     assert intent.operation_source(mirror) is pattern
     assert pattern.source.to_dict() == {"kind": "entity", "index": 0}
-    assert mirror.source.to_dict() == {"kind": "pattern", "index": 0}
+    assert mirror.source.to_dict() == {"kind": "operation", "index": 0}
     assert intent.entity_geometry(0) == Circle2DIR(8, (30, 5))

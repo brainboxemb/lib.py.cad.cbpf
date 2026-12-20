@@ -31,7 +31,7 @@ from cbpf.ir.sheet_metal import (
     SheetRuleIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.geometry import Anchor, Axis, Edges, Plane
 
 
@@ -1215,7 +1215,7 @@ def test_adapter_independent_sheet_sketch_patterns(
         ),
         patterns=tuple(
             RectangularPatternIR(
-                PatternSourceIR(index),
+                LocalSourceIR("entity", index),
                 count,
                 pitch,
                 1,
@@ -1434,7 +1434,7 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
         (Circle2DIR(4, (-15, 35)),),
         patterns=(
             RectangularPatternIR(
-                PatternSourceIR(0),
+                LocalSourceIR("entity", 0),
                 2,
                 10,
                 1,

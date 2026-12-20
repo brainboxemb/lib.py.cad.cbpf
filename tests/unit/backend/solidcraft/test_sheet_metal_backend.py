@@ -36,7 +36,7 @@ from cbpf.ir.sheet_metal import (
     SheetRuleIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
@@ -640,7 +640,7 @@ def test_sheet_direct_sketch_patterns_keep_one_cut_receiver():
         (Circle2DIR(4, (-20, -40)), Circle2DIR(3, (-10, -35))),
         patterns=tuple(
             RectangularPatternIR(
-                PatternSourceIR(index),
+                LocalSourceIR("entity", index),
                 quantity,
                 pitch,
                 1,
