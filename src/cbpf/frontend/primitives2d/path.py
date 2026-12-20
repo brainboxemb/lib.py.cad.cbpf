@@ -34,7 +34,7 @@ class Path2D(Shape2D):
 
     def __init__(self, elements: Sequence[PathElement]) -> None:
         """Create a closed path from Start, line/arc elements and Close."""
-        super().__init__(PathBuilder.closed_path(elements))
+        super().__init__(PathBuilder._closed_path(elements))
 
     def copy(self) -> Self:
         """Create an independent authored contour, preserving scalar dependencies."""

@@ -3,7 +3,7 @@
 from cbpf.frontend.primitives2d.circle import Circle2D
 from cbpf.frontend.primitives2d.ellipse import Ellipse2D
 from cbpf.frontend.primitives2d.path import Path2D
-from cbpf.frontend.primitives2d.path_elements import (
+from cbpf.frontend.construction.path_elements import (
     ArcBy,
     ArcTo,
     Close,

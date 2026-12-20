@@ -24,4 +24,4 @@ class Polygon2D(Path2D):
         Args:
             points: Named or unnamed vertices; names also label outgoing edges.
         """
-        Shape2D.__init__(self, PathBuilder.polygon(points))
+        Shape2D.__init__(self, PathBuilder._polygon(points))

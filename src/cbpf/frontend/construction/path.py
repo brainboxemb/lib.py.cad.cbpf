@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from cbpf.frontend.construction.sketch import _scope_error, active_sketch
 from cbpf.frontend.coordinates import Point, point2d
 from cbpf.frontend.parameters import Expression, Scalar, dimension_value
-from cbpf.frontend.primitives2d.path_elements import (
+from cbpf.frontend.construction.path_elements import (
     ArcBy,
     ArcTo,
     Close,
@@ -91,20 +91,17 @@ class PathBuilder:
         )
         result = Path2D._from_open(self._owner, self, intent)
         self._finished = True
+        self._points.clear()
+        self._segments.clear()
         return result
 
-    @property
-    def finished(self) -> bool:
-        """Whether the path was transferred to its sketch."""
-        return self._finished
-
     @staticmethod
-    def closed_path(elements: Sequence[PathElement]) -> PathIR:
+    def _closed_path(elements: Sequence[PathElement]) -> PathIR:
         """Build a closed declarative path without registering it."""
         return _closed_path(elements)
 
     @staticmethod
-    def polygon(points: Sequence[PolygonPoint]) -> PathIR:
+    def _polygon(points: Sequence[PolygonPoint]) -> PathIR:
         """Build a named closed polygon without registering it."""
         return _polygon(points)
 

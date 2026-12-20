@@ -142,7 +142,7 @@ class SketchBuilder:
 
     def finish(self) -> SketchIR:
         """Validate one immutable sketch before publishing any result."""
-        if self.chain is not None and not self.chain.finished:
+        if self.chain is not None and not self.chain._finished:
             raise _scope_error("Finish the open chain before leaving Sketch.")
         return SketchIR(
             self._name,

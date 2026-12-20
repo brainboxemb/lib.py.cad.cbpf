@@ -1,6 +1,7 @@
 """Public frontend modeling objects."""
 
 from cbpf.frontend.components.component import Assembly, Component
+from cbpf.frontend.construction.path import PathBuilder
 from cbpf.frontend.primitives2d import (
     ArcBy,
     ArcTo,
@@ -41,7 +42,6 @@ from cbpf.frontend.primitives3d import (
     Torus,
     Tube,
 )
-from cbpf.frontend.construction.path import PathBuilder
 from cbpf.frontend.sketches.sketch import (
     Sketch,
     SketchPattern,

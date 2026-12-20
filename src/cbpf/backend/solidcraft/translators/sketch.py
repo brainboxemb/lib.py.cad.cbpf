@@ -10,16 +10,13 @@ from cbpf.backend.solidcraft.commands.sketch import (
     SketchCreateCommand,
     SketchFinishCommand,
     SketchPolylineCommand,
-    SketchTangentArcCommand,
 )
 from cbpf.backend.solidcraft.faces import NativeFace
 from cbpf.backend.solidcraft.translators.datum import CardinalDatumPlan
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
-from cbpf.backend.solidcraft.translators.primitives2d.contour import (
-    ContourTranslator,
-)
 from cbpf.backend.solidcraft.translators.primitives2d.ellipse import EllipseTranslator
+from cbpf.backend.solidcraft.translators.primitives2d.path import PathTranslator
 from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from cbpf.backend.solidcraft.translators.primitives2d.rectangle import (
     RectangleTranslator,
@@ -40,10 +37,8 @@ from cbpf.backend.solidcraft.translators.primitives2d.text import (
 )
 from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
-from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import Face, Reference
-from cbpf.ir.sketch import ArcThroughSegmentIR, SketchIR
+from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import Plane
 
@@ -56,7 +51,7 @@ class SketchTranslator:
         translators: list[EntityTranslator[Any]] = [
             RectangleTranslator(),
             CircleTranslator(),
-            ContourTranslator(),
+            PathTranslator(),
             RoundedRectangleTranslator(),
             EllipseTranslator(),
             RegularPolygonTranslator(),
@@ -148,8 +143,6 @@ class SketchTranslator:
         else:
             create = SketchCreateCommand(sketch.name, sketch.plane.value)
         commands: list[Command] = [create]
-        if sketch.open_chain is not None:
-            commands.extend(_translate_open_chain(sketch.open_chain))
         for entity in sketch.entity_geometries():
             translator = self._translators.get(type(entity))
             if translator is None:
@@ -175,44 +168,3 @@ class SketchTranslator:
         commands.extend(translate_pattern(pattern) for pattern in sketch.patterns)
         commands.append(SketchFinishCommand())
         return commands
-
-
-def _translate_open_chain(chain: OpenChainIR) -> list[Command]:
-    commands: list[Command] = []
-    for i, segment in enumerate(chain.segments):
-        start, end = chain.points[i : i + 2]
-        if isinstance(segment, TangentArcSegmentIR):
-            commands.append(
-                SketchTangentArcCommand(
-                    chain.segments[i - 1].name,
-                    (scalar_value(end[0]), scalar_value(end[1])),
-                    segment.name,
-                )
-            )
-        elif isinstance(segment, ArcThroughSegmentIR):
-            commands.append(
-                SketchArcCommand(
-                    (native_scalar(start[0]), native_scalar(start[1])),
-                    (native_scalar(end[0]), native_scalar(end[1])),
-                    (
-                        native_scalar(segment.through[0]),
-                        native_scalar(segment.through[1]),
-                    ),
-                    segment.name,
-                    continuation=bool(commands),
-                )
-            )
-        else:
-            points = tuple(
-                (native_scalar(p[0]), native_scalar(p[1])) for p in (start, end)
-            )
-            commands.append(
-                SketchPolylineCommand(
-                    points,
-                    (segment.name,),
-                    closed=False,
-                    continuation=bool(commands),
-                    connect=True,
-                )
-            )
-    return commands
