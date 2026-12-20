@@ -18,8 +18,15 @@ def test_relative_move_is_immutable(offsets) -> None:
     box = Box(10, 10, 5)
     moved = box.move(*offsets)
     assert type(moved) is Shape3D
-    assert moved.to_ir() == Shape3DIR(BoxIR(10, 10, 5), offsets)
-    assert moved.to_ir().geometry is box.to_ir().geometry
+    if offsets == (0, 0, 0):
+        assert moved.to_ir() is box.to_ir()
+    else:
+        intent = moved.to_ir()
+        assert isinstance(intent.geometry, Move3DIR)
+        assert intent.geometry.source is box.to_ir()
+        assert intent.geometry.offset == offsets
+        assert intent.primitive_geometry() is box.to_ir().geometry
+    assert moved.to_ir().center_position() == offsets
     assert box.to_ir() == Shape3DIR(BoxIR(10, 10, 5))
 
 
@@ -28,7 +35,7 @@ def test_move_preserves_composition_order() -> None:
 
     Given: Two positioned boxes composed into an ordered union.
     When: Move the composite and move a primitive repeatedly.
-    Then: IR retains composition order and combines primitive offsets correctly.
+    Then: IR retains composition order and both individual primitive offsets.
     """
     lower = Box(10, 10, 5)
     upper = Box(20, 20, 8)
@@ -39,7 +46,10 @@ def test_move_preserves_composition_order() -> None:
     assert stacked.move(x=2).to_ir() == moved
     assert stacked.move(x=2).move(y=4).to_ir() == Shape3DIR(Move3DIR(moved, (0, 4, 0)))
     assert stacked.move().to_ir() == stacked.to_ir()
-    assert upper.move(z=5).move(z=-1).to_ir() == Shape3DIR(BoxIR(20, 20, 8), (0, 0, 4))
+    first = upper.move(z=5).to_ir()
+    second = upper.move(z=5).move(z=-1).to_ir()
+    assert second == Shape3DIR(Move3DIR(first, (0, 0, -1)))
+    assert second.center_position() == (0, 0, 4)
 
 
 @pytest.mark.parametrize("value", [float("inf"), float("nan"), True, "2", 10**400])
