@@ -78,6 +78,62 @@ class DeliveryTests(unittest.TestCase):
                 verify.assert_not_called()
             return result
 
+    def test_archive_and_agent_use_verified_published_plan(self):
+        evidence = "d" * 40
+        self.plan["tree_sha"] = "c" * 40
+        source = self.plan["source_sha"]
+        with patch.object(delivery, "permanent_plan", return_value=self.plan), \
+             patch.object(delivery, "require_published", return_value="current"):
+            delivery.validate_delivery(
+                self.repo, "123:2", source, evidence, archive=False, software=True
+            )
+            with self.assertRaisesRegex(pr_followup.NotEligible, "Ordinary"):
+                delivery.validate_delivery(
+                    self.repo, "123:2", source, evidence, archive=True, software=True
+                )
+        tag = "e" * 40
+        snapshot = {
+            "parents": [{"sha": "f" * 40}, {"sha": source}],
+            "tree": {"sha": self.plan["tree_sha"]},
+            "message": f"Archive step0185\n\nAccepted source {source}\nEvidence {evidence}",
+        }
+        def api(repo, path):
+            if path == "git/ref/tags/snapshot/step0185":
+                return {"object": {"type": "commit", "sha": tag}}
+            if path == f"git/commits/{tag}":
+                return snapshot
+            if path == "git/ref/heads/archive/steps":
+                return {"object": {"sha": tag}}
+            raise AssertionError(path)
+        with patch.object(delivery, "permanent_plan", return_value=self.plan), \
+             patch.object(delivery, "require_published", return_value="step0185"), \
+             patch.object(pr_followup, "api", side_effect=api):
+            delivery.validate_delivery(
+                self.repo, "123:2", source, evidence, archive=True, software=True
+            )
+            delivery.validate_delivery(
+                self.repo, "123:2", source, evidence, archive=False, software=True
+            )
+            snapshot["parents"][1]["sha"] = "0" * 40
+            with self.assertRaisesRegex(pr_followup.NotEligible, "Required archive"):
+                delivery.validate_delivery(
+                    self.repo, "123:2", source, evidence, archive=False, software=True
+                )
+
+    def test_documentation_delivery_never_uses_product_evidence(self):
+        source = self.plan["source_sha"]
+        self.plan.update(steps={}, module_names=[], module_static_names=[])
+        with patch.object(delivery, "permanent_plan", return_value=self.plan), \
+             patch.object(delivery, "require_published") as verify:
+            delivery.validate_delivery(
+                self.repo, "123:2", source, "", archive=False, software=False
+            )
+            with self.assertRaisesRegex(pr_followup.NotEligible, "documentation"):
+                delivery.validate_delivery(
+                    self.repo, "123:2", source, "d" * 40, archive=False, software=False
+                )
+            verify.assert_not_called()
+
     def test_exact_attempt_and_package_reports_are_staged_together(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "staged"

@@ -63,7 +63,10 @@ def request_workflow(
         )
 
 
-def request_extended(root: Path) -> None:
+def request_extended(
+    root: Path, *, lane: str | None = None, source: str | None = None,
+    evidence: str | None = None,
+) -> None:
     """Request Extended only for the published primary qualification manifests."""
     for manifest in sorted((root / "build").glob("step*/manifest.json")):
         try:
@@ -74,10 +77,10 @@ def request_extended(root: Path) -> None:
             continue
         request_workflow(
             "extended-models.yml",
-            os.environ["GITHUB_REF_NAME"],
-            source_sha=os.environ["GITHUB_SHA"],
+            lane or os.environ["GITHUB_REF_NAME"],
+            source_sha=source or os.environ["GITHUB_SHA"],
             step=row["step"],
-            evidence_sha=os.environ["EVIDENCE_SHA"],
+            evidence_sha=evidence or os.environ["EVIDENCE_SHA"],
         )
 
 
