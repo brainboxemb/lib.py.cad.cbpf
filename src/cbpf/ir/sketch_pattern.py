@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from abc import abstractmethod
 from dataclasses import dataclass, field
+from typing import Literal
 
 from cbpf.ir.dimensions import dimension_dict
 from cbpf.ir.geometry import Shape2DIR
@@ -23,18 +24,18 @@ from cbpf.shared.diagnostics import ForgeError
 
 
 @dataclass(frozen=True)
-class PatternSourceIR:
-    """Reference an authored entity or preceding pattern result by local index."""
+class LocalSourceIR:
+    """Reference an authored entity or preceding sketch operation by local index."""
 
+    kind: Literal["entity", "operation"]
     index: int
-    pattern: bool = False
 
     def __post_init__(self) -> None:
         """Reject invalid indices and source kinds."""
         if (
             type(self.index) is not int
             or self.index < 0
-            or type(self.pattern) is not bool
+            or self.kind not in ("entity", "operation")
         ):
             raise _invalid("Expected a nonnegative local source index.")
 
@@ -46,20 +47,20 @@ class PatternSourceIR:
         before: int,
     ) -> Shape2DIR | SketchOperationIR:
         """Resolve the exact entity or an earlier operation in this owner."""
-        limit = before if self.pattern else len(entities)
+        limit = before if self.kind == "operation" else len(entities)
         if self.index >= limit:
             raise _invalid("Pattern source must precede operation.")
-        return operations[self.index] if self.pattern else entities[self.index]
+        return operations[self.index] if self.kind == "operation" else entities[self.index]
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the semantic reference, never native curve IDs."""
-        return {"kind": "pattern" if self.pattern else "entity", "index": self.index}
+        return {"kind": self.kind, "index": self.index}
 
 
 class SketchOperationIR(OperationIR):
     """Common contract for authored sketch-local copy operations."""
 
-    source: PatternSourceIR
+    source: LocalSourceIR
 
     def operands(self) -> OperandCollection:
         """Expose the local source address retained by the authored operation."""
@@ -84,7 +85,7 @@ class SketchOperationIR(OperationIR):
 class RectangularPatternIR(SketchOperationIR):
     """Associative grid, including its original source."""
 
-    source: PatternSourceIR
+    source: LocalSourceIR
     count: float | ScalarIR | None = field(metadata={"unit_role": ""})
     spacing: float | ScalarIR | None
     count2: float | ScalarIR | None = field(metadata={"unit_role": ""})
@@ -111,7 +112,7 @@ class RectangularPatternIR(SketchOperationIR):
     def validate_source(self, source: Shape2DIR | SketchOperationIR) -> None:
         """Keep the existing circle-only seed rule for omitted positions."""
         if self.suppress and (
-            self.source.pattern
+            self.source.kind == "operation"
             or not isinstance(source, Shape2DIR)
             or not isinstance(source.entity_geometry(), Circle2DIR)
         ):
@@ -175,7 +176,7 @@ class RectangularPatternIR(SketchOperationIR):
         if type(self.auto_suppress) is not bool:
             raise _invalid("Automatic suppression must be boolean.")
         if self.auto_suppress and (
-            self.source.pattern
+            self.source.kind == "operation"
             or self.count2 != 1
             or self.spacing2 is not None
             or self.direction2 is not None
@@ -204,7 +205,7 @@ class RectangularPatternIR(SketchOperationIR):
             self.suppress, (count, count2), code="INVALID_SKETCH_PATTERN"
         )
         if self.suppress:
-            if self.source.pattern:
+            if self.source.kind == "operation":
                 raise _invalid("Suppression needs one original circle source.")
             original = (
                 grid_origin_index(
@@ -260,7 +261,7 @@ class RectangularPatternIR(SketchOperationIR):
 class CircularPatternIR(SketchOperationIR):
     """Associative angular copies around a fixed sketch-local center."""
 
-    source: PatternSourceIR
+    source: LocalSourceIR
     count: float | ScalarIR = field(metadata={"unit_role": ""})
     center: tuple[float, float]
     angle: float | ScalarIR = field(metadata={"unit_role": "deg"})
@@ -299,7 +300,7 @@ class CircularPatternIR(SketchOperationIR):
 class SketchMirrorIR(SketchOperationIR):
     """Constrained copies across one sketch-local principal axis."""
 
-    source: PatternSourceIR
+    source: LocalSourceIR
     axis: str
 
     def __post_init__(self) -> None:

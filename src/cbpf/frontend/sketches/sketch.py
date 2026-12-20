@@ -31,7 +31,7 @@ from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
-    PatternSourceIR,
+    LocalSourceIR,
     RectangularPatternIR,
     SketchMirrorIR,
     SketchOperationIR,
@@ -435,7 +435,7 @@ class Sketch:
             SketchMirrorIR(self._pattern_source(source), axis.value)
         )
 
-    def _pattern_source(self, source: Shape2D | SketchPattern) -> PatternSourceIR:
+    def _pattern_source(self, source: Shape2D | SketchPattern) -> LocalSourceIR:
         from cbpf.frontend.shapes.shape2d import Shape2D
 
         if active_sketch() is not self:
@@ -443,10 +443,10 @@ class Sketch:
         builder = self._active_builder()
         if isinstance(source, SketchPattern):
             if source._owner is self and 0 <= source._index < builder.operation_count:
-                return PatternSourceIR(source._index, True)
+                return LocalSourceIR("operation", source._index)
         elif isinstance(source, Shape2D) and source._owner is self:
             assert source._index is not None
-            return PatternSourceIR(source._index)
+            return LocalSourceIR("entity", source._index)
         raise _scope_error("Pattern source must belong to this Sketch.")
 
     def _add_pattern(self, operation: SketchOperationIR) -> SketchPattern:

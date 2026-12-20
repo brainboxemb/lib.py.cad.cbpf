@@ -46,13 +46,13 @@ class PatternProfileSelectionIR:
     def selected_indices(self, sketch: SketchIR) -> tuple[tuple[int, int], ...]:
         """Validate ownership and resolve the initial normal grid positions."""
         if type(self.pattern) is not int or not 0 <= self.pattern < len(
-            sketch.patterns
+            sketch.operations
         ):
             raise _invalid("Expected a pattern in the extrusion sketch.")
         operation = sketch.patterns[self.pattern]
         if (
             not isinstance(operation, RectangularPatternIR)
-            or operation.source.pattern
+            or operation.source.kind == "operation"
             or not isinstance(
                 sketch.entity_geometry(operation.source.index), Circle2DIR
             )
