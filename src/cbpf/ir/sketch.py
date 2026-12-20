@@ -62,7 +62,7 @@ __all__ = [
 class SketchIR:
     """One named sketch containing ordered authored entities.
 
-    Entity identity is its index within this immutable owner.
+    Entity identity is its index within this immutable owner, including open paths.
     """
 
     name: str

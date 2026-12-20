@@ -89,6 +89,7 @@ class SheetBaseIR(Shape3DOperationIR):
             or self.blank.origin is not None
             or self.blank.rotation is not None
             or self.blank.patterns
+            or self.blank.open_path is not None
             or len(self.blank.entities) != 1
             or isinstance(self.blank.entity_geometry(0), Text2DIR)
         ):
@@ -479,6 +480,7 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         isinstance(sketch.plane, Plane)
         and sketch.origin is None
         and sketch.rotation is None
+        and sketch.open_path is None
         and bool(sketch.entities)
         and not any(
             isinstance(entity, Text2DIR) for entity in sketch.entity_geometries()

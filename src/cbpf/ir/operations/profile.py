@@ -70,9 +70,7 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
 
     def __post_init__(self) -> None:
         """Validate local displacement."""
-        if not isinstance(self.source, Shape2DIR) or (
-            isinstance(self.source, PathIR) and not self.source.closed
-        ):
+        if not isinstance(self.source, Shape2DIR):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected planar geometry.", "model_definition"
             )
@@ -81,7 +79,7 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
     def entity_geometry(self) -> Entity2DIR | None:
         """Calculate the translated entity without modifying the source or move."""
         entity = self.source.entity_geometry()
-        if entity is None:
+        if entity is None or not entity.is_profile_expression():
             return None
         return entity.translated(*self.offset)
 

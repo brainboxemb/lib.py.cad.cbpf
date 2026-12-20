@@ -59,6 +59,7 @@ class RevolveIR(Shape3DOperationIR):
         if (
             not isinstance(self.source, SketchIR)
             or not isinstance(self.source.plane, (Plane, ConstructionPlaneIR))
+            or self.source.open_path is not None
             or len(self.source.entities) != 1
             or self.source.patterns
             or isinstance(self.source.entity_geometry(0), Text2DIR)

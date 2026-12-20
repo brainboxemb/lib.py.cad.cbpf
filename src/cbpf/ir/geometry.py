@@ -45,7 +45,7 @@ class Shape2DIR(ShapeIR):
         return OrderedOperationCollection(tuple(reversed(operations)))
 
     def entity_geometry(self) -> Entity2DIR | None:
-        """Return calculated closed entity geometry, if represented by one entity."""
+        """Return calculated planar entity geometry, if represented by one entity."""
         return None
 
     @abstractmethod

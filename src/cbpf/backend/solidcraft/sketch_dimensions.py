@@ -385,7 +385,11 @@ def _bind(
     member = ref.member
     if ref.kind == "vertex":
         assert member is not None
-        if isinstance(source, PathIR) and not source.closed and member == len(source.segments):
+        if (
+            isinstance(source, PathIR)
+            and not source.closed
+            and member == len(source.segments)
+        ):
             return _endpoint(boundary[-1], "end", reversed_arcs)
         return _endpoint(boundary[member], "start", reversed_arcs)
     curve = boundary[0 if member is None else member]

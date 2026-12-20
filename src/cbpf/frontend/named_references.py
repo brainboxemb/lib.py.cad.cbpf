@@ -73,5 +73,8 @@ def _contours(
     for source in contours:
         owner = contour_reference_source(source)
         definition = contour_definition(owner)
-        assert definition is not None
+        if definition is None:
+            raise ForgeError(
+                "INVALID_CONTOUR", "Expected a closed contour.", "model_definition"
+            )
         yield owner, definition

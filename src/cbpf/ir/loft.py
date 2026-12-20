@@ -58,6 +58,7 @@ class LoftIR(Shape3DOperationIR):
             or any(
                 s.origin is not None
                 or s.rotation is not None
+                or s.open_path is not None
                 or len(s.entities) != 1
                 or s.patterns
                 or isinstance(s.entity_geometry(0), Text2DIR)

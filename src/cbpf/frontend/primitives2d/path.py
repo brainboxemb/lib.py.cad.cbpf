@@ -109,7 +109,9 @@ class Path2D(Shape2D):
         )
 
     @classmethod
-    def _from_open(cls, owner: Sketch, builder: PathBuilder, intent: PathIR) -> Path2D:
+    def _from_open(
+        cls, owner: Sketch, builder: PathBuilder, intent: PathIR
+    ) -> Path2D:
         """Bind one finished open path to the exact original sketch index."""
         result = cls.__new__(cls)
         result._owner = owner

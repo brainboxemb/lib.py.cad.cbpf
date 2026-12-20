@@ -128,7 +128,10 @@ class SketchBuilder:
                 "Expected numeric XY offsets.",
                 "model_definition",
             )
-        self.replace_entity(index, Move2DIR(self.resolve_entity(index), (x, y)))
+        source = self.resolve_entity(index)
+        if isinstance(source, PathIR) and not source.closed:
+            raise _scope_error("Open chain cannot be repositioned.")
+        self.replace_entity(index, Move2DIR(source, (x, y)))
 
     @property
     def operation_count(self) -> int:
@@ -137,6 +140,8 @@ class SketchBuilder:
 
     def append_operation(self, operation: SketchOperationIR) -> int:
         """Assign an index in the separate sketch operation collection."""
+        if self.chain is not None:
+            raise _scope_error("Cannot mix an open chain with sketch patterns.")
         self._operations.append(operation)
         return len(self._operations) - 1
 
