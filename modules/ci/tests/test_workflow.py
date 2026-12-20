@@ -292,5 +292,51 @@ class WorkflowTests(unittest.TestCase):
                             )
 
 
+    def test_pre_activation_package_receiver_is_read_only(self):
+        """Keep the temporary receiver independent of the legacy software route."""
+        root = Path(__file__).resolve().parents[3]
+        config = yaml.safe_load(
+            (root / ".github/workflows/module-tests.yml").read_text(encoding="utf-8")
+        )
+        self.assertEqual(config["name"], "Module Tests")
+        self.assertEqual(config["permissions"], {"contents": "read"})
+        trigger = config.get("on", config.get(True))
+        self.assertEqual(set(trigger), {"workflow_dispatch"})
+        parent = trigger["workflow_dispatch"]["inputs"]["parent_run"]
+        self.assertIs(parent["required"], True)
+        self.assertNotIn("default", parent)
+        jobs = config["jobs"]
+        self.assertEqual(set(jobs), {"module-select", "module-tests"})
+        select = jobs["module-select"]
+        self.assertEqual(select["permissions"], {
+            "contents": "read", "actions": "read", "pull-requests": "read",
+        })
+        verifier = select["steps"][0]
+        self.assertEqual(
+            verifier["with"]["ref"], "cbbf48d7cbce87d3c062305ed4a52414604459f1",
+        )
+        context = next(step for step in select["steps"] if step.get("id") == "context")
+        self.assertEqual(context["run"], "python3 -m forge_dev_ci.pr_followup plan-context")
+        self.assertEqual(
+            context["env"]["PYTHONPATH"], "modules/common/src:modules/ci/src",
+        )
+        self.assertEqual(context["env"]["PARENT_RUN"], "${{ inputs.parent_run }}")
+        candidate = select["steps"][2]
+        self.assertEqual(candidate["with"]["ref"], "${{ steps.context.outputs.source }}")
+        self.assertEqual(select["steps"][-1]["with"]["name"], "module-plan-a${{ github.run_attempt }}")
+        matrix = jobs["module-tests"]
+        self.assertEqual(matrix["needs"], "module-select")
+        self.assertFalse(matrix["strategy"]["fail-fast"])
+        self.assertEqual(matrix["steps"][0]["with"]["ref"], "${{ needs.module-select.outputs.source }}")
+        self.assertEqual(matrix["steps"][-1]["with"]["name"], "module-${{ matrix.module }}-a${{ github.run_attempt }}")
+        for job in jobs.values():
+            self.assertNotIn("write", job.get("permissions", {}).values())
+            for step in job["steps"]:
+                if step.get("uses", "").startswith("actions/checkout@"):
+                    self.assertIs(step["with"]["persist-credentials"], False)
+        legacy = yaml.safe_load((root / "ci.yml").read_text(encoding="utf-8"))
+        self.assertNotIn("modules", legacy)
+
+
 if __name__ == "__main__":
     unittest.main()
