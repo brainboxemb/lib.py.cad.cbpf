@@ -124,9 +124,7 @@ def test_reusable_plane_retains_individual_move_arguments():
         "moves": [[2, 0, height.ir.to_dict()], [0, 3, clearance.ir.to_dict()]],
         "rotations": [[0, 30, 0]],
     }
-    combined = plane_intent(
-        Plane.XZ.move(x=2, y=3, z=height + clearance).rotate(y=30)
-    )
+    combined = plane_intent(Plane.XZ.move(x=2, y=3, z=height + clearance).rotate(y=30))
     assert combined.moves != plane.moves
     assert combined.frame_key() == plane.frame_key()
     with Sketch("Shared", plane=tilted) as sketch:

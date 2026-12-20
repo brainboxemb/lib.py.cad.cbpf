@@ -26,7 +26,6 @@ from cbpf.shared.geometry.frame import Frame
 from cbpf.shared.geometry.plane import Plane, standard_frame
 from cbpf.shared.geometry.rotation import rotation_matrix
 
-
 PlaneFrameKey = tuple[Plane, ScalarXYZ, tuple[ScalarXYZ, ...]]
 
 
