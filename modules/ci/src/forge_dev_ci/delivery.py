@@ -22,7 +22,7 @@ from forge_dev_tools.evidence_archive import (
 
 def prepare_publication(repo: str, parent: str, module_run: str, output: Path) -> dict:
     """Retain the complete verified evidence set, without changing any Git ref."""
-    plan = pr_followup.load_parent_plan(repo, parent)
+    plan = pr_followup.load_parent_plan(repo, parent, allow_handoff=True)
     if (
         plan["ref"] not in {"main", "dev"}
         or plan["event"] not in {"push", "workflow_dispatch"}
@@ -39,11 +39,11 @@ def prepare_publication(repo: str, parent: str, module_run: str, output: Path) -
     if output.exists() or output.is_symlink():
         raise ValueError("Publication staging destination must be absent")
     verified = (
-        pr_followup.verify_module_results(repo, plan, module_run)
+        pr_followup.verify_module_results(repo, plan, module_run, allow_handoff=True)
         if module_run
         else None
     )
-    run, context = pr_followup.parent_context(repo, parent)
+    run, context = pr_followup.parent_context(repo, parent, allow_handoff=True)
     if any(plan.get(key) != value for key, value in context.items()):
         raise pr_followup.NotEligible("Publication parent changed")
     pages = pr_followup.api(
@@ -64,7 +64,7 @@ def prepare_publication(repo: str, parent: str, module_run: str, output: Path) -
         staging = Path(temp) / "evidence"
         extract_evidence(archive, staging, plan["source_sha"], publication=True)
         _retain_packages(staging, plan, verified, artifact)
-        if pr_followup.load_parent_plan(repo, parent) != plan:
+        if pr_followup.load_parent_plan(repo, parent, allow_handoff=True) != plan:
             raise pr_followup.NotEligible("Publication parent changed during staging")
         if output.exists() or output.is_symlink():
             raise ValueError("Publication staging destination appeared")
@@ -101,7 +101,7 @@ def _retain_packages(staging: Path, plan: dict, verified, product: dict) -> None
 
 def permanent_plan(repo: str, parent: str, source: str) -> dict:
     """Require the current accepted DEV source, never a PR or focused run."""
-    plan = pr_followup.load_parent_plan(repo, parent)
+    plan = pr_followup.load_parent_plan(repo, parent, allow_handoff=True)
     if (
         plan["ref"] != "dev"
         or plan["event"] not in {"push", "workflow_dispatch"}
@@ -227,7 +227,7 @@ def validate_delivery(
 def install_staging(repo: str, parent: str, staging: Path, checkout: Path) -> None:
     """Move staged bytes only into the verified accepted source checkout."""
     plan = json.loads((staging / "module-evidence/test-plan.json").read_text())
-    if pr_followup.load_parent_plan(repo, parent) != plan:
+    if pr_followup.load_parent_plan(repo, parent, allow_handoff=True) != plan:
         raise pr_followup.NotEligible("Publication source changed before checkout")
     for expression, expected in (("HEAD", plan["source_sha"]), ("HEAD^{tree}", plan["tree_sha"])):
         actual = subprocess.check_output(
@@ -244,7 +244,7 @@ def install_staging(repo: str, parent: str, staging: Path, checkout: Path) -> No
 def request_delivery(repo: str, plan: dict, evidence: str, accept: bool, checkout: Path) -> None:
     """Request delivery after publication; never wait for downstream runners."""
     lane, parent = plan["ref"], pr_followup.parent_identity(plan)
-    if pr_followup.load_parent_plan(repo, parent) != plan:
+    if pr_followup.load_parent_plan(repo, parent, allow_handoff=True) != plan:
         raise pr_followup.NotEligible("Published source moved before delivery")
     if not evidence:
         print("No new evidence commit; no new delivery requested", flush=True)

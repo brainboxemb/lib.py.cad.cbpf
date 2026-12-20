@@ -54,6 +54,9 @@ concurrency:
 jobs:
   qualify-read-only:
     runs-on: ubuntu-latest
+    outputs:
+      source: ${{ steps.handoff.outputs.source }}
+      followup: ${{ steps.handoff.outputs.followup }}
     permissions:
       contents: read
       actions: read
@@ -116,5 +119,27 @@ jobs:
           layer: ${{ inputs.layer || 'all' }}
           run_strategy: ${{ inputs.run_strategy || 'default' }}
       - name: Resolved follow-up enabled
+        id: handoff
         if: success() && hashFiles('build/test-plan.json') != ''
-        run: echo 'Successful resolved software plan enables independent follow-up.'
+        env:
+          PYTHONPATH: modules/common/src
+        run: python3 -m forge_dev_tools.test_plan handoff
+
+  dispatch-next:
+    needs: qualify-read-only
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.ref_name == 'main' || github.ref_name == 'dev' ||
+      (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner)) &&
+      needs.qualify-read-only.outputs.followup == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Notify trusted dispatcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRODUCER_RUN: ${{ format('{0}:{1}', github.run_id, github.run_attempt) }}
+          SOURCE_SHA: ${{ needs.qualify-read-only.outputs.source }}
+        run: gh workflow run pr-follow-up.yml --ref main -f producer_run="$PRODUCER_RUN" -f source_sha="$SOURCE_SHA"

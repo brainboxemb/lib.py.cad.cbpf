@@ -23,7 +23,7 @@ class WorkflowTests(unittest.TestCase):
             (root / ".github/workflows/module-tests.yml").read_text(encoding="utf-8")
         )
         self.assertEqual(config["name"], "Module Tests")
-        self.assertEqual(set(config["jobs"]), {"module-select", "module-tests"})
+        self.assertEqual(set(config["jobs"]), {"module-select", "module-tests", "dispatch-next"})
         matrix = config["jobs"]["module-tests"]
         self.assertEqual(matrix["needs"], "module-select")
         self.assertFalse(matrix["strategy"]["fail-fast"])
@@ -32,6 +32,30 @@ class WorkflowTests(unittest.TestCase):
             matrix["steps"][-1]["with"]["name"],
             "module-${{ matrix.module }}-a${{ github.run_attempt }}",
         )
+
+    def test_explicit_dispatch_jobs_are_isolated_and_success_only(self):
+        root = Path(__file__).resolve().parents[3] / ".github/workflows"
+        for filename, needs in (
+            ("ci.yml", "qualify-read-only"),
+            ("module-tests.yml", ["module-select", "module-tests"]),
+        ):
+            with self.subTest(workflow=filename):
+                job = yaml.safe_load((root / filename).read_text())["jobs"]["dispatch-next"]
+                self.assertEqual(job["needs"], needs)
+                self.assertEqual(job["permissions"], {"actions": "write"})
+                self.assertNotIn("always()", job["if"])
+                self.assertEqual(len(job["steps"]), 1)
+                step = job["steps"][0]
+                self.assertNotIn("uses", step)
+                self.assertEqual(
+                    step["run"],
+                    'gh workflow run pr-follow-up.yml --ref main -f producer_run="$PRODUCER_RUN" -f source_sha="$SOURCE_SHA"',
+                )
+                self.assertIn("github.run_attempt", step["env"]["PRODUCER_RUN"])
+        listener = yaml.safe_load((root / "pr-follow-up.yml").read_text())
+        self.assertEqual(listener[True]["workflow_run"]["workflows"], ["Step qualification"])
+        self.assertEqual(set(listener[True]["workflow_dispatch"]["inputs"]), {"producer_run", "source_sha"})
+        self.assertIn("github.ref_name == 'main'", listener["jobs"]["dispatch"]["if"])
 
     def test_delivery_receivers_are_independent_and_guarded(self):
         root = Path(__file__).resolve().parents[3] / ".github/workflows"
@@ -77,7 +101,7 @@ class WorkflowTests(unittest.TestCase):
             (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         )
         self.assertEqual(config["name"], "Step qualification")
-        self.assertEqual(set(config["jobs"]), {"qualify-read-only"})
+        self.assertEqual(set(config["jobs"]), {"qualify-read-only", "dispatch-next"})
         self.assertEqual(config["permissions"], {"contents": "read"})
         primary = config["jobs"]["qualify-read-only"]
         self.assertNotIn("needs", primary)

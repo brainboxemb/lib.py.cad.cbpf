@@ -31,6 +31,7 @@ jobs:
       source: ${{ steps.selection.outputs.source }}
       plan_digest: ${{ steps.selection.outputs.plan_digest }}
       matrix: ${{ steps.selection.outputs.matrix }}
+      followup: ${{ steps.context.outputs.followup }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -101,3 +102,18 @@ jobs:
           name: module-${{ matrix.module }}-a${{ github.run_attempt }}
           path: build/module-tests/
           if-no-files-found: error
+
+  dispatch-next:
+    needs: [module-select, module-tests]
+    if: inputs.parent_run != '' && needs.module-select.outputs.followup == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Notify trusted dispatcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRODUCER_RUN: ${{ format('{0}:{1}', github.run_id, github.run_attempt) }}
+          SOURCE_SHA: ${{ needs.module-select.outputs.source }}
+        run: gh workflow run pr-follow-up.yml --ref main -f producer_run="$PRODUCER_RUN" -f source_sha="$SOURCE_SHA"

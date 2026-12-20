@@ -334,10 +334,10 @@ class ModuleAcceptanceTests(unittest.TestCase):
         runs = [
             {"id": 101, "run_number": 1, "run_attempt": 1,
              "display_title": "Packages after 100:1",
-             "head_branch": self.pr["head"]["ref"], "head_sha": HEAD},
+             "head_branch": "dev", "head_sha": HEAD},
             {"id": 102, "run_number": 2, "run_attempt": 2,
              "display_title": "Packages after 100:1",
-             "head_branch": self.pr["head"]["ref"], "head_sha": HEAD},
+             "head_branch": "dev", "head_sha": HEAD},
         ]
         with patch.object(policy, "ci_config", return_value=self.config), \
              patch.object(policy, "pr_paths", return_value=("modules/ci/src/a.py",)), \

@@ -73,7 +73,7 @@ class DeliveryTests(unittest.TestCase):
                 self.repo, "123:2", module_run, output
             )
             if module_run:
-                verify.assert_called_once_with(self.repo, self.plan, module_run)
+                verify.assert_called_once_with(self.repo, self.plan, module_run, allow_handoff=True)
             else:
                 verify.assert_not_called()
             return result

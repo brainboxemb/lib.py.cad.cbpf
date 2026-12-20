@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -99,9 +100,35 @@ def no_work_plan(root: Path) -> dict[str, Any]:
     )
 
 
+def write_handoff(root: Path) -> None:
+    """Expose the exact completed test plan to the separate dispatch job."""
+    plan = json.loads((root / "build/test-plan.json").read_text(encoding="utf-8"))
+    source = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
+    if (
+        source != plan["source_sha"]
+        or plan["run_id"] != int(os.environ["GITHUB_RUN_ID"])
+        or plan["run_attempt"] != int(os.environ["GITHUB_RUN_ATTEMPT"])
+    ):
+        raise ValueError("Handoff plan differs from the tested revision or attempt")
+    followup = plan["event"] != "pull_request" and (
+        bool(plan["module_names"] or plan["module_static_names"])
+        or (plan["ref"] in {"main", "dev"} and plan["module_mode"] == "installed")
+    )
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+        output.write(f"source={source}\n")
+        output.write(f"followup={str(followup).lower()}\n")
+
+
 def main() -> None:
-    """Write the no-work plan after the workflow classifies documentation."""
-    no_work_plan(Path.cwd())
+    """Write the no-work plan or expose the completed plan's handoff."""
+    if sys.argv[1:] == ["handoff"]:
+        write_handoff(Path.cwd())
+    elif not sys.argv[1:]:
+        no_work_plan(Path.cwd())
+    else:
+        raise ValueError("Unknown test plan operation")
 
 
 if __name__ == "__main__":
