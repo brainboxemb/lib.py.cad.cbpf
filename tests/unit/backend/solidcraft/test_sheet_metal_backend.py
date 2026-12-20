@@ -15,8 +15,8 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.primitives2d.contour import LineSegmentIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.open_path import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.path import LineSegmentIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR
@@ -133,11 +133,17 @@ def test_contour_plan_binds_ordered_observed_native_curves():
     """
     height = ParameterIR("end_height_mm", LiteralIR(30))
     width = ParameterIR("width_mm", LiteralIR(50))
-    chain = OpenChainIR(
-        ((0, 0), (35, 0), (40, 5), (40, height)),
+    chain = PathIR(
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((35, 0)),
+            PathVertexIR((40, 5)),
+            PathVertexIR((40, height)),
+        ),
         (LineSegmentIR("a"), TangentArcSegmentIR("b"), LineSegmentIR("c")),
+        closed=False,
     )
-    sketch = SketchIR("Contour", Plane.XZ, (), open_chain=chain)
+    sketch = SketchIR("Contour", Plane.XZ, (chain,))
     sheet = SheetContourFlangeIR(sketch, SheetRuleIR("Rule", 2.5, 2.5), width)
     (step,) = ShapeTranslator().translate(ModelIR((Shape3DIR(sheet),)))
     assert step.sheet.sketch is sketch
@@ -203,8 +209,13 @@ def test_fold_plan_binds_actual_receiver_and_line():
     line = SketchIR(
         "Fold line",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(((20, -20), (20, 20)), (LineSegmentIR("line1"),)),
+        (
+            PathIR(
+                (PathVertexIR((20, -20)), PathVertexIR((20, 20)),),
+                (LineSegmentIR("line1"),),
+                closed=False,
+            ),
+        ),
     )
     angle = ParameterIR("angle_deg", LiteralIR(90))
     folded = Shape3DIR(SheetFoldIR(sheet, line, angle, (-30, 0)), name="Sheet")
@@ -321,8 +332,13 @@ def test_new_sheet_commands_preserve_receiver_and_defaults():
     path = SketchIR(
         "Path",
         Plane.XZ,
-        (),
-        open_chain=OpenChainIR(((40, 2), (40, 14)), (LineSegmentIR("path1"),)),
+        (
+            PathIR(
+                (PathVertexIR((40, 2)), PathVertexIR((40, 14)),),
+                (LineSegmentIR("path1"),),
+                closed=False,
+            ),
+        ),
     )
     flange = Shape3DIR(SheetPathFlangeIR(hem, (40, 0, 2), path, 3))
     final = Shape3DIR(SheetPerforateIR(flange, 5, 10))

@@ -64,7 +64,7 @@ def test_open_chain_consumption_and_symbolic_identity():
     intent = shape.to_ir().geometry
     assert isinstance(intent, SheetContourFlangeIR)
     assert intent.contour is sketch.to_ir()
-    assert intent.contour.open_chain.points[-1][1] is height.ir
+    assert intent.contour.open_path.points[-1][1] is height.ir
     with pytest.raises(ForgeError, match="Open chain is not a closed profile"):
         sketch.extrude(10)
     with pytest.raises(ForgeError, match="standalone closed XY"):
@@ -203,7 +203,7 @@ def test_sheet_path_flange_consumes_owned_chain():
     assert isinstance(intent, SheetPathFlangeIR)
     assert intent.source is sheet.to_ir()
     assert intent.path is sketch.to_ir()
-    assert intent.path.open_chain.points[-1][1] is endpoint.ir
+    assert intent.path.open_path.points[-1][1] is endpoint.ir
 
 
 def test_path_flange_rejects_arc_without_consuming_roots():

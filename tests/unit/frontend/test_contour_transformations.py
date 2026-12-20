@@ -16,7 +16,7 @@ from cbpf import (
 )
 from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.sketch import ArcThroughSegmentIR, ContourIR, Move2DIR
+from cbpf.ir.sketch import ArcThroughSegmentIR, PathIR, Move2DIR
 
 
 @pytest.mark.verifies("VER-CMIRROR-OWNED-COPY", id="TEST-CMIRROR-OWNED-COPY")
@@ -53,9 +53,9 @@ def test_independent_owned_copy_and_mirror():
     )
     assert tuple(intent.operations) == ()
     first, second, third = intent.entity_geometries()
-    assert isinstance(first, ContourIR)
-    assert isinstance(second, ContourIR)
-    assert isinstance(third, ContourIR)
+    assert isinstance(first, PathIR)
+    assert isinstance(second, PathIR)
+    assert isinstance(third, PathIR)
     assert first.position == (0, 7)
     assert second.position == (30, 2)
     assert third.position == (0, 0)

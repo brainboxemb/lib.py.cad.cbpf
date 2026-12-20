@@ -7,13 +7,13 @@ import pytest
 from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import (
+from cbpf.ir.primitives2d.open_path import OpenChainIR
+from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
     LineSegmentIR,
+    PathIR,
+    PathVertexIR,
 )
-from cbpf.ir.primitives2d.open_chain import OpenChainIR
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sheet_metal import SheetContourFlangeIR, SheetRuleIR
@@ -90,17 +90,20 @@ def test_line_length_and_heading_edits(
     output, command = native_case(f"driving_line_{start[0]}_{start[1]}")
     length = ParameterIR("length_mm", LiteralIR(20), "mm")
     heading = ParameterIR("heading_deg", LiteralIR(-45), "deg")
-    target = SketchReferenceIR("curve", member=0)
+    target = SketchReferenceIR("curve", 0, member=0)
     sketch = SketchIR(
         "RelatedLine",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(
-            (start, (start[0] + 10, start[1])), (LineSegmentIR("line"),)
+        (
+            PathIR(
+                (PathVertexIR(start), PathVertexIR((start[0] + 10, start[1])),),
+                (LineSegmentIR("line"),),
+                closed=False,
+            ),
         ),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, member=0),),
             (
                 SketchLengthDimensionIR(target, "length", length),
                 SketchAngleDimensionIR(target, "angle", heading),
@@ -152,10 +155,10 @@ def test_related_arc_chord_edits(
     radius = ParameterIR("radius_mm", LiteralIR(10), "mm")
     sweep = ParameterIR("sweep_deg", LiteralIR(orientation * 90), "deg")
     arc, chord = SketchReferenceIR("curve", 0, 0), SketchReferenceIR("curve", 0, 1)
-    seed = ContourIR(
+    seed = PathIR(
         (
-            ContourVertexIR((10, 0), "a"),
-            ContourVertexIR((0, orientation * 10), "b"),
+            PathVertexIR((10, 0), "a"),
+            PathVertexIR((0, orientation * 10), "b"),
         ),
         (
             ArcThroughSegmentIR("arc", (math.sqrt(50), orientation * math.sqrt(50))),
@@ -273,19 +276,24 @@ def test_geometric_line_relations(native_case, native_session, native_query):
     Then: The exact line identities, lengths and oriented endpoints remain correct.
     """
     output, command = native_case("geometric_lines")
-    a, b, c = (SketchReferenceIR("curve", member=i) for i in range(3))
-    chain = OpenChainIR(
-        ((1, 1), (11, 2), (12, 16), (31, 17)),
+    a, b, c = (SketchReferenceIR("curve", 0, member=i) for i in range(3))
+    chain = PathIR(
+        (
+            PathVertexIR((1, 1)),
+            PathVertexIR((11, 2)),
+            PathVertexIR((12, 16)),
+            PathVertexIR((31, 17)),
+        ),
         (LineSegmentIR("a"), LineSegmentIR("b"), LineSegmentIR("c")),
+        closed=False,
     )
     size = ParameterIR("length_mm", LiteralIR(10), "mm")
     sketch = SketchIR(
         "RelatedLines",
         Plane.XY,
-        (),
-        open_chain=chain,
+        (chain,),
         dimensions=SketchDimensionsIR(
-            (None,),
+            (0,),
             (),
             (
                 SketchLengthDimensionIR(a, "length", size),
@@ -296,7 +304,7 @@ def test_geometric_line_relations(native_case, native_session, native_query):
                 SketchGeometricConstraintIR(
                     "coincident",
                     (
-                        SketchReferenceIR("vertex", member=0),
+                        SketchReferenceIR("vertex", 0, member=0),
                         SketchReferenceIR("origin"),
                     ),
                 ),
@@ -385,26 +393,26 @@ def test_geometric_point_alignment(mode, native_case, native_session, native_que
     Then: The final point stays aligned but not coincident with the start.
     """
     output, command = native_case(f"geometric_point_{mode}")
-    a, b = (SketchReferenceIR("curve", member=i) for i in range(2))
-    start = SketchReferenceIR("vertex", member=0)
-    end = SketchReferenceIR("vertex", member=2)
+    a, b = (SketchReferenceIR("curve", 0, member=i) for i in range(2))
+    start = SketchReferenceIR("vertex", 0, member=0)
+    end = SketchReferenceIR("vertex", 0, member=2)
     first_mode = "horizontal" if mode == "vertical" else "vertical"
 
     def orient(point):
         return point if mode == "vertical" else point[::-1]
 
-    chain = OpenChainIR(
-        tuple(orient(point) for point in ((0, 0), (10, 0.3), (0.4, 8))),
+    chain = PathIR(
+        tuple(PathVertexIR(point) for point in tuple(orient(point) for point in ((0, 0), (10, 0.3), (0.4, 8)))),
         (LineSegmentIR("a"), LineSegmentIR("b")),
+        closed=False,
     )
     size = ParameterIR("length_mm", LiteralIR(10), "mm")
     sketch = SketchIR(
         "AlignedPoints",
         Plane.XY,
-        (),
-        open_chain=chain,
+        (chain,),
         dimensions=SketchDimensionsIR(
-            (None,),
+            (0,),
             (start,),
             (
                 SketchLengthDimensionIR(a, "length", size),
@@ -448,20 +456,20 @@ def test_geometric_equal_lines(native_case, native_session, native_query):
     Then: Both lengths follow without losing their direction or identity.
     """
     output, command = native_case("geometric_equal_lines")
-    a, b = (SketchReferenceIR("curve", member=i) for i in range(2))
-    chain = OpenChainIR(
-        ((0, 0), (10, 0.2), (10.3, 11)),
+    a, b = (SketchReferenceIR("curve", 0, member=i) for i in range(2))
+    chain = PathIR(
+        (PathVertexIR((0, 0)), PathVertexIR((10, 0.2)), PathVertexIR((10.3, 11)),),
         (LineSegmentIR("a"), LineSegmentIR("b")),
+        closed=False,
     )
     size = ParameterIR("length_mm", LiteralIR(10), "mm")
     sketch = SketchIR(
         "EqualLines",
         Plane.XY,
-        (),
-        open_chain=chain,
+        (chain,),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, member=0),),
             (SketchLengthDimensionIR(a, "length", size),),
             (
                 SketchGeometricConstraintIR("horizontal", (a,)),
@@ -503,8 +511,8 @@ def test_geometric_arc_center_alignment(native_case, native_session, native_quer
     output, command = native_case("geometric_arc_center")
     radius = ParameterIR("radius_mm", LiteralIR(130), "mm")
     arc = SketchReferenceIR("curve", 0, 0)
-    seed = ContourIR(
-        (ContourVertexIR((0, 35), "a"), ContourVertexIR((130, -95), "b")),
+    seed = PathIR(
+        (PathVertexIR((0, 35), "a"), PathVertexIR((130, -95), "b")),
         (ArcThroughSegmentIR("arc", (92, -3)), LineSegmentIR("chord")),
     )
     sketch = SketchIR(
@@ -566,9 +574,9 @@ def test_geometric_rectangle_extrusion(native_case, native_session, native_query
     """
     output, command = native_case("geometric_rectangle")
     refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(4))
-    seed = ContourIR(
+    seed = PathIR(
         tuple(
-            ContourVertexIR(point, name)
+            PathVertexIR(point, name)
             for point, name in zip(
                 ((0, 0), (10, 0.2), (10.3, 15), (-0.2, 14.8)),
                 ("a", "b", "c", "d"),
@@ -687,20 +695,22 @@ def test_geometric_only_chain(native_case, native_session, native_query):
     Then: The shared corner is solved independently and retained after reopen.
     """
     output, command = native_case("geometric_only_chain")
-    a, b = (SketchReferenceIR("curve", member=i) for i in range(2))
+    a, b = (SketchReferenceIR("curve", 0, member=i) for i in range(2))
     sketch = SketchIR(
         "GeometricOnly",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(
-            ((0, 0), (9, 0.3), (10, 10)),
-            (LineSegmentIR("a"), LineSegmentIR("b")),
+        (
+            PathIR(
+                (PathVertexIR((0, 0)), PathVertexIR((9, 0.3)), PathVertexIR((10, 10)),),
+                (LineSegmentIR("a"), LineSegmentIR("b")),
+                closed=False,
+            ),
         ),
         dimensions=SketchDimensionsIR(
-            (None,),
+            (0,),
             (
-                SketchReferenceIR("vertex", member=0),
-                SketchReferenceIR("vertex", member=2),
+                SketchReferenceIR("vertex", 0, member=0),
+                SketchReferenceIR("vertex", 0, member=2),
             ),
             (),
             (
@@ -795,21 +805,23 @@ def test_driving_point_coordinates(native_case, native_session, native_query):
     Then: Both coordinates and the original line length remain exact.
     """
     output, command = native_case("driving_coordinates")
-    first = SketchReferenceIR("curve", member=0)
-    end = SketchReferenceIR("vertex", member=2)
+    first = SketchReferenceIR("curve", 0, member=0)
+    end = SketchReferenceIR("vertex", 0, member=2)
     x = ParameterIR("end_x", LiteralIR(12), "mm")
     y = ParameterIR("end_y", LiteralIR(8), "mm")
     sketch = SketchIR(
         "DrivingCoordinates",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(
-            ((0, 0), (4.8, 0.3), (11, 7)),
-            (LineSegmentIR("first"), LineSegmentIR("second")),
+        (
+            PathIR(
+                (PathVertexIR((0, 0)), PathVertexIR((4.8, 0.3)), PathVertexIR((11, 7)),),
+                (LineSegmentIR("first"), LineSegmentIR("second")),
+                closed=False,
+            ),
         ),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, member=0),),
             (
                 SketchLengthDimensionIR(first, "length", 5),
                 SketchCoordinateDimensionIR(end, "x", x),
@@ -857,14 +869,14 @@ def _crown_model(
     radius = ParameterIR("crown_mm", LiteralIR(radius_value), "mm")
     refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(6))
     vertices = tuple(
-        ContourVertexIR(point, name)
+        PathVertexIR(point, name)
         for point, name in zip(
             ((0, 0), (14, 0), (14, 17), (22, 17), (22, 33), (0, 35)),
             ("a", "b", "c", "d", "e", "f"),
             strict=True,
         )
     )
-    seed = ContourIR(
+    seed = PathIR(
         vertices,
         (
             LineSegmentIR("bottom"),
@@ -1015,9 +1027,9 @@ def test_connected_line_arc_tangents(native_case, native_session, native_query):
     refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(4))
     length = ParameterIR("length_mm", LiteralIR(10), "mm")
     radius = ParameterIR("radius_mm", LiteralIR(5), "mm")
-    seed = ContourIR(
+    seed = PathIR(
         tuple(
-            ContourVertexIR(point, name)
+            PathVertexIR(point, name)
             for point, name in zip(
                 ((0, 0), (10, 0.2), (10.3, 10), (0.1, 10.2)),
                 ("a", "b", "c", "d"),
@@ -1105,9 +1117,9 @@ def test_connected_opposite_curvature_arcs(native_case, native_session, native_q
     c1, c2 = SketchReferenceIR("center", 0, 0), SketchReferenceIR("center", 0, 1)
     radius1 = ParameterIR("r1_mm", LiteralIR(10), "mm")
     radius2 = ParameterIR("r2_mm", LiteralIR(6), "mm")
-    seed = ContourIR(
+    seed = PathIR(
         tuple(
-            ContourVertexIR(point, name)
+            PathVertexIR(point, name)
             for point, name in zip(
                 ((0, 0), (10, 10), (16, 16), (16, 0)),
                 ("a", "b", "c", "d"),
@@ -1260,9 +1272,9 @@ def test_point_on_moving_line(native_case, native_session, native_query):
     origin = SketchReferenceIR("origin")
     height = ParameterIR("height_mm", LiteralIR(12), "mm")
     radius = ParameterIR("radius_mm", LiteralIR(2), "mm")
-    contour = ContourIR(
+    contour = PathIR(
         tuple(
-            ContourVertexIR(point, name)
+            PathVertexIR(point, name)
             for point, name in zip(
                 ((-10, 0), (10, 0), (10.2, 11), (-9.8, 11.2)),
                 ("a", "b", "c", "d"),
@@ -1338,8 +1350,8 @@ def test_point_on_moving_arc(native_case, native_session, native_query):
     center = SketchReferenceIR("center", 1)
     radius = ParameterIR("arc_mm", LiteralIR(10), "mm")
     other = ParameterIR("circle_mm", LiteralIR(2), "mm")
-    seed = ContourIR(
-        (ContourVertexIR((8, -6), "a"), ContourVertexIR((8, 6), "b")),
+    seed = PathIR(
+        (PathVertexIR((8, -6), "a"), PathVertexIR((8, 6), "b")),
         (ArcThroughSegmentIR("arc", (10, 0)), LineSegmentIR("chord")),
     )
     sketch = SketchIR(
@@ -1409,21 +1421,27 @@ def test_open_tangent_arc_edits(orientation, native_case, native_session, native
     Then: Preserve the analytic endpoints, center, curve identity and open topology.
     """
     output, command = native_case(f"related_open_arc_{orientation}")
-    line, arc = (SketchReferenceIR("curve", member=i) for i in range(2))
+    line, arc = (SketchReferenceIR("curve", 0, member=i) for i in range(2))
     sketch = SketchIR(
         "OpenArc",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(
-            ((0, 0), (10, 0), (15, orientation * 5)),
-            (
-                LineSegmentIR("lead"),
-                ArcThroughSegmentIR("arc", (13.5, orientation * 1.5)),
+        (
+            PathIR(
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((10, 0)),
+                    PathVertexIR((15, orientation * 5)),
+                ),
+                (
+                    LineSegmentIR("lead"),
+                    ArcThroughSegmentIR("arc", (13.5, orientation * 1.5)),
+                ),
+                closed=False,
             ),
         ),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, member=0),),
             (
                 SketchLengthDimensionIR(
                     line, "length", ParameterIR("length_mm", LiteralIR(10), "mm")
@@ -1497,16 +1515,16 @@ def test_related_major_roll_contour(native_case, native_session, native_query):
     Then: The exact arc joints, roll table and developed volume agree.
     """
     output, command = native_case("related_major_roll")
-    lead, bend, leg, curl = (SketchReferenceIR("curve", member=i) for i in range(4))
+    lead, bend, leg, curl = (SketchReferenceIR("curve", 0, member=i) for i in range(4))
     sweep = ParameterIR("curl_deg", LiteralIR(-262), "deg")
     radius = ParameterIR("curl_mm", LiteralIR(1.7), "mm")
-    chain = OpenChainIR(
+    chain = PathIR(
         (
-            (43, -2),
-            (56.85, -2),
-            (58.35, -3.5),
-            (58.35, -16.3),
-            (56.4134, -14.6165),
+            PathVertexIR((43, -2)),
+            PathVertexIR((56.85, -2)),
+            PathVertexIR((58.35, -3.5)),
+            PathVertexIR((58.35, -16.3)),
+            PathVertexIR((56.4134, -14.6165)),
         ),
         (
             LineSegmentIR("lead"),
@@ -1514,15 +1532,15 @@ def test_related_major_roll_contour(native_case, native_session, native_query):
             LineSegmentIR("leg"),
             ArcThroughSegmentIR("curl", (55.54, -17.58)),
         ),
+        closed=False,
     )
     sketch = SketchIR(
         "RelatedContour",
         Plane.XZ,
-        (),
-        open_chain=chain,
+        (chain,),
         dimensions=SketchDimensionsIR(
-            (None,),
-            (SketchReferenceIR("vertex", member=0),),
+            (0,),
+            (SketchReferenceIR("vertex", 0, member=0),),
             (
                 SketchLengthDimensionIR(lead, "length", 13.85),
                 SketchLengthDimensionIR(bend, "radius", 1.5),
@@ -1636,9 +1654,9 @@ def test_associative_projection_edits(kind, native_case, native_session, native_
         )
         reference = SketchReferenceIR("curve", 0)
     else:
-        contour = ContourIR(
+        contour = PathIR(
             tuple(
-                ContourVertexIR(point, name)
+                PathVertexIR(point, name)
                 for point, name in zip(
                     ((0, -10), (10, -10), (10, 10), (0, 10)),
                     ("a", "b", "c", "d"),
@@ -1843,9 +1861,9 @@ def test_two_projected_members_drive_one_center(
     height = ParameterIR("height_mm", LiteralIR(15), "mm")
     radius = ParameterIR("target_mm", LiteralIR(2), "mm")
     refs = tuple(SketchReferenceIR("curve", 0, i) for i in range(4))
-    contour = ContourIR(
+    contour = PathIR(
         tuple(
-            ContourVertexIR(point, name)
+            PathVertexIR(point, name)
             for point, name in zip(
                 ((0, 0), (10, 0.2), (10.3, 15), (-0.2, 14.8)),
                 ("a", "b", "c", "d"),

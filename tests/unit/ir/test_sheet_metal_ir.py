@@ -16,7 +16,7 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from cbpf.ir.sketch import LineSegmentIR, OpenChainIR, Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Edges, Faces, Plane
 
@@ -250,8 +250,13 @@ def test_sheet_path_flange_identity_does_not_imply_pattern_eligibility():
     path = SketchIR(
         "Path",
         Plane.XZ,
-        (),
-        open_chain=OpenChainIR(((40, 2), (40, 14)), (LineSegmentIR("path1"),)),
+        (
+            PathIR(
+                (PathVertexIR((40, 2)), PathVertexIR((40, 14)),),
+                (LineSegmentIR("path1"),),
+                closed=False,
+            ),
+        ),
     )
     flange = Shape3DIR(SheetPathFlangeIR(blank, (40, 0, 2), path, 3))
     (matched,) = operation_matches(flange, flange)

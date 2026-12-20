@@ -15,12 +15,12 @@ from cbpf import (
     Up,
 )
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from cbpf.backend.solidcraft.translators.primitives2d.contour import ContourTranslator
+from cbpf.backend.solidcraft.translators.primitives2d.path import PathTranslator
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.forge import Forge
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.shape import Shape3DIR
-from cbpf.ir.sketch import ContourIR
+from cbpf.ir.sketch import PathIR
 
 
 def test_script_retains_planar_dimensions_and_extrusion(tmp_path: Path):
@@ -87,9 +87,9 @@ def test_symbolic_contour_coordinates_and_radius(kind):
             [Start(0, 0), Right(width), Up(20, radius=radius), Left(width), Close()]
         )
     contour = profile.to_ir()
-    assert isinstance(contour, ContourIR)
+    assert isinstance(contour, PathIR)
     assert contour.vertices[1].radius is radius.ir
-    commands = ContourTranslator().translate(contour)
+    commands = PathTranslator().translate(contour)
     assert commands[0].to_dict()["params"]["points"][1] == ["width_mm", 0]
     assert commands[0].fixed_points(["a", "b", "c", "d"])[0] == "a.start"
     fillet = commands[1].bind_curves(

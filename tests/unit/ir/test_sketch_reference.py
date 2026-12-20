@@ -7,14 +7,14 @@ import pytest
 from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.contour import (
-    ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
-    LineSegmentIR,
-)
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.open_path import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.path import (
+    ArcThroughSegmentIR,
+    LineSegmentIR,
+    PathIR,
+    PathVertexIR,
+)
 from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.scalar import LiteralIR, ScalarIR, scalar_value
@@ -30,12 +30,12 @@ from cbpf.shared.geometry.plane import Plane
 
 
 def _path():
-    return ContourIR(
+    return PathIR(
         (
-            ContourVertexIR((0, 0), "a"),
-            ContourVertexIR((10, 0), "b"),
-            ContourVertexIR((10, 10), "c"),
-            ContourVertexIR((0, 10), "d"),
+            PathVertexIR((0, 0), "a"),
+            PathVertexIR((10, 0), "b"),
+            PathVertexIR((10, 10), "c"),
+            PathVertexIR((0, 10), "d"),
         ),
         (
             LineSegmentIR("floor"),
@@ -108,23 +108,25 @@ def test_open_chain_terminal_and_arc_center():
     When: Resolve shared and terminal points and the arc center.
     Then: The terminal point does not wrap and the center is distinct.
     """
-    chain = OpenChainIR(
-        ((0, 0), (10, 0), (15, 5)),
+    chain = PathIR(
+        (PathVertexIR((0, 0)), PathVertexIR((10, 0)), PathVertexIR((15, 5)),),
         (LineSegmentIR("lead"), TangentArcSegmentIR("round")),
+        closed=False,
     )
-    sketch = SketchIR("Chain", Plane.XZ, (), open_chain=chain)
+    sketch = SketchIR("Chain", Plane.XZ, (chain,))
     a = sketch_reference(sketch, chain, "curve", "lead")
     b = sketch_reference(sketch, chain, "curve", "round")
-    assert a.to_dict() == {"kind": "curve", "member": 0}
+    assert a.to_dict() == {"kind": "curve", "entity": 0, "member": 0}
     assert endpoint_reference(sketch, a, end=True) == endpoint_reference(
         sketch, b, end=False
     )
     assert endpoint_reference(sketch, b, end=True).to_dict() == {
         "kind": "vertex",
+        "entity": 0,
         "member": 2,
     }
     assert sketch_reference(sketch, chain, "center", 1) == SketchReferenceIR(
-        "center", member=1
+        "center", 0, member=1
     )
     assert resolve_sketch_reference(sketch, b) is chain
 
@@ -291,7 +293,11 @@ def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
     "profile",
     [
         Boolean2DIR("cut", Circle2DIR(8), Circle2DIR(3)),
-        Move2DIR(OpenChainIR(((0, 0), (2, 0)), (LineSegmentIR("edge"),)), (2, 3)),
+        Move2DIR(PathIR(
+            (PathVertexIR((0, 0)), PathVertexIR((2, 0)),),
+            (LineSegmentIR("edge"),),
+            closed=False,
+        ), (2, 3)),
     ],
 )
 def test_independent_planar_expression_is_not_a_sketch_entity(profile):
@@ -332,7 +338,7 @@ def test_transformed_sketch_reference_uses_exact_expression():
     assert reference.entity == 0
     assert reference.member == 1
     geometry = resolve_sketch_reference(sketch, reference)
-    assert isinstance(geometry, ContourIR)
+    assert isinstance(geometry, PathIR)
     assert geometry.position == (5, 3)
     assert sketch.entity_source(0) is moved
     for other in (original, geometry, Move2DIR(original, (5, 3))):

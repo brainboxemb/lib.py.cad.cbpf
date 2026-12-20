@@ -10,8 +10,8 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.configuration import ConfigurationIR, SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.primitives2d.contour import ContourIR, ContourVertexIR, LineSegmentIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.open_path import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.path import LineSegmentIR, PathIR, PathVertexIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
@@ -66,10 +66,15 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
     line = SketchIR(
         "Fold line",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(
-            ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
-            (LineSegmentIR("fold_line"),),
+        (
+            PathIR(
+                (
+                    PathVertexIR((20, scale_scalar(depth, -0.5))),
+                    PathVertexIR((20, scale_scalar(depth, 0.5))),
+                ),
+                (LineSegmentIR("fold_line"),),
+                closed=False,
+            ),
         ),
     )
     folded = Shape3DIR(SheetFoldIR(repeated, line, 90, (-30, 0, 0)), name="Sheet")
@@ -296,10 +301,15 @@ def test_adapter_fold_saved_edits(line_kind, native_case, native_session, native
         line = SketchIR(
             "Fold line",
             Plane.XY,
-            (),
-            open_chain=OpenChainIR(
-                ((x, scale_scalar(depth, -0.5)), (x, scale_scalar(depth, 0.5))),
-                (LineSegmentIR("fold_line"),),
+            (
+                PathIR(
+                    (
+                        PathVertexIR((x, scale_scalar(depth, -0.5))),
+                        PathVertexIR((x, scale_scalar(depth, 0.5))),
+                    ),
+                    (LineSegmentIR("fold_line"),),
+                    closed=False,
+                ),
             ),
         )
     model = ModelIR(
@@ -527,8 +537,13 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
     path = SketchIR(
         "Path",
         Plane.XZ,
-        (),
-        open_chain=OpenChainIR(((40, 2), (40, endpoint)), (LineSegmentIR("path1"),)),
+        (
+            PathIR(
+                (PathVertexIR((40, 2)), PathVertexIR((40, endpoint)),),
+                (LineSegmentIR("path1"),),
+                closed=False,
+            ),
+        ),
     )
     model = ModelIR(
         (
@@ -1089,13 +1104,13 @@ def test_adapter_sheet_contour_ordinary_hole(
     """
     output, command = native_case(f"sheet_contour_ordinary_hole_{component}")
     diameter = ParameterIR("bore_mm", LiteralIR(3.2), "mm")
-    chain = OpenChainIR(
+    chain = PathIR(
         (
-            (43, -2),
-            (56.85, -2),
-            (58.35, -3.5),
-            (58.35, -16.3),
-            (56.41340572836789, -14.61654428313933),
+            PathVertexIR((43, -2)),
+            PathVertexIR((56.85, -2)),
+            PathVertexIR((58.35, -3.5)),
+            PathVertexIR((58.35, -16.3)),
+            PathVertexIR((56.41340572836789, -14.61654428313933)),
         ),
         (
             LineSegmentIR("leg"),
@@ -1103,8 +1118,9 @@ def test_adapter_sheet_contour_ordinary_hole(
             LineSegmentIR("return"),
             TangentArcSegmentIR("curl"),
         ),
+        closed=False,
     )
-    contour = SketchIR("Contour", Plane.XZ, (), open_chain=chain)
+    contour = SketchIR("Contour", Plane.XZ, (chain,))
     sheet = Shape3DIR(
         SheetContourFlangeIR(contour, SheetRuleIR("Spring Rule", 0.7, 0.8, 0.42), 8.4),
         name="Spring",
@@ -1430,10 +1446,15 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
     line = SketchIR(
         "Fold line",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(
-            ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
-            (LineSegmentIR("fold_line"),),
+        (
+            PathIR(
+                (
+                    PathVertexIR((20, scale_scalar(depth, -0.5))),
+                    PathVertexIR((20, scale_scalar(depth, 0.5))),
+                ),
+                (LineSegmentIR("fold_line"),),
+                closed=False,
+            ),
         ),
     )
     folded = Shape3DIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
@@ -1560,10 +1581,15 @@ def test_adapter_independent_sheet_switches_saved_edits(
         line = SketchIR(
             "Fold line",
             Plane.XY,
-            (),
-            open_chain=OpenChainIR(
-                ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
-                (LineSegmentIR("fold_line"),),
+            (
+                PathIR(
+                    (
+                        PathVertexIR((20, scale_scalar(depth, -0.5))),
+                        PathVertexIR((20, scale_scalar(depth, 0.5))),
+                    ),
+                    (LineSegmentIR("fold_line"),),
+                    closed=False,
+                ),
             ),
         )
         folded = Shape3DIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
@@ -1926,9 +1952,9 @@ def _bracket_blank():
     width = ParameterIR("width_mm", LiteralIR(120), "mm")
     depth = ParameterIR("depth_mm", LiteralIR(60), "mm")
     thickness = ParameterIR("thickness_mm", LiteralIR(2), "mm")
-    contour = ContourIR(
+    contour = PathIR(
         tuple(
-            ContourVertexIR(point, f"v{i}")
+            PathVertexIR(point, f"v{i}")
             for i, point in enumerate(
                 ((0, 0), (width, 0), (width, depth), (0, depth)), start=1
             )
@@ -2001,9 +2027,9 @@ def test_adapter_semantic_sheet_owner(named, native_case, native_session, native
         blank = _blank(40)
         selection = Edges.from_anchor(Anchor.TOP + direction)
         if named:
-            contour = ContourIR(
+            contour = PathIR(
                 tuple(
-                    ContourVertexIR(point, f"v{i}")
+                    PathVertexIR(point, f"v{i}")
                     for i, point in enumerate(
                         ((-40, -20), (40, -20), (40, 20), (-40, 20)), start=1
                     )
