@@ -50,7 +50,9 @@ class LocalSourceIR:
         limit = before if self.kind == "operation" else len(entities)
         if self.index >= limit:
             raise _invalid("Pattern source must precede operation.")
-        return operations[self.index] if self.kind == "operation" else entities[self.index]
+        return (
+            operations[self.index] if self.kind == "operation" else entities[self.index]
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize the semantic reference, never native curve IDs."""

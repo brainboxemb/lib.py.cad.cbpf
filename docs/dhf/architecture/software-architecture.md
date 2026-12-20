@@ -1428,15 +1428,15 @@ class SketchIR {
     operation_source()
 }
 class SketchOperationIR {
-    source : PatternSourceIR
+    source : LocalSourceIR
     operands()
     validate_source()
     allows_copy_as_source()
     to_dict()
 }
-class PatternSourceIR {
+class LocalSourceIR {
+    kind
     index
-    pattern
     resolve()
 }
 class RectangularPatternIR
@@ -1475,7 +1475,7 @@ OperationIR <|-- Mirror2DIR
 OperationIR <|-- SketchOperationIR
 OperationIR ..> OperandCollection : derived view
 SketchIR --> "0..*" SketchOperationIR : exact ordered operations
-SketchOperationIR --> "1" PatternSourceIR : local source
+SketchOperationIR --> "1" LocalSourceIR : local source
 SketchOperationIR <|-- RectangularPatternIR
 SketchOperationIR <|-- CircularPatternIR
 SketchOperationIR <|-- SketchMirrorIR
@@ -1575,12 +1575,13 @@ dispatch remains valid where the command or datum genuinely differs.
 The sketch operation contract is separate from solid receiver history:
 a sketch operation refers to an owner-local entity or an earlier operation.
 SketchIR exposes the original operation tuple and resolves exact source
-identity; PatternSourceIR owns index resolution; each operation validates
+identity; LocalSourceIR owns index resolution; each operation validates
 its resolved source. The rectangular operation retains the existing
 circle-only omitted-grid rule and refuses a subsequent copy of an
 omitted grid. The SolidCraft translator explicitly refuses a neutral
 subtype without a supported command mapping. The existing public API
-and serialized sketch pattern sequence are unchanged.
+and serialized sketch pattern sequence are unchanged; local source addresses
+use `kind: entity` or `kind: operation` and the corresponding local index.
 
 The planar entity contract is an abstract subtype of Shape2DIR, not an
 operation. SketchIR stores current Shape2DIR expressions at stable local
@@ -1674,7 +1675,7 @@ flowchart LR
     Copy -->|source| Part
     Move -->|target| Copy
     Sketch["sketch : SketchIR"] --> Mirror["mirror : SketchMirrorIR"]
-    Mirror --> Address["source : PatternSourceIR"]
+    Mirror --> Address["source : LocalSourceIR"]
     Address -.->|resolved in sketch| Seed["seed : Circle2DIR"]
     Sketch --> Seed
 ```
