@@ -124,6 +124,8 @@ def main() -> None:
             selected = ()
         else:
             selected = select_modules(modules, paths)
+    if os.environ.get("MODULE_INVENTORY_AUDIT") == "1":
+        mode = "installed"
     matrix = execution_matrix(modules, selected, mode=mode)
     print(f"Module test mode: {mode}")
     print(f"Selected independent modules: {', '.join(selected) or 'none'}")

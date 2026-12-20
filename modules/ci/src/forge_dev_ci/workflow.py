@@ -1,6 +1,7 @@
 """GitHub workflow operations owned by CI; no CAD dependency."""
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -106,6 +107,48 @@ def run_module_tests(root: Path) -> None:
         (output / "result.json").write_text(json.dumps(record), encoding="utf-8")
 
 
+def audit_inventory(root: Path, python: str, env: dict, module: str, mode: str) -> None:
+    """One-off same-checkout collection comparison for CR 0457."""
+    owners = ("common", "verification", "documentation", "build")
+    if mode != "installed":
+        raise ValueError("Inventory comparison requires the installed package mode")
+    source = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
+    ignore = "--ignore=modules/documentation/tests/test_api_contracts.py"
+
+    def collect(paths, environment):
+        command = [python, "-m", "pytest", "--collect-only", "-q",
+                   "-p", "no:cacheprovider", ignore, *paths]
+        result = subprocess.run(
+            command, cwd=root, env=environment, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False,
+        )
+        if result.returncode:
+            print(result.stdout, flush=True)
+            result.check_returncode()
+        return [line for line in result.stdout.splitlines()
+                if line.startswith("modules/") and "::" in line]
+
+    def report(kind, owner, nodes):
+        selected = sorted(node for node in nodes if node.startswith(f"modules/{owner}/tests/"))
+        if not selected or len(selected) != len(set(selected)):
+            raise ValueError(f"Invalid collected inventory for {owner}")
+        digest = hashlib.sha256("\n".join(selected).encode()).hexdigest()
+        print(f"MODULE INVENTORY {kind} {owner} {len(selected)} {digest} source={source}", flush=True)
+
+    report("installed", module, collect([f"modules/{module}/tests"], env))
+    if module == "build":
+        aggregate_env = dict(env)
+        aggregate_env["PYTHONPATH"] = os.pathsep.join(
+            str(root / "modules" / owner / "src") for owner in owners
+        )
+        aggregate_env["FORGE_CONTRACT_SCOPE"] = "active"
+        nodes = collect([f"modules/{owner}/tests" for owner in owners], aggregate_env)
+        for owner in owners:
+            report("aggregate", owner, nodes)
+
+
 def _run_module_tests(root: Path) -> None:
     """Prepare the matrix closure and run its owned tests without CAD."""
     module = os.environ["MODULE"]
@@ -127,6 +170,7 @@ def _run_module_tests(root: Path) -> None:
     env["PATH"] = str(Path(python).parent) + os.pathsep + env["PATH"]
     print(f"tool_test: {module} ({mode})", flush=True)
     env.pop("PYTHONPATH", None)
+    inventory_audit = env.pop("MODULE_INVENTORY_AUDIT", "") == "1"
     if mode == "installed":
         subprocess.run(
             [python, "-m", "pip", "install", *packages],
@@ -178,6 +222,8 @@ def _run_module_tests(root: Path) -> None:
     output = root / "build/module-tests"
     output.mkdir(parents=True, exist_ok=True)
     tests = f"modules/{module}/tests"
+    if inventory_audit and module in {"common", "verification", "documentation", "build"}:
+        audit_inventory(root, python, env, module, mode)
     if runner == "pytest":
         subprocess.run(
             [
