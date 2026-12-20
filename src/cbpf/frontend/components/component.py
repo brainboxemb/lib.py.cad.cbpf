@@ -14,10 +14,8 @@ from typing import Protocol, Self, TypeVar, cast, overload
 from cbpf.frontend.authoring import (
     active_owner_roots,
     atomic_registration,
-    collect_component,
     find_definition,
     register,
-    register_placement,
     remember_definition,
     require_copy_source,
     require_final_configuration,
@@ -34,8 +32,20 @@ from cbpf.frontend.components.parameters import (
 )
 from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.configuration import configuration
+from cbpf.frontend.construction.component import (
+    component_scope,
+    copy_occurrence,
+    finish_component,
+    register_occurrence,
+)
 from cbpf.frontend.construction.sketch import active_sketch
 from cbpf.frontend.features.feature import Feature, feature_reference
+from cbpf.frontend.operations.placement import (
+    attach_occurrence,
+    occurrence_datum,
+    place_occurrence,
+    relative_place,
+)
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.compensation import Compensation
 from cbpf.frontend.parameters.edits import parameter_edit
@@ -48,7 +58,6 @@ from cbpf.ir.component import (
     OccurrenceIR,
     OccurrencePatternIR,
     PlacementIR,
-    RelativePlacementIR,
     definition_of,
     label_of,
     occurrence_label,
@@ -72,7 +81,6 @@ from cbpf.ir.exploded_view import (
 )
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
-from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
 from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
@@ -88,7 +96,7 @@ class _Placement(ABC):
 
     def copy(self, *, name: str | None = None) -> Occurrence:
         """Create a linked occurrence with an optional new semantic name."""
-        return _copy_occurrence(self, self.to_ir(), name)
+        return copy_occurrence(self, self.to_ir(), name)
 
     def child(self, name: str) -> ChildReference:
         """Find a named direct child in this exact occurrence path."""
@@ -96,7 +104,7 @@ class _Placement(ABC):
 
     def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
         """Select an authored cardinal datum on one exact local final body."""
-        return _datum((self.to_ir(),), anchor, body)
+        return occurrence_datum((self.to_ir(),), anchor, body)
 
     def attach(
         self,
@@ -125,12 +133,12 @@ class _Placement(ABC):
         Returns:
             This physical occurrence, with its relationship authored.
         """
-        _attach(self, target, parent, child, kind, value, limits, flip, name)
+        attach_occurrence(self, target, parent, child, kind, value, limits, flip, name)
         return self
 
     def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Self:
         """Align parallel datum planes without rotating or joining occurrences."""
-        _relative_place(self, "align", target, child)
+        relative_place(self, "align", target, child)
         return self
 
     def on(
@@ -142,12 +150,12 @@ class _Placement(ABC):
         child: OccurrenceDatum | None = None,
     ) -> Self:
         """Place a local bottom datum on another occurrence, without a joint."""
-        _relative_place(self, "on", target, child, x, y)
+        relative_place(self, "on", target, child, x, y)
         return self
 
     def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Self:
         """Translate this placement in parent axes, in mm."""
-        _place(self, "move", (x, y, z))
+        place_occurrence(self, "move", (x, y, z))
         return self
 
     @overload
@@ -181,7 +189,7 @@ class _Placement(ABC):
             ForgeError: Invalid or mixed rotation forms, or invalid angles.
         """
         angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
-        _place(self, "rotate", angles)
+        place_occurrence(self, "rotate", angles)
         return self
 
     def at(
@@ -193,7 +201,7 @@ class _Placement(ABC):
         rotation: tuple[float, float, float] | None = None,
     ) -> Self:
         """Set absolute origin and optionally absolute XYZ orientation."""
-        _place(self, "at", (x, y, z), rotation)
+        place_occurrence(self, "at", (x, y, z), rotation)
         return self
 
 
@@ -248,7 +256,7 @@ class Component(_Placement):
                 "Cannot reuse a component or open one in a Sketch.",
                 "model_definition",
             )
-        scope = collect_component()
+        scope = component_scope(self)
         self._roots = scope.__enter__()
         self._scope = scope
         self._used = True
@@ -261,50 +269,26 @@ class Component(_Placement):
         traceback: TracebackType | None,
     ) -> None:
         """Freeze only successful solid roots and restore the parent scope."""
-        assert self._scope is not None
+        scope = self._scope
+        assert scope is not None
+        previous_configuration = self._configuration
         try:
             if exc_type is None:
-                objects = tuple(self._roots.values())
-                self._validate_roots(objects)
-                switches = [
-                    obj._configuration
-                    for obj in objects
-                    if isinstance(obj, (Shape3D, Component))
-                    and obj._configuration is not None
-                ]
-                if switches:
-                    if (
-                        any(not config.switches for config in switches)
-                        or self._configuration is not None
-                    ):
-                        raise invalid_configuration(
-                            "Cannot combine automatic switches and manual configurations."
-                        )
-                    self._configuration = ConfigurationIR.automatic(
-                        tuple(
-                            switch for config in switches for switch in config.switches
-                        )
+                try:
+                    self._intent, self._configuration = finish_component(
+                        self, tuple(self._roots.values())
                     )
-                self._intent = ComponentIR(
-                    self._name,
-                    tuple(
-                        obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
-                        for obj in objects
-                        if isinstance(
-                            obj, (Shape3D, Component, Occurrence, PlacementIR, JointIR)
-                        )
-                    ),
-                    self._occurrence_name,
-                    self._material,
-                    self._appearance,
-                    assembly=isinstance(self, Assembly),
-                    anchors=self._anchors,
-                )
+                except BaseException as error:
+                    scope.__exit__(type(error), error, error.__traceback__)
+                    raise
+            scope.__exit__(exc_type, exc, traceback)
+        except BaseException:
+            self._intent = None
+            self._configuration = previous_configuration
+            raise
         finally:
-            self._scope.__exit__(exc_type, exc, traceback)
             self._scope = None
-        if exc_type is None:
-            register(self)
+            self._roots = {}
 
     def __add__(self, other: Component | Occurrence) -> Assembly:
         """Compose independent sibling instances without fusing material."""
@@ -720,7 +704,7 @@ class ChildReference:
 
     def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
         """Select a cardinal datum through this exact semantic occurrence path."""
-        return _datum(self.path, anchor, body)
+        return occurrence_datum(self.path, anchor, body)
 
     def child(self, name: str) -> ChildReference:
         """Select exactly one direct child by semantic name."""
@@ -982,9 +966,7 @@ def _definition_variant(
         if source is not None:
             assert isinstance(source, Component)
             require_copy_source(source)
-            result = Occurrence(source.to_ir(), name, inherit_pose=False)
-            register(result)
-            return result
+            return register_occurrence(source.to_ir(), name, inherit_pose=False)
         with atomic_registration():
             part = build(args, kwargs, name, declare)
             part.to_ir()
@@ -1042,82 +1024,6 @@ def _definition_variant(
     return cast(ComponentFactory[_ComponentT], factory)
 
 
-def _attach(
-    moving: _Placement,
-    target: Component | Occurrence,
-    parent: str | AnchorFrame,
-    child: str | AnchorFrame,
-    kind: str,
-    value: float,
-    limits: tuple[float, float] | None,
-    flip: bool,
-    name: str,
-) -> None:
-    if active_sketch() is not None or not isinstance(target, (Component, Occurrence)):
-        raise invalid_joint("Attach completed sibling occurrences outside a Sketch.")
-    if kind != "revolute":
-        raise invalid_joint("Only explicit revolute attachment is currently supported.")
-    require_copy_source(target)
-    require_copy_source(moving)
-    joint = JointIR(
-        target.to_ir(), moving.to_ir(), parent, child, name, value, limits, flip
-    )
-    validate_owner((*ordered_occurrence_roots(active_owner_roots()), joint))
-    register(joint)
-
-
-def _datum(
-    path: tuple[ComponentIR | OccurrenceIR, ...], anchor: Anchor, body: str | None
-) -> OccurrenceDatum:
-    candidates = [
-        item
-        for item in definition_of(path[-1]).objects
-        if isinstance(item, Shape3DIR) and (body is None or item.name == body)
-    ]
-    if len(candidates) != 1:
-        raise ForgeError(
-            "INVALID_OCCURRENCE_DATUM",
-            f"Expected one final body for the datum; found {len(candidates)}.",
-            "model_definition",
-        )
-    return OccurrenceDatum(path, candidates[0], anchor)
-
-
-def _relative_place(
-    receiver: _Placement,
-    mode: str,
-    support: OccurrenceDatum,
-    child: OccurrenceDatum | None,
-    x: Scalar = 0,
-    y: Scalar = 0,
-) -> None:
-    if mode == "on" and child is None:
-        child = receiver.datum(Anchor.BOTTOM)
-    if active_sketch() is not None:
-        raise ForgeError(
-            "INVALID_PLACEMENT_TARGET",
-            "Place occurrences outside a Sketch.",
-            "model_definition",
-        )
-    require_copy_source(receiver)
-    relative = RelativePlacementIR(
-        mode,
-        support,
-        cast(OccurrenceDatum, child),
-        (dimension_value(x), dimension_value(y)),
-    )
-    if relative.child.path[0] is not receiver.to_ir():
-        raise ForgeError(
-            "INVALID_OCCURRENCE_DATUM",
-            "Child datum must belong to the receiving occurrence.",
-            "model_definition",
-        )
-    _require_before_pattern(receiver.to_ir(), "Place")
-    action = PlacementIR(receiver.to_ir(), mode, relative=relative)
-    validate_owner((*ordered_occurrence_roots(active_owner_roots()), action))
-    register_placement(receiver, action)
-
-
 def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
     if not isinstance(right, (Component, Occurrence)):
         raise ForgeError(
@@ -1148,62 +1054,3 @@ def _assembly_members(
     if isinstance(operand, Assembly) and operand._members is not None:
         return operand._members
     return (operand,)
-
-
-def _copy_occurrence(
-    source: _Placement,
-    intent: ComponentIR | OccurrenceIR,
-    name: str | None,
-) -> Occurrence:
-    if active_sketch() is not None:
-        raise ForgeError(
-            "INVALID_OCCURRENCE_SOURCE",
-            "Copy occurrences outside a Sketch.",
-            "model_definition",
-        )
-    require_copy_source(source)
-    _require_before_pattern(intent, "Copy")
-    result = Occurrence(intent, name)
-    register(result)
-    return result
-
-
-def _place(
-    target: _Placement,
-    operation: str,
-    xyz: tuple[Scalar, Scalar, Scalar],
-    rotation: tuple[float, float, float] | None = None,
-) -> None:
-    if active_sketch() is not None:
-        raise ForgeError(
-            "INVALID_PLACEMENT_TARGET",
-            "Place occurrences outside a Sketch.",
-            "model_definition",
-        )
-    x, y, z = (dimension_value(value) for value in xyz)
-    orientation = None
-    if rotation is not None:
-        if not isinstance(rotation, tuple) or len(rotation) != 3:
-            raise ForgeError(
-                "INVALID_PLACEMENT",
-                "Rotation must be an XYZ degree tuple.",
-                "model_definition",
-            )
-        vector = Vector(*rotation)
-        orientation = (vector.x, vector.y, vector.z)
-    intent = target.to_ir()
-    _require_before_pattern(intent, "Place")
-    action = PlacementIR(intent, operation, (x, y, z), orientation)
-    register_placement(target, action)
-
-
-def _require_before_pattern(source: ComponentIR | OccurrenceIR, operation: str) -> None:
-    if any(
-        isinstance(root, OccurrencePattern) and root.to_ir().source is source
-        for root in active_owner_roots(required=False)
-    ):
-        raise ForgeError(
-            "INVALID_OCCURRENCE_PATTERN",
-            f"{operation} the source before its terminal pattern.",
-            "model_definition",
-        )

@@ -1492,6 +1492,20 @@ SketchIR ..> OrderedOperationCollection : existing copy operations
 
 **Component definitions and assembly operations**
 
+`frontend/construction/component.py` owns temporary component scope and
+completed definition construction. The original solid and child definition
+objects and ordered placement/joint actions enter `ComponentIR` directly.
+The temporary root collection is released when the context exits, including
+on failure; a completed definition is registered only after validation.
+Typed configuration, presentation, anchors and parameter edits remain with
+the completed component. Both explicit copy and cached instance creation
+register a linked occurrence through the same construction function. The
+owner-local definition cache and pose-inheritance distinction are unchanged.
+The shared `_Placement` implementation delegates to `operations/placement.py`;
+that module constructs ordered `PlacementIR` actions and `JointIR` with the
+exact target and endpoints. Named assembly definitions, unnamed sibling
+selection and terminal occurrence-pattern restrictions remain distinct.
+
 ```mermaid
 classDiagram
 class ComponentIR {
