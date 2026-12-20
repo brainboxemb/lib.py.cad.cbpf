@@ -1,4 +1,3 @@
-{{- $path := .RelPermalink }}
-{{- if or (hasPrefix $path "/lib.py.cad.cbpf/dev/") (hasPrefix $path "/lib.py.cad.cbpf/test/") (hasPrefix $path "/lib.py.cad.cbpf/pr/") (hasPrefix $path "/lib.py.cad.cbpf/candidate-specification-preview/") }}
+{{- if findRE "^/[^/]+/(dev|test|pr|candidate-specification-preview)(/|$)" .RelPermalink }}
 <meta name="googlebot" content="noindex, follow">
 {{- end }}
