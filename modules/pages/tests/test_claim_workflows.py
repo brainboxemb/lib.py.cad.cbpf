@@ -373,7 +373,9 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert set(ci) == {"qualify-read-only"}
     publisher = _workflow("publish-results.yml")["jobs"]["publish-results"]
     publish = next(step for step in publisher["steps"] if step.get("id") == "publish")
-    assert publish["run"].startswith("python -m forge_dev_tools.publish_evidence --integrated")
+    assert publish["run"].startswith(
+        "python -m forge_dev_tools.publish_evidence --integrated"
+    )
     dispatch = publisher["steps"][-1]
     assert dispatch["run"] == "python -m forge_dev_ci.delivery dispatch"
     assert dispatch["env"]["EVIDENCE"] == "${{ steps.publish.outputs.evidence_sha }}"
@@ -381,7 +383,10 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     agent = _workflow("publish-agent.yml")["jobs"]["publish-agent"]
     assert agent["steps"][-1]["run"] == "python3 -m forge_dev_ci.delivery after-agent"
     assert "steps.identity.outcome == 'success'" in agent["steps"][-1]["if"]
-    assert "inputs.software || steps.agent.outcome == 'success'" in agent["steps"][-1]["if"]
+    assert (
+        "inputs.software || steps.agent.outcome == 'success'"
+        in agent["steps"][-1]["if"]
+    )
 
 
 def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
