@@ -248,6 +248,10 @@ def _run_module_tests(root: Path) -> None:
     output.mkdir(parents=True, exist_ok=True)
     tests = f"modules/{module}/tests"
     checks = owner_checks()
+    if os.environ.get("CR0457_STATIC_VALIDATION") == "1" and module in {
+        "common", "verification", "documentation", "build", "archive", "pages",
+    }:
+        checks = ["static", *checks]
     if "static" in checks:
         run_owner_static(root, python, env, module, packages, output)
     if "tests" not in checks:

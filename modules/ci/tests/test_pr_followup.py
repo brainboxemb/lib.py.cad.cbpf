@@ -227,6 +227,19 @@ class FollowupTests(unittest.TestCase):
             legacy.assert_not_called()
             current.assert_not_called()
 
+    def test_legacy_nonsoftware_completion_does_not_dispatch(self):
+        for event in ("pull_request", "workflow_dispatch", "push"):
+            self.run["event"] = event
+            self.job["steps"] = []
+            with patch.object(followup, "api", side_effect=self.api), \
+                 patch.object(followup, "load_parent_plan") as load, \
+                 patch.object(followup, "dispatch") as legacy, \
+                 patch.object(followup, "dispatch_resolved") as current:
+                followup.complete(self.repo, "123:1")
+                load.assert_not_called()
+                legacy.assert_not_called()
+                current.assert_not_called()
+
     def test_exact_current_pr_source(self):
         with patch.object(followup, "api", side_effect=self.api):
             context = followup.resolve(self.repo, "123:1")

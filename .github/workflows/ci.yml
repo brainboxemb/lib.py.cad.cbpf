@@ -356,6 +356,7 @@ jobs:
           PR_BASE_SHA: ${{ steps.context.outputs.base_sha }}
           PR_HEAD_SHA: ${{ steps.context.outputs.head_sha }}
           PR_DRAFT: ${{ steps.context.outputs.draft }}
+          CR0457_STATIC_VALIDATION: '1'
         run: python -m forge_dev_ci.module_selection
 
   # Independent module feedback supplements, but never replaces, primary qualification.
@@ -382,6 +383,7 @@ jobs:
           MODULE_MODE: ${{ matrix.mode }}
           PACKAGES: ${{ matrix.packages }}
           RUNNER: ${{ matrix.runner }}
+          CR0457_STATIC_VALIDATION: '1'
         run: python modules/ci/src/forge_dev_ci/workflow.py module-test
       - uses: actions/upload-artifact@v4
         if: always()

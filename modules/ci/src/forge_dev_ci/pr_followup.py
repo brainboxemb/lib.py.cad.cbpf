@@ -38,7 +38,7 @@ def exact_sha(value):
     return value
 
 
-def successful_software_job(repo, run):
+def software_route(repo, run):
     """Read the exact attempt and distinguish the legacy and new contracts."""
     pages = api(
         repo, f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100",
@@ -47,7 +47,7 @@ def successful_software_job(repo, run):
     jobs = [job for page in pages for job in page["jobs"]]
     primary = [job for job in jobs if job.get("name") == "qualify-read-only"]
     if len(primary) != 1 or primary[0].get("conclusion") != "success":
-        raise NotEligible("Primary software job did not pass")
+        return None
     signals = {
         step.get("name") for step in primary[0].get("steps", [])
         if step.get("conclusion") == "success"
@@ -58,7 +58,15 @@ def successful_software_job(repo, run):
         return "resolved"
     if SIGNAL in signals:
         return "legacy"
-    raise NotEligible("No follow-up signal: old route or no software changes")
+    return None
+
+
+def successful_software_job(repo, run):
+    """Require the exact successful software job and an explicit route."""
+    route = software_route(repo, run)
+    if route is None:
+        raise NotEligible("No follow-up signal: old route or no software changes")
+    return route
 
 
 def resolve(repo, parent):
@@ -541,15 +549,21 @@ def complete(repo, parent):
     if run.get("path") == MODULE_PATH:
         complete_modules(repo, parent)
     elif run.get("path") == CI_PATH:
-        if run["event"] == "pull_request":
-            context = resolve(repo, parent)
-            if context["route"] == "legacy":
+        route = software_route(repo, run)
+        if route is None:
+            # Historical combined publication, manual package runs and
+            # Markdown-only legacy PRs have no work for this listener.
+            print("No independent follow-up signal", flush=True)
+            return
+        if route == "legacy":
+            if run["event"] != "pull_request":
+                return
+            try:
+                context = resolve(repo, parent)
                 dispatch(repo, context)
-                return
-        else:
-            # Old combined CI already owns its delivery; do not dispatch twice.
-            if successful_software_job(repo, run) != "resolved":
-                return
+            except NotEligible as error:
+                print(f"No legacy follow-up: {error}", flush=True)
+            return
         dispatch_resolved(repo, load_parent_plan(repo, parent))
     else:
         raise NotEligible("Unsupported completion workflow")

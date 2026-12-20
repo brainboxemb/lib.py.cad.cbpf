@@ -135,6 +135,8 @@ def main() -> None:
             selected = ()
         else:
             selected = select_modules(modules, paths)
+    if os.environ.get("CR0457_STATIC_VALIDATION") == "1":
+        mode = "installed"
     matrix = execution_matrix(modules, selected, mode=mode)
     print(f"Module test mode: {mode}")
     print(f"Selected independent modules: {', '.join(selected) or 'none'}")
