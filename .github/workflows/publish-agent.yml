@@ -1,0 +1,78 @@
+name: Publish Agent
+run-name: Publish agent after ${{ inputs.parent_run }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run:
+        description: Completed permanent software run and attempt
+        type: string
+        required: true
+      source_sha:
+        description: Exact accepted DEV source
+        type: string
+        required: true
+      evidence_sha:
+        description: Exact published evidence (empty for documentation only)
+        type: string
+        default: ""
+      software:
+        description: Software evidence was published
+        type: boolean
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish-agent:
+    if: github.ref_name == 'dev' && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+      pull-requests: read
+    env:
+      PARENT_RUN: ${{ inputs.parent_run }}
+      SOURCE: ${{ inputs.source_sha }}
+      EVIDENCE: ${{ inputs.evidence_sha }}
+      SOFTWARE: ${{ inputs.software }}
+    steps:
+      - name: Checkout trusted delivery code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: workflow-source
+          persist-credentials: false
+          sparse-checkout: |
+            modules/common/src
+            modules/ci/src
+      - name: Verify permanent origin and required archive
+        id: identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python3 -m forge_dev_ci.delivery agent
+      - name: Checkout verified DEV source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          path: accepted-source
+          fetch-depth: 1
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare agent source tooling
+        working-directory: accepted-source
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,documentation,verification}
+      - name: Publish agent reading surface
+        id: agent
+        working-directory: accepted-source
+        run: python -m forge_dev_tools.publish_agent --source "$SOURCE"
+      - name: Request independent Pages publication
+        if: always() && steps.identity.outcome == 'success' && (inputs.software || steps.agent.outcome == 'success')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python3 -m forge_dev_ci.delivery after-agent

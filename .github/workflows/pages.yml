@@ -53,6 +53,7 @@ jobs:
       source: ${{ steps.context.outputs.source }}
       head_sha: ${{ steps.context.outputs.head_sha }}
       draft: ${{ steps.context.outputs.draft }}
+      base_ref: ${{ steps.context.outputs.base_ref }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,7 +70,7 @@ jobs:
 
   verify-current-templates:
     needs: preview-context
-    if: always() && ((github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/'))) || needs.preview-context.result == 'success')
+    if: always() && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || needs.preview-context.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -110,7 +111,7 @@ jobs:
   verify-publisher:
     needs: preview-context
     if: >-
-      always() && ((github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/'))) ||
+      always() && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) ||
       needs.preview-context.result == 'success' ||
       (github.event_name == 'workflow_dispatch' && inputs.lane != 'claim' && inputs.lane != 'preview'))
     runs-on: ubuntu-latest
@@ -131,7 +132,7 @@ jobs:
 
   render-preview:
     needs: preview-context
-    if: always() && ((github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/'))) || needs.preview-context.result == 'success')
+    if: always() && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || needs.preview-context.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -158,8 +159,9 @@ jobs:
         run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,archive,pages}
       - name: Verify the target lane and candidate separately
         env:
-          BASE_LANE: ${{ github.event.pull_request.base.ref || 'dev' }}
+          BASE_LANE: ${{ needs.preview-context.outputs.base_ref || github.event.pull_request.base.ref || 'dev' }}
           PR_HEAD_SHA: ${{ needs.preview-context.outputs.head_sha || github.event.pull_request.head.sha }}
+          PARENT_RUN: ${{ inputs.parent_run || '' }}
           GH_TOKEN: ${{ github.token }}
         run: python -m forge_dev_tools.pages.preview_workflow target
       - uses: actions/upload-artifact@v4
@@ -176,7 +178,7 @@ jobs:
           if-no-files-found: error
       - name: Extract the exact model preview for browser review
         env:
-          BASE_LANE: ${{ github.event.pull_request.base.ref || 'dev' }}
+          BASE_LANE: ${{ needs.preview-context.outputs.base_ref || github.event.pull_request.base.ref || 'dev' }}
         run: python site/tests/workspace_preview_fixture.py build/target-preview/public build/workspace-preview-fixture "$GITHUB_REPOSITORY" "$BASE_LANE"
       - uses: actions/upload-artifact@v4
         with:
@@ -194,7 +196,7 @@ jobs:
     needs: [preview-context, render-preview]
     if: >-
       always() && needs.render-preview.result == 'success' &&
-      ((github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/'))) || needs.preview-context.result == 'success')
+      ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || needs.preview-context.result == 'success')
     # Playwright 1.56 supports Ubuntu 24.04, not ubuntu-latest 26.04.
     runs-on: ubuntu-24.04
     permissions:
@@ -235,7 +237,7 @@ jobs:
       - name: Check actual lane homepage alignment in Chromium (no CAD)
         if: (github.event_name == 'pull_request' && !github.event.pull_request.draft) || needs.preview-context.outputs.draft == 'false'
         env:
-          BASE_LANE: ${{ github.event.pull_request.base.ref || 'dev' }}
+          BASE_LANE: ${{ needs.preview-context.outputs.base_ref || github.event.pull_request.base.ref || 'dev' }}
         run: python site/tests/homepage_browser.py build/homepage-review build/workspace-browser "$BASE_LANE" test
       - uses: actions/upload-artifact@v4
         if: always()

@@ -6,6 +6,7 @@ CAD CI dependency and no execution of code from the proposed PR.
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import json
@@ -358,6 +359,18 @@ def read_adoption_binding(repo, artifact, run, jobs, archive):
         or record.get("policy_sha") != run["head_sha"]
     ):
         raise Refused("Binding metadata differs from its trusted policy run.")
+    if "ready_packages" in record:
+        packages = record["ready_packages"]
+        if (
+            not isinstance(packages, dict)
+            or set(packages) != {"run_id", "run_attempt", "plan_digest"}
+            or any(type(packages[key]) is not int or packages[key] < 1
+                   for key in ("run_id", "run_attempt"))
+            or packages["run_id"] == record["run_id"]
+            or not isinstance(packages["plan_digest"], str)
+            or not re.fullmatch(r"sha256:[a-f0-9]{64}", packages["plan_digest"])
+        ):
+            raise Refused("Invalid Ready package binding.")
     return record
 
 
@@ -540,6 +553,144 @@ def merge(repo, number, command):
     raise Refused("Expected /merge or reviewed /merge-resolved.")
 
 
+def repository_text(repo, path, sha):
+    """Read only bounded configuration data at an exact reviewed revision."""
+    row = request(repo, f"contents/{path}?ref={exact_sha(sha)}")
+    if (
+        row.get("type") != "file" or row.get("encoding") != "base64"
+        or not 0 < row.get("size", 0) <= 64 * 1024
+    ):
+        raise Refused(f"Invalid configuration file: {path}")
+    data = base64.b64decode("".join(row["content"].split()), validate=True)
+    if len(data) != row["size"]:
+        raise Refused(f"Incomplete configuration file: {path}")
+    return data.decode("utf-8")
+
+
+def ci_config(repo, sha):
+    """Read the repository's CI policy as data, never import candidate code."""
+    import yaml
+
+    value = yaml.safe_load(repository_text(repo, "ci.yml", sha))
+    if not isinstance(value, dict) or value.get("schema") != 1:
+        raise Refused("Invalid CI policy.")
+    return value
+
+
+def pr_paths(repo, pr):
+    """Read both sides of renames; use conservative selection at the API limit."""
+    pages = request(repo, f"pulls/{pr['number']}/files?per_page=100", paginate=True)
+    files = [row for page in pages for row in page]
+    if len(files) >= 3000 or len(files) != pr.get("changed_files"):
+        return None
+    return tuple(
+        row[key] for row in files for key in ("filename", "previous_filename")
+        if row.get(key)
+    )
+
+
+def expected_module_scope(repo, source, paths, base_config, candidate_config):
+    """Resolve required scope from metadata only, preserving the accepted minimum."""
+    from forge_dev_tools.module_selection import (
+        load_modules, resolve_module_request, resolve_policy_modules, resolve_static_owners,
+    )
+
+    folders = request(repo, f"contents/modules?ref={exact_sha(source)}")
+    if not isinstance(folders, list) or not 0 < len(folders) < 1000:
+        raise Refused("Incomplete package owner inventory.")
+    with tempfile.TemporaryDirectory(prefix="forge-module-policy-") as directory:
+        root = Path(directory)
+        for folder in folders:
+            if folder.get("type") != "dir":
+                continue
+            name = folder.get("name")
+            if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name):
+                raise Refused("Invalid package owner directory.")
+            target = root / "modules" / name
+            target.mkdir(parents=True)
+            for filename in ("ci.yml", "pyproject.toml"):
+                (target / filename).write_text(
+                    repository_text(repo, f"modules/{name}/{filename}", source),
+                    encoding="utf-8",
+                )
+        modules = load_modules(root)
+        selected = set(resolve_policy_modules(modules, candidate_config, "ready", paths))
+        static = set(resolve_static_owners(modules, candidate_config, "ready", tuple(selected)))
+        if "modules" in base_config:
+            selected.update(resolve_policy_modules(modules, base_config, "ready", paths))
+            static.update(resolve_static_owners(modules, base_config, "ready", tuple(selected)))
+        else:
+            # First activation must not weaken the existing Ready gate.
+            selected.update(("common", "verification", "documentation", "build", "merge-policy"))
+            selected.update(resolve_module_request(modules, "auto", paths))
+            static.update(("common", "verification", "documentation", "build", "archive", "pages"))
+        if not (selected | static) <= modules.keys():
+            raise Refused("An accepted required package owner is missing.")
+        return tuple(sorted(selected)), tuple(sorted(static))
+
+
+def require_module_acceptance(repo, pr, run, commit):
+    """Require the exact installed package results for an activated Ready plan."""
+    base_config = ci_config(repo, pr["base"]["sha"])
+    source = exact_sha(pr["merge_commit_sha"])
+    candidate_config = ci_config(repo, source)
+    if "modules" not in candidate_config:
+        if "modules" in base_config:
+            raise Refused("The candidate removed the accepted package policy.")
+        return
+    paths = pr_paths(repo, pr)
+    if paths is not None and all(path.endswith(".md") for path in paths):
+        return
+    from forge_dev_ci.pr_followup import load_parent_plan, package_target, verify_module_results
+    from forge_dev_tools.evidence_archive import plan_digest
+
+    active = candidate_config.get("active_step")
+    configured_steps = candidate_config.get("steps")
+    if not isinstance(configured_steps, dict) or active not in configured_steps:
+        raise Refused("Expected configured active product step.")
+    required_steps = {active: configured_steps[active]}
+    parent = f"{run['id']}:{run['run_attempt']}"
+    expected, static = expected_module_scope(repo, source, paths, base_config, candidate_config)
+    try:
+        plan = load_parent_plan(repo, parent)
+        if (
+            plan["source_sha"] != source or plan["tree_sha"] != exact_sha(commit["tree"]["sha"])
+            or plan["draft"] is not False or plan["module_mode"] != "installed"
+            or plan["request_source"] != "ci.yml"
+            or plan["steps"] != required_steps or plan["library_tests"]
+            or tuple(plan["module_names"]) != expected
+            or tuple(plan["module_static_names"]) != static
+        ):
+            raise Refused("Ready package plan differs from the mandatory scope.")
+        if not expected and not static:
+            return
+        ref, expected_sha = package_target(plan)
+        parameters = {"event": "workflow_dispatch", "branch": ref, "per_page": 100}
+        if expected_sha is not None:
+            parameters["head_sha"] = expected_sha
+        query = urlencode(parameters)
+        runs = collection(
+            repo, f"actions/workflows/module-tests.yml/runs?{query}", "workflow_runs",
+        )
+        matching = [
+            item for item in runs
+            if item.get("display_title") == f"Packages after {parent}"
+            and item.get("head_branch") == ref
+            and (expected_sha is None or item.get("head_sha") == expected_sha)
+        ]
+        if not matching:
+            raise Refused("Required package tests have not completed for this Ready run.")
+        latest = max(matching, key=lambda item: item["run_number"])
+        verify_module_results(repo, plan, f"{latest['id']}:{latest['run_attempt']}")
+        return {
+            "run_id": latest["id"],
+            "run_attempt": latest["run_attempt"],
+            "plan_digest": plan_digest(plan),
+        }
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        raise Refused(f"Required package evidence is incomplete or invalid: {error}") from error
+
+
 def qualify(repo, pr, *, adoption=None):
     """Use only the repository's ci.yml PR workflow and primary job."""
     run, jobs = primary_evidence(repo, pr)
@@ -551,8 +702,12 @@ def qualify(repo, pr, *, adoption=None):
     ]:
         raise Refused("Current PR test merge commit has different parents.")
     tree = exact_sha(commit["tree"]["sha"])
+    ready_packages = require_module_acceptance(repo, pr, run, commit)
     if adoption is not None:
-        adoption.update(capture_adoption_binding(repo, pr, run, jobs, commit))
+        binding = capture_adoption_binding(repo, pr, run, jobs, commit)
+        if binding and ready_packages is not None:
+            binding["ready_packages"] = ready_packages
+        adoption.update(binding)
     return tree
 
 
@@ -562,7 +717,31 @@ def primary_evidence(repo, pr):
         "event": "pull_request", "head_sha": pr["head"]["sha"], "per_page": 100,
     })
     runs = collection(repo, f"actions/workflows/ci.yml/runs?{query}", "workflow_runs")
-    run = primary_run(runs, pr)
+    if (
+        (pr["head"].get("repo") or {}).get("full_name") != repo
+        and "modules" in ci_config(repo, exact_sha(pr["merge_commit_sha"]))
+    ):
+        from forge_dev_ci.pr_followup import fork_run_matches, load_parent_plan
+
+        matching = [
+            run for run in runs if fork_run_matches(repo, pr, run, current_base=False)
+        ]
+        if not matching:
+            raise Refused("Missing software verification for the exact fork head.")
+        run = max(matching, key=lambda item: item["run_number"])
+        try:
+            plan = load_parent_plan(repo, f"{run['id']}:{run['run_attempt']}")
+            if (
+                plan["pr"] != pr["number"] or plan["draft"]
+                or plan["source_sha"] != pr["merge_commit_sha"]
+                or plan["head_sha"] != pr["head"]["sha"]
+                or plan["base_sha"] != pr["base"]["sha"]
+            ):
+                raise ValueError("Fork plan differs from the current Ready PR")
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+            raise Refused(f"Invalid fork software plan: {error}") from error
+    else:
+        run = primary_run(runs, pr)
     jobs = collection(
         repo, f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100", "jobs",
     )
@@ -648,6 +827,10 @@ def verify_changed_policy() -> None:
             "git", "diff", "--quiet", "HEAD^1", "HEAD", "--",
             ".github/merge-policy", "modules/merge-policy",
             ".github/workflows/merge-policy.yml", ".github/workflows/ci.yml",
+            ".github/workflows/module-tests.yml", ".github/workflows/pr-follow-up.yml",
+            "modules/common/src/forge_dev_tools/module_selection.py",
+            "modules/common/src/forge_dev_tools/build_request.py",
+            "modules/ci/src/forge_dev_ci/pr_followup.py", "ci.yml",
         ],
         check=False,
     )

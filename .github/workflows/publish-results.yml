@@ -1,0 +1,80 @@
+name: Publish Results
+run-name: Publish results after ${{ inputs.parent_run }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run:
+        description: Completed permanent software run and attempt (id:attempt)
+        required: true
+        type: string
+      module_run:
+        description: Completed package run and attempt (id:attempt)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-results-${{ inputs.parent_run }}
+  cancel-in-progress: false
+
+jobs:
+  publish-results:
+    if: (github.ref_name == 'main' || github.ref_name == 'dev') && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+      pull-requests: read
+    env:
+      PARENT_RUN: ${{ inputs.parent_run }}
+      MODULE_RUN: ${{ inputs.module_run }}
+    steps:
+      - name: Checkout trusted delivery code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: workflow-source
+          persist-credentials: false
+          sparse-checkout: |
+            modules/common/src
+            modules/ci/src
+      - name: Validate producer and stage exact evidence
+        id: identity
+        env:
+          STAGING: ${{ runner.temp }}/publication-evidence
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python3 -m forge_dev_ci.delivery prepare
+      - name: Checkout verified permanent source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.identity.outputs.source }}
+          path: accepted-source
+          fetch-depth: 2
+          fetch-tags: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bind retained evidence to accepted checkout
+        env:
+          STAGING: ${{ runner.temp }}/publication-evidence
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python -m forge_dev_ci.delivery install
+      - name: Prepare reviewed publisher
+        working-directory: accepted-source
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,verification,documentation,build}
+      - name: Publish verified product and package results
+        id: publish
+        working-directory: accepted-source
+        run: python -m forge_dev_tools.publish_evidence --integrated --publication-context build/module-evidence/test-plan.json
+      - name: Request independent delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+          EVIDENCE: ${{ steps.publish.outputs.evidence_sha }}
+          ACCEPT_STEP: ${{ steps.publish.outputs.accept_step }}
+        run: python -m forge_dev_ci.delivery dispatch

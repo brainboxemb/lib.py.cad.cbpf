@@ -8,12 +8,15 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forge_dev_ci.module_selection import (
-    changed_paths,
+from forge_dev_ci.module_selection import main
+from forge_dev_tools.change_paths import changed_paths
+from forge_dev_tools.module_selection import (
     execution_matrix,
     load_modules,
-    main,
     manual_selection,
+    resolve_module_request,
+    resolve_policy_modules,
+    resolve_static_owners,
     select_modules,
 )
 
@@ -51,6 +54,42 @@ class ModuleSelectionTests(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-qm", path)
         return self.git("rev-parse", "HEAD")
+
+    def test_explicit_module_request_does_not_expand_dependencies(self):
+        modules = load_modules(self.root)
+        self.assertEqual(resolve_module_request(modules, ["pages", "build"]), ("build", "pages"))
+        self.assertEqual(resolve_module_request(modules, []), ())
+        self.assertEqual(resolve_module_request(modules, "all"), tuple(sorted(modules)))
+        self.assertEqual(resolve_module_request(modules, "auto", ("build.yml",)), ())
+        self.assertEqual(
+            resolve_module_request(modules, "auto", ("api/feature/x.yml",)),
+            ("build", "documentation", "pages"),
+        )
+        for request in ("pages", ["pages", "pages"], ["missing"], [1], None):
+            with self.subTest(request=request), self.assertRaises(ValueError):
+                resolve_module_request(modules, request)
+
+    def test_mandatory_and_affected_owners_share_one_policy(self):
+        modules = load_modules(self.root)
+        config = {"modules": {
+            "draft": "auto",
+            "static": ["common", "build", "pages"],
+            "ready": {"required": ["ci", "build"], "affected": True},
+            "permanent": {"required": ["build"], "affected": False},
+        }}
+        paths = ("modules/pages/src/a.py", "build.yml")
+        self.assertEqual(resolve_policy_modules(modules, config, "draft", paths), ("pages",))
+        self.assertEqual(
+            resolve_policy_modules(modules, config, "ready", paths),
+            ("build", "ci", "pages"),
+        )
+        self.assertEqual(resolve_policy_modules(modules, config, "permanent", paths), ("build",))
+        self.assertEqual(resolve_static_owners(modules, config, "draft", ("pages",)), ("pages",))
+        static = resolve_static_owners(modules, config, "permanent", ("build",))
+        self.assertEqual(static, ("build", "common", "pages"))
+        matrix = execution_matrix(modules, static, suite_owners=("build",), static_owners=static)
+        self.assertEqual([(row["module"], row["suite"], row["static"]) for row in matrix],
+                         [("build", "true", "true"), ("common", "false", "true"), ("pages", "false", "true")])
 
     def test_self_and_watch_include_reverse_dependency_closure(self):
         modules = load_modules(self.root)
@@ -94,15 +133,25 @@ class ModuleSelectionTests(unittest.TestCase):
         modules = load_modules(Path(__file__).resolve().parents[3])
         paths = ("build.yml", "ci.yml", "step.txt", "src/cbpf/model.py",
                  "tests/unit/test_model.py")
-        self.assertEqual(select_modules(modules, paths), ("build",))
+        self.assertEqual(resolve_module_request(modules, "auto", ("build.yml",)), ())
+        self.assertEqual(resolve_module_request(modules, "auto", paths), ("build",))
         self.assertEqual(
-            select_modules(modules, paths + ("api/modeling/body/box.yml",)),
+            resolve_module_request(modules, "auto", paths + ("api/modeling/body/box.yml",)),
             ("build", "documentation", "pages", "verification"),
         )
         self.assertEqual(
-            select_modules(modules, paths + (".github/workflows/ci.yml",)),
+            resolve_module_request(modules, "auto", paths + (".github/workflows/ci.yml",)),
             tuple(sorted(modules)),
         )
+
+    def test_independent_workflow_watches_have_actual_owners(self):
+        modules = load_modules(Path(__file__).resolve().parents[3])
+        self.assertIn(".github/workflows/publish-results.yml", modules["build"].watch)
+        self.assertNotIn("build.yml", modules["build"].watch)
+        self.assertIn(".github/workflows/archive.yml", modules["archive"].watch)
+        self.assertIn(".github/workflows/publish-agent.yml", modules["verification"].watch)
+        self.assertIn(".github/workflows/module-tests.yml", modules["ci"].watch)
+        self.assertIn(".github/workflows/pr-follow-up.yml", modules["ci"].watch)
 
     def test_actual_test_configuration_watches(self):
         modules = load_modules(Path(__file__).resolve().parents[3])
