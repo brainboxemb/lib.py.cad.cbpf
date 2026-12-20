@@ -16,7 +16,7 @@ RESOLVED_SIGNAL = "Resolved follow-up enabled"
 MODULE_PATH = ".github/workflows/module-tests.yml"
 DISPATCH_JOB = "dispatch-next"
 # MAIN binds the first installation to the owner-reviewed exact candidate.
-BOOTSTRAP_PACKAGE_SHA = "e79aead24798a4023add266f564df6210b71a303"
+BOOTSTRAP_PACKAGE_SHA = "999cfbb84c5cd5e80cc199ef2b6871c7fe5402fe"
 ALLOWED_WORKFLOWS = frozenset({
     "ci.yml", "pages.yml", "module-tests.yml", "publish-results.yml", "publish-agent.yml",
 })
@@ -329,6 +329,11 @@ def parent_context(repo, parent, *, allow_handoff=False):
             raise NotEligible("Invalid software source ref")
         if run["event"] == "push" and ref not in {"main", "dev"}:
             raise NotEligible("Parent is not a permanent lane")
+        if ref not in {"main", "dev"} and (
+            run["event"] != "workflow_dispatch"
+            or (run.get("actor") or {}).get("login") != repo.split("/", 1)[0]
+        ):
+            raise NotEligible("Non-permanent manual dispatch requires the repository owner")
         current = api(repo, f"git/ref/heads/{ref}")
         if current.get("object", {}).get("sha") != source:
             raise NotEligible("Permanent source moved")

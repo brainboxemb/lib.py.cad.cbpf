@@ -409,6 +409,12 @@ class FollowupTests(unittest.TestCase):
             with self.assertRaisesRegex(followup.NotEligible, "moved"):
                 followup.require_implementation(self.repo, "module-tests.yml", "dev", self.base)
 
+    def test_nonpermanent_manual_plan_requires_owner(self):
+        self.run.update(event="workflow_dispatch", actor={"login": "contributor"})
+        with patch.object(followup, "api", side_effect=self.api):
+            with self.assertRaisesRegex(followup.NotEligible, "repository owner"):
+                followup.parent_context(self.repo, "123:1")
+
     def test_explicit_software_handoff_requires_successful_tests_and_exact_source(self):
         self.run.update(event="workflow_dispatch", status="in_progress", conclusion=None)
         self.job["steps"] = [{"name": followup.RESOLVED_SIGNAL, "conclusion": "success"}]
