@@ -662,3 +662,39 @@ def test_unknown_explicit_owner_is_rejected(package_request_root, monkeypatch):
     )
     with pytest.raises(ValueError, match="Unknown requested module"):
         select(root, "issue/1140", False, auto_focus=True)
+
+
+def test_module_only_plan_retains_exact_checkout(package_request_root, monkeypatch):
+    from forge_dev_tools.runner import write_test_plan
+
+    root = package_request_root
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    (root / "build.yml").write_text(
+        '{"schema": 1, "branch": "issue/1140", "modules": ["build"]}'
+    )
+    plan = select(root, "issue/1140", True)
+    assert plan.module_policy
+
+    def git(*args, **kwargs):
+        assert kwargs["cwd"] == root
+        return (
+            "b" * 40
+            if args[0][1] == "rev-parse"
+            else f"{'a' * 40} {'c' * 40}"
+        )
+
+    monkeypatch.setattr(subprocess, "check_output", git)
+    monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    write_test_plan(root, plan, "a" * 40, "issue/1140")
+    result = json.loads((root / "build/test-plan.json").read_text())
+    assert result["steps"] == {}
+    assert result["module_names"] == ["build"]
+    assert result["module_mode"] == "source"
+    assert result["source_sha"] == "a" * 40
+    assert result["tree_sha"] == "b" * 40
+    assert result["base_sha"] == "c" * 40
+    assert result["run_id"] == 123
+    assert result["run_attempt"] == 1

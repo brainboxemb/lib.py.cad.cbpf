@@ -118,8 +118,69 @@ def main() -> None:
     for step, layers in selection.steps.items():
         print(f"Requested checks: {step}: {', '.join(layers)}", flush=True)
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    if selection.module_policy:
+        write_test_plan(root, selection, source, branch)
+        print(
+            f"Selected package checks: {', '.join(selection.module_names) or 'none'} "
+            f"({selection.module_mode}); Pages preview: {selection.pages_preview}",
+            flush=True,
+        )
+        if not selection.steps:
+            print("No product checks requested; package execution is separate.")
+            return
     if not run(root, selection, source, branch):
         raise SystemExit(1)
+
+
+def write_test_plan(
+    root: Path, selection: RunSelection, source: str, branch: str
+) -> None:
+    """Retain the resolved request before any selected checks execute."""
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "local")
+    event = {}
+    if event_name == "pull_request":
+        event = json.loads(
+            Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")
+        )
+    pr = event.get("pull_request")
+    tree = subprocess.check_output(
+        ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+    ).strip()
+    if pr is not None:
+        head = pr["head"]["sha"]
+        base = pr["base"]["sha"]
+    else:
+        head = source
+        parents = subprocess.check_output(
+            ["git", "rev-list", "--parents", "-n1", "HEAD"], cwd=root, text=True
+        ).split()
+        base = parents[1] if len(parents) > 1 else None
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT")
+    plan = {
+        "schema": 1,
+        "repository": os.environ.get("GITHUB_REPOSITORY"),
+        "run_id": int(run_id) if run_id is not None else None,
+        "run_attempt": int(attempt) if attempt is not None else None,
+        "event": event_name,
+        "source_sha": source,
+        "tree_sha": tree,
+        "head_sha": head,
+        "base_sha": base,
+        "ref": branch,
+        "pr": event.get("number"),
+        "draft": bool(pr and pr.get("draft")),
+        "steps": selection.steps,
+        "library_tests": list(selection.library_tests),
+        "strategy": selection.strategy,
+        "module_names": list(selection.module_names),
+        "module_mode": selection.module_mode,
+        "pages_preview": selection.pages_preview,
+        "request_source": selection.request_source,
+    }
+    output = root / "build"
+    output.mkdir(exist_ok=True)
+    _write_json(output / "test-plan.json", plan)
 
 
 def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:

@@ -41,6 +41,7 @@ class RunSelection:
     module_mode: str = "source"
     pages_preview: bool = False
     request_source: str = "ci.yml"
+    module_policy: bool = False
 
 
 def select(
@@ -285,6 +286,7 @@ def select(
         module_mode,
         pages_preview,
         request_source,
+        module_policy,
     )
 
 
