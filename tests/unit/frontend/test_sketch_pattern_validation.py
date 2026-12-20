@@ -292,7 +292,6 @@ def test_chained_pattern_keeps_operation_indices_after_entity_moves():
     """
     with Sketch() as sketch:
         seed = Circle2D(d=8).move(x=30)
-        initial = seed.to_ir()
         row = sketch.circular_pattern(seed, count=3, angle=180)
         sketch.mirror(row, Axis.X)
         seed.move(y=5)
@@ -301,7 +300,12 @@ def test_chained_pattern_keeps_operation_indices_after_entity_moves():
     pattern, mirror = intent.operations
     moved = intent.entity_source(0)
     assert isinstance(moved, Move2DIR)
-    assert moved.source is initial
+    assert isinstance(moved.source, Move2DIR)
+    assert moved.source.offset == (30, 0)
+    assert moved.offset == (0, 5)
+    assert moved.operations[0] is moved.source
+    assert moved.operations[1] is moved
+    assert seed.to_ir() is moved
     assert intent.entity_source(1) is not moved
     assert intent.operation_source(pattern) is moved
     assert intent.operation_source(mirror) is pattern
