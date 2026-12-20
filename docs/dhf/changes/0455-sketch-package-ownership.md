@@ -752,6 +752,30 @@ Retain the existing tests in test_parameter_sketch_move.py, test_sketch_patterns
 
 Do not add a public Builder API or one class containing every CAD operation. SketchBuilder and PathBuilder hold temporary state; ordinary constructors do not need a builder object.
 
+**Construction ownership.** The analytic primitive constructors currently
+convert public Scalar arguments and instantiate IR directly. Keep each public
+class and signature; move the conversions and typed IR creation to the two
+construction modules. They return only IR and never register a frontend
+object. Share the existing XY point conversion within the straight and curved
+slot constructors. Text retains its active-Sketch check at its public entry.
+Path construction remains in A06. Tube and TaperedBox continue to compose the
+same public primitives, Sketch, extrude and shell; do not introduce a second
+implementation for these combinations.
+
+Shape3D currently has two registration paths: its constructor calls
+capture_feature then register, while _commit_application prepares feature
+capture and commits the owner transaction. Use _commit_application for both,
+accepting the already allocated public primitive as the final result when
+called from its constructor. All other results are allocated by the same
+commit function. Prepare the capture before mutating the root registry;
+on failure restore the existing owner records and the feature reference.
+Remove capture_feature if it has no remaining consumer. Keep create_solid
+with the solid commit function; do not create a forwarding module.
+Verify the public primitive's exact class and IR, one root per successful
+constructor, a failed registration after an actual root write, and recovery
+inside the same named Feature. Retain the existing application rollback test.
+
+
 **Verification:** test_profiles.py, test_planar_primitives.py, test_extrude.py, test_component_authoring.py and test_split_authoring.py. Verify one registered root on success, none on failure, and unchanged feature capture and root ownership after rollback.
 
 ### A05 — Sketch construction
