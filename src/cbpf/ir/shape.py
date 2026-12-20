@@ -78,7 +78,7 @@ from cbpf.ir.scalar import (
     scale_length_by,
     scale_scalar,
 )
-from cbpf.ir.sketch import ContourIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Direction, Edges, Faces, Keep, Plane
 from cbpf.shared.geometry.faces import CARDINAL_FACES
@@ -1550,7 +1550,8 @@ class BodyPatternIR(SourceOperationIR):
                 or path.origin is not None
                 or path.rotation is not None
                 or len(path.entities) != 1
-                or not isinstance(contour, ContourIR)
+                or not isinstance(contour, PathIR)
+                or not contour.closed
                 or path.patterns
                 or any(vertex.radius is not None for vertex in contour.vertices)
             ):
@@ -2302,7 +2303,8 @@ class DraftIR(SourceOperationIR):
         while isinstance(profile, (Copy2DIR, Mirror2DIR)):
             profile = profile.source
         if (
-            not isinstance(profile, ContourIR)
+            not isinstance(profile, PathIR)
+            or not profile.closed
             or any(vertex.radius is not None for vertex in profile.vertices)
             or not all(
                 isinstance(segment, LineSegmentIR) for segment in profile.segments

@@ -4,7 +4,7 @@ from collections.abc import Iterator, Mapping
 from typing import TypeVar
 
 from cbpf.ir.operations.profile import contour_definition, contour_reference_source
-from cbpf.ir.sketch import ContourIR, Shape2DIR
+from cbpf.ir.sketch import PathIR, Shape2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.contour_reference import SegmentReference, VertexReference
 
@@ -51,6 +51,7 @@ def vertices(contours: tuple[Shape2DIR, ...]) -> NamedReferences[VertexReference
             VertexReference(owner, i, vertex.name)
             for owner, contour in _contours(contours)
             for i, vertex in enumerate(contour.vertices)
+            if vertex.name is not None
         )
     )
 
@@ -68,7 +69,7 @@ def segments(contours: tuple[Shape2DIR, ...]) -> NamedReferences[SegmentReferenc
 
 def _contours(
     contours: tuple[Shape2DIR, ...],
-) -> Iterator[tuple[Shape2DIR, ContourIR]]:
+) -> Iterator[tuple[Shape2DIR, PathIR]]:
     for source in contours:
         owner = contour_reference_source(source)
         definition = contour_definition(owner)

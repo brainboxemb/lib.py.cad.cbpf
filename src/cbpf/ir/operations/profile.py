@@ -9,7 +9,7 @@ from cbpf.ir.operations.history import (
     OperandReference,
     OperationIR,
 )
-from cbpf.ir.primitives2d.contour import ContourIR
+from cbpf.ir.primitives2d.path import PathIR
 from cbpf.ir.primitives2d.profile import Entity2DIR, validate_position
 from cbpf.ir.scalar import ScalarIR
 from cbpf.shared.diagnostics import ForgeError
@@ -70,7 +70,9 @@ class Move2DIR(Shape2DIR, MoveIR[Shape2DIR, tuple[float | ScalarIR, float | Scal
 
     def __post_init__(self) -> None:
         """Validate local displacement."""
-        if not isinstance(self.source, Shape2DIR):
+        if not isinstance(self.source, Shape2DIR) or (
+            isinstance(self.source, PathIR) and not self.source.closed
+        ):
             raise ForgeError(
                 "INVALID_TRANSLATION", "Expected planar geometry.", "model_definition"
             )
@@ -114,10 +116,10 @@ class Copy2DIR(Shape2DIR, OperationIR):
         """Keep the existing closed-contour copy scope."""
         _require_contour_source(self.source)
 
-    def entity_geometry(self) -> ContourIR:
+    def entity_geometry(self) -> PathIR:
         """Calculate an independent contour without changing its source."""
         entity = self.source.entity_geometry()
-        assert isinstance(entity, ContourIR)
+        assert isinstance(entity, PathIR)
         return entity.reflected(1, 1)
 
     def is_profile_expression(self) -> bool:
@@ -150,10 +152,10 @@ class Mirror2DIR(Shape2DIR, OperationIR):
                 "model_definition",
             )
 
-    def entity_geometry(self) -> ContourIR:
+    def entity_geometry(self) -> PathIR:
         """Calculate the reflected contour while retaining its authored source."""
         entity = self.source.entity_geometry()
-        assert isinstance(entity, ContourIR)
+        assert isinstance(entity, PathIR)
         return entity.reflected(
             -1 if self.axis is Axis.Y else 1, -1 if self.axis is Axis.X else 1
         )
@@ -184,11 +186,11 @@ class Mirror2DIR(Shape2DIR, OperationIR):
         return self.source
 
 
-def contour_definition(source: object) -> ContourIR | None:
+def contour_definition(source: object) -> PathIR | None:
     """Read the original contour and its member names without calculating geometry."""
     while isinstance(source, (Move2DIR, Copy2DIR, Mirror2DIR)):
         source = source.source
-    return source if isinstance(source, ContourIR) else None
+    return source if isinstance(source, PathIR) and source.closed else None
 
 
 def contour_reference_source(source: Shape2DIR) -> Shape2DIR:

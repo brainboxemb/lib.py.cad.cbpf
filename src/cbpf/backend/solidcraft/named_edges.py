@@ -11,11 +11,11 @@ from typing import TYPE_CHECKING, Any
 from cbpf.backend.solidcraft.edges import adjacent_faces
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import MaterialUse, Relation, lineage_of
-from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.path import LineSegmentIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.shape import Shape3DIR
-from cbpf.ir.sketch import ContourIR, SketchIR
+from cbpf.ir.sketch import PathIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
 from cbpf.shared.geometry.frame import XYZ, Frame, add, cross, dot, sub
@@ -288,7 +288,11 @@ def plan_sheet_profile(
     if selection.kind != "profile":
         return ()
     contour = sketch.entity_geometry(0) if len(sketch.entities) == 1 else None
-    if not isinstance(contour, ContourIR) or selection.sides not in ("top", "bottom"):
+    if (
+        not isinstance(contour, PathIR)
+        or not contour.closed
+        or selection.sides not in ("top", "bottom")
+    ):
         raise ForgeError(
             "BACKEND_UNSUPPORTED_OPERATION",
             "Named sheet selection requires an exact straight base segment and one skin.",
@@ -429,7 +433,7 @@ def _material_contour(
     source: Shape3DIR,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
-) -> tuple[ContourIR, ContourBoundary]:
+) -> tuple[PathIR, ContourBoundary]:
     """Resolve the same bounded material history for all named selectors."""
     path = source.operations.source_path("profile")
     if not path or any(node.position != (0, 0, 0) for node in path):
@@ -453,7 +457,8 @@ def _material_contour(
             or not isinstance(sketch.plane, Plane)
             or sketch.patterns
             or len(sketch.entities) != 1
-            or not isinstance(contour, ContourIR)
+            or not isinstance(contour, PathIR)
+            or not contour.closed
         ):
             raise _unsupported()
         return contour, CircularBoundary(
@@ -474,7 +479,8 @@ def _material_contour(
         len(plan.sketch.entities) != 1
         or plan.sketch.patterns
         or not isinstance(plan.sketch.plane, Plane)
-        or not isinstance(contour, ContourIR)
+        or not isinstance(contour, PathIR)
+        or not contour.closed
     ):
         raise _unsupported()
     return contour, LinearBoundary(*geometry.bounds())

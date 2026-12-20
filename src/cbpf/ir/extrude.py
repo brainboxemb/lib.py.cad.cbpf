@@ -138,7 +138,7 @@ class ExtrudeIR(Shape3DOperationIR):
         if (
             isinstance(self.source, Shape2DIR)
             and not self.source.is_profile_expression()
-        ) or (isinstance(self.source, SketchIR) and self.source.open_chain is not None):
+        ) or (isinstance(self.source, SketchIR) and self.source.open_path is not None):
             raise ForgeError(
                 "INVALID_EXTRUDE",
                 "Open chain is not a closed profile.",

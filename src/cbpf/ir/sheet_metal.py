@@ -13,7 +13,7 @@ from cbpf.ir.operations.history import (
     SourceContinuity,
 )
 from cbpf.ir.operations.origin import SourceOperationIR
-from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.path import LineSegmentIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.ir.sketch_pattern import RectangularPatternIR
@@ -124,7 +124,7 @@ class SheetContourFlangeIR(Shape3DOperationIR):
 
     def __post_init__(self) -> None:
         """Validate the exact open contour and positive sweep distance."""
-        if not isinstance(self.contour, SketchIR) or self.contour.open_chain is None:
+        if not isinstance(self.contour, SketchIR) or self.contour.open_path is None:
             raise _invalid("Contour flange requires one open sketch chain.")
         if not isinstance(self.rule, SheetRuleIR):
             raise _invalid("Expected a typed sheet rule.")
@@ -167,7 +167,7 @@ class SheetFoldIR(SourceOperationIR):
         """Validate one straight line, signed angle and persistent side intent."""
         _require_sheet(self.source)
         if isinstance(self.line, SketchIR):
-            chain = self.line.open_chain
+            chain = self.line.open_path
             if (
                 chain is None
                 or len(chain.segments) != 1
@@ -330,11 +330,11 @@ class SheetPathFlangeIR(SourceOperationIR):
         object.__setattr__(self, "edge", _fixed_point(self.edge, xyz=True))
         if (
             not isinstance(self.path, SketchIR)
-            or self.path.open_chain is None
-            or not self.path.open_chain.segments
+            or self.path.open_path is None
+            or not self.path.open_path.segments
             or any(
                 not isinstance(segment, LineSegmentIR)
-                for segment in self.path.open_chain.segments
+                for segment in self.path.open_path.segments
             )
         ):
             raise _invalid("Sheet path flange requires a finished line-only chain.")
