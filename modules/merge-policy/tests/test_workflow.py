@@ -192,7 +192,7 @@ class QualificationWorkflowTests(unittest.TestCase):
             source = Path(directory)
             ci = source / ".github/workflows/ci.yml"
             ci.parent.mkdir(parents=True)
-            ci.write_text("      integration_source:\n      adoption_artifact_id:\n")
+            ci.write_text("      integration_source:\n      adoption_artifact_id:\n      - name: Resolved follow-up enabled\n")
             with patch.object(
                 workflow.subprocess, "check_output",
                 side_effect=[SHA + "\n", b"docs/a.md\0"],

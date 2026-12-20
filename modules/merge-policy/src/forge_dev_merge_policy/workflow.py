@@ -108,6 +108,7 @@ def dispatch_qualification(
     ci = source / ".github/workflows/ci.yml"
     supports_integration = ci.is_file() and bool(
         re.search(rb"(?m)^      integration_source:", ci.read_bytes())
+        and b"Resolved follow-up enabled" in ci.read_bytes()
     )
     software = any(path and not path.endswith(b".md") for path in paths)
     if not software and not supports_integration:
