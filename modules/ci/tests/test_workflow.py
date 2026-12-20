@@ -17,6 +17,22 @@ from forge_dev_ci import workflow
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_separate_package_workflow_contains_only_selection_and_matrix(self):
+        root = Path(__file__).resolve().parents[3]
+        config = yaml.safe_load(
+            (root / ".github/workflows/module-tests.yml").read_text(encoding="utf-8")
+        )
+        self.assertEqual(config["name"], "Package tests")
+        self.assertEqual(set(config["jobs"]), {"module-select", "module-tests"})
+        matrix = config["jobs"]["module-tests"]
+        self.assertEqual(matrix["needs"], "module-select")
+        self.assertFalse(matrix["strategy"]["fail-fast"])
+        self.assertEqual(config["permissions"], {"contents": "read"})
+        self.assertEqual(
+            matrix["steps"][-1]["with"]["name"],
+            "module-${{ matrix.module }}-a${{ github.run_attempt }}",
+        )
+
     def test_primary_workflow_contains_only_single_command_invocations(self):
         root = Path(__file__).resolve().parents[3]
         source = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")

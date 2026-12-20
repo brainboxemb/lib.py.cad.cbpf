@@ -48,6 +48,30 @@ class FollowupTests(unittest.TestCase):
             return {"parents": [{"sha": self.base}, {"sha": self.head}]}
         raise AssertionError(path)
 
+    def test_resolved_plan_is_bound_to_attempt_and_source(self):
+        context = {
+            "repository": self.repo, "run_id": 123, "run_attempt": 1,
+            "event": "pull_request", "source_sha": self.source,
+            "tree_sha": "d" * 40, "head_sha": self.head,
+            "base_sha": self.base, "ref": "issue/45-test", "pr": 45, "draft": True,
+        }
+        plan = {
+            **context, "schema": 1, "steps": {"step0185": ["unit"]},
+            "library_tests": [], "strategy": "fail-fast",
+            "module_names": ["build", "ci"], "module_mode": "source",
+            "pages_preview": False, "request_source": "build.yml",
+        }
+        self.assertEqual(followup.validate_parent_plan(plan, context), plan)
+        self.assertEqual(
+            followup.plan_digest(plan), followup.plan_digest(dict(reversed(list(plan.items()))))
+        )
+        for field, value in (
+            ("run_attempt", 2), ("source_sha", "f" * 40),
+            ("module_names", ["ci", "ci"]), ("module_mode", "other"),
+        ):
+            with self.subTest(field=field), self.assertRaises(followup.NotEligible):
+                followup.validate_parent_plan({**plan, field: value}, context)
+
     def test_exact_current_pr_source(self):
         with patch.object(followup, "api", side_effect=self.api):
             context = followup.resolve(self.repo, "123:1")

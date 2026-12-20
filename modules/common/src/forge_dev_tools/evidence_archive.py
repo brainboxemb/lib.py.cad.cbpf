@@ -1,5 +1,6 @@
 """Bounded read-only extraction of exact qualification evidence."""
 
+import hashlib
 import io
 import json
 import re
@@ -58,3 +59,70 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
             target = output / item.filename
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(bundle.read(item))
+
+
+def run_artifact(
+    artifacts: list[dict], run: dict, name: str, *, max_bytes: int
+) -> dict:
+    """Bind a named artifact to authenticated workflow-run metadata."""
+    matches = [item for item in artifacts if item.get("name") == name]
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one {name} artifact")
+    artifact = matches[0]
+    origin = artifact.get("workflow_run") or {}
+    repository = (run.get("repository") or {}).get("id")
+    head_repository = (run.get("head_repository") or {}).get("id")
+    size = artifact.get("size_in_bytes")
+    identifier = artifact.get("id")
+    digest = artifact.get("digest")
+    if (
+        artifact.get("expired") is not False
+        or type(identifier) is not int
+        or identifier < 1
+        or type(size) is not int
+        or not 0 < size <= max_bytes
+        or not isinstance(digest, str)
+        or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest)
+        or type(repository) is not int
+        or repository < 1
+        or repository != head_repository
+        or origin.get("id") != run["id"]
+        or origin.get("repository_id") != repository
+        or origin.get("head_repository_id") != head_repository
+        or origin.get("head_branch") != run.get("head_branch")
+        or not run.get("head_branch")
+        or not re.fullmatch(r"[a-f0-9]{40}", run.get("head_sha") or "")
+        or origin.get("head_sha") != run.get("head_sha")
+    ):
+        raise ValueError("Artifact service provenance differs")
+    return artifact
+
+
+def verify_artifact_bytes(artifact: dict, archive: bytes) -> None:
+    """Verify the service-provided byte count and digest before parsing."""
+    if (
+        len(archive) != artifact["size_in_bytes"]
+        or "sha256:" + hashlib.sha256(archive).hexdigest() != artifact["digest"]
+    ):
+        raise ValueError("Artifact byte count or digest differs")
+
+
+def read_json_artifact(
+    artifact: dict, archive: bytes, filename: str, *, max_bytes: int
+) -> dict:
+    """Read one bounded JSON file without extracting or executing archive content."""
+    verify_artifact_bytes(artifact, archive)
+    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+        members = bundle.infolist()
+        if (
+            len(members) != 1
+            or members[0].filename != filename
+            or members[0].is_dir()
+            or stat.S_ISLNK(members[0].external_attr >> 16)
+            or not 0 < members[0].file_size <= max_bytes
+        ):
+            raise ValueError("Unexpected JSON artifact contents")
+        value = json.loads(bundle.read(members[0]))
+    if not isinstance(value, dict):
+        raise ValueError("Expected a JSON object")
+    return value

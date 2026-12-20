@@ -76,6 +76,37 @@ def request_extended(root: Path) -> None:
 
 
 def run_module_tests(root: Path) -> None:
+    """Run one owner and retain its exact result when using a resolved plan."""
+    digest = os.environ.get("MODULE_PLAN_DIGEST")
+    if not digest:
+        _run_module_tests(root)
+        return
+    source = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
+    if (
+        source != os.environ.get("MODULE_SOURCE")
+        or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest)
+    ):
+        raise ValueError("Package checkout or plan identity differs")
+    record = {
+        "schema": 1, "parent_run": os.environ.get("PARENT_RUN", ""),
+        "plan_digest": digest, "source_sha": source,
+        "module_run_id": int(os.environ["GITHUB_RUN_ID"]),
+        "module_run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+        "owner": os.environ["MODULE"], "mode": os.environ["MODULE_MODE"],
+        "result": "failed",
+    }
+    try:
+        _run_module_tests(root)
+        record["result"] = "passed"
+    finally:
+        output = root / "build/module-tests"
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "result.json").write_text(json.dumps(record), encoding="utf-8")
+
+
+def _run_module_tests(root: Path) -> None:
     """Prepare the matrix closure and run its owned tests without CAD."""
     module = os.environ["MODULE"]
     runner = os.environ["RUNNER"]

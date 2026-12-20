@@ -2,20 +2,86 @@
 
 import json
 import os
+import subprocess
 from pathlib import Path
 
+from forge_dev_tools.build_request import read_build_request
 from forge_dev_tools.change_paths import changed_paths
 from forge_dev_tools.module_selection import (
     execution_matrix,
     load_modules,
     manual_selection,
+    resolve_module_request,
     select_modules,
 )
+
+
+def resolved_matrix(root: Path) -> None:
+    """Execute the new request contract without independently expanding owners."""
+    from forge_dev_ci.pr_followup import plan_digest
+
+    source = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
+    tree = subprocess.check_output(
+        ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+    ).strip()
+    parent = os.environ.get("PARENT_RUN", "")
+    modules = load_modules(root)
+    if parent:
+        plan = json.loads(
+            (Path(os.environ["RUNNER_TEMP"]) / "parent-test-plan.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        digest = plan_digest(plan)
+        if (
+            digest != os.environ.get("PARENT_PLAN_DIGEST")
+            or plan["source_sha"] != source or plan["tree_sha"] != tree
+            or f"{plan['run_id']}:{plan['run_attempt']}" != parent
+        ):
+            raise ValueError("Package plan differs from the verified checkout")
+        selected = tuple(plan["module_names"])
+        mode = plan["module_mode"]
+    else:
+        branch = os.environ["GITHUB_REF_NAME"]
+        if source != os.environ["GITHUB_SHA"]:
+            raise ValueError("Manual package checkout differs from dispatch")
+        request = read_build_request(root, branch, allow_modules=True)
+        if "steps" in request or request.get("pages_preview", False):
+            raise ValueError("Use the software workflow for a combined request")
+        selected = resolve_module_request(modules, request["modules"])
+        mode = "source"
+        digest = plan_digest({
+            "request": request, "source_sha": source, "tree_sha": tree,
+            "module_names": list(selected), "module_mode": mode,
+        })
+    if not selected or any(name not in modules for name in selected):
+        raise ValueError("No valid package owners selected")
+    matrix = execution_matrix(modules, selected, mode=mode)
+    record = {
+        "schema": 1, "parent_run": parent, "plan_digest": digest,
+        "source_sha": source, "tree_sha": tree,
+        "module_run_id": int(os.environ["GITHUB_RUN_ID"]),
+        "module_run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+        "module_names": list(selected), "module_mode": mode,
+    }
+    output = root / "build"
+    output.mkdir(exist_ok=True)
+    (output / "module-plan.json").write_text(json.dumps(record), encoding="utf-8")
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+        stream.write(f"source={source}\n")
+        stream.write(f"plan_digest={digest}\n")
+        stream.write(f"matrix={json.dumps({'include': matrix})}\n")
+    print(f"Selected packages: {', '.join(selected)} ({mode})", flush=True)
 
 
 def main() -> None:
     """Emit the supplemental CI matrix without altering primary qualification."""
     root = Path.cwd()
+    if os.environ.get("MODULE_PLAN_MODE") == "resolved":
+        resolved_matrix(root)
+        return
     modules = load_modules(root)
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     event_name = os.environ["GITHUB_EVENT_NAME"]
