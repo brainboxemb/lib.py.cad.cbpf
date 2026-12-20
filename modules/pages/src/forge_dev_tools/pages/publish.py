@@ -407,6 +407,7 @@ def _test_alias_tree(repo: Path, site: Path) -> str:
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(
                 '<!doctype html><html lang="en"><meta charset="utf-8">'
+                '<meta name="googlebot" content="noindex, follow">'
                 f'<link rel="canonical" href="{escaped}">'
                 f"<script>location.replace(new URL({json.dumps(url)}, location.href).href"
                 " + location.search + location.hash);</script>"
