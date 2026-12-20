@@ -7,8 +7,8 @@ import pytest
 
 from forge_dev_tools.pages.verification.search import (
     audit_combined_site,
-    audit_independent_lane,
     audit_google_indexing,
+    audit_independent_lane,
 )
 
 
@@ -64,11 +64,13 @@ def test_google_indexing_audit_checks_metadata_and_stable_sitemap(tmp_path):
     page.write_text("<html><head></head></html>")
     sitemap = tmp_path / "sitemap.xml"
     base = "/lib.py.cad.cbpf/"
+
     def sitemap_with(route):
         sitemap.write_text(
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             f'<url><loc>https://brainboxemb.github.io{base}{route}</loc></url></urlset>'
         )
+
     sitemap_with("api/")
     audit_google_indexing(tmp_path, base, "main")
     sitemap_with("dev/api/")
