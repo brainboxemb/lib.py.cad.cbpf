@@ -552,24 +552,19 @@ def test_move_authoring_preserves_existing_placement_boundary(kind):
         )
         owner = Shape3DIR(geometry)
     literal = owner.translated(3, -2, 4)
-    if kind == "cut":
+    if kind in ("primitive", "cut"):
         assert isinstance(literal.geometry, Move3DIR)
         assert literal.geometry.source is owner
         assert literal.geometry == Move3DIR(owner, (3, -2, 4))
         assert owner.translated(0, 0, 0) is owner
+        if kind == "primitive":
+            assert literal.primitive_geometry() is owner.geometry
+            assert literal.origin_coordinates() == (3, -2, 4)
     else:
         assert literal.geometry is owner.geometry
         assert literal.position == (3, -2, 4)
-        if kind == "primitive":
-            explicit = Move3DIR(owner, (3, -2, 4))
-            assert explicit.source is owner
-            assert explicit.offset == (3, -2, 4)
-            assert (
-                Shape3DIR(explicit).origin_coordinates() == literal.origin_coordinates()
-            )
-        else:
-            with pytest.raises(ForgeError, match="Expected a composite body"):
-                Move3DIR(owner, (3, -2, 4))
+        with pytest.raises(ForgeError, match="Expected a composite body"):
+            Move3DIR(owner, (3, -2, 4))
     offset = ParameterIR("offset_mm", LiteralIR(-5), "mm")
     symbolic = owner.translated(offset, 0, 0)
     assert isinstance(symbolic.geometry, Move3DIR)

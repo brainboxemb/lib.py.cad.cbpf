@@ -679,7 +679,12 @@ Do not enable those paths by dropping annotations or relaxing SolidCraft
 ownership checks. Absolute at() remains a separate checkpoint; after a
 retained primitive Move it still computes a relative displacement from the
 requested datum. Example IR contracts must be migrated to record actual
-authored moves, not every nonzero position.
+authored moves, not every nonzero position. Twenty-seven example contracts
+were migrated in 85cb6837 and b882b9b4; direct at() positions and the
+recorded connector requests are unchanged. Draft 50592746852 and
+50592900792 identified assertions that still expected a flattened Box.
+The updated tests retain the calculated position checks and assert the
+original source and individual displacement.
 
 Apply the reviewed rule to all solid operation families from A03.09. Finish the public primitive Move migration and retain Moves after Attach or Align. Keep an exact zero move as a no-op where the existing contract requires it.
 
