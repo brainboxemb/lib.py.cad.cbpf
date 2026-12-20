@@ -168,8 +168,9 @@ def test_pages_prs_keep_current_checks_without_history():
     ):
         job = jobs[name]
         assert "preview-context" in job["needs"]
-        assert "github.event.pull_request.head.repo.full_name != github.repository" in (
-            job["if"]
+        assert (
+            "github.event.pull_request.head.repo.full_name != github.repository"
+            in (job["if"])
         )
         assert "github.event.pull_request.base.ref != 'dev'" not in job["if"]
         assert "!startsWith(github.head_ref" not in job["if"]
