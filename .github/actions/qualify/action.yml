@@ -44,6 +44,13 @@ runs:
         SELECTED_STEP: ${{ inputs.step }}
         SELECTED_LAYER: ${{ inputs.layer }}
       run: python -m forge_dev_tools.workflow
+    - name: Retain resolved build and test plan
+      uses: actions/upload-artifact@v4
+      if: always() && hashFiles('build/test-plan.json') != ''
+      with:
+        name: test-plan-a${{ github.run_attempt }}
+        path: build/test-plan.json
+        if-no-files-found: error
     - name: collect_results — retain test reports
       uses: actions/upload-artifact@v4
       if: always()
