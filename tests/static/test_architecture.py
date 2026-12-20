@@ -1930,6 +1930,7 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.model",
             "cbpf.ir.parameter_units",
             "cbpf.ir.pose",
+            "cbpf.ir.presentation",
             "cbpf.ir.shape",
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",
