@@ -26,8 +26,8 @@ jobs:
       actions: read
       pull-requests: read
     outputs:
-      source: ${{ steps.selection.outputs.source }}
-      plan_digest: ${{ steps.selection.outputs.plan_digest }}
+      source: ${{ steps.context.outputs.source }}
+      plan_digest: ${{ steps.context.outputs.plan_digest }}
       matrix: ${{ steps.selection.outputs.matrix }}
     steps:
       - name: Checkout reviewed MAIN verifier

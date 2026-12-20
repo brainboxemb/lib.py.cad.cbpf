@@ -291,7 +291,6 @@ class WorkflowTests(unittest.TestCase):
                                 "failed test\n",
                             )
 
-
     def test_pre_activation_package_receiver_is_read_only(self):
         """Keep the temporary receiver independent of the legacy software route."""
         root = Path(__file__).resolve().parents[3]
@@ -310,6 +309,11 @@ class WorkflowTests(unittest.TestCase):
         select = jobs["module-select"]
         self.assertEqual(select["permissions"], {
             "contents": "read", "actions": "read", "pull-requests": "read",
+        })
+        self.assertEqual(select["outputs"], {
+            "source": "${{ steps.context.outputs.source }}",
+            "plan_digest": "${{ steps.context.outputs.plan_digest }}",
+            "matrix": "${{ steps.selection.outputs.matrix }}",
         })
         verifier = select["steps"][0]
         self.assertEqual(
