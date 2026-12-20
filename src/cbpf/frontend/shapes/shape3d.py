@@ -479,7 +479,9 @@ class Shape3D(Shape):
         """
         self._require_scalar_result()
         require_owned(self)
-        prepared = replace(self._intent, material=MaterialIR(name, density_g_cm3, color))
+        prepared = replace(
+            self._intent, material=MaterialIR(name, density_g_cm3, color)
+        )
         return _commit_application((prepared,), self)
 
     def with_appearance(self, color: str) -> Shape3D:
