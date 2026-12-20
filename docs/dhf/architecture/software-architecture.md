@@ -1513,6 +1513,54 @@ that module constructs ordered `PlacementIR` actions and `JointIR` with the
 exact target and endpoints. Named assembly definitions, unnamed sibling
 selection and terminal occurrence-pattern restrictions remain distinct.
 
+The frontend handles share placement behavior, not geometry inheritance.
+A named Assembly is a Component definition. An unnamed sum only selects
+existing siblings; it does not allocate another physical occurrence.
+
+```mermaid
+classDiagram
+direction TB
+class _Placement {
+    <<abstract>>
+    +to_ir()
+    +copy()
+    +move()
+    +rotate()
+    +at()
+    +attach()
+    +align()
+    +on()
+}
+class Component {
+    +__enter__()
+    +__exit__()
+    +to_ir()
+}
+class Occurrence {
+    +to_ir()
+}
+class Assembly
+class AuthoringScope
+class Shape3D
+class ComponentIR
+class OccurrenceIR
+class PlacementIR
+class JointIR
+_Placement <|-- Component
+_Placement <|-- Occurrence
+Component <|-- Assembly
+Component ..> AuthoringScope : temporary construction roots
+AuthoringScope ..> Shape3D : current local geometry
+Component --> "0..1" ComponentIR : completed definition
+Occurrence --> "1" OccurrenceIR : linked occurrence
+Assembly --> "0..*" _Placement : unnamed sibling selection only
+_Placement ..> PlacementIR : ordered placement action
+_Placement ..> JointIR : exact joint endpoints
+```
+
+The neutral assembly model retains original definition and occurrence
+objects. It does not depend on frontend handles or their temporary scope.
+
 ```mermaid
 classDiagram
 class ComponentIR {
