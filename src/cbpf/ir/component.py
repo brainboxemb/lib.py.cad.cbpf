@@ -329,7 +329,7 @@ class OccurrenceDatum:
 
 @dataclass(frozen=True)
 class RelativePlacementIR:
-    """Retain the semantic reference provenance of a resolved placement."""
+    """Authored support and child datums for relative occurrence placement."""
 
     mode: str
     support: OccurrenceDatum
@@ -371,7 +371,7 @@ class PlacementIR(OccurrenceOperationIR):
 
     target: ComponentIR | OccurrenceIR
     operation: str
-    xyz: ScalarXYZ
+    xyz: ScalarXYZ | None = None
     rotation: tuple[float, float, float] | None = None
     relative: RelativePlacementIR | None = None
 
@@ -379,20 +379,28 @@ class PlacementIR(OccurrenceOperationIR):
         """Validate semantic action and finite coordinates."""
         if (
             not isinstance(self.target, (ComponentIR, OccurrenceIR))
-            or self.operation not in {"move", "rotate", "at"}
+            or self.operation not in {"move", "rotate", "at", "align", "on"}
             or (self.rotation is not None and self.operation != "at")
             or (
-                self.relative is not None
+                self.operation in {"align", "on"}
                 and (
                     not isinstance(self.relative, RelativePlacementIR)
-                    or self.operation != "at"
+                    or self.relative.mode != self.operation
                     or self.relative.child.path[0] is not self.target
+                    or self.xyz is not None
                 )
+            )
+            or (
+                self.operation in {"move", "rotate", "at"}
+                and (self.relative is not None or self.xyz is None)
             )
         ):
             raise ForgeError(
                 "INVALID_PLACEMENT", "Invalid placement action.", "model_definition"
             )
+        if self.relative is not None:
+            return
+        assert self.xyz is not None
         for values in (self.xyz, self.rotation):
             if values is not None and (
                 not isinstance(values, tuple) or len(values) != 3
@@ -449,16 +457,22 @@ class PlacementIR(OccurrenceOperationIR):
                 raise _invalid_datum(
                     "Relative support must be an earlier root in the same owner."
                 )
-            # Resolve only the validated owner prefix.
-            from cbpf.ir.assembly_placement import validate_relative_snapshot
+            # Validate the authored references against the preceding owner state.
+            self.evaluate(OwnerPoses.from_objects(owner.objects[:before]))
 
-            validate_relative_snapshot(self, owner.objects[:before])
+    def evaluate(self, poses: OwnerPoses) -> Pose:
+        """Calculate this action's pose from the preceding owner state."""
+        if self.target not in poses:
+            raise _invalid_datum("Missing earlier occurrence placement.")
+        if self.relative is not None:
+            from cbpf.ir.assembly_placement import resolve_relative
+
+            return resolve_relative(self.relative, poses)
+        return poses.pose_of(self.target).apply(self)
 
     def update_poses(self, poses: OwnerPoses) -> None:
         """Apply this exact authored action to its earlier occurrence."""
-        if self.target not in poses:
-            raise _invalid_datum("Missing earlier occurrence placement.")
-        poses.set_pose(self.target, poses.pose_of(self.target).apply(self))
+        poses.set_pose(self.target, self.evaluate(poses))
 
     def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
         """Bind the existing placement payload to its target and support."""
@@ -472,8 +486,9 @@ class PlacementIR(OccurrenceOperationIR):
             "type": "placement",
             "target": target_index,
             "operation": self.operation,
-            "xyz": [dimension_dict(value) for value in self.xyz],
         }
+        if self.xyz is not None:
+            result["xyz"] = [dimension_dict(value) for value in self.xyz]
         if self.rotation is not None:
             result["rotation"] = list(self.rotation)
         if self.relative is not None:

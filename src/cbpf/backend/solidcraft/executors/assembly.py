@@ -235,8 +235,8 @@ class AssemblyExecutor:
                 occurrence = native_instances[id(intent.target)][1]
                 translation = None
                 action = intent.action
-                if action is not None and resolve_parameters(action.xyz):
-                    x, y, z = (native_scalar(value) for value in action.xyz)
+                if action is not None and resolve_parameters(intent.pose.position):
+                    x, y, z = (native_scalar(value) for value in intent.pose.position)
                     translation = (x, y, z)
                 observed_pose = self._place_occurrence(
                     occurrence, intent.pose, translation
@@ -305,6 +305,7 @@ class AssemblyExecutor:
         owner: ComponentIR | None = None,
         *,
         switches: tuple[SuppressionSwitchIR, ...] = (),
+        _placement_poses: dict[int, Pose] | None = None,
     ) -> tuple[MaterialIR, ...]:
         """Validate each group and return the material assignments it will use."""
         materials: list[MaterialIR] = []
@@ -312,7 +313,13 @@ class AssemblyExecutor:
             self._shape_translator.validate_pattern_tool_uses(model)
             if model.configuration is not None:
                 switches = model.configuration.switches
+        if _placement_poses is None:
             plan = plan_assembly(model.objects)
+            _placement_poses = {
+                id(item.action): item.pose
+                for item in plan.placements
+                if item.action is not None
+            }
             self._validate_occurrence_patterns(model, plan)
             for joint in plan.joints:
                 if resolve_parameters(
@@ -339,7 +346,7 @@ class AssemblyExecutor:
                     placed.add(id(obj))
             elif isinstance(obj, PlacementIR):
                 key = id(obj.target)
-                editable = bool(resolve_parameters(obj.xyz))
+                editable = bool(resolve_parameters(_placement_poses[id(obj)].position))
                 if key in symbolic or (editable and key in placed):
                     raise ForgeError(
                         "SYMBOLIC_OCCURRENCE_PLACEMENT_DEFERRED",
@@ -359,7 +366,10 @@ class AssemblyExecutor:
                 if isinstance(obj, ComponentIR):
                     materials.extend(
                         self.validate_plans(
-                            ModelIR.for_local_plan(obj.objects), obj, switches=switches
+                            ModelIR.for_local_plan(obj.objects),
+                            obj,
+                            switches=switches,
+                            _placement_poses=_placement_poses,
                         )
                     )
             elif isinstance(obj, (Shape3DIR, SketchIR, Shape2DIR)):

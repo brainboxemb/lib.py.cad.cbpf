@@ -41,7 +41,6 @@ from cbpf.frontend.parameters.edits import parameter_edit
 from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.sketch import active_sketch
 from cbpf.frontend.transformations.rotation import rotation_arguments
-from cbpf.ir.assembly_placement import resolve_relative
 from cbpf.ir.component import (
     ComponentIR,
     JointIR,
@@ -72,6 +71,7 @@ from cbpf.ir.exploded_view import (
     validate_exploded_views,
 )
 from cbpf.ir.parameter_edits import ParameterEditIR
+from cbpf.ir.pose import OwnerPoses
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
@@ -1114,7 +1114,10 @@ def _relative_place(
             "model_definition",
         )
     _require_before_pattern(receiver.to_ir(), "Place")
-    action = resolve_relative(relative, ordered_occurrence_roots(active_owner_roots()))
+    action = PlacementIR(receiver.to_ir(), mode, relative=relative)
+    action.evaluate(
+        OwnerPoses.from_objects(ordered_occurrence_roots(active_owner_roots()))
+    )
     register_placement(receiver, action)
 
 
