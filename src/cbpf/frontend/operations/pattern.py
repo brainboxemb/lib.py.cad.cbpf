@@ -7,7 +7,11 @@ from typing import TYPE_CHECKING
 from cbpf.frontend.construction.sketch import _scope_error
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.pattern_inputs import rectangular_inputs
-from cbpf.ir.sketch_pattern import CircularPatternIR, RectangularPatternIR, SketchMirrorIR
+from cbpf.ir.sketch_pattern import (
+    CircularPatternIR,
+    RectangularPatternIR,
+    SketchMirrorIR,
+)
 from cbpf.shared.geometry.axis import Axis
 from cbpf.shared.geometry.vector import Vector
 
@@ -159,4 +163,3 @@ def _pattern_direction(direction: Axis | Vector) -> tuple[float, float]:
         x, y, _ = direction.unit_vector()
         return (x, y)
     raise _scope_error("Pattern direction must lie in the sketch plane.")
-
