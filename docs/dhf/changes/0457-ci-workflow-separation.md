@@ -7,6 +7,51 @@
 **MAIN:** [91521015](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/91521015e9bccafbb2114b1b0bb426abe8841f00)  
 **Category:** Development infrastructure; no CBPF API, CAD behavior, runtime or functional milestone change.
 
+## 0. Basic workflow — from request to result
+
+This is the normal workflow before considering GitHub job names, artifacts or publication details.
+
+~~~mermaid
+flowchart TD
+    B["Draft / focused request<br/>build.yml"] --> S
+    C["Ready / permanent acceptance<br/>ci.yml"] --> S
+    S["Resolve one build and test plan"] --> Q{"CBPF checks selected?"}
+
+    subgraph PRODUCT["1. CBPF build and verification — ci.yml"]
+        direction TB
+        P["Prepare and build as needed"] --> T["Run selected software checks<br/>static / unit / docs / integration"]
+        T --> V["Run selected CAD model tests<br/>backend, only when requested"]
+        V --> R["Record product result and finish run"]
+    end
+
+    Q -->|Yes| P
+    R -->|Failed| F["Stop — failed result"]
+    R -. Successful completion .-> M
+    Q -->|No| M{"Python package tests selected?"}
+
+    subgraph PACKAGES["2. Python package tests — module-tests.yml"]
+        direction TB
+        X["Use selected owners from the same plan"] --> Y["Prepare / install and test each owner in parallel"]
+        Y --> Z["Record package results and finish run"]
+    end
+
+    M -->|Yes| X
+    M -->|No| G["All requested software checks passed"]
+    Z -->|Failed| F
+    Z -->|Passed| G
+    G -. "PR, if requested" .-> W["Pages preview"]
+    G -. "Permanent integration" .-> D["Publish verified results"]
+    D -.-> A["Archive if required"]
+    D -.-> O["Agent / Pages / applicable history and Extended"]
+    A -. "When archive is required" .-> O
+~~~
+
+The two outlined software execution blocks are independent Actions runs, not jobs within one run. Within the first block, only the selected layers run, in their configured order; environment preparation and report collection are performed as required. Selecting the backend layer alone does not silently select the other layers. An ordinary automatic Draft without an explicit request uses the defaults in ci.yml.
+
+The package block is also software testing, not a publication activity. For a combined request, it starts after the product run succeeds and ends. For a package-only request, skip product execution; a normal PR still records the plan in its required check, whereas a direct package dispatch needs no product run. A failed product run starts no package or delivery work. A failed package result prevents complete acceptance.
+
+"All requested software checks passed" is a condition evaluated from exact results, not an additional runner or a waiting job. Draft success is feedback, not permission to merge. Ready success requires all mandatory checks. Permanent success starts the separate publication work. The product and package runs never wait for publication. The last delivery box is expanded in §7; an archive-required DEV agent publication waits for the archive outcome, not the software runner.
+
 ## 1. Problem
 
 build.yml is the developer's request to build and test selected software. Today it selects product checks but does not select tests of the eight Python infrastructure packages. A second selector uses the changed paths to decide which packages to test. Changing build.yml itself can select the Build package and its dependents and forces installed-package mode, even when the developer only asked for one product test.
