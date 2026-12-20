@@ -133,9 +133,7 @@ class ConstructionPlaneIR:
         return {
             "type": "construction_plane",
             "base": self.base.value,
-            "moves": [
-                [dimension_dict(value) for value in move] for move in self.moves
-            ],
+            "moves": [[dimension_dict(value) for value in move] for move in self.moves],
             "rotations": [
                 [dimension_dict(value) for value in angles] for angles in self.rotations
             ],

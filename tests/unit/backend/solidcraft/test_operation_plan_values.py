@@ -23,6 +23,7 @@ from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.ir import ModelIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
+from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
@@ -489,3 +490,33 @@ def test_absolute_target_after_relative_placement_preserves_support(operation):
     translator = shape.ShapeTranslator()
     baseline = replace(placed, position=(3, 1, 2))
     assert translator.translate_shape(result) == translator.translate_shape(baseline)
+
+
+@pytest.mark.parametrize("operation", [AttachmentIR, AlignmentIR])
+def test_annotated_relative_placement_retains_original_references(operation):
+    """Given: A placed analytic child with material and explicit appearance.
+    When: Move, replace its color and position its bottom at an absolute target.
+    Then: Preserve the original placement and material while replacing only color.
+    """
+    support = Shape3DIR(BoxIR(60, 40, 10))
+    child = Shape3DIR(BoxIR(4, 6, 8))
+    material = MaterialIR("PETG", 1.27)
+    placed = Shape3DIR(
+        operation(Reference(support, "top"), Reference(child, "bottom")),
+        material=material,
+        appearance="#112233",
+    )
+    moved = replace(placed.translated(2, 0, 0), appearance="#334455")
+    result = moved.positioned(3, 1, 7, Anchor.BOTTOM)
+    assert result.geometry.source is moved
+    assert moved.geometry.source is placed
+    assert result.relative_placement() is placed.geometry
+    assert Reference(result, "bottom").frame().point == (3, 1, 7)
+    baseline = replace(placed, position=(3, 1, 2), appearance="#334455")
+    translator = shape.ShapeTranslator()
+    (actual,) = translator.translate_shape(result)
+    (expected,) = translator.translate_shape(baseline)
+    assert actual.command == expected.command
+    assert actual.material is expected.material is material
+    assert actual.appearance == expected.appearance == "#334455"
+    assert actual.presentation_sources == (id(moved), id(placed))
