@@ -15,6 +15,7 @@ from cbpf.ir.shape import (
     BodyRenameIR,
     BodyRotateIR,
     Move3DIR,
+    Position3DIR,
     PrimitivePlacementIR,
     Reference,
     ScaleIR,
@@ -137,8 +138,10 @@ def test_analytic_primitive_contract_is_not_a_closed_type_union():
     assert Reference(moved, "top").frame().point == (2, 4, 20)
     placed = moved.positioned(1, 2, 3, anchor=Anchor.TOP)
     assert placed.primitive_geometry() is primitive
-    assert isinstance(placed.geometry, Move3DIR)
+    assert isinstance(placed.geometry, Position3DIR)
     assert placed.geometry.source is moved
+    assert placed.geometry.target == (1, 2, 3)
+    assert placed.geometry.anchor is Anchor.TOP
     assert Reference(placed, "top").frame().point == (1, 2, 3)
 
 

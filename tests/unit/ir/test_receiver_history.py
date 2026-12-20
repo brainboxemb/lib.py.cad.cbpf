@@ -41,6 +41,7 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     JointCutIR,
     Move3DIR,
+    Position3DIR,
     Reference,
     ScaleIR,
     Shape3DIR,
@@ -992,7 +993,11 @@ def test_placement_and_occurrence_datum_use_one_restriction_walk(monkeypatch):
         for shape, siblings, code in cases
     ]
     ordinary = ComponentIR("Ordinary", (base,))
-    assert base.positioned(7, 8, 9).position == (7, 8, 9)
+    placed = base.positioned(7, 8, 9)
+    assert placed.origin_position() == (7, 8, 9)
+    assert isinstance(placed.geometry, Position3DIR)
+    assert placed.geometry.source is base
+    assert placed.geometry.target == (7, 8, 9)
     assert OccurrenceDatum((ordinary,), base, Anchor.TOP).shape is base
 
     original = ShapeOperationCollection.restricted_origin

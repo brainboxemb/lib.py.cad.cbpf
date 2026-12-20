@@ -12,6 +12,7 @@ from cbpf.backend.solidcraft.translators.parameters import (
 )
 from cbpf.forge import Forge
 from cbpf.ir.model import ModelIR
+from cbpf.ir.shape import Position3DIR
 
 
 def test_function_roles_and_native_expressions():
@@ -142,6 +143,7 @@ def test_symbolic_absolute_position():
     offset = Parameter("offset_mm", 40)
     source = Box(20, 10, 4).move(x=10)
     intent = source.at(x=offset).to_ir()
+    assert isinstance(intent.geometry, Position3DIR)
     assert intent.geometry.source is source.to_ir()
     assert intent.geometry.target[0] is offset.ir
     model = ModelIR((intent,))
