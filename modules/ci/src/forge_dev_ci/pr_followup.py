@@ -329,6 +329,11 @@ def parent_context(repo, parent, *, allow_handoff=False):
             raise NotEligible("Invalid software source ref")
         if run["event"] == "push" and ref not in {"main", "dev"}:
             raise NotEligible("Parent is not a permanent lane")
+        if ref not in {"main", "dev"} and (
+            run["event"] != "workflow_dispatch"
+            or (run.get("actor") or {}).get("login") != repo.split("/", 1)[0]
+        ):
+            raise NotEligible("Non-permanent manual dispatch requires the repository owner")
         current = api(repo, f"git/ref/heads/{ref}")
         if current.get("object", {}).get("sha") != source:
             raise NotEligible("Permanent source moved")
