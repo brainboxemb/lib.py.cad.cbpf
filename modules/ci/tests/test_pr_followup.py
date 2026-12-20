@@ -39,6 +39,7 @@ class FollowupTests(unittest.TestCase):
         }
         self.job = {
             "name": "qualify-read-only", "conclusion": "success",
+            "status": "completed", "run_id": 123, "run_attempt": 1,
             "steps": [{"name": followup.SIGNAL, "conclusion": "success"}],
         }
 
@@ -435,19 +436,21 @@ class FollowupTests(unittest.TestCase):
                 followup.complete(self.repo, "123:1", source=self.source)
 
     def test_bootstrap_receiver_requires_explicit_exact_approval(self):
-        plan = {"repository": "brainboxemb/lib.py.cad.cbpf",
-                "head_repository": "brainboxemb/lib.py.cad.cbpf",
-                "event": "pull_request", "pr": 1141,
-                "ref": "issue/1140-ci-workflow-separation",
-                "base_sha": "44d1f9093d6591bb5ed4a2baac517a849f0960ec",
-                "head_sha": self.head}
-        self.assertEqual(followup.package_target(plan), (plan["ref"], self.head))
+        plan = {
+            "repository": self.repo, "head_repository": self.repo,
+            "event": "pull_request", "ref": "issue/45-test", "head_sha": self.head,
+        }
         with patch.object(followup, "BOOTSTRAP_PACKAGE_SHA", ""):
-            with self.assertRaisesRegex(followup.NotEligible, "not been approved"):
-                followup.require_bootstrap_approval(plan)
+            self.assertEqual(followup.package_target(plan), ("dev", None))
         with patch.object(followup, "BOOTSTRAP_PACKAGE_SHA", self.head):
-            followup.require_bootstrap_approval(plan)
-        self.assertEqual(followup.package_target({**plan, "pr": 1142}), ("dev", None))
+            self.assertEqual(followup.package_target(plan), (plan["ref"], self.head))
+            self.assertEqual(
+                followup.package_target({**plan, "head_sha": self.base}), ("dev", None)
+            )
+            self.assertEqual(
+                followup.package_target({**plan, "head_repository": "fork/repo"}),
+                ("dev", None),
+            )
 
     def test_completion_never_falls_back_when_resolved_plan_is_missing(self):
         self.job["steps"] = [{"name": followup.RESOLVED_SIGNAL, "conclusion": "success"}]

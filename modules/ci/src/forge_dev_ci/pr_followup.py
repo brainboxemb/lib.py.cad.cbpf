@@ -73,7 +73,11 @@ def test_jobs(run, jobs, names, *, allow_handoff=False):
                 raise NotEligible("Skipped dispatch cannot notify")
         elif not (allow_handoff and status in {"queued", "in_progress"} and conclusion is None):
             raise NotEligible("Dispatch job is not successful or active")
-    if any(job.get("conclusion") != "success" for job in tests):
+    if any(
+        job.get("run_id") != run["id"] or job.get("run_attempt") != run["run_attempt"]
+        or job.get("status") != "completed" or job.get("conclusion") != "success"
+        for job in tests
+    ):
         raise NotEligible("Expected exact successful test job set")
     return tests
 
@@ -492,32 +496,19 @@ def verify_owner_report(name, data):
         raise NotEligible("Unknown package report type")
 
 
-def bootstrap_package(plan):
-    """The first integration uses the explicitly reviewed implementation branch."""
-    return (
-        plan.get("repository") == "brainboxemb/lib.py.cad.cbpf"
-        and plan.get("head_repository") == plan["repository"]
-        and plan.get("event") == "pull_request"
-        and plan.get("pr") == 1141
-        and plan.get("ref") == "issue/1140-ci-workflow-separation"
-        and plan.get("base_sha") == "44d1f9093d6591bb5ed4a2baac517a849f0960ec"
-    )
-
-
 def package_target(plan):
     """Use a reviewed receiver definition, never an ordinary PR workflow."""
     if plan["event"] == "pull_request":
-        if bootstrap_package(plan):
+        if (
+            BOOTSTRAP_PACKAGE_SHA
+            and plan["head_repository"] == plan["repository"]
+            and plan["head_sha"] == BOOTSTRAP_PACKAGE_SHA
+        ):
             return plan["ref"], plan["head_sha"]
         return "dev", None
     if plan["head_repository"] != plan["repository"]:
         raise NotEligible("Only a PR may use another source repository")
     return plan["ref"], plan["head_sha"]
-
-
-def require_bootstrap_approval(plan):
-    if bootstrap_package(plan) and plan["head_sha"] != BOOTSTRAP_PACKAGE_SHA:
-        raise NotEligible("Bootstrap package receiver has not been approved at this SHA")
 
 
 def verify_module_results(repo, parent_plan, module_run, *, allow_handoff=False):
@@ -527,7 +518,6 @@ def verify_module_results(repo, parent_plan, module_run, *, allow_handoff=False)
     run_id, attempt = map(int, module_run.split(":"))
     run = api(repo, f"actions/runs/{run_id}")
     ref, expected_sha = package_target(parent_plan)
-    require_bootstrap_approval(parent_plan)
     if (
         run.get("id") != run_id or run.get("run_attempt") != attempt
         or run.get("path") != MODULE_PATH
@@ -550,15 +540,9 @@ def verify_module_results(repo, parent_plan, module_run, *, allow_handoff=False)
         paginate=True,
     )
     jobs = [job for page in pages for job in page["jobs"]]
-    checked = test_jobs(
+    test_jobs(
         run, jobs, {"Select affected modules", *owners}, allow_handoff=allow_handoff,
     )
-    if any(
-        job.get("run_id") != run_id or job.get("run_attempt") != attempt
-        or job.get("status") != "completed"
-        for job in checked
-    ):
-        raise NotEligible("Expected exact successful package job set")
     pages = api(repo, f"actions/runs/{run_id}/artifacts?per_page=100", paginate=True)
     artifacts = [artifact for page in pages for artifact in page["artifacts"]]
     digest = plan_digest(parent_plan)
@@ -661,8 +645,6 @@ def request_once(repo, plan, workflow, ref, title, **inputs):
                 return
     if load_parent_plan(repo, parent_identity(plan), allow_handoff=True) != plan:
         raise NotEligible("Software parent changed before dispatch")
-    if workflow == "module-tests.yml":
-        require_bootstrap_approval(plan)
     require_implementation(repo, workflow, ref, plan["head_sha"] if bound_head else None)
     request_workflow(workflow, ref, repository=repo, strict=True, **inputs)
 
@@ -796,9 +778,18 @@ def write_plan_context(repo, parent):
     """Retain verified plan data before checking out the exact tested source."""
     plan = load_parent_plan(repo, parent, allow_handoff=True)
     ref, expected = package_target(plan)
+    dispatched = exact_sha(os.environ.get("GITHUB_SHA"))
+    # During activation the trusted MAIN caller may use the reviewed exact
+    # PR head. Its result is accepted only against MAIN's explicit SHA pin.
+    if (
+        plan["event"] == "pull_request"
+        and plan["head_repository"] == repo
+        and os.environ.get("GITHUB_REF_NAME") == plan["ref"]
+        and dispatched == plan["head_sha"]
+    ):
+        ref, expected = plan["ref"], plan["head_sha"]
     if os.environ.get("GITHUB_REF_NAME") != ref:
         raise NotEligible("Package workflow dispatched on the wrong branch")
-    dispatched = exact_sha(os.environ.get("GITHUB_SHA"))
     if expected is not None and dispatched != expected:
         raise NotEligible("Package workflow source branch moved")
     output = Path(os.environ["RUNNER_TEMP"]) / "parent-test-plan.json"
