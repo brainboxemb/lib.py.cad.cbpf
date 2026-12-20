@@ -366,6 +366,9 @@ jobs:
     if: needs.module-select.outputs.run == 'true'
     name: ${{ matrix.module }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.module-select.outputs.matrix) }}

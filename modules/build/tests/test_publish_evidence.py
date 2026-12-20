@@ -588,7 +588,10 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
     assert _git(origin, "rev-parse", "build/dev") == result
 
 
-def test_package_reports_publish_atomically_without_rewriting_step(checkout):
+def test_package_reports_publish_atomically_without_rewriting_step(checkout, monkeypatch):
+    # The publisher runs after permanent qualification, not in the PR that
+    # may be executing this test against its temporary local Git repository.
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
     origin, seed, repo, _ = checkout
     for name in ("step0001", "step0002"):
         shutil.rmtree(seed / name)
