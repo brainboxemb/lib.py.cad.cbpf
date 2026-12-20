@@ -73,3 +73,22 @@ def _diff_paths(root: Path, before: str, after: str) -> tuple[str, ...]:
         cwd=root,
     )
     return tuple(os.fsdecode(path) for path in changed.split(b"\0") if path)
+
+
+def preview_paths_changed(paths: tuple[str, ...] | None) -> bool:
+    """Determine whether a website preview is needed for an automatic request."""
+    if paths is None:
+        return True
+    prefixes = (
+        "site/",
+        "modules/pages/",
+        "modules/common/",
+        "modules/verification/",
+        "modules/documentation/",
+        "modules/archive/",
+        ".github/actions/render-pages/",
+    )
+    return any(
+        path.startswith(prefixes) or path == ".github/workflows/pages.yml"
+        for path in paths
+    )

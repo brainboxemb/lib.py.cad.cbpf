@@ -1,13 +1,21 @@
 """Validate independent step selection and failure strategy."""
 
+import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 
 import yaml
 
-from forge_dev_tools.build_request import inherited_override, read_build_request
+from forge_dev_tools.build_request import (
+    inherited_override,
+    read_build_request,
+    read_module_policy,
+)
+from forge_dev_tools.change_paths import changed_paths, preview_paths_changed
 from forge_dev_tools.layout import active_step_name, discover_steps
+from forge_dev_tools.module_selection import load_modules, resolve_module_request
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_modules
 
@@ -29,6 +37,10 @@ class RunSelection:
     targeted_feedback: bool = False
     automatic_draft: bool = False
     library_tests: tuple[str, ...] = ()
+    module_names: tuple[str, ...] = ()
+    module_mode: str = "source"
+    pages_preview: bool = False
+    request_source: str = "ci.yml"
 
 
 def select(
@@ -86,6 +98,8 @@ def select(
     library_tests: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
+    module_policy = "modules" in config
+    request = None
     # Permanent lanes carry historical issue requests, never draft overrides.
     if auto_focus and (
         branch in {"main", "dev"}
@@ -106,10 +120,12 @@ def select(
         selected_strategy = "continue-on-error"
         source = "all-steps default"
     elif focus and not explicit and branch not in {"main", "dev"} and override.exists():
-        data = read_build_request(root, branch)
-        _validate(data["steps"], tuple(steps))
-        for step in data["steps"]:
-            _validate(data["layers"], tuple(steps[step]))
+        data = read_build_request(root, branch, allow_modules=module_policy)
+        request = data
+        if "steps" in data:
+            _validate(data["steps"], tuple(steps))
+            for step in data["steps"]:
+                _validate(data["layers"], tuple(steps[step]))
         if "run_strategy" in data:
             selected_strategy = data["run_strategy"]
             _validate_strategy(selected_strategy)
@@ -154,7 +170,7 @@ def select(
                 raise ValueError("Invalid model collections or missing risk reason")
             models = tuple(requested)
             risk_reason = reason.strip()
-        steps = {step: data["layers"] for step in data["steps"]}
+        steps = {step: data["layers"] for step in data.get("steps", [])}
     elif focus and not explicit:
         raise ValueError(
             "Focused selection requires a branch-local build.yml or explicit selection"
@@ -215,6 +231,45 @@ def select(
         if mode == "focused"
         else "all-steps"
     )
+    module_names: tuple[str, ...] = ()
+    module_mode = "source"
+    pages_preview = False
+    request_source = "build.yml" if request is not None else "ci.yml"
+    if module_policy:
+        modules = load_modules(root)
+        # A local/manual request has no verified PR comparison. Auto selection
+        # then conservatively selects all; explicit owner lists remain exact.
+        event_name = os.environ.get("GITHUB_EVENT_NAME")
+        paths = None
+        if event_name == "pull_request":
+            event = json.loads(
+                Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")
+            )
+            paths = changed_paths(root, event)
+        if request is not None:
+            module_names = resolve_module_request(
+                modules, request.get("modules", []), paths
+            )
+            pages_preview = request.get("pages_preview", False)
+        elif auto_focus:
+            read_module_policy(config, "draft")
+            module_names = resolve_module_request(modules, "auto", paths)
+            pages_preview = event_name == "pull_request" and preview_paths_changed(paths)
+        elif not (focus or explicit or all_steps):
+            policy = read_module_policy(
+                config, "ready" if event_name == "pull_request" else "permanent"
+            )
+            required = resolve_module_request(modules, policy["required"])
+            affected = (
+                resolve_module_request(modules, "auto", paths)
+                if policy["affected"]
+                else ()
+            )
+            module_names = tuple(sorted(set(required) | set(affected)))
+            module_mode = "installed"
+            pages_preview = event_name == "pull_request" and preview_paths_changed(paths)
+        if not steps and not module_names:
+            raise ValueError("Empty resolved build request")
     return RunSelection(
         steps,
         selected_strategy,
@@ -226,6 +281,10 @@ def select(
         bool(library_tests) or (targeted_feedback and bool(models)),
         auto_focus,
         library_tests,
+        module_names,
+        module_mode,
+        pages_preview,
+        request_source,
     )
 
 

@@ -591,3 +591,74 @@ def test_direct_path_rejects_symlink_alias(direct_root):
     _direct_request(direct_root, ["alias/test_box.py"])
     with pytest.raises(ValueError, match="Unsafe library test path"):
         select(direct_root, "issue/734", False, auto_focus=True)
+
+
+@pytest.fixture
+def package_request_root(tmp_path):
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0131\n"
+        "steps: {step0131: [static, unit, docs, integration, backend]}\n"
+        "modules:\n"
+        "  draft: auto\n"
+        "  ready: {required: [build], affected: true}\n"
+        "  permanent: {required: [build], affected: false}\n"
+    )
+    for name, deps in (("common", []), ("build", ["forge-dev-common==0.1.0"])):
+        folder = tmp_path / "modules" / name
+        folder.mkdir(parents=True)
+        (folder / "ci.yml").write_text(
+            json.dumps({"schema": 1, "id": name, "kind": "python", "impact": "self"})
+        )
+        (folder / "pyproject.toml").write_text(
+            f'[project]\nname = "forge-dev-{name}"\ndependencies = {json.dumps(deps)}\n'
+        )
+    return tmp_path
+
+
+@pytest.mark.parametrize(
+    ("request_fields", "expected_steps", "expected_modules"),
+    [
+        ({"modules": ["build"]}, {}, ("build",)),
+        (
+            {"steps": ["step0131"], "layers": ["unit"]},
+            {"step0131": ["unit"]},
+            (),
+        ),
+        (
+            {"steps": ["step0131"], "layers": ["unit"], "modules": ["common"]},
+            {"step0131": ["unit"]},
+            ("common",),
+        ),
+    ],
+)
+def test_explicit_request_resolves_one_plan(
+    package_request_root, monkeypatch, request_fields, expected_steps, expected_modules
+):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    root = package_request_root
+    (root / "build.yml").write_text(
+        json.dumps({"schema": 1, "branch": "issue/1140", **request_fields})
+    )
+    plan = select(root, "issue/1140", False, auto_focus=True)
+    assert plan.steps == expected_steps
+    assert plan.module_names == expected_modules
+    assert plan.module_mode == "source"
+    assert plan.request_source == "build.yml"
+    assert not plan.pages_preview
+    permanent = select(root, "dev", False, active_step=True)
+    assert permanent.module_names == ("build",)
+    assert permanent.module_mode == "installed"
+    assert permanent.steps == {
+        "step0131": ["static", "unit", "docs", "integration", "backend"]
+    }
+
+
+def test_unknown_explicit_owner_is_rejected(package_request_root, monkeypatch):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    root = package_request_root
+    (root / "build.yml").write_text(
+        '{"schema": 1, "branch": "issue/1140", "modules": ["missing"]}'
+    )
+    with pytest.raises(ValueError, match="Unknown requested module"):
+        select(root, "issue/1140", False, auto_focus=True)

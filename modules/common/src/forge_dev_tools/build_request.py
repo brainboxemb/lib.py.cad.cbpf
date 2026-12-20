@@ -41,11 +41,41 @@ def validate_module_request(value: object) -> None:
     """Validate the module selection syntax without loading repository metadata."""
     if isinstance(value, str) and value in {"all", "auto"}:
         return
-    if not isinstance(value, list) or any(
-        not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name)
-        for name in value
-    ) or len(set(value)) != len(value):
+    if (
+        not isinstance(value, list)
+        or any(
+            not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name)
+            for name in value
+        )
+        or len(set(value)) != len(value)
+    ):
         raise ValueError("Invalid module request")
+
+
+def read_module_policy(config: dict[str, Any], mode: str) -> dict[str, Any]:
+    """Validate the mandatory module policy from the already loaded CI config."""
+    policy = config.get("modules")
+    if (
+        not isinstance(policy, dict)
+        or set(policy) != {"draft", "ready", "permanent"}
+        or policy["draft"] != "auto"
+    ):
+        raise ValueError("Invalid CI module policy")
+    for name in ("ready", "permanent"):
+        row = policy[name]
+        if (
+            not isinstance(row, dict)
+            or set(row) != {"required", "affected"}
+            or not isinstance(row["required"], list)
+            or type(row["affected"]) is not bool
+        ):
+            raise ValueError(f"Invalid CI module policy: {name}")
+        validate_module_request(row["required"])
+    if mode == "draft":
+        return {"required": [], "affected": True}
+    if mode not in {"ready", "permanent"}:
+        raise ValueError("Unknown CI module policy mode")
+    return policy[mode]
 
 
 def inherited_override(root: Path, override: Path, branch: str) -> bool:

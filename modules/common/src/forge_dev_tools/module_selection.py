@@ -32,9 +32,9 @@ def load_modules(root: Path) -> dict[str, Module]:
         if not re.fullmatch(r"[a-z][a-z0-9-]*", folder.name):
             raise ValueError(f"Invalid module directory: {folder.name}")
         metadata = yaml.safe_load((folder / "ci.yml").read_text(encoding="utf-8"))
-        project = tomllib.loads((folder / "pyproject.toml").read_text(encoding="utf-8"))[
-            "project"
-        ]
+        project = tomllib.loads(
+            (folder / "pyproject.toml").read_text(encoding="utf-8")
+        )["project"]
         if (
             not isinstance(metadata, dict)
             or metadata.get("schema") != 1
@@ -51,7 +51,9 @@ def load_modules(root: Path) -> dict[str, Module]:
     for name, (metadata, project) in records.items():
         watch = metadata.get("watch", [])
         if not isinstance(watch, list) or not all(
-            isinstance(path, str) and path and not path.startswith("/")
+            isinstance(path, str)
+            and path
+            and not path.startswith("/")
             and ".." not in Path(path).parts
             for path in watch
         ):
@@ -110,7 +112,8 @@ def select_modules(
         sorted(
             name
             for name in modules
-            if name in selected or selected.intersection(dependency_closure(modules, name))
+            if name in selected
+            or selected.intersection(dependency_closure(modules, name))
         )
     )
 
