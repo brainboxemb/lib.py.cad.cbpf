@@ -697,6 +697,36 @@ Review ComponentIR.operations, OccurrenceIR, OccurrencePatternIR, PlacementIR an
 
 Preserve ordered occurrence actions and exact target identity. Keep assembly-level ordering where required by the existing behavior. Do not impose a ShapeIR history or a geometry transformation on a component. Reuse existing collections where they already meet the rule.
 
+**Relative occurrence placement.** Today `_relative_place` calls
+`resolve_relative` and stores both the authored datum references and their
+calculated absolute position in PlacementIR. The owner validator calculates
+the same position again to check that stored snapshot. Keep the references,
+not the snapshot. PlacementIR stores XYZ (and optional rotation for at) for
+move, rotate and at. For align and on it stores the existing RelativePlacementIR
+payload, with exact support/child paths and the authored surface offset.
+The operation name is align or on, not at. No XYZ or rotation is stored or
+serialized for these relative actions; reject attempts to supply both forms.
+The target and the relative child root must be the same object.
+
+The existing OwnerPoses evaluator folds the ordered owner objects. A relative
+action resolves its own pose using the current preceding state, preserving
+symbolic coordinates, child orientation and the copy-time position of linked
+occurrences. Reuse the existing geometric calculation in assembly_placement.py.
+The frontend validates the requested action before registration using this
+same evaluator; the IR validates direct construction against the preceding
+owner objects. Remove validate_relative_snapshot: there is no second pose to
+compare. Component and occurrence definitions and all public method signatures
+stay unchanged.
+
+| Consumer | Intended change |
+| --- | --- |
+| PlacementIR, Pose.apply and OwnerPoses | Evaluate absolute actions from authored coordinates and relative actions from their references. Retain the single ordered owner collection. |
+| Frontend _relative_place | Register the authored action after IR validation, rather than a calculated at action. |
+| plan_assembly / SolidCraft assembly executor | Retain the existing planned pose and use its symbolic position for both capability checks and placement commands. Preserve the first-editable-placement, copy and joint restrictions. |
+| ModelIR parameter collection and owner_dict | Read the existing authored references and offset. Relative JSON retains the relative payload and correct operation name, without derived XYZ/rotation. |
+| Existing relative snapshot, assembly, placement and instance tests; assembly_alignment example | Verify the same exact copy-time support, symbolic declaration, geometry, invalid references, independent instances and evaluated pose. Reject stored relative coordinates or rotation at construction. Keep existing SolidCraft geometry and save/reopen checks. |
+
+
 #### A03.15 — IR serialization and consumers
 
 Review the JSON representation of every affected type, not just Move. Retain existing fields and tags when their meaning is unchanged; migrate names that no longer match their concrete types. Serialize the original operands and operations without a duplicate editable history or calculated geometry. Use move2d, move3d, mirror2d and copy2d as applicable. Define any necessary owner-local JSON references together with A07; do not introduce a general graph serialization format without a concrete requirement.
