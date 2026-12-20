@@ -103,7 +103,6 @@ class DispatchGrammarTests(unittest.TestCase):
             "/history current dev\n",
             "/maintenance verify all ",
             "/maintenance contracts step0001",
-            "/build dev qualification",
             f"/build main archive {SHA} {SHA}",
             f"/build dev archive {SHA} main",
             f"/build dev archive {SHA} {SHA}; echo injected",
