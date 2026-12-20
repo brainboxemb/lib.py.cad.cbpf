@@ -43,9 +43,9 @@ from cbpf.frontend.primitives3d import (
     Tube,
 )
 from cbpf.frontend.sketches.sketch import (
+    OperationReference,
+    ProfileSelection,
     Sketch,
-    SketchPattern,
-    SketchProfileSelection,
 )
 
 __all__ = [
@@ -83,8 +83,8 @@ __all__ = [
     "Text2D",
     "Sketch",
     "PathBuilder",
-    "SketchPattern",
-    "SketchProfileSelection",
+    "OperationReference",
+    "ProfileSelection",
     "Sphere",
     "TaperedBox",
     "Torus",

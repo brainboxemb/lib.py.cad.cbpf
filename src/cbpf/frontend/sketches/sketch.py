@@ -15,27 +15,27 @@ from cbpf.frontend.operations.extrusion import (
     create_extrusion,
     extrusion_distance,
 )
+from cbpf.frontend.operations.pattern import (
+    sketch_circular_pattern,
+    sketch_linear_pattern,
+    sketch_mirror,
+    sketch_rectangular_pattern,
+)
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.pattern_inputs import rectangular_inputs
 from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
     ProfileSelectionIR,
+    selectable_grid,
 )
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import Face, Reference
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import Shape2DIR, SketchIR
-from cbpf.ir.sketch_pattern import (
-    CircularPatternIR,
-    LocalSourceIR,
-    RectangularPatternIR,
-    SketchMirrorIR,
-    SketchOperationIR,
-)
+from cbpf.ir.sketch_pattern import LocalSourceIR, SketchOperationIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 from cbpf.shared.geometry.direction import Direction
@@ -171,7 +171,7 @@ class Sketch:
         through_all: bool = False,
         dir: Direction | None = None,
         name: str | None = None,
-        profiles: list[tuple[float, float]] | SketchProfileSelection | None = None,
+        profiles: list[tuple[float, float]] | ProfileSelection | None = None,
         taper_deg: Scalar = 0,
         start_offset: Scalar = 0,
         from_object: Plane | ConstructionPlane | None = None,
@@ -209,7 +209,7 @@ class Sketch:
             )
         extent = extrusion_distance(distance)
         selection: ProfileSelectionIR | None = None
-        if isinstance(profiles, SketchProfileSelection):
+        if isinstance(profiles, ProfileSelection):
             if profiles._owner is not self:
                 raise _scope_error("Profile selection belongs to another Sketch.")
             selection = profiles._intent
@@ -275,7 +275,7 @@ class Sketch:
 
     def linear_pattern(
         self,
-        source: Shape2D | SketchPattern,
+        source: Shape2D | OperationReference,
         *,
         count: Scalar | None = None,
         spacing: Scalar | None = None,
@@ -286,7 +286,7 @@ class Sketch:
         alignment: str = "start",
         reversed: bool = False,
         auto_suppress: bool = False,
-    ) -> SketchPattern:
+    ) -> OperationReference:
         """Repeat sketch geometry along one local in-plane direction.
 
         Args:
@@ -305,34 +305,23 @@ class Sketch:
         Returns:
             Handle to the associative row and its original source.
         """
-        if spacing_list is not None and not isinstance(spacing_list, list):
-            raise _scope_error("Expected a spacing list.")
-        operation = RectangularPatternIR(
-            self._pattern_source(source),
-            None if count is None else dimension_value(count),
-            None if spacing is None else dimension_value(spacing),
-            1,
-            None,
-            _pattern_direction(direction),
-            None,
-            alignment,
-            "start",
-            reversed,
-            False,
-            auto_suppress=auto_suppress,
-            extent=None if extent is None else dimension_value(extent),
-            spacing_list=(
-                None
-                if spacing_list is None
-                else tuple(dimension_value(v) for v in spacing_list)
-            ),
+        return sketch_linear_pattern(
+            self,
+            source,
+            count=count,
+            spacing=spacing,
+            extent=extent,
+            spacing_list=spacing_list,
             copy_at_end=copy_at_end,
+            direction=direction,
+            alignment=alignment,
+            reversed=reversed,
+            auto_suppress=auto_suppress,
         )
-        return self._add_pattern(operation)
 
     def rectangular_pattern(
         self,
-        source: Shape2D | SketchPattern,
+        source: Shape2D | OperationReference,
         *,
         count: tuple[Scalar | None, Scalar | None] | None = None,
         spacing: Scalar | tuple[Scalar | None, Scalar | None] | None = None,
@@ -342,7 +331,7 @@ class Sketch:
         alignment: str | tuple[str, str] = "start",
         reversed: bool | tuple[bool, bool] = False,
         suppress: list[tuple[int, int]] | None = None,
-    ) -> SketchPattern:
+    ) -> OperationReference:
         """Repeat geometry along the two orthogonal local sketch axes.
 
         Args:
@@ -359,89 +348,53 @@ class Sketch:
         Returns:
             Handle to the associative grid and its original source.
         """
-        counts, pitches, extents, gaps, ends = rectangular_inputs(
-            count,
-            spacing,
-            extent,
-            spacing_list,
-            copy_at_end,
-            code="INVALID_SKETCH_CONTEXT",
+        return sketch_rectangular_pattern(
+            self,
+            source,
+            count=count,
+            spacing=spacing,
+            extent=extent,
+            spacing_list=spacing_list,
+            copy_at_end=copy_at_end,
+            alignment=alignment,
+            reversed=reversed,
+            suppress=suppress,
         )
-        align = alignment if isinstance(alignment, tuple) else (alignment, alignment)
-        reverse = reversed if isinstance(reversed, tuple) else (reversed, reversed)
-        if len(align) != 2 or len(reverse) != 2:
-            raise _scope_error("Expected two values for each rectangular pattern pair.")
-        # Retain the legacy shared-pitch command, but never inherit a derived
-        # first-axis distance or discard an explicitly provided second pitch.
-        inherit = (
-            spacing is not None
-            and not isinstance(spacing, tuple)
-            and extents[0] is None
-            and gaps[0] is None
-            and not ends[0]
-            and extents[1] is None
-            and gaps[1] is None
-            and not ends[1]
-        )
-        extended = any(value is not None for value in (*extents, *gaps)) or any(ends)
-        operation = RectangularPatternIR(
-            self._pattern_source(source),
-            counts[0],
-            pitches[0],
-            counts[1],
-            None if inherit else pitches[1],
-            (1, 0),
-            (0, 1) if extended else None,
-            align[0],
-            align[1],
-            reverse[0],
-            reverse[1],
-            () if suppress is None else tuple(suppress),
-            extent=extents[0],
-            spacing_list=gaps[0],
-            copy_at_end=ends[0],
-            extent2=extents[1],
-            spacing_list2=gaps[1],
-            copy_at_end2=ends[1],
-        )
-        return self._add_pattern(operation)
 
     def circular_pattern(
         self,
-        source: Shape2D | SketchPattern,
+        source: Shape2D | OperationReference,
         *,
         count: Scalar,
         center: tuple[float, float] | None = None,
         angle: Scalar = 360,
         alignment: str = "start",
         reversed: bool = False,
-    ) -> SketchPattern:
+    ) -> OperationReference:
         """Repeat sketch geometry around a fixed local center."""
-        operation = CircularPatternIR(
-            self._pattern_source(source),
-            dimension_value(count),
-            (0, 0) if center is None else center,
-            dimension_value(angle),
-            alignment,
-            reversed,
-        )
-        return self._add_pattern(operation)
-
-    def mirror(self, source: Shape2D | SketchPattern, axis: Axis) -> SketchPattern:
-        """Return only native reflected copies across a local X or Y axis."""
-        if not isinstance(axis, Axis):
-            raise _scope_error("Sketch mirror requires Axis.X or Axis.Y.")
-        return self._add_pattern(
-            SketchMirrorIR(self._pattern_source(source), axis.value)
+        return sketch_circular_pattern(
+            self,
+            source,
+            count=count,
+            center=center,
+            angle=angle,
+            alignment=alignment,
+            reversed=reversed,
         )
 
-    def _pattern_source(self, source: Shape2D | SketchPattern) -> LocalSourceIR:
+    def mirror(
+        self, source: Shape2D | OperationReference, axis: Axis
+    ) -> OperationReference:
+        """Return only reflected copies across a local X or Y axis."""
+        return sketch_mirror(self, source, axis)
+
+    def _pattern_source(self, source: Shape2D | OperationReference) -> LocalSourceIR:
         from cbpf.frontend.shapes.shape2d import Shape2D
 
         if active_sketch() is not self:
             raise _scope_error("Patterns must be authored inside the owning Sketch.")
         builder = self._active_builder()
-        if isinstance(source, SketchPattern):
+        if isinstance(source, OperationReference):
             if source._owner is self and 0 <= source._index < builder.operation_count:
                 return LocalSourceIR("operation", source._index)
         elif isinstance(source, Shape2D) and source._owner is self:
@@ -449,9 +402,17 @@ class Sketch:
             return LocalSourceIR("entity", source._index)
         raise _scope_error("Pattern source must belong to this Sketch.")
 
-    def _add_pattern(self, operation: SketchOperationIR) -> SketchPattern:
+    def _add_pattern(self, operation: SketchOperationIR) -> OperationReference:
         index = self._active_builder().append_operation(operation)
-        return SketchPattern(self, index)
+        return OperationReference(self, index)
+
+    def _resolve_operation(self, index: int) -> SketchOperationIR:
+        if self._intent is not None:
+            operations = self._intent.operations
+            if type(index) is not int or not 0 <= index < len(operations):
+                raise _scope_error("Expected an operation in this Sketch.")
+            return operations[index]
+        return self._active_builder().resolve_operation(index)
 
     def _append(self, entity: Shape2DIR) -> int:
         return self._active_builder().append_entity(entity)
@@ -478,39 +439,35 @@ class Sketch:
 
 
 @dataclass(frozen=True, eq=False)
-class SketchPattern:
-    """Handle for repeated source-inclusive or mirror-copy sketch curves."""
+class OperationReference:
+    """Owner-local reference to an authored sketch-level operation."""
 
     _owner: Sketch
     _index: int
 
-    def select(self, indices: list[tuple[int, int]]) -> SketchProfileSelection:
+    def select(self, indices: list[tuple[int, int]]) -> ProfileSelection:
         """Select initial normal grid positions for extrusion."""
-        return SketchProfileSelection(
-            self._owner, PatternProfileSelectionIR(self._index, tuple(indices))
-        )
+        return self._selection(indices, exclude=False)
 
-    def exclude(self, indices: list[tuple[int, int]]) -> SketchProfileSelection:
+    def exclude(self, indices: list[tuple[int, int]]) -> ProfileSelection:
         """Select remaining initial normal grid positions for extrusion."""
-        return SketchProfileSelection(
-            self._owner, PatternProfileSelectionIR(self._index, tuple(indices), True)
+        return self._selection(indices, exclude=True)
+
+    def _selection(
+        self, indices: list[tuple[int, int]], *, exclude: bool
+    ) -> ProfileSelection:
+        selectable_grid(
+            self._owner._resolve_operation(self._index),
+            lambda index: self._owner._resolve_entity(index).entity_geometry(),
+        )
+        return ProfileSelection(
+            self._owner, PatternProfileSelectionIR(self._index, tuple(indices), exclude)
         )
 
 
 @dataclass(frozen=True, eq=False)
-class SketchProfileSelection:
+class ProfileSelection:
     """Owner-local selection for a subsequent sketch extrusion."""
 
     _owner: Sketch
-    _intent: PatternProfileSelectionIR
-
-
-def _pattern_direction(direction: Axis | Vector) -> tuple[float, float]:
-    if direction is Axis.X:
-        return (1, 0)
-    if direction is Axis.Y:
-        return (0, 1)
-    if isinstance(direction, Vector) and direction.z == 0:
-        x, y, _ = direction.unit_vector()
-        return (x, y)
-    raise _scope_error("Pattern direction must lie in the sketch plane.")
+    _intent: ProfileSelectionIR

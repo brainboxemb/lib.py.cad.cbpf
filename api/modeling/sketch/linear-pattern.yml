@@ -71,7 +71,7 @@ usage:
           seed = Circle2D(d=4)
           sketch.linear_pattern(seed, spacing=30, extent=80, copy_at_end=True)
 parameters:
-  - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
+  - {name: source, type: "Shape2D | OperationReference", description: Earlier geometry in this Sketch.}
   - {name: count, type: "Scalar | None", kind: keyword-only, default: null, description: "Number including the original; omit only with spacing and extent."}
   - {name: spacing, type: "Scalar | None", kind: keyword-only, default: null, description: "Signed nonzero pitch with count; positive pitch with extent, in mm."}
   - {name: extent, type: "Scalar | None", kind: keyword-only, default: null, description: Positive total first-to-last distance in mm.}
@@ -81,7 +81,7 @@ parameters:
   - {name: alignment, type: str, kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: bool, kind: keyword-only, default: false, description: Reverse the row direction.}
   - {name: auto_suppress, type: bool, kind: keyword-only, default: false, description: Suppress the exclusive applied cut when a later count becomes zero.}
-returns: SketchPattern
+returns: OperationReference
 return_description: The original geometry and its copies for subsequent sketch operations.
 examples:
   - name: Linear holes

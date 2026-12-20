@@ -138,6 +138,12 @@ class SketchBuilder:
         """Count sketch-level operations, independently of entity histories."""
         return len(self._operations)
 
+    def resolve_operation(self, index: int) -> SketchOperationIR:
+        """Read an existing operation in the temporary sketch collection."""
+        if type(index) is not int or not 0 <= index < len(self._operations):
+            raise _scope_error("Expected an operation in this Sketch.")
+        return self._operations[index]
+
     def append_operation(self, operation: SketchOperationIR) -> int:
         """Assign an index in the separate sketch operation collection."""
         if self.chain is not None:

@@ -1,8 +1,8 @@
 explicit_enum_values: true
 effective_method_inventory: true
 shape: cbpf.frontend.shapes.shape3d.Shape3D
-method_owners: [cbpf.OccurrencePattern, cbpf.Plane, cbpf.ConstructionPlane, cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.Path2D, cbpf.frontend.shapes.shape2d.Shape2D, cbpf.Sketch, cbpf.PathBuilder, cbpf.Component, cbpf.Assembly, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
-result_types: [cbpf.OccurrencePattern, cbpf.PathBuilder, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+method_owners: [cbpf.OccurrencePattern, cbpf.Plane, cbpf.ConstructionPlane, cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.Path2D, cbpf.frontend.shapes.shape2d.Shape2D, cbpf.Sketch, cbpf.PathBuilder, cbpf.Component, cbpf.Assembly, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.OperationReference, cbpf.ProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+result_types: [cbpf.OccurrencePattern, cbpf.PathBuilder, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.OperationReference, cbpf.ProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
 functions: [cbpf.cut, cbpf.grow, cbpf.shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
@@ -688,7 +688,7 @@ operations:
   sketch.rectangular-pattern:
     symbols: [cbpf.Sketch.rectangular_pattern]
     owner: cbpf.Sketch
-    return_type: cbpf.SketchPattern
+    return_type: cbpf.OperationReference
     evidence: cbpf.Sketch
     evidence_case: sketch_pattern_rectangular
     stub: not verified
@@ -696,7 +696,7 @@ operations:
   sketch.circular-pattern:
     symbols: [cbpf.Sketch.circular_pattern]
     owner: cbpf.Sketch
-    return_type: cbpf.SketchPattern
+    return_type: cbpf.OperationReference
     evidence: cbpf.Sketch
     evidence_case: sketch_pattern_circular
     stub: not verified
@@ -704,31 +704,31 @@ operations:
   sketch.mirror:
     symbols: [cbpf.Sketch.mirror]
     owner: cbpf.Sketch
-    return_type: cbpf.SketchPattern
+    return_type: cbpf.OperationReference
     evidence: cbpf.Sketch
     evidence_case: sketch_pattern_mirror
     stub: not verified
 
   sketch.select:
-    symbols: [cbpf.SketchPattern.select]
-    owner: cbpf.SketchPattern
-    return_type: cbpf.SketchProfileSelection
-    evidence: cbpf.SketchProfileSelection
+    symbols: [cbpf.OperationReference.select]
+    owner: cbpf.OperationReference
+    return_type: cbpf.ProfileSelection
+    evidence: cbpf.ProfileSelection
     evidence_case: profile_grid_select
     stub: not verified
 
   sketch.exclude:
-    symbols: [cbpf.SketchPattern.exclude]
-    owner: cbpf.SketchPattern
-    return_type: cbpf.SketchProfileSelection
-    evidence: cbpf.SketchProfileSelection
+    symbols: [cbpf.OperationReference.exclude]
+    owner: cbpf.OperationReference
+    return_type: cbpf.ProfileSelection
+    evidence: cbpf.ProfileSelection
     evidence_case: profile_grid_exclude
     stub: not verified
 
   sketch.linear-pattern:
     symbols: [cbpf.Sketch.linear_pattern]
     owner: cbpf.Sketch
-    return_type: cbpf.SketchPattern
+    return_type: cbpf.OperationReference
     evidence: cbpf.Sketch
     evidence_case: sketch_pattern_linear
     stub: not verified

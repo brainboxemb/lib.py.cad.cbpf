@@ -7,6 +7,18 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "frontend/operations/pattern.py": {
+            "__future__",
+            "typing",
+            "cbpf.frontend.construction.sketch",
+            "cbpf.frontend.parameters",
+            "cbpf.frontend.pattern_inputs",
+            "cbpf.frontend.shapes.shape2d",
+            "cbpf.frontend.sketches.sketch",
+            "cbpf.ir.sketch_pattern",
+            "cbpf.shared.geometry.axis",
+            "cbpf.shared.geometry.vector",
+        },
         "frontend/operations/extrusion.py": {
             "cbpf.ir.geometry",
             "dataclasses",
@@ -852,8 +864,8 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.construction.path",
             "cbpf.frontend.construction.sketch",
             "cbpf.frontend.operations.extrusion",
+            "cbpf.frontend.operations.pattern",
             "cbpf.frontend.parameters",
-            "cbpf.frontend.pattern_inputs",
             "cbpf.frontend.primitives2d.path",
             "cbpf.frontend.shapes.shape2d",
             "cbpf.frontend.shapes.shape3d",
@@ -1101,6 +1113,9 @@ def test_layer_dependencies() -> None:
         "shared/geometry/axis.py": {"enum", "cbpf.shared.geometry.vector"},
         "shared/geometry/direction.py": {"enum"},
         "ir/profile_selection.py": {
+            "collections.abc",
+            "cbpf.ir.primitives2d.circle",
+            "cbpf.ir.primitives2d.profile",
             "cbpf.ir.pattern_quantities",
             "math",
             "dataclasses",

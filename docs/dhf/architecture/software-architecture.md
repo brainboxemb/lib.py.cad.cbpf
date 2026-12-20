@@ -249,8 +249,8 @@ class SketchIR
 class PathBuilder
 class Path2D
 class PathIR
-class SketchPattern
-class SketchProfileSelection
+class OperationReference
+class ProfileSelection
 class Shape2DIR
 class SketchOperationIR
 Sketch --> "0..1" SketchBuilder : during construction
@@ -264,9 +264,9 @@ Shape2D <|-- Path2D
 Shape2DIR <|-- PathIR
 Path2D ..> PathIR : resolves through owner or own IR
 Shape2D --> "0..1" Sketch : owner and index
-SketchPattern --> Sketch : owner and operation index
-SketchPattern ..> SketchProfileSelection : select or exclude
-SketchProfileSelection --> Sketch : exact owner
+OperationReference --> Sketch : owner and operation index
+OperationReference ..> ProfileSelection : select or exclude
+ProfileSelection --> Sketch : exact owner
 SketchIR --> "0..*" Shape2DIR : immutable expressions
 SketchIR --> "0..*" SketchOperationIR : immutable patterns
 ```
@@ -276,7 +276,11 @@ outside a sketch. Inside a sketch it holds the owner and local index only.
 Move and in-place mirror update that index with an operation that retains
 its original source; an independent copy receives a new index. Named
 contour reads resolve the current expression during construction or in the
-completed IR. Pattern handles use a separate operation index.
+completed IR. Operation references use a separate operation index; profile selection
+keeps the exact sketch owner and typed selection intent. The frontend and IR
+use the same selectable-grid rule. Sketch methods delegate pattern construction
+to `frontend/operations/pattern.py`, which reuses the existing rectangular
+input conversion and neutral pattern quantities.
 
 ```mermaid
 flowchart TD
