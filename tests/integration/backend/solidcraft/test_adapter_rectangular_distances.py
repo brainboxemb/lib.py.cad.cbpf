@@ -11,7 +11,7 @@ from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.geometry import Faces, Plane
 
 
@@ -73,7 +73,7 @@ def test_adapter_independent_rectangular_replay(
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(0, 200, 0), name="Witness")
     if is_sketch:
         row = RectangularPatternIR(
-            PatternSourceIR(0),
+            LocalSourceIR("entity", 0),
             counts[0],
             pitches[0],
             counts[1],

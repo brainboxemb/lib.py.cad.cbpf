@@ -11,7 +11,7 @@ from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.geometry import Faces, Plane
 
 
@@ -94,7 +94,7 @@ def test_adapter_count_extent_original_only_replay(
             ]
         else:
             pattern = RectangularPatternIR(
-                PatternSourceIR(0),
+                LocalSourceIR("entity", 0),
                 n,
                 None,
                 1,
@@ -281,7 +281,7 @@ def test_adapter_extent_selected_profiles(
     stock = Shape3DIR(BoxIR(240, 40, 8), name="Plate")
     length = ParameterIR("extent_mm", LiteralIR(90), "mm")
     pattern = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         count,
         None,
         1,
@@ -529,7 +529,7 @@ def test_adapter_linear_distance_replay(
     with native_session(output, command, role="build") as backend:
         if kind == "sketch":
             pattern = RectangularPatternIR(
-                PatternSourceIR(0),
+                LocalSourceIR("entity", 0),
                 n,
                 pitch,
                 1,
@@ -665,7 +665,7 @@ def test_adapter_nonuniform_selected_profiles(
         initial = 80
         edits = (("extent_mm", 90, 90), ("extent_mm", 110, 90), ("extent_mm", 80, 80))
     row = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         count,
         spacing,
         1,

@@ -11,7 +11,7 @@ from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.geometry import Faces, Plane
 
 
@@ -268,7 +268,7 @@ def test_adapter_signed_sketch_saved_edits(
     omission = (1, 0) if grid else (0, 0) if centered else (1, 0)
     omitted_slot = (2, 1 if grid else 0)
     pattern = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         count,
         pitch,
         2 if grid else 1,
@@ -385,7 +385,7 @@ def test_adapter_signed_selected_profiles(
     pitch = ParameterIR("pitch_mm", LiteralIR(-15), "mm")
     second = ParameterIR("second_mm", LiteralIR(-12), "mm") if grid else None
     pattern = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         4,
         pitch,
         2 if grid else 1,
