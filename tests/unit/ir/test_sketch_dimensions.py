@@ -10,12 +10,12 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
-from cbpf.ir.primitives2d.open_path import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,
     LineSegmentIR,
     PathIR,
     PathVertexIR,
+    TangentArcSegmentIR,
 )
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.scalar import LiteralIR
@@ -233,14 +233,14 @@ def test_open_line_dimensions():
         (LineSegmentIR("line"),),
         closed=False,
     )
-    target = SketchReferenceIR("curve", 0, member=0)
+    target = SketchReferenceIR("curve", 0, 0)
     sketch = SketchIR(
         "Line",
         Plane.XY,
         (chain,),
         dimensions=SketchDimensionsIR(
             (0,),
-            (SketchReferenceIR("vertex", 0, member=0),),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchLengthDimensionIR(target, "length", 20),
                 SketchAngleDimensionIR(target, "angle", 135),
@@ -277,9 +277,9 @@ def test_geometric_constraints_keep_owner_local_intent():
     When: Serialize the typed relationships.
     Then: Preserve the exact operands and explicit origin reference.
     """
-    first = SketchReferenceIR("curve", 0, member=0)
-    second = SketchReferenceIR("curve", 0, member=1)
-    start = SketchReferenceIR("vertex", 0, member=0)
+    first = SketchReferenceIR("curve", 0, 0)
+    second = SketchReferenceIR("curve", 0, 1)
+    start = SketchReferenceIR("vertex", 0, 0)
     origin = SketchReferenceIR("origin")
     chain = PathIR(
         (PathVertexIR((1, 1)), PathVertexIR((10, 2)), PathVertexIR((11, 12)),),
@@ -370,7 +370,7 @@ def test_independent_point_coordinates():
     When: Serialize the sketch and resolve parameter declarations.
     Then: Preserve both axis roles, the target and the original expressions.
     """
-    target = SketchReferenceIR("vertex", 0, member=1)
+    target = SketchReferenceIR("vertex", 0, 1)
     x = ParameterIR("end_x", LiteralIR(12))
     y = ParameterIR("end_y", LiteralIR(8))
     sketch = SketchIR(
@@ -385,7 +385,7 @@ def test_independent_point_coordinates():
         ),
         dimensions=SketchDimensionsIR(
             (0,),
-            (SketchReferenceIR("vertex", 0, member=0),),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchCoordinateDimensionIR(target, "x", x),
                 SketchCoordinateDimensionIR(target, "y", y),
@@ -420,7 +420,7 @@ def test_unqualified_coordinate_values(value):
     Then: Refuse the unsupported value rather than silently normalize it.
     """
     with pytest.raises(ForgeError):
-        SketchCoordinateDimensionIR(SketchReferenceIR("vertex", 0, member=1), "x", value)
+        SketchCoordinateDimensionIR(SketchReferenceIR("vertex", 0, 1), "x", value)
 
 
 @pytest.mark.parametrize("kind", ["curve", "origin", "axis_x", "axis_y"])
@@ -440,7 +440,7 @@ def test_duplicate_coordinate_axis():
     When: Validate the complete sketch.
     Then: Reject the duplicate axis even if both values agree.
     """
-    target = SketchReferenceIR("vertex", 0, member=1)
+    target = SketchReferenceIR("vertex", 0, 1)
     with pytest.raises(ForgeError, match="Duplicate driving point coordinate"):
         SketchIR(
             "Coordinates",
@@ -454,7 +454,7 @@ def test_duplicate_coordinate_axis():
             ),
             dimensions=SketchDimensionsIR(
                 (0,),
-                (SketchReferenceIR("vertex", 0, member=0),),
+                (SketchReferenceIR("vertex", 0, 0),),
                 (
                     SketchCoordinateDimensionIR(target, "x", 12),
                     SketchCoordinateDimensionIR(target, "x", 12),
@@ -513,13 +513,13 @@ def test_coordinate_parameter_cannot_also_drive_angle():
         ),
         dimensions=SketchDimensionsIR(
             (0,),
-            (SketchReferenceIR("vertex", 0, member=0),),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchCoordinateDimensionIR(
-                    SketchReferenceIR("vertex", 0, member=1), "x", value
+                    SketchReferenceIR("vertex", 0, 1), "x", value
                 ),
                 SketchAngleDimensionIR(
-                    SketchReferenceIR("curve", 0, member=0), "angle", value
+                    SketchReferenceIR("curve", 0, 0), "angle", value
                 ),
             ),
         ),
@@ -548,10 +548,10 @@ def test_coordinate_requires_existing_vertex(member):
             ),
             dimensions=SketchDimensionsIR(
                 (0,),
-                (SketchReferenceIR("vertex", 0, member=0),),
+                (SketchReferenceIR("vertex", 0, 0),),
                 (
                     SketchCoordinateDimensionIR(
-                        SketchReferenceIR("vertex", 0, member=member), "x", 12
+                        SketchReferenceIR("vertex", 0, member), "x", 12
                     ),
                 ),
             ),
@@ -602,10 +602,10 @@ def test_related_open_arc_intent():
         (LineSegmentIR("lead"), ArcThroughSegmentIR("arc", (13, 1))),
         closed=False,
     )
-    arc = SketchReferenceIR("curve", 0, member=1)
+    arc = SketchReferenceIR("curve", 0, 1)
     relation = SketchDimensionsIR(
         (0,),
-        (SketchReferenceIR("vertex", 0, member=0),),
+        (SketchReferenceIR("vertex", 0, 0),),
         (SketchLengthDimensionIR(arc, "radius", 5),),
     )
     sketch = SketchIR("OpenArc", Plane.XY, (chain,), dimensions=relation)
@@ -651,8 +651,8 @@ def test_open_arc_seed_boundaries():
     points = ((0, 0), (10, 0), (15, 5))
     relation = SketchDimensionsIR(
         (0,),
-        (SketchReferenceIR("vertex", 0, member=0),),
-        (SketchLengthDimensionIR(SketchReferenceIR("curve", 0, member=0), "length", 10),),
+        (SketchReferenceIR("vertex", 0, 0),),
+        (SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 0), "length", 10),),
     )
     for segment, message in (
         (ArcThroughSegmentIR("arc", (ParameterIR("x", LiteralIR(13)), 1)), "Symbolic"),
@@ -943,7 +943,7 @@ def test_sketch_relationships_share_authored_curve_classification():
         ),
         (
             SketchIR("Tangent", Plane.XY, (chain,)),
-            SketchReferenceIR("curve", 0, member=1),
+            SketchReferenceIR("curve", 0, 1),
             tangent,
             (),
         ),

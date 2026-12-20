@@ -25,7 +25,6 @@ from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.open_path import OpenChainIR
 from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,
     LineSegmentIR,
@@ -354,7 +353,7 @@ def test_geometric_reply_must_prove_new_constraint(change):
 
 
 def _coordinate_sketch():
-    end = SketchReferenceIR("vertex", 0, member=1)
+    end = SketchReferenceIR("vertex", 0, 1)
     return SketchIR(
         "Coordinate",
         Plane.XY,
@@ -367,7 +366,7 @@ def _coordinate_sketch():
         ),
         dimensions=SketchDimensionsIR(
             (0,),
-            (SketchReferenceIR("vertex", 0, member=0),),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchCoordinateDimensionIR(end, "x", 12),
                 SketchCoordinateDimensionIR(end, "y", 8),
@@ -565,10 +564,10 @@ def test_open_arc_observed_continuation():
         (chain,),
         dimensions=SketchDimensionsIR(
             (0,),
-            (SketchReferenceIR("vertex", 0, member=0),),
+            (SketchReferenceIR("vertex", 0, 0),),
             (
                 SketchLengthDimensionIR(
-                    SketchReferenceIR("curve", 0, member=1), "radius", 5
+                    SketchReferenceIR("curve", 0, 1), "radius", 5
                 ),
             ),
         ),

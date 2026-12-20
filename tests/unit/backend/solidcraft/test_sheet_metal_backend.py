@@ -15,8 +15,12 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.primitives2d.open_path import OpenChainIR, TangentArcSegmentIR
-from cbpf.ir.primitives2d.path import LineSegmentIR
+from cbpf.ir.primitives2d.path import (
+    LineSegmentIR,
+    PathIR,
+    PathVertexIR,
+    TangentArcSegmentIR,
+)
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR

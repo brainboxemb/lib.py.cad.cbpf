@@ -8,12 +8,12 @@ from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
-from cbpf.ir.primitives2d.open_path import OpenChainIR, TangentArcSegmentIR
 from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,
     LineSegmentIR,
     PathIR,
     PathVertexIR,
+    TangentArcSegmentIR,
 )
 from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
@@ -126,7 +126,7 @@ def test_open_chain_terminal_and_arc_center():
         "member": 2,
     }
     assert sketch_reference(sketch, chain, "center", 1) == SketchReferenceIR(
-        "center", 0, member=1
+        "center", 0, 1
     )
     assert resolve_sketch_reference(sketch, b) is chain
 
