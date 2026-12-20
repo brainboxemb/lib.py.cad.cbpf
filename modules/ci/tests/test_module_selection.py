@@ -8,15 +8,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forge_dev_ci.module_selection import main
-from forge_dev_tools.change_paths import changed_paths
-from forge_dev_tools.module_selection import (
+from forge_dev_ci.module_selection import (
+    changed_paths,
     execution_matrix,
     load_modules,
+    main,
     manual_selection,
-    resolve_module_request,
-    resolve_policy_modules,
-    resolve_static_owners,
     select_modules,
 )
 
@@ -54,42 +51,6 @@ class ModuleSelectionTests(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-qm", path)
         return self.git("rev-parse", "HEAD")
-
-    def test_explicit_module_request_does_not_expand_dependencies(self):
-        modules = load_modules(self.root)
-        self.assertEqual(resolve_module_request(modules, ["pages", "build"]), ("build", "pages"))
-        self.assertEqual(resolve_module_request(modules, []), ())
-        self.assertEqual(resolve_module_request(modules, "all"), tuple(sorted(modules)))
-        self.assertEqual(resolve_module_request(modules, "auto", ("build.yml",)), ())
-        self.assertEqual(
-            resolve_module_request(modules, "auto", ("api/feature/x.yml",)),
-            ("build", "documentation", "pages"),
-        )
-        for request in ("pages", ["pages", "pages"], ["missing"], [1], None):
-            with self.subTest(request=request), self.assertRaises(ValueError):
-                resolve_module_request(modules, request)
-
-    def test_mandatory_and_affected_owners_share_one_policy(self):
-        modules = load_modules(self.root)
-        config = {"modules": {
-            "draft": "auto",
-            "static": ["common", "build", "pages"],
-            "ready": {"required": ["ci", "build"], "affected": True},
-            "permanent": {"required": ["build"], "affected": False},
-        }}
-        paths = ("modules/pages/src/a.py", "build.yml")
-        self.assertEqual(resolve_policy_modules(modules, config, "draft", paths), ("pages",))
-        self.assertEqual(
-            resolve_policy_modules(modules, config, "ready", paths),
-            ("build", "ci", "pages"),
-        )
-        self.assertEqual(resolve_policy_modules(modules, config, "permanent", paths), ("build",))
-        self.assertEqual(resolve_static_owners(modules, config, "draft", ("pages",)), ("pages",))
-        static = resolve_static_owners(modules, config, "permanent", ("build",))
-        self.assertEqual(static, ("build", "common", "pages"))
-        matrix = execution_matrix(modules, static, suite_owners=("build",), static_owners=static)
-        self.assertEqual([(row["module"], row["suite"], row["static"]) for row in matrix],
-                         [("build", "true", "true"), ("common", "false", "true"), ("pages", "false", "true")])
 
     def test_self_and_watch_include_reverse_dependency_closure(self):
         modules = load_modules(self.root)
@@ -182,120 +143,10 @@ class ModuleSelectionTests(unittest.TestCase):
             "module": "pages",
             "packages": "./modules/common ./modules/documentation ./modules/pages",
             "runner": "unittest",
-            "mode": "installed",
         }])
         self.assertEqual(manual_selection(modules, "all"), tuple(sorted(modules)))
         with self.assertRaises(ValueError):
             manual_selection(modules, "missing")
-
-    def test_source_matrix_preserves_owner_and_dependency_closure(self):
-        modules = load_modules(self.root)
-        installed, = execution_matrix(modules, ("pages",))
-        source, = execution_matrix(modules, ("pages",), mode="source")
-        self.assertEqual(source, installed | {"mode": "source"})
-        with self.assertRaisesRegex(ValueError, "Unknown module test mode"):
-            execution_matrix(modules, ("pages",), mode="invalid")
-
-    def test_draft_markdown_update_does_not_repeat_owner_tests(self):
-        event = self.root / "event.json"
-        output = self.root / "github-output"
-        old = Path.cwd()
-        try:
-            os.chdir(self.root)
-            for draft, action, latest, expected in (
-                (True, "synchronize", ("review.md",), []),
-                (True, "synchronize", ("modules/pages/source.py",), ["pages"]),
-                (True, "opened", ("review.md",), ["pages"]),
-                (False, "synchronize", ("review.md",), ["pages"]),
-                (False, "ready_for_review", ("review.md",), ["pages"]),
-            ):
-                with self.subTest(draft=draft, action=action, latest=latest):
-                    event.write_text(json.dumps({
-                        "action": action, "pull_request": {"draft": draft},
-                    }))
-                    output.unlink(missing_ok=True)
-                    with patch.dict(os.environ, {
-                        "GITHUB_EVENT_NAME": "pull_request",
-                        "GITHUB_EVENT_PATH": str(event),
-                        "GITHUB_OUTPUT": str(output),
-                    }):
-                        with patch(
-                            "forge_dev_ci.module_selection.changed_paths",
-                            side_effect=[("modules/pages/source.py",), latest],
-                        ):
-                            main()
-                    matrix = json.loads(output.read_text().splitlines()[1][7:])
-                    self.assertEqual(
-                        [row["module"] for row in matrix["include"]], expected
-                    )
-        finally:
-            os.chdir(old)
-
-    def test_pr_and_manual_module_modes(self):
-        event = self.root / "event.json"
-        output = self.root / "github-output"
-        old = Path.cwd()
-        try:
-            os.chdir(self.root)
-            for event_name, draft, paths, expected in (
-                ("pull_request", True, ("modules/pages/source.py",), "source"),
-                ("pull_request", True, ("modules/pages/source.py", "build.yml"), "installed"),
-                ("pull_request", False, ("modules/pages/source.py",), "installed"),
-                ("workflow_dispatch", True, (), "installed"),
-            ):
-                with self.subTest(event_name=event_name, draft=draft, paths=paths):
-                    event.write_text(json.dumps({
-                        "action": "opened", "pull_request": {"draft": draft},
-                        "inputs": {"module": "pages"},
-                    }))
-                    output.unlink(missing_ok=True)
-                    with patch.dict(os.environ, {
-                        "GITHUB_EVENT_NAME": event_name,
-                        "GITHUB_EVENT_PATH": str(event),
-                        "GITHUB_OUTPUT": str(output),
-                    }):
-                        with patch(
-                            "forge_dev_ci.module_selection.changed_paths",
-                            return_value=paths,
-                        ):
-                            main()
-                    matrix = json.loads(output.read_text().splitlines()[1][7:])
-                    self.assertTrue(matrix["include"])
-                    self.assertEqual(
-                        {row["mode"] for row in matrix["include"]}, {expected}
-                    )
-        finally:
-            os.chdir(old)
-
-    def test_followup_selects_affected_owners_not_all_requested_modules(self):
-        event = self.root / "event.json"
-        event.write_text(json.dumps({"inputs": {"module": "all"}}))
-        output = self.root / "github-output"
-        old = Path.cwd()
-        try:
-            os.chdir(self.root)
-            with patch.dict(os.environ, {
-                "GITHUB_EVENT_NAME": "workflow_dispatch",
-                "GITHUB_EVENT_PATH": str(event),
-                "GITHUB_OUTPUT": str(output),
-                "PARENT_RUN": "123:1",
-                "PR_BASE_SHA": "a" * 40,
-                "PR_HEAD_SHA": "b" * 40,
-                "PR_DRAFT": "true",
-            }):
-                with patch(
-                    "forge_dev_ci.module_selection.changed_paths",
-                    return_value=("modules/pages/source.py",),
-                ) as diff:
-                    main()
-                diff.assert_called_once_with(self.root, {"pull_request": {
-                    "base": {"sha": "a" * 40}, "head": {"sha": "b" * 40},
-                }})
-            matrix = json.loads(output.read_text().splitlines()[1][7:])
-            self.assertEqual([row["module"] for row in matrix["include"]], ["pages"])
-            self.assertEqual(matrix["include"][0]["mode"], "source")
-        finally:
-            os.chdir(old)
 
     def test_metadata_rejects_unknown_dependencies_and_cycles(self):
         self.owner("pages", "self", ["missing"])

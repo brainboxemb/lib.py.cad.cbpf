@@ -17,59 +17,6 @@ from forge_dev_ci import workflow
 
 
 class WorkflowTests(unittest.TestCase):
-    def test_separate_package_workflow_contains_only_selection_and_matrix(self):
-        root = Path(__file__).resolve().parents[3]
-        config = yaml.safe_load(
-            (root / ".github/workflows/module-tests.yml").read_text(encoding="utf-8")
-        )
-        self.assertEqual(config["name"], "Package tests")
-        self.assertEqual(set(config["jobs"]), {"module-select", "module-tests"})
-        matrix = config["jobs"]["module-tests"]
-        self.assertEqual(matrix["needs"], "module-select")
-        self.assertFalse(matrix["strategy"]["fail-fast"])
-        self.assertEqual(config["permissions"], {"contents": "read"})
-        self.assertEqual(
-            matrix["steps"][-1]["with"]["name"],
-            "module-${{ matrix.module }}-a${{ github.run_attempt }}",
-        )
-
-    def test_delivery_receivers_are_independent_and_guarded(self):
-        root = Path(__file__).resolve().parents[3] / ".github/workflows"
-        for filename, job_name in (
-            ("publish-results.yml", "publish-results"),
-            ("archive.yml", "archive-accepted"),
-            ("publish-agent.yml", "publish-agent"),
-        ):
-            with self.subTest(workflow=filename):
-                config = yaml.safe_load((root / filename).read_text())
-                self.assertEqual(set(config["jobs"]), {job_name})
-                job = config["jobs"][job_name]
-                self.assertEqual(config["permissions"], {"contents": "read"})
-                self.assertIn("github.ref_name == 'main'", job["if"])
-                self.assertNotIn("needs", job)
-                self.assertEqual(job["permissions"]["contents"], "write")
-                steps = job["steps"]
-                self.assertFalse(steps[0]["with"]["persist-credentials"])
-                self.assertEqual(steps[0]["with"]["ref"], "${{ github.sha }}")
-                source = next(
-                    i for i, step in enumerate(steps)
-                    if step.get("with", {}).get("path") == "accepted-source"
-                )
-                self.assertTrue(any("identity" == step.get("id") for step in steps[:source]))
-                for step in steps:
-                    if "run" in step:
-                        self.assertEqual(len(step["run"].splitlines()), 1)
-        archive = yaml.safe_load((root / "archive.yml").read_text())["jobs"]["archive-accepted"]
-        self.assertEqual(archive["concurrency"], {
-            "group": "archive-steps", "cancel-in-progress": False,
-        })
-        self.assertEqual(archive["steps"][-1]["if"], "inputs.mode == 'automatic'")
-        agent = yaml.safe_load((root / "publish-agent.yml").read_text())["jobs"]["publish-agent"]
-        self.assertIn("always()", agent["steps"][-1]["if"])
-        self.assertIn("steps.identity.outcome == 'success'", agent["steps"][-1]["if"])
-        self.assertIn("inputs.software || steps.agent.outcome == 'success'", agent["steps"][-1]["if"])
-        self.assertEqual(agent["steps"][-1]["run"], "python3 -m forge_dev_ci.delivery after-agent")
-
     def test_primary_workflow_contains_only_single_command_invocations(self):
         root = Path(__file__).resolve().parents[3]
         source = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
@@ -102,7 +49,7 @@ class WorkflowTests(unittest.TestCase):
             '--github-env "$GITHUB_ENV" '
         )
         for name, closure in (
-            ("module-select", "modules/{common,ci}"),
+            ("module-select", "modules/ci"),
             ("publish-agent", "modules/{common,documentation,verification}"),
         ):
             with self.subTest(job=name):
@@ -179,24 +126,11 @@ class WorkflowTests(unittest.TestCase):
                         evidence_sha=env["EVIDENCE_SHA"],
                     )
 
-    def test_resolved_owner_scope_allows_static_only_without_suite(self):
-        with patch.dict(os.environ, {
-            "MODULE_PLAN_DIGEST": "sha256:" + "a" * 64,
-            "MODULE_STATIC": "true", "MODULE_SUITE": "false",
-        }):
-            self.assertEqual(workflow.owner_checks(), ["static"])
-            os.environ["MODULE_SUITE"] = "true"
-            self.assertEqual(workflow.owner_checks(), ["static", "tests"])
-            os.environ["MODULE_SUITE"] = "false"
-            os.environ["MODULE_STATIC"] = "false"
-            with self.assertRaises(ValueError):
-                workflow.owner_checks()
-
     def test_module_test_preserves_installation_and_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             env = {
-                "MODULE": "pages", "RUNNER": "pytest", "MODULE_MODE": "installed",
+                "MODULE": "pages", "RUNNER": "pytest",
                 "PACKAGES": "./modules/common ./modules/pages[test]",
                 "RUNNER_TEMP": directory,
             }
@@ -221,70 +155,6 @@ class WorkflowTests(unittest.TestCase):
                         ])
                         self.assertTrue(commands[3][-1].endswith("pages.xml"))
                         self.assertTrue(all(call.kwargs["check"] for call in run.call_args_list))
-
-    def test_source_module_uses_only_exact_source_roots(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            expected = os.pathsep.join(str(root / p / "src") for p in (
-                "modules/common", "modules/pages",
-            ))
-            env = {
-                "MODULE": "pages", "RUNNER": "pytest", "MODULE_MODE": "source",
-                "PACKAGES": "./modules/common ./modules/pages[test]",
-                "RUNNER_TEMP": directory, "PYTHONPATH": "unrelated",
-            }
-            commands = []
-
-            def execute(command, **kwargs):
-                commands.append((command, dict(kwargs["env"])))
-                if "source_setup.py" in command[2]:
-                    Path(command[command.index("--github-env") + 1]).write_text(
-                        f"PYTHONPATH={expected}\n", encoding="utf-8"
-                    )
-
-            with patch.dict(os.environ, env):
-                with patch.object(workflow.venv, "EnvBuilder"):
-                    with patch.object(workflow.subprocess, "run", side_effect=execute):
-                        workflow.run_module_tests(root)
-            self.assertEqual(commands[0][0][-2:], [
-                "./modules/common", "./modules/pages",
-            ])
-            self.assertNotIn("PYTHONPATH", commands[0][1])
-            self.assertEqual(commands[1][0][1:], ["-m", "pip", "check"])
-            self.assertIn("forge_dev_tools.runner", commands[2][0][-1])
-            self.assertEqual(commands[3][0][1:4], ["-m", "pytest", "modules/pages/tests"])
-            self.assertTrue(all(
-                command_env["PYTHONPATH"] == expected
-                for _, command_env in commands[1:]
-            ))
-
-    def test_source_module_rejects_unexpected_import_roots(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            env = {
-                "MODULE": "ci", "RUNNER": "unittest", "MODULE_MODE": "source",
-                "PACKAGES": "./modules/ci", "RUNNER_TEMP": directory,
-            }
-
-            def execute(command, **kwargs):
-                Path(command[command.index("--github-env") + 1]).write_text(
-                    "PYTHONPATH=unexpected\n", encoding="utf-8"
-                )
-
-            with patch.dict(os.environ, env):
-                with patch.object(workflow.venv, "EnvBuilder"):
-                    with patch.object(workflow.subprocess, "run", side_effect=execute):
-                        with self.assertRaisesRegex(ValueError, "Unexpected module source roots"):
-                            workflow.run_module_tests(root)
-
-    def test_invalid_module_mode_is_rejected_before_setup(self):
-        with patch.dict(os.environ, {
-            "MODULE": "ci", "RUNNER": "unittest", "MODULE_MODE": "invalid",
-        }):
-            with patch.object(workflow.venv, "EnvBuilder") as builder:
-                with self.assertRaisesRegex(ValueError, "Unknown module test mode"):
-                    workflow.run_module_tests(Path.cwd())
-                builder.assert_not_called()
 
     def test_unittest_failure_is_not_hidden_by_log_capture(self):
         with tempfile.TemporaryDirectory() as directory:

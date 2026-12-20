@@ -281,9 +281,8 @@ class QualificationTests(unittest.TestCase):
             [run_fixture()], [job_fixture()],
         ]) as collection, patch.object(policy, "request", return_value={
             "parents": [{"sha": BASE}, {"sha": HEAD}], "tree": {"sha": TREE},
-        }), patch.object(policy, "require_module_acceptance") as packages:
+        }):
             self.assertEqual(policy.qualify(REPO, pr_fixture()), TREE)
-            packages.assert_called_once()
         self.assertIn("actions/workflows/ci.yml/runs?", collection.call_args_list[0].args[1])
         self.assertIn("actions/runs/100/jobs?", collection.call_args_list[1].args[1])
 
@@ -295,114 +294,6 @@ class QualificationTests(unittest.TestCase):
         }):
             with self.assertRaises(policy.Refused):
                 policy.qualify(REPO, pr_fixture())
-
-
-class ModuleAcceptanceTests(unittest.TestCase):
-    def setUp(self):
-        self.pr = pr_fixture()
-        self.run = run_fixture()
-        self.commit = {"tree": {"sha": TREE}}
-        self.config = {
-            "schema": 1, "modules": {}, "active_step": "step0185",
-            "steps": {"step0185": ["static", "unit", "docs", "integration", "backend"]},
-        }
-        self.plan = {
-            "repository": REPO, "head_repository": REPO,
-            "event": "pull_request", "ref": self.pr["head"]["ref"], "head_sha": HEAD,
-            "source_sha": TEST_MERGE, "tree_sha": TREE,
-            "draft": False, "module_mode": "installed",
-            "request_source": "ci.yml", "module_names": ["build", "ci"],
-            "module_static_names": ["build"],
-            "steps": self.config["steps"], "library_tests": [],
-        }
-
-    def test_legacy_policy_and_removal(self):
-        with patch.object(policy, "ci_config", return_value={"schema": 1}):
-            policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-        with patch.object(policy, "ci_config", side_effect=[self.config, {"schema": 1}]):
-            with self.assertRaisesRegex(policy.Refused, "removed"):
-                policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-
-    def test_docs_only_does_not_require_module_result(self):
-        with patch.object(policy, "ci_config", return_value=self.config), \
-             patch.object(policy, "pr_paths", return_value=("docs/plan.md",)):
-            policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-
-    def test_ready_requires_latest_exact_installed_matrix(self):
-        from forge_dev_ci import pr_followup
-
-        runs = [
-            {"id": 101, "run_number": 1, "run_attempt": 1,
-             "display_title": "Packages after 100:1",
-             "head_branch": self.pr["head"]["ref"], "head_sha": HEAD},
-            {"id": 102, "run_number": 2, "run_attempt": 2,
-             "display_title": "Packages after 100:1",
-             "head_branch": self.pr["head"]["ref"], "head_sha": HEAD},
-        ]
-        with patch.object(policy, "ci_config", return_value=self.config), \
-             patch.object(policy, "pr_paths", return_value=("modules/ci/src/a.py",)), \
-             patch.object(policy, "expected_module_scope", return_value=(("build", "ci"), ("build",))), \
-             patch.object(policy, "collection", return_value=runs), \
-             patch.object(pr_followup, "load_parent_plan", return_value=self.plan), \
-             patch.object(pr_followup, "verify_module_results") as verify:
-            from forge_dev_tools.evidence_archive import plan_digest
-            accepted = policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-            self.assertEqual(accepted, {
-                "run_id": 102, "run_attempt": 2, "plan_digest": plan_digest(self.plan),
-            })
-            verify.assert_called_once_with(REPO, self.plan, "102:2")
-            verify.side_effect = ValueError("matrix failed")
-            with self.assertRaisesRegex(policy.Refused, "matrix failed"):
-                policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-            self.plan["module_mode"] = "source"
-            with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
-                policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-            self.plan["module_mode"] = "installed"
-            self.plan["steps"] = {"step0185": ["unit"]}
-            with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
-                policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-            self.plan["steps"] = self.config["steps"]
-            self.plan["library_tests"] = ["integration/backend/solidcraft/test_box.py"]
-            with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
-                policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-            self.plan["library_tests"] = []
-            self.plan["module_names"] = ["build"]
-            with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
-                policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
-
-
-    def test_fork_ready_gate_uses_trusted_receiver_and_exact_parent(self):
-        from forge_dev_ci import pr_followup
-
-        self.pr["head"]["repo"] = {"full_name": "contributor/forge", "id": 8}
-        self.plan["head_repository"] = "contributor/forge"
-        self.plan["pr"] = self.pr["number"]
-        self.plan["base_sha"] = BASE
-        self.run.update(
-            path=pr_followup.CI_PATH, head_branch=self.pr["head"]["ref"],
-            repository={"full_name": REPO, "id": 7},
-            head_repository={"full_name": "contributor/forge", "id": 8},
-            pull_requests=[],
-        )
-        matrix = {
-            "id": 103, "run_number": 3, "run_attempt": 1,
-            "display_title": "Packages after 100:1",
-            "head_branch": "main", "head_sha": "f" * 40,
-        }
-        with patch.object(policy, "ci_config", return_value=self.config), \
-             patch.object(policy, "pr_paths", return_value=("modules/ci/src/a.py",)), \
-             patch.object(policy, "expected_module_scope", return_value=(("build", "ci"), ("build",))), \
-             patch.object(policy, "collection", side_effect=[[self.run], [job_fixture()], [matrix]]) as collect, \
-             patch.object(pr_followup, "load_parent_plan", return_value=self.plan), \
-             patch.object(pr_followup, "verify_module_results") as verify:
-            run, jobs = policy.primary_evidence(REPO, self.pr)
-            self.assertEqual(run, self.run)
-            self.assertEqual(jobs, [job_fixture()])
-            result = policy.require_module_acceptance(REPO, self.pr, run, self.commit)
-            self.assertEqual(result["run_id"], 103)
-            verify.assert_called_once_with(REPO, self.plan, "103:1")
-            self.assertIn("branch=main", collect.call_args.args[1])
-            self.assertNotIn("head_sha=", collect.call_args.args[1])
 
 
 class AdoptionBindingTests(unittest.TestCase):

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from forge_dev_merge_policy.merge import exact_sha, repository_text, request, require_ref
+from forge_dev_merge_policy.merge import exact_sha, request, require_ref
 
 
 @dataclass(frozen=True)
@@ -100,12 +100,7 @@ def dispatch_qualification(
         ["git", "diff", "--no-renames", "--name-only", "-z", "HEAD^1", "HEAD"],
         cwd=source,
     ).split(b"\0")
-    ci = source / ".github/workflows/ci.yml"
-    supports_integration = ci.is_file() and bool(
-        re.search(rb"(?m)^      integration_source:", ci.read_bytes())
-    )
-    software = any(path and not path.endswith(b".md") for path in paths)
-    if not software and not supports_integration:
+    if not any(path and not path.endswith(b".md") for path in paths):
         print("Markdown-only or empty merge; no software qualification.")
         return
     require_ref(repository, target, expected)
@@ -121,11 +116,9 @@ def dispatch_qualification(
         "-f",
         "mode=qualification",
     ]
-    if supports_integration:
-        command.extend(("-f", f"integration_source={expected}"))
+    ci = source / ".github/workflows/ci.yml"
     if (
-        software
-        and target == "dev"
+        target == "dev"
         and re.fullmatch(r"[1-9][0-9]*", adoption_id)
         and ci.is_file()
         and re.search(rb"(?m)^      adoption_artifact_id:", ci.read_bytes())
@@ -153,24 +146,7 @@ def parse_dispatch_event(
         or event["issue"].get("pull_request")
     ):
         raise ValueError("Only the repository owner may issue a non-PR command")
-    command = parse_owner_request(event["comment"]["body"])
-    if command.inputs.get("mode") == "archive":
-        return archive_receiver(repository, command)
-    return command
-
-
-def archive_receiver(repository: str, command: Dispatch) -> Dispatch:
-    """Choose the recovery receiver from the accepted DEV workflow contract."""
-    sha = exact_sha(request(repository, "git/ref/heads/dev")["object"]["sha"])
-    ci = repository_text(repository, ".github/workflows/ci.yml", sha)
-    if re.search(r"(?m)^  archive-accepted:", ci):
-        require_ref(repository, "dev", sha)
-        return command
-    archive = repository_text(repository, ".github/workflows/archive.yml", sha)
-    if not re.search(r"(?m)^  archive-accepted:", archive):
-        raise ValueError("No accepted archive receiver")
-    require_ref(repository, "dev", sha)
-    return Dispatch("archive.yml", "main", command.inputs, command.summary)
+    return parse_owner_request(event["comment"]["body"])
 
 
 def parse_owner_request(body: str) -> Dispatch:
@@ -224,11 +200,12 @@ def parse_owner_request(body: str) -> Dispatch:
             {"mode": "archive", "source_sha": match[1], "evidence_sha": match[2]},
             "Explicit archive recovery requested for immutable source and evidence.",
         )
-    if match := re.fullmatch(r"/build (main|dev) qualification", body):
+    if body == "/build main qualification":
         return Dispatch(
-            "ci.yml", match[1],
+            "ci.yml",
+            "main",
             {"mode": "qualification"},
-            f"Explicit {match[1]} qualification requested.",
+            "Explicit stable qualification requested.",
         )
     if body in {"/build dev all-steps", "/build main all-steps"}:
         return Dispatch(

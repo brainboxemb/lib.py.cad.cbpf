@@ -35,15 +35,11 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Prepare trusted merge policy dependencies
-        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,ci,merge-policy}
       - name: Apply Forge merge policy
         id: apply
         env:
           GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: modules/merge-policy/src
         run: python3 -m forge_dev_merge_policy.merge
       - name: Retain optional permanent qualification binding
         id: binding
@@ -130,7 +126,6 @@ jobs:
       - name: Validate owner request without write authority
         id: parse
         env:
-          GH_TOKEN: ${{ github.token }}
           PYTHONPATH: workflow-source/modules/merge-policy/src
         run: python3 -m forge_dev_merge_policy.workflow parse-dispatch
 

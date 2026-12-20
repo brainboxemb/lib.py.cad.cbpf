@@ -330,19 +330,9 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert validation["steps"][0]["with"]["persist-credentials"] == "false"
     assert "needs" not in validation
     assert not (WORKFLOWS / "history-validation.yml").exists()
-    # The independent receiver is staged before the old accepted route is removed.
-    receiver = _workflow("archive.yml")["jobs"]["archive-accepted"]
-    assert receiver["concurrency"] == {
-        "group": "archive-steps",
-        "cancel-in-progress": "false",
-    }
-    history_request = next(
-        step for step in receiver["steps"] if "history append" in step.get("name", "")
-    )
-    assert history_request["if"] == "steps.archive.outputs.new_step != ''"
-    assert history_request["env"]["STEP"] == "${{ steps.archive.outputs.new_step }}"
-    assert history_request["run"].endswith("workflow.py history dev")
-    assert receiver["steps"][-1]["if"] == "inputs.mode == 'automatic'"
+    # The independent archive name is registered without replacing this
+    # stable archive implementation.
+    assert set(_workflow("archive.yml")["jobs"]) == {"registration-only"}
     workflow = _workflow("ci.yml")
     ci = workflow["jobs"]
     archive = ci["archive-accepted"]
@@ -463,3 +453,34 @@ def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
     for name in ("render-lane", "publish-lane"):
         assert "inputs.lane == 'test'" not in jobs[name]["if"]
         assert "inputs.lane == 'dev'" in jobs[name]["if"]
+
+
+def test_future_workflow_registrations_have_no_execution_authority():
+    expected = {
+        "module-tests.yml": {"parent_run": "string"},
+        "publish-results.yml": {"parent_run": "string", "module_run": "string"},
+        "archive.yml": {
+            "mode": "choice",
+            "source_sha": "string",
+            "evidence_sha": "string",
+            "parent_run": "string",
+        },
+        "publish-agent.yml": {
+            "parent_run": "string",
+            "source_sha": "string",
+            "evidence_sha": "string",
+            "software": "boolean",
+        },
+    }
+    for filename, types in expected.items():
+        workflow = _workflow(filename)
+        assert set(workflow["on"]) == {"workflow_dispatch"}
+        inputs = workflow["on"]["workflow_dispatch"]["inputs"]
+        assert {name: value["type"] for name, value in inputs.items()} == types
+        assert workflow["permissions"] == {}
+        assert set(workflow["jobs"]) == {"registration-only"}
+        job = workflow["jobs"]["registration-only"]
+        assert set(job) == {"runs-on", "steps"}
+        assert len(job["steps"]) == 1
+        assert set(job["steps"][0]) == {"name", "run"}
+        assert job["steps"][0]["run"].startswith('echo "::notice::Registration only.')
