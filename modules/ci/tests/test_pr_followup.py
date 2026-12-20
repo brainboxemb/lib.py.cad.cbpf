@@ -137,6 +137,37 @@ class FollowupTests(unittest.TestCase):
                 with self.assertRaises(followup.NotEligible):
                     followup.verify_module_results(self.repo, plan, "124:1")
 
+    def test_package_reports_require_passed_cases_and_consistent_totals(self):
+        def junit(cases, count="2", skipped="1", failures="0", errors="0"):
+            return (
+                f'<testsuite tests="{count}" skipped="{skipped}" '
+                f'failures="{failures}" errors="{errors}">{cases}</testsuite>'
+            ).encode()
+
+        passed = '<testcase classname="suite" name="test_one"/>'
+        skipped = '<testcase classname="suite" name="test_two"><skipped/></testcase>'
+        followup.verify_owner_report("owner.xml", junit(passed + skipped))
+        for report in (
+            junit(passed + skipped, count="3"),
+            junit(passed + skipped, skipped="0"),
+            junit(passed + passed, skipped="0"),
+            junit(skipped, count="1"),
+            junit('<testcase name="anonymous"/>', count="1", skipped="0"),
+            junit('<testcase classname="suite" name="bad"><failure/></testcase>',
+                  count="1", skipped="0", failures="1"),
+        ):
+            with self.subTest(report=report), self.assertRaises(followup.NotEligible):
+                followup.verify_owner_report("owner.xml", report)
+        followup.verify_owner_report("owner.log", b"Ran 3 tests in 0.1s\n\nOK (skipped=1)\n")
+        for report in (
+            b"Ran 2 tests in 0.1s\n\nOK (skipped=2)\n",
+            b"Ran 2 tests in 0.1s\n\nOK (expected failures=2)\n",
+            b"Ran 2 tests in 0.1s\n\nOK (skipped=1, skipped=1)\n",
+            b"Ran 2 tests in 0.1s\n\nFAILED (errors=1)\n",
+        ):
+            with self.subTest(report=report), self.assertRaises(followup.NotEligible):
+                followup.verify_owner_report("owner.log", report)
+
     def test_resolved_signal_supports_same_repository_main_review(self):
         self.record["base"]["ref"] = "main"
         self.pr["base"]["ref"] = "main"

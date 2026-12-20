@@ -48,16 +48,16 @@ def resolved_matrix(root: Path) -> None:
         static = tuple(plan["module_static_names"])
         mode = plan["module_mode"]
     else:
-        branch = os.environ.get("GITHUB_HEAD_REF") or os.environ["GITHUB_REF_NAME"]
+        branch = os.environ["GITHUB_REF_NAME"]
         if source != os.environ["GITHUB_SHA"]:
             raise ValueError("Manual package checkout differs from dispatch")
         request = read_build_request(root, branch, allow_modules=True)
         if "steps" in request or request.get("pages_preview", False):
             raise ValueError("Use the software workflow for a combined request")
         selected = resolve_module_request(modules, request["modules"])
-        mode = "installed"
+        mode = "source"
         config = yaml.safe_load((root / "ci.yml").read_text(encoding="utf-8"))
-        static = resolve_static_owners(modules, config, "ready", selected)
+        static = resolve_static_owners(modules, config, "draft", selected)
         digest = plan_digest({
             "request": request, "source_sha": source, "tree_sha": tree,
             "module_names": list(selected), "module_static_names": list(static),

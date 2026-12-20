@@ -5,11 +5,6 @@ run-name: >-
       format('Manual packages: {0}', github.ref_name) }}
 
 on:
-  # Temporary installed/static-only candidate audit; removed before acceptance.
-  pull_request:
-    branches: [dev]
-    types: [synchronize]
-    paths: [".github/workflows/module-tests.yml"]
   workflow_dispatch:
     inputs:
       parent_run:
@@ -43,14 +38,14 @@ jobs:
           fetch-depth: 2
       - name: Resolve verified parent plan
         id: context
-        if: github.event_name == 'workflow_dispatch' && inputs.parent_run != ''
+        if: inputs.parent_run != ''
         env:
           GH_TOKEN: ${{ github.token }}
           PARENT_RUN: ${{ inputs.parent_run }}
           PYTHONPATH: modules/common/src:modules/ci/src
         run: python3 -m forge_dev_ci.pr_followup plan-context
       - uses: actions/checkout@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.parent_run != ''
+        if: inputs.parent_run != ''
         with:
           ref: ${{ steps.context.outputs.source }}
           persist-credentials: false

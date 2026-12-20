@@ -311,7 +311,7 @@ def download_report(repo, artifacts, run, name, allowed, limit):
 
 
 def verify_owner_report(name, data):
-    """Require a nonempty successful test report in addition to the job result."""
+    """Require a complete, successful report, not only a green job."""
     if name == "static.log":
         log = data.decode("utf-8")
         if not log.endswith("Static checks passed\n") or any(
@@ -319,18 +319,51 @@ def verify_owner_report(name, data):
         ):
             raise NotEligible("Incomplete package static report")
     elif name.endswith(".xml"):
-        cases = list(ET.fromstring(data).iter("testcase"))
-        if not cases or any(
-            case.find("failure") is not None or case.find("error") is not None
-            for case in cases
+        document = ET.fromstring(data)
+        groups = list(document.iter("testsuite"))
+        cases = list(document.iter("testcase"))
+        identities = [
+            (case.get("classname"), case.get("name")) for case in cases
+        ]
+        if (
+            not groups or not cases
+            or sum(len(list(group.iter("testcase"))) for group in groups) != len(cases)
+            or any(not owner or not test for owner, test in identities)
+            or len(set(identities)) != len(identities)
         ):
-            raise NotEligible("Incomplete or failed package JUnit report")
+            raise NotEligible("Incomplete or duplicate package JUnit inventory")
+        for group in groups:
+            nodes = list(group.iter("testcase"))
+            totals = {"tests": len(nodes)}
+            for key, tag in (
+                ("errors", "error"), ("failures", "failure"), ("skipped", "skipped")
+            ):
+                totals[key] = sum(node.find(tag) is not None for node in nodes)
+            if any(group.get(key) != str(value) for key, value in totals.items()):
+                raise NotEligible("Package JUnit totals differ from observed cases")
+        if (
+            any(case.find("failure") is not None or case.find("error") is not None
+                for case in cases)
+            or all(case.find("skipped") is not None for case in cases)
+        ):
+            raise NotEligible("Failed or entirely skipped package JUnit report")
     elif name.endswith(".log"):
         log = data.decode("utf-8")
-        if not re.search(r"^Ran [1-9][0-9]* tests? in ", log, re.MULTILINE) or not re.search(
-            r"^OK(?: \([^\n]*\))?\s*$", log, re.MULTILINE
-        ):
+        counts = re.findall(r"^Ran ([1-9][0-9]*) tests? in [^\n]+$", log, re.MULTILINE)
+        results = re.findall(r"^OK(?: \(([^\n()]*)\))?[ \t]*$", log, re.MULTILINE)
+        if len(counts) != 1 or len(results) != 1:
             raise NotEligible("Incomplete or failed package unittest report")
+        # unittest can return success when every case is skipped or expected
+        # to fail. Neither is evidence of a passing selected test suite.
+        exclusions = results[0].split(", ") if results[0] else []
+        counts_by_kind = {}
+        for exclusion in exclusions:
+            match = re.fullmatch(r"(skipped|expected failures)=([1-9][0-9]*)", exclusion)
+            if match is None or match[1] in counts_by_kind:
+                raise NotEligible("Invalid package unittest result totals")
+            counts_by_kind[match[1]] = int(match[2])
+        if sum(counts_by_kind.values()) >= int(counts[0]):
+            raise NotEligible("No passing package unittest cases")
     else:
         raise NotEligible("Unknown package report type")
 

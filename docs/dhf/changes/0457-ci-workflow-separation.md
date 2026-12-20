@@ -295,7 +295,7 @@ Retain filename and trusted MAIN completion listener; extend workflows from ["St
 
 The completion listener exits after dispatch. It does not poll a downstream run. module-tests.yml completion carries its parent identity through its retained module-plan artifact. Keep dispatch idempotent for a parent attempt: use a stable run name "Packages after <id:attempt>", concurrency group per parent and an authenticated lookup of previous matching completed/running requests. A stale parent/source or duplicate already-successful request does not start a second matrix. A failed or expired run is retried using a fresh explicit request bound to the exact original parent; no stale results accepted.
 
-Legacy MAIN-target and other supported PR routes must receive the same plan semantics after the trusted migration; the old direct module path is removed only after those routes are covered.
+Same-repository PRs targeting MAIN or DEV use the same resolved plan and independent preview dispatch regardless of temporary branch name. The new Pages workflow must not also render a direct preview for these PRs. During migration, the old MAIN Pages workflow retains its existing direct route until the new product contract is promoted there. The external-fork direct Pages checks remain read-only during migration; external-fork package dispatch and merge evidence must be resolved before DEV adoption.
 
 ## 6. Run and evidence interfaces
 
@@ -351,7 +351,7 @@ Selector uploads module-plan-a<attempt>: parent_run, parent plan digest, exact s
 }
 ~~~
 
-The result field reflects actual command exit status; upload failure fails the job. The trusted verifier checks service path .github/workflows/module-tests.yml, run/attempt, successful selection and every exact expected owner job and report. It checks matching parent and plan, not just a green overall conclusion. Unknown extra owner, missing owner, stale/failed parent, wrong mode, report mismatch or inconsistent source means incomplete acceptance. Existing installed setup checks remain in the job log. Use a single shared read-only verify_module_results(repo, parent_plan, module_run) function in CI trusted helper code, called by both merge policy and publication listener.
+The result field reflects actual command exit status; upload failure fails the job. The trusted verifier checks service path .github/workflows/module-tests.yml, run/attempt, successful selection and every exact expected owner job and report. It checks matching parent and plan, not just a green overall conclusion. Require nonempty JUnit inventories with unique case identities and declared totals matching observed cases; reject failed or entirely skipped suites. Unittest summaries must contain at least one passing case. A static-only owner retains only its static report. Unknown extra owner, missing owner, stale/failed parent, wrong mode, report mismatch or inconsistent source means incomplete acceptance. Existing installed setup checks remain in the job log. Use a single shared read-only verify_module_results(repo, parent_plan, module_run) function in CI trusted helper code, called by both merge policy and publication listener.
 
 ### 6.3 Merge and product reuse
 

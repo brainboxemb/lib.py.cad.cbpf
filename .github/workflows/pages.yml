@@ -70,7 +70,7 @@ jobs:
 
   verify-current-templates:
     needs: preview-context
-    if: always() && ((github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/'))) || needs.preview-context.result == 'success')
+    if: always() && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || needs.preview-context.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -111,7 +111,7 @@ jobs:
   verify-publisher:
     needs: preview-context
     if: >-
-      always() && ((github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/'))) ||
+      always() && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) ||
       needs.preview-context.result == 'success' ||
       (github.event_name == 'workflow_dispatch' && inputs.lane != 'claim' && inputs.lane != 'preview'))
     runs-on: ubuntu-latest
@@ -132,7 +132,7 @@ jobs:
 
   render-preview:
     needs: preview-context
-    if: always() && ((github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/'))) || needs.preview-context.result == 'success')
+    if: always() && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || needs.preview-context.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -196,7 +196,7 @@ jobs:
     needs: [preview-context, render-preview]
     if: >-
       always() && needs.render-preview.result == 'success' &&
-      ((github.event_name == 'pull_request' && (github.event.pull_request.base.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'issue/'))) || needs.preview-context.result == 'success')
+      ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || needs.preview-context.result == 'success')
     # Playwright 1.56 supports Ubuntu 24.04, not ubuntu-latest 26.04.
     runs-on: ubuntu-24.04
     permissions:
