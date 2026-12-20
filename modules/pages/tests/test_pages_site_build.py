@@ -1,5 +1,7 @@
 """Verify independent Hugo staging, search isolation and legacy URLs."""
 
+import shutil
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -25,6 +27,7 @@ def test_stage_distinct_hugo_roots(tmp_path: Path) -> None:
     assert current_config["module"] == history_config["module"]
     for path in (
         "assets/css/custom.css",
+        "layouts/_partials/custom/head-end.html",
         "layouts/shortcodes/forge-route.html",
         "go.mod",
     ):
@@ -70,6 +73,7 @@ def test_legacy_redirects_preserve_deep_route_and_fragment(tmp_path: Path) -> No
         )
         assert "location.search + location.hash" in text
         assert "Moved to history" in text
+        assert '<meta name="googlebot" content="noindex, follow">' in text
         assert (root / "steps/index.html").is_file()
         assert deep.read_text() == '<h2 id="configuration">Configuration</h2>'
 
@@ -113,3 +117,23 @@ def test_missing_reference_is_not_advertised(tmp_path):
     names = {row["name"] for row in config["menu"]["main"]}
     assert "API Reference" not in names
     assert "Cheatsheet" not in names
+
+
+@pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
+@pytest.mark.parametrize("route,excluded", [("", False), ("history/", False), ("dev/", True), ("dev/history/", True), ("test/", True), ("pr/", True)])
+def test_rendered_googlebot_policy(tmp_path, route, excluded):
+    project = tmp_path / "hugo"
+    partial = project / "layouts/_partials/custom/head-end.html"
+    partial.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "site/shared/layouts/_partials/custom/head-end.html", partial)
+    template = '<html><head>{{ partial "custom/head-end.html" . }}</head><body>Page</body></html>'
+    for name in ("home.html", "page.html"):
+        (project / "layouts" / name).write_text(template)
+    (project / "content").mkdir()
+    (project / "content/reference.md").write_text("---\ntitle: Reference\n---\nReference")
+    base = "https://brainboxemb.github.io/lib.py.cad.cbpf/" + route
+    (project / "hugo.toml").write_text(f'baseURL = "{base}"\n')
+    subprocess.run(["hugo", "--source", str(project)], check=True, capture_output=True)
+    for name in ("index.html", "reference/index.html"):
+        page = (project / "public" / name).read_text()
+        assert page.count('<meta name="googlebot" content="noindex, follow">') == int(excluded)
