@@ -66,6 +66,36 @@ class DispatchGrammarTests(unittest.TestCase):
             {"mode": "archive", "source_sha": SHA, "evidence_sha": evidence},
         )
 
+    def test_archive_dispatch_switches_only_with_accepted_dev_contract(self) -> None:
+        body = f"/build dev archive {SHA} {'b' * 40}"
+        event = {
+            "action": "created",
+            "issue": {"number": 7},
+            "comment": {"user": {"login": "owner"}, "body": body},
+        }
+        original = workflow.parse_owner_request(body)
+        with patch.object(workflow, "request", return_value={"object": {"sha": SHA}}), \
+             patch.object(workflow, "repository_text", return_value="jobs:\n  archive-accepted:\n") as read, \
+             patch.object(workflow, "require_ref") as fresh:
+            self.assertEqual(
+                workflow.parse_dispatch_event(REPO, "owner", "issue_comment", event),
+                original,
+            )
+            read.assert_called_once_with(REPO, ".github/workflows/ci.yml", SHA)
+            fresh.assert_called_once_with(REPO, "dev", SHA)
+        with patch.object(workflow, "request", return_value={"object": {"sha": SHA}}), \
+             patch.object(workflow, "repository_text", side_effect=[
+                 "jobs:\n  qualify-read-only:\n", "jobs:\n  archive-accepted:\n",
+             ]) as read, patch.object(workflow, "require_ref") as fresh:
+            command = workflow.parse_dispatch_event(REPO, "owner", "issue_comment", event)
+            self.assertEqual((command.workflow, command.ref), ("archive.yml", "main"))
+            self.assertEqual(command.inputs, original.inputs)
+            self.assertEqual(read.call_args_list, [
+                call(REPO, ".github/workflows/ci.yml", SHA),
+                call(REPO, ".github/workflows/archive.yml", SHA),
+            ])
+            fresh.assert_called_once_with(REPO, "dev", SHA)
+
     def test_rejects_malformed_or_extended_commands(self) -> None:
         for body in (
             "/history append dev step133",

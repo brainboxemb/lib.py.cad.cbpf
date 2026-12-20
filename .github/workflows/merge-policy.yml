@@ -131,6 +131,7 @@ jobs:
       - name: Validate owner request without write authority
         id: parse
         env:
+          GH_TOKEN: ${{ github.token }}
           PYTHONPATH: workflow-source/modules/merge-policy/src
         run: python3 -m forge_dev_merge_policy.workflow parse-dispatch
 

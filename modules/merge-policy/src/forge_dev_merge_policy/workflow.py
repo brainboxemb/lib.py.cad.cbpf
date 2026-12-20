@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from forge_dev_merge_policy.merge import exact_sha, request, require_ref
+from forge_dev_merge_policy.merge import exact_sha, repository_text, request, require_ref
 
 
 @dataclass(frozen=True)
@@ -149,7 +149,24 @@ def parse_dispatch_event(
         or event["issue"].get("pull_request")
     ):
         raise ValueError("Only the repository owner may issue a non-PR command")
-    return parse_owner_request(event["comment"]["body"])
+    command = parse_owner_request(event["comment"]["body"])
+    if command.inputs.get("mode") == "archive":
+        return archive_receiver(repository, command)
+    return command
+
+
+def archive_receiver(repository: str, command: Dispatch) -> Dispatch:
+    """Choose the recovery receiver from the accepted DEV workflow contract."""
+    sha = exact_sha(request(repository, "git/ref/heads/dev")["object"]["sha"])
+    ci = repository_text(repository, ".github/workflows/ci.yml", sha)
+    if re.search(r"(?m)^  archive-accepted:", ci):
+        require_ref(repository, "dev", sha)
+        return command
+    archive = repository_text(repository, ".github/workflows/archive.yml", sha)
+    if not re.search(r"(?m)^  archive-accepted:", archive):
+        raise ValueError("No accepted archive receiver")
+    require_ref(repository, "dev", sha)
+    return Dispatch("archive.yml", "main", command.inputs, command.summary)
 
 
 def parse_owner_request(body: str) -> Dispatch:
