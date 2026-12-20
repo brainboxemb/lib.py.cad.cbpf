@@ -1,8 +1,8 @@
 """Public cone and frustum primitive."""
 
-from cbpf.frontend.parameters import Scalar, dimension_value, round_dimension
+from cbpf.frontend.construction.primitives3d import cone
+from cbpf.frontend.parameters import Scalar
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import ConeIR, Shape3DIR
 from cbpf.shared.geometry import Anchor, Axis, Vector
 
 
@@ -34,14 +34,8 @@ class Cone(Shape3D):
             name: Optional authored body name.
         """
         super().__init__(
-            Shape3DIR(
-                ConeIR(
-                    round_dimension(r, d, label="base size"),
-                    dimension_value(h),
-                    round_dimension(top_r, top_d, allow_omitted=True, label="top size"),
-                    axis,
-                ),
-                anchor=anchor,
+            cone(
+                d=d, r=r, h=h, top_d=top_d, top_r=top_r, axis=axis, anchor=anchor,
                 name=name,
             )
         )

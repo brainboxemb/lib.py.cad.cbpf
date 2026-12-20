@@ -1,9 +1,8 @@
 """Public sphere primitive."""
 
-from cbpf.frontend.parameters import Scalar, round_dimension
+from cbpf.frontend.construction.primitives3d import sphere
+from cbpf.frontend.parameters import Scalar
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.ir import Shape3DIR, SphereIR
-from cbpf.shared.diagnostics import invalid_dimension
 from cbpf.shared.geometry import Anchor
 
 
@@ -28,7 +27,4 @@ class Sphere(Shape3D):
             anchor: Bounds datum placed at the local origin.
             name: Optional authored body name.
         """
-        if radius is not None and r is not None:
-            raise invalid_dimension("size", "only one of radius, r or d")
-        size = round_dimension(radius if radius is not None else r, d, as_radius=True)
-        super().__init__(Shape3DIR(SphereIR(size), anchor=anchor, name=name))
+        super().__init__(sphere(radius, r=r, d=d, anchor=anchor, name=name))

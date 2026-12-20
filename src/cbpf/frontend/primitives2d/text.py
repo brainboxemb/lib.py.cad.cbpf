@@ -1,9 +1,9 @@
 """Editable sketch lettering."""
 
-from cbpf.frontend.parameters import Scalar, dimension_value
+from cbpf.frontend.construction.primitives2d import text_entity
+from cbpf.frontend.parameters import Scalar
 from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.frontend.sketch import active_sketch
-from cbpf.ir.sketch import Text2DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -20,4 +20,4 @@ class Text2D(Shape2D):
                 "Text2D requires an explicit Sketch.",
                 "model_definition",
             )
-        super().__init__(Text2DIR(text, dimension_value(height), font))
+        super().__init__(text_entity(text, height, font))

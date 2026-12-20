@@ -1,8 +1,8 @@
 """Public circle primitive."""
 
-from cbpf.frontend.parameters import Scalar, round_dimension
+from cbpf.frontend.construction.primitives2d import circle
+from cbpf.frontend.parameters import Scalar
 from cbpf.frontend.shapes.shape2d import Shape2D
-from cbpf.ir.sketch import Circle2DIR
 
 
 class Circle2D(Shape2D):
@@ -15,4 +15,4 @@ class Circle2D(Shape2D):
             d: Positive diameter in mm; alternative to r.
             r: Positive radius in mm; alternative to d.
         """
-        super().__init__(Circle2DIR(round_dimension(r, d)))
+        super().__init__(circle(d=d, r=r))

@@ -900,9 +900,9 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.shapes.shape2d",
         },
         "frontend/primitives2d/slot.py": {
+            "cbpf.frontend.construction.primitives2d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape2d",
-            "cbpf.ir.sketch",
         },
         "frontend/shapes/shape2d.py": {
             "cbpf.frontend.shapes.shape",
@@ -960,19 +960,19 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/primitives2d/rounded_rectangle.py": {
+            "cbpf.frontend.construction.primitives2d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape2d",
-            "cbpf.ir.sketch",
         },
         "frontend/primitives2d/ellipse.py": {
+            "cbpf.frontend.construction.primitives2d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape2d",
-            "cbpf.ir.sketch",
         },
         "frontend/primitives2d/regular_polygon.py": {
+            "cbpf.frontend.construction.primitives2d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape2d",
-            "cbpf.ir.sketch",
         },
         "backend/solidcraft/translators/primitives2d/rounded_rectangle.py": {
             "cbpf.backend.solidcraft.commands.sketch",
@@ -998,14 +998,14 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "frontend/primitives2d/rectangle.py": {
+            "cbpf.frontend.construction.primitives2d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape2d",
-            "cbpf.ir.sketch",
         },
         "frontend/primitives2d/circle.py": {
+            "cbpf.frontend.construction.primitives2d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape2d",
-            "cbpf.ir.sketch",
         },
         "frontend/primitives3d/__init__.py": {
             "cbpf.frontend.primitives3d.tapered_box",
@@ -1019,8 +1019,8 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives3d.hole",
         },
         "frontend/primitives3d/box.py": {
+            "cbpf.frontend.construction.primitives3d",
             "cbpf.frontend.parameters",
-            "cbpf.ir",
             "cbpf.frontend.shapes.shape3d",
             "cbpf.shared.geometry",
         },
@@ -1065,9 +1065,9 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/primitives3d/cone.py": {
+            "cbpf.frontend.construction.primitives3d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.ir",
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/tapered_box.py": {
@@ -1094,22 +1094,21 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/torus.py": {
+            "cbpf.frontend.construction.primitives3d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.ir",
             "cbpf.shared.geometry",
         },
         "frontend/primitives3d/cylinder.py": {
+            "cbpf.frontend.construction.primitives3d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape3d",
             "cbpf.shared.geometry",
-            "cbpf.ir",
         },
         "frontend/primitives3d/sphere.py": {
-            "cbpf.shared.diagnostics",
+            "cbpf.frontend.construction.primitives3d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.ir",
             "cbpf.shared.geometry",
         },
         "shared/geometry/__init__.py": {
@@ -1408,10 +1407,10 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "frontend/primitives2d/text.py": {
+            "cbpf.frontend.construction.primitives2d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape2d",
             "cbpf.frontend.sketch",
-            "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/primitives2d/text.py": {
@@ -1540,6 +1539,18 @@ def test_layer_dependencies() -> None:
             "typing",
             "cbpf.ir.shape",
             "cbpf.ir.operations.history",
+        },
+        "frontend/construction/__init__.py": set(),
+        "frontend/construction/primitives2d.py": {
+            "cbpf.frontend.parameters",
+            "cbpf.ir.coordinates",
+            "cbpf.ir.sketch",
+        },
+        "frontend/construction/primitives3d.py": {
+            "cbpf.frontend.parameters",
+            "cbpf.ir",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry",
         },
         "frontend/construction_plane.py": {
             "cbpf.frontend.parameters",
