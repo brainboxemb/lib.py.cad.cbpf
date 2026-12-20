@@ -10,18 +10,17 @@
 <link fetchpriority="low" href="/lib.py.cad.cbpf/dev/site.webmanifest" rel="manifest" />
 <title>Linear holes over a fixed extent – CBPF</title>
   <meta name="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Named polygon Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Size table Planar face selection Post-construction length Optional cut Material and independent appearance Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Positioned cylinder Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Configured child definition Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sketch_pattern_extent/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch count_count = 4 extent_mm = 90 plate = Box(120, 200, 10) with Sketch(&#34;Linear holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=8) sketch.linear_pattern( seed, count=count_count, extent=extent_mm, direction=Axis.Y, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — extent_mm 90 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Linear holes&#34;, &#34;patterns&#34;: [ { &#34;alignment&#34;: &#34;center&#34;, &#34;alignment2&#34;: &#34;start&#34;, &#34;count&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;count2&#34;: 1, &#34;direction&#34;: [ 0, 1 ], &#34;direction2&#34;: null, &#34;extent&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;extent_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;reversed&#34;: false, &#34;reversed2&#34;: false, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;spacing&#34;: null, &#34;spacing2&#34;: null, &#34;type&#34;: &#34;rectangular_pattern&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;extent_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0185 · passed (adopted)
-Source revision: 8ef7707adccc65cc63d5a0b824a3167aa830fe3d
-Original execution: fe278d01d597e81369076c8d3a22ee2d72e16b7b · Adoption evidence.
+Qualification context step0185 · passed
+Source revision: 7e9606cf5c1e4c99a0b569aba72eeab2a15fa560
 Related record Overview API Reference linear_pattern Repeat sketch geometry along a straight row.
 sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
-Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
+Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | OperationReference Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/workspace/sketch-pattern-extent/" itemprop="url" />
 
@@ -672,6 +671,8 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+              Named polygon
+            
           
             
           
@@ -1190,6 +1191,360 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Size table
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Planar face selection
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Post-construction length
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Optional cut
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              Material and independent appearance
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        
+      
+        
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               Asymmetric chamfer
             
           
@@ -1307,8 +1662,6 @@ No explicit example-to-verification evidence link in this projection." /><link r
               Countersink on negative extrusion bottom
             
           
-            
-              Planar face selection
             
           
             
@@ -1442,15 +1795,11 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Named polygon
-            
           
             
               Positioned cylinder
             
           
-            
-              Material and independent appearance
             
           
             
@@ -2511,8 +2860,6 @@ No explicit example-to-verification evidence link in this projection." /><link r
               Post-construction length
             
           
-            
-              Post-construction length
             
           
             
@@ -3854,8 +4201,6 @@ No explicit example-to-verification evidence link in this projection." /><link r
             
           
             
-              Size table
-            
           
             
               Configured child definition
@@ -4011,8 +4356,6 @@ No explicit example-to-verification evidence link in this projection." /><link r
           
             
           
-            
-              Optional cut
             
           
             
@@ -5510,9 +5853,9 @@ model = plate - sketch.extrude(through_all=True)
     No native files are linked in this projection.
   
   Qualification context
-  step0185 · passed (adopted)
-  Source revision: 8ef7707adccc65cc63d5a0b824a3167aa830fe3d
-  Original execution: fe278d01d597e81369076c8d3a22ee2d72e16b7b · Adoption evidence.
+  step0185 · passed
+  Source revision: 7e9606cf5c1e4c99a0b569aba72eeab2a15fa560
+  
   
 
 
@@ -5553,7 +5896,7 @@ The returned pattern includes the original geometry and its copies.
 
       
         Parameters
-        source · Shape2D | SketchPatternEarlier geometry in this Sketch.count · Scalar | NoneNumber including the original; omit only with spacing and extent.spacing · Scalar | NoneSigned nonzero pitch with count; positive pitch with extent, in mm.extent · Scalar | NonePositive total first-to-last distance in mm.spacing_list · list[Scalar] | NonePositive cyclic gaps in mm with count.copy_at_end · boolAdd the exact end position with spacing and extent.direction · Axis | VectorLocal in-plane direction.alignment · strStart (default), center or end position of the original.reversed · boolReverse the row direction.auto_suppress · boolSuppress the exclusive applied cut when a later count becomes zero.
+        source · Shape2D | OperationReferenceEarlier geometry in this Sketch.count · Scalar | NoneNumber including the original; omit only with spacing and extent.spacing · Scalar | NoneSigned nonzero pitch with count; positive pitch with extent, in mm.extent · Scalar | NonePositive total first-to-last distance in mm.spacing_list · list[Scalar] | NonePositive cyclic gaps in mm with count.copy_at_end · boolAdd the exact end position with spacing and extent.direction · Axis | VectorLocal in-plane direction.alignment · strStart (default), center or end position of the original.reversed · boolReverse the row direction.auto_suppress · boolSuppress the exclusive applied cut when a later count becomes zero.
       
       Full API Reference
     
@@ -5583,36 +5926,34 @@ The returned pattern includes the original geometry and its copies.
 
 	<meta itemprop="name" content="Linear holes over a fixed extent">
 	<meta itemprop="description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Named polygon Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Size table Planar face selection Post-construction length Optional cut Material and independent appearance Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Positioned cylinder Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Configured child definition Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sketch_pattern_extent/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch count_count = 4 extent_mm = 90 plate = Box(120, 200, 10) with Sketch(&#34;Linear holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=8) sketch.linear_pattern( seed, count=count_count, extent=extent_mm, direction=Axis.Y, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — extent_mm 90 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Linear holes&#34;, &#34;patterns&#34;: [ { &#34;alignment&#34;: &#34;center&#34;, &#34;alignment2&#34;: &#34;start&#34;, &#34;count&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;count2&#34;: 1, &#34;direction&#34;: [ 0, 1 ], &#34;direction2&#34;: null, &#34;extent&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;extent_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;reversed&#34;: false, &#34;reversed2&#34;: false, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;spacing&#34;: null, &#34;spacing2&#34;: null, &#34;type&#34;: &#34;rectangular_pattern&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;extent_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0185 · passed (adopted)
-Source revision: 8ef7707adccc65cc63d5a0b824a3167aa830fe3d
-Original execution: fe278d01d597e81369076c8d3a22ee2d72e16b7b · Adoption evidence.
+Qualification context step0185 · passed
+Source revision: 7e9606cf5c1e4c99a0b569aba72eeab2a15fa560
 Related record Overview API Reference linear_pattern Repeat sketch geometry along a straight row.
 sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
-Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
+Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | OperationReference Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
-	<meta itemprop="wordCount" content="1413">
+	<meta itemprop="wordCount" content="1406">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Linear holes over a fixed extent">
 	<meta name="twitter:description" content="Workspace index · Open normal example page
-Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Planar face selection Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Named polygon Positioned cylinder Material and independent appearance Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Size table Configured child definition Optional cut Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
+Example Cone Mixed diameter and radius frustum Arbitrary direction Diagonal cylinder Negative direction Cylinder by radius Scaled vector Cylinder X Cylinder Y Cylinder Z Moved sphere Simple box Sphere Sphere by diameter Rectangular solid with tapered top Torus Elliptical tube Rectangular tube Circular tube SlotArcCenter2D cut in plate SlotArcThreePoint2D cut in plate SlotCenterPoint2D cut in plate SlotCenterToCenter2D cut in plate Ellipse2D SlotOverall2D cut in plate Connected profile Connected profile Named polygon Cut the grid except selected circular regions Cut only two selected circular regions RegularPolygon2D Individual corner radii RoundedRectangle2D Plate sketch with radius and diameter circles Raised editable text Independent extruded letters Scale around an original corner and then the current center Scale a sphere into an ellipsoid Scale a rectangular solid independently along XYZ Compose scale, move and rotation Partition a rectangular solid Retain the positive side of a rectangular solid Reusable angled sketch support Independent named copy Size table Planar face selection Post-construction length Optional cut Material and independent appearance Asymmetric chamfer Vertical edges Selected side draft Inclined profile flank Draft Remove material with an extruded profile Retain the overlapping volume of two solids Extrusion between two signed extent bounds Extrusion in the negative direction Extrusion in the positive direction Symmetric extrusion about the sketch plane Tube extruded from two concentric circles Join an extruded profile to a body Extrusion from the XZ sketch plane Countersink on negative extrusion bottom Face-attached through cut Hole rim Top face edges Vertical edges Copy, rotate and place a hole composition Counterbored hole Countersunk hole Drilled hole Tapped hole Circular frustum Positioned cylinder Entire rectangle without a hole Only the circular disk Plate with a hole Turned cylinder Open tray composite intersect containing intersect curved intersect cut Cut 2D Face hole intersect Intersect 2D Stack two boxes Shorten two independent blocks moved cut nested cut Overlapping boxes round boss round through hole Chain three boxes unchanged cut Union 2D Direct consumer Plate Independent rounded contours Mirror an applied cutter on the same body Mirror an asymmetric body Linear component row circular pattern Linear pattern with fixed extent Legacy named cut pattern linear pattern Closed contour pattern rectangular pattern Create an associative circular sketch pattern. Linear holes over a fixed extent Linear holes Create linked reflected sketch curves. Create an associative rectangular sketch pattern. Editable compensated dimensions Fixed dimension used for pattern count and spacing Post-construction length Editable centered box Mathematical relationships between parameters Editable path width and corner radius Function-based editable plate Editable polygon width and corner radius Static assembly context Static assembly decorator Component context Component decorator Editable class-based plate Component material and appearance Component profile and explicit compensated width Three linked cubes with automatic and manual views Hinge with revolute joint Linked hinge with revolute joint Linked component copy Ordered occurrence placement Absolute box Absolute placement of a right-nested union Absolute sphere with explicit anchor align top Box with corner origin Horizontal cylinder resting on Z zero Explicit oblique sketch frame Move the retained side of a partition Move both oriented sides independently Move a box Move, cut, then move again Move a composite Boolean tool Move the result of a nested union Editable plate with movable hole Resize a box from its bottom face Rotate the same body using axis and angle Rotate an asymmetric body Plate sketch Nested assembly placement Attached cutter Side attachment Top attachment of an oriented cylinder Nested named components Centered on the top face on side on top Optional front and rear display plates Display plate positions Configured child definition Editable sheet blank Contour flange Edge flange Sheet-metal fold Hem Path flange Perforate Technical plate drawing Open Primary record Model and source Model Native preview unavailable for this source revision.
 Design information Separate authored model explanation is not available. See the linked API documentation and expected model setup.
 Model source examples/sketch_pattern_extent/model.py
 from cbpf import Axis, Box, Circle2D, Faces, Sketch count_count = 4 extent_mm = 90 plate = Box(120, 200, 10) with Sketch(&#34;Linear holes&#34;, plane=plate.face(Faces.TOP)) as sketch: seed = Circle2D(d=8) sketch.linear_pattern( seed, count=count_count, extent=extent_mm, direction=Axis.Y, alignment=&#34;center&#34;, ) model = plate - sketch.extrude(through_all=True) Model parameters Declared parameters from the expected model IR; not measured backend values.
 Name Declared expression Unit count_count 4 — extent_mm 90 mm Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;left&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;operation&#34;: &#34;cut&#34;, &#34;right&#34;: { &#34;geometry&#34;: { &#34;direction&#34;: null, &#34;distance&#34;: null, &#34;source&#34;: { &#34;entities&#34;: [ { &#34;diameter&#34;: 8, &#34;position&#34;: [ 0, 0 ], &#34;type&#34;: &#34;circle2d&#34; } ], &#34;name&#34;: &#34;Linear holes&#34;, &#34;patterns&#34;: [ { &#34;alignment&#34;: &#34;center&#34;, &#34;alignment2&#34;: &#34;start&#34;, &#34;count&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, &#34;count2&#34;: 1, &#34;direction&#34;: [ 0, 1 ], &#34;direction2&#34;: null, &#34;extent&#34;: { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;extent_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; }, &#34;reversed&#34;: false, &#34;reversed2&#34;: false, &#34;source&#34;: { &#34;index&#34;: 0, &#34;kind&#34;: &#34;entity&#34; }, &#34;spacing&#34;: null, &#34;spacing2&#34;: null, &#34;type&#34;: &#34;rectangular_pattern&#34; } ], &#34;plane&#34;: { &#34;owner&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 10, &#34;length&#34;: 120, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 200 }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;selector&#34;: &#34;top&#34;, &#34;type&#34;: &#34;face&#34; }, &#34;type&#34;: &#34;sketch&#34; }, &#34;through_all&#34;: true, &#34;type&#34;: &#34;extrude&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;boolean&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;parameters&#34;: [ { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 4 }, &#34;name&#34;: &#34;count_count&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;&#34; }, { &#34;expression&#34;: { &#34;type&#34;: &#34;literal&#34;, &#34;value&#34;: 90 }, &#34;name&#34;: &#34;extent_mm&#34;, &#34;type&#34;: &#34;parameter&#34;, &#34;unit&#34;: &#34;mm&#34; } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence No native geometry report is available in this projection.
 Published files No native files are linked in this projection.
-Qualification context step0185 · passed (adopted)
-Source revision: 8ef7707adccc65cc63d5a0b824a3167aa830fe3d
-Original execution: fe278d01d597e81369076c8d3a22ee2d72e16b7b · Adoption evidence.
+Qualification context step0185 · passed
+Source revision: 7e9606cf5c1e4c99a0b569aba72eeab2a15fa560
 Related record Overview API Reference linear_pattern Repeat sketch geometry along a straight row.
 sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment=&#39;start&#39;, reversed=False, auto_suppress=False)
-Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | SketchPattern Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
+Repeat earlier geometry in the same sketch along one direction. Count includes the original and must initially evaluate to an integer from 1 to 500. Count one retains the editable original. **Distance choices.** Use count with signed nonzero spacing, positive extent, or a cyclic spacing_list of positive gaps. Alternatively, omit count and specify positive spacing and extent to derive the number of copies. Set copy_at_end=True to add an exact endpoint when the span is not divisible by the pitch. Centered rows use half the span on each side and restart cyclic gaps at the original on each side. Distances are in millimeters and can be parameter expressions. Negative spacing reverses travel independently of reversal in the count and spacing form. **Direction.** Use Axis.X, Axis.Y or a nonzero in-plane Vector(x, y, 0). The direction is relative to the sketch, independent of its orientation in the owning coordinate system. Use rectangular_pattern for a grid with two directions. **Alignment.** Use start, center or end to position the original geometry within the pattern. The original stays fixed. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. **Automatic suppression.** Set auto_suppress=True to switch off the cut made exclusively from this row when a later count change reaches zero, and restore it when the count becomes positive. The initial count must still be positive. Automatic suppression is supported only with count and scalar spacing. Supported cases are a final ordinary cut or an eligible cut on flat sheet metal before folding. Mixed sketches, chained patterns and explicit profile selections are not supported for automatic suppression. The returned pattern includes the original geometry and its copies. Parameters source · Shape2D | OperationReference Earlier geometry in this Sketch. count · Scalar | None Number including the original; omit only with spacing and extent. spacing · Scalar | None Signed nonzero pitch with count; positive pitch with extent, in mm. extent · Scalar | None Positive total first-to-last distance in mm. spacing_list · list[Scalar] | None Positive cyclic gaps in mm with count. copy_at_end · bool Add the exact end position with spacing and extent. direction · Axis | Vector Local in-plane direction. alignment · str Start (default), center or end position of the original. reversed · bool Reverse the row direction. auto_suppress · bool Suppress the exclusive applied cut when a later count becomes zero. Full API Reference
 Verification items Only exact shared published artifact links connect an example to an observed test case. API references alone do not prove verification.
 No explicit example-to-verification evidence link in this projection.">
 
@@ -5707,16 +6048,6 @@ No explicit example-to-verification evidence link in this projection.">
       <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="false"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
   </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/dev/api/body/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Body operations</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/dev/api/booleans/"
@@ -5981,16 +6312,6 @@ No explicit example-to-verification evidence link in this projection.">
               
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
-      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
-      href="/lib.py.cad.cbpf/dev/api/shape/"
-      
-    >
-      <span class="hx:min-w-0 [word-break:break-word]">Shape</span>
-    </a>
-  </div>
-              
-            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
-    <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
       href="/lib.py.cad.cbpf/dev/api/shape2d/"
       
@@ -6012,6 +6333,16 @@ No explicit example-to-verification evidence link in this projection.">
               
             </li></ul>
       </div>
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/api/shape3d/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Shape3D</span>
+    </a>
+  </div>
+              
             </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
     <a
       class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
@@ -6836,6 +7167,8 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
+              <option value="polygon">Named polygon</option>
+            
           
             
           
@@ -7315,7 +7648,7 @@ No explicit example-to-verification evidence link in this projection.">
           
         </optgroup>
       
-        <optgroup label="Features and faces">
+        <optgroup label="Shape3D">
           
             
           
@@ -7347,6 +7680,360 @@ No explicit example-to-verification evidence link in this projection.">
           
             
               <option value="body-copy">Independent named copy</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="configured-body">Size table</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="face-selection">Planar face selection</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="model-set-literal">Post-construction length</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="optional-cut-set">Optional cut</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              <option value="presentation">Material and independent appearance</option>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </optgroup>
+      
+        <optgroup label="Features and faces">
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
             
           
             
@@ -7471,8 +8158,6 @@ No explicit example-to-verification evidence link in this projection.">
               <option value="extrusion-hole-bottom">Countersink on negative extrusion bottom</option>
             
           
-            
-              <option value="face-selection">Planar face selection</option>
             
           
             
@@ -7606,15 +8291,11 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="polygon">Named polygon</option>
-            
           
             
               <option value="positioned-revolve">Positioned cylinder</option>
             
           
-            
-              <option value="presentation">Material and independent appearance</option>
             
           
             
@@ -8675,8 +9356,6 @@ No explicit example-to-verification evidence link in this projection.">
               <option value="model-set-component">Post-construction length</option>
             
           
-            
-              <option value="model-set-literal">Post-construction length</option>
             
           
             
@@ -10018,8 +10697,6 @@ No explicit example-to-verification evidence link in this projection.">
             
           
             
-              <option value="configured-body">Size table</option>
-            
           
             
               <option value="configured-component">Configured child definition</option>
@@ -10175,8 +10852,6 @@ No explicit example-to-verification evidence link in this projection.">
           
             
           
-            
-              <option value="optional-cut-set">Optional cut</option>
             
           
             
@@ -11493,7 +12168,7 @@ No explicit example-to-verification evidence link in this projection.">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ef7707adccc65cc63d5a0b824a3167aa830fe3d/examples/sketch_pattern_extent/model.py"><code>examples/sketch_pattern_extent/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/7e9606cf5c1e4c99a0b569aba72eeab2a15fa560/examples/sketch_pattern_extent/model.py"><code>examples/sketch_pattern_extent/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">count_count</span> <span class="o">=</span> <span class="mi">4</span>
@@ -11674,9 +12349,9 @@ No explicit example-to-verification evidence link in this projection.">
     <p>No native files are linked in this projection.</p>
   
   <h2>Qualification context</h2>
-  <p>step0185 · passed (adopted)</p>
-  <p>Source revision: <code>8ef7707adccc65cc63d5a0b824a3167aa830fe3d</code></p>
-  <p>Original execution: <code>fe278d01d597e81369076c8d3a22ee2d72e16b7b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/adoption.json">Adoption evidence</a>.</p>
+  <p>step0185 · passed</p>
+  <p>Source revision: <code>7e9606cf5c1e4c99a0b569aba72eeab2a15fa560</code></p>
+  
   
 </section>
 </div>
@@ -11717,7 +12392,7 @@ The returned pattern includes the original geometry and its copies.
 </p>
       
         <h3>Parameters</h3>
-        <dl><dt><code>source</code> · Shape2D | SketchPattern</dt><dd>Earlier geometry in this Sketch.</dd><dt><code>count</code> · Scalar | None</dt><dd>Number including the original; omit only with spacing and extent.</dd><dt><code>spacing</code> · Scalar | None</dt><dd>Signed nonzero pitch with count; positive pitch with extent, in mm.</dd><dt><code>extent</code> · Scalar | None</dt><dd>Positive total first-to-last distance in mm.</dd><dt><code>spacing_list</code> · list[Scalar] | None</dt><dd>Positive cyclic gaps in mm with count.</dd><dt><code>copy_at_end</code> · bool</dt><dd>Add the exact end position with spacing and extent.</dd><dt><code>direction</code> · Axis | Vector</dt><dd>Local in-plane direction.</dd><dt><code>alignment</code> · str</dt><dd>Start (default), center or end position of the original.</dd><dt><code>reversed</code> · bool</dt><dd>Reverse the row direction.</dd><dt><code>auto_suppress</code> · bool</dt><dd>Suppress the exclusive applied cut when a later count becomes zero.</dd></dl>
+        <dl><dt><code>source</code> · Shape2D | OperationReference</dt><dd>Earlier geometry in this Sketch.</dd><dt><code>count</code> · Scalar | None</dt><dd>Number including the original; omit only with spacing and extent.</dd><dt><code>spacing</code> · Scalar | None</dt><dd>Signed nonzero pitch with count; positive pitch with extent, in mm.</dd><dt><code>extent</code> · Scalar | None</dt><dd>Positive total first-to-last distance in mm.</dd><dt><code>spacing_list</code> · list[Scalar] | None</dt><dd>Positive cyclic gaps in mm with count.</dd><dt><code>copy_at_end</code> · bool</dt><dd>Add the exact end position with spacing and extent.</dd><dt><code>direction</code> · Axis | Vector</dt><dd>Local in-plane direction.</dd><dt><code>alignment</code> · str</dt><dd>Start (default), center or end position of the original.</dd><dt><code>reversed</code> · bool</dt><dd>Reverse the row direction.</dd><dt><code>auto_suppress</code> · bool</dt><dd>Suppress the exclusive applied cut when a later count becomes zero.</dd></dl>
       
       <p><a href="/lib.py.cad.cbpf/dev/api/sketch/#sketch-linear-pattern">Full API Reference</a></p>
     </details></li>
@@ -11852,7 +12527,7 @@ The returned pattern includes the original geometry and its copies.
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.52b42f6c5fd55101ca365930ad8532dc56712abf2cde82bfdc9bc70135711e91.js" integrity="sha256-UrQvbF/VUQHKNlkwrYUy3FZxKr8s3oK/3JvHATVxHpE="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.7ca9b3d1e2ac29ee95babc226cad8944668bbde401d29bf80db8ac837ab82e88.js" integrity="sha256-fKmz0eKsKe6VurwibK2JRGaLveQB0pv4Dbisg3q4Log="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
