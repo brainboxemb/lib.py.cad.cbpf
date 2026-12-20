@@ -18,7 +18,7 @@ from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import BinaryIR, LiteralIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
-    PatternSourceIR,
+    LocalSourceIR,
     RectangularPatternIR,
 )
 from cbpf.shared.diagnostics import ForgeError
@@ -108,7 +108,9 @@ def test_grid_limit_and_circular_minimum_are_preserved(domain):
         if domain == "shape":
             BodyPatternIR(Shape3DIR(BoxIR(6, 4, 4)), "circular", (1,), (), (0, 0, 1))
         else:
-            CircularPatternIR(PatternSourceIR(0), 1, (0, 0), 180, "start", False)
+            CircularPatternIR(
+                LocalSourceIR("entity", 0), 1, (0, 0), 180, "start", False
+            )
 
 
 @pytest.mark.parametrize("domain", ["shape", "sketch", "occurrence"])
@@ -175,7 +177,7 @@ def test_signed_sketch_seed_is_not_an_omission_but_can_be_selected(
 
     def row(suppress=()):
         return RectangularPatternIR(
-            PatternSourceIR(0),
+            LocalSourceIR("entity", 0),
             counts[0],
             pitch,
             counts[1],
@@ -216,7 +218,7 @@ def _row(domain, count, spacing, *, count2=None):
         )
     if domain == "sketch":
         return RectangularPatternIR(
-            PatternSourceIR(0),
+            LocalSourceIR("entity", 0),
             count,
             spacing,
             1 if count2 is None else count2,

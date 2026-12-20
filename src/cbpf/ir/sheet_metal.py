@@ -498,7 +498,7 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         or not all(
             isinstance(pattern, RectangularPatternIR)
             and pattern.count2 == 1
-            and not pattern.source.pattern
+            and pattern.source.kind == "entity"
             and not pattern.suppress
             for pattern in sketch.patterns
         )

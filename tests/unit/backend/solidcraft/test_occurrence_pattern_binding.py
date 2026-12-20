@@ -25,7 +25,7 @@ from cbpf.ir import (
 from cbpf.ir.component import PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -82,7 +82,7 @@ def test_shared_row_wire_retains_existing_command_fields(
         extent=extent,
     )
     sketch = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         quantity,
         spacing,
         1,

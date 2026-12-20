@@ -32,7 +32,7 @@ from cbpf.ir.primitives2d.path import (
 )
 from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.shape import BodyCopyIR
-from cbpf.ir.sketch_pattern import CircularPatternIR, PatternSourceIR, SketchMirrorIR
+from cbpf.ir.sketch_pattern import CircularPatternIR, LocalSourceIR, SketchMirrorIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Plane
 
@@ -315,8 +315,10 @@ def test_moved_sketch_pattern_chain_keeps_same_command_plan() -> None:
     """
     seed = Circle2DIR(8)
     moved = Move2DIR(Move2DIR(seed, (30, 0)), (0, 5))
-    pattern = CircularPatternIR(PatternSourceIR(0), 3, (0, 0), 180, "start", False)
-    mirror = SketchMirrorIR(PatternSourceIR(0, True), "X")
+    pattern = CircularPatternIR(
+        LocalSourceIR("entity", 0), 3, (0, 0), 180, "start", False
+    )
+    mirror = SketchMirrorIR(LocalSourceIR("operation", 0), "X")
     sketch = SketchIR("Owner", Plane.XY, (moved,), (pattern, mirror))
     baseline = SketchIR("Owner", Plane.XY, (Circle2DIR(8, (30, 5)),), (pattern, mirror))
     translator = SketchTranslator()

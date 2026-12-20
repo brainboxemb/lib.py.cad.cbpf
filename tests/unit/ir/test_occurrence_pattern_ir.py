@@ -21,7 +21,7 @@ from cbpf.ir.operations.profile import Boolean2DIR, Move2DIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.shape import BooleanIR
 from cbpf.ir.sketch import SketchIR
-from cbpf.ir.sketch_pattern import PatternSourceIR, SketchMirrorIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, SketchMirrorIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
 from cbpf.shared.geometry.plane import Plane
@@ -70,7 +70,7 @@ def test_solid_sketch_and_occurrence_share_the_authored_operand_contract():
     tool = Shape3DIR(BoxIR(2, 2, 2))
     cut = BooleanIR(stock, tool, "cut")
     seed = Circle2DIR(6)
-    mirror = SketchMirrorIR(PatternSourceIR(0), "X")
+    mirror = SketchMirrorIR(LocalSourceIR("entity", 0), "X")
     sketch = SketchIR("Owner", Plane.XY, (seed,), (mirror,))
     part = ComponentIR("Part", (stock,))
     linked = OccurrenceIR(part)
@@ -91,7 +91,7 @@ def test_solid_sketch_and_occurrence_share_the_authored_operand_contract():
 
     for collection, expected, equal in (
         (body.operations, cut, BooleanIR(stock, tool, "cut")),
-        (sketch.operations, mirror, SketchMirrorIR(PatternSourceIR(0), "X")),
+        (sketch.operations, mirror, SketchMirrorIR(LocalSourceIR("entity", 0), "X")),
         (assembly.operations, linked, OccurrenceIR(part)),
     ):
         assert isinstance(collection, OperationCollection)
