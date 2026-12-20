@@ -101,7 +101,7 @@ Complete payloads: session.json.
   "result": {
     "content": [
       {
-        "text": "{\n  \"bodies\": [\n    \"Cylinder\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder\"\n  ],\n  \"feature\": 1,\n  \"ms\": 13.487193999999999,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+        "text": "{\n  \"bodies\": [\n    \"Cylinder\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder\"\n  ],\n  \"feature\": 1,\n  \"ms\": 5.532587,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
         "type": "text"
       }
     ]
