@@ -1,136 +1,158 @@
-# Change Request 0457 — Separate CI workflow responsibilities
+# Change Request 0457 — One build and test plan, independent workflow responsibilities
 
-**Status:** Proposed for design review  
+**Status:** Proposed design  
 **Issue:** [#1140](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1140)  
 **Previous change:** [CR 0456](0456-draft-qualification-performance.md) (unchanged)  
 **DEV design baseline:** `44d1f9093d6591bb5ed4a2baac517a849f0960ec`  
-**Category:** Development infrastructure; no product API, CAD behavior or milestone change.
+**Category:** Development infrastructure. No product API, CAD behavior or milestone change.
 
-## 1. Problem and objective
+## 1. Objective
 
-CR 0456 separated the execution of PR software tests from supplementary module tests. However, the follow-up dispatch starts ci.yml again. That file also defines software verification, permanent evidence publication, archive, agent publication and Pages requests. GitHub displays all those jobs, even when skipped. On permanent DEV runs the publication and archive chain also remains a dependency of the software run.
+A developer must be able to specify exactly what to build and test in the branch-owned build.yml. The root ci.yml defines mandatory acceptance. Both use the same build and test selection. GitHub Actions executes that selection; it must not independently invent additional work.
 
-Separate responsibilities by workflow file as well as by Actions run. A software run must finish with its own result, without waiting for module tests or publication. A module-test run must show only selection and the selected parallel module jobs. Failure of software verification must not start its follow-up work. Existing required acceptance checks, evidence and publication guarantees must remain intact.
+Separate software testing from publication, archiving and website delivery. A software run must not wait for publication. A module-only test run must not contain unrelated product, archive or publication jobs. Keep the existing independent environments and parallel module matrix where useful, without running the same test suite twice merely because it has two entry points.
 
-## 2. Current design
+## 2. Current implementation and defects
 
-~~~mermaid
-flowchart TD
-    PR[PR event] --> CI
-    DONE[Successful PR completion listener] --> CI
-    PUSH[Permanent integration] --> CI
-    subgraph CI["ci.yml — conditional routes"]
-        Q[qualify-read-only]
-        M[module-select] --> T[module-tests]
-        P[qualify-and-publish] --> A[archive-accepted]
-        A --> G[publish-agent]
-        G --> W[request-dev-pages]
-    end
-~~~
-
-The PR listener on MAIN invokes ci.yml with parent_run and module=all. The module selector resolves the exact tested source and the matrix runs existing owner tests. The permanent job runs software checks, publishes durable evidence and requests additional work. Archive and agent publication consume job outputs through needs. DEV Pages is requested after agent publication settles.
-
-The current owners are the build runner and qualify composite action for software verification, CI module for dispatch and module selection, build publication code for evidence, archive module for snapshots, verification module for agent output and Pages module for site delivery. The defect is in workflow orchestration, not those underlying implementations.
-
-## 3. Proposed design
-
-~~~mermaid
-flowchart TD
-    E[PR / permanent integration / manual software request] --> S
-    subgraph CI["ci.yml — software verification"]
-        S[Select and run software checks] --> R[Record exact result and evidence artifact]
-    end
-    R -. Successful completion .-> L[Trusted completion trigger on MAIN]
-    L -. Eligible PR .-> M
-    L -. Eligible PR with website changes .-> W
-    L -. Trusted permanent result .-> P
-    subgraph MOD["module-tests.yml"]
-        M[Select affected owners] --> T[Parallel owner tests]
-    end
-    subgraph PUB["publish-results.yml"]
-        P[Validate permanent result and publish evidence] --> A[Request archive if required]
-        P --> X[Request applicable Extended / stable publication]
-    end
-    subgraph ARC["archive.yml"]
-        B[Validate source and evidence] --> C[Archive accepted snapshot]
-    end
-    A -. Dispatch .-> B
-    P -. Evidence ready; no archive required .-> G
-    C -. Archive complete .-> G
-    subgraph AG["publish-agent.yml"]
-        G[Publish agent reading surface]
-    end
-    G -. Completion, including permitted failure route .-> D[DEV Pages request]
-    subgraph PAGE["Existing pages.yml"]
-        W[Candidate preview]
-        D --> Z[DEV Pages publication]
-    end
-~~~
-
-Arrows between workflow boundaries represent independent events or dispatch requests, not jobs that wait for another run. Preserve existing ordering where an operation consumes another operation's output. No global collection job waits for all downstream runs. A trusted publication failure remains visible and blocks dependent acceptance where required; a successful software run alone does not mean permanent delivery or milestone acceptance is complete.
-
-### 3.1 Workflow contracts
-
-| Workflow | Inputs and work | Output / trigger |
+| Owner / code | Current behavior | Defect |
 | --- | --- | --- |
-| ci.yml | PR, permanent integration or manual software request; existing selected checks and reuse rules | Exact tested revision, run/attempt, software result and retained evidence artifact; no publication jobs |
-| pr-follow-up.yml | Trusted completion event; verify source, run and attempt, result and eligibility | Dispatch applicable separate workflows without polling; extend existing listener rather than duplicating selection |
-| module-tests.yml | Verified PR parent run or explicit manual owner selection | Separate parallel matrix and individual results; Draft source mode, Ready/manual installed mode preserved |
-| publish-results.yml | Successful trusted permanent software result; exact evidence artifact and source identity | Publish durable evidence using existing publisher; request archive, agent, history, Extended and Pages as applicable |
-| archive.yml | Exact accepted DEV source/evidence or manual archive recovery | Immutable snapshot and tags; history request and completion signal |
-| publish-agent.yml | Exact published DEV evidence/source and required archive outcome | Existing agent publication; trigger applicable DEV Pages request |
-| pages.yml, extended-models.yml, history.yml | Existing lane-specific trusted inputs | Existing independent results and output contracts |
+| Root build.yml and ci.yml | Select milestone, product test layers and supported focused backend test paths. | Cannot explicitly select infrastructure module suites. |
+| modules/build/src/forge_dev_tools/selection.py: select() | Resolves branch-local, automatic Draft, Ready and permanent product requests. | Does not resolve module test scope. |
+| modules/ci/src/forge_dev_ci/module_selection.py: main(), select_modules(), execution_matrix() | Independently selects module owners from PR diff and dependency metadata or a manual dispatch input. | An explicit build request does not control this additional test work. A build.yml change also forces installed mode. |
+| modules/build/src/forge_dev_tools/runner.py: aggregate_tooling; qualification_plan.py: tooling_tests | The static layer can run the aggregate suites of common, verification, documentation and build, excluding the separately handled API-contract file. | These same owner test directories can subsequently be selected by the independent matrix. |
+| modules/ci/src/forge_dev_ci/pr_followup.py: dispatch() | After successful eligible DEV PR software execution, dispatches ci.yml with module=all and parent_run. | The follow-up independently selects tests and displays skipped unrelated jobs. |
+| .github/workflows/ci.yml | Combines product checks, module matrix, permanent evidence publication, archive, agent and Pages requests. | Multiple responsibilities and unnecessary wait dependencies. |
 
-Proposed filenames identify responsibility; reuse an existing dedicated equivalent if one is found during caller inventory. Keep the required PR workflow/check identity `Step qualification / qualify-read-only`. Software verification may retain distinct read-only and permanent software jobs if needed to preserve trust and acceptance; neither may contain publication steps.
+The overlap is confirmed at test-directory level. The exact collected test identities, source and installed environments, API checks and merge-governance checks must be compared before deleting redundant execution. A genuine installed-package isolation check is not automatically equivalent to a source test.
 
-### 3.2 Source and evidence handoff
+The eight independently owned Python packages are common, build, verification, documentation, archive, pages, ci and merge-policy. They are software, just like the CBPF package; they are not CAD model tests or publication operations.
 
-The software workflow retains its existing verification and adoption logic. Before its runner exits, retain the exact evidence needed by the existing publisher as a run-scoped artifact, with source/tree, run ID and attempt, tested scope and result identity. Do not rely on runner-local files in another workflow. The trusted publication receiver resolves and validates the originating run, artifact and branch through GitHub metadata and the existing evidence validation. It must reject missing, stale, failed, mismatched or untrusted inputs; do not check out a moving branch as a substitute for the verified source. Preserve existing durable evidence format and reuse validation; adapt transport only where required.
+## 3. Target design
 
-PR follow-ups remain read-only and must never grant publication authority. The trusted listener and write-authorized receivers must run trusted workflow code; a candidate artifact or caller-supplied input cannot grant that authority. Preserve the existing DEV archive concurrency and immutable snapshot barrier, MAIN history rules, Pages lane isolation, and agent/Pages failure semantics. Manual archive recovery must use the same validated archive implementation as automatic acceptance.
+~~~mermaid
+flowchart TD
+    B["build.yml — explicit development request"] --> S
+    C["ci.yml — mandatory acceptance policy"] --> S
+    D["Exact source, event, diff and package dependencies"] --> S
+    S["Existing build selector — one resolved test plan"] --> P["Selected product checks"]
+    S --> M["Selected Python package checks"]
+    M --> T["Independent parallel module runners"]
+    P --> R["Software result"]
+    T --> R
+    R -. "Successful applicable permanent acceptance" .-> E["Independent evidence publication"]
+    R -. "Successful applicable PR" .-> W["Independent Pages preview"]
+    E -.-> A["Archive if required"]
+    E -.-> G["Agent and Pages delivery"]
+    A -. "If required, archive complete" .-> G
+~~~
 
-### 3.3 Migration and affected code
+The software result represents all required software checks in the resolved plan, not just the first successful runner. Individual runners report their own outcomes immediately. The product run does not wait for separate module execution or publication. Acceptance uses the exact outcomes of the required software work; it must not interpret a green product check as completion of a plan with outstanding required module checks.
 
-| Owner / path | Intended modification |
+For a combined request, retain software-first feedback: run the selected product checks first, then the selected module matrix if the product checks succeed. A module-only request starts the matrix directly; do not create an empty product run just to trigger it. A product-only request does not start module tests. Ready and permanent acceptance retain all mandatory software and package checks, regardless of a temporary branch's narrower request.
+
+### 3.1 Configuration contract
+
+Extend the existing root configuration, not a second request file or new test scheduler. Proposed development requests (the branch value must match the issue branch):
+
+~~~yaml
+schema: 1
+branch: issue/1140-ci-workflow-separation
+steps: [step0185]
+layers: [unit, integration]
+modules: []
+~~~
+
+~~~yaml
+schema: 1
+branch: issue/1140-ci-workflow-separation
+modules: [ci, build]
+~~~
+
+~~~yaml
+schema: 1
+branch: issue/1140-ci-workflow-separation
+steps: [step0185]
+layers: [static, unit]
+modules: [documentation, verification]
+~~~
+
+| Input | Meaning |
 | --- | --- |
-| .github/workflows/ci.yml | Remove module and publication jobs and unrelated manual inputs; retain software checks, required check and artifact handoff. |
-| .github/workflows/module-tests.yml | Move the existing selection/matrix jobs and manual module dispatch; no copied test implementation. |
-| .github/workflows/publish-results.yml, archive.yml, publish-agent.yml | Move existing write operations into dedicated trusted workflows; replace needs outputs with validated explicit run/source/evidence references. |
-| .github/workflows/pr-follow-up.yml | Route successful eligible software completions to the appropriate receivers; prevent recursive and duplicate dispatch. |
-| modules/ci/src/forge_dev_ci/pr_followup.py | Change module dispatch target; preserve exact PR context and freshness validation. |
-| modules/ci/src/forge_dev_ci/workflow.py | Reuse non-waiting dispatch helper; use explicit new workflow contracts. |
-| Existing build evidence and archive workflow helpers | Adapt cross-run evidence retrieval and existing identity checks, without a second publisher or archiver. |
-| Existing merge-policy, Pages and workflow callers | Inventory references to ci.yml, old job names, dispatch inputs, run IDs and evidence before editing; migrate callers together. Preserve required check and exact reuse gates. |
-| modules/ci/tests/test_workflow.py, test_pr_followup.py; modules/build/tests/test_workflow.py; modules/pages/tests/test_claim_workflows.py | Replace old graph assertions with responsibility, routing, trust and compatibility tests; retain existing test assertions unrelated to the graph. |
-| docs/dhf/architecture/development.md and development-policy.md | Describe the accepted workflow ownership, run types and independent acceptance evidence. |
+| steps + layers | Existing product scope, ordering and supported library_tests selection. Both are required when product work is requested; both can be omitted for a module-only request. |
+| modules: [] | No infrastructure module suites requested. |
+| modules: [name, ...] | Test exactly the listed owners in their isolated environments; install dependencies without automatically testing their suites. |
+| modules: all | Test all registered infrastructure owners. |
+| modules: auto | Resolve affected owners and reverse dependencies from the exact diff, using the existing ownership helper. |
 
-Review the exact caller inventory and artifact contract before implementation. Any additional file changes must have a concrete reason in the PR design review. No new service, scheduler, selector, duplicate test runner or external repository change.
+For a valid explicit build.yml request with product work and no modules key, do not add unrequested module suites. For ordinary Draft feedback without an explicit request, apply the existing automatic product scope and affected-owner policy. Root ci.yml declares the mandatory product layers and module policy for Ready and permanent acceptance; preserve at least the current mandatory coverage. Explicit development selection cannot waive these gates. Reject unknown names, invalid combinations and empty requests rather than silently broadening scope.
 
-## 4. Ordered implementation plan
+Package execution mode is an independent policy: ordinary focused development can use source mode; installed-package verification remains required where the acceptance contract calls for it. Changing build.yml alone is not a reason to run unrelated suites or force a different mode.
 
-1. **C01 — Inventory and contract review.** Pin DEV and MAIN; enumerate all workflow callers, required checks, artifact contents, reuse consumers, manual recovery and publication dependencies. Confirm the graph, file ownership, evidence transport and rollout plan before code changes.
-2. **C02 — Module workflow.** Extract the existing matrix and manual entry point; update the trusted listener and selector consumers. Prove that the new workflow shows no software, archive or publication jobs and retains exact source and mode selection.
-3. **C03 — Permanent workflow split.** Separate evidence publication from software execution. Extract archive and agent work; replace job-output dependencies with explicit validated references and non-waiting requests. Keep existing downstream ordering and failure semantics.
-4. **C04 — Trusted activation and migration.** GitHub completion listeners are default-branch controlled. Prepare a bounded MAIN activation PR when necessary, with explicit maintainer approval before activation. Keep old routing operational until receivers are available; avoid duplicate dispatch and preserve compatibility for already-running old revisions. No product promotion. Remove legacy routes only after the new routes work.
-5. **C05 — Verify and integrate.** Run focused workflow and evidence tests, then live Draft, Ready, manual and permanent integration cases. Coordinate with S186 #1133 so no accepted snapshot or permanent publication races. Integrate through the existing DEV merge policy and verify permanent outputs; update current architecture documentation. Record execution history, timings and links in the PR, not this Change Request.
+### 3.2 One selection and one owner per test
 
-## 5. Acceptance criteria
+Extend the existing build selector and its RunSelection contract. Reuse module_selection.py ownership, dependency closure and matrix construction as helpers; do not maintain a second top-level selection policy. The resolved plan records exact source/tree, requested product scope, selected module owners, execution mode, and mandatory checks. Every execution consumes that plan or an independently validated binding to it, not a fresh unrelated interpretation of the diff. The trusted route validates mandatory scope and exact revision before accepting results.
 
-| Case | Required evidence |
+Move general infrastructure owner suite execution out of the product static layer after the exact inventory and acceptance audit. Keep CBPF lint, typing, architecture and genuine product API/composition contract checks where their dependencies require them. Retain the distinct installed-package isolation checks. Where source and installed executions prove different requirements, identify the purpose and keep only the necessary checks; otherwise remove the duplicate route. No test assertion or required acceptance coverage is removed to improve timing.
+
+### 3.3 Workflow responsibilities
+
+| Workflow | Responsibility |
 | --- | --- |
-| Failed Draft software | Software run fails and ends; no module or Pages preview dispatch. |
-| Successful eligible Draft | Software result ends independently; module selection and parallel matrix in a distinct workflow, without unrelated skipped jobs; source mode preserved. |
-| Ready PR | Required check identity and full acceptance/reuse behavior unchanged; applicable module suites use installed mode and exact tested revision. |
-| Other supported PR routes | Same software-first ordering and required checks; any exceptional route must be explicitly tested and documented. |
-| Manual module request | Only module selection and matrix jobs; existing single/all owner options. |
-| Manual software request | Only software jobs, requested layers and scope preserved. |
-| Permanent DEV / MAIN software failure | No publication based on failed verification. |
-| Permanent DEV / MAIN success | Software run ends without waiting; exact evidence is published by a separate trusted run; applicable downstream work starts independently. |
-| New accepted DEV milestone | Exact immutable snapshot/tree/tag and publication rules preserved; no duplicate archive. |
-| Manual archive recovery | Exact source/evidence checks retained, same implementation as automatic route. |
-| Invalid/stale/duplicate parent or artifact | Rejected or safely deduplicated; no unauthorized publication or replacement of newer output. |
-| Downstream failure | Independent failure visible; dependent acceptance and permitted Pages behavior preserved; retry uses the exact original inputs. |
-| Workflow graph | Automated contract tests assert that ci.yml contains only software work and module-tests.yml contains only module selection/tests. No downstream wait or unrelated skipped jobs. |
-| Performance | Compare actual software run elapsed, runner time, follow-up elapsed and queue time against CR 0456 evidence; preserve the existing 120-second full PR objective without removing tests. |
+| .github/workflows/ci.yml | Product software execution and existing required PR check identity. No archive, agent, website or permanent publication work. |
+| .github/workflows/module-tests.yml | Execute only the module work selected by the common plan, using the existing independent matrix. A direct module-only request and a combined request use the same execution code. |
+| Existing trusted completion listener | Start selected follow-up work without polling; verify exact parent and plan, enforce required outcomes before publication. No separate selection or second scheduler. |
+| publish-results.yml | Publish verified permanent evidence using the existing publisher. |
+| archive.yml | Create the required immutable accepted snapshot; same validated implementation for manual recovery. |
+| publish-agent.yml | Generate and publish the existing agent reading surface after the required evidence/archive boundary. |
+| Existing pages.yml, extended-models.yml, history.yml | Keep their own independent work and existing input contracts. |
 
-The CR is complete only after live evidence demonstrates the new boundaries and unchanged acceptance semantics. No changes to CR 0456, existing CAD behavior, product API, active step, frozen history or production Forge.
+These are proposed filenames, not additional implementations of the underlying operations. Reuse existing dedicated equivalents if present. Preserve the required PR check identity Step qualification / qualify-read-only and its protected acceptance semantics. Review and migrate all merge-policy and reuse consumers before changing their contract. No global collection job waits for publication or other delivery runs.
+
+A product-only or module-only request must show only its applicable software jobs. A mixed request can have separate execution runs but has one authoritative test plan. The exact interface for routing a module-only request from the normal developer entry point must be demonstrated in C01; do not introduce a second developer configuration to make routing easier.
+
+### 3.4 Publication and trust
+
+~~~mermaid
+flowchart TD
+    S["Exact accepted software results"] -.-> P["publish-results.yml"]
+    P -. "DEV archive required" .-> A["archive.yml"]
+    P -. "DEV no archive required" .-> G["publish-agent.yml"]
+    A -.-> G
+    G -. "Completion; existing failure policy" .-> W["pages.yml — DEV"]
+    P -.-> X["Applicable Extended / MAIN Pages / history"]
+~~~
+
+Arrows between workflows represent events or dispatch requests, not a waiting job. The software execution retains the evidence needed by the existing publisher in a run-scoped artifact. Validate exact source/tree, run ID and attempt, plan and scope, and evidence identity before publication. Do not rely on machine-local files or a moving branch in downstream jobs. A failed, stale, incomplete or untrusted result cannot publish or grant write authority. Preserve the existing durable evidence format, exact reuse checks, archive concurrency and immutable snapshot barrier, Pages lane isolation and agent/Pages failure policy. Publication failure remains independently visible and blocks dependent acceptance where required.
+
+## 4. Ordered work and affected files
+
+| Step | Work and intended owners |
+| --- | --- |
+| C01 — Establish current contract | Inventory exact test identities and overlaps (including API checks and merge governance), required checks, artifact contents, caller references and manual routes. Verify current DEV/MAIN trust and package dependencies. Establish the migration and module-only routing contract before changing code. |
+| C02 — Unify test selection | Extend root build.yml/ci.yml schema and modules/build/src/forge_dev_tools/selection.py; reuse modules/ci/src/forge_dev_ci/module_selection.py helpers. Update runner.py and qualification_plan.py to consume the plan and retire redundant suite execution after equivalent coverage is established. Preserve legacy historical configuration and mandatory acceptance. |
+| C03 — Separate execution | Extract module matrix to module-tests.yml; update .github/workflows/ci.yml, pr-follow-up.yml and modules/ci/src/forge_dev_ci/{pr_followup,workflow}.py. Route only the resolved work. Verify source/installed modes, fail-fast behavior and exact acceptance. |
+| C04 — Separate permanent delivery | Extract existing evidence publication, archive and agent work to dedicated workflows. Adapt existing build and archive helpers only for validated cross-run transport. Preserve existing Pages, Extended, history and recovery contracts. |
+| C05 — Trusted migration and verification | Inventory/migrate all merge-policy, Pages and required-check consumers. Default-branch activation requires a bounded MAIN PR with explicit maintainer approval; keep old routes functional until new routes are available. Prevent duplicate dispatch and preserve in-flight compatibility. Coordinate with S186 #1133; no product promotion or active-step change. |
+
+Update existing selection, runner, CI workflow, module selection, follow-up, evidence and Pages contract tests for the changed ownership. Update development.md and development-policy.md with the accepted design. Record implementation evidence, run timings and failures in the PR rather than in this request. No new service, scheduler, duplicate selector, product code or external repository change.
+
+## 5. Acceptance
+
+| Case | Expected behavior |
+| --- | --- |
+| Explicit product-only request | Exactly the requested product scope; no independent module suite or unrelated workflow. |
+| Explicit module-only request | Only the named owner suites; dependencies available but not automatically tested; no product or CAD work. |
+| Combined request | One plan, selected product checks followed by selected parallel owner suites; no additional suites independently inferred. |
+| Automatic Draft | Existing affected-owner and product policy applies once; unrelated product or module tests are not added. |
+| Unknown/empty request | Clear validation failure, no broad fallback. |
+| Failed selected product tests | Product result fails; no later module dispatch or delivery for that plan. |
+| Failed required module tests | Software acceptance remains incomplete/failed; no permanent publication based on partial success. |
+| Ready and permanent | Existing mandatory coverage, installed-package requirements, exact reuse and protected check identity preserved; temporary configuration cannot bypass them. |
+| Duplicate execution | Inventory comparison proves redundant source-suite execution removed; genuinely distinct checks remain documented and tested. |
+| Manual module/software/archive | Same selection and execution contracts as automated routes; no competing test selector. |
+| Workflow graph | Only relevant work visible for a focused request; no software job contains publication or archive work; module graph contains selection/execution only. |
+| Evidence and trust | Reject stale/failed/mismatched/unauthorized input; exact artifacts and mandatory results bound to source and attempt; safe retry and deduplication. |
+| Permanent delivery | Software result finishes independently of publication; required archive and downstream ordering retained. Exact snapshot and durable output verified. |
+| Performance | Compare elapsed, queue, runner time and exact collected test inventory with CR 0456; retain the 120-second full PR objective without deleting required tests. |
+
+Complete only after live focused, automatic Draft, Ready, manual and permanent cases demonstrate the contracts. CR 0456 and all frozen snapshots remain unchanged.
