@@ -43,7 +43,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PARENT_RUN: ${{ inputs.parent_run }}
           PYTHONPATH: modules/common/src:modules/ci/src
-        run: python3 modules/ci/src/forge_dev_ci/pr_followup.py plan-context
+        run: python3 -m forge_dev_ci.pr_followup plan-context
       - uses: actions/checkout@v4
         if: inputs.parent_run != ''
         with:

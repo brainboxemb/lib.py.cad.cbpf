@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from forge_dev_ci import pr_followup as followup
+from forge_dev_ci import workflow
 
 
 class FollowupTests(unittest.TestCase):
@@ -26,6 +27,7 @@ class FollowupTests(unittest.TestCase):
             "id": 123, "run_attempt": 1, "run_number": 10,
             "path": followup.CI_PATH, "event": "pull_request",
             "status": "completed", "conclusion": "success",
+            "repository": {"full_name": self.repo},
             "head_repository": {"full_name": self.repo},
             "head_sha": self.head, "pull_requests": [self.record],
         }
@@ -134,6 +136,96 @@ class FollowupTests(unittest.TestCase):
                 jobs[1]["conclusion"] = "failure"
                 with self.assertRaises(followup.NotEligible):
                     followup.verify_module_results(self.repo, plan, "124:1")
+
+    def test_resolved_signal_supports_same_repository_main_review(self):
+        self.record["base"]["ref"] = "main"
+        self.pr["base"]["ref"] = "main"
+        self.job["steps"] = [{"name": followup.RESOLVED_SIGNAL, "conclusion": "success"}]
+        with patch.object(followup, "api", side_effect=self.api):
+            context = followup.resolve(self.repo, "123:1")
+        self.assertEqual(context["route"], "resolved")
+        self.job["steps"].append({"name": followup.SIGNAL, "conclusion": "success"})
+        with patch.object(followup, "api", side_effect=self.api):
+            with self.assertRaisesRegex(followup.NotEligible, "Mixed"):
+                followup.resolve(self.repo, "123:1")
+
+    def test_resolved_request_routes_only_selected_work(self):
+        plan = {
+            "run_id": 123, "run_attempt": 1, "ref": "issue/45-test",
+            "source_sha": self.source, "event": "pull_request",
+            "steps": {"step0185": ["unit"]}, "module_names": ["build"],
+            "module_static_names": [], "pages_preview": True,
+        }
+        with patch.object(followup, "request_once") as request:
+            followup.dispatch_resolved(self.repo, plan)
+            request.assert_called_once_with(
+                self.repo, plan, "module-tests.yml", plan["ref"],
+                "Packages after 123:1", parent_run="123:1",
+            )
+            request.reset_mock()
+            followup.deliver(self.repo, plan, "124:1")
+            request.assert_called_once_with(
+                self.repo, plan, "pages.yml", plan["ref"],
+                "Pages preview after 123:1", lane="preview", parent_run="123:1",
+            )
+            request.reset_mock()
+            plan.update(module_names=[], pages_preview=False)
+            followup.dispatch_resolved(self.repo, plan)
+            request.assert_not_called()
+            plan.update(event="push", ref="dev", module_static_names=["archive"])
+            followup.dispatch_resolved(self.repo, plan)
+            request.assert_called_once_with(
+                self.repo, plan, "module-tests.yml", "dev",
+                "Packages after 123:1", parent_run="123:1",
+            )
+            request.reset_mock()
+            followup.deliver(self.repo, plan, "124:1")
+            request.assert_called_once_with(
+                self.repo, plan, "publish-results.yml", "main",
+                "Publish results after 123:1", parent_run="123:1", module_run="124:1",
+            )
+
+    def test_duplicate_or_stale_parent_does_not_dispatch(self):
+        plan = {
+            "run_id": 123, "run_attempt": 1,
+            "ref": "issue/45-test", "head_sha": self.head,
+        }
+        previous = {
+            "id": 124, "event": "workflow_dispatch", "head_sha": self.head,
+            "head_branch": plan["ref"], "display_title": "Packages after 123:1",
+            "repository": {"full_name": self.repo},
+            "head_repository": {"full_name": self.repo},
+        }
+        with patch.object(workflow, "request_workflow") as request:
+            with patch.object(followup, "api", return_value=[{"workflow_runs": [previous]}]):
+                followup.request_once(self.repo, plan, "module-tests.yml",
+                                      plan["ref"], "Packages after 123:1", parent_run="123:1")
+            request.assert_not_called()
+            with patch.object(followup, "api", return_value=[{"workflow_runs": []}]), \
+                 patch.object(followup, "load_parent_plan", return_value={**plan, "run_attempt": 2}):
+                with self.assertRaisesRegex(followup.NotEligible, "changed"):
+                    followup.request_once(self.repo, plan, "module-tests.yml",
+                                          plan["ref"], "Packages after 123:1", parent_run="123:1")
+            request.assert_not_called()
+            with patch.object(followup, "api", return_value=[{"workflow_runs": []}]), \
+                 patch.object(followup, "load_parent_plan", return_value=plan):
+                followup.request_once(self.repo, plan, "module-tests.yml",
+                                      plan["ref"], "Packages after 123:1", parent_run="123:1")
+            request.assert_called_once_with(
+                "module-tests.yml", plan["ref"], repository=self.repo,
+                strict=True, parent_run="123:1",
+            )
+
+    def test_completion_never_falls_back_when_resolved_plan_is_missing(self):
+        self.job["steps"] = [{"name": followup.RESOLVED_SIGNAL, "conclusion": "success"}]
+        with patch.object(followup, "api", side_effect=self.api), \
+             patch.object(followup, "load_parent_plan", side_effect=ValueError("missing plan")), \
+             patch.object(followup, "dispatch") as legacy, \
+             patch.object(followup, "dispatch_resolved") as current:
+            with self.assertRaisesRegex(ValueError, "missing plan"):
+                followup.complete(self.repo, "123:1")
+            legacy.assert_not_called()
+            current.assert_not_called()
 
     def test_exact_current_pr_source(self):
         with patch.object(followup, "api", side_effect=self.api):
