@@ -16,9 +16,9 @@ from cbpf import Box model = ( Box(6, 4, 8) .move(x=10, y=3) .scale((2, 0.5, 1),
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;offset&#34;: [ 4, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 0.5, 1 ], &#34;origin&#34;: [ 2, -1, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 6, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 4 }, &#34;position&#34;: [ 10, 3, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 192 Min: [21,-5,-4]
-Max: [23,7,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 23, 7, 4 ], &#34;minimum&#34;: [ 21, -5, -4 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 192 } ], &#34;execution_id&#34;: &#34;07b10f7a-9f42-4eb2-bc33-5ed5f67bb16e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
-Source revision: 28218f459fd9ce18d924a644c13a6a0638bb63b9
-Original execution: 9e1ff81bd57f63115fbe1075de78dc9d53d5ce90 · Adoption evidence.
+Max: [23,7,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 23, 7, 4 ], &#34;minimum&#34;: [ 21, -5, -4 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 192 } ], &#34;execution_id&#34;: &#34;c8c677c2-2d72-41e5-a372-e2db3ca79657&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 8ef7707adccc65cc63d5a0b824a3167aa830fe3d
+Original execution: fe278d01d597e81369076c8d3a22ee2d72e16b7b · Adoption evidence.
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -5470,7 +5470,7 @@ model = (
       &#34;volume_mm3&#34;: 192
     }
   ],
-  &#34;execution_id&#34;: &#34;07b10f7a-9f42-4eb2-bc33-5ed5f67bb16e&#34;,
+  &#34;execution_id&#34;: &#34;c8c677c2-2d72-41e5-a372-e2db3ca79657&#34;,
   &#34;result&#34;: &#34;passed&#34;
 }
     
@@ -5481,8 +5481,8 @@ model = (
   
   Qualification context
   step0185 · passed (adopted)
-  Source revision: 28218f459fd9ce18d924a644c13a6a0638bb63b9
-  Original execution: 9e1ff81bd57f63115fbe1075de78dc9d53d5ce90 · Adoption evidence.
+  Source revision: 8ef7707adccc65cc63d5a0b824a3167aa830fe3d
+  Original execution: fe278d01d597e81369076c8d3a22ee2d72e16b7b · Adoption evidence.
   
 
 
@@ -7086,9 +7086,9 @@ from cbpf import Box model = ( Box(6, 4, 8) .move(x=10, y=3) .scale((2, 0.5, 1),
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;offset&#34;: [ 4, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 0.5, 1 ], &#34;origin&#34;: [ 2, -1, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 6, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 4 }, &#34;position&#34;: [ 10, 3, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 192 Min: [21,-5,-4]
-Max: [23,7,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 23, 7, 4 ], &#34;minimum&#34;: [ 21, -5, -4 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 192 } ], &#34;execution_id&#34;: &#34;07b10f7a-9f42-4eb2-bc33-5ed5f67bb16e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
-Source revision: 28218f459fd9ce18d924a644c13a6a0638bb63b9
-Original execution: 9e1ff81bd57f63115fbe1075de78dc9d53d5ce90 · Adoption evidence.
+Max: [23,7,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 23, 7, 4 ], &#34;minimum&#34;: [ 21, -5, -4 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 192 } ], &#34;execution_id&#34;: &#34;c8c677c2-2d72-41e5-a372-e2db3ca79657&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 8ef7707adccc65cc63d5a0b824a3167aa830fe3d
+Original execution: fe278d01d597e81369076c8d3a22ee2d72e16b7b · Adoption evidence.
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -7113,9 +7113,9 @@ from cbpf import Box model = ( Box(6, 4, 8) .move(x=10, y=3) .scale((2, 0.5, 1),
 No named model parameters declared.
 Expected model setup (IR) { &#34;objects&#34;: [ { &#34;geometry&#34;: { &#34;angles&#34;: [ 0, 0, 90 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;offset&#34;: [ 4, 0, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;factor&#34;: [ 2, 0.5, 1 ], &#34;origin&#34;: [ 2, -1, 0 ], &#34;source&#34;: { &#34;geometry&#34;: { &#34;height&#34;: 8, &#34;length&#34;: 6, &#34;type&#34;: &#34;box&#34;, &#34;width&#34;: 4 }, &#34;position&#34;: [ 10, 3, 0 ] }, &#34;type&#34;: &#34;scale&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_move&#34; }, &#34;position&#34;: [ 0, 0, 0 ] }, &#34;type&#34;: &#34;body_rotate&#34; }, &#34;position&#34;: [ 0, 0, 0 ] } ], &#34;type&#34;: &#34;model&#34; } Geometry evidence Published geometry report result: passed. This is a model report, not a claim that every formal requirement is verified.
 Body Closed Volume (mm³) Bounds (mm) Box true 192 Min: [21,-5,-4]
-Max: [23,7,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 23, 7, 4 ], &#34;minimum&#34;: [ 21, -5, -4 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 192 } ], &#34;execution_id&#34;: &#34;07b10f7a-9f42-4eb2-bc33-5ed5f67bb16e&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
-Source revision: 28218f459fd9ce18d924a644c13a6a0638bb63b9
-Original execution: 9e1ff81bd57f63115fbe1075de78dc9d53d5ce90 · Adoption evidence.
+Max: [23,7,4] Complete published geometry report { &#34;bodies&#34;: [ { &#34;closed&#34;: true, &#34;maximum&#34;: [ 23, 7, 4 ], &#34;minimum&#34;: [ 21, -5, -4 ], &#34;name&#34;: &#34;Box&#34;, &#34;volume_mm3&#34;: 192 } ], &#34;execution_id&#34;: &#34;c8c677c2-2d72-41e5-a372-e2db3ca79657&#34;, &#34;result&#34;: &#34;passed&#34; } Published files Execution evidence Geometry verification IR Native model Native session trace Qualification context step0185 · passed (adopted)
+Source revision: 8ef7707adccc65cc63d5a0b824a3167aa830fe3d
+Original execution: fe278d01d597e81369076c8d3a22ee2d72e16b7b · Adoption evidence.
 Related record Overview API Reference scale Scale material about a fixed or associative point.
 shape.scale(factor, *, origin=(0, 0, 0))
 Scale an analytic primitive uniformly or independently along owner-local X, Y and Z axes. Factors are strictly positive dimensionless numbers or expressions. A fixed XYZ origin is specified in millimeters in the owning coordinate system. ScalePivot.center() keeps the current bounding-box midpoint fixed for Box, Sphere, Cylinder and ring Torus. ScalePivot.vertex(anchor) keeps an original Box material corner fixed, even after rotation or earlier scales. The selector follows the receiver when its dimensions or earlier transforms change. Factor one retains an editable scale feature. The source body is retained, with its geometry transformed. Supports Box, Cylinder, Sphere, Cone and Torus with an ordered chain of Scale, Move and Rotate operations. Rotation uses the transformed authored origin, not the original position or the owner origin. Associated center selection on Cone, other geometry operations and dynamic result sets are not supported. In SolidCraft, a derived rotation origin must fit the 4096-character expression limit. Parameters factor · Scalar | tuple[Scalar, Scalar, Scalar] Positive uniform factor or independent XYZ factors. origin · XYZ | ScalePivot Fixed owner-local point in mm or a receiver-relative center or Box corner. Full API Reference
@@ -12543,7 +12543,7 @@ Full specification">
   <h2>Model</h2>
   
     <figure class="forge-example-preview">
-      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/examples/material_scale_composition/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/examples/material_scale_composition/preview.png" alt="Native preview of Compose scale, move and rotation" loading="lazy"></a>
+      <a href="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/material_scale_composition/preview.png"><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/material_scale_composition/preview.png" alt="Native preview of Compose scale, move and rotation" loading="lazy"></a>
       <figcaption>Published native model preview</figcaption>
     </figure>
   
@@ -13003,7 +13003,7 @@ Full specification">
     
   
   <h2>Model source</h2>
-  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/28218f459fd9ce18d924a644c13a6a0638bb63b9/examples/material_scale_composition/model.py"><code>examples/material_scale_composition/model.py</code></a></p>
+  <p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ef7707adccc65cc63d5a0b824a3167aa830fe3d/examples/material_scale_composition/model.py"><code>examples/material_scale_composition/model.py</code></a></p>
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="p">(</span>
@@ -13140,19 +13140,19 @@ Full specification">
       "volume_mm3": 192
     }
   ],
-  "execution_id": "07b10f7a-9f42-4eb2-bc33-5ed5f67bb16e",
+  "execution_id": "c8c677c2-2d72-41e5-a372-e2db3ca79657",
   "result": "passed"
 }</pre>
     </details>
   
   <h2>Published files</h2>
   
-    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/examples/material_scale_composition/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/examples/material_scale_composition/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/examples/material_scale_composition/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/examples/material_scale_composition/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/examples/material_scale_composition/session.json">Native session trace</a></li></ul>
+    <ul><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/material_scale_composition/execution.json">Execution evidence</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/material_scale_composition/verification.json">Geometry verification</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/material_scale_composition/ir.json">IR</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/material_scale_composition/model.sc">Native model</a></li><li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/material_scale_composition/session.json">Native session trace</a></li></ul>
   
   <h2>Qualification context</h2>
   <p>step0185 · passed (adopted)</p>
-  <p>Source revision: <code>28218f459fd9ce18d924a644c13a6a0638bb63b9</code></p>
-  <p>Original execution: <code>9e1ff81bd57f63115fbe1075de78dc9d53d5ce90</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/adoption.json">Adoption evidence</a>.</p>
+  <p>Source revision: <code>8ef7707adccc65cc63d5a0b824a3167aa830fe3d</code></p>
+  <p>Original execution: <code>fe278d01d597e81369076c8d3a22ee2d72e16b7b</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/adoption.json">Adoption evidence</a>.</p>
   
 </section>
 </div>
@@ -13967,10 +13967,10 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
             <h3>Observed cases for this example</h3>
             
               
-                <p><code>TEST-SCALE-COMPOSITION-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/28218f459fd9ce18d924a644c13a6a0638bb63b9/tests/integration/forge/test_public_scale.py#L46">Test source</a></p>
-                <code>tests/integration/forge/test_public_scale.py::test_public_scale_composition_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/native-workers/worker-1/tests/backend.xml">Report</a>
+                <p><code>TEST-SCALE-COMPOSITION-EXAMPLE</code> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8ef7707adccc65cc63d5a0b824a3167aa830fe3d/tests/integration/forge/test_public_scale.py#L46">Test source</a></p>
+                <code>tests/integration/forge/test_public_scale.py::test_public_scale_composition_example</code> — passed · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/native-workers/worker-1/tests/backend.xml">Report</a>
 
- · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/31cbf7df492adb18872075631fdc0bab0226e3a0/current/step0185/examples/material_scale_composition/session.json">Wire trace</a>
+ · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/material_scale_composition/session.json">Wire trace</a>
 
 
               
@@ -14855,7 +14855,7 @@ In SolidCraft, a derived rotation origin must fit the 4096-character expression 
     </div>
   </dialog>
     <script defer src="/lib.py.cad.cbpf/dev/js/main.min.6f37622a40baf1aea45e427d480317d57c6dffc9eba99e6fe42c4fb361e8c894.js" integrity="sha256-bzdiKkC68a6kXkJ9SAMX1Xxt/8nrqZ5v5CxPs2HoyJQ="></script>
-<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.4e142c3dd4eec2ea49141765b546e08e09b17242aece64b5a5cce105686744a4.js" integrity="sha256-ThQsPdTuwupJFBdltUbgjgmxckKuzmS1pczhBWhnRKQ="></script>
+<script defer src="/lib.py.cad.cbpf/dev/js/flexsearch.433e941a8a573ebb9931fc16fc75266ab6b93f569ac2fb4f3dc66882e0416f4c.js" integrity="sha256-Qz6UGopXPruZMfwW/HUmara5P1aawvtPPcZoguBBb0w=" crossorigin="anonymous"></script><script defer src="/lib.py.cad.cbpf/dev/en.search.min.52b42f6c5fd55101ca365930ad8532dc56712abf2cde82bfdc9bc70135711e91.js" integrity="sha256-UrQvbF/VUQHKNlkwrYUy3FZxKr8s3oK/3JvHATVxHpE="></script>
     <script defer src="/lib.py.cad.cbpf/dev/en.search-dialog.min.fda123910557b5b3a328696105af51f85abc3cfc6784387c49b11b5b857b256f.js" integrity="sha256-/aEjkQVXtbOjKGlhBa9R&#43;Fq8PPxnhDh8SbEbW4V7JW8="></script>
   </body>
 </html>
