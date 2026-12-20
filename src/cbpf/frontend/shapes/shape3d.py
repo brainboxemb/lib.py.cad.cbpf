@@ -322,15 +322,12 @@ class Shape3D(Shape):
         self._require_scalar_result(MaterialUse.ROTATE)
         require_owned(self)
         angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
-        result = Shape3D(
-            self._intent.rotated(
-                dimension_value(angles[0]),
-                dimension_value(angles[1]),
-                dimension_value(angles[2]),
-            )
+        prepared = self._intent.rotated(
+            dimension_value(angles[0]),
+            dimension_value(angles[1]),
+            dimension_value(angles[2]),
         )
-        register(result, self)
-        return result
+        return _commit_application((prepared,), self)
 
     def scale(
         self,
@@ -441,9 +438,8 @@ class Shape3D(Shape):
             intent = Shape3DIR(
                 FeatureMirrorIR(self._intent, support, refs), name=self.name
             )
-        result = Shape3D(intent)
-        register(result, self)
-        return result
+        prepared = intent
+        return _commit_application((prepared,), self)
 
     @property
     def name(self) -> str | None:
@@ -466,9 +462,8 @@ class Shape3D(Shape):
             raise ForgeError(
                 "INVALID_BODY_NAME", "Expected a body name.", "model_definition"
             )
-        result = Shape3D(Shape3DIR(BodyRenameIR(self._intent, label), name=label))
-        register(result, self)
-        return result
+        prepared = Shape3DIR(BodyRenameIR(self._intent, label), name=label)
+        return _commit_application((prepared,), self)
 
     def with_material(
         self, name: str, *, density_g_cm3: float, color: str | None = None
@@ -485,11 +480,8 @@ class Shape3D(Shape):
         """
         self._require_scalar_result()
         require_owned(self)
-        result = Shape3D(
-            replace(self._intent, material=MaterialIR(name, density_g_cm3, color))
-        )
-        register(result, self)
-        return result
+        prepared = replace(self._intent, material=MaterialIR(name, density_g_cm3, color))
+        return _commit_application((prepared,), self)
 
     def with_appearance(self, color: str) -> Shape3D:
         """Override the final body's display color independently of material.
@@ -502,9 +494,8 @@ class Shape3D(Shape):
         """
         self._require_scalar_result()
         require_owned(self)
-        result = Shape3D(replace(self._intent, appearance=rgb_color(color)))
-        register(result, self)
-        return result
+        prepared = replace(self._intent, appearance=rgb_color(color))
+        return _commit_application((prepared,), self)
 
     def copy(self, *, name: str | None = None) -> Shape3D:
         """Return an independent copy without consuming the source body.
@@ -543,13 +534,10 @@ class Shape3D(Shape):
         """
         self._require_scalar_result()
         require_owned(self)
-        result = Shape3D(
-            self._intent.positioned(
-                dimension_value(x), dimension_value(y), dimension_value(z), anchor
-            )
+        prepared = self._intent.positioned(
+            dimension_value(x), dimension_value(y), dimension_value(z), anchor
         )
-        register(result, self)
-        return result
+        return _commit_application((prepared,), self)
 
     def attach(self, target: Reference, child: Reference) -> Shape3D:
         """Mate two object-owned datums, returning a new positioned child.
@@ -574,9 +562,8 @@ class Shape3D(Shape):
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape3D(Shape3DIR(AttachmentIR(target, child), name=self.name))
-        register(result, self)
-        return result
+        prepared = Shape3DIR(AttachmentIR(target, child), name=self.name)
+        return _commit_application((prepared,), self)
 
     def on(self, target: Reference, *, x: Scalar = 0, y: Scalar = 0) -> Shape3D:
         """Place the local bottom on a target datum with local XY offsets.
@@ -593,16 +580,13 @@ class Shape3D(Shape):
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape3D(
-            Shape3DIR(
-                AttachmentIR(
-                    target, self.bottom, (dimension_value(x), dimension_value(y))
-                ),
-                name=self.name,
-            )
+        prepared = Shape3DIR(
+            AttachmentIR(
+                target, self.bottom, (dimension_value(x), dimension_value(y))
+            ),
+            name=self.name,
         )
-        register(result, self)
-        return result
+        return _commit_application((prepared,), self)
 
     def align(self, target: Reference, child: Reference) -> Shape3D:
         """Align parallel datum planes while retaining child orientation.
@@ -627,9 +611,8 @@ class Shape3D(Shape):
         require_owned(self)
         if isinstance(target, Reference):
             require_owned(target.owner)
-        result = Shape3D(Shape3DIR(AlignmentIR(target, child), name=self.name))
-        register(result, self)
-        return result
+        prepared = Shape3DIR(AlignmentIR(target, child), name=self.name)
+        return _commit_application((prepared,), self)
 
     def face(self, selector: Faces) -> Face:
         """Select a planar cardinal or exact shell-relative face.
@@ -871,9 +854,8 @@ class Shape3D(Shape):
             suppress=() if suppress is None else tuple(suppress),
             path=path.to_ir(),
         )
-        result = Shape3D(Shape3DIR(intent))
-        register(result, self, path)
-        return result
+        prepared = Shape3DIR(intent)
+        return _commit_application((prepared,), self, path)
 
     def fillet(
         self,
@@ -987,20 +969,17 @@ class Shape3D(Shape):
             if isinstance(neutral_plane, ConstructionPlane)
             else neutral_plane
         )
-        result = Shape3D(
-            Shape3DIR(
-                DraftIR(
-                    self._intent,
-                    dimension_value(angle_deg),
-                    tuple(selection),
-                    support,
-                    None if pull is None else pull.unit_vector(),
-                ),
-                name=self.name,
-            )
+        prepared = Shape3DIR(
+            DraftIR(
+                self._intent,
+                dimension_value(angle_deg),
+                tuple(selection),
+                support,
+                None if pull is None else pull.unit_vector(),
+            ),
+            name=self.name,
         )
-        register(result, self)
-        return result
+        return _commit_application((prepared,), self)
 
     def shell(
         self,
@@ -1028,14 +1007,11 @@ class Shape3D(Shape):
             raise ForgeError(
                 "INVALID_SHELL", "Expected cardinal Faces.", "model_definition"
             )
-        result = Shape3D(
-            Shape3DIR(
-                ShellIR(self._intent, dimension_value(thickness), openings),
-                name=self.name,
-            )
+        prepared = Shape3DIR(
+            ShellIR(self._intent, dimension_value(thickness), openings),
+            name=self.name,
         )
-        register(result, self)
-        return result
+        return _commit_application((prepared,), self)
 
     def fold(
         self,
@@ -1075,9 +1051,8 @@ class Shape3D(Shape):
             intent = SheetFoldIR(
                 self._intent, sketch, dimension_value(angle), fixed, position, flip
             )
-            result = Shape3D(Shape3DIR(intent, name=self.name))
-            register(result, self, owner)
-            return result
+            prepared = Shape3DIR(intent, name=self.name)
+            return _commit_application((prepared,), self, owner)
         if not isinstance(line, (list, tuple)) or len(line) != 2:
             raise ForgeError(
                 "INVALID_SHEET_METAL",
@@ -1092,9 +1067,8 @@ class Shape3D(Shape):
             position,
             flip,
         )
-        result = Shape3D(Shape3DIR(intent, name=self.name))
-        register(result, self)
-        return result
+        prepared = Shape3DIR(intent, name=self.name)
+        return _commit_application((prepared,), self)
 
     def flange(
         self,
@@ -1133,9 +1107,8 @@ class Shape3D(Shape):
             position,
             flip,
         )
-        result = Shape3D(Shape3DIR(intent, name=self.name))
-        register(result, self)
-        return result
+        prepared = Shape3DIR(intent, name=self.name)
+        return _commit_application((prepared,), self)
 
     def hem(
         self,
@@ -1168,9 +1141,8 @@ class Shape3D(Shape):
             None if gap is None else dimension_value(gap),
             flip,
         )
-        result = Shape3D(Shape3DIR(intent, name=self.name))
-        register(result, self)
-        return result
+        prepared = Shape3DIR(intent, name=self.name)
+        return _commit_application((prepared,), self)
 
     def path_flange(
         self,
@@ -1214,9 +1186,8 @@ class Shape3D(Shape):
             sketch,
             None if radius is None else dimension_value(radius),
         )
-        result = Shape3D(Shape3DIR(intent, name=self.name))
-        register(result, self, owner)
-        return result
+        prepared = Shape3DIR(intent, name=self.name)
+        return _commit_application((prepared,), self, owner)
 
     def perforate(
         self,
@@ -1247,9 +1218,8 @@ class Shape3D(Shape):
             None if margin is None else dimension_value(margin),
             pattern,
         )
-        result = Shape3D(Shape3DIR(intent, name=self.name))
-        register(result, self)
-        return result
+        prepared = Shape3DIR(intent, name=self.name)
+        return _commit_application((prepared,), self)
 
     def to_ir(self) -> Shape3DIR:
         """Return the immutable intent; no second tree is built."""
@@ -1338,23 +1308,20 @@ class Shape3D(Shape):
             selection = edges
         if isinstance(selection, Edges):
             selection = self._normalize_edges(selection)
-        result = Shape3D(
-            Shape3DIR(
-                EdgeModifierIR(
-                    self._intent,
-                    dimension_value(size),
-                    selection,
-                    kind=kind,
-                    distance2=None if distance2 is None else dimension_value(distance2),
-                    flip=flip,
-                    tangent_chain=tangent_chain,
-                ),
-                name=self.name,
-                operation_name=name,
-            )
+        prepared = Shape3DIR(
+            EdgeModifierIR(
+                self._intent,
+                dimension_value(size),
+                selection,
+                kind=kind,
+                distance2=None if distance2 is None else dimension_value(distance2),
+                flip=flip,
+                tangent_chain=tangent_chain,
+            ),
+            name=self.name,
+            operation_name=name,
         )
-        register(result, self)
-        return result
+        return _commit_application((prepared,), self)
 
     def _normalize_edges(self, selection: Edges) -> Edges:
         """Resolve authored names and ownership independently for each member."""
@@ -1501,9 +1468,8 @@ class Shape3D(Shape):
     def _pattern(self, intent: BodyPatternIR) -> Shape3D:
         self._require_scalar_result()
         require_owned(self)
-        result = Shape3D(Shape3DIR(intent))
-        register(result, self)
-        return result
+        prepared = Shape3DIR(intent)
+        return _commit_application((prepared,), self)
 
 
 def create_solid(

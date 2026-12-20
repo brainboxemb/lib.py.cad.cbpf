@@ -290,3 +290,29 @@ def test_primitive_registration_failure_restores_owner_and_feature(monkeypatch):
         assert type(result) is Box
         assert created._configuration_target() is result.to_ir()
         assert tuple(roots.values()) == (existing, result)
+
+
+def test_single_result_transform_registration_is_atomic(monkeypatch):
+    """Given: A solid and a transformation registration failure.
+    When: The registration writes the result before raising.
+    Then: Retain the original root and permit the same transformation again.
+    """
+    import cbpf.frontend.shapes.shape3d as shape_module
+
+    original = shape_module.register
+
+    def fail_after_register(*args, **kwargs):
+        original(*args, **kwargs)
+        raise ForgeError("INVALID_FEATURE", "Injected failure.", "model_definition")
+
+    with collect_roots() as roots:
+        body = Box(20, 10, 4)
+        before = _state()
+        with monkeypatch.context() as patch:
+            patch.setattr(shape_module, "register", fail_after_register)
+            with pytest.raises(ForgeError, match="Injected failure"):
+                body.rotate(z=90)
+        assert _state() == before
+        assert tuple(roots.values()) == (body,)
+        result = body.rotate(z=90)
+        assert tuple(roots.values()) == (result,)
