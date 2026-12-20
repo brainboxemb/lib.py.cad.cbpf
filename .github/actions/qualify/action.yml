@@ -44,11 +44,18 @@ runs:
         SELECTED_STEP: ${{ inputs.step }}
         SELECTED_LAYER: ${{ inputs.layer }}
       run: python -m forge_dev_tools.workflow
+    - name: Retain resolved build and test plan
+      uses: actions/upload-artifact@v4
+      if: always() && hashFiles('build/test-plan.json') != ''
+      with:
+        name: test-plan-a${{ github.run_attempt }}
+        path: build/test-plan.json
+        if-no-files-found: error
     - name: collect_results — retain test reports
       uses: actions/upload-artifact@v4
-      if: always()
+      if: always() && hashFiles('build/summary.json') != ''
       with:
-        name: step-evidence
+        name: ${{ github.run_attempt == 1 && 'step-evidence' || format('step-evidence-a{0}', github.run_attempt) }}
         # Only qualification evidence: pip/setuptools may create build/lib.
         path: |
           build/summary.json

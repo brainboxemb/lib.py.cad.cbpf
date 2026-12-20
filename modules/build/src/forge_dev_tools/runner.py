@@ -56,6 +56,7 @@ from forge_dev_tools.selection import (
     select,
 )
 from forge_dev_tools.specifications import load_specifications
+from forge_dev_tools.test_plan import write_plan
 from forge_dev_tools.verification_links import collect_results, declarations
 
 
@@ -118,8 +119,40 @@ def main() -> None:
     for step, layers in selection.steps.items():
         print(f"Requested checks: {step}: {', '.join(layers)}", flush=True)
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    if selection.module_policy:
+        write_test_plan(root, selection, source, branch)
+        print(
+            f"Package suites: {', '.join(selection.module_names) or 'none'}; "
+            f"static: {', '.join(selection.module_static_names) or 'none'} "
+            f"({selection.module_mode}); Pages preview: {selection.pages_preview}",
+            flush=True,
+        )
+        if not selection.steps:
+            print("No product checks requested; package execution is separate.")
+            return
     if not run(root, selection, source, branch):
         raise SystemExit(1)
+
+
+def write_test_plan(
+    root: Path, selection: RunSelection, source: str, branch: str
+) -> None:
+    """Retain the resolved request before any selected checks execute."""
+    write_plan(
+        root,
+        source,
+        branch,
+        {
+            "steps": selection.steps,
+            "library_tests": list(selection.library_tests),
+            "strategy": selection.strategy,
+            "module_names": list(selection.module_names),
+            "module_static_names": list(selection.module_static_names),
+            "module_mode": selection.module_mode,
+            "pages_preview": selection.pages_preview,
+            "request_source": selection.request_source,
+        },
+    )
 
 
 def run(root: Path, selection: RunSelection, source: str, branch: str) -> bool:
@@ -268,7 +301,8 @@ def run_step(
             and modern_root
             and not set(layers) & {"integration", "backend"}
         )
-        aggregate_tooling = not (
+        separate_modules = selection.module_policy and modern_root
+        aggregate_tooling = not separate_modules and not (
             selection.automatic_draft
             and modern_root
             and ("backend" not in layers or bool(models.requested))
@@ -294,6 +328,7 @@ def run_step(
             complete_docs=complete_docs,
             fast_source=fast_source,
             aggregate_tooling=aggregate_tooling,
+            separate_modules=separate_modules,
         )
         workers, worker_reason = primary_worker_count(
             native_scope=native_scope,
@@ -387,6 +422,7 @@ def run_step(
             "native_execution_plan": {"workers": workers, "reason": worker_reason},
             "source_feedback": fast_source,
             "aggregate_tooling": aggregate_tooling,
+            **({"separate_modules": True} if separate_modules else {}),
             "extended_status": (
                 "pending" if native_scope == "primary" else "not_applicable"
             ),
@@ -495,6 +531,7 @@ def _reuse_primary(
                 clean,
                 selection.strategy,
                 workspace / "runtime-cache",
+                separate_modules=selection.module_policy,
             )
             validated = validate_primary_receipt(
                 retained,
@@ -503,6 +540,7 @@ def _reuse_primary(
                 branch,
                 {check.name: check.layer for check in checks},
                 expected_plan=describe_checks(checks),
+                separate_modules=selection.module_policy,
             )
             setup = [
                 check
@@ -689,6 +727,7 @@ def _reuse_permanent(
                 clean,
                 selection.strategy,
                 workspace / "runtime-cache",
+                separate_modules=selection.module_policy,
             )
             setup = [
                 check
@@ -714,6 +753,7 @@ def _reuse_permanent(
                 accepted_commit=provenance["accepted_commit"],
                 expected_checks={check.name: check.layer for check in checks},
                 expected_plan=describe_checks(checks),
+                separate_modules=selection.module_policy,
                 expected_strategy=selection.strategy,
                 current_environment=environment,
                 current_runtime=runtime,

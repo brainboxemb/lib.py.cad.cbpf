@@ -168,6 +168,12 @@ def test_pages_prs_keep_current_checks_without_history():
     ):
         job = jobs[name]
         assert "preview-context" in job["needs"]
+        assert (
+            "github.event.pull_request.head.repo.full_name != github.repository"
+            in (job["if"])
+        )
+        assert "github.event.pull_request.base.ref != 'dev'" not in job["if"]
+        assert "!startsWith(github.head_ref" not in job["if"]
         assert job["steps"][0]["with"]["ref"] == (
             "${{ needs.preview-context.outputs.source || github.sha }}"
         )
@@ -180,7 +186,7 @@ def test_pages_prs_keep_current_checks_without_history():
         if step.get("name") == "Verify the target lane and candidate separately"
     )
     assert proof["env"]["BASE_LANE"] == (
-        "${{ github.event.pull_request.base.ref || 'dev' }}"
+        "${{ needs.preview-context.outputs.base_ref || github.event.pull_request.base.ref || 'dev' }}"
     )
     assert proof["run"] == "python -m forge_dev_tools.pages.preview_workflow target"
     assert render["permissions"] == {"contents": "read", "actions": "read"}
@@ -356,74 +362,37 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert validation["steps"][0]["with"]["persist-credentials"] == "false"
     assert "needs" not in validation
     assert not (WORKFLOWS / "history-validation.yml").exists()
-    assert not (WORKFLOWS / "archive.yml").exists()
-    workflow = _workflow("ci.yml")
-    ci = workflow["jobs"]
-    archive = ci["archive-accepted"]
-    assert archive["needs"] == "qualify-and-publish"
-    assert archive["permissions"] == {"contents": "write", "actions": "write"}
-    assert archive["concurrency"] == {
+    # Archive and history delivery are independent of software execution.
+    receiver = _workflow("archive.yml")["jobs"]["archive-accepted"]
+    assert receiver["concurrency"] == {
         "group": "archive-steps",
         "cancel-in-progress": "false",
     }
-    guard = " ".join(archive["if"].split())
-    assert guard.startswith("always() && github.ref_name == 'dev' && ")
-    assert "needs.qualify-and-publish.result == 'success'" in guard
-    assert "needs.qualify-and-publish.outputs.accept_step == 'true'" in guard
+    history_request = next(
+        step for step in receiver["steps"] if "history append" in step.get("name", "")
+    )
+    assert history_request["if"] == "steps.archive.outputs.new_step != ''"
+    assert history_request["env"]["STEP"] == "${{ steps.archive.outputs.new_step }}"
+    assert history_request["run"].endswith("workflow.py history dev")
+    assert receiver["steps"][-1]["if"] == "inputs.mode == 'automatic'"
+    ci = _workflow("ci.yml")["jobs"]
+    assert set(ci) == {"qualify-read-only", "dispatch-next"}
+    publisher = _workflow("publish-results.yml")["jobs"]["publish-results"]
+    publish = next(step for step in publisher["steps"] if step.get("id") == "publish")
+    assert publish["run"].startswith(
+        "python -m forge_dev_tools.publish_evidence --integrated"
+    )
+    dispatch = publisher["steps"][-1]
+    assert dispatch["run"] == "python -m forge_dev_ci.delivery dispatch"
+    assert dispatch["env"]["EVIDENCE"] == "${{ steps.publish.outputs.evidence_sha }}"
+    assert dispatch["env"]["ACCEPT_STEP"] == "${{ steps.publish.outputs.accept_step }}"
+    agent = _workflow("publish-agent.yml")["jobs"]["publish-agent"]
+    assert agent["steps"][-1]["run"] == "python3 -m forge_dev_ci.delivery after-agent"
+    assert "steps.identity.outcome == 'success'" in agent["steps"][-1]["if"]
     assert (
-        "github.event_name == 'workflow_dispatch' && inputs.mode == 'archive'" in guard
+        "inputs.software || steps.agent.outcome == 'success'"
+        in agent["steps"][-1]["if"]
     )
-    assert "inputs.mode != 'archive'" in ci["qualify-read-only"]["if"]
-    assert "inputs.mode == 'qualification'" in ci["qualify-and-publish"]["if"]
-    entry, identity, checkout = archive["steps"][:3]
-    assert entry["with"]["path"] == "workflow-source"
-    assert entry["with"]["persist-credentials"] == "false"
-    assert set(entry["with"]["sparse-checkout"].split()) == {
-        "modules/common",
-        "modules/archive",
-        "modules/ci/src",
-    }
-    assert identity["id"] == "identity"
-    assert identity["env"] == {
-        "MODE": "${{ inputs.mode }}",
-        "MANUAL_SOURCE": "${{ inputs.source_sha }}",
-        "MANUAL_EVIDENCE": "${{ inputs.evidence_sha }}",
-        "AUTO_SOURCE": "${{ github.sha }}",
-        "AUTO_EVIDENCE": "${{ needs.qualify-and-publish.outputs.evidence_sha }}",
-    }
-    assert identity["run"].endswith("archive_workflow.py identity")
-    assert checkout["with"]["ref"] == "${{ steps.identity.outputs.source }}"
-    assert checkout["with"]["path"] == "accepted-source"
-    assert ci["publish-agent"]["needs"] == ["qualify-and-publish", "archive-accepted"]
-    append = next(step for step in archive["steps"] if step.get("id") == "archive")
-    assert append["env"] == {
-        "SOURCE": "${{ steps.identity.outputs.source }}",
-        "EVIDENCE": "${{ steps.identity.outputs.evidence }}",
-        "MODE": "${{ inputs.mode }}",
-    }
-    assert append["run"].endswith("archive_workflow.py archive accepted-source")
-    dispatch = archive["steps"][-1]
-    assert dispatch["if"] == "steps.archive.outputs.new_step != ''"
-    assert dispatch["env"]["STEP"] == "${{ steps.archive.outputs.new_step }}"
-    assert dispatch["run"].endswith("workflow.py history dev")
-    stable = next(
-        step
-        for step in ci["qualify-and-publish"]["steps"]
-        if "stable history" in step.get("name", "")
-    )
-    assert stable["if"] == (
-        "github.ref_name == 'main' && steps.publish.outputs.accept_step == 'true' "
-        "&& steps.publish.outputs.evidence_sha != ''"
-    )
-    publish = next(
-        step
-        for step in ci["qualify-and-publish"]["steps"]
-        if step.get("id") == "publish"
-    )
-    assert publish["run"] == "python -m forge_dev_tools.publish_evidence --integrated"
-    assert stable["env"]["STEP"] == "${{ steps.publish.outputs.step }}"
-    assert stable["run"].endswith("workflow.py history main")
-    assert "history" not in str(ci["request-dev-pages"]["needs"])
 
 
 def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:

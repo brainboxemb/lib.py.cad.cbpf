@@ -66,6 +66,36 @@ class DispatchGrammarTests(unittest.TestCase):
             {"mode": "archive", "source_sha": SHA, "evidence_sha": evidence},
         )
 
+    def test_archive_dispatch_switches_only_with_accepted_dev_contract(self) -> None:
+        body = f"/build dev archive {SHA} {'b' * 40}"
+        event = {
+            "action": "created",
+            "issue": {"number": 7},
+            "comment": {"user": {"login": "owner"}, "body": body},
+        }
+        original = workflow.parse_owner_request(body)
+        with patch.object(workflow, "request", return_value={"object": {"sha": SHA}}), \
+             patch.object(workflow, "repository_text", return_value="jobs:\n  archive-accepted:\n") as read, \
+             patch.object(workflow, "require_ref") as fresh:
+            self.assertEqual(
+                workflow.parse_dispatch_event(REPO, "owner", "issue_comment", event),
+                original,
+            )
+            read.assert_called_once_with(REPO, ".github/workflows/ci.yml", SHA)
+            fresh.assert_called_once_with(REPO, "dev", SHA)
+        with patch.object(workflow, "request", return_value={"object": {"sha": SHA}}), \
+             patch.object(workflow, "repository_text", side_effect=[
+                 "jobs:\n  qualify-read-only:\n", "jobs:\n  archive-accepted:\n",
+             ]) as read, patch.object(workflow, "require_ref") as fresh:
+            command = workflow.parse_dispatch_event(REPO, "owner", "issue_comment", event)
+            self.assertEqual((command.workflow, command.ref), ("archive.yml", "dev"))
+            self.assertEqual(command.inputs, original.inputs)
+            self.assertEqual(read.call_args_list, [
+                call(REPO, ".github/workflows/ci.yml", SHA),
+                call(REPO, ".github/workflows/archive.yml", SHA),
+            ])
+            fresh.assert_called_once_with(REPO, "dev", SHA)
+
     def test_rejects_malformed_or_extended_commands(self) -> None:
         for body in (
             "/history append dev step133",
@@ -156,6 +186,29 @@ class QualificationWorkflowTests(unittest.TestCase):
                 )
                 fresh.assert_not_called()
                 dispatch.assert_not_called()
+
+    def test_resolved_integration_dispatches_docs_only_without_adoption(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            ci = source / ".github/workflows/ci.yml"
+            ci.parent.mkdir(parents=True)
+            ci.write_text("      integration_source:\n      adoption_artifact_id:\n      - name: Resolved follow-up enabled\n")
+            with patch.object(
+                workflow.subprocess, "check_output",
+                side_effect=[SHA + "\n", b"docs/a.md\0"],
+            ), patch.object(workflow, "require_ref") as fresh, patch.object(
+                workflow.subprocess, "run"
+            ) as dispatch:
+                workflow.dispatch_qualification(REPO, source, "dev", SHA, "99")
+                fresh.assert_called_once_with(REPO, "dev", SHA)
+                dispatch.assert_called_once_with(
+                    [
+                        "gh", "workflow", "run", "ci.yml", "--repo", REPO,
+                        "--ref", "dev", "-f", "mode=qualification",
+                        "-f", f"integration_source={SHA}",
+                    ],
+                    check=True,
+                )
 
     def test_wrong_source_rejected_before_dispatch(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

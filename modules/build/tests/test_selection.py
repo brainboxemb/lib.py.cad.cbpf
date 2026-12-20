@@ -591,3 +591,110 @@ def test_direct_path_rejects_symlink_alias(direct_root):
     _direct_request(direct_root, ["alias/test_box.py"])
     with pytest.raises(ValueError, match="Unsafe library test path"):
         select(direct_root, "issue/734", False, auto_focus=True)
+
+
+@pytest.fixture
+def package_request_root(tmp_path):
+    (tmp_path / "pyproject.toml").touch()
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nactive_step: step0131\n"
+        "steps: {step0131: [static, unit, docs, integration, backend]}\n"
+        "modules:\n"
+        "  draft: auto\n"
+        "  static: [common, build]\n"
+        "  ready: {required: [build], affected: true}\n"
+        "  permanent: {required: [build], affected: false}\n"
+    )
+    for name, deps in (("common", []), ("build", ["forge-dev-common==0.1.0"])):
+        folder = tmp_path / "modules" / name
+        folder.mkdir(parents=True)
+        (folder / "ci.yml").write_text(
+            json.dumps({"schema": 1, "id": name, "kind": "python", "impact": "self"})
+        )
+        (folder / "pyproject.toml").write_text(
+            f'[project]\nname = "forge-dev-{name}"\ndependencies = {json.dumps(deps)}\n'
+        )
+    return tmp_path
+
+
+@pytest.mark.parametrize(
+    ("request_fields", "expected_steps", "expected_modules"),
+    [
+        ({"modules": ["build"]}, {}, ("build",)),
+        (
+            {"steps": ["step0131"], "layers": ["unit"]},
+            {"step0131": ["unit"]},
+            (),
+        ),
+        (
+            {"steps": ["step0131"], "layers": ["unit"], "modules": ["common"]},
+            {"step0131": ["unit"]},
+            ("common",),
+        ),
+    ],
+)
+def test_explicit_request_resolves_one_plan(
+    package_request_root, monkeypatch, request_fields, expected_steps, expected_modules
+):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    root = package_request_root
+    (root / "build.yml").write_text(
+        json.dumps({"schema": 1, "branch": "issue/1140", **request_fields})
+    )
+    plan = select(root, "issue/1140", False, auto_focus=True)
+    assert plan.steps == expected_steps
+    assert plan.module_names == expected_modules
+    assert plan.module_static_names == expected_modules
+    assert plan.module_mode == "source"
+    assert plan.request_source == "build.yml"
+    assert not plan.pages_preview
+    permanent = select(root, "dev", False, active_step=True)
+    assert permanent.module_names == ("build",)
+    assert permanent.module_static_names == ("build", "common")
+    assert permanent.module_mode == "installed"
+    assert permanent.steps == {
+        "step0131": ["static", "unit", "docs", "integration", "backend"]
+    }
+
+
+def test_unknown_explicit_owner_is_rejected(package_request_root, monkeypatch):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    root = package_request_root
+    (root / "build.yml").write_text(
+        '{"schema": 1, "branch": "issue/1140", "modules": ["missing"]}'
+    )
+    with pytest.raises(ValueError, match="Unknown requested module"):
+        select(root, "issue/1140", False, auto_focus=True)
+
+
+def test_module_only_plan_retains_exact_checkout(package_request_root, monkeypatch):
+    from forge_dev_tools.runner import write_test_plan
+
+    root = package_request_root
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    (root / "build.yml").write_text(
+        '{"schema": 1, "branch": "issue/1140", "modules": ["build"]}'
+    )
+    plan = select(root, "issue/1140", True)
+    assert plan.module_policy
+
+    def git(*args, **kwargs):
+        assert kwargs["cwd"] == root
+        return "b" * 40 if args[0][1] == "rev-parse" else f"{'a' * 40} {'c' * 40}"
+
+    monkeypatch.setattr(subprocess, "check_output", git)
+    monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    write_test_plan(root, plan, "a" * 40, "issue/1140")
+    result = json.loads((root / "build/test-plan.json").read_text())
+    assert result["steps"] == {}
+    assert result["module_names"] == ["build"]
+    assert result["module_static_names"] == ["build"]
+    assert result["module_mode"] == "source"
+    assert result["source_sha"] == "a" * 40
+    assert result["tree_sha"] == "b" * 40
+    assert result["base_sha"] == "c" * 40
+    assert result["run_id"] == 123
+    assert result["run_attempt"] == 1
