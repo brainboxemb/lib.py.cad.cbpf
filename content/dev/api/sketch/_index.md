@@ -5,9 +5,9 @@ title: "Sketch"
 
 ## Reference {#modeling-api}
 
-Step: **step0185** · Qualification: **passed (adopted)**
+Step: **step0185** · Qualification: **passed**
 
-Source revision: `8ef7707adccc65cc63d5a0b824a3167aa830fe3d`
+Source revision: `7e9606cf5c1e4c99a0b569aba72eeab2a15fa560`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -120,13 +120,13 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.sketch/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.sketch/3.json)
 
 {{< /forge-details >}}
 
@@ -167,7 +167,7 @@ sketch.chain(*, start)
 | --- | --- | --- | --- | --- |
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
 
-**Returns:** SketchChain. The active chain for appending more segments.
+**Returns:** PathBuilder. The active chain for appending more segments.
 
 **Behavior and limitations**
 
@@ -210,14 +210,14 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.chain/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.chain/1.json)
 
 {{< /forge-details >}}
 
-#### SketchChain.finish {#sketch-chain-finish}
+#### PathBuilder.finish {#sketch-chain-finish}
 
 **Method** — Complete an open sequence of connected segments.
 
@@ -251,13 +251,13 @@ chain.finish()
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** OpenSketchChain. The completed open chain.
+**Returns:** Path2D. The completed open chain.
 
 **Behavior and limitations**
 
 Complete the chain while its sketch is active. The starting and ending points must be different. No line is added to close the contour.
 
-The resulting OpenSketchChain can be used after the sketch is completed, for example to define a sheet-metal contour flange.
+The resulting Path2D can be used after the sketch is completed, for example to define a sheet-metal contour flange.
 
 {{< forge-details "Complete examples" >}}
 
@@ -294,14 +294,14 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.chain-finish/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.chain-finish/1.json)
 
 {{< /forge-details >}}
 
-#### SketchChain.line_to {#sketch-chain-line-to}
+#### PathBuilder.line_to {#sketch-chain-line-to}
 
 **Method** — Append a straight segment to an open chain.
 
@@ -336,7 +336,7 @@ chain.line_to(end)
 | --- | --- | --- | --- | --- |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Absolute local XY endpoint in mm.  |
 
-**Returns:** SketchChain. The active chain for appending more segments.
+**Returns:** PathBuilder. The active chain for appending more segments.
 
 **Behavior and limitations**
 
@@ -379,14 +379,14 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.chain-line-to/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.chain-line-to/1.json)
 
 {{< /forge-details >}}
 
-#### SketchChain.tangent_arc_to {#sketch-chain-tangent-arc-to}
+#### PathBuilder.tangent_arc_to {#sketch-chain-tangent-arc-to}
 
 **Method** — Append a circular arc tangent to the preceding line.
 
@@ -421,7 +421,7 @@ chain.tangent_arc_to(end)
 | --- | --- | --- | --- | --- |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Fixed local XY endpoint in mm.  |
 
-**Returns:** SketchChain. The active chain for appending more segments.
+**Returns:** PathBuilder. The active chain for appending more segments.
 
 **Behavior and limitations**
 
@@ -464,10 +464,10 @@ model = contour.contour_flange(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_contour/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.chain-tangent-arc-to/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_contour/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.chain-tangent-arc-to/1.json)
 
 {{< /forge-details >}}
 
@@ -502,14 +502,14 @@ sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='sta
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| source | Shape2D &#124; OperationReference | — | Required | Earlier geometry in this Sketch.  |
 | count | Scalar | — | Required | Number of instances including the original.  |
 | center | tuple&#91;float, float&#93; &#124; None | — | None | Fixed local center; omitted means origin.  |
 | angle | Scalar | — | 360 | Signed angular extent in degrees.  |
 | alignment | str | — | start | Source alignment.  |
 | reversed | bool | — | False | Reverse direction.  |
 
-**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
+**Returns:** OperationReference. The original geometry and its copies for subsequent sketch operations.
 
 **Behavior and limitations**
 
@@ -554,14 +554,14 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_circular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_circular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_circular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.circular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_circular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_circular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_circular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.circular-pattern/1.json)
 
 {{< /forge-details >}}
 
-#### SketchPattern.exclude {#sketch-exclude}
+#### OperationReference.exclude {#sketch-exclude}
 
 **Method** — Select the initial grid regions except those specified.
 
@@ -602,7 +602,7 @@ grid.exclude(indices)
 | --- | --- | --- | --- | --- |
 | indices | list&#91;tuple&#91;int, int&#93;&#93; | — | Required | Initial grid positions.  |
 
-**Returns:** SketchProfileSelection. Selected regions for Sketch.extrude in the same sketch.
+**Returns:** ProfileSelection. Selected regions for Sketch.extrude in the same sketch.
 
 **Behavior and limitations**
 
@@ -657,10 +657,10 @@ model = plate - sketch.extrude(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/profile_grid_exclude/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/profile_grid_exclude/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/profile_grid_exclude/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.exclude/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/profile_grid_exclude/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/profile_grid_exclude/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/profile_grid_exclude/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.exclude/1.json)
 
 {{< /forge-details >}}
 
@@ -697,7 +697,7 @@ sketch.line(*, start, end)
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Final local XY point in mm.  |
 
-**Returns:** OpenSketchChain. The completed open line.
+**Returns:** Path2D. The completed open line.
 
 **Behavior and limitations**
 
@@ -737,10 +737,10 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_fold/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_fold/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sheet_fold/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.line/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_fold/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_fold/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sheet_fold/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.line/1.json)
 
 {{< /forge-details >}}
 
@@ -827,7 +827,7 @@ sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| source | Shape2D &#124; OperationReference | — | Required | Earlier geometry in this Sketch.  |
 | count | Scalar &#124; None | — | None | Number including the original; omit only with spacing and extent.  |
 | spacing | Scalar &#124; None | — | None | Signed nonzero pitch with count; positive pitch with extent, in mm.  |
 | extent | Scalar &#124; None | — | None | Positive total first-to-last distance in mm.  |
@@ -838,7 +838,7 @@ sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_
 | reversed | bool | — | False | Reverse the row direction.  |
 | auto_suppress | bool | — | False | Suppress the exclusive applied cut when a later count becomes zero.  |
 
-**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
+**Returns:** OperationReference. The original geometry and its copies for subsequent sketch operations.
 
 **Behavior and limitations**
 
@@ -916,11 +916,11 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_linear/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_linear/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_linear/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.linear-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.linear-pattern/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_linear/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_linear/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_linear/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.linear-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.linear-pattern/2.json)
 
 {{< /forge-details >}}
 
@@ -954,10 +954,10 @@ sketch.mirror(source, axis)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| source | Shape2D &#124; OperationReference | — | Required | Earlier geometry in this Sketch.  |
 | axis | [Axis](../geometry/#geometry-axis) | — | Required | Local X or Y axis.  |
 
-**Returns:** SketchPattern. The reflected curves for subsequent sketch operations.
+**Returns:** OperationReference. The reflected curves for subsequent sketch operations.
 
 **Behavior and limitations**
 
@@ -999,10 +999,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_mirror/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_mirror/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_mirror/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.mirror/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_mirror/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_mirror/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_mirror/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.mirror/1.json)
 
 {{< /forge-details >}}
 
@@ -1059,7 +1059,7 @@ sketch.rectangular_pattern(source, *, count=None, spacing=None, extent=None, spa
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| source | Shape2D &#124; OperationReference | — | Required | Earlier geometry in this Sketch.  |
 | count | tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Original-inclusive counts; None for a derived-count direction.  |
 | spacing | Scalar &#124; tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Shared pitch or independent pitches in mm.  |
 | extent | tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Independent total spans in mm.  |
@@ -1069,7 +1069,7 @@ sketch.rectangular_pattern(source, *, count=None, spacing=None, extent=None, spa
 | reversed | bool &#124; tuple&#91;bool, bool&#93; | — | False | Shared or X/Y reversal.  |
 | suppress | list&#91;tuple&#91;int, int&#93;&#93; &#124; None | — | None | Initial generated circle positions to suppress.  |
 
-**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
+**Returns:** OperationReference. The original geometry and its copies for subsequent sketch operations.
 
 **Behavior and limitations**
 
@@ -1126,14 +1126,14 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_rectangular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_rectangular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/sketch_pattern_rectangular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.rectangular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_rectangular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_rectangular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/sketch_pattern_rectangular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.rectangular-pattern/1.json)
 
 {{< /forge-details >}}
 
-#### SketchPattern.select {#sketch-select}
+#### OperationReference.select {#sketch-select}
 
 **Method** — Select specified regions from the initial grid.
 
@@ -1174,7 +1174,7 @@ grid.select(indices)
 | --- | --- | --- | --- | --- |
 | indices | list&#91;tuple&#91;int, int&#93;&#93; | — | Required | Initial grid positions.  |
 
-**Returns:** SketchProfileSelection. Selected regions for Sketch.extrude in the same sketch.
+**Returns:** ProfileSelection. Selected regions for Sketch.extrude in the same sketch.
 
 **Behavior and limitations**
 
@@ -1227,10 +1227,10 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/profile_grid_select/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/profile_grid_select/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/examples/profile_grid_select/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b36766b2ebd0f449f1d85cb4648d06e8885a702f/current/step0185/api-examples/sketch.select/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/profile_grid_select/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/profile_grid_select/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/profile_grid_select/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/sketch.select/1.json)
 
 {{< /forge-details >}}
 

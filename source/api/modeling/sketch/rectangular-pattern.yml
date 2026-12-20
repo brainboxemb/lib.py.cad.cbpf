@@ -50,7 +50,7 @@ usage:
               extent=(None, 80), copy_at_end=(False, True),
           )
 parameters:
-  - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
+  - {name: source, type: "Shape2D | OperationReference", description: Earlier geometry in this Sketch.}
   - {name: count, type: "tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: "Original-inclusive counts; None for a derived-count direction."}
   - {name: spacing, type: "Scalar | tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: Shared pitch or independent pitches in mm.}
   - {name: extent, type: "tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: Independent total spans in mm.}
@@ -59,7 +59,7 @@ parameters:
   - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: Shared or X/Y original alignment.}
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Shared or X/Y reversal.}
   - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial generated circle positions to suppress.}
-returns: SketchPattern
+returns: OperationReference
 return_description: The original geometry and its copies for subsequent sketch operations.
 examples:
   - name: Create an associative rectangular sketch pattern.

@@ -44,7 +44,7 @@ parameters:
   - {name: faces, type: "Faces | SegmentReference | list[Faces | SegmentReference] | tuple[Faces | SegmentReference, ...]", kind: keyword-only, description: Distinct cardinal faces or original straight profile segment references.}
   - {name: neutral_plane, type: "Plane | ConstructionPlane", kind: keyword-only, description: Standard or translated standard plane retaining its section.}
   - {name: pull, type: "Axis | Vector | None", kind: keyword-only, default: null, description: Direction parallel or opposite to the neutral plane normal; defaults to that normal.}
-returns: Shape
+returns: Shape3D
 return_description: The same solid with its selected faces drafted.
 examples:
   - name: Selected side draft

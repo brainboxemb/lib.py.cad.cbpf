@@ -1,7 +1,7 @@
 verifications:
   - id: VER-PARAM-SET-SOURCE
     title: Compile final parameter edits and exact dependencies
-    verifies: [SPEC-PARAM-SET, body.set, components.set]
+    verifies: [SPEC-PARAM-SET, shape3d.set, components.set]
     owner: integration.source
     method: Compile implicit and explicit inputs, RHS-only input and completed component.
     criteria:
@@ -48,7 +48,7 @@ verifications:
       - Native failure yields no successful result, measurement or saved artifact.
   - id: VER-PARAM-SET-SWITCH
     title: Save and reopen a model with an automatic cut switch
-    verifies: [SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, body.feature-suppress-when]
+    verifies: [SPEC-PARAM-SET-SWITCH, BKS-SC-PARAM-SET-SWITCH, shape3d.feature-suppress-when]
     owner: integration.forge
     method: Execute the public optional cutter and placed Hole, then edit the reopened native parameter.
     criteria:
