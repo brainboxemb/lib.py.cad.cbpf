@@ -129,11 +129,16 @@ def test_analytic_primitive_contract_is_not_a_closed_type_union():
     assert owner.center_position() == (0, 0, 7)
     assert Reference(owner, "top").frame().point == (0, 0, 14)
     moved = owner.translated(2, 4, 6)
-    assert moved.geometry is primitive
-    assert moved.position == (2, 4, 6)
+    assert isinstance(moved.geometry, Move3DIR)
+    assert moved.geometry.source is owner
+    assert moved.geometry.offset == (2, 4, 6)
+    assert moved.primitive_geometry() is primitive
+    assert moved.origin_position() == (2, 4, 6)
     assert Reference(moved, "top").frame().point == (2, 4, 20)
     placed = moved.positioned(1, 2, 3, anchor=Anchor.TOP)
-    assert placed.geometry is primitive
+    assert placed.primitive_geometry() is primitive
+    assert isinstance(placed.geometry, Move3DIR)
+    assert placed.geometry.source is moved
     assert Reference(placed, "top").frame().point == (1, 2, 3)
 
 

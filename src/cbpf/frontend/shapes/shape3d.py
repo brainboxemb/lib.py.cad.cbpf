@@ -257,8 +257,8 @@ class Shape3D(Shape):
     def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape3D:
         """Return a new Shape3D at a relative XYZ displacement in mm.
 
-        Primitive moves set initial placement; composite moves preserve
-        an ordered body operation in history.
+        Retain the source and relative displacement. The backend may use
+        the calculated initial placement when no earlier result is required.
 
         Args:
             x: Relative displacement along X.

@@ -249,14 +249,14 @@ class Shape3DIR(ShapeIR):
         return names.index(second) - 1
 
     def translated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> Shape3DIR:
-        """Return the same geometry at a relative displacement."""
+        """Retain the source and relative displacement in the operation history."""
         _require_move_source(self)
         offset = scalar_coordinates(x, y, z)
+        if offset == (0, 0, 0):
+            return self
         if any(isinstance(value, ScalarIR) for value in offset) or (
-            _requires_ordered_literal_move(self)
+            not _uses_legacy_literal_placement(self)
         ):
-            if offset == (0, 0, 0):
-                return self
             return Shape3DIR(Move3DIR(self, offset), name=self.name)
         px, py, pz = self.position
         return replace(
@@ -2288,9 +2288,16 @@ def _anchor_offset(geometry: PrimitiveGeometryIR, anchor: Anchor) -> XYZ:
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
 
 
-def _requires_ordered_literal_move(shape: Shape3DIR) -> bool:
-    """Keep ordered operations except direct analytic or attached placement."""
-    return not isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
+def _uses_legacy_literal_placement(shape: Shape3DIR) -> bool:
+    """Keep the pending relative-placement and result-metadata cases unchanged."""
+    return isinstance(shape.geometry, PrimitivePlacementIR) or (
+        isinstance(shape.geometry, PrimitiveGeometryIR)
+        and (
+            shape.feature_name is not None
+            or shape.material is not None
+            or shape.appearance is not None
+        )
+    )
 
 
 def _require_move_source(shape: Shape3DIR) -> None:

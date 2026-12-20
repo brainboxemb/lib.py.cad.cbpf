@@ -6,6 +6,7 @@ import pytest
 from cbpf import Axis, Cylinder, ForgeError, Sphere, Vector
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import CylinderIR, Shape3DIR, SphereIR
+from cbpf.ir.shape import Move3DIR
 
 
 def test_neutral_primitives() -> None:
@@ -14,7 +15,11 @@ def test_neutral_primitives() -> None:
         CylinderIR(10, 20, Axis.X)
     )
     assert Sphere(10).to_ir() == Shape3DIR(SphereIR(10))
-    assert Sphere(10).move(x=3).to_ir() == Shape3DIR(SphereIR(10), (3, 0, 0))
+    sphere = Sphere(10)
+    moved = sphere.move(x=3).to_ir()
+    assert moved.geometry == Move3DIR(sphere.to_ir(), (3, 0, 0))
+    assert moved.geometry.source is sphere.to_ir()
+    assert moved.center_position() == (3, 0, 0)
     assert Axis.X.value == "X"
     vector = Vector(2, 2, 0)
     assert vector.unit_vector() == pytest.approx(

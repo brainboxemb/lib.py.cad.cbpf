@@ -69,7 +69,7 @@ def test_absolute_placement_and_relative_move() -> None:
     """
     box = Box(60, 40, 10, anchor=Anchor.BOTTOM)
     placed = box.move(z=5).at(z=20)
-    assert placed.to_ir().position == (0, 0, 20)
+    assert placed.to_ir().origin_position() == (0, 0, 20)
     assert placed.to_ir().center_position() == (0, 0, 25)
     assert placed.at(z=30).to_ir().center_position() == (0, 0, 35)
     assert placed.move(z=3).to_ir().center_position() == (0, 0, 28)

@@ -659,7 +659,27 @@ Second consumer checkpoint: inspect the original analytic primitive through lite
 
 #### A03.12 — Solid geometry operations
 
-**Status:** open. The explicit literal primitive Move checkpoint in A03.06 is already tested at IR and backend-plan level.
+**Status:** public analytic primitive Move migration implemented; verification open.
+
+Draft 50538637585 passed with 2,733 unit and 12 architecture tests before
+the public authoring change. For an ordinary analytic primitive, translated()
+now creates the same Move3DIR used by composite and symbolic movement.
+Zero displacement retains the current IR. The source retains its constructor
+anchor and exact identity; the result retains the body name. The existing
+SolidCraft plan can calculate a single initial primitive command without
+discarding the IR operation. The primitive constructor and public API
+signatures are unchanged. Direct frontend tests cover Box, Cylinder, Cone,
+Sphere and Torus, with two moves, zero displacement and exact source identity.
+
+Two literal placement cases still use the previous representation: a direct
+Attach/Align result, and a primitive with existing feature, material or
+appearance annotations. The first requires frame and reference handling;
+the second requires preserving presentation ownership and feature capture.
+Do not enable those paths by dropping annotations or relaxing SolidCraft
+ownership checks. Absolute at() remains a separate checkpoint; after a
+retained primitive Move it still computes a relative displacement from the
+requested datum. Example IR contracts must be migrated to record actual
+authored moves, not every nonzero position.
 
 Apply the reviewed rule to all solid operation families from A03.09. Finish the public primitive Move migration and retain Moves after Attach or Align. Keep an exact zero move as a no-op where the existing contract requires it.
 
