@@ -1,6 +1,5 @@
 """Resolve a completed software PR run and request read-only follow-up runs."""
 
-import hashlib
 import json
 import os
 import re
@@ -168,8 +167,9 @@ def dispatch(repo, context):
 
 def plan_digest(plan):
     """Return a stable digest of the resolved plan, not a workflow result."""
-    data = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return "sha256:" + hashlib.sha256(data.encode("utf-8")).hexdigest()
+    from forge_dev_tools.evidence_archive import plan_digest as digest
+
+    return digest(plan)
 
 
 def parent_context(repo, parent):

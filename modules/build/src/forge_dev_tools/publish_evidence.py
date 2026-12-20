@@ -1,7 +1,6 @@
 """Publish qualified evidence using Git trees, not a historical checkout."""
 
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -11,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.evidence import adopted_qualification
+from forge_dev_tools.evidence_archive import plan_digest
 from forge_dev_tools.layout import active_step_name, revision_step
 from forge_dev_tools.selection import RunSelection, select
 
@@ -70,7 +70,7 @@ def publish_integrated(
         source,
         accept_step=accept,
         required_snapshot=required_snapshot,
-        **({"origin": origin} if origin is not None else {}),    )
+        origin=origin,    )
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
         output.write(f"evidence_sha={evidence}\n")
         output.write(f"accept_step={str(accept).lower()}\n")
@@ -205,7 +205,8 @@ def publish(
                     raise ValueError("Cannot replace accepted package evidence")
             _git(
                 repo, "rm", "-r", "-f", "--cached", "--ignore-unmatch",
-                "module-evidence/current", destination, env=env,
+                *dict.fromkeys(("module-evidence/current", destination)),
+                env=env,
             )
             _git(repo, "read-tree", f"--prefix={destination}/", module_tree, env=env)
         tree = _git(repo, "write-tree", env=env)
@@ -328,13 +329,9 @@ def _validate_module_evidence(
     expected_files = {"test-plan.json"}
     if owners:
         matrix = json.loads((root / "module-plan.json").read_text(encoding="utf-8"))
-        digest = hashlib.sha256(
-            json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-            .encode("utf-8")
-        ).hexdigest()
         if (
             matrix["parent_run"] != f"{plan['run_id']}:{plan['run_attempt']}"
-            or matrix["plan_digest"] != f"sha256:{digest}"
+            or matrix["plan_digest"] != plan_digest(plan)
             or matrix["source_sha"] != plan["source_sha"]
             or matrix["tree_sha"] != plan["tree_sha"]
             or matrix["module_names"] != plan["module_names"]

@@ -17,6 +17,19 @@ class StaleEvidence(ValueError):
     """The evidence was produced for a different tested revision."""
 
 
+def plan_digest(plan: dict) -> str:
+    """Hash the canonical JSON representation of an exact test plan."""
+    data = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def step_evidence_name(attempt: int) -> str:
+    """Keep the original first-attempt name and distinguish later attempts."""
+    if type(attempt) is not int or attempt < 1:
+        raise ValueError("Invalid evidence attempt")
+    return "step-evidence" if attempt == 1 else f"step-evidence-a{attempt}"
+
+
 def extract_evidence(
     archive: bytes, output: Path, source: str, *, publication: bool = False
 ) -> None:

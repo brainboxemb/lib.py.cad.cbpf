@@ -1,6 +1,5 @@
 """Exercise evidence publication against a real shallow Git checkout."""
 
-import hashlib
 import json
 import shutil
 import subprocess
@@ -10,6 +9,7 @@ import pytest
 
 from forge_dev_tools import publish_evidence
 from forge_dev_tools.evidence import qualification_document_digest
+from forge_dev_tools.evidence_archive import plan_digest
 from forge_dev_tools.publish_evidence import publish
 
 
@@ -32,7 +32,8 @@ def test_integrated_publication_reports_acceptance_intent(
 
     monkeypatch.setattr(publish_evidence, "_git", lambda *args: "c" * 40)
 
-    def publish_stub(repo, branch, revision, *, accept_step, required_snapshot):
+    def publish_stub(repo, branch, revision, *, accept_step, required_snapshot, origin):
+        assert origin is None
         assert required_snapshot is None
         calls.append((repo, branch, revision, accept_step))
         return evidence
@@ -639,13 +640,10 @@ def test_package_reports_publish_atomically_without_rewriting_step(checkout):
         owner = directory / "owners/common"
         owner.mkdir(parents=True, exist_ok=True)
         (directory / "test-plan.json").write_text(json.dumps(plan))
-        digest = hashlib.sha256(
-            json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()
-        ).hexdigest()
         (directory / "module-plan.json").write_text(
             json.dumps({
                 "parent_run": f"{run_id}:1",
-                "plan_digest": f"sha256:{digest}",
+                "plan_digest": plan_digest(plan),
                 "source_sha": source,
                 "tree_sha": plan["tree_sha"],
                 "module_names": ["common"],

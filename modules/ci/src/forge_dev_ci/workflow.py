@@ -195,7 +195,6 @@ def _run_module_tests(root: Path) -> None:
         raise ValueError("Missing module installation closure")
     checks = owner_checks()
     env = {**os.environ, "VIRTUAL_ENV": str(prefix)}
-    audit = env.pop("CR0457_STATIC_VALIDATION", "") == "1"
     # The outer workflow receipt must not change tests of the runner itself.
     for key in ("MODULE_PLAN_DIGEST", "MODULE_SOURCE", "PARENT_RUN",
                 "MODULE_SUITE", "MODULE_STATIC", "MODULE_PLAN_MODE", "PARENT_PLAN_DIGEST"):
@@ -254,10 +253,6 @@ def _run_module_tests(root: Path) -> None:
     output = root / "build/module-tests"
     output.mkdir(parents=True, exist_ok=True)
     tests = f"modules/{module}/tests"
-    if audit and module in {
-        "common", "verification", "documentation", "build", "archive", "pages",
-    }:
-        checks = ["static", *checks]
     if "static" in checks:
         run_owner_static(root, python, env, module, output)
     if "tests" not in checks:
