@@ -229,7 +229,10 @@ def test_open_line_dimensions():
     Then: Preserve the open-chain relative reference and seed coordinates.
     """
     chain = PathIR(
-        (PathVertexIR((2, 3)), PathVertexIR((12, 3)),),
+        (
+            PathVertexIR((2, 3)),
+            PathVertexIR((12, 3)),
+        ),
         (LineSegmentIR("line"),),
         closed=False,
     )
@@ -282,7 +285,11 @@ def test_geometric_constraints_keep_owner_local_intent():
     start = SketchReferenceIR("vertex", 0, 0)
     origin = SketchReferenceIR("origin")
     chain = PathIR(
-        (PathVertexIR((1, 1)), PathVertexIR((10, 2)), PathVertexIR((11, 12)),),
+        (
+            PathVertexIR((1, 1)),
+            PathVertexIR((10, 2)),
+            PathVertexIR((11, 12)),
+        ),
         (LineSegmentIR("first"), LineSegmentIR("second")),
         closed=False,
     )
@@ -378,7 +385,10 @@ def test_independent_point_coordinates():
         Plane.XY,
         (
             PathIR(
-                (PathVertexIR((0, 0)), PathVertexIR((11, 7)),),
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((11, 7)),
+                ),
                 (LineSegmentIR("line"),),
                 closed=False,
             ),
@@ -447,7 +457,10 @@ def test_duplicate_coordinate_axis():
             Plane.XY,
             (
                 PathIR(
-                    (PathVertexIR((0, 0)), PathVertexIR((11, 7)),),
+                    (
+                        PathVertexIR((0, 0)),
+                        PathVertexIR((11, 7)),
+                    ),
                     (LineSegmentIR("line"),),
                     closed=False,
                 ),
@@ -506,7 +519,10 @@ def test_coordinate_parameter_cannot_also_drive_angle():
         Plane.XY,
         (
             PathIR(
-                (PathVertexIR((0, 0)), PathVertexIR((12, 8)),),
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((12, 8)),
+                ),
                 (LineSegmentIR("line"),),
                 closed=False,
             ),
@@ -541,7 +557,10 @@ def test_coordinate_requires_existing_vertex(member):
             Plane.XY,
             (
                 PathIR(
-                    (PathVertexIR((0, 0)), PathVertexIR((11, 7)),),
+                    (
+                        PathVertexIR((0, 0)),
+                        PathVertexIR((11, 7)),
+                    ),
                     (LineSegmentIR("line"),),
                     closed=False,
                 ),
@@ -598,7 +617,11 @@ def test_related_open_arc_intent():
     Then: Preserve the shared arc wire form and exact open owner.
     """
     chain = PathIR(
-        (PathVertexIR((0, 0)), PathVertexIR((10, 0)), PathVertexIR((15, 5)),),
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((10, 0)),
+            PathVertexIR((15, 5)),
+        ),
         (LineSegmentIR("lead"), ArcThroughSegmentIR("arc", (13, 1))),
         closed=False,
     )
@@ -631,7 +654,10 @@ def test_open_and_closed_three_point_validity(through):
     arc = ArcThroughSegmentIR("arc", through)
     with pytest.raises(ForgeError, match="Arc"):
         PathIR(
-            (PathVertexIR((10, 0)), PathVertexIR((15, 5)),),
+            (
+                PathVertexIR((10, 0)),
+                PathVertexIR((15, 5)),
+            ),
             (arc,),
             closed=False,
         )
@@ -670,9 +696,9 @@ def test_open_arc_seed_boundaries():
         (LineSegmentIR("lead"), TangentArcSegmentIR("arc")),
         closed=False,
     )
-    assert SketchIR("Legacy", Plane.XY, (legacy,)).to_dict()["entities"][0][
-        "segments"
-    ][1] == {"type": "arc_tangent", "name": "arc"}
+    assert SketchIR("Legacy", Plane.XY, (legacy,)).to_dict()["entities"][0]["segments"][
+        1
+    ] == {"type": "arc_tangent", "name": "arc"}
 
 
 @pytest.mark.verifies("VER-SKPROJ-INTENT", id="TEST-SKPROJ-INTENT")
@@ -851,7 +877,10 @@ def test_related_seed_values_retain_original_geometry_and_expressions():
     assert contour.solver_seed_values() == (0, 0, 10, 0, 0, 10, 7, 7)
     arc = ArcThroughSegmentIR("arc", (7, 7))
     chain = PathIR(
-        (PathVertexIR((10, 0)), PathVertexIR((0, 10)),),
+        (
+            PathVertexIR((10, 0)),
+            PathVertexIR((0, 10)),
+        ),
         (arc,),
         closed=False,
     )
@@ -912,7 +941,11 @@ def test_sketch_relationships_share_authored_curve_classification():
     ellipse = Ellipse2DIR(10, 6)
     tangent = TangentArcSegmentIR("tangent")
     chain = PathIR(
-        (PathVertexIR((0, 0)), PathVertexIR((10, 0)), PathVertexIR((15, 5)),),
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((10, 0)),
+            PathVertexIR((15, 5)),
+        ),
         (LineSegmentIR("lead"), tangent),
         closed=False,
     )

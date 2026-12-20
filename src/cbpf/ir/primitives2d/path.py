@@ -157,9 +157,7 @@ class PathIR(Entity2DIR):
             if (
                 len(self.vertices) == 2
                 and all(isinstance(s, LineSegmentIR) for s in self.segments)
-            ) or any(
-                isinstance(s, TangentArcSegmentIR) for s in self.segments
-            ):
+            ) or any(isinstance(s, TangentArcSegmentIR) for s in self.segments):
                 raise invalid_contour(
                     "Expected a closed contour with sufficient ordered vertices."
                 )
@@ -173,9 +171,8 @@ class PathIR(Entity2DIR):
         ):
             raise invalid_contour("Open chain must remain open.")
         names = [v.name for v in self.vertices if v.name is not None]
-        if (
-            len(set(names)) != len(names)
-            or len({s.name for s in self.segments}) != len(self.segments)
+        if len(set(names)) != len(names) or len({s.name for s in self.segments}) != len(
+            self.segments
         ):
             raise invalid_contour(
                 "Duplicate contour name."

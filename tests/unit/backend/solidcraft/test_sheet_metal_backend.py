@@ -215,7 +215,10 @@ def test_fold_plan_binds_actual_receiver_and_line():
         Plane.XY,
         (
             PathIR(
-                (PathVertexIR((20, -20)), PathVertexIR((20, 20)),),
+                (
+                    PathVertexIR((20, -20)),
+                    PathVertexIR((20, 20)),
+                ),
                 (LineSegmentIR("line1"),),
                 closed=False,
             ),
@@ -338,7 +341,10 @@ def test_new_sheet_commands_preserve_receiver_and_defaults():
         Plane.XZ,
         (
             PathIR(
-                (PathVertexIR((40, 2)), PathVertexIR((40, 14)),),
+                (
+                    PathVertexIR((40, 2)),
+                    PathVertexIR((40, 14)),
+                ),
                 (LineSegmentIR("path1"),),
                 closed=False,
             ),

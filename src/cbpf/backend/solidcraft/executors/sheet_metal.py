@@ -85,9 +85,7 @@ class SheetMetalExecutor:
         ):
             raise invalid_response("Expected one observed sheet continuation.")
         sketch_id, boundaries, _, _ = self._sketches.create(sketch)
-        if len(boundaries) != 1 or len(boundaries[0]) != len(
-            sketch.open_path.segments
-        ):
+        if len(boundaries) != 1 or len(boundaries[0]) != len(sketch.open_path.segments):
             raise invalid_response("Invalid observed sheet continuation curves.")
         if isinstance(command, SheetFoldCommand):
             if len(boundaries[0]) != 1:

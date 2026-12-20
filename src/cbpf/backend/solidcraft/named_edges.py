@@ -245,6 +245,8 @@ def plan_named_edges(
                 "backend_translation",
             )
         vertex = contour.vertices[index]
+        if vertex.name is None:
+            raise _unsupported()
         names = (vertex.name,)
     elif selection.kind in ("at_start", "at_end"):
         (segment,) = names
@@ -256,7 +258,10 @@ def plan_named_edges(
                 "backend_translation",
             )
         index = (matches[0] + (selection.kind == "at_end")) % len(contour.vertices)
-        names = (contour.vertices[index].name,)
+        vertex_name = contour.vertices[index].name
+        if vertex_name is None:
+            raise _unsupported()
+        names = (vertex_name,)
     for name in names:
         if not isinstance(name, str):
             raise _unsupported()

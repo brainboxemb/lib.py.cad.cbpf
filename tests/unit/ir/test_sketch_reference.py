@@ -109,7 +109,11 @@ def test_open_chain_terminal_and_arc_center():
     Then: The terminal point does not wrap and the center is distinct.
     """
     chain = PathIR(
-        (PathVertexIR((0, 0)), PathVertexIR((10, 0)), PathVertexIR((15, 5)),),
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((10, 0)),
+            PathVertexIR((15, 5)),
+        ),
         (LineSegmentIR("lead"), TangentArcSegmentIR("round")),
         closed=False,
     )
@@ -293,11 +297,17 @@ def test_independent_sketch_entity_uses_existing_owner_and_placement_contract():
     "profile",
     [
         Boolean2DIR("cut", Circle2DIR(8), Circle2DIR(3)),
-        Move2DIR(PathIR(
-            (PathVertexIR((0, 0)), PathVertexIR((2, 0)),),
-            (LineSegmentIR("edge"),),
-            closed=False,
-        ), (2, 3)),
+        Move2DIR(
+            PathIR(
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((2, 0)),
+                ),
+                (LineSegmentIR("edge"),),
+                closed=False,
+            ),
+            (2, 3),
+        ),
     ],
 )
 def test_independent_planar_expression_is_not_a_sketch_entity(profile):

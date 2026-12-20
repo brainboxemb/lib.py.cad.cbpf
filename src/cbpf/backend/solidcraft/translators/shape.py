@@ -123,7 +123,7 @@ from cbpf.ir.sheet_metal import (
     is_optional_sheet_cut,
     valid_sheet_history,
 )
-from cbpf.ir.sketch import Circle2DIR, ContourIR, Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import Circle2DIR, PathIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Direction, Edges, Faces, Keep, Plane
 from cbpf.shared.geometry.frame import Frame
@@ -1536,7 +1536,7 @@ def _stable_split_source(shape: Shape3DIR) -> bool:
         and sketch.plane is Plane.XY
         and len(sketch.entities) == 1
         and isinstance(
-            sketch.entity_geometry(0), (Circle2DIR, ContourIR, Rectangle2DIR)
+            sketch.entity_geometry(0), (Circle2DIR, PathIR, Rectangle2DIR)
         )
         and not sketch.patterns
         and not sketch.projections

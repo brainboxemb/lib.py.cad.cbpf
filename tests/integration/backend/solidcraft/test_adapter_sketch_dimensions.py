@@ -95,7 +95,10 @@ def test_line_length_and_heading_edits(
         Plane.XY,
         (
             PathIR(
-                (PathVertexIR(start), PathVertexIR((start[0] + 10, start[1])),),
+                (
+                    PathVertexIR(start),
+                    PathVertexIR((start[0] + 10, start[1])),
+                ),
                 (LineSegmentIR("line"),),
                 closed=False,
             ),
@@ -401,7 +404,10 @@ def test_geometric_point_alignment(mode, native_case, native_session, native_que
         return point if mode == "vertical" else point[::-1]
 
     chain = PathIR(
-        tuple(PathVertexIR(point) for point in tuple(orient(point) for point in ((0, 0), (10, 0.3), (0.4, 8)))),
+        tuple(
+            PathVertexIR(point)
+            for point in tuple(orient(point) for point in ((0, 0), (10, 0.3), (0.4, 8)))
+        ),
         (LineSegmentIR("a"), LineSegmentIR("b")),
         closed=False,
     )
@@ -457,7 +463,11 @@ def test_geometric_equal_lines(native_case, native_session, native_query):
     output, command = native_case("geometric_equal_lines")
     a, b = (SketchReferenceIR("curve", 0, i) for i in range(2))
     chain = PathIR(
-        (PathVertexIR((0, 0)), PathVertexIR((10, 0.2)), PathVertexIR((10.3, 11)),),
+        (
+            PathVertexIR((0, 0)),
+            PathVertexIR((10, 0.2)),
+            PathVertexIR((10.3, 11)),
+        ),
         (LineSegmentIR("a"), LineSegmentIR("b")),
         closed=False,
     )
@@ -700,7 +710,11 @@ def test_geometric_only_chain(native_case, native_session, native_query):
         Plane.XY,
         (
             PathIR(
-                (PathVertexIR((0, 0)), PathVertexIR((9, 0.3)), PathVertexIR((10, 10)),),
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((9, 0.3)),
+                    PathVertexIR((10, 10)),
+                ),
                 (LineSegmentIR("a"), LineSegmentIR("b")),
                 closed=False,
             ),
@@ -813,7 +827,11 @@ def test_driving_point_coordinates(native_case, native_session, native_query):
         Plane.XY,
         (
             PathIR(
-                (PathVertexIR((0, 0)), PathVertexIR((4.8, 0.3)), PathVertexIR((11, 7)),),
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((4.8, 0.3)),
+                    PathVertexIR((11, 7)),
+                ),
                 (LineSegmentIR("first"), LineSegmentIR("second")),
                 closed=False,
             ),

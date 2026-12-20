@@ -543,7 +543,10 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
         Plane.XZ,
         (
             PathIR(
-                (PathVertexIR((40, 2)), PathVertexIR((40, endpoint)),),
+                (
+                    PathVertexIR((40, 2)),
+                    PathVertexIR((40, endpoint)),
+                ),
                 (LineSegmentIR("path1"),),
                 closed=False,
             ),

@@ -97,9 +97,7 @@ def bind_relationships(
         raise _invalid("Missing observed dimension source.")
     seen: set[str] = set()
     for source, boundary in zip(sources, boundaries, strict=True):
-        expected = (
-            len(source.segments) if isinstance(source, PathIR) else 1
-        )
+        expected = len(source.segments) if isinstance(source, PathIR) else 1
         if (
             len(boundary) != expected
             or not all(isinstance(item, str) and item for item in boundary)

@@ -124,8 +124,10 @@ class SketchProjectionIR(OperationIR):
             return "circle"
         if isinstance(curve, LineSegmentIR):
             entity = resolve_sketch_reference(sketch, self.reference)
-            if isinstance(entity, PathIR) and entity.closed and not any(
-                vertex.radius is not None for vertex in entity.vertices
+            if (
+                isinstance(entity, PathIR)
+                and entity.closed
+                and not any(vertex.radius is not None for vertex in entity.vertices)
             ):
                 return "line"
         raise _invalid(

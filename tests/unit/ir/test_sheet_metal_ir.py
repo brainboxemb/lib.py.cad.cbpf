@@ -252,7 +252,10 @@ def test_sheet_path_flange_identity_does_not_imply_pattern_eligibility():
         Plane.XZ,
         (
             PathIR(
-                (PathVertexIR((40, 2)), PathVertexIR((40, 14)),),
+                (
+                    PathVertexIR((40, 2)),
+                    PathVertexIR((40, 14)),
+                ),
                 (LineSegmentIR("path1"),),
                 closed=False,
             ),

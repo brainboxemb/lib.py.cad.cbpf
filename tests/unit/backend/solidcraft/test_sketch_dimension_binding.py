@@ -359,7 +359,10 @@ def _coordinate_sketch():
         Plane.XY,
         (
             PathIR(
-                (PathVertexIR((0, 0)), PathVertexIR((11, 7)),),
+                (
+                    PathVertexIR((0, 0)),
+                    PathVertexIR((11, 7)),
+                ),
                 (LineSegmentIR("line"),),
                 closed=False,
             ),
@@ -565,11 +568,7 @@ def test_open_arc_observed_continuation():
         dimensions=SketchDimensionsIR(
             (0,),
             (SketchReferenceIR("vertex", 0, 0),),
-            (
-                SketchLengthDimensionIR(
-                    SketchReferenceIR("curve", 0, 1), "radius", 5
-                ),
-            ),
+            (SketchLengthDimensionIR(SketchReferenceIR("curve", 0, 1), "radius", 5),),
         ),
     )
     _, first, arc, tail, _ = SketchTranslator().translate(sketch)
