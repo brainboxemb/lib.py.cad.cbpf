@@ -279,21 +279,41 @@ def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str
         else:
             run = subprocess.run(
                 [
-                    "gh", "run", "list", "--repo", repository,
-                    "--workflow", "ci.yml", "--commit", os.environ["PR_HEAD_SHA"],
-                    "--event", "pull_request", "--status", "completed",
-                    "--json", "databaseId", "--jq", ".[0].databaseId // empty",
-                    "--limit", "5",
+                    "gh",
+                    "run",
+                    "list",
+                    "--repo",
+                    repository,
+                    "--workflow",
+                    "ci.yml",
+                    "--commit",
+                    os.environ["PR_HEAD_SHA"],
+                    "--event",
+                    "pull_request",
+                    "--status",
+                    "completed",
+                    "--json",
+                    "databaseId",
+                    "--jq",
+                    ".[0].databaseId // empty",
+                    "--limit",
+                    "5",
                 ],
-                cwd=root, stdout=subprocess.PIPE, text=True, check=False,
+                cwd=root,
+                stdout=subprocess.PIPE,
+                text=True,
+                check=False,
             )
             run_id = run.stdout.strip()
             if run.returncode or not run_id.isdecimal():
                 return []
-        metadata = json.loads(subprocess.check_output(
-            ["gh", "api", f"repos/{repository}/actions/runs/{run_id}"],
-            cwd=root, text=True,
-        ))
+        metadata = json.loads(
+            subprocess.check_output(
+                ["gh", "api", f"repos/{repository}/actions/runs/{run_id}"],
+                cwd=root,
+                text=True,
+            )
+        )
         if (
             metadata.get("id") != int(run_id)
             or metadata.get("path") != ".github/workflows/ci.yml"
@@ -301,16 +321,27 @@ def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str
             or (metadata.get("head_repository") or {}).get("full_name") != repository
             or metadata.get("event") != "pull_request"
             or metadata.get("status") != "completed"
-            or (expected_attempt is not None and metadata["run_attempt"] != expected_attempt)
+            or (
+                expected_attempt is not None
+                and metadata["run_attempt"] != expected_attempt
+            )
         ):
             return []
         downloaded = subprocess.run(
             [
-                "gh", "run", "download", run_id, "--repo", repository,
-                "--name", step_evidence_name(metadata["run_attempt"]),
-                "--dir", str(evidence),
+                "gh",
+                "run",
+                "download",
+                run_id,
+                "--repo",
+                repository,
+                "--name",
+                step_evidence_name(metadata["run_attempt"]),
+                "--dir",
+                str(evidence),
             ],
-            cwd=root, check=False,
+            cwd=root,
+            check=False,
         )
         if downloaded.returncode:
             return []

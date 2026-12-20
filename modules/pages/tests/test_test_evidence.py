@@ -153,6 +153,7 @@ def test_collect_uses_only_exact_attempt_or_no_product_evidence(
     artifacts = [
         {"id": 10, "name": "step-evidence", "expired": False, "size_in_bytes": 100}
     ]
+
     def api(path, **kwargs):
         if "/workflows/ci.yml/runs?" in path:
             return {"workflow_runs": [run, {**run, "id": 7, "run_attempt": 1}]}
@@ -160,6 +161,7 @@ def test_collect_uses_only_exact_attempt_or_no_product_evidence(
         return {"artifacts": artifacts}
 
     downloads = []
+
     def download(command, *, cwd):
         downloads.append(command[-1])
         stream = io.BytesIO()

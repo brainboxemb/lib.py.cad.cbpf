@@ -23,18 +23,26 @@ def test_preview_uses_exact_parent_attempt(monkeypatch, tmp_path: Path):
         "status": "completed",
     }
     with (
-        patch.object(subprocess, "check_output", side_effect=lambda *a, **k: json.dumps(metadata)),
+        patch.object(
+            subprocess, "check_output", side_effect=lambda *a, **k: json.dumps(metadata)
+        ),
         patch.object(subprocess, "run") as download,
         patch.object(preview, "step_name", return_value="step0185"),
     ):
         download.return_value.returncode = 0
         args = preview._candidate_evidence(tmp_path, repository, tmp_path)
-        assert args == [
-            "--evidence", str(tmp_path / "step0185"), "--run-id", "123"
-        ]
+        assert args == ["--evidence", str(tmp_path / "step0185"), "--run-id", "123"]
         assert download.call_args.args[0] == [
-            "gh", "run", "download", "123", "--repo", repository,
-            "--name", "step-evidence-a2", "--dir", str(tmp_path),
+            "gh",
+            "run",
+            "download",
+            "123",
+            "--repo",
+            repository,
+            "--name",
+            "step-evidence-a2",
+            "--dir",
+            str(tmp_path),
         ]
         download.reset_mock()
         metadata["run_attempt"] = 3
