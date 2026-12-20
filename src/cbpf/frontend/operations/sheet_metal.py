@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import cbpf.frontend.shapes.shape3d as material
 from cbpf.frontend.authoring import require_application, require_owned
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.shapes.shape3d import Shape3D, _commit_application, create_solid
+from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
 from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sheet_metal import (
     FixedPoint,
@@ -92,7 +93,7 @@ def fold_sheet(
             body._intent, sketch, dimension_value(angle), fixed, position, flip
         )
         prepared = Shape3DIR(intent, name=body.name)
-        return _commit_application((prepared,), body, owner)
+        return material._commit_application((prepared,), body, owner)
     if not isinstance(line, (list, tuple)) or len(line) != 2:
         raise ForgeError(
             "INVALID_SHEET_METAL",
@@ -108,7 +109,7 @@ def fold_sheet(
         flip,
     )
     prepared = Shape3DIR(intent, name=body.name)
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def flange_sheet(
@@ -134,7 +135,7 @@ def flange_sheet(
         flip,
     )
     prepared = Shape3DIR(intent, name=body.name)
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def hem_sheet(
@@ -156,7 +157,7 @@ def hem_sheet(
         flip,
     )
     prepared = Shape3DIR(intent, name=body.name)
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def path_flange_sheet(
@@ -192,7 +193,7 @@ def path_flange_sheet(
         None if radius is None else dimension_value(radius),
     )
     prepared = Shape3DIR(intent, name=body.name)
-    return _commit_application((prepared,), body, owner)
+    return material._commit_application((prepared,), body, owner)
 
 
 def perforate_sheet(
@@ -213,7 +214,7 @@ def perforate_sheet(
         pattern,
     )
     prepared = Shape3DIR(intent, name=body.name)
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def _rule(

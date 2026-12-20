@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Sequence
 
+import cbpf.frontend.shapes.shape3d as material
 from cbpf.frontend.authoring import require_owned
 from cbpf.frontend.construction.sketch import _scope_error
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.pattern_inputs import rectangular_inputs
-from cbpf.frontend.shapes.shape3d import Shape3D, _commit_application
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir.operations.history import is_pattern_source
 from cbpf.ir.shape import BodyPatternIR, Shape3DIR
 from cbpf.ir.sketch_pattern import (
@@ -207,7 +208,7 @@ def solid_linear_pattern(
                 else tuple(dimension_value(v) for v in spacing_list)
             ),
             copy_at_end=copy_at_end,
-        )
+        ),
     )
 
 
@@ -232,9 +233,7 @@ def solid_rectangular_pattern(
 ) -> Shape3D:
     """Construct a rectangular body or applied operation pattern."""
     if not isinstance(plane, Plane):
-        raise ForgeError(
-            "INVALID_SHAPE_PATTERN", "Expected Plane.", "model_definition"
-        )
+        raise ForgeError("INVALID_SHAPE_PATTERN", "Expected Plane.", "model_definition")
     counts, pitches, extents, gaps, ends = rectangular_inputs(
         count,
         spacing,
@@ -271,7 +270,7 @@ def solid_rectangular_pattern(
             extent2=extents[1],
             spacing_list2=gaps[1],
             copy_at_end2=ends[1],
-        )
+        ),
     )
 
 
@@ -306,7 +305,7 @@ def solid_circular_pattern(
             reversed=(reversed,),
             operation_refs=operation_refs,
             suppress=() if suppress is None else tuple(suppress),
-        )
+        ),
     )
 
 
@@ -347,7 +346,7 @@ def solid_path_pattern(
         path=path.to_ir(),
     )
     prepared = Shape3DIR(intent)
-    return _commit_application((prepared,), body, path)
+    return material._commit_application((prepared,), body, path)
 
 
 def _solid_source(
@@ -382,7 +381,7 @@ def _commit_pattern(body: Shape3D, intent: BodyPatternIR) -> Shape3D:
     body._require_scalar_result()
     require_owned(body)
     prepared = Shape3DIR(intent)
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def _pattern_direction(direction: Axis | Vector) -> tuple[float, float]:

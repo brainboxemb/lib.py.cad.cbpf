@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Sequence
 
+import cbpf.frontend.shapes.shape3d as material
 from cbpf.frontend.authoring import (
     atomic_registration,
     require_body_copy_source,
@@ -12,12 +13,7 @@ from cbpf.frontend.authoring import (
 )
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.shapes.shape3d import (
-    Shape3D,
-    _commit_application,
-    _commit_exclusive,
-    _require_exclusive_roots,
-)
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.operations.history import MaterialUse, is_pattern_source
 from cbpf.ir.shape import (
@@ -59,7 +55,7 @@ def move_solid(body: Shape3D, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Sh
             require_material_roots(body, operation="Move", code="INVALID_SPLIT")
             if intent is body._intent:
                 return body
-            return _commit_application((intent,), body)
+            return material._commit_application((intent,), body)
     if partition is not None:
         require_material_roots(body, operation="Move", code="INVALID_SPLIT")
     else:
@@ -67,7 +63,7 @@ def move_solid(body: Shape3D, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Sh
     intent = body._intent.translated(
         dimension_value(x), dimension_value(y), dimension_value(z)
     )
-    return _commit_application((intent,), body)
+    return material._commit_application((intent,), body)
 
 
 def rotate_solid(
@@ -88,7 +84,7 @@ def rotate_solid(
         dimension_value(angles[1]),
         dimension_value(angles[2]),
     )
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def scale_solid(
@@ -99,7 +95,9 @@ def scale_solid(
 ) -> Shape3D:
     """Prepare the existing exclusive scaling operation."""
     body._require_scalar_result(MaterialUse.SCALE)
-    remaining = _require_exclusive_roots(body, operation="Scale", code="INVALID_SCALE")
+    remaining = material._require_exclusive_roots(
+        body, operation="Scale", code="INVALID_SCALE"
+    )
     value: ScalarValue | ScalarXYZ
     if isinstance(factor, tuple):
         if len(factor) != 3:
@@ -111,7 +109,7 @@ def scale_solid(
     else:
         value = dimension_value(factor)
     intent = Shape3DIR(ScaleIR(body._intent, value, origin), name=body.name)
-    return _commit_exclusive(intent, remaining, body)
+    return material._commit_exclusive(intent, remaining, body)
 
 
 def mirror_solid(
@@ -146,10 +144,8 @@ def mirror_solid(
         else:
             targets = body._applied_sources(source)
         refs = body._intent.operations.offsets(targets, eligible=is_pattern_source)
-        intent = Shape3DIR(
-            FeatureMirrorIR(body._intent, support, refs), name=body.name
-        )
-    return _commit_application((intent,), body)
+        intent = Shape3DIR(FeatureMirrorIR(body._intent, support, refs), name=body.name)
+    return material._commit_application((intent,), body)
 
 
 def copy_solid(body: Shape3D, *, name: str | None = None) -> Shape3D:
@@ -173,7 +169,7 @@ def position_solid(
     prepared = body._intent.positioned(
         dimension_value(x), dimension_value(y), dimension_value(z), anchor
     )
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def attach_solid(body: Shape3D, target: Reference, child: Reference) -> Shape3D:
@@ -181,7 +177,7 @@ def attach_solid(body: Shape3D, target: Reference, child: Reference) -> Shape3D:
     _require_child_reference(body, child)
     _require_target_reference(body, target)
     prepared = Shape3DIR(AttachmentIR(target, child), name=body.name)
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def place_on_solid(
@@ -193,7 +189,7 @@ def place_on_solid(
         AttachmentIR(target, body.bottom, (dimension_value(x), dimension_value(y))),
         name=body.name,
     )
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def align_solid(body: Shape3D, target: Reference, child: Reference) -> Shape3D:
@@ -201,7 +197,7 @@ def align_solid(body: Shape3D, target: Reference, child: Reference) -> Shape3D:
     _require_child_reference(body, child)
     _require_target_reference(body, target)
     prepared = Shape3DIR(AlignmentIR(target, child), name=body.name)
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def _require_child_reference(body: Shape3D, child: Reference) -> None:

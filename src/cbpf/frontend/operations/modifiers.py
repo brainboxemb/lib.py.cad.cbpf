@@ -4,16 +4,12 @@ from __future__ import annotations
 
 from typing import Literal
 
+import cbpf.frontend.shapes.shape3d as material
 from cbpf.frontend.authoring import require_owned
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.named_references import SegmentReference
 from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.shapes.shape3d import (
-    Shape3D,
-    _commit_application,
-    _commit_exclusive,
-    _require_exclusive_roots,
-)
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir.shape import DraftIR, EdgeModifierIR, Shape3DIR, ShellIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Keep, Plane, Vector
@@ -25,10 +21,12 @@ def split_solid(
 ) -> Shape3D:
     """Prepare a split with exact material ownership and retained roles."""
     body._require_scalar_result()
-    remaining = _require_exclusive_roots(body, operation="Split", code="INVALID_SPLIT")
+    remaining = material._require_exclusive_roots(
+        body, operation="Split", code="INVALID_SPLIT"
+    )
     support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
     intent = Shape3DIR(SplitIR(body._intent, support, keep))
-    return _commit_exclusive(intent, remaining, body)
+    return material._commit_exclusive(intent, remaining, body)
 
 
 def draft_solid(
@@ -100,7 +98,7 @@ def draft_solid(
         ),
         name=body.name,
     )
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def shell_solid(
@@ -125,7 +123,7 @@ def shell_solid(
         ShellIR(body._intent, dimension_value(thickness), openings),
         name=body.name,
     )
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
 
 
 def modify_edges(
@@ -162,4 +160,4 @@ def modify_edges(
         name=body.name,
         operation_name=name,
     )
-    return _commit_application((prepared,), body)
+    return material._commit_application((prepared,), body)
