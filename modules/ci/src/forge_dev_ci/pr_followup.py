@@ -252,7 +252,7 @@ def validate_parent_plan(plan, context):
         or plan["module_mode"] not in {"source", "installed"}
         or (
             not context["draft"]
-            and (context["event"] == "pull_request" or context["ref"] in {"main", "dev"})
+            and context["event"] in {"pull_request", "push"}
             and plan["module_mode"] != "installed"
         )
         or type(plan["pages_preview"]) is not bool
@@ -466,8 +466,9 @@ def deliver(repo, plan, module_run=""):
                 f"Pages preview after {parent}", lane="preview", parent_run=parent,
             )
         return
-    if plan["ref"] not in {"main", "dev"}:
-        # Manual focused software feedback has no permanent delivery.
+    if plan["ref"] not in {"main", "dev"} or plan["module_mode"] != "installed":
+        # Manual focused software feedback has no permanent delivery,
+        # including a focused request made on MAIN or DEV.
         return
     if plan["steps"]:
         request_once(

@@ -34,6 +34,7 @@ def needs_build(
     if integration_source:
         if (
             event_name != "workflow_dispatch"
+            or event.get("inputs", {}).get("mode") != "qualification"
             or os.environ.get("GITHUB_REF_NAME") not in {"main", "dev"}
             or not change_paths._valid_sha(integration_source)
         ):
