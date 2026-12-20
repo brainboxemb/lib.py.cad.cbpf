@@ -8,7 +8,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forge_dev_ci.classify import changed_paths, main, needs_build
+from forge_dev_ci.classify import main, needs_build
+from forge_dev_tools.change_paths import changed_paths
 
 
 class ChangeGuardTests(unittest.TestCase):
@@ -107,7 +108,7 @@ class ChangeGuardTests(unittest.TestCase):
         head = self.commit("docs/plan.md", "report")
         self.git("checkout", "-q", self.branch)
         self.git("merge", "--no-ff", "-qm", "merge docs", "docs")
-        with patch("forge_dev_ci.classify._diff_paths", side_effect=OSError):
+        with patch("forge_dev_tools.change_paths._diff_paths", side_effect=OSError):
             with self.assertRaisesRegex(
                 ValueError, "Cannot compare verified PR revisions"
             ):

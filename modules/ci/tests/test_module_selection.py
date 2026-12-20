@@ -8,12 +8,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forge_dev_ci.module_selection import (
-    changed_paths,
+from forge_dev_ci.module_selection import main
+from forge_dev_tools.change_paths import changed_paths
+from forge_dev_tools.module_selection import (
     execution_matrix,
     load_modules,
-    main,
     manual_selection,
+    resolve_module_request,
     select_modules,
 )
 
@@ -51,6 +52,20 @@ class ModuleSelectionTests(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-qm", path)
         return self.git("rev-parse", "HEAD")
+
+    def test_explicit_module_request_does_not_expand_dependencies(self):
+        modules = load_modules(self.root)
+        self.assertEqual(resolve_module_request(modules, ["pages", "build"]), ("build", "pages"))
+        self.assertEqual(resolve_module_request(modules, []), ())
+        self.assertEqual(resolve_module_request(modules, "all"), tuple(sorted(modules)))
+        self.assertEqual(resolve_module_request(modules, "auto", ("build.yml",)), ())
+        self.assertEqual(
+            resolve_module_request(modules, "auto", ("api/feature/x.yml",)),
+            ("build", "documentation", "pages"),
+        )
+        for request in ("pages", ["pages", "pages"], ["missing"], [1], None):
+            with self.subTest(request=request), self.assertRaises(ValueError):
+                resolve_module_request(modules, request)
 
     def test_self_and_watch_include_reverse_dependency_closure(self):
         modules = load_modules(self.root)

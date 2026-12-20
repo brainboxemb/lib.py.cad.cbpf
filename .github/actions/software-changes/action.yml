@@ -10,11 +10,11 @@ runs:
     - id: classify
       shell: bash
       env:
-        PYTHONPATH: modules/ci/src
+        PYTHONPATH: modules/common/src:modules/ci/src
       run: python -m forge_dev_ci
     - name: Verify change detection
       if: steps.classify.outputs.software == 'true'
       shell: bash
       env:
-        PYTHONPATH: modules/ci/src
+        PYTHONPATH: modules/common/src:modules/ci/src
       run: python -m unittest discover -s modules/ci/tests -p 'test_classify.py'

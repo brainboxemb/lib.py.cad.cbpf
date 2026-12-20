@@ -344,7 +344,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Prepare CI selection source tooling
-        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/ci
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,ci}
       - id: selection
         env:
           PARENT_RUN: ${{ inputs.parent_run }}
