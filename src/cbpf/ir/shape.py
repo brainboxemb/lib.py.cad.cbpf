@@ -324,7 +324,7 @@ class Shape3DIR(ShapeIR):
                 *add_xyz(wanted, negate_xyz(self.origin_coordinates()))
             )
         if anchor is not None:
-            if not isinstance(self.geometry, PrimitivePlacementIR):
+            if self.relative_placement() is None:
                 raise ForgeError(
                     "UNSUPPORTED_PLACEMENT",
                     "Explicit composite anchors are deferred.",
@@ -364,11 +364,11 @@ class Shape3DIR(ShapeIR):
                 return add_xyz(origin, self.position)
         return self.position
 
-    def literal_primitive_placement(self) -> tuple[Shape3DIR, XYZ] | None:
-        """Resolve an original analytic seed and accumulated literal Move offset.
+    def literal_placement_source(self) -> tuple[Shape3DIR, XYZ] | None:
+        """Resolve the original primitive or relative placement and literal moves.
 
-        This derived view is not a new shape or an alternative history. Symbolic
-        moves and non-primitive operations retain their existing resolution path.
+        The result is calculated from the original history, not stored as a
+        second shape. Symbolic displacement retains its separate evaluation path.
         """
         current = self
         displacement: XYZ = (0, 0, 0)
@@ -384,8 +384,26 @@ class Shape3DIR(ShapeIR):
             )
             displacement = add(displacement, add(current.position, offset))
             current = move.source
-        if isinstance(current.geometry, PrimitiveGeometryIR):
+        if isinstance(current.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)):
             return current, displacement
+        return None
+
+    def literal_primitive_placement(self) -> tuple[Shape3DIR, XYZ] | None:
+        """Resolve a directly constructed analytic primitive and displacement."""
+        placement = self.literal_placement_source()
+        if placement is not None and isinstance(
+            placement[0].geometry, PrimitiveGeometryIR
+        ):
+            return placement
+        return None
+
+    def relative_placement(self) -> PrimitivePlacementIR | None:
+        """Read the exact Attach or Align operation through literal moves."""
+        placement = self.literal_placement_source()
+        if placement is not None and isinstance(
+            placement[0].geometry, PrimitivePlacementIR
+        ):
+            return placement[0].geometry
         return None
 
     def literal_primitive_geometry(self) -> PrimitiveGeometryIR | None:
@@ -412,7 +430,7 @@ class Shape3DIR(ShapeIR):
         if isinstance(self.geometry, PrimitivePlacementIR):
             return self.local_frame().point
         if isinstance(self.geometry, Move3DIR):
-            placement = self.literal_primitive_placement()
+            placement = self.literal_placement_source()
             if placement is not None:
                 seed, displacement = placement
                 return add(seed.center_position(), displacement)
@@ -505,11 +523,11 @@ class Shape3DIR(ShapeIR):
             RestrictedMaterial.RETAINED_SPLIT,
         ):
             raise _split_result_reference()
-        if isinstance(geometry, PrimitivePlacementIR):
-            return geometry.orientation_frame()
-        placement = self.literal_primitive_placement()
+        placement = self.literal_placement_source()
         if placement is not None:
             geometry = placement[0].geometry
+        if isinstance(geometry, PrimitivePlacementIR):
+            return geometry.orientation_frame()
         if not isinstance(geometry, PrimitiveGeometryIR):
             raise ForgeError(
                 "UNSUPPORTED_REFERENCE",
@@ -521,11 +539,11 @@ class Shape3DIR(ShapeIR):
     def primitive_geometry(self) -> PrimitiveGeometryIR:
         """Resolve the primitive dimensions and orientation for lowering."""
         geometry = self.geometry
-        if isinstance(geometry, PrimitivePlacementIR):
-            return geometry.effective_geometry()
-        placement = self.literal_primitive_placement()
+        placement = self.literal_placement_source()
         if placement is not None:
             geometry = placement[0].geometry
+        if isinstance(geometry, PrimitivePlacementIR):
+            return geometry.effective_geometry()
         if isinstance(geometry, PrimitiveGeometryIR):
             return geometry
         raise ForgeError(
@@ -1018,12 +1036,6 @@ class Move3DIR(DatumPreservingOperationIR, MoveIR[Shape3DIR, ScalarXYZ]):
                 "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
             )
         _require_move_source(self.source)
-        if not any(isinstance(value, ScalarIR) for value in self.offset) and isinstance(
-            self.source.geometry, PrimitivePlacementIR
-        ):
-            raise ForgeError(
-                "INVALID_TRANSLATION", "Expected a composite body.", "model_definition"
-            )
         x, y, z = self.offset
         offset = scalar_coordinates(x, y, z)
         if offset == (0, 0, 0):
@@ -1705,10 +1717,10 @@ class Reference:
             return Frame(self.owner.origin_position(), center.x, center.y, center.z)
         if self.name == "center":
             return center
-        geometry = self.owner.geometry
+        placement = self.owner.relative_placement()
         primitive = (
-            geometry.child.owner.literal_primitive_geometry()
-            if isinstance(geometry, PrimitivePlacementIR)
+            placement.child.owner.literal_primitive_geometry()
+            if placement is not None
             else self.owner.literal_primitive_geometry()
         )
         half = (
@@ -1809,7 +1821,7 @@ class AttachmentIR(PrimitivePlacementIR):
                 "Cannot attach an object to itself.",
                 "model_definition",
             )
-        if isinstance(self.child.owner.geometry, PrimitivePlacementIR):
+        if self.child.owner.relative_placement() is not None:
             raise ForgeError(
                 "UNSUPPORTED_ATTACHMENT",
                 "Reattachment is deferred.",
@@ -1843,7 +1855,7 @@ class AttachmentIR(PrimitivePlacementIR):
         return (
             self.surface_offset is not None
             and self.target.name == "top"
-            and self.target.owner.literal_primitive_geometry() is None
+            and self.target.owner.literal_placement_source() is None
             and isinstance(
                 self.target.owner.geometry,
                 (
@@ -1931,7 +1943,7 @@ class AlignmentIR(PrimitivePlacementIR):
                 "Alignment requires two cardinal datums on distinct objects.",
                 "model_definition",
             )
-        if isinstance(self.child.owner.geometry, PrimitivePlacementIR):
+        if self.child.owner.relative_placement() is not None:
             raise ForgeError(
                 "UNSUPPORTED_ALIGNMENT",
                 "Repeated relative placement is deferred.",
@@ -2289,14 +2301,11 @@ def _anchor_offset(geometry: PrimitiveGeometryIR, anchor: Anchor) -> XYZ:
 
 
 def _uses_legacy_literal_placement(shape: Shape3DIR) -> bool:
-    """Keep the pending relative-placement and result-metadata cases unchanged."""
-    return isinstance(shape.geometry, PrimitivePlacementIR) or (
-        isinstance(shape.geometry, PrimitiveGeometryIR)
-        and (
-            shape.feature_name is not None
-            or shape.material is not None
-            or shape.appearance is not None
-        )
+    """Keep the pending result-metadata case unchanged."""
+    return isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)) and (
+        shape.feature_name is not None
+        or shape.material is not None
+        or shape.appearance is not None
     )
 
 

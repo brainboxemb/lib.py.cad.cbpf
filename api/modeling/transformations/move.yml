@@ -7,7 +7,7 @@ description: |
 
   For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z.
 
-  **Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
+  **Operation order.** A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. For an independently constructed primitive, SolidCraft can create the body directly at the calculated position. Repeated relative moves add their displacements; the original shape is unchanged. A zero move has no effect.
 
   A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported.
 

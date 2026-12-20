@@ -193,8 +193,18 @@ def test_relative_primitive_placement_shares_exact_participants_and_frames(
     assert Reference(placed, "top").frame().point == (0, 0, 13)
     assert placed.primitive_geometry() == child.geometry
     moved = placed.translated(2, 3, 4)
-    assert moved.geometry is operation
+    assert isinstance(moved.geometry, Move3DIR)
+    assert moved.geometry.source is placed
+    assert moved.relative_placement() is operation
+    assert moved.operations.ordered() == (operation, moved.geometry)
     assert Reference(moved, "bottom").frame().point == (2, 3, 9)
+    assert moved.center_position() == (2, 3, 13)
+    assert moved.orientation_frame() == placed.orientation_frame()
+    assert moved.primitive_geometry() == child.geometry
+    moved_again = moved.translated(1, -2, 3)
+    assert isinstance(moved_again.geometry, Move3DIR)
+    assert moved_again.geometry.source is moved
+    assert Reference(moved_again, "top").frame().point == (3, 1, 20)
     assert child.origin_coordinates() == (0, 0, 0)
 
 

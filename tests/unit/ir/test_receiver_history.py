@@ -534,7 +534,7 @@ def test_shared_operation_refs_respect_policy_and_body_boundary():
 def test_move_authoring_preserves_existing_placement_boundary(kind):
     """Given: A placed primitive or an ordered material history.
     When: Author literal and symbolic displacements through both paths.
-    Then: Preserve placement or exact ordered source, as appropriate.
+    Then: All four owners retain the exact source and displacement.
     """
     base = Shape3DIR(BoxIR(20, 20, 4))
     child = Shape3DIR(BoxIR(2, 2, 8))
@@ -552,19 +552,16 @@ def test_move_authoring_preserves_existing_placement_boundary(kind):
         )
         owner = Shape3DIR(geometry)
     literal = owner.translated(3, -2, 4)
-    if kind in ("primitive", "cut"):
-        assert isinstance(literal.geometry, Move3DIR)
-        assert literal.geometry.source is owner
-        assert literal.geometry == Move3DIR(owner, (3, -2, 4))
-        assert owner.translated(0, 0, 0) is owner
-        if kind == "primitive":
-            assert literal.primitive_geometry() is owner.geometry
-            assert literal.origin_coordinates() == (3, -2, 4)
-    else:
-        assert literal.geometry is owner.geometry
-        assert literal.position == (3, -2, 4)
-        with pytest.raises(ForgeError, match="Expected a composite body"):
-            Move3DIR(owner, (3, -2, 4))
+    assert isinstance(literal.geometry, Move3DIR)
+    assert literal.geometry.source is owner
+    assert literal.geometry == Move3DIR(owner, (3, -2, 4))
+    assert owner.translated(0, 0, 0) is owner
+    if kind == "primitive":
+        assert literal.primitive_geometry() is owner.geometry
+        assert literal.origin_coordinates() == (3, -2, 4)
+    elif kind in ("attachment", "alignment"):
+        assert literal.relative_placement() is owner.geometry
+        assert literal.origin_coordinates() == (3, -2, 10)
     offset = ParameterIR("offset_mm", LiteralIR(-5), "mm")
     symbolic = owner.translated(offset, 0, 0)
     assert isinstance(symbolic.geometry, Move3DIR)
