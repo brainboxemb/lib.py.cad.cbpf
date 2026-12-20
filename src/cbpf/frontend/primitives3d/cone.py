@@ -35,7 +35,13 @@ class Cone(Shape3D):
         """
         super().__init__(
             cone(
-                d=d, r=r, h=h, top_d=top_d, top_r=top_r, axis=axis, anchor=anchor,
+                d=d,
+                r=r,
+                h=h,
+                top_d=top_d,
+                top_r=top_r,
+                axis=axis,
+                anchor=anchor,
                 name=name,
             )
         )

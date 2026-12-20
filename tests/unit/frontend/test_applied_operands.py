@@ -260,3 +260,33 @@ def test_registration_failure_restores_shared_owner_dictionary(monkeypatch):
             result = body - tool
         assert cut._configuration_target() is result.to_ir()
         assert tuple(roots.values()) == (result,)
+
+
+def test_primitive_registration_failure_restores_owner_and_feature(monkeypatch):
+    """Given: A primitive registration that fails after writing its root.
+    When: Catch the failure and construct another Box in the same Feature.
+    Then: Keep the original root, exact class and recovered feature identity.
+    """
+    import cbpf.frontend.shapes.shape3d as shape_module
+
+    original = shape_module.register
+
+    def fail_after_register(*args, **kwargs):
+        original(*args, **kwargs)
+        raise ForgeError("INVALID_FEATURE", "Injected failure.", "model_definition")
+
+    with collect_roots() as roots:
+        existing = Box(5, 5, 5)
+        before = _state()
+        with feature("recover") as created:
+            with monkeypatch.context() as patch:
+                patch.setattr(shape_module, "register", fail_after_register)
+                with pytest.raises(ForgeError, match="Injected failure"):
+                    Box(10, 8, 6)
+            assert _state() == before
+            assert tuple(roots.values()) == (existing,)
+            assert created._intent is None
+            result = Box(10, 8, 6)
+        assert type(result) is Box
+        assert created._configuration_target() is result.to_ir()
+        assert tuple(roots.values()) == (existing, result)

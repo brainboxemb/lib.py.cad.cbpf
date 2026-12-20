@@ -19,7 +19,7 @@ from cbpf.frontend.authoring import (
 )
 from cbpf.frontend.configuration import configuration, suppression_configuration
 from cbpf.frontend.construction_plane import plane_intent
-from cbpf.frontend.features.feature import Feature, capture_feature, prepare_capture
+from cbpf.frontend.features.feature import Feature, prepare_capture
 from cbpf.frontend.named_references import (
     NamedReferences,
     SegmentReference,
@@ -141,13 +141,13 @@ class Shape3D(Shape):
 
     _split_views: tuple[Shape3D, Shape3D] | None = None
     _split_parent: Shape3D | None = None
+    _configuration: ConfigurationIR | None
+    _parameter_edits: tuple[ParameterEditIR, ...]
+    _intent: Shape3DIR
 
     def __init__(self, intent: Shape3DIR) -> None:
         """Own one immutable backend-neutral shape definition."""
-        self._configuration: ConfigurationIR | None = None
-        self._parameter_edits: tuple[ParameterEditIR, ...] = ()
-        self._intent = capture_feature(intent)
-        register(self, intent=self._intent)
+        _commit_application((intent,), allocated=self)
 
     def set(self, **changes: Scalar) -> Shape3D:
         """Change existing model parameters after native construction.
@@ -1542,12 +1542,20 @@ def _commit_exclusive(
     return _commit_application((intent,), *operands)
 
 
-def _commit_application(steps: tuple[Shape3DIR, ...], *operands: object) -> Shape3D:
+def _commit_application(
+    steps: tuple[Shape3DIR, ...],
+    *operands: object,
+    allocated: Shape3D | None = None,
+) -> Shape3D:
     """Commit prepared material intent and feature capture atomically."""
     intents, scope = prepare_capture(steps)
     results = []
-    for intent in intents:
-        result = Shape3D.__new__(Shape3D)
+    for index, intent in enumerate(intents):
+        result = (
+            allocated
+            if allocated is not None and index == len(intents) - 1
+            else Shape3D.__new__(Shape3D)
+        )
         result._configuration = None
         result._parameter_edits = ()
         result._intent = intent

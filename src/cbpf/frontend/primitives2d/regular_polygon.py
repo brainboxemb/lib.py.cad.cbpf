@@ -18,6 +18,8 @@ class RegularPolygon2D(Shape2D):
         """Specify exactly one opposing flats or corners dimension in mm."""
         super().__init__(
             regular_polygon(
-                sides=sides, across_flats=across_flats, across_corners=across_corners,
+                sides=sides,
+                across_flats=across_flats,
+                across_corners=across_corners,
             )
         )

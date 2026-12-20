@@ -1,5 +1,7 @@
 """Convert planar constructor arguments into typed, unregistered IR."""
 
+from typing import Literal
+
 from cbpf.frontend.parameters import Scalar, dimension_value, round_dimension
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.sketch import (
@@ -55,7 +57,10 @@ def _point(point: tuple[Scalar, Scalar]) -> tuple[ScalarValue, ScalarValue]:
 
 
 def straight_slot(
-    mode: str, p0: tuple[Scalar, Scalar], p1: tuple[Scalar, Scalar], width: Scalar
+    mode: Literal["center_to_center", "overall", "center_point"],
+    p0: tuple[Scalar, Scalar],
+    p1: tuple[Scalar, Scalar],
+    width: Scalar,
 ) -> StraightSlot2DIR:
     """Prepare a straight slot with its original endpoint convention."""
     return StraightSlot2DIR(mode, _point(p0), _point(p1), dimension_value(width))

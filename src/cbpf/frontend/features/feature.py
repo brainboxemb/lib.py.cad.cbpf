@@ -80,14 +80,6 @@ def feature_reference(objects: tuple[object, ...], name: str) -> Feature:
     return result
 
 
-def capture_feature(intent: Shape3DIR) -> Shape3DIR:
-    """Attach the active semantic label to the exact authored operation."""
-    (prepared,), scope = prepare_capture((intent,))
-    if scope is not None:
-        scope._intent = prepared
-    return prepared
-
-
 def prepare_capture(
     intents: tuple[Shape3DIR, ...],
 ) -> tuple[tuple[Shape3DIR, ...], Feature | None]:

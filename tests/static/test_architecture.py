@@ -1542,6 +1542,7 @@ def test_layer_dependencies() -> None:
         },
         "frontend/construction/__init__.py": set(),
         "frontend/construction/primitives2d.py": {
+            "typing",
             "cbpf.frontend.parameters",
             "cbpf.ir.coordinates",
             "cbpf.ir.sketch",
