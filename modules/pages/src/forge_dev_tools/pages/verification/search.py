@@ -91,8 +91,8 @@ def audit_google_indexing(output: Path, base_path: str, lane: str) -> None:
         root = ElementTree.parse(output / "sitemap.xml").getroot()
         namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         for loc in root.findall(f"{namespace}url/{namespace}loc"):
-            path = urlsplit(loc.text or "").path
-            relative = path.removeprefix(base_path)
+            route = urlsplit(loc.text or "").path
+            relative = route.removeprefix(base_path)
             excluded = {"dev", "test", "pr", "candidate-specification-preview"}
-            if not path.startswith(base_path) or relative.split("/")[0] in excluded:
+            if not route.startswith(base_path) or relative.split("/")[0] in excluded:
                 raise ValueError(f"Nonproduction URL in MAIN sitemap: {loc.text}")
