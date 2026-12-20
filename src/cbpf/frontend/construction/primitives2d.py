@@ -51,11 +51,6 @@ def regular_polygon(
     )
 
 
-def _point(point: tuple[Scalar, Scalar]) -> tuple[ScalarValue, ScalarValue]:
-    """Convert both coordinates without evaluating parameter expressions."""
-    return dimension_value(point[0]), dimension_value(point[1])
-
-
 def straight_slot(
     mode: Literal["center_to_center", "overall", "center_point"],
     p0: tuple[Scalar, Scalar],
@@ -104,3 +99,8 @@ def center_slot(
 def text_entity(text: str, height: Scalar, font: str) -> Text2DIR:
     """Prepare literal text; the public constructor checks sketch ownership."""
     return Text2DIR(text, dimension_value(height), font)
+
+def _point(point: tuple[Scalar, Scalar]) -> tuple[ScalarValue, ScalarValue]:
+    """Convert both coordinates without evaluating parameter expressions."""
+    return dimension_value(point[0]), dimension_value(point[1])
+
