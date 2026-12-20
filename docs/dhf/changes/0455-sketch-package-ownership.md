@@ -397,6 +397,27 @@ The compiler collects and validates the original definitions. The backend
 may create a primitive directly at its calculated final location. No
 separate optimizer class or second model is required.
 
+For reusable construction planes, preserve the individual owner-axis
+move tuples in ConstructionPlaneIR, just as the current public
+ConstructionPlane preserves them. Compute the origin in IR by adding
+those tuples when a consumer requests it. Keep the existing ordered
+rotation tuples. The two groups are independent: moves use owner axes
+and rotations do not move the plane origin. The public value already
+groups these calls; do not introduce a new Shape or a second frame
+history to record their interleaving.
+
+The frontend plane_intent function only converts the two groups to
+typed scalars. Sketch, Revolve, reflection and the SolidCraft plane
+translator continue to read the calculated origin and rotation basis.
+Serialize the authored moves, not a second summed origin. The
+SolidCraft owner-local plane cache keeps its existing equivalence rule
+using the base, calculated origin and ordered rotations, so equivalent
+literal move groups still share one CAD construction plane in the same
+owner. Preserve parameter identities, mm/degree roles, saved edits and
+existing sketch and reflection restrictions. Update the reusable plane
+and positioned revolution example IR contracts and exercise multiple
+moves in the existing shared-plane saved-edit test.
+
 Verify original parameter, source and operation identities, evaluated
 coordinates, named references and unchanged CAD command arguments.
 
