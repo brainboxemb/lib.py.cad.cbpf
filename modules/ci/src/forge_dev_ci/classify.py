@@ -29,7 +29,7 @@ def needs_build(event_name: str, event: dict[str, Any]) -> bool:
         paths = change_paths.changed_paths(root, event, incremental=True)
     elif event_name == "push":
         before, after = event.get("before"), event.get("after")
-        if not (change_paths._valid_sha(before) and _valid_sha(after)):
+        if not (change_paths._valid_sha(before) and change_paths._valid_sha(after)):
             return True
         try:
             paths = change_paths._diff_paths(root, before, after)
