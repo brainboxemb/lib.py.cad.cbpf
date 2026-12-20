@@ -12,6 +12,7 @@ from cbpf.ir import (
     CylinderIR,
     ModelIR,
     Move3DIR,
+    Position3DIR,
     Shape3DIR,
     SphereIR,
     TorusIR,
@@ -241,7 +242,9 @@ def test_absolute_primitive_placement_uses_declared_move_lineage():
     stock = Shape3DIR(BoxIR(20, 8, 6), position=(1, 2, 3), anchor=Anchor.BOTTOM)
     moved = Shape3DIR(IndependentMoveIR(stock))
     placed = moved.positioned(10, 20, 30, Anchor.TOP)
-    assert isinstance(placed.geometry, Move3DIR)
+    assert isinstance(placed.geometry, Position3DIR)
     assert placed.geometry.source is moved
-    assert placed.geometry.offset == (5, 18, 21)
+    assert placed.geometry.target == (10, 20, 30)
+    assert placed.geometry.anchor is Anchor.TOP
+    assert placed.geometry.displacement() == (5, 18, 21)
     assert placed.origin_coordinates() == (10, 20, 24)
