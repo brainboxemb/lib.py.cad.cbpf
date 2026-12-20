@@ -307,7 +307,7 @@ def test_moved_sketch_pattern_chain_keeps_same_command_plan() -> None:
     """
     seed = Circle2DIR(8)
     moved = Move2DIR(Move2DIR(seed, (30, 0)), (0, 5))
-    pattern = CircularPatternIR(PatternSourceIR(0), 3, (0, 0), 180)
+    pattern = CircularPatternIR(PatternSourceIR(0), 3, (0, 0), 180, "start", False)
     mirror = SketchMirrorIR(PatternSourceIR(0, True), "X")
     sketch = SketchIR("Owner", Plane.XY, (moved,), (pattern, mirror))
     baseline = SketchIR(
