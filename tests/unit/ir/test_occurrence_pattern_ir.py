@@ -10,7 +10,7 @@ from cbpf.ir import (
     OccurrencePatternIR,
     Shape3DIR,
 )
-from cbpf.ir.component import PlacementIR
+from cbpf.ir.component import JointIR, PlacementIR
 from cbpf.ir.operations.history import (
     OperandCollection,
     OperationCollection,
@@ -23,6 +23,7 @@ from cbpf.ir.shape import BooleanIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_pattern import PatternSourceIR, SketchMirrorIR
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.anchor_frame import AnchorFrame
 from cbpf.shared.geometry.plane import Plane
 
 
@@ -124,3 +125,40 @@ def test_planar_expressions_retain_common_operation_participants():
         "source": cut.to_dict(),
         "offset": [2, 3],
     }
+
+
+def test_component_operations_keep_owner_indices_and_exact_participants():
+    """Given: A linked part, its placement and repeat, and two joint endpoints.
+    When: Inspect and serialize the enclosing assembly's operation collection.
+    Then: Preserve action order and exact participants without copying definitions.
+    """
+    stock = Shape3DIR(BoxIR(6, 4, 4))
+    part = ComponentIR("Part", (stock,))
+    linked = OccurrenceIR(part, "Copy")
+    placement = PlacementIR(linked, "move", (12, 0, 0))
+    parent = ComponentIR("Parent", (Shape3DIR(BoxIR(8, 8, 4)),))
+    child = ComponentIR("Child", (Shape3DIR(BoxIR(4, 4, 4)),))
+    frame = AnchorFrame(origin=(0, 0, 0), z=(0, 0, 1), x=(1, 0, 0))
+    joint = JointIR(parent, child, frame, frame, "Hinge")
+    pattern = OccurrencePatternIR(linked, 3, 15, (1, 0, 0))
+    assembly = ComponentIR(
+        "Assembly",
+        (part, linked, placement, parent, child, joint, pattern),
+        assembly=True,
+    )
+    expected = (linked, placement, joint, pattern)
+    assert assembly.operations.ordered() == expected
+    for actual, original in zip(assembly.operations, expected, strict=True):
+        assert actual is original
+        assert not isinstance(actual, Shape3DOperationIR)
+    assert placement.operands().by_role("target")[0] is linked
+    assert pattern.operands().by_role("source")[0] is linked
+    assert joint.operands().by_role("parent")[0] is parent
+    assert joint.operands().by_role("child")[0] is child
+    assert joint.operands().by_role("parent_anchor")[0] is frame
+    assert linked.source is part and part.objects[0] is stock
+    objects = assembly.to_dict()["objects"]
+    assert objects[1]["source"] == 0
+    assert objects[2]["target"] == 1
+    assert objects[5]["parent"] == 3 and objects[5]["child"] == 4
+    assert objects[6]["source"] == 1
