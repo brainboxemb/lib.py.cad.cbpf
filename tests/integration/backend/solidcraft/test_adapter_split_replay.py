@@ -39,7 +39,7 @@ def test_partition_saved_plane_and_height(native_case, native_session, native_qu
         name="Stock",
     )
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(40, 0, 0), name="Sentinel")
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0))
+    plane = ConstructionPlaneIR(Plane.YZ, moves=((section, 0, 0),))
     model = ModelIR((witness, Shape3DIR(SplitIR(stock, plane))))
     values = {"height_mm": 6, "section_mm": 7}
 
@@ -137,7 +137,8 @@ def test_partition_concave_changes_cardinality(
         name="Stock",
     )
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    root = Shape3DIR(SplitIR(stock, ConstructionPlaneIR(Plane.YZ, (section, 0, 0))))
+    plane = ConstructionPlaneIR(Plane.YZ, moves=((section, 0, 0),))
+    root = Shape3DIR(SplitIR(stock, plane))
     model = ModelIR((witness, root))
     values = {"height_mm": 6, "section_mm": 8}
 
@@ -227,7 +228,8 @@ def test_partition_linked_definition_before_placement(
     stock = Shape3DIR(
         BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
     )
-    root = Shape3DIR(SplitIR(stock, ConstructionPlaneIR(Plane.YZ, (section, 0, 0))))
+    plane = ConstructionPlaneIR(Plane.YZ, moves=((section, 0, 0),))
+    root = Shape3DIR(SplitIR(stock, plane))
     part = ComponentIR("Part", (root,))
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
@@ -325,7 +327,9 @@ def test_partition_editable_angle(native_case, native_session, native_query):
     angle = ParameterIR("angle_deg", LiteralIR(30), "deg")
     stock = Shape3DIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
     model = ModelIR((witness, Shape3DIR(SplitIR(stock, plane))))
     values = {"height_mm": 6, "section_mm": 2, "angle_deg": 30}
 

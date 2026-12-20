@@ -33,7 +33,9 @@ def test_retain_oriented_convex_side(
         shift = ParameterIR("stock_x_mm", LiteralIR(1), "mm")
         stock = Shape3DIR(Move3DIR(stock, (shift, 0, 0)), name="Stock")
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
     keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
     model = ModelIR((witness, Shape3DIR(SplitIR(stock, plane, keep))))
     values = {"height_mm": 6, "section_mm": 2, "angle_deg": 30}
@@ -172,7 +174,9 @@ def test_retain_convex_side_in_shared_definition(
     stock = Shape3DIR(
         BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
     )
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
     keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
     retained = Shape3DIR(SplitIR(stock, plane, keep))
     if moved:
@@ -337,7 +341,9 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
     stock = Shape3DIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
     stock = Shape3DIR(Move3DIR(stock, (shift, 0, 0)), name="Stock")
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
     keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
     retained = Shape3DIR(SplitIR(stock, plane, keep))
     distance = ParameterIR("move_y_mm", LiteralIR(15), "mm")

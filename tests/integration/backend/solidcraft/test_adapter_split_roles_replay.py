@@ -30,7 +30,9 @@ def test_move_independent_roles(
     stock = Shape3DIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
     stock = Shape3DIR(Move3DIR(stock, (shift, 0, 0)), name="Stock")
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
     producer = Shape3DIR(SplitIR(stock, plane))
     sides = {
         1: Shape3DIR(SplitSideIR(producer, Keep.POSITIVE)),
