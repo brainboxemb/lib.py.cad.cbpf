@@ -108,3 +108,56 @@ def test_publication_extraction_keeps_adopted_execution_bytes(tmp_path):
         assert (output / name).read_text() == value
     with pytest.raises(ValueError, match="destination must be empty"):
         evidence_archive.extract_evidence(archive, output, source, publication=True)
+
+
+def test_fork_artifact_exception_is_only_for_exact_pr_plan():
+    run = {
+        "id": 123,
+        "event": "pull_request",
+        "repository": {"id": 7},
+        "head_repository": {"id": 8},
+        "head_branch": "issue/7",
+        "head_sha": "a" * 40,
+    }
+    artifact = {
+        "id": 99,
+        "name": "test-plan-a1",
+        "expired": False,
+        "size_in_bytes": 100,
+        "digest": "sha256:" + "f" * 64,
+        "workflow_run": {
+            "id": 123,
+            "repository_id": 7,
+            "head_repository_id": 8,
+            "head_branch": "issue/7",
+            "head_sha": "a" * 40,
+        },
+    }
+    with pytest.raises(ValueError, match="provenance"):
+        evidence_archive.run_artifact([artifact], run, "test-plan-a1", max_bytes=1024)
+    assert (
+        evidence_archive.run_artifact(
+            [artifact], run, "test-plan-a1", max_bytes=1024, allow_fork_plan=True
+        )
+        == artifact
+    )
+    for change in (
+        {"event": "push"},
+        {"head_repository": {"id": 9}},
+    ):
+        with pytest.raises(ValueError, match="provenance"):
+            evidence_archive.run_artifact(
+                [artifact],
+                {**run, **change},
+                "test-plan-a1",
+                max_bytes=1024,
+                allow_fork_plan=True,
+            )
+    with pytest.raises(ValueError, match="provenance"):
+        evidence_archive.run_artifact(
+            [{**artifact, "name": "step-evidence"}],
+            run,
+            "step-evidence",
+            max_bytes=1024,
+            allow_fork_plan=True,
+        )

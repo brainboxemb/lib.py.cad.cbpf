@@ -46,6 +46,10 @@ def write_plan(
         "event": event_name,
         "source_sha": source,
         "tree_sha": tree,
+        "head_repository": (
+            pr["head"]["repo"]["full_name"] if pr is not None
+            else os.environ.get("GITHUB_REPOSITORY")
+        ),
         "head_sha": head,
         "base_sha": base,
         "ref": branch,

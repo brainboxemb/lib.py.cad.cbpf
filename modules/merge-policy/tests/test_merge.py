@@ -307,6 +307,8 @@ class ModuleAcceptanceTests(unittest.TestCase):
             "steps": {"step0185": ["static", "unit", "docs", "integration", "backend"]},
         }
         self.plan = {
+            "repository": REPO, "head_repository": REPO,
+            "event": "pull_request", "ref": self.pr["head"]["ref"], "head_sha": HEAD,
             "source_sha": TEST_MERGE, "tree_sha": TREE,
             "draft": False, "module_mode": "installed",
             "request_source": "ci.yml", "module_names": ["build", "ci"],
@@ -367,6 +369,40 @@ class ModuleAcceptanceTests(unittest.TestCase):
             self.plan["module_names"] = ["build"]
             with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
                 policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
+
+
+    def test_fork_ready_gate_uses_trusted_receiver_and_exact_parent(self):
+        from forge_dev_ci import pr_followup
+
+        self.pr["head"]["repo"] = {"full_name": "contributor/forge", "id": 8}
+        self.plan["head_repository"] = "contributor/forge"
+        self.plan["pr"] = self.pr["number"]
+        self.plan["base_sha"] = BASE
+        self.run.update(
+            path=pr_followup.CI_PATH, head_branch=self.pr["head"]["ref"],
+            repository={"full_name": REPO, "id": 7},
+            head_repository={"full_name": "contributor/forge", "id": 8},
+            pull_requests=[],
+        )
+        matrix = {
+            "id": 103, "run_number": 3, "run_attempt": 1,
+            "display_title": "Packages after 100:1",
+            "head_branch": "main", "head_sha": "f" * 40,
+        }
+        with patch.object(policy, "ci_config", return_value=self.config), \
+             patch.object(policy, "pr_paths", return_value=("modules/ci/src/a.py",)), \
+             patch.object(policy, "expected_module_scope", return_value=(("build", "ci"), ("build",))), \
+             patch.object(policy, "collection", side_effect=[[self.run], [job_fixture()], [matrix]]) as collect, \
+             patch.object(pr_followup, "load_parent_plan", return_value=self.plan), \
+             patch.object(pr_followup, "verify_module_results") as verify:
+            run, jobs = policy.primary_evidence(REPO, self.pr)
+            self.assertEqual(run, self.run)
+            self.assertEqual(jobs, [job_fixture()])
+            result = policy.require_module_acceptance(REPO, self.pr, run, self.commit)
+            self.assertEqual(result["run_id"], 103)
+            verify.assert_called_once_with(REPO, self.plan, "103:1")
+            self.assertIn("branch=main", collect.call_args.args[1])
+            self.assertNotIn("head_sha=", collect.call_args.args[1])
 
 
 class AdoptionBindingTests(unittest.TestCase):
