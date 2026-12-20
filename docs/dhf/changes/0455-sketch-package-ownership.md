@@ -576,8 +576,28 @@ independently addressable. Verify that the feature handle and the
 planned feature binding refer to the same original Box, and that later
 moves do not acquire its name.
 
-Migrate the remaining presentation-annotated literal placement path
-without discarding material or appearance or relaxing ownership checks.
+Remove the remaining position-replacement path for a literal initial
+placement with material or appearance. Retain the exact source result
+and the two independent annotation categories. The SolidCraft planner
+reads the most recent explicit value of each category along that literal
+translation chain, stopping at the original primitive or Attach/Align
+result. It does not copy an annotation into a second editable IR field.
+The existing initial-placement optimization may combine the commands
+when the earlier result has no independent dependency. If a named
+creation requires its own command, defer the assignment to the final
+translated result; retain an earlier assignment when an independent
+copy uses it. Track all contributing annotation identities in the
+command plan and continue to reject annotated material tools and
+unsupported symbolic or composite continuations.
+
+Use the actual planned material assignments for preflight conflict
+checks, together with the existing component material declarations.
+A later explicit replacement must not create or validate an unused
+earlier material definition. Verify exact sources, independent category
+replacement, the same single primitive command for ordinary placements,
+named creation followed by ordered translation, copy inheritance,
+and the existing negative Boolean and symbolic cases. Measure the final
+body's coordinates, material, mass and appearance in SolidCraft.
 Keep absolute at() separate from relative Move; retain the absolute
 target and anchor.
 
