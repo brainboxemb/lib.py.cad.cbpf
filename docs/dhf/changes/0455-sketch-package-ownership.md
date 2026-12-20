@@ -790,6 +790,46 @@ inside the same named Feature. Retain the existing application rollback test.
 
 A sketch context remains single-use and cannot nest. A completed entity handle resolves the current expression at its original index; a read must not create another root. Keep the existing workplane and related-sketch restrictions.
 
+**Construction lifetime and dependencies.** Sketch currently holds the
+workplane, mutable entity list, pattern list, chain handle and ContextVar
+token. Shape2D and Contour2D also keep a separate current entity reference.
+Move the temporary fields and active scope into SketchBuilder. The public
+Sketch retains only its temporary builder and completed SketchIR. Keep the
+existing chain and pattern handles in the relocated Sketch module until
+A06 and A07; do not introduce new path or selection semantics here.
+
+```mermaid
+flowchart TD
+    E["Enter Sketch"] --> B["Activate builder for exact Sketch owner"]
+    B --> A["Append typed entity; return stable index"]
+    A --> M["Move / mirror updates the same index; copy appends"]
+    M --> F["Finish SketchIR"]
+    F --> R["Register Sketch in owner transaction"]
+    R --> S["Release builder; restore active scope"]
+    B -. "Exception / incomplete chain" .-> X["No completed IR or root"]
+    F -. "Validation or registration failure" .-> X
+    R -. "Rollback" .-> X
+    X --> S
+```
+
+Construction code imports the public Sketch and SketchChain types only
+under TYPE_CHECKING. Shape2D and Contour2D use the single scope accessor
+and owner lookup. An independent Shape2D stores its own IR; a sketch-owned
+handle stores the owner and entity index, not an additional IR reference.
+During construction, named contour reads resolve the current entity in
+the builder. After successful exit they resolve the same index in the
+completed SketchIR. Public to_ir() on an owned handle still requires a
+completed sketch. Editing requires the exact active owner. The compiler,
+Loft, component scope checks, sheet-metal methods and public exports use
+the actual relocated class or scope accessor; remove frontend/sketch.py
+without a forwarding module.
+
+Test the existing move, independent copy, mirror and reference identity
+cases before and after the context closes. Inject a registration failure
+after the root has been written, confirm that the original model and
+active scope are restored, and reject reads of the failed sketch.
+
+
 **Verification:** test_sketch_context.py (entity collection, context restoration, invalid entity); test_contour_transformations.py (owned copy and invalid owner); test_parameter_sketch_move.py. Add a forced registration failure and identity checks before and after completion. Check that the duplicate frontend geometry fields are gone.
 
 ### A06 — Paths
