@@ -1,0 +1,32 @@
+# STUB — real implementation on DEV
+name: Publish Agent
+run-name: Publish Agent (stub) · ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run:
+        description: Completed permanent software run and attempt
+        type: string
+        required: true
+      source_sha:
+        description: Exact accepted DEV source
+        type: string
+        required: true
+      evidence_sha:
+        description: Exact published evidence (empty for documentation only)
+        type: string
+        default: ""
+      software:
+        description: Software evidence was published
+        type: boolean
+        required: true
+
+permissions: {}
+
+jobs:
+  stub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: No tests or publication on this ref
+        run: 'echo "::notice::Registration only. Select a branch with the actual workflow implementation."'

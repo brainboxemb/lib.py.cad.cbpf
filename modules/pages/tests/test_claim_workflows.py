@@ -330,7 +330,9 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert validation["steps"][0]["with"]["persist-credentials"] == "false"
     assert "needs" not in validation
     assert not (WORKFLOWS / "history-validation.yml").exists()
-    assert not (WORKFLOWS / "archive.yml").exists()
+    # The independent archive name is registered without replacing this
+    # stable archive implementation.
+    assert set(_workflow("archive.yml")["jobs"]) == {"stub"}
     workflow = _workflow("ci.yml")
     ci = workflow["jobs"]
     archive = ci["archive-accepted"]
@@ -451,3 +453,38 @@ def test_test_lane_uses_exact_candidate_in_read_only_job() -> None:
     for name in ("render-lane", "publish-lane"):
         assert "inputs.lane == 'test'" not in jobs[name]["if"]
         assert "inputs.lane == 'dev'" in jobs[name]["if"]
+
+
+def test_future_workflow_registrations_have_no_execution_authority():
+    expected = {
+        "module-tests.yml": {"parent_run": "string"},
+        "publish-results.yml": {"parent_run": "string", "module_run": "string"},
+        "archive.yml": {
+            "mode": "choice",
+            "source_sha": "string",
+            "evidence_sha": "string",
+            "parent_run": "string",
+        },
+        "publish-agent.yml": {
+            "parent_run": "string",
+            "source_sha": "string",
+            "evidence_sha": "string",
+            "software": "boolean",
+        },
+    }
+    for filename, types in expected.items():
+        assert (WORKFLOWS / filename).read_text().startswith("# STUB")
+        workflow = _workflow(filename)
+        assert workflow["run-name"] == (
+            f"{workflow['name']} (stub) · ${{{{ github.ref_name }}}}"
+        )
+        assert set(workflow["on"]) == {"workflow_dispatch"}
+        inputs = workflow["on"]["workflow_dispatch"]["inputs"]
+        assert {name: value["type"] for name, value in inputs.items()} == types
+        assert workflow["permissions"] == {}
+        assert set(workflow["jobs"]) == {"stub"}
+        job = workflow["jobs"]["stub"]
+        assert set(job) == {"runs-on", "steps"}
+        assert len(job["steps"]) == 1
+        assert set(job["steps"][0]) == {"name", "run"}
+        assert job["steps"][0]["run"].startswith('echo "::notice::Registration only.')

@@ -1,0 +1,24 @@
+# STUB — real implementation on DEV
+name: Publish Results
+run-name: Publish Results (stub) · ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run:
+        description: Completed permanent software run and attempt (id:attempt)
+        required: true
+        type: string
+      module_run:
+        description: Completed package run and attempt (id:attempt)
+        type: string
+        default: ""
+
+permissions: {}
+
+jobs:
+  stub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: No tests or publication on this ref
+        run: 'echo "::notice::Registration only. Select a branch with the actual workflow implementation."'

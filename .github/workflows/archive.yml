@@ -1,0 +1,33 @@
+# STUB — real implementation on DEV
+name: Archive
+run-name: Archive (stub) · ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Automatic accepted step or explicit recovery
+        type: choice
+        options: [automatic, archive]
+        required: true
+      source_sha:
+        description: Exact accepted DEV source
+        type: string
+        required: true
+      evidence_sha:
+        description: Exact published evidence
+        type: string
+        required: true
+      parent_run:
+        description: Completed permanent software run and attempt (automatic)
+        type: string
+        default: ""
+
+permissions: {}
+
+jobs:
+  stub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: No tests or publication on this ref
+        run: 'echo "::notice::Registration only. Select a branch with the actual workflow implementation."'
