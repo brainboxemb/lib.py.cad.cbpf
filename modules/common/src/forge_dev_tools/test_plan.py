@@ -47,7 +47,8 @@ def write_plan(
         "source_sha": source,
         "tree_sha": tree,
         "head_repository": (
-            pr["head"]["repo"]["full_name"] if pr is not None
+            pr["head"]["repo"]["full_name"]
+            if pr is not None
             else os.environ.get("GITHUB_REPOSITORY")
         ),
         "head_sha": head,
