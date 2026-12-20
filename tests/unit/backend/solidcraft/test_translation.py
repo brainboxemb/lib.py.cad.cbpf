@@ -310,9 +310,7 @@ def test_moved_sketch_pattern_chain_keeps_same_command_plan() -> None:
     pattern = CircularPatternIR(PatternSourceIR(0), 3, (0, 0), 180, "start", False)
     mirror = SketchMirrorIR(PatternSourceIR(0, True), "X")
     sketch = SketchIR("Owner", Plane.XY, (moved,), (pattern, mirror))
-    baseline = SketchIR(
-        "Owner", Plane.XY, (Circle2DIR(8, (30, 5)),), (pattern, mirror)
-    )
+    baseline = SketchIR("Owner", Plane.XY, (Circle2DIR(8, (30, 5)),), (pattern, mirror))
     translator = SketchTranslator()
     plan = translator.translate(sketch)
     assert plan == translator.translate(baseline)
