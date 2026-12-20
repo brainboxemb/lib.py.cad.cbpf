@@ -122,8 +122,6 @@ jobs:
         run: python3 -m forge_dev_merge_policy.merge prepare-reuse
       - uses: ./.github/actions/qualify
         if: steps.changes.outputs.software == 'true'
-        env:
-          CR0457_INVENTORY_AUDIT: '1'
         with:
           reuse-candidate: ${{ steps.reuse.outputs.candidate || '' }}
           mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft && 'auto-focus' || inputs.mode == 'focused' && 'focused' || 'active-step' }}
@@ -366,9 +364,6 @@ jobs:
     if: needs.module-select.outputs.run == 'true'
     name: ${{ matrix.module }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: read
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.module-select.outputs.matrix) }}
@@ -388,15 +383,6 @@ jobs:
           PACKAGES: ${{ matrix.packages }}
           RUNNER: ${{ matrix.runner }}
         run: python modules/ci/src/forge_dev_ci/workflow.py module-test
-      - name: Compare legacy aggregate and installed owner results (CR 0457 audit)
-        if: inputs.parent_run != '' && contains(fromJSON('["common", "verification", "documentation", "build"]'), matrix.module)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PARENT_RUN: ${{ inputs.parent_run }}
-          SOURCE: ${{ needs.module-select.outputs.source }}
-          MODULE: ${{ matrix.module }}
-          MODULE_MODE: ${{ matrix.mode }}
-        run: python modules/ci/tests/fixtures/cr0457_inventory.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
