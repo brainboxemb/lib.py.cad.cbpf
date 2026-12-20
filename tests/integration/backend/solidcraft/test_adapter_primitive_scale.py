@@ -7,7 +7,7 @@ import pytest
 from cbpf.ir import BoxIR, ConeIR, CylinderIR, ModelIR, Shape3DIR, SphereIR, TorusIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import Move3DIR, BodyRotateIR, ScaleIR
+from cbpf.ir.shape import BodyRotateIR, Move3DIR, ScaleIR
 from cbpf.shared.geometry import Axis, Vector
 
 

@@ -9,7 +9,7 @@ from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import Move3DIR, BodyRotateIR, ScaleIR
+from cbpf.ir.shape import BodyRotateIR, Move3DIR, ScaleIR
 
 
 @pytest.mark.parametrize("uniform", [True, False])

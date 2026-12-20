@@ -19,7 +19,7 @@ from cbpf.ir import (
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import Move3DIR, JointCutIR
+from cbpf.ir.shape import JointCutIR, Move3DIR
 from cbpf.shared.geometry import Plane
 
 
