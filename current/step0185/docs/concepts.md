@@ -881,7 +881,7 @@ Args:
     name: Optional name of a standalone new body.
 
 Returns:
-    One Shape with ordered section dependencies, usable in a join or cut.
+    One Shape3D with ordered section dependencies, usable in a join or cut.
 
 Backend execution: observed.
 
@@ -1015,33 +1015,39 @@ model = row
 
 [IR evidence](../examples/occurrence_pattern/ir.json)
 
-## Features: `cbpf.OpenSketchChain`
+## Sketch: `cbpf.OperationReference`
 
-An exact completed chain owned by one standalone sketch.
+Owner-local reference to an authored sketch-level operation.
 
 Backend execution: observed.
 
 ```python
-from cbpf import Plane, Sketch
+from cbpf import Box, Circle2D, Faces, Sketch, cadmath
 
-end_height_mm = 30
+width_cm = 70
+margin_mm = 40
+pitch_mm = 76
+ny_count = 7
+nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
+hole_mm = 20
 
-with Sketch("Contour", plane=Plane.XZ) as sketch:
-    chain = sketch.chain(start=(0, 0))
-    chain.line_to((35, 0))
-    chain.tangent_arc_to((40, 5))
-    chain.line_to((40, end_height_mm))
-    contour = chain.finish()
+plate = Box(width_cm, 540, 15)
+with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=hole_mm)
+    sketch.rectangular_pattern(
+        seed,
+        count=(nx_count, ny_count),
+        spacing=pitch_mm,
+        alignment="center",
+    )
 
-model = contour.contour_flange(
-    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
-)
+model = plate - sketch.extrude(through_all=True)
 ```
 
-[IR evidence](../examples/sheet_contour/ir.json)
+[IR evidence](../examples/sketch_pattern_rectangular/ir.json)
 
-[Execution trace](../examples/sheet_contour/execution.json)
-[Geometry verification](../examples/sheet_contour/verification.json)
+[Execution trace](../examples/sketch_pattern_rectangular/execution.json)
+[Geometry verification](../examples/sketch_pattern_rectangular/verification.json)
 
 ## Primitives 3D: `cbpf.OvalTube`
 
@@ -1098,7 +1104,7 @@ Stub execution: simulated.
 
 ## Primitives 2D: `cbpf.Path2D`
 
-Create one closed contour from declarative connected elements.
+A closed authored contour or a completed owner-local open path.
 
 Backend execution: observed.
 
@@ -1127,6 +1133,34 @@ Stub execution: simulated.
 
 [Execution trace](../examples/path_mixed/execution.json)
 [Geometry verification](../examples/path_mixed/verification.json)
+
+## Sketch: `cbpf.PathBuilder`
+
+Owner-local builder for one connected open sketch chain.
+
+Backend execution: observed.
+
+```python
+from cbpf import Plane, Sketch
+
+end_height_mm = 30
+
+with Sketch("Contour", plane=Plane.XZ) as sketch:
+    chain = sketch.chain(start=(0, 0))
+    chain.line_to((35, 0))
+    chain.tangent_arc_to((40, 5))
+    chain.line_to((40, end_height_mm))
+    contour = chain.finish()
+
+model = contour.contour_flange(
+    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
+)
+```
+
+[IR evidence](../examples/sheet_contour/ir.json)
+
+[Execution trace](../examples/sheet_contour/execution.json)
+[Geometry verification](../examples/sheet_contour/verification.json)
 
 ## Features: `cbpf.PlacedHole`
 
@@ -1189,6 +1223,40 @@ Stub execution: simulated.
 
 [Execution trace](../examples/polygon/execution.json)
 [Geometry verification](../examples/polygon/verification.json)
+
+## Sketch: `cbpf.ProfileSelection`
+
+Owner-local selection for a subsequent sketch extrusion.
+
+Backend execution: observed.
+
+```python
+from cbpf import Box, Circle2D, Faces, Sketch, cadmath
+
+width_cm = 70
+margin_mm = 40
+pitch_mm = 76
+ny_count = 7
+nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
+hole_mm = 20
+
+plate = Box(width_cm, 540, 15)
+with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=hole_mm)
+    grid = sketch.rectangular_pattern(
+        seed,
+        count=(nx_count, ny_count),
+        spacing=pitch_mm,
+        alignment="center",
+    )
+
+model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)]))
+```
+
+[IR evidence](../examples/profile_grid_select/ir.json)
+
+[Execution trace](../examples/profile_grid_select/execution.json)
+[Geometry verification](../examples/profile_grid_select/verification.json)
 
 ## Geometric values: `cbpf.RIGHT`
 
@@ -1347,102 +1415,6 @@ Stub execution: simulated.
 
 [Execution trace](../examples/sketch_plate/execution.json)
 [Geometry verification](../examples/sketch_plate/verification.json)
-
-## Sketch: `cbpf.SketchChain`
-
-Owner-local builder for one connected open sketch chain.
-
-Backend execution: observed.
-
-```python
-from cbpf import Plane, Sketch
-
-end_height_mm = 30
-
-with Sketch("Contour", plane=Plane.XZ) as sketch:
-    chain = sketch.chain(start=(0, 0))
-    chain.line_to((35, 0))
-    chain.tangent_arc_to((40, 5))
-    chain.line_to((40, end_height_mm))
-    contour = chain.finish()
-
-model = contour.contour_flange(
-    distance=50, thickness=2.5, bend_radius=2.5, k_factor=0.44
-)
-```
-
-[IR evidence](../examples/sheet_contour/ir.json)
-
-[Execution trace](../examples/sheet_contour/execution.json)
-[Geometry verification](../examples/sheet_contour/verification.json)
-
-## Sketch: `cbpf.SketchPattern`
-
-Handle for repeated source-inclusive or mirror-copy sketch curves.
-
-Backend execution: observed.
-
-```python
-from cbpf import Box, Circle2D, Faces, Sketch, cadmath
-
-width_cm = 70
-margin_mm = 40
-pitch_mm = 76
-ny_count = 7
-nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
-hole_mm = 20
-
-plate = Box(width_cm, 540, 15)
-with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
-    seed = Circle2D(d=hole_mm)
-    sketch.rectangular_pattern(
-        seed,
-        count=(nx_count, ny_count),
-        spacing=pitch_mm,
-        alignment="center",
-    )
-
-model = plate - sketch.extrude(through_all=True)
-```
-
-[IR evidence](../examples/sketch_pattern_rectangular/ir.json)
-
-[Execution trace](../examples/sketch_pattern_rectangular/execution.json)
-[Geometry verification](../examples/sketch_pattern_rectangular/verification.json)
-
-## Sketch: `cbpf.SketchProfileSelection`
-
-Owner-local selection for a subsequent sketch extrusion.
-
-Backend execution: observed.
-
-```python
-from cbpf import Box, Circle2D, Faces, Sketch, cadmath
-
-width_cm = 70
-margin_mm = 40
-pitch_mm = 76
-ny_count = 7
-nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
-hole_mm = 20
-
-plate = Box(width_cm, 540, 15)
-with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
-    seed = Circle2D(d=hole_mm)
-    grid = sketch.rectangular_pattern(
-        seed,
-        count=(nx_count, ny_count),
-        spacing=pitch_mm,
-        alignment="center",
-    )
-
-model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)]))
-```
-
-[IR evidence](../examples/profile_grid_select/ir.json)
-
-[Execution trace](../examples/profile_grid_select/execution.json)
-[Geometry verification](../examples/profile_grid_select/verification.json)
 
 ## Primitives 2D: `cbpf.SlotArcCenter2D`
 
@@ -2192,7 +2164,7 @@ Load model intent and control an optional configured CAD backend.
 
 Backend execution: not present.
 
-## Boolean operations: `cbpf.frontend.bodies.shape.Shape`
+## Boolean operations: `cbpf.frontend.shapes.shape3d.Shape3D`
 
 A geometry object with shared placement and composition operations.
 
@@ -2338,30 +2310,6 @@ Stub execution: simulated.
 [Execution trace](../examples/mirror_shape/execution.json)
 [Geometry verification](../examples/mirror_shape/verification.json)
 
-## IR inspection: `cbpf.ir.BodyMoveIR`
-
-An ordered relative translation of a previously constructed body.
-
-Backend execution: observed.
-
-```python
-from cbpf import Box
-
-a = Box(30, 30, 5)
-b = Box(20, 20, 8).move(z=6.5)
-c = Box(10, 10, 5).move(z=13)
-model = (a + (b + c)).move(x=2)
-```
-
-[IR evidence](../examples/moved_join/ir.json)
-
-Stub execution: simulated.
-
-[Simulated trace](../examples/stub_moved_join/execution.json)
-
-[Execution trace](../examples/moved_join/execution.json)
-[Geometry verification](../examples/moved_join/verification.json)
-
 ## IR inspection: `cbpf.ir.BodyPatternIR`
 
 Repeat one body or exact applied operations in its history.
@@ -2443,18 +2391,6 @@ Backend execution: not present.
 ## IR inspection: `cbpf.ir.ConeIR`
 
 An axial cone or frustum with a positive base and nonnegative top.
-
-Backend execution: not present.
-
-## IR inspection: `cbpf.ir.ContourIR`
-
-One closed ordered contour, with names local to this owner.
-
-Backend execution: not present.
-
-## IR inspection: `cbpf.ir.ContourVertexIR`
-
-One theoretical vertex of an authored contour.
 
 Backend execution: not present.
 
@@ -2566,6 +2502,30 @@ Ordered immutable collection of model geometry and placement actions.
 
 Backend execution: not present.
 
+## IR inspection: `cbpf.ir.Move3DIR`
+
+An ordered relative translation of a previously constructed body.
+
+Backend execution: observed.
+
+```python
+from cbpf import Box
+
+a = Box(30, 30, 5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = (a + (b + c)).move(x=2)
+```
+
+[IR evidence](../examples/moved_join/ir.json)
+
+Stub execution: simulated.
+
+[Simulated trace](../examples/stub_moved_join/execution.json)
+
+[Execution trace](../examples/moved_join/execution.json)
+[Geometry verification](../examples/moved_join/verification.json)
+
 ## IR inspection: `cbpf.ir.OccurrenceIR`
 
 Linked occurrence with copy-time inheritance or fresh identity pose.
@@ -2575,6 +2535,18 @@ Backend execution: not present.
 ## IR inspection: `cbpf.ir.OccurrencePatternIR`
 
 Repeat an exact earlier occurrence along an owner-frame direction.
+
+Backend execution: not present.
+
+## IR inspection: `cbpf.ir.PathIR`
+
+One connected planar path, with an explicit material boundary role.
+
+Backend execution: not present.
+
+## IR inspection: `cbpf.ir.PathVertexIR`
+
+One vertex of an authored path.
 
 Backend execution: not present.
 
@@ -2608,6 +2580,26 @@ Stub execution: simulated.
 [Execution trace](../examples/occurrence_placement/execution.json)
 [Geometry verification](../examples/occurrence_placement/verification.json)
 
+## IR inspection: `cbpf.ir.Position3DIR`
+
+An absolute target for a selected datum on the original shape.
+
+Backend execution: observed.
+
+```python
+from cbpf import Anchor, Box
+
+a = Box(30, 30, 5, anchor=Anchor.BOTTOM).at(z=-2.5)
+b = Box(20, 20, 8).move(z=6.5)
+c = Box(10, 10, 5).move(z=13)
+model = (a + (b + c)).at(x=12, z=20)
+```
+
+[IR evidence](../examples/absolute_composite/ir.json)
+
+[Execution trace](../examples/absolute_composite/execution.json)
+[Geometry verification](../examples/absolute_composite/verification.json)
+
 ## IR inspection: `cbpf.ir.Rectangle2DIR`
 
 Centered rectangle in sketch-local coordinates.
@@ -2637,7 +2629,13 @@ model = Box(20, 10, 4).scale((2, 0.5, 1))
 [Execution trace](../examples/material_scale/execution.json)
 [Geometry verification](../examples/material_scale/verification.json)
 
-## IR inspection: `cbpf.ir.ShapeIR`
+## IR inspection: `cbpf.ir.Shape2DIR`
+
+A planar geometry definition, not necessarily a material profile.
+
+Backend execution: not present.
+
+## IR inspection: `cbpf.ir.Shape3DIR`
 
 One primitive or composite geometry with local XYZ position.
 
@@ -2657,6 +2655,12 @@ Stub execution: simulated.
 
 [Execution trace](../examples/move/execution.json)
 [Geometry verification](../examples/move/verification.json)
+
+## IR inspection: `cbpf.ir.ShapeIR`
+
+Common contract for authored geometry in any dimension.
+
+Backend execution: not present.
 
 ## IR inspection: `cbpf.ir.ShellIR`
 
@@ -2679,7 +2683,7 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 
 One named sketch containing ordered authored entities.
 
-Entity identity is its index within this immutable owner.
+Entity identity is its index within this immutable owner, including open paths.
 
 Backend execution: not present.
 

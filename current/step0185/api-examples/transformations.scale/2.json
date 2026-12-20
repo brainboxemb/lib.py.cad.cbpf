@@ -6,20 +6,35 @@
         "type": "body_rotate",
         "source": {
           "geometry": {
-            "type": "body_move",
+            "type": "move3d",
             "source": {
               "geometry": {
                 "type": "scale",
                 "source": {
                   "geometry": {
-                    "type": "box",
-                    "length": 6.0,
-                    "width": 4.0,
-                    "height": 8.0
+                    "type": "move3d",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": 6.0,
+                        "width": 4.0,
+                        "height": 8.0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      10.0,
+                      3.0,
+                      0.0
+                    ]
                   },
                   "position": [
-                    10.0,
-                    3.0,
+                    0.0,
+                    0.0,
                     0.0
                   ]
                 },

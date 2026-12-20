@@ -40,26 +40,27 @@
           "type": "sketch",
           "name": "Fold line",
           "plane": "XY",
-          "entities": [],
-          "open_chain": {
-            "type": "open_chain",
-            "points": [
-              [
-                20,
-                -20
+          "entities": [
+            {
+              "type": "open_chain",
+              "points": [
+                [
+                  20,
+                  -20
+                ],
+                [
+                  20,
+                  20
+                ]
               ],
-              [
-                20,
-                20
+              "segments": [
+                {
+                  "type": "line",
+                  "name": "line1"
+                }
               ]
-            ],
-            "segments": [
-              {
-                "type": "line",
-                "name": "line1"
-              }
-            ]
-          }
+            }
+          ]
         },
         "angle": {
           "type": "parameter",

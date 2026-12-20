@@ -1714,7 +1714,7 @@ model = sketch
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** Contour2D. A new independent closed contour.
+**Returns:** Path2D. A new independent closed contour.
 
 **Complete examples**
 
@@ -1778,7 +1778,7 @@ model = sketch
 | --- | --- | --- | --- | --- |
 | axis | [Axis](#geometry-axis) | — | Required | Local X or Y reflection line through the origin.  |
 
-**Returns:** Contour2D. The modified sketch entity or a new independent profile.
+**Returns:** Path2D. The modified sketch entity or a new independent profile.
 
 **Complete examples**
 
@@ -1976,7 +1976,7 @@ model = Box(60, 40, 10)
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
 | name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
+**Returns:** Shape3D. A solid Shape3D. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -2069,7 +2069,7 @@ model = Cone(d=40, top_r=10, h=30)
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
 | name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
+**Returns:** Shape3D. A solid Shape3D. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -2279,7 +2279,7 @@ model = Cylinder(d=10, h=20, axis=Vector(1, 1, 0))
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box after applying the axis direction.  |
 | name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
+**Returns:** Shape3D. A solid Shape3D. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -2927,7 +2927,7 @@ model = OvalTube(60, 40, 2, 30)
 | h | Scalar | mm | Required | Axial length.  |
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable dimensions.
+**Returns:** Shape3D. One hollow solid with editable dimensions.
 
 **Complete examples**
 
@@ -2982,7 +2982,7 @@ model = RectTube(80, 50, 2, 30)
 | h | Scalar | mm | Required | Axial length.  |
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable dimensions.
+**Returns:** Shape3D. One hollow solid with editable dimensions.
 
 **Complete examples**
 
@@ -3037,7 +3037,7 @@ model = Sphere(10)
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
 | name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
+**Returns:** Shape3D. A solid Shape3D. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -3127,7 +3127,7 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="Dr
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 | name | str &#124; None | — | None | Optional body name.  |
 
-**Returns:** Shape. One solid with editable dimensions.
+**Returns:** Shape3D. One solid with editable dimensions.
 
 **Complete examples**
 
@@ -3254,7 +3254,7 @@ model = Torus(major=30, minor=5)
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the bounding box placed at the local origin.  |
 | name | str &#124; None | — | None | Optional name of the body.  |
 
-**Returns:** Shape. A solid Shape. Geometry is generated when the model is evaluated.
+**Returns:** Shape3D. A solid Shape3D. Geometry is generated when the model is evaluated.
 
 **Complete examples**
 
@@ -3310,7 +3310,7 @@ model = Tube(d=40, wall=2, h=30)
 | axis | [Axis](#geometry-axis) | — | Axis.Z | Principal cylinder axis.  |
 | anchor | [Anchor](#geometry-anchor) &#124; str | — | Anchor.CENTER | Point on the outer bounding box placed at the local origin.  |
 
-**Returns:** Shape. One hollow solid with editable dimensions.
+**Returns:** Shape3D. One hollow solid with editable dimensions.
 
 **Complete examples**
 
@@ -3370,7 +3370,7 @@ model = contour.contour_flange(
 | --- | --- | --- | --- | --- |
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
 
-**Returns:** SketchChain. The active chain for appending more segments.
+**Returns:** PathBuilder. The active chain for appending more segments.
 
 **Complete examples**
 
@@ -3410,7 +3410,7 @@ model = contour.contour_flange(
 
 Complete the chain while its sketch is active. The starting and ending points must be different. No line is added to close the contour.
 
-The resulting OpenSketchChain can be used after the sketch is completed, for example to define a sheet-metal contour flange.
+The resulting Path2D can be used after the sketch is completed, for example to define a sheet-metal contour flange.
 
 
 ```python
@@ -3441,7 +3441,7 @@ model = contour.contour_flange(
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 
-**Returns:** OpenSketchChain. The completed open chain.
+**Returns:** Path2D. The completed open chain.
 
 **Complete examples**
 
@@ -3513,7 +3513,7 @@ model = contour.contour_flange(
 | --- | --- | --- | --- | --- |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Absolute local XY endpoint in mm.  |
 
-**Returns:** SketchChain. The active chain for appending more segments.
+**Returns:** PathBuilder. The active chain for appending more segments.
 
 **Complete examples**
 
@@ -3585,7 +3585,7 @@ model = contour.contour_flange(
 | --- | --- | --- | --- | --- |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Fixed local XY endpoint in mm.  |
 
-**Returns:** SketchChain. The active chain for appending more segments.
+**Returns:** PathBuilder. The active chain for appending more segments.
 
 **Complete examples**
 
@@ -3657,14 +3657,14 @@ model = plate - sketch.extrude(through_all=True)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| source | Shape2D &#124; OperationReference | — | Required | Earlier geometry in this Sketch.  |
 | count | Scalar | — | Required | Number of instances including the original.  |
 | center | tuple&#91;float, float&#93; &#124; None | — | None | Fixed local center; omitted means origin.  |
 | angle | Scalar | — | 360 | Signed angular extent in degrees.  |
 | alignment | str | — | start | Source alignment.  |
 | reversed | bool | — | False | Reverse direction.  |
 
-**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
+**Returns:** OperationReference. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -3744,7 +3744,7 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.exclude([(0, 0), 
 | --- | --- | --- | --- | --- |
 | indices | list&#91;tuple&#91;int, int&#93;&#93; | — | Required | Initial grid positions.  |
 
-**Returns:** SketchProfileSelection. Selected regions for Sketch.extrude in the same sketch.
+**Returns:** ProfileSelection. Selected regions for Sketch.extrude in the same sketch.
 
 **Complete examples**
 
@@ -3822,7 +3822,7 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 | start | tuple&#91;Scalar, Scalar&#93; | — | Required | Initial local XY point in mm.  |
 | end | tuple&#91;Scalar, Scalar&#93; | — | Required | Final local XY point in mm.  |
 
-**Returns:** OpenSketchChain. The completed open line.
+**Returns:** Path2D. The completed open line.
 
 **Complete examples**
 
@@ -3947,7 +3947,7 @@ with Sketch("Row") as sketch:
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| source | Shape2D &#124; OperationReference | — | Required | Earlier geometry in this Sketch.  |
 | count | Scalar &#124; None | — | None | Number including the original; omit only with spacing and extent.  |
 | spacing | Scalar &#124; None | — | None | Signed nonzero pitch with count; positive pitch with extent, in mm.  |
 | extent | Scalar &#124; None | — | None | Positive total first-to-last distance in mm.  |
@@ -3958,7 +3958,7 @@ with Sketch("Row") as sketch:
 | reversed | bool | — | False | Reverse the row direction.  |
 | auto_suppress | bool | — | False | Suppress the exclusive applied cut when a later count becomes zero.  |
 
-**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
+**Returns:** OperationReference. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -4053,10 +4053,10 @@ model = plate - sketch.extrude(through_all=True)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| source | Shape2D &#124; OperationReference | — | Required | Earlier geometry in this Sketch.  |
 | axis | [Axis](#geometry-axis) | — | Required | Local X or Y axis.  |
 
-**Returns:** SketchPattern. The reflected curves for subsequent sketch operations.
+**Returns:** OperationReference. The reflected curves for subsequent sketch operations.
 
 **Complete examples**
 
@@ -4151,7 +4151,7 @@ with Sketch("Grid") as sketch:
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape2D &#124; SketchPattern | — | Required | Earlier geometry in this Sketch.  |
+| source | Shape2D &#124; OperationReference | — | Required | Earlier geometry in this Sketch.  |
 | count | tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Original-inclusive counts; None for a derived-count direction.  |
 | spacing | Scalar &#124; tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Shared pitch or independent pitches in mm.  |
 | extent | tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Independent total spans in mm.  |
@@ -4161,7 +4161,7 @@ with Sketch("Grid") as sketch:
 | reversed | bool &#124; tuple&#91;bool, bool&#93; | — | False | Shared or X/Y reversal.  |
 | suppress | list&#91;tuple&#91;int, int&#93;&#93; &#124; None | — | None | Initial generated circle positions to suppress.  |
 
-**Returns:** SketchPattern. The original geometry and its copies for subsequent sketch operations.
+**Returns:** OperationReference. The original geometry and its copies for subsequent sketch operations.
 
 **Complete examples**
 
@@ -4249,7 +4249,7 @@ model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (
 | --- | --- | --- | --- | --- |
 | indices | list&#91;tuple&#91;int, int&#93;&#93; | — | Required | Initial grid positions.  |
 
-**Returns:** SketchProfileSelection. Selected regions for Sketch.extrude in the same sketch.
+**Returns:** ProfileSelection. Selected regions for Sketch.extrude in the same sketch.
 
 **Complete examples**
 
@@ -5432,7 +5432,7 @@ model = PrintedPin()
 
 Use + to collect independent Component, Occurrence or named Assembly members within their common owning context. An addition chain of unnamed selections remains flat. Explicitly named assemblies retain their nested hierarchy.
 
-The operation preserves the defined copy and placement order. It does not join material, create a CAD group for each addition or establish a mechanical joint. Raw Shape operands use the separate Boolean addition operation.
+The operation preserves the defined copy and placement order. It does not join material, create a CAD group for each addition or establish a mechanical joint. Raw Shape3D operands use the separate Boolean addition operation.
 
 
 ```python
@@ -5957,7 +5957,7 @@ with Assembly("Fixture") as model:
 
 ### component {#components-decorator}
 
-Decorate a model class with component. Calling the decorated class creates a fresh component definition. In build(), create local geometry and return None to retain independent roots, or return the single locally authored final Shape.
+Decorate a model class with component. Calling the decorated class creates a fresh component definition. In build(), create local geometry and return None to retain independent roots, or return the single locally authored final Shape3D.
 
 **Model parameters.** When a factory call is explicitly selected as the model root, its reachable public numeric constructor arguments or plain class fields become editable inputs. This works for local classes, imported classes, qualified module calls and import aliases. The root binding is retained through supported presentation and property variants. Helper and child calls outside that selected root keep numeric inputs fixed; existing parameter expressions retain their dependencies. Inherited class fields are resolved without modifying the class. Explicit Parameter inputs can expose independent child dimensions.
 
@@ -8135,7 +8135,7 @@ model = Box(80, 50, 15).chamfer(2, distance2=4, edges=FRONT + LEFT)
 | tangent_chain | bool | — | False | Include tangent continuations of the selected edges.  |
 | name | str &#124; None | — | None | Optional operation name for generated edge selection.  |
 
-**Returns:** Shape. One beveled body.
+**Returns:** Shape3D. One beveled body.
 
 **Complete examples**
 
@@ -8220,7 +8220,7 @@ model = contour.contour_flange(
 | flip | bool | — | False | Put sheet material on the other side of the chain.  |
 | reverse | bool | — | False | Reverse the sweep direction.  |
 
-**Returns:** Shape. The formed sheet body.
+**Returns:** Shape3D. The formed sheet body.
 
 **Complete examples**
 
@@ -8314,7 +8314,7 @@ model = body.draft(
 | neutral_plane | [Plane](#geometry-plane) &#124; [ConstructionPlane](#geometry-constructionplane) | — | Required | Standard or translated standard plane retaining its section.  |
 | pull | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) &#124; None | — | None | Direction parallel or opposite to the neutral plane normal; defaults to that normal.  |
 
-**Returns:** Shape. The same solid with its selected faces drafted.
+**Returns:** Shape3D. The same solid with its selected faces drafted.
 
 **Complete examples**
 
@@ -8406,7 +8406,7 @@ model = Rectangle2D(60, 40).extrude(40)
 | name | str &#124; None | — | None | Optional name of the resulting body.  |
 | taper_deg | Scalar | deg | 0 | Signed draft angle away from the start plane, strictly between -90 and 90.  |
 
-**Returns:** Shape. A new solid preserving the original planar source and extent.
+**Returns:** Shape3D. A new solid preserving the original planar source and extent.
 
 **Complete examples**
 
@@ -8622,13 +8622,13 @@ model = sketch.extrude((0, ToObject(upper)))
 | through_all | bool | — | False | Cut through the entire support body. Use only in subtraction; omit distance, dir and name.  |
 | dir | [Direction](#geometry-direction) &#124; None | — | None | Explicit direction for positive scalar magnitude; BOTH is total thickness.  |
 | name | str &#124; None | — | None | Optional name of the resulting body.  |
-| profiles | list&#91;tuple&#91;float, float&#93;&#93; &#124; SketchProfileSelection &#124; None | — | None | Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.  |
+| profiles | list&#91;tuple&#91;float, float&#93;&#93; &#124; ProfileSelection &#124; None | — | None | Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.  |
 | taper_deg | Scalar | deg | 0 | Signed draft angle away from the start plane, strictly between -90 and 90.  |
 | start_offset | Scalar | mm | 0 | Signed start offset along the sketch normal.  |
 | from_object | [Plane](#geometry-plane) &#124; [ConstructionPlane](#geometry-constructionplane) &#124; None | — | None | Reusable parallel reference plane defining the finite extrusion start.  |
 | to_next | bool | — | False | One-sided termination at the next body; omit distance and do not use BOTH.  |
 
-**Returns:** Shape. A Shape representing a solid, independent text solids or a cutting tool.
+**Returns:** Shape3D. A Shape3D representing a solid, independent text solids or a cutting tool.
 
 **Complete examples**
 
@@ -8852,7 +8852,7 @@ model = plate.fillet(2, edges=[(6, 0, 7.5)])
 | tangent_chain | bool | — | False | Include tangent continuations of the selected edges.  |
 | name | str &#124; None | — | None | Optional operation name for generated edge selection.  |
 
-**Returns:** Shape. One rounded body.
+**Returns:** Shape3D. One rounded body.
 
 **Complete examples**
 
@@ -8964,7 +8964,7 @@ model = sheet.flange(edges=Edges.from_profile("right", sides="top"), height=20)
 | position | str &#124; None | — | None | Inside, outside, middle, material_outside or tangent.  |
 | flip | bool | — | False | Reverse bend direction.  |
 
-**Returns:** Shape. The sheet with its added edge flanges.
+**Returns:** Shape3D. The sheet with its added edge flanges.
 
 **Complete examples**
 
@@ -9027,13 +9027,13 @@ model = sheet.fold(line=line, angle=angle_deg, fixed=(-30, 0, 0))
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| line | OpenSketchChain &#124; tuple&#91;FixedPoint, FixedPoint&#93; &#124; list&#91;FixedPoint&#93; | — | Required | Exact sketch line or two fixed points.  |
+| line | Path2D &#124; tuple&#91;FixedPoint, FixedPoint&#93; &#124; list&#91;FixedPoint&#93; | — | Required | Exact sketch line or two fixed points.  |
 | angle | Scalar | deg | 90 | Nonzero signed bend angle below 180 degrees.  |
 | fixed | FixedPoint &#124; None | — | None | Fixed-side XY or XYZ point.  |
 | position | str | — | centerline | Centerline, start, end or mould.  |
 | flip | bool | — | False | Reverse bend direction.  |
 
-**Returns:** Shape. The sheet with its added bend.
+**Returns:** Shape3D. The sheet with its added bend.
 
 **Complete examples**
 
@@ -9124,7 +9124,7 @@ model = sheet.hem(edges=Edges.from_profile("right", sides="top"), length=8)
 | gap | Scalar &#124; None | mm | None | Optional positive gap.  |
 | flip | bool | — | False | Reverse hem direction.  |
 
-**Returns:** Shape. The sheet with its added hems.
+**Returns:** Shape3D. The sheet with its added hems.
 
 **Complete examples**
 
@@ -9236,7 +9236,7 @@ model = Loft([foot, tip], name="Frustum")
 | sections | list&#91;Sketch&#93; | — | Required | Exactly two ordered completed standalone sketches.  |
 | name | str &#124; None | — | None | New standalone body label.  |
 
-**Returns:** Shape. The solid between the sections.
+**Returns:** Shape3D. The solid between the sections.
 
 **Complete examples**
 
@@ -9297,10 +9297,10 @@ model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | edge | XYZ | — | Required | Fixed XYZ edge pick.  |
-| path | OpenSketchChain | — | Required | Completed owned line-only chain.  |
+| path | Path2D | — | Required | Completed owned line-only chain.  |
 | radius | Scalar &#124; None | mm | None | Optional positive bend radius.  |
 
-**Returns:** Shape. The sheet with its added path flange.
+**Returns:** Shape3D. The sheet with its added path flange.
 
 **Complete examples**
 
@@ -9366,7 +9366,7 @@ model = sheet.perforate(diameter=diameter_mm, pitch=10, margin=5, pattern="squar
 | margin | Scalar &#124; None | mm | None | Optional positive edge clearance.  |
 | pattern | str | — | staggered | Staggered or square pattern.  |
 
-**Returns:** Shape. The sheet with its manufacturing perforation pattern.
+**Returns:** Shape3D. The sheet with its manufacturing perforation pattern.
 
 **Complete examples**
 
@@ -9596,7 +9596,7 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 | sym | bool | — | False | Sweep equally to both sides.  |
 | name | str &#124; None | — | None | New standalone body label.  |
 
-**Returns:** Shape. The revolved solid.
+**Returns:** Shape3D. The revolved solid.
 
 **Complete examples**
 
@@ -9697,7 +9697,7 @@ model = grid.circular_pattern(count=2, angle=360)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body or a supported complete body set.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body or a supported complete body set.  |
 | count | Scalar | — | Required | Number of instances including the original.  |
 | angle | Scalar | — | 360 | Angular extent in degrees.  |
 | axis | [Axis](#geometry-axis) &#124; [Vector](#geometry-vector) | — | Axis.Z | Axis through owner origin.  |
@@ -9706,7 +9706,7 @@ model = grid.circular_pattern(count=2, angle=360)
 | feature | Feature &#124; None | — | None | Optional completed named Feature reference; mutually exclusive with source.  |
 | suppress | list&#91;int&#93; &#124; None | — | None | Initial zero-based feature positions to omit.  |
 
-**Returns:** Shape. Pattern result.
+**Returns:** Shape3D. Pattern result.
 
 **Complete examples**
 
@@ -9843,7 +9843,7 @@ model = Box(4, 3, 2).linear_pattern(
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
 | count | Scalar &#124; None | — | None | Number including the original; omit only with spacing and extent.  |
 | spacing | Scalar &#124; None | — | None | Signed nonzero pitch with count; positive pitch with extent, in mm.  |
 | extent | Scalar &#124; None | — | None | Positive total first-to-last distance in mm.  |
@@ -9855,7 +9855,7 @@ model = Box(4, 3, 2).linear_pattern(
 | feature | Feature &#124; None | — | None | Optional completed named Feature reference; mutually exclusive with source.  |
 | suppress | list&#91;int&#93; &#124; None | — | None | Initial zero-based feature positions to omit.  |
 
-**Returns:** Shape. Pattern result.
+**Returns:** Shape3D. Pattern result.
 
 **Complete examples**
 
@@ -9969,14 +9969,14 @@ seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
 | path | Sketch | — | Required | Completed one-contour path sketch.  |
 | count | Scalar | — | Required | Number of instances including the original.  |
 | spacing | Scalar | — | Required | Pitch along the path in mm.  |
 | feature | Feature &#124; None | — | None | Optional completed named Feature reference; mutually exclusive with source.  |
 | suppress | list&#91;int&#93; &#124; None | — | None | Initial zero-based feature positions to omit.  |
 
-**Returns:** Shape. The repeated bodies or features.
+**Returns:** Shape3D. The repeated bodies or features.
 
 **Complete examples**
 
@@ -10128,7 +10128,7 @@ model = Box(4, 3, 2).rectangular_pattern(
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
 | count | tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Original-inclusive counts; None for a derived-count direction.  |
 | spacing | Scalar &#124; tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Shared pitch or independent pitches in mm.  |
 | extent | tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Independent total spans in mm.  |
@@ -10140,7 +10140,7 @@ model = Box(4, 3, 2).rectangular_pattern(
 | feature | Feature &#124; None | — | None | Optional completed named Feature reference; mutually exclusive with source.  |
 | suppress | list&#91;tuple&#91;int, int&#93;&#93; &#124; None | — | None | Initial physical grid positions to omit.  |
 
-**Returns:** Shape. Pattern result.
+**Returns:** Shape3D. Pattern result.
 
 **Complete examples**
 
@@ -10237,7 +10237,7 @@ model = blank.sheet_metal(thickness=thickness_mm, bend_radius=2)
 | k_factor | Scalar | — | 0.5 | Unitless neutral-axis ratio.  |
 | rule_name | str | — | Forge Sheet | Explicit sheet rule name.  |
 
-**Returns:** Shape. The flat sheet body with its sheet rule.
+**Returns:** Shape3D. The flat sheet body with its sheet rule.
 
 **Complete examples**
 
@@ -10293,7 +10293,7 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 | thickness | Scalar | — | Required | Positive wall thickness in mm.  |
 | open | [Faces](#geometry-faces) &#124; list&#91;[Faces](#geometry-faces)&#93; &#124; tuple&#91;[Faces](#geometry-faces), ...&#93; | — | Faces.TOP | Distinct cardinal openings.  |
 
-**Returns:** Shape. One inward shelled body.
+**Returns:** Shape3D. One inward shelled body.
 
 **Complete examples**
 
@@ -10405,7 +10405,7 @@ model = b.align(a.top, b.top)
 | target | [Reference](#geometry-reference) | — | Required | Cardinal reference on the target primitive.  |
 | child | [Reference](#geometry-reference) | — | Required | Cardinal reference belonging to this child body.  |
 
-**Returns:** Shape. A positioned body without joining or cutting.
+**Returns:** Shape3D. A positioned body without joining or cutting.
 
 **Complete examples**
 
@@ -10475,7 +10475,7 @@ model = (a + b).at(z=20)
 | z | Scalar | mm | 0 | Absolute Z coordinate.  |
 | anchor | [Anchor](#geometry-anchor) &#124; str &#124; None | — | None | Primitive bounding-box point; None uses the local origin.  |
 
-**Returns:** Shape. A positioned body retaining its local origin.
+**Returns:** Shape3D. A positioned body retaining its local origin.
 
 **Complete examples**
 
@@ -10564,7 +10564,7 @@ model = box - cutter.attach(box.top, cutter.center)
 | target | [Reference](#geometry-reference) | — | Required | Named reference on the target primitive.  |
 | child | [Reference](#geometry-reference) | — | Required | Named reference belonging to this child body.  |
 
-**Returns:** Shape. A new oriented and positioned child. No Boolean operation is performed.
+**Returns:** Shape3D. A new oriented and positioned child. No Boolean operation is performed.
 
 **Complete examples**
 
@@ -10784,10 +10784,10 @@ model = stock.mirror(Plane.YZ, source=[cutter, stock])
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
 | plane | [Plane](#geometry-plane) &#124; [ConstructionPlane](#geometry-constructionplane) | — | Required | Reflection plane in the owning coordinate system. Standard or transformed Plane. |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied source or sequence of distinct operation sources; omit for whole-body reflection.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied source or sequence of distinct operation sources; omit for whole-body reflection.  |
 | feature | Feature &#124; None | — | None | Completed named feature handle; mutually exclusive with source.  |
 
-**Returns:** Shape. Reflected body or the same receiver with reflected applied features; source history is preserved.
+**Returns:** Shape3D. Reflected body or the same receiver with reflected applied features; source history is preserved.
 
 **Complete examples**
 
@@ -10831,7 +10831,7 @@ Move a primitive or combined body by the specified X, Y and Z displacements in m
 
 For example, move(x=3, y=-2, z=6.5) moves the shape 3 mm along X, 2 mm in the negative Y direction and 6.5 mm along Z.
 
-**Operation order.** A move of a primitive sets its initial placement. A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. Repeated moves of combined bodies remain separate operations; earlier geometry is not rewritten. A zero move has no effect.
+**Operation order.** A nonzero move of a combined body creates a SolidCraft Move feature after the existing operations. For an independently constructed primitive, SolidCraft can create the body directly at the calculated position. Repeated relative moves add their displacements; the original shape is unchanged. A zero move has no effect.
 
 A retained side of an exclusive Box partition may be moved with relative XYZ distances. With Keep.BOTH, select the positive or negative side before moving it; the other side remains in the model. The complete partition itself does not support direct Move. Other operations on partition sides are not supported.
 
@@ -10876,7 +10876,7 @@ model = (a + b).move(x=20)
 | y | Scalar | mm | 0 | Relative Y displacement. Finite. |
 | z | Scalar | mm | 0 | Relative Z displacement. Finite. |
 
-**Returns:** Shape. A translated body with the original geometry.
+**Returns:** Shape3D. A translated body with the original geometry.
 
 **Complete examples**
 
@@ -11090,7 +11090,7 @@ model = plate + pin.on(plate.top, x=10, y=5)
 | x | Scalar | mm | 0 | Local X offset.  |
 | y | Scalar | mm | 0 | Local Y offset.  |
 
-**Returns:** Shape. A positioned body without an implicit Boolean operation.
+**Returns:** Shape3D. A positioned body without an implicit Boolean operation.
 
 **Complete examples**
 
@@ -11297,7 +11297,7 @@ model = Box(60, 40, 10).rotate(x=30, y=45, z=90)
 | y | Scalar &#124; None | degrees | None | Rotation about owner Y; omitted means zero.  |
 | z | Scalar &#124; None | degrees | None | Rotation about owner Z; omitted means zero.  |
 
-**Returns:** Shape. The rotated body with its local origin unchanged.
+**Returns:** Shape3D. The rotated body with its local origin unchanged.
 
 **Complete examples**
 
@@ -11358,7 +11358,7 @@ model = Box(20, 10, 4).scale((2, 0.5, 1))
 | factor | Scalar &#124; tuple&#91;Scalar, Scalar, Scalar&#93; | — | Required | Positive uniform factor or independent XYZ factors.  |
 | origin | XYZ &#124; [ScalePivot](#geometry-scalepivot) | — | &#91;0, 0, 0&#93; | Fixed owner-local point in mm or a receiver-relative center or Box corner.  |
 
-**Returns:** Shape. The same material receiver with scaled geometry.
+**Returns:** Shape3D. The same material receiver with scaled geometry.
 
 **Complete examples**
 
@@ -11450,7 +11450,7 @@ model = Box(20, 8, 6).split(Plane.YZ.move(x=2), keep=Keep.POSITIVE)
 | plane | [Plane](#geometry-plane) &#124; [ConstructionPlane](#geometry-constructionplane) | — | Required | Standard or transformed plane in the owning coordinate system.  |
 | keep | [Keep](#geometry-keep) | — | Keep.BOTH | Retain both sides or one supported oriented side.  |
 
-**Returns:** Shape. The retained material partition. A retained side or an explicitly referenced oriented side supports relative moves.
+**Returns:** Shape3D. The retained material partition. A retained side or an explicitly referenced oriented side supports relative moves.
 
 **Complete examples**
 
@@ -11506,9 +11506,9 @@ right = parts.positive.move(x=15)
 - [Example 3 Ir](../api-examples/transformations.split/3.json)
 - [Example 4 Ir](../api-examples/transformations.split/4.json)
 
-## Body operations
+## Shape3D
 
-### configure {#body-configure}
+### configure {#shape3d-configure}
 
 Create a table of named design variants for one final body. Each row specifies parameter values and feature suppression states. The active row is applied after SolidCraft builds the geometry.
 
@@ -11540,7 +11540,7 @@ model.configure(active="Medium", columns=(size_mm,), rows={"Medium": (80,), "Sma
 | rows | dict&#91;str, tuple&#91;Cell, ...&#93;&#93; | — | Required | Named rows with one value per column.  |
 | drives | dict&#91;str, tuple&#91;Parameter, Cell&#93;&#93; &#124; None | — | None | Independent checkbox controls for parameter overrides.  |
 
-**Returns:** Shape. The same final shape.
+**Returns:** Shape3D. The same final shape.
 
 **Complete examples**
 
@@ -11567,9 +11567,9 @@ model.configure(
 - [Ir Evidence](../examples/configured_body/ir.json)
 - [Execution Evidence](../examples/configured_body/execution.json)
 - [Verification Evidence](../examples/configured_body/verification.json)
-- [Example 1 Ir](../api-examples/body.configure/1.json)
+- [Example 1 Ir](../api-examples/shape3d.configure/1.json)
 
-### copy {#body-copy}
+### copy {#shape3d-copy}
 
 Copy the current body without rebuilding its source features. The source remains in the model when working inside an active model-building context.
 
@@ -11597,7 +11597,7 @@ right = left.copy(name="Right").move(x=100)
 | --- | --- | --- | --- | --- |
 | name | str &#124; None | — | None | Optional name of the copied body.  |
 
-**Returns:** Shape. A new independent body shape.
+**Returns:** Shape3D. A new independent body shape.
 
 **Complete examples**
 
@@ -11626,9 +11626,9 @@ assert right.name == "RightPlate"
 - [Execution Evidence](../examples/body_copy/execution.json)
 - [Verification Evidence](../examples/body_copy/verification.json)
 - [Stub Evidence](../examples/stub_body_copy/execution.json)
-- [Example 1 Ir](../api-examples/body.copy/1.json)
+- [Example 1 Ir](../api-examples/shape3d.copy/1.json)
 
-### face {#body-face}
+### face {#shape3d-face}
 
 Select a planar face by its outward direction in the owning component's coordinate system, or by its relationship to an earlier shell operation. The result is a Face reference to the particular body version, not a bounding-box point or a CAD face number.
 
@@ -11695,10 +11695,10 @@ model = plate
 - [Execution Evidence](../examples/face_through/execution.json)
 - [Verification Evidence](../examples/face_through/verification.json)
 - [Stub Evidence](../examples/stub_face_through/execution.json)
-- [Example 1 Ir](../api-examples/body.face/1.json)
-- [Example 2 Ir](../api-examples/body.face/2.json)
+- [Example 1 Ir](../api-examples/shape3d.face/1.json)
+- [Example 2 Ir](../api-examples/shape3d.face/2.json)
 
-### feature_suppress_when {#body-feature-suppress-when}
+### feature_suppress_when {#shape3d-feature-suppress-when}
 
 Use this method to switch a cut off automatically when a dimension becomes too small for it. Pass the original cutter or placed Hole that was already applied to the body; no explicit feature name or Feature context is required.
 
@@ -11790,11 +11790,11 @@ model.set(length_mm=50)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole | — | Required | Original cutter or placed hole previously applied to the body.  |
+| source | Shape3D &#124; PlacedHole | — | Required | Original cutter or placed hole previously applied to the body.  |
 | parameter | Scalar | — | Required | Editable input parameter or a fixed sheet length.  |
 | below | float | — | Required | Threshold in the editable input's declared unit, or mm for fixed lengths.  |
 
-**Returns:** Shape. The same final body.
+**Returns:** Shape3D. The same final body.
 
 **Complete examples**
 
@@ -11823,9 +11823,9 @@ model.set(size_mm=50)
 - [Ir Evidence](../examples/optional_cut_set/ir.json)
 - [Execution Evidence](../examples/optional_cut_set/execution.json)
 - [Verification Evidence](../examples/optional_cut_set/verification.json)
-- [Example 1 Ir](../api-examples/body.feature-suppress-when/1.json)
+- [Example 1 Ir](../api-examples/shape3d.feature-suppress-when/1.json)
 
-### name {#body-name}
+### name {#shape3d-name}
 
 Return the body name specified in the constructor or assigned through rename. If no name was provided, return None.
 
@@ -11879,9 +11879,9 @@ assert right.name == "RightPlate"
 - [Execution Evidence](../examples/body_copy/execution.json)
 - [Verification Evidence](../examples/body_copy/verification.json)
 - [Stub Evidence](../examples/stub_body_copy/execution.json)
-- [Example 1 Ir](../api-examples/body.name/1.json)
+- [Example 1 Ir](../api-examples/shape3d.name/1.json)
 
-### rename {#body-rename}
+### rename {#shape3d-rename}
 
 Return a body with the specified nonempty name and unchanged geometry. The corresponding SolidCraft body name changes when the model is evaluated.
 
@@ -11907,7 +11907,7 @@ plate = plate.rename("BasePlate")
 | --- | --- | --- | --- | --- |
 | name | str | — | Required | Nonempty new body name.  |
 
-**Returns:** Shape. A new named shape with unchanged geometry.
+**Returns:** Shape3D. A new named shape with unchanged geometry.
 
 **Complete examples**
 
@@ -11936,9 +11936,9 @@ assert right.name == "RightPlate"
 - [Execution Evidence](../examples/body_copy/execution.json)
 - [Verification Evidence](../examples/body_copy/verification.json)
 - [Stub Evidence](../examples/stub_body_copy/execution.json)
-- [Example 1 Ir](../api-examples/body.rename/1.json)
+- [Example 1 Ir](../api-examples/shape3d.rename/1.json)
 
-### segments {#body-segments}
+### segments {#shape3d-segments}
 
 Read an ordered, read-only collection of the named segments in the body's original contour. Use body.segments.names to list the names, or body.segments&#91;"name"&#93; to obtain a segment reference for an edge selector or for Draft on a supported direct contour extrusion.
 
@@ -12001,9 +12001,9 @@ model = sketch
 - [Execution Evidence](../examples/polygon/execution.json)
 - [Verification Evidence](../examples/polygon/verification.json)
 - [Stub Evidence](../examples/stub_polygon/execution.json)
-- [Example 1 Ir](../api-examples/body.segments/1.json)
+- [Example 1 Ir](../api-examples/shape3d.segments/1.json)
 
-### set {#body-set}
+### set {#shape3d-set}
 
 Specify new values for existing named parameters as keyword arguments. The changes are applied as one batch to the completed model after its geometry has been constructed.
 
@@ -12032,7 +12032,7 @@ model.set(length_mm=50)
 | --- | --- | --- | --- | --- |
 | changes | Scalar | — | Required | Parameter names and their new values or expressions.  |
 
-**Returns:** Shape. The same completed model.
+**Returns:** Shape3D. The same completed model.
 
 **Complete examples**
 
@@ -12058,9 +12058,9 @@ model.set(length_mm=50, width_mm=30)
 - [Ir Evidence](../examples/model_set_literal/ir.json)
 - [Execution Evidence](../examples/model_set_literal/execution.json)
 - [Verification Evidence](../examples/model_set_literal/verification.json)
-- [Example 1 Ir](../api-examples/body.set/1.json)
+- [Example 1 Ir](../api-examples/shape3d.set/1.json)
 
-### vertices {#body-vertices}
+### vertices {#shape3d-vertices}
 
 Read an ordered, read-only collection of the named theoretical vertices in the body's original contour. Use body.vertices.names to list the names, or body.vertices&#91;"name"&#93; to obtain a vertex reference for an edge selector.
 
@@ -12123,9 +12123,9 @@ model = sketch
 - [Execution Evidence](../examples/polygon/execution.json)
 - [Verification Evidence](../examples/polygon/verification.json)
 - [Stub Evidence](../examples/stub_polygon/execution.json)
-- [Example 1 Ir](../api-examples/body.vertices/1.json)
+- [Example 1 Ir](../api-examples/shape3d.vertices/1.json)
 
-### with_appearance {#body-with-appearance}
+### with_appearance {#shape3d-with-appearance}
 
 Assign an opaque RGB color using a hexadecimal string such as "#B80D0A". Apply the appearance after the modeling operations.
 
@@ -12150,7 +12150,7 @@ body = Box(20, 10, 5).with_appearance("#B80D0A")
 | --- | --- | --- | --- | --- |
 | color | str | — | Required | Opaque RGB hex color.  |
 
-**Returns:** Shape. A new shape with unchanged geometry.
+**Returns:** Shape3D. A new shape with unchanged geometry.
 
 **Complete examples**
 
@@ -12176,9 +12176,9 @@ body = body.with_appearance("#B80D0A")
 - [Ir Evidence](../examples/presentation/ir.json)
 - [Execution Evidence](../examples/presentation/execution.json)
 - [Verification Evidence](../examples/presentation/verification.json)
-- [Example 1 Ir](../api-examples/body.with-appearance/1.json)
+- [Example 1 Ir](../api-examples/shape3d.with-appearance/1.json)
 
-### with_material {#body-with-material}
+### with_material {#shape3d-with-material}
 
 Define the material of the body by its name and positive density in grams per cubic centimeter. An optional opaque RGB hexadecimal color specifies the material's default appearance.
 
@@ -12205,7 +12205,7 @@ body = Box(20, 10, 5).with_material("PETG prototype", density_g_cm3=1.27)
 | density_g_cm3 | float | — | Required | Positive density in g/cm³.  |
 | color | str &#124; None | — | None | Optional opaque RGB hex color.  |
 
-**Returns:** Shape. A new shape with unchanged geometry.
+**Returns:** Shape3D. A new shape with unchanged geometry.
 
 **Complete examples**
 
@@ -12231,7 +12231,7 @@ body = body.with_appearance("#B80D0A")
 - [Ir Evidence](../examples/presentation/ir.json)
 - [Execution Evidence](../examples/presentation/execution.json)
 - [Verification Evidence](../examples/presentation/verification.json)
-- [Example 1 Ir](../api-examples/body.with-material/1.json)
+- [Example 1 Ir](../api-examples/shape3d.with-material/1.json)
 
 ## Booleans
 
@@ -12269,10 +12269,10 @@ model = plate + Hole(r=3).on(plate.top)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| a | Shape | — | Required | Left solid receiver.  |
-| b | Shape &#124; Hole &#124; PlacedHole &#124; PlasticFeature &#124; PlacedPlasticFeature | — | Required | Right solid or placed feature; an unplaced feature is rejected.  |
+| a | Shape3D | — | Required | Left solid receiver.  |
+| b | Shape3D &#124; Hole &#124; PlacedHole &#124; PlasticFeature &#124; PlacedPlasticFeature | — | Required | Right solid or placed feature; an unplaced feature is rejected.  |
 
-**Returns:** Shape. A new shape retaining the modeling operations.
+**Returns:** Shape3D. A new shape retaining the modeling operations.
 
 **Complete examples**
 
@@ -12361,10 +12361,10 @@ model = (a + b) - c
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| a | Shape | — | Required | Left solid shape.  |
-| b | Shape | — | Required | Right solid shape.  |
+| a | Shape3D | — | Required | Left solid shape.  |
+| b | Shape3D | — | Required | Right solid shape.  |
 
-**Returns:** Shape. A new shape retaining the order of the operations.
+**Returns:** Shape3D. A new shape retaining the order of the operations.
 
 **Complete examples**
 
@@ -12523,10 +12523,10 @@ model = a & (b + c)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| a | Shape | — | Required | Left solid shape.  |
-| b | Shape | — | Required | Right solid shape.  |
+| a | Shape3D | — | Required | Left solid shape.  |
+| b | Shape3D | — | Required | Right solid shape.  |
 
-**Returns:** Shape. A new shape retaining the order of the operations.
+**Returns:** Shape3D. A new shape retaining the order of the operations.
 
 **Complete examples**
 
@@ -12644,7 +12644,7 @@ Select two or more distinct shapes and one separate cutting tool. The cut remove
 
 **Supported SolidCraft inputs.** Use independent Boxes or Z-axis Cylinders with supported relative moves, and an unnamed, untransformed positive finite extrusion of a rectangle or circle sketch on Plane.XY. Multiple rectangles or circles, including nested loops, use ordinary default extrusion profile selection. A component definition may be shared by linked occurrences; the cut changes that definition for every placement. Target and tool dimensions and supported placements remain editable.
 
-**Result.** The operation returns one Shape representing the remaining material of all selected shapes. A selected body may split, remain unchanged or disappear completely. Subsequent valid saved parameter edits may restore material. The result is terminal, even when only one body remains: it cannot be used for further geometry, single-body references, naming, configuration or presentation. Edit the existing model parameters in the saved SolidCraft model.
+**Result.** The operation returns one Shape3D representing the remaining material of all selected shapes. A selected body may split, remain unchanged or disappear completely. Subsequent valid saved parameter edits may restore material. The result is terminal, even when only one body remains: it cannot be used for further geometry, single-body references, naming, configuration or presentation. Edit the existing model parameters in the saved SolidCraft model.
 
 **Limitations.** No prior split or pattern target, individual member selection, cross-owner cut, or annotated component is supported. Target material, appearance and feature metadata are excluded. The tool cannot have a name, feature metadata, material, appearance, attached face, through-all extent or taper. Sketch offset, origin, rotation, dimensions, patterns, projected geometry and explicit region selection are excluded. Use ordinary subtraction (-) for a single receiving shape. MitCAD execution is not supported.
 
@@ -12671,10 +12671,10 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| targets | tuple&#91;Shape, ...&#93; | — | Required | Two or more distinct current shapes in the same owner.  |
-| tool | Shape | — | Required | Separate finite cutting extrusion.  |
+| targets | tuple&#91;Shape3D, ...&#93; | — | Required | Two or more distinct current shapes in the same owner.  |
+| tool | Shape3D | — | Required | Separate finite cutting extrusion.  |
 
-**Returns:** Shape. The terminal remaining material of all selected shapes, including an empty result.
+**Returns:** Shape3D. The terminal remaining material of all selected shapes, including an empty result.
 
 **Complete examples**
 
@@ -12779,10 +12779,10 @@ model = a + b + c
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| a | Shape | — | Required | Left solid shape.  |
-| b | Shape | — | Required | Right solid shape.  |
+| a | Shape3D | — | Required | Left solid shape.  |
+| b | Shape3D | — | Required | Right solid shape.  |
 
-**Returns:** Shape. A joined shape retaining the order of the operations.
+**Returns:** Shape3D. A joined shape retaining the order of the operations.
 
 **Complete examples**
 
@@ -14435,12 +14435,12 @@ Use a named point and orientation belonging to a particular body definition. Obt
 Not all shapes and resulting surfaces support all reference operations. Use the supported cases described by the receiving operation.
 
 ```python
-Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)
+Reference(owner: Shape3DIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)
 ```
 
 | Field | Type |
 | --- | --- |
-| `owner` | ShapeIR |
+| `owner` | Shape3DIR |
 | `name` | Literal&#91;'origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'&#93; |
 | `is_extrusion_datum` | bool |
 

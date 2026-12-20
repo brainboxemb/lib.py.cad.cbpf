@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha": "fe278d01d597e81369076c8d3a22ee2d72e16b7b",
+  "source_sha": "7e9606cf5c1e4c99a0b569aba72eeab2a15fa560",
   "exploratory": false,
   "require_all": true,
   "native_scope": "primary",
@@ -160,7 +160,7 @@
         "primitives3d.box",
         "primitives3d.cylinder",
         "booleans.cut",
-        "body.face"
+        "shape3d.face"
       ],
       "selector": "component-cardinal",
       "scope": "same-owner",
@@ -188,7 +188,7 @@
       "operations": [
         "primitives3d.box",
         "transformations.rotate",
-        "body.face"
+        "shape3d.face"
       ],
       "selector": "component-cardinal",
       "scope": "same-owner",
@@ -215,7 +215,7 @@
       "id": "missing-sphere-plane",
       "operations": [
         "primitives3d.sphere",
-        "body.face"
+        "shape3d.face"
       ],
       "selector": "component-cardinal",
       "scope": "same-owner",
@@ -243,7 +243,7 @@
         "primitives3d.box",
         "transformations.move",
         "booleans.add",
-        "body.face"
+        "shape3d.face"
       ],
       "selector": "component-cardinal",
       "scope": "same-owner",
@@ -410,7 +410,7 @@
       "id": "linked-copy",
       "operations": [
         "primitives3d.box",
-        "body.copy"
+        "shape3d.copy"
       ],
       "selector": "source-identity",
       "scope": "same-owner",
@@ -592,7 +592,7 @@
         "sketch.sketch",
         "primitives2d.rectangle",
         "features.extrude-sketch",
-        "body.face",
+        "shape3d.face",
         "primitives2d.circle",
         "booleans.cut"
       ],
@@ -656,7 +656,7 @@
       "operations": [
         "primitives3d.box",
         "features.fillet",
-        "body.face",
+        "shape3d.face",
         "sketch.sketch",
         "primitives2d.rectangle",
         "transformations.move2d",

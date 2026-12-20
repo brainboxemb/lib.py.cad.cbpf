@@ -10,10 +10,12 @@
           "plane": {
             "type": "construction_plane",
             "base": "XZ",
-            "origin": [
-              3.0,
-              4.0,
-              8.0
+            "moves": [
+              [
+                3.0,
+                4.0,
+                8.0
+              ]
             ],
             "rotations": [
               [
@@ -25,10 +27,17 @@
           },
           "entities": [
             {
-              "type": "rectangle2d",
-              "length": 4.0,
-              "width": 10.0,
-              "position": [
+              "type": "move2d",
+              "source": {
+                "type": "rectangle2d",
+                "length": 4.0,
+                "width": 10.0,
+                "position": [
+                  0,
+                  0
+                ]
+              },
+              "offset": [
                 2,
                 5
               ]

@@ -7,172 +7,196 @@
       "plane": "XY",
       "entities": [
         {
-          "type": "contour",
-          "vertices": [
-            {
-              "point": [
-                10,
-                5
-              ],
-              "name": "a",
-              "radius": 2.0
-            },
-            {
-              "point": [
-                22,
-                5
-              ],
-              "name": "b"
-            },
-            {
-              "point": [
-                22,
-                13
-              ],
-              "name": "c"
-            },
-            {
-              "point": [
-                10,
-                13
-              ],
-              "name": "d"
-            }
-          ],
-          "segments": [
-            {
-              "type": "line",
-              "name": "a"
-            },
-            {
-              "type": "line",
-              "name": "b"
-            },
-            {
-              "type": "line",
-              "name": "c"
-            },
-            {
-              "type": "line",
-              "name": "d"
-            }
-          ],
-          "position": [
+          "type": "move2d",
+          "source": {
+            "type": "contour",
+            "vertices": [
+              {
+                "point": [
+                  10,
+                  5
+                ],
+                "name": "a",
+                "radius": 2.0
+              },
+              {
+                "point": [
+                  22,
+                  5
+                ],
+                "name": "b"
+              },
+              {
+                "point": [
+                  22,
+                  13
+                ],
+                "name": "c"
+              },
+              {
+                "point": [
+                  10,
+                  13
+                ],
+                "name": "d"
+              }
+            ],
+            "segments": [
+              {
+                "type": "line",
+                "name": "a"
+              },
+              {
+                "type": "line",
+                "name": "b"
+              },
+              {
+                "type": "line",
+                "name": "c"
+              },
+              {
+                "type": "line",
+                "name": "d"
+              }
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          "offset": [
             0,
             10
           ]
         },
         {
-          "type": "contour",
-          "vertices": [
-            {
-              "point": [
-                10,
-                5
+          "type": "move2d",
+          "source": {
+            "type": "copy2d",
+            "source": {
+              "type": "contour",
+              "vertices": [
+                {
+                  "point": [
+                    10,
+                    5
+                  ],
+                  "name": "a",
+                  "radius": 2.0
+                },
+                {
+                  "point": [
+                    22,
+                    5
+                  ],
+                  "name": "b"
+                },
+                {
+                  "point": [
+                    22,
+                    13
+                  ],
+                  "name": "c"
+                },
+                {
+                  "point": [
+                    10,
+                    13
+                  ],
+                  "name": "d"
+                }
               ],
-              "name": "a",
-              "radius": 2.0
-            },
-            {
-              "point": [
-                22,
-                5
+              "segments": [
+                {
+                  "type": "line",
+                  "name": "a"
+                },
+                {
+                  "type": "line",
+                  "name": "b"
+                },
+                {
+                  "type": "line",
+                  "name": "c"
+                },
+                {
+                  "type": "line",
+                  "name": "d"
+                }
               ],
-              "name": "b"
-            },
-            {
-              "point": [
-                22,
-                13
-              ],
-              "name": "c"
-            },
-            {
-              "point": [
-                10,
-                13
-              ],
-              "name": "d"
+              "position": [
+                0,
+                0
+              ]
             }
-          ],
-          "segments": [
-            {
-              "type": "line",
-              "name": "a"
-            },
-            {
-              "type": "line",
-              "name": "b"
-            },
-            {
-              "type": "line",
-              "name": "c"
-            },
-            {
-              "type": "line",
-              "name": "d"
-            }
-          ],
-          "position": [
+          },
+          "offset": [
             30,
             0
           ]
         },
         {
-          "type": "contour",
-          "vertices": [
-            {
-              "point": [
-                -10,
-                5
+          "type": "mirror2d",
+          "source": {
+            "type": "copy2d",
+            "source": {
+              "type": "contour",
+              "vertices": [
+                {
+                  "point": [
+                    10,
+                    5
+                  ],
+                  "name": "a",
+                  "radius": 2.0
+                },
+                {
+                  "point": [
+                    22,
+                    5
+                  ],
+                  "name": "b"
+                },
+                {
+                  "point": [
+                    22,
+                    13
+                  ],
+                  "name": "c"
+                },
+                {
+                  "point": [
+                    10,
+                    13
+                  ],
+                  "name": "d"
+                }
               ],
-              "name": "a",
-              "radius": 2.0
-            },
-            {
-              "point": [
-                -22,
-                5
+              "segments": [
+                {
+                  "type": "line",
+                  "name": "a"
+                },
+                {
+                  "type": "line",
+                  "name": "b"
+                },
+                {
+                  "type": "line",
+                  "name": "c"
+                },
+                {
+                  "type": "line",
+                  "name": "d"
+                }
               ],
-              "name": "b"
-            },
-            {
-              "point": [
-                -22,
-                13
-              ],
-              "name": "c"
-            },
-            {
-              "point": [
-                -10,
-                13
-              ],
-              "name": "d"
+              "position": [
+                0,
+                0
+              ]
             }
-          ],
-          "segments": [
-            {
-              "type": "line",
-              "name": "a"
-            },
-            {
-              "type": "line",
-              "name": "b"
-            },
-            {
-              "type": "line",
-              "name": "c"
-            },
-            {
-              "type": "line",
-              "name": "d"
-            }
-          ],
-          "position": [
-            0,
-            0
-          ]
+          },
+          "axis": "Y"
         }
       ]
     }

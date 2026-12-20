@@ -3,24 +3,39 @@
   "objects": [
     {
       "geometry": {
-        "type": "body_move",
+        "type": "position3d",
         "source": {
           "geometry": {
             "type": "boolean",
             "operation": "join",
             "left": {
               "geometry": {
-                "type": "box",
-                "length": 30.0,
-                "width": 30.0,
-                "height": 5.0
+                "type": "position3d",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 30.0,
+                    "width": 30.0,
+                    "height": 5.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "anchor": "bottom"
+                },
+                "target": [
+                  0.0,
+                  0.0,
+                  -2.5
+                ]
               },
               "position": [
                 0.0,
                 0.0,
-                -2.5
-              ],
-              "anchor": "bottom"
+                0.0
+              ]
             },
             "right": {
               "geometry": {
@@ -28,28 +43,58 @@
                 "operation": "join",
                 "left": {
                   "geometry": {
-                    "type": "box",
-                    "length": 20.0,
-                    "width": 20.0,
-                    "height": 8.0
+                    "type": "move3d",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": 20.0,
+                        "width": 20.0,
+                        "height": 8.0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      0.0,
+                      0.0,
+                      6.5
+                    ]
                   },
                   "position": [
                     0.0,
                     0.0,
-                    6.5
+                    0.0
                   ]
                 },
                 "right": {
                   "geometry": {
-                    "type": "box",
-                    "length": 10.0,
-                    "width": 10.0,
-                    "height": 5.0
+                    "type": "move3d",
+                    "source": {
+                      "geometry": {
+                        "type": "box",
+                        "length": 10.0,
+                        "width": 10.0,
+                        "height": 5.0
+                      },
+                      "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "offset": [
+                      0.0,
+                      0.0,
+                      13.0
+                    ]
                   },
                   "position": [
                     0.0,
                     0.0,
-                    13.0
+                    0.0
                   ]
                 }
               },
@@ -66,10 +111,10 @@
             0.0
           ]
         },
-        "offset": [
+        "target": [
           12.0,
           0.0,
-          22.5
+          20.0
         ]
       },
       "position": [

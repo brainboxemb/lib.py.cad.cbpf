@@ -3,21 +3,36 @@
   "objects": [
     {
       "geometry": {
-        "type": "body_move",
+        "type": "move3d",
         "source": {
           "geometry": {
             "type": "body_mirror",
             "source": {
               "geometry": {
-                "type": "box",
-                "length": 10.0,
-                "width": 20.0,
-                "height": 30.0
+                "type": "move3d",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 10.0,
+                    "width": 20.0,
+                    "height": 30.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "offset": [
+                  12.0,
+                  18.0,
+                  20.0
+                ]
               },
               "position": [
-                12.0,
-                18.0,
-                20.0
+                0.0,
+                0.0,
+                0.0
               ]
             },
             "plane": "YZ"

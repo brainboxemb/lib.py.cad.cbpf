@@ -188,21 +188,21 @@ Snapshot: **step0185**
 | [scale](modeling.md#transformations-scale) | `shape.scale(factor, *, origin=(0, 0, 0))` | Scale material about a fixed or associative point. |
 | [split](modeling.md#transformations-split) | `shape.split(plane, *, keep=Keep.BOTH)` | Partition a solid with an owner-local plane. |
 
-## Body operations
+## Shape3D
 
 | Operation | Syntax | Description |
 | --- | --- | --- |
-| [configure](modeling.md#body-configure) | `shape.configure(*, active, columns, rows, drives=None)` | Define editable configurations for a completed body. |
-| [copy](modeling.md#body-copy) | `shape.copy(*, name=None)` | Create an independent copy of a body. |
-| [face](modeling.md#body-face) | `shape.face(selector)` | Select a planar face of a body. |
-| [feature_suppress_when](modeling.md#body-feature-suppress-when) | `shape.feature_suppress_when(source, parameter, *, below)` | Suppress an applied cut when an input is below a threshold. |
-| [name](modeling.md#body-name) | `shape.name` | Read the explicitly assigned body name. |
-| [rename](modeling.md#body-rename) | `shape.rename(name)` | Assign a new name to a body. |
-| [segments](modeling.md#body-segments) | `shape.segments` | Read the names and references of original profile segments. |
-| [set](modeling.md#body-set) | `shape.set(**changes)` | Change existing model parameters after geometry is created. |
-| [vertices](modeling.md#body-vertices) | `shape.vertices` | Read the names and references of original profile vertices. |
-| [with_appearance](modeling.md#body-with-appearance) | `shape.with_appearance(color)` | Set the display color of a completed body. |
-| [with_material](modeling.md#body-with-material) | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to a completed body. |
+| [configure](modeling.md#shape3d-configure) | `shape.configure(*, active, columns, rows, drives=None)` | Define editable configurations for a completed body. |
+| [copy](modeling.md#shape3d-copy) | `shape.copy(*, name=None)` | Create an independent copy of a body. |
+| [face](modeling.md#shape3d-face) | `shape.face(selector)` | Select a planar face of a body. |
+| [feature_suppress_when](modeling.md#shape3d-feature-suppress-when) | `shape.feature_suppress_when(source, parameter, *, below)` | Suppress an applied cut when an input is below a threshold. |
+| [name](modeling.md#shape3d-name) | `shape.name` | Read the explicitly assigned body name. |
+| [rename](modeling.md#shape3d-rename) | `shape.rename(name)` | Assign a new name to a body. |
+| [segments](modeling.md#shape3d-segments) | `shape.segments` | Read the names and references of original profile segments. |
+| [set](modeling.md#shape3d-set) | `shape.set(**changes)` | Change existing model parameters after geometry is created. |
+| [vertices](modeling.md#shape3d-vertices) | `shape.vertices` | Read the names and references of original profile vertices. |
+| [with_appearance](modeling.md#shape3d-with-appearance) | `shape.with_appearance(color)` | Set the display color of a completed body. |
+| [with_material](modeling.md#shape3d-with-material) | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to a completed body. |
 
 ## Booleans
 
@@ -255,7 +255,7 @@ Snapshot: **step0185**
 | [Faces](modeling.md#geometry-faces) | `Faces.TOP` |
 | [Keep](modeling.md#geometry-keep) | `Keep.POSITIVE` |
 | [Plane](modeling.md#geometry-plane) | `Plane.XY` |
-| [Reference](modeling.md#geometry-reference) | `Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)` |
+| [Reference](modeling.md#geometry-reference) | `Reference(owner: Shape3DIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)` |
 | [ScalePivot](modeling.md#geometry-scalepivot) | `ScalePivot(kind: Literal['center', 'vertex'], anchor: Anchor | None)` |
 | [ToObject](modeling.md#geometry-toobject) | `ToObject(reference: Plane | ConstructionPlane, offset: Scalar)` |
 | [Vector](modeling.md#geometry-vector) | `Vector(x: float, y: float, z: float)` |

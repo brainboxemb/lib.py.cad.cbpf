@@ -651,11 +651,11 @@ Alias for Anchor.FRONT.
 
 An unresolved native planar face on an exact authored Shape snapshot.
 
-### `__init__(owner: ShapeIR, selector: Faces, local: bool) -> None`
+### `__init__(owner: Shape3DIR, selector: Faces, local: bool) -> None`
 
 
 
-- `owner: ShapeIR`
+- `owner: Shape3DIR`
 - `selector: Faces`
 - `local: bool`
 ## cbpf.Faces
@@ -812,9 +812,9 @@ Args:
     name: Optional name of a standalone new body.
 
 Returns:
-    One Shape with ordered section dependencies, usable in a join or cut.
+    One Shape3D with ordered section dependencies, usable in a join or cut.
 
-### `Loft(sections: list[Sketch], name: str | None) -> Shape`
+### `Loft(sections: list[Sketch], name: str | None) -> Shape3D`
 
 Connect two completed closed profiles with one solid loft.
 
@@ -823,7 +823,7 @@ Args:
     name: Optional name of a standalone new body.
 
 Returns:
-    One Shape with ordered section dependencies, usable in a join or cut.
+    One Shape3D with ordered section dependencies, usable in a join or cut.
 
 ## cbpf.Material
 
@@ -935,12 +935,12 @@ Set absolute origin and optionally absolute XYZ orientation.
 
 A cardinal datum on one exact body in a semantic occurrence path.
 
-### `__init__(path: tuple[ComponentIR | OccurrenceIR, ...], shape: ShapeIR, anchor: Anchor) -> None`
+### `__init__(path: tuple[ComponentIR | OccurrenceIR, ...], shape: Shape3DIR, anchor: Anchor) -> None`
 
 
 
 - `path: tuple[ComponentIR | OccurrenceIR, ...]`
-- `shape: ShapeIR`
+- `shape: Shape3DIR`
 - `anchor: Anchor`
 ## cbpf.OccurrencePattern
 
@@ -954,15 +954,19 @@ Return the immutable occurrence-pattern intent.
 
 
 
-## cbpf.OpenSketchChain
+## cbpf.OperationReference
 
-An exact completed chain owned by one standalone sketch.
+Owner-local reference to an authored sketch-level operation.
 
-### `contour_flange(distance: Scalar, thickness: Scalar, bend_radius: Scalar, k_factor: Scalar, rule_name: str, flip: bool, reverse: bool) -> Shape`
+### `select(indices: list[tuple[int, int]]) -> ProfileSelection`
 
-Create a native sheet along the open chain.
+Select initial normal grid positions for extrusion.
 
-### `__init__(_owner: Sketch, _intent: OpenChainIR) -> None`
+### `exclude(indices: list[tuple[int, int]]) -> ProfileSelection`
+
+Select remaining initial normal grid positions for extrusion.
+
+### `__init__(_owner: Sketch, _index: int) -> None`
 
 
 
@@ -980,7 +984,7 @@ Args:
 Returns:
     Exact ellipse, signed or symmetric extrusion and native shell.
 
-### `OvalTube(width: Scalar, depth: Scalar, wall: Scalar, h: Scalar, anchor: Anchor | str) -> Shape`
+### `OvalTube(width: Scalar, depth: Scalar, wall: Scalar, h: Scalar, anchor: Anchor | str) -> Shape3D`
 
 Create a true elliptical tube with constant inward wall thickness.
 
@@ -1009,14 +1013,51 @@ Args:
 
 ## cbpf.Path2D
 
-Create one closed contour from declarative connected elements.
+A closed authored contour or a completed owner-local open path.
 
 ### `__init__(elements: Sequence[PathElement]) -> None`
 
-Create a closed path.
+Create a closed path from Start, line/arc elements and Close.
+
+### `copy() -> Self`
+
+Create an independent authored contour, preserving scalar dependencies.
+
+### `mirror(axis: Axis) -> Self`
+
+Reflect across a local sketch axis through the origin.
 
 Args:
-    elements: Ordered Start, line/arc elements and final Close.
+    axis: Axis.X reflects Y; Axis.Y reflects X.
+
+Returns:
+    The same active sketch handle, or a new standalone value.
+
+### `contour_flange(distance: Scalar, thickness: Scalar, bend_radius: Scalar, k_factor: Scalar, rule_name: str, flip: bool, reverse: bool) -> Shape3D`
+
+Create a native sheet along the open chain.
+
+- `vertices: NamedReferences[VertexReference]`
+- `segments: NamedReferences[SegmentReference]`
+## cbpf.PathBuilder
+
+Owner-local builder for one connected open sketch chain.
+
+### `__init__(owner: Sketch, start: tuple[Scalar, Scalar]) -> None`
+
+Start the chain at an authored sketch-local point.
+
+### `line_to(end: tuple[Scalar, Scalar]) -> PathBuilder`
+
+Append a straight segment to an absolute sketch-local point.
+
+### `tangent_arc_to(end: tuple[Scalar, Scalar]) -> PathBuilder`
+
+Append a tangent arc after a line, with a fixed numeric endpoint.
+
+### `finish() -> Path2D`
+
+Freeze this chain without inventing a closing segment.
 
 ## cbpf.PlacedHole
 
@@ -1042,7 +1083,7 @@ Translate all entries relatively in owner coordinates.
 
 Rotate entries and drill directions about the first entry, in XYZ order.
 
-### `to_ir(source: ShapeIR) -> HoleIR`
+### `to_ir(source: Shape3DIR) -> HoleIR`
 
 Bind one operation to the exact authored receiver.
 
@@ -1058,7 +1099,7 @@ Bind one operation to the exact authored receiver.
 
 Apply a placed feature to its receiver with +.
 
-### `to_ir(source: ShapeIR) -> PlasticIR`
+### `to_ir(source: Shape3DIR) -> PlasticIR`
 
 Retain the exact source body and native feature intent.
 
@@ -1114,6 +1155,14 @@ Create a closed polygon.
 Args:
     points: Named or unnamed vertices; names also label outgoing edges.
 
+## cbpf.ProfileSelection
+
+Owner-local selection for a subsequent sketch extrusion.
+
+### `__init__(_owner: Sketch, _intent: ProfileSelectionIR) -> None`
+
+
+
 ## cbpf.RIGHT
 
 Alias for Anchor.RIGHT.
@@ -1132,7 +1181,7 @@ Args:
 Returns:
     One native box followed by an inward shell.
 
-### `RectTube(width: Scalar, depth: Scalar, wall: Scalar, h: Scalar, anchor: Anchor | str) -> Shape`
+### `RectTube(width: Scalar, depth: Scalar, wall: Scalar, h: Scalar, anchor: Anchor | str) -> Shape3D`
 
 Create a sharp-corner rectangular tube with native inward wall thickness.
 
@@ -1189,11 +1238,11 @@ Return the reference point and its outward-facing coordinate system.
 
 Return the reference name and body definition as a dictionary.
 
-### `__init__(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back']) -> None`
+### `__init__(owner: Shape3DIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back']) -> None`
 
 
 
-- `owner: ShapeIR`
+- `owner: Shape3DIR`
 - `name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back']`
 - `is_extrusion_datum: bool`
 ## cbpf.RegularPolygon2D
@@ -1282,11 +1331,11 @@ Return the completed immutable sketch.
 Raises:
     ForgeError: The context has not successfully completed.
 
-### `chain(start: tuple[Scalar, Scalar]) -> SketchChain`
+### `chain(start: tuple[Scalar, Scalar]) -> PathBuilder`
 
 Start one connected open chain within this standalone sketch.
 
-### `line(start: tuple[Scalar, Scalar], end: tuple[Scalar, Scalar]) -> OpenSketchChain`
+### `line(start: tuple[Scalar, Scalar], end: tuple[Scalar, Scalar]) -> Path2D`
 
 Author one straight line using the existing open-chain lifecycle.
 
@@ -1297,7 +1346,7 @@ Args:
 Returns:
     The finished owner-local line.
 
-### `sheet_metal(thickness: Scalar, bend_radius: Scalar, k_factor: Scalar, rule_name: str) -> Shape`
+### `sheet_metal(thickness: Scalar, bend_radius: Scalar, k_factor: Scalar, rule_name: str) -> Shape3D`
 
 Create a native sheet from one completed standalone XY blank.
 
@@ -1310,7 +1359,7 @@ Args:
 Returns:
     The authored native sheet body.
 
-### `extrude(distance: Scalar | tuple[ExtentSide, ExtentSide] | None, through_all: bool, dir: Direction | None, name: str | None, profiles: list[tuple[float, float]] | SketchProfileSelection | None, taper_deg: Scalar, start_offset: Scalar, from_object: Plane | ConstructionPlane | None, to_next: bool) -> Shape`
+### `extrude(distance: Scalar | tuple[ExtentSide, ExtentSide] | None, through_all: bool, dir: Direction | None, name: str | None, profiles: list[tuple[float, float]] | ProfileSelection | None, taper_deg: Scalar, start_offset: Scalar, from_object: Plane | ConstructionPlane | None, to_next: bool) -> Shape3D`
 
 Extrude a completed sketch into solid geometry.
 
@@ -1329,10 +1378,10 @@ Args:
         rectangle or circle without pattern or region selection.
 
 Returns:
-    An extrusion Shape, including separate independent text solids,
+    An extrusion Shape3D, including separate independent text solids,
     or a deferred through-all tool for subtraction.
 
-### `revolve(axis: Axis | AxisLine, angle: Scalar, sym: bool, name: str | None) -> Shape`
+### `revolve(axis: Axis | AxisLine, angle: Scalar, sym: bool, name: str | None) -> Shape3D`
 
 Revolve a completed closed profile around a coplanar axis.
 
@@ -1344,9 +1393,9 @@ Args:
     name: Optional name of a new standalone body.
 
 Returns:
-    A Shape, usable directly in an explicit join or cut.
+    A Shape3D, usable directly in an explicit join or cut.
 
-### `linear_pattern(source: Shape2D | SketchPattern, count: Scalar | None, spacing: Scalar | None, extent: Scalar | None, spacing_list: list[Scalar] | None, copy_at_end: bool, direction: Axis | Vector, alignment: str, reversed: bool, auto_suppress: bool) -> SketchPattern`
+### `linear_pattern(source: Shape2D | OperationReference, count: Scalar | None, spacing: Scalar | None, extent: Scalar | None, spacing_list: list[Scalar] | None, copy_at_end: bool, direction: Axis | Vector, alignment: str, reversed: bool, auto_suppress: bool) -> OperationReference`
 
 Repeat sketch geometry along one local in-plane direction.
 
@@ -1366,7 +1415,7 @@ Args:
 Returns:
     Handle to the associative row and its original source.
 
-### `rectangular_pattern(source: Shape2D | SketchPattern, count: tuple[Scalar | None, Scalar | None] | None, spacing: Scalar | tuple[Scalar | None, Scalar | None] | None, extent: tuple[Scalar | None, Scalar | None] | None, spacing_list: tuple[list[Scalar] | None, list[Scalar] | None] | None, copy_at_end: bool | tuple[bool, bool], alignment: str | tuple[str, str], reversed: bool | tuple[bool, bool], suppress: list[tuple[int, int]] | None) -> SketchPattern`
+### `rectangular_pattern(source: Shape2D | OperationReference, count: tuple[Scalar | None, Scalar | None] | None, spacing: Scalar | tuple[Scalar | None, Scalar | None] | None, extent: tuple[Scalar | None, Scalar | None] | None, spacing_list: tuple[list[Scalar] | None, list[Scalar] | None] | None, copy_at_end: bool | tuple[bool, bool], alignment: str | tuple[str, str], reversed: bool | tuple[bool, bool], suppress: list[tuple[int, int]] | None) -> OperationReference`
 
 Repeat geometry along the two orthogonal local sketch axes.
 
@@ -1384,57 +1433,13 @@ Args:
 Returns:
     Handle to the associative grid and its original source.
 
-### `circular_pattern(source: Shape2D | SketchPattern, count: Scalar, center: tuple[float, float] | None, angle: Scalar, alignment: str, reversed: bool) -> SketchPattern`
+### `circular_pattern(source: Shape2D | OperationReference, count: Scalar, center: tuple[float, float] | None, angle: Scalar, alignment: str, reversed: bool) -> OperationReference`
 
 Repeat sketch geometry around a fixed local center.
 
-### `mirror(source: Shape2D | SketchPattern, axis: Axis) -> SketchPattern`
+### `mirror(source: Shape2D | OperationReference, axis: Axis) -> OperationReference`
 
-Return only native reflected copies across a local X or Y axis.
-
-## cbpf.SketchChain
-
-Owner-local builder for one connected open sketch chain.
-
-### `__init__(owner: Sketch, start: tuple[Scalar, Scalar]) -> None`
-
-Start the chain at an authored sketch-local point.
-
-### `line_to(end: tuple[Scalar, Scalar]) -> SketchChain`
-
-Append a straight segment to an absolute sketch-local point.
-
-### `tangent_arc_to(end: tuple[Scalar, Scalar]) -> SketchChain`
-
-Append a tangent arc after a line, with a fixed numeric endpoint.
-
-### `finish() -> OpenSketchChain`
-
-Freeze this chain without inventing a closing segment.
-
-## cbpf.SketchPattern
-
-Handle for repeated source-inclusive or mirror-copy sketch curves.
-
-### `select(indices: list[tuple[int, int]]) -> SketchProfileSelection`
-
-Select initial normal grid positions for extrusion.
-
-### `exclude(indices: list[tuple[int, int]]) -> SketchProfileSelection`
-
-Select remaining initial normal grid positions for extrusion.
-
-### `__init__(_owner: Sketch, _index: int) -> None`
-
-
-
-## cbpf.SketchProfileSelection
-
-Owner-local selection for a subsequent sketch extrusion.
-
-### `__init__(_owner: Sketch, _intent: PatternProfileSelectionIR) -> None`
-
-
+Return only reflected copies across a local X or Y axis.
 
 ## cbpf.SlotArcCenter2D
 
@@ -1533,7 +1538,7 @@ Args:
 Returns:
     One solid composed of two native extrusions.
 
-### `TaperedBox(length: Scalar, width: Scalar, height: Scalar, from_z: Scalar, inset: Scalar, anchor: Anchor | str, name: str | None) -> Shape`
+### `TaperedBox(length: Scalar, width: Scalar, height: Scalar, from_z: Scalar, inset: Scalar, anchor: Anchor | str, name: str | None) -> Shape3D`
 
 Create a rectangular solid with a straight base and inward drafted top.
 
@@ -1610,7 +1615,7 @@ Args:
 Returns:
     One native cylinder followed by an inward shell.
 
-### `Tube(d: Scalar, wall: Scalar, h: Scalar, axis: Axis, anchor: Anchor | str) -> Shape`
+### `Tube(d: Scalar, wall: Scalar, h: Scalar, axis: Axis, anchor: Anchor | str) -> Shape3D`
 
 Create a round tube using an inward shell with both axial ends open.
 
@@ -1941,7 +1946,7 @@ Returns:
 Raises:
     ForgeError: Invalid ownership, operand identity or final metadata.
 
-### `cut(targets: tuple[Shape, ...], tool: Shape) -> Shape`
+### `cut(targets: tuple[Shape3D, ...], tool: Shape3D) -> Shape3D`
 
 Remove material from several distinct shapes with one cutting tool.
 
@@ -2063,15 +2068,15 @@ Compatibility API: save the active native design to a chosen path.
 Compatibility API: capture a PNG to a chosen path.
 
 - `session_directory: Path | None`
-## cbpf.frontend.bodies.shape.Shape
+## cbpf.frontend.shapes.shape3d.Shape3D
 
 A geometry object with shared placement and composition operations.
 
-### `__init__(intent: ShapeIR) -> None`
+### `__init__(intent: Shape3DIR) -> None`
 
 Own one immutable backend-neutral shape definition.
 
-### `set(changes: Scalar) -> Shape`
+### `set(changes: Scalar) -> Shape3D`
 
 Change existing model parameters after native construction.
 
@@ -2081,7 +2086,7 @@ Args:
 Returns:
     The same completed shape.
 
-### `feature_suppress_when(source: Shape | PlacedHole, parameter: Scalar, below: float) -> Shape`
+### `feature_suppress_when(source: Shape3D | PlacedHole, parameter: Scalar, below: float) -> Shape3D`
 
 Switch the final applied cut below an existing parameter threshold.
 
@@ -2093,7 +2098,7 @@ Args:
 Returns:
     The same final shape with its automatic native switch.
 
-### `configure(active: str, columns: tuple[Parameter | Feature, ...], rows: dict[str, tuple[Cell, ...]], drives: dict[str, tuple[Parameter, Cell]] | None) -> Shape`
+### `configure(active: str, columns: tuple[Parameter | Feature, ...], rows: dict[str, tuple[Cell, ...]], drives: dict[str, tuple[Parameter, Cell]] | None) -> Shape3D`
 
 Attach one native-editable configuration to the final body.
 
@@ -2106,28 +2111,28 @@ Args:
 Returns:
     The same final shape, with document configuration metadata.
 
-### `__add__(other: Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature) -> Shape`
+### `__add__(other: Shape3D | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature) -> Shape3D`
 
 Join a shape or apply a placed native feature.
 
-### `__or__(other: Shape) -> Shape`
+### `__or__(other: Shape3D) -> Shape3D`
 
 Form a Boolean union of two shapes.
 
-### `__sub__(other: Shape) -> Shape`
+### `__sub__(other: Shape3D) -> Shape3D`
 
 Subtract a solid shape; apply native holes using + instead.
 
-### `__and__(other: Shape) -> Shape`
+### `__and__(other: Shape3D) -> Shape3D`
 
 Keep the geometry shared by both shapes.
 
-### `move(x: Scalar, y: Scalar, z: Scalar) -> Shape`
+### `move(x: Scalar, y: Scalar, z: Scalar) -> Shape3D`
 
-Return a new Shape at a relative XYZ displacement in mm.
+Return a new Shape3D at a relative XYZ displacement in mm.
 
-Primitive moves set initial placement; composite moves preserve
-an ordered body operation in history.
+Retain the source and relative displacement. The backend may use
+the calculated initial placement when no earlier result is required.
 
 Args:
     x: Relative displacement along X.
@@ -2137,7 +2142,7 @@ Args:
 Returns:
     A translated shape without modifying the original.
 
-### `rotate(axis: Axis | None, angle: Scalar | None, x: Scalar | None, y: Scalar | None, z: Scalar | None) -> Shape`
+### `rotate(axis: Axis | None, angle: Scalar | None, x: Scalar | None, y: Scalar | None, z: Scalar | None) -> Shape3D`
 
 Rotate around the authored origin, using axis-angle or keyword XYZ.
 
@@ -2154,7 +2159,7 @@ Returns:
 Raises:
     ForgeError: Invalid or mixed rotation forms, or invalid angles.
 
-### `scale(factor: Scalar | tuple[Scalar, Scalar, Scalar], origin: XYZ | ScalePivot) -> Shape`
+### `scale(factor: Scalar | tuple[Scalar, Scalar, Scalar], origin: XYZ | ScalePivot) -> Shape3D`
 
 Scale material uniformly or along owner-local XYZ axes.
 
@@ -2165,7 +2170,7 @@ Args:
 Returns:
     The same material receiver, retaining ordered rigid-transform composition.
 
-### `split(plane: Plane | ConstructionPlane, keep: Keep) -> Shape`
+### `split(plane: Plane | ConstructionPlane, keep: Keep) -> Shape3D`
 
 Partition the current shape with an editable owner-local plane.
 
@@ -2179,7 +2184,7 @@ Returns:
 Raises:
     ForgeError: Invalid ownership, plane or terminal result use.
 
-### `mirror(plane: Plane | ConstructionPlane, source: Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None, feature: Feature | None) -> Shape`
+### `mirror(plane: Plane | ConstructionPlane, source: Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None, feature: Feature | None) -> Shape3D`
 
 Reflect a body or exact applied operations in its owning component.
 
@@ -2191,7 +2196,7 @@ Args:
 Returns:
     Reflected body, or the same receiver with reflected features.
 
-### `rename(name: str) -> Shape`
+### `rename(name: str) -> Shape3D`
 
 Return an immutable handle with a new authored body name.
 
@@ -2201,7 +2206,7 @@ Args:
 Returns:
     A renamed shape replacing the source among authored roots.
 
-### `with_material(name: str, density_g_cm3: float, color: str | None) -> Shape`
+### `with_material(name: str, density_g_cm3: float, color: str | None) -> Shape3D`
 
 Assign physical material intent to the final body.
 
@@ -2213,7 +2218,7 @@ Args:
 Returns:
     A new shape with unchanged geometry.
 
-### `with_appearance(color: str) -> Shape`
+### `with_appearance(color: str) -> Shape3D`
 
 Override the final body's display color independently of material.
 
@@ -2223,7 +2228,7 @@ Args:
 Returns:
     A new shape with unchanged geometry and density.
 
-### `copy(name: str | None) -> Shape`
+### `copy(name: str | None) -> Shape3D`
 
 Return an independent copy without consuming the source body.
 
@@ -2233,7 +2238,7 @@ Args:
 Returns:
     A new shape retaining an explicit source dependency.
 
-### `at(x: Scalar, y: Scalar, z: Scalar, anchor: Anchor | str | None) -> Shape`
+### `at(x: Scalar, y: Scalar, z: Scalar, anchor: Anchor | str | None) -> Shape3D`
 
 Return a shape positioned at absolute XYZ coordinates in mm.
 
@@ -2249,7 +2254,7 @@ Returns:
 Raises:
     ForgeError: Invalid coordinates or an explicit composite anchor.
 
-### `attach(target: Reference, child: Reference) -> Shape`
+### `attach(target: Reference, child: Reference) -> Shape3D`
 
 Mate two object-owned datums, returning a new positioned child.
 
@@ -2263,7 +2268,7 @@ Returns:
 Raises:
     ForgeError: Invalid ownership or unsupported attachment.
 
-### `on(target: Reference, x: Scalar, y: Scalar) -> Shape`
+### `on(target: Reference, x: Scalar, y: Scalar) -> Shape3D`
 
 Place the local bottom on a target datum with local XY offsets.
 
@@ -2275,7 +2280,7 @@ Args:
 Returns:
     A new oriented child, without an implicit Boolean.
 
-### `align(target: Reference, child: Reference) -> Shape`
+### `align(target: Reference, child: Reference) -> Shape3D`
 
 Align parallel datum planes while retaining child orientation.
 
@@ -2299,7 +2304,7 @@ Args:
 Returns:
     An immutable unresolved face reference, not a construction datum.
 
-### `linear_pattern(source: Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None, count: Scalar | None, spacing: Scalar | None, extent: Scalar | None, spacing_list: list[Scalar] | None, copy_at_end: bool, direction: Axis | Vector, alignment: str, reversed: bool, feature: Feature | None, suppress: list[int] | None) -> Shape`
+### `linear_pattern(source: Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None, count: Scalar | None, spacing: Scalar | None, extent: Scalar | None, spacing_list: list[Scalar] | None, copy_at_end: bool, direction: Axis | Vector, alignment: str, reversed: bool, feature: Feature | None, suppress: list[int] | None) -> Shape3D`
 
 Repeat the body or an applied operation along one local direction.
 
@@ -2307,15 +2312,15 @@ Specify count and spacing, count and extent, count and a list of gaps,
 or spacing and extent with an optional final copy at the end.
 Count includes the original; count one retains an editable pattern.
 
-### `rectangular_pattern(source: Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None, count: tuple[Scalar | None, Scalar | None] | None, spacing: Scalar | tuple[Scalar | None, Scalar | None] | None, extent: tuple[Scalar | None, Scalar | None] | None, spacing_list: tuple[list[Scalar] | None, list[Scalar] | None] | None, copy_at_end: bool | tuple[bool, bool], plane: Plane, alignment: str | tuple[str, str], reversed: bool | tuple[bool, bool], feature: Feature | None, suppress: list[tuple[int, int]] | None) -> Shape`
+### `rectangular_pattern(source: Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None, count: tuple[Scalar | None, Scalar | None] | None, spacing: Scalar | tuple[Scalar | None, Scalar | None] | None, extent: tuple[Scalar | None, Scalar | None] | None, spacing_list: tuple[list[Scalar] | None, list[Scalar] | None] | None, copy_at_end: bool | tuple[bool, bool], plane: Plane, alignment: str | tuple[str, str], reversed: bool | tuple[bool, bool], feature: Feature | None, suppress: list[tuple[int, int]] | None) -> Shape3D`
 
 Repeat the body or an applied operation on two local plane axes.
 
-### `circular_pattern(source: Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None, count: Scalar, angle: Scalar, axis: Axis | Vector, alignment: str, reversed: bool, feature: Feature | None, suppress: list[int] | None) -> Shape`
+### `circular_pattern(source: Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None, count: Scalar, angle: Scalar, axis: Axis | Vector, alignment: str, reversed: bool, feature: Feature | None, suppress: list[int] | None) -> Shape3D`
 
 Repeat the body or an applied operation around the owner origin.
 
-### `path_pattern(source: Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None, path: Sketch, count: Scalar, spacing: Scalar, feature: Feature | None, suppress: list[int] | None) -> Shape`
+### `path_pattern(source: Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None, path: Sketch, count: Scalar, spacing: Scalar, feature: Feature | None, suppress: list[int] | None) -> Shape3D`
 
 Repeat a body or applied operation along one completed contour sketch.
 
@@ -2323,7 +2328,7 @@ The original is included. Spacing is measured along the path.
 The initial contract retains identical orientation and uses a
 principal-plane, unrounded, closed Polygon2D/Path2D contour.
 
-### `fillet(radius: Scalar, edges: Edges | Anchor | list[tuple[float, float, float]], tangent_chain: bool, name: str | None) -> Shape`
+### `fillet(radius: Scalar, edges: Edges | Anchor | list[tuple[float, float, float]], tangent_chain: bool, name: str | None) -> Shape3D`
 
 Round selected edges with one exact radius in mm.
 
@@ -2333,7 +2338,7 @@ The optional name labels this operation, not the result body.
 A list of XYZ points selects
 fixed locations in the owning component's coordinates.
 
-### `chamfer(distance: Scalar, distance2: Scalar | None, flip: bool, edges: Edges | Anchor | list[tuple[float, float, float]], tangent_chain: bool, name: str | None) -> Shape`
+### `chamfer(distance: Scalar, distance2: Scalar | None, flip: bool, edges: Edges | Anchor | list[tuple[float, float, float]], tangent_chain: bool, name: str | None) -> Shape3D`
 
 Bevel selected edges with equal or two independent setbacks in mm.
 
@@ -2343,7 +2348,7 @@ The same owner-local selection vocabulary as fillet is used.
 Set tangent_chain=True to include native tangent continuations.
 The optional name labels this operation, not the result body.
 
-### `draft(angle_deg: Scalar, faces: Faces | SegmentReference | list[Faces | SegmentReference] | tuple[Faces | SegmentReference, ...], neutral_plane: Plane | ConstructionPlane, pull: Axis | Vector | None) -> Shape`
+### `draft(angle_deg: Scalar, faces: Faces | SegmentReference | list[Faces | SegmentReference] | tuple[Faces | SegmentReference, ...], neutral_plane: Plane | ConstructionPlane, pull: Axis | Vector | None) -> Shape3D`
 
 Tilt selected planar faces about a neutral plane.
 
@@ -2357,7 +2362,7 @@ Args:
 Returns:
     The same body history with the Draft operation.
 
-### `shell(thickness: Scalar, open: Faces | list[Faces] | tuple[Faces, ...]) -> Shape`
+### `shell(thickness: Scalar, open: Faces | list[Faces] | tuple[Faces, ...]) -> Shape3D`
 
 Create a native inward shell with the selected faces removed.
 
@@ -2368,7 +2373,7 @@ Args:
 Returns:
     The same body history with the native shell operation.
 
-### `fold(line: OpenSketchChain | tuple[FixedPoint, FixedPoint] | list[FixedPoint], angle: Scalar, fixed: FixedPoint | None, position: str, flip: bool) -> Shape`
+### `fold(line: Path2D | tuple[FixedPoint, FixedPoint] | list[FixedPoint], angle: Scalar, fixed: FixedPoint | None, position: str, flip: bool) -> Shape3D`
 
 Fold existing sheet material along a straight line.
 
@@ -2382,7 +2387,7 @@ Args:
 Returns:
     The same sheet body with its authored fold history.
 
-### `flange(edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges, height: Scalar, angle: Scalar, height_from: str | None, position: str | None, flip: bool) -> Shape`
+### `flange(edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges, height: Scalar, angle: Scalar, height_from: str | None, position: str | None, flip: bool) -> Shape3D`
 
 Add native edge flanges to existing sheet material.
 
@@ -2397,7 +2402,7 @@ Args:
 Returns:
     The same sheet body with its authored flange history.
 
-### `hem(edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges, length: Scalar, gap: Scalar | None, flip: bool) -> Shape`
+### `hem(edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges, length: Scalar, gap: Scalar | None, flip: bool) -> Shape3D`
 
 Fold native sheet edges back through 180 degrees.
 
@@ -2410,7 +2415,7 @@ Args:
 Returns:
     The same sheet body with its authored hem history.
 
-### `path_flange(edge: XYZ, path: OpenSketchChain, radius: Scalar | None) -> Shape`
+### `path_flange(edge: XYZ, path: Path2D, radius: Scalar | None) -> Shape3D`
 
 Add a native flange along a completed straight-segment path.
 
@@ -2422,7 +2427,7 @@ Args:
 Returns:
     The same sheet body with its authored path flange history.
 
-### `perforate(diameter: Scalar, pitch: Scalar, margin: Scalar | None, pattern: str) -> Shape`
+### `perforate(diameter: Scalar, pitch: Scalar, margin: Scalar | None, pattern: str) -> Shape3D`
 
 Add native sheet manufacturing perforation metadata.
 
@@ -2436,14 +2441,14 @@ Returns:
     The same sheet body with authored manufacturing intent, not
     physical holes in its 3D boundary representation.
 
-### `to_ir() -> ShapeIR`
+### `to_ir() -> Shape3DIR`
 
 Return the immutable intent; no second tree is built.
 
 - `vertices: NamedReferences[VertexReference]`
 - `segments: NamedReferences[SegmentReference]`
-- `positive: Shape`
-- `negative: Shape`
+- `positive: Shape3D`
+- `negative: Shape3D`
 - `name: str | None`
 - `origin: Reference`
 - `center: Reference`
@@ -2593,11 +2598,11 @@ Expose the dependency without sharing its private receiver history.
 
 Retain the source dependency for inspection.
 
-### `__init__(source: ShapeIR) -> None`
+### `__init__(source: Shape3DIR) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 ## cbpf.ir.BodyMirrorIR
 
 An ordered reflection of one previously constructed body.
@@ -2622,42 +2627,12 @@ Reflect the authored datum without evaluating symbolic coordinates.
 
 Retain the native reflection dependency.
 
-### `__init__(source: ShapeIR, plane: Plane | ConstructionPlaneIR) -> None`
+### `__init__(source: Shape3DIR, plane: Plane | ConstructionPlaneIR) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `plane: Plane | ConstructionPlaneIR`
-## cbpf.ir.BodyMoveIR
-
-An ordered relative translation of a previously constructed body.
-
-### `lineage() -> Lineage`
-
-Preserve the authored receiver through a transformation.
-
-### `origin_coordinates() -> ScalarXYZ`
-
-Translate the authored source datum without evaluating expressions.
-
-### `scale_pivot_relative(anchor: Anchor, pivot: ScalePivot) -> ScalarXYZ`
-
-Translation preserves a point relative to the authored origin.
-
-### `transform_datum(origin: ScalarXYZ, basis: Frame) -> tuple[ScalarXYZ, Frame]`
-
-Translate the authored point without changing the datum orientation.
-
-### `to_dict() -> dict[str, object]`
-
-Retain the source history and relative displacement.
-
-### `__init__(source: ShapeIR, offset: ScalarXYZ) -> None`
-
-
-
-- `source: ShapeIR`
-- `offset: ScalarXYZ`
 ## cbpf.ir.BodyPatternIR
 
 Repeat one body or exact applied operations in its history.
@@ -2674,11 +2649,11 @@ Evaluate one authored linear direction without freezing expressions.
 
 Distinguish a feature repetition from a whole-body repetition.
 
-### `feature_sources() -> tuple[ShapeIR, ...]`
+### `feature_sources() -> tuple[Shape3DIR, ...]`
 
 Resolve the selected operations using the same offsets as FeatureMirrorIR.
 
-### `feature_source() -> ShapeIR`
+### `feature_source() -> Shape3DIR`
 
 Return the sole selected operation when a command requires one.
 
@@ -2694,11 +2669,11 @@ Represent omitted positions on a grid, using one row for other modes.
 
 Order initial positions by authored axis or path travel direction.
 
-### `__init__(source: ShapeIR, kind: Literal['linear', 'rectangular', 'circular', 'path'], counts: tuple[ScalarValue | None, ...], spacing: tuple[ScalarValue | None, ...], direction: XYZ, direction2: XYZ | None, angle: ScalarValue, alignment: tuple[str, ...], reversed: tuple[bool, ...], path: SketchIR | None, operation_refs: tuple[int, ...] | None, suppress: tuple[int | tuple[int, int], ...], extent: ScalarValue | None, spacing_list: tuple[ScalarValue, ...] | None, copy_at_end: bool, extent2: ScalarValue | None, spacing_list2: tuple[ScalarValue, ...] | None, copy_at_end2: bool) -> None`
+### `__init__(source: Shape3DIR, kind: Literal['linear', 'rectangular', 'circular', 'path'], counts: tuple[ScalarValue | None, ...], spacing: tuple[ScalarValue | None, ...], direction: XYZ, direction2: XYZ | None, angle: ScalarValue, alignment: tuple[str, ...], reversed: tuple[bool, ...], path: SketchIR | None, operation_refs: tuple[int, ...] | None, suppress: tuple[int | tuple[int, int], ...], extent: ScalarValue | None, spacing_list: tuple[ScalarValue, ...] | None, copy_at_end: bool, extent2: ScalarValue | None, spacing_list2: tuple[ScalarValue, ...] | None, copy_at_end2: bool) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `kind: Literal['linear', 'rectangular', 'circular', 'path']`
 - `counts: tuple[ScalarValue | None, ...]`
 - `spacing: tuple[ScalarValue | None, ...]`
@@ -2734,11 +2709,11 @@ A label change preserves the source's point and orientation.
 
 Retain the source dependency and requested label.
 
-### `__init__(source: ShapeIR, name: str) -> None`
+### `__init__(source: Shape3DIR, name: str) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `name: str`
 ## cbpf.ir.BodyRotateIR
 
@@ -2760,11 +2735,11 @@ Rotate the authored datum about the exact source's authored origin.
 
 Retain the source and degrees, not native identities.
 
-### `__init__(source: ShapeIR, angles: ScalarXYZ) -> None`
+### `__init__(source: Shape3DIR, angles: ScalarXYZ) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `angles: ScalarXYZ`
 ## cbpf.ir.BooleanIR
 
@@ -2794,7 +2769,7 @@ Keep the authored origin of the Boolean's left operand.
 
 A join retains the existing associative support eligibility.
 
-### `associative_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame] | None`
+### `associative_datum(owner: Shape3DIR, normal: XYZ) -> tuple[ScalarXYZ, Frame] | None`
 
 Resolve the outermost support of an authored join.
 
@@ -2802,12 +2777,12 @@ Resolve the outermost support of an authored join.
 
 Preserve the authored dependency tree.
 
-### `__init__(left: ShapeIR, right: ShapeIR, operation: Literal['join', 'cut', 'intersect']) -> None`
+### `__init__(left: Shape3DIR, right: Shape3DIR, operation: Literal['join', 'cut', 'intersect']) -> None`
 
 
 
-- `left: ShapeIR`
-- `right: ShapeIR`
+- `left: Shape3DIR`
+- `right: Shape3DIR`
 - `operation: Literal['join', 'cut', 'intersect']`
 ## cbpf.ir.BoxIR
 
@@ -2834,7 +2809,7 @@ A complete Box corner is an actual material vertex.
 
 Return local box supports; the authored axes are Cartesian.
 
-### `associative_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame] | None`
+### `associative_datum(owner: Shape3DIR, normal: XYZ) -> tuple[ScalarXYZ, Frame] | None`
 
 Supply qualified analytic support when participating in a join.
 
@@ -2887,12 +2862,12 @@ A local solid definition with one implicit identity occurrence.
 
 Return the definition without native identities.
 
-### `__init__(name: str, objects: tuple[ShapeIR | ComponentIR | OccurrenceOperationIR, ...], occurrence_name: str | None, material: MaterialIR | None, appearance: str | None, assembly: bool, anchors: tuple[tuple[str, AnchorFrame], ...]) -> None`
+### `__init__(name: str, objects: tuple[Shape3DIR | ComponentIR | OccurrenceOperationIR, ...], occurrence_name: str | None, material: MaterialIR | None, appearance: str | None, assembly: bool, anchors: tuple[tuple[str, AnchorFrame], ...]) -> None`
 
 
 
 - `name: str`
-- `objects: tuple[ShapeIR | ComponentIR | OccurrenceOperationIR, ...]`
+- `objects: tuple[Shape3DIR | ComponentIR | OccurrenceOperationIR, ...]`
 - `occurrence_name: str | None`
 - `material: MaterialIR | None`
 - `appearance: str | None`
@@ -2931,52 +2906,6 @@ Serialize the authored geometry without numeric substitution.
 - `height: Scalar`
 - `top_diameter: Scalar`
 - `axis: Axis | Vector | str`
-## cbpf.ir.ContourIR
-
-One closed ordered contour, with names local to this owner.
-
-### `shared_vertex_index(first: str, second: str) -> int | None`
-
-Resolve authored connectivity, never coordinate coincidence or BRep.
-
-### `segment_names() -> tuple[str, ...]`
-
-Return boundary names including intended fillet arcs.
-
-### `with_position(position: tuple[float | ScalarIR, float | ScalarIR]) -> Self`
-
-Reconstruct this entity with its existing validated constructor.
-
-### `solver_seed_values() -> tuple[float | ScalarIR, ...]`
-
-Expose original closed-path coordinates, excluding generated fillets.
-
-### `to_dict() -> dict[str, object]`
-
-Preserve authored topology, names and local placement.
-
-### `__init__(vertices: tuple[ContourVertexIR, ...], segments: tuple[LineSegmentIR | ArcThroughSegmentIR, ...], position: tuple[float | ScalarIR, float | ScalarIR]) -> None`
-
-
-
-- `vertices: tuple[ContourVertexIR, ...]`
-- `segments: tuple[LineSegmentIR | ArcThroughSegmentIR, ...]`
-- `position: tuple[float | ScalarIR, float | ScalarIR]`
-## cbpf.ir.ContourVertexIR
-
-One theoretical vertex of an authored contour.
-
-### `to_dict() -> dict[str, object]`
-
-Serialize the authored vertex.
-
-### `__init__(point: tuple[float | ScalarIR, float | ScalarIR], name: str, radius: float | ScalarIR | None) -> None`
-
-
-
-- `point: tuple[float | ScalarIR, float | ScalarIR]`
-- `name: str`
-- `radius: float | ScalarIR | None`
 ## cbpf.ir.CylinderIR
 
 A centered cylinder with an authored Cartesian axis direction.
@@ -3020,11 +2949,11 @@ Expose the selected faces and authored neutral plane.
 
 Retain the authored operation and no transient face identities.
 
-### `__init__(source: ShapeIR, angle_deg: ScalarValue, faces: tuple[Faces | str, ...], neutral_plane: Plane | ConstructionPlaneIR, pull: XYZ | None) -> None`
+### `__init__(source: Shape3DIR, angle_deg: ScalarValue, faces: tuple[Faces | str, ...], neutral_plane: Plane | ConstructionPlaneIR, pull: XYZ | None) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `angle_deg: ScalarValue`
 - `faces: tuple[Faces | str, ...]`
 - `neutral_plane: Plane | ConstructionPlaneIR`
@@ -3033,7 +2962,7 @@ Retain the authored operation and no transient face identities.
 
 One native edge modification and its authored selection.
 
-### `operation_name_receiver() -> ShapeIR`
+### `operation_name_receiver() -> Shape3DIR`
 
 Expose the exact material receiver of this named modifier.
 
@@ -3049,11 +2978,11 @@ Expose the authored selection.
 
 Retain modifier intent rather than transient native edge indices.
 
-### `__init__(source: ShapeIR, size: ScalarValue, edges: Edges, kind: Literal['fillet', 'chamfer'], distance2: ScalarValue | None, flip: bool, tangent_chain: bool) -> None`
+### `__init__(source: Shape3DIR, size: ScalarValue, edges: Edges, kind: Literal['fillet', 'chamfer'], distance2: ScalarValue | None, flip: bool, tangent_chain: bool) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `size: ScalarValue`
 - `edges: Edges`
 - `kind: Literal['fillet', 'chamfer']`
@@ -3068,7 +2997,7 @@ One solid extrusion from an immutable sketch or planar expression.
 
 Keep the existing authored extrusion reference eligibility.
 
-### `associative_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame] | None`
+### `associative_datum(owner: Shape3DIR, normal: XYZ) -> tuple[ScalarXYZ, Frame] | None`
 
 Resolve the supported authored cardinal extent in owner coordinates.
 
@@ -3100,11 +3029,11 @@ Resolve only exact side extrema of a single supported profile.
 
 Retain authored distance convention and source dependency.
 
-### `__init__(source: SketchIR | ProfileIR, distance: ScalarValue | tuple[ExtentSideIR, ExtentSideIR] | None, direction: Direction | None, through_all: bool, profiles: ProfileSelectionIR | None, taper_deg: float | ScalarIR, start_offset: ScalarValue, from_object: Plane | ConstructionPlaneIR | None, to_next: bool) -> None`
+### `__init__(source: SketchIR | Shape2DIR, distance: ScalarValue | tuple[ExtentSideIR, ExtentSideIR] | None, direction: Direction | None, through_all: bool, profiles: ProfileSelectionIR | None, taper_deg: float | ScalarIR, start_offset: ScalarValue, from_object: Plane | ConstructionPlaneIR | None, to_next: bool) -> None`
 
 
 
-- `source: SketchIR | ProfileIR`
+- `source: SketchIR | Shape2DIR`
 - `distance: ScalarValue | tuple[ExtentSideIR, ExtentSideIR] | None`
 - `direction: Direction | None`
 - `through_all: bool`
@@ -3128,7 +3057,7 @@ Expose the mirror plane and exact earlier operation snapshots.
 
 Keep the original receiver and its operation history.
 
-### `feature_sources() -> tuple[ShapeIR, ...]`
+### `feature_sources() -> tuple[Shape3DIR, ...]`
 
 Resolve the selected operations in their original timeline order.
 
@@ -3136,11 +3065,11 @@ Resolve the selected operations in their original timeline order.
 
 Serialize authored selection without backend feature names.
 
-### `__init__(source: ShapeIR, plane: Plane | ConstructionPlaneIR, operation_refs: tuple[int, ...]) -> None`
+### `__init__(source: Shape3DIR, plane: Plane | ConstructionPlaneIR, operation_refs: tuple[int, ...]) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `plane: Plane | ConstructionPlaneIR`
 - `operation_refs: tuple[int, ...]`
 ## cbpf.ir.HoleIR
@@ -3163,11 +3092,11 @@ Preserve the applied native operand's exact authored identity.
 
 Retain the receiver, entry and dimensions, not backend identifiers.
 
-### `__init__(source: ShapeIR, diameter: ScalarValue | None, depth: ScalarValue | Depth, entry: ScalarXYZ, direction: XYZ | None, options: CounterboreIR | CountersinkIR | HoleThreadIR | None, face: Face | None, authored_source: object | None, tip_angle_deg: ScalarValue | None) -> None`
+### `__init__(source: Shape3DIR, diameter: ScalarValue | None, depth: ScalarValue | Depth, entry: ScalarXYZ, direction: XYZ | None, options: CounterboreIR | CountersinkIR | HoleThreadIR | None, face: Face | None, authored_source: object | None, tip_angle_deg: ScalarValue | None) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `diameter: ScalarValue | None`
 - `depth: ScalarValue | Depth`
 - `entry: ScalarXYZ`
@@ -3205,7 +3134,7 @@ Two distinct standalone closed sections in their authored order.
 
 Keep the existing authored loft reference eligibility.
 
-### `associative_datum(owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]`
+### `associative_datum(owner: Shape3DIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]`
 
 Resolve the exact authored support of the loft sections.
 
@@ -3254,6 +3183,24 @@ Return inspection data with owner-local references.
 - `active_exploded_view: str | None`
 - `parameters: tuple[ParameterIR, ...]`
 - `parameter_edit_values: tuple[tuple[tuple[str, float], ...], ...]`
+## cbpf.ir.Move3DIR
+
+An ordered relative translation of a previously constructed body.
+
+### `displacement() -> ScalarXYZ`
+
+Return the originally authored relative offset.
+
+### `to_dict() -> dict[str, object]`
+
+Retain the source history and relative displacement.
+
+### `__init__(source: Shape3DIR, offset: ScalarXYZ) -> None`
+
+
+
+- `source: Shape3DIR`
+- `offset: ScalarXYZ`
 ## cbpf.ir.OccurrenceIR
 
 Linked occurrence with copy-time inheritance or fresh identity pose.
@@ -3313,6 +3260,62 @@ Serialize the exact authored reference and symbolic quantities.
 - `count: ScalarValue`
 - `spacing: ScalarValue`
 - `direction: tuple[float, float, float]`
+## cbpf.ir.PathIR
+
+One connected planar path, with an explicit material boundary role.
+
+### `is_profile_expression() -> bool`
+
+Only closed paths describe material regions.
+
+### `shared_vertex_index(first: str, second: str) -> int | None`
+
+Resolve authored connectivity, never coordinate coincidence or BRep.
+
+### `segment_names() -> tuple[str, ...]`
+
+Return boundary names including intended fillet arcs.
+
+### `with_position(position: tuple[float | ScalarIR, float | ScalarIR]) -> Self`
+
+Reconstruct a closed path at an absolute local position.
+
+### `reflected(sx: int, sy: int) -> Self`
+
+Calculate reflected closed coordinates without freezing parameters.
+
+### `solver_seed_values() -> tuple[float | ScalarIR, ...]`
+
+Expose original coordinates and segment seeds, excluding fillets.
+
+### `to_dict() -> dict[str, object]`
+
+Keep connectivity tags while serializing only the original geometry.
+
+### `__init__(vertices: tuple[PathVertexIR, ...], segments: tuple[LineSegmentIR | ArcThroughSegmentIR | TangentArcSegmentIR, ...], position: tuple[float | ScalarIR, float | ScalarIR], closed: bool) -> None`
+
+
+
+- `vertices: tuple[PathVertexIR, ...]`
+- `segments: tuple[LineSegmentIR | ArcThroughSegmentIR | TangentArcSegmentIR, ...]`
+- `position: tuple[float | ScalarIR, float | ScalarIR]`
+- `closed: bool`
+- `points: tuple[tuple[float | ScalarIR, float | ScalarIR], ...]`
+## cbpf.ir.PathVertexIR
+
+One vertex of an authored path.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize the authored vertex.
+
+### `__init__(point: tuple[float | ScalarIR, float | ScalarIR], name: str | None, radius: float | ScalarIR | None) -> None`
+
+
+
+- `point: tuple[float | ScalarIR, float | ScalarIR]`
+- `name: str | None`
+- `radius: float | ScalarIR | None`
 ## cbpf.ir.PlacementIR
 
 An ordered rigid placement action, not a component definition.
@@ -3324,6 +3327,10 @@ Retain the target and any exact relative-placement references.
 ### `validate_in_owner(owner: _OwnerChronology, before: int) -> None`
 
 Require earlier participants and preserve placement chronology.
+
+### `evaluate(poses: OwnerPoses) -> Pose`
+
+Calculate this action's pose from the preceding owner state.
 
 ### `update_poses(poses: OwnerPoses) -> None`
 
@@ -3337,15 +3344,38 @@ Bind the existing placement payload to its target and support.
 
 Serialize target reference and ordered operation.
 
-### `__init__(target: ComponentIR | OccurrenceIR, operation: str, xyz: ScalarXYZ, rotation: tuple[float, float, float] | None, relative: RelativePlacementIR | None) -> None`
+### `__init__(target: ComponentIR | OccurrenceIR, operation: str, xyz: ScalarXYZ | None, rotation: tuple[float, float, float] | None, relative: RelativePlacementIR | None) -> None`
 
 
 
 - `target: ComponentIR | OccurrenceIR`
 - `operation: str`
-- `xyz: ScalarXYZ`
+- `xyz: ScalarXYZ | None`
 - `rotation: tuple[float, float, float] | None`
 - `relative: RelativePlacementIR | None`
+## cbpf.ir.Position3DIR
+
+An absolute target for a selected datum on the original shape.
+
+### `displacement() -> ScalarXYZ`
+
+Derive a relative offset from the requested absolute datum.
+
+### `origin_coordinates() -> ScalarXYZ`
+
+Return the requested origin without adding a cancelling displacement.
+
+### `to_dict() -> dict[str, object]`
+
+Retain the absolute coordinates and selected datum, not a derived offset.
+
+### `__init__(source: Shape3DIR, target: ScalarXYZ, anchor: Anchor | str | None) -> None`
+
+
+
+- `source: Shape3DIR`
+- `target: ScalarXYZ`
+- `anchor: Anchor | str | None`
 ## cbpf.ir.Rectangle2DIR
 
 Centered rectangle in sketch-local coordinates.
@@ -3425,14 +3455,27 @@ Resolve the selected point before this scale, retaining expressions.
 
 Retain the authored factor form, expressions and point selector.
 
-### `__init__(source: ShapeIR, factor: ScalarValue | ScalarXYZ, origin: XYZ | ScalePivot) -> None`
+### `__init__(source: Shape3DIR, factor: ScalarValue | ScalarXYZ, origin: XYZ | ScalePivot) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `factor: ScalarValue | ScalarXYZ`
 - `origin: XYZ | ScalePivot`
-## cbpf.ir.ShapeIR
+## cbpf.ir.Shape2DIR
+
+A planar geometry definition, not necessarily a material profile.
+
+### `entity_geometry() -> Entity2DIR | None`
+
+Return calculated planar entity geometry, if represented by one entity.
+
+### `is_profile_expression() -> bool`
+
+Identify a material expression without evaluating CAD geometry.
+
+- `operations: OperationCollection[OperationIR]`
+## cbpf.ir.Shape3DIR
 
 One primitive or composite geometry with local XYZ position.
 
@@ -3440,11 +3483,11 @@ One primitive or composite geometry with local XYZ position.
 
 Return names on the supported ordered material history.
 
-### `named_operations() -> tuple[tuple[str, ShapeIR], ...]`
+### `named_operations() -> tuple[tuple[str, Shape3DIR], ...]`
 
 Retain each named operation's exact authored result, newest first.
 
-### `join_operands() -> tuple[ShapeIR, ...]`
+### `join_operands() -> tuple[Shape3DIR, ...]`
 
 Return the original receiver and the tools of a pure join spine.
 
@@ -3452,17 +3495,21 @@ Return the original receiver and the tools of a pure join spine.
 
 Bind named source roles to one authored join, ignoring inherited names.
 
-### `translated(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR`
+### `translated(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> Shape3DIR`
 
-Return the same geometry at a relative displacement.
+Retain the source and relative displacement in the operation history.
 
-### `rotated(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> ShapeIR`
+### `rotated(x: ScalarValue, y: ScalarValue, z: ScalarValue) -> Shape3DIR`
 
 Rotate about the authored origin, preserving an ordered native feature.
 
-### `positioned(x: ScalarValue, y: ScalarValue, z: ScalarValue, anchor: Anchor | str | None) -> ShapeIR`
+### `positioned(x: ScalarValue, y: ScalarValue, z: ScalarValue, anchor: Anchor | str | None) -> Shape3DIR`
 
 Place the selected datum absolutely, retaining the constructor datum.
+
+### `absolute_placement_coordinates(target: ScalarXYZ, anchor: Anchor | str | None) -> tuple[ScalarXYZ, ScalarXYZ]`
+
+Resolve desired and current coordinates of the authored local origin.
 
 ### `scale_pivot_relative(pivot: ScalePivot) -> ScalarXYZ`
 
@@ -3475,6 +3522,25 @@ Resolve a numeric authored origin for operations requiring a rigid frame.
 ### `origin_coordinates() -> ScalarXYZ`
 
 Preserve the authored origin through ordered symbolic body moves.
+
+### `literal_placement_source() -> tuple[Shape3DIR, XYZ] | None`
+
+Resolve the original primitive or relative placement and literal moves.
+
+The result is calculated from the original history, not stored as a
+second shape. Symbolic displacement retains its separate evaluation path.
+
+### `literal_primitive_placement() -> tuple[Shape3DIR, XYZ] | None`
+
+Resolve a directly constructed analytic primitive and displacement.
+
+### `relative_placement() -> PrimitivePlacementIR | None`
+
+Read the exact Attach or Align operation through literal moves.
+
+### `literal_primitive_geometry() -> PrimitiveGeometryIR | None`
+
+Read the analytic primitive through literal relative translations.
 
 ### `center_position() -> tuple[float, float, float]`
 
@@ -3512,13 +3578,13 @@ Resolve the primitive dimensions and orientation for lowering.
 
 Return inspectable geometry, datum and local placement.
 
-### `__init__(geometry: OperationIR | SplitSideIR, position: tuple[float, float, float], anchor: Anchor | str, name: str | None, feature_name: str | None, operation_name: str | None, material: MaterialIR | None, appearance: str | None, feature_suppressed: bool) -> None`
+### `__init__(geometry: Shape3DOperationIR | SplitSideIR, position: tuple[float, float, float], anchor: Anchor | str, name: str | None, feature_name: str | None, operation_name: str | None, material: MaterialIR | None, appearance: str | None, feature_suppressed: bool) -> None`
 
 
 
-- `producer: OperationIR`
+- `producer: Shape3DOperationIR`
 - `operations: ShapeOperationCollection`
-- `geometry: OperationIR | SplitSideIR`
+- `geometry: Shape3DOperationIR | SplitSideIR`
 - `position: tuple[float, float, float]`
 - `anchor: Anchor | str`
 - `name: str | None`
@@ -3527,6 +3593,15 @@ Return inspectable geometry, datum and local placement.
 - `material: MaterialIR | None`
 - `appearance: str | None`
 - `feature_suppressed: bool`
+## cbpf.ir.ShapeIR
+
+Common contract for authored geometry in any dimension.
+
+### `to_dict() -> dict[str, object]`
+
+Serialize the authored geometry definition.
+
+- `operations: OperationCollection[OperationIR]`
 ## cbpf.ir.ShellIR
 
 One native inward shell with exact authored cardinal openings.
@@ -3539,20 +3614,32 @@ Expose the authored selection.
 
 Retain the source history, positive length and cardinal openings.
 
-### `__init__(source: ShapeIR, thickness: ScalarValue, open_faces: tuple[Faces, ...]) -> None`
+### `__init__(source: Shape3DIR, thickness: ScalarValue, open_faces: tuple[Faces, ...]) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `thickness: ScalarValue`
 - `open_faces: tuple[Faces, ...]`
 ## cbpf.ir.SketchIR
 
 One named sketch containing ordered authored entities.
 
-Entity identity is its index within this immutable owner.
+Entity identity is its index within this immutable owner, including open paths.
 
-### `operation_source(operation: SketchOperationIR) -> ProfileIR | SketchOperationIR`
+### `entity_source(index: int) -> Shape2DIR`
+
+Return the exact current expression at a local entity index.
+
+### `entity_geometry(index: int) -> Entity2DIR`
+
+Calculate one entity without changing its authored expression.
+
+### `entity_geometries() -> tuple[Entity2DIR, ...]`
+
+Calculate entities in their existing owner order.
+
+### `operation_source(operation: SketchOperationIR) -> Shape2DIR | SketchOperationIR`
 
 Resolve the source of one exact operation in this sketch.
 
@@ -3572,20 +3659,20 @@ Resolve the existing standard or associated extrusion sketch frame.
 
 Serialize independently of any solid or extrusion.
 
-### `__init__(name: str, plane: Plane | ConstructionPlaneIR | Reference | Face, entities: tuple[SketchEntityIR, ...], patterns: tuple[SketchOperationIR, ...], offset: ScalarValue, origin: ScalarXYZ | None, rotation: XYZ | None, open_chain: OpenChainIR | None, dimensions: SketchDimensionsIR | None, projections: tuple[SketchProjectionIR, ...]) -> None`
+### `__init__(name: str, plane: Plane | ConstructionPlaneIR | Reference | Face, entities: tuple[Shape2DIR, ...], patterns: tuple[SketchOperationIR, ...], offset: ScalarValue, origin: ScalarXYZ | None, rotation: XYZ | None, dimensions: SketchDimensionsIR | None, projections: tuple[SketchProjectionIR, ...]) -> None`
 
 
 
 - `name: str`
 - `plane: Plane | ConstructionPlaneIR | Reference | Face`
-- `entities: tuple[SketchEntityIR, ...]`
+- `entities: tuple[Shape2DIR, ...]`
 - `patterns: tuple[SketchOperationIR, ...]`
 - `offset: ScalarValue`
 - `origin: ScalarXYZ | None`
 - `rotation: XYZ | None`
-- `open_chain: OpenChainIR | None`
 - `dimensions: SketchDimensionsIR | None`
 - `projections: tuple[SketchProjectionIR, ...]`
+- `open_path: PathIR | None`
 - `operations: OperationCollection[SketchOperationIR]`
 ## cbpf.ir.SphereIR
 
@@ -3632,11 +3719,11 @@ Expose a material dependency, not a continuing scalar receiver.
 
 Retain the complete partition intent and editable plane.
 
-### `__init__(source: ShapeIR, plane: Plane | ConstructionPlaneIR, keep: Keep) -> None`
+### `__init__(source: Shape3DIR, plane: Plane | ConstructionPlaneIR, keep: Keep) -> None`
 
 
 
-- `source: ShapeIR`
+- `source: Shape3DIR`
 - `plane: Plane | ConstructionPlaneIR`
 - `keep: Keep`
 ## cbpf.ir.TorusIR

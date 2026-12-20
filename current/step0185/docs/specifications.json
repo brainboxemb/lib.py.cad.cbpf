@@ -37,7 +37,7 @@
       "title": "Model configurations",
       "source": "docs/dhf/specifications/features/configuration.yml",
       "api": [
-        "body.configure",
+        "shape3d.configure",
         "components.configure",
         "components.feature-component",
         "components.feature-occurrence",
@@ -87,7 +87,7 @@
       ],
       "guide": {
         "overview": "Use one parametric model for multiple sizes or options. A configuration is a named set of parameter values and feature states, not a second body.\n",
-        "example_api": "body.configure",
+        "example_api": "shape3d.configure",
         "example_title": "Create two sizes of the same plate",
         "example_intro": "Define the length once, build the plate, then attach the size table to the completed body. Medium is the initially active row.\n",
         "example_result": "Select Small to change the length without changing the model script. In SolidCraft the saved document retains the native table; reopening it allows selecting another row. The same mechanism supports named cut suppression and independent parameter drives, as described below.\n"
@@ -287,9 +287,9 @@
       "title": "Post-construction parameter changes",
       "source": "docs/dhf/specifications/features/parameter-edits.yml",
       "api": [
-        "body.set",
+        "shape3d.set",
         "components.set",
-        "body.feature-suppress-when"
+        "shape3d.feature-suppress-when"
       ],
       "specifications": [
         {
@@ -349,8 +349,8 @@
       "title": "Body and component material and appearance",
       "source": "docs/dhf/specifications/features/presentation.yml",
       "api": [
-        "body.with-material",
-        "body.with-appearance",
+        "shape3d.with-material",
+        "shape3d.with-appearance",
         "components.material",
         "components.with-material",
         "components.with-appearance"
@@ -633,7 +633,7 @@
       "source": "docs/dhf/specifications/features/shell.yml",
       "api": [
         "features.shell",
-        "body.face",
+        "shape3d.face",
         "geometry.faces",
         "geometry.edges"
       ],
@@ -2679,7 +2679,7 @@
       "title": "Retain authored parameter and feature identities",
       "verifies": [
         "SPEC-CONFIG-FINAL-OWNER",
-        "body.configure"
+        "shape3d.configure"
       ],
       "owner": "unit.frontend",
       "method": "Construct a final body with a parameter and named cut directly.",
@@ -2724,7 +2724,7 @@
       "verifies": [
         "SPEC-CONFIG-ROWS",
         "SPEC-CONFIG-DRIVE",
-        "body.configure"
+        "shape3d.configure"
       ],
       "owner": "integration.source",
       "method": "Compile the public table and drive example without a CAD runtime.",
@@ -2895,7 +2895,7 @@
       "id": "VER-CONFIG-PUBLIC-SIZE-EXAMPLE",
       "title": "Execute the documented size example",
       "verifies": [
-        "body.configure",
+        "shape3d.configure",
         "SPEC-CONFIG-ROWS",
         "BKS-SC-CONFIG-TABLE"
       ],
@@ -3885,7 +3885,7 @@
       "title": "Compile final parameter edits and exact dependencies",
       "verifies": [
         "SPEC-PARAM-SET",
-        "body.set",
+        "shape3d.set",
         "components.set"
       ],
       "owner": "integration.source",
@@ -3974,7 +3974,7 @@
       "verifies": [
         "SPEC-PARAM-SET-SWITCH",
         "BKS-SC-PARAM-SET-SWITCH",
-        "body.feature-suppress-when"
+        "shape3d.feature-suppress-when"
       ],
       "owner": "integration.forge",
       "method": "Execute the public optional cutter and placed Hole, then edit the reopened native parameter.",

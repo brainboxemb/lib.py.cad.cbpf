@@ -3,14 +3,14 @@
   "objects": [
     {
       "geometry": {
-        "type": "body_move",
+        "type": "move3d",
         "source": {
           "geometry": {
             "type": "boolean",
             "operation": "cut",
             "left": {
               "geometry": {
-                "type": "body_move",
+                "type": "move3d",
                 "source": {
                   "geometry": {
                     "type": "boolean",
@@ -30,15 +30,30 @@
                     },
                     "right": {
                       "geometry": {
-                        "type": "box",
-                        "length": 20.0,
-                        "width": 20.0,
-                        "height": 5.0
+                        "type": "move3d",
+                        "source": {
+                          "geometry": {
+                            "type": "box",
+                            "length": 20.0,
+                            "width": 20.0,
+                            "height": 5.0
+                          },
+                          "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        "offset": [
+                          0.0,
+                          0.0,
+                          7.5
+                        ]
                       },
                       "position": [
                         0.0,
                         0.0,
-                        7.5
+                        0.0
                       ]
                     }
                   },
@@ -62,13 +77,28 @@
             },
             "right": {
               "geometry": {
-                "type": "box",
-                "length": 10.0,
-                "width": 10.0,
-                "height": 30.0
+                "type": "position3d",
+                "source": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 10.0,
+                    "width": 10.0,
+                    "height": 30.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "target": [
+                  10.0,
+                  0.0,
+                  0.0
+                ]
               },
               "position": [
-                10.0,
+                0.0,
                 0.0,
                 0.0
               ]
