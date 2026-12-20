@@ -318,3 +318,23 @@ def test_moved_sketch_pattern_chain_keeps_same_command_plan() -> None:
     assert sketch.operation_source(pattern) is moved
     assert sketch.operation_source(mirror) is pattern
     assert sketch.entity_source(0) is moved
+
+
+def test_named_box_move_keeps_original_feature_binding() -> None:
+    """Given: A named Box creation followed by two literal translations.
+    When: Plan the exact authored history.
+    Then: Bind the creation name to the Box and preserve the subsequent moves.
+    """
+    seed = Shape3DIR(BoxIR(20, 10, 4), feature_name="Blank")
+    first = seed.translated(6, 0, 0)
+    moved = first.translated(0, 3, 0)
+    plan, roots = ShapeTranslator().plan_model(ModelIR((moved,)))
+    assert roots == (2,)
+    assert [step.target for step in plan] == [None, 0, 1]
+    assert plan[0].command == BoxCommand(20, 10, 4, (-10, -5, -2), "Box")
+    assert plan[0].named_feature == "Blank"
+    assert plan[0].feature_target is seed
+    assert plan[1].named_feature is None
+    assert plan[2].named_feature is None
+    assert plan[1].bind(["Box"]).to_dict()["params"]["translate"] == [6, 0, 0]
+    assert plan[2].bind(["Box", "Box"]).to_dict()["params"]["translate"] == [0, 3, 0]

@@ -569,9 +569,17 @@ for standalone and directly applied Boolean tools; do not use the
 initial-creation shortcut for an attachment requiring observed support.
 
 Preserve presentation and feature ownership for annotated initial
-placements. Migrate the remaining literal placement path without
-discarding annotations or relaxing ownership checks. Keep absolute
-at() separate from relative Move; retain the absolute target and anchor.
+placements. A named creation feature remains on its original result.
+A subsequent Move retains that result as its source; use the existing
+ordered SolidCraft Move command when the earlier creation must remain
+independently addressable. Verify that the feature handle and the
+planned feature binding refer to the same original Box, and that later
+moves do not acquire its name.
+
+Migrate the remaining presentation-annotated literal placement path
+without discarding material or appearance or relaxing ownership checks.
+Keep absolute at() separate from relative Move; retain the absolute
+target and anchor.
 The design of these two remaining cases must satisfy the same source
 and ownership rules before their implementation is accepted.
 

@@ -2301,11 +2301,9 @@ def _anchor_offset(geometry: PrimitiveGeometryIR, anchor: Anchor) -> XYZ:
 
 
 def _uses_legacy_literal_placement(shape: Shape3DIR) -> bool:
-    """Keep the pending result-metadata case unchanged."""
+    """Keep the pending presentation case unchanged."""
     return isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)) and (
-        shape.feature_name is not None
-        or shape.material is not None
-        or shape.appearance is not None
+        shape.material is not None or shape.appearance is not None
     )
 
 
