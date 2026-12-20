@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from cbpf.ir.coordinates import (
     ScalarValue,
     ScalarXYZ,
+    add_xyz,
     rotate_vector,
     scalar_coordinates,
     scalar_rotation_angles,
@@ -26,12 +27,15 @@ from cbpf.shared.geometry.plane import Plane, standard_frame
 from cbpf.shared.geometry.rotation import rotation_matrix
 
 
+PlaneFrameKey = tuple[Plane, ScalarXYZ, tuple[ScalarXYZ, ...]]
+
+
 @dataclass(frozen=True)
 class ConstructionPlaneIR:
-    """A standard basis, translated origin and ordered owner-axis rotations."""
+    """A standard basis with individual owner-axis moves and rotations."""
 
     base: Plane
-    origin: ScalarXYZ = (0, 0, 0)
+    moves: tuple[ScalarXYZ, ...] = ()
     rotations: tuple[ScalarXYZ, ...] = field(default=(), metadata={"unit_role": "deg"})
 
     def __post_init__(self) -> None:
@@ -40,12 +44,33 @@ class ConstructionPlaneIR:
             raise ForgeError(
                 "INVALID_PLANE", "Expected standard base.", "model_definition"
             )
-        object.__setattr__(self, "origin", scalar_coordinates(*self.origin))
+        for groups in (self.moves, self.rotations):
+            if not isinstance(groups, tuple) or any(
+                not isinstance(values, tuple) or len(values) != 3 for values in groups
+            ):
+                raise ForgeError(
+                    "INVALID_PLANE", "Expected ordered XYZ tuples.", "model_definition"
+                )
+        object.__setattr__(
+            self, "moves", tuple(scalar_coordinates(*move) for move in self.moves)
+        )
         object.__setattr__(
             self,
             "rotations",
             tuple(scalar_rotation_angles(*angles) for angles in self.rotations),
         )
+
+    @property
+    def origin(self) -> ScalarXYZ:
+        """Calculate the origin without replacing the authored displacement calls."""
+        result: ScalarXYZ = (0, 0, 0)
+        for move in self.moves:
+            result = add_xyz(result, move)
+        return result
+
+    def frame_key(self) -> PlaneFrameKey:
+        """Return the existing evaluated frame equivalence for CAD plane reuse."""
+        return self.base, self.origin, self.rotations
 
     def basis(self) -> Frame:
         """Evaluate the current basis for inspection, not native lowering."""
@@ -108,7 +133,9 @@ class ConstructionPlaneIR:
         return {
             "type": "construction_plane",
             "base": self.base.value,
-            "origin": [dimension_dict(value) for value in self.origin],
+            "moves": [
+                [dimension_dict(value) for value in move] for move in self.moves
+            ],
             "rotations": [
                 [dimension_dict(value) for value in angles] for angles in self.rotations
             ],

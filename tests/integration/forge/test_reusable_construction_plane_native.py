@@ -20,14 +20,15 @@ from cbpf import Box, Component, Parameter, Plane, Rectangle2D, Sketch
 angle_x_deg = Parameter("angle_x_deg", 30)
 angle_z_deg = Parameter("angle_z_deg", 45)
 elevation_mm = Parameter("elevation_mm", 7)
-plane = Plane.XZ.move(x=2, y=3, z=elevation_mm).rotate(x=angle_x_deg).rotate(z=angle_z_deg)
+plane = Plane.XZ.move(x=2).move(y=3, z=elevation_mm).rotate(x=angle_x_deg).rotate(z=angle_z_deg)
+equivalent = Plane.XZ.move(x=2, y=3, z=elevation_mm).rotate(x=angle_x_deg).rotate(z=angle_z_deg)
 with Component("Part") as part:
     seed = Box(4, 2, 6, name="Seed").move(x=10, y=2, z=1)
     seed.copy(name="Reflected").mirror(plane)
     with Sketch("Consumer A", plane=plane) as a:
         Rectangle2D(4, 6).move(x=32, y=3)
     a.extrude(2, name="PrismA")
-    with Sketch("Consumer B", plane=plane) as b:
+    with Sketch("Consumer B", plane=equivalent) as b:
         Rectangle2D(4, 6).move(x=42, y=3)
     b.extrude(2, name="PrismB")
 part.copy().at(x=100, y=20, z=10, rotation=(0, 0, 90))

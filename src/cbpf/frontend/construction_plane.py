@@ -2,18 +2,16 @@
 
 from cbpf.frontend.parameters import Expression, dimension_value
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, add_xyz, scalar_coordinates
+from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import ConstructionPlane
 
 
 def plane_intent(plane: ConstructionPlane) -> ConstructionPlaneIR:
-    """Keep only typed neutral coordinates and ordered rotations."""
-    origin: ScalarXYZ = (0, 0, 0)
-    for move in plane.moves:
-        origin = add_xyz(origin, _xyz(move))
+    """Convert the original move and rotation groups to typed neutral coordinates."""
+    moves = tuple(_xyz(move) for move in plane.moves)
     rotations = tuple(_xyz(angles) for angles in plane.rotations)
-    return ConstructionPlaneIR(plane.base, origin, rotations)
+    return ConstructionPlaneIR(plane.base, moves, rotations)
 
 
 def _scalar(value: object) -> ScalarValue:
