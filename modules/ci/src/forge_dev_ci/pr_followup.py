@@ -14,6 +14,9 @@ CI_PATH = ".github/workflows/ci.yml"
 SIGNAL = "Follow-up enabled"
 RESOLVED_SIGNAL = "Resolved follow-up enabled"
 MODULE_PATH = ".github/workflows/module-tests.yml"
+DISPATCH_JOB = "dispatch-next"
+# MAIN binds the first installation to the owner-reviewed exact candidate.
+BOOTSTRAP_PACKAGE_SHA = "e79aead24798a4023add266f564df6210b71a303"
 ALLOWED_WORKFLOWS = frozenset({
     "ci.yml", "pages.yml", "module-tests.yml", "publish-results.yml", "publish-agent.yml",
 })
@@ -41,7 +44,45 @@ def exact_sha(value):
     return value
 
 
-def software_route(repo, run):
+def successful_run(run, *, allow_handoff=False):
+    """Distinguish a completed run from a producer still sending its notification."""
+    return (
+        run.get("status") == "completed" and run.get("conclusion") == "success"
+    ) or (
+        allow_handoff and run.get("status") == "in_progress"
+        and run.get("conclusion") is None
+    )
+
+
+def test_jobs(run, jobs, names, *, allow_handoff=False):
+    """Check the exact test graph; only the dispatch job may still be running."""
+    tests = [job for job in jobs if job.get("name") != DISPATCH_JOB]
+    dispatch = [job for job in jobs if job.get("name") == DISPATCH_JOB]
+    if len(tests) != len(names) or {job.get("name") for job in tests} != names:
+        raise NotEligible("Expected exact successful test job set")
+    if len(dispatch) > 1:
+        raise NotEligible("Unexpected dispatch job count")
+    if run.get("status") != "completed" and (not allow_handoff or not dispatch):
+        raise NotEligible("No active dispatch handoff")
+    for job in dispatch:
+        if job.get("run_id") != run["id"] or job.get("run_attempt") != run["run_attempt"]:
+            raise NotEligible("Dispatch job identity differs")
+        status, conclusion = job.get("status"), job.get("conclusion")
+        if status == "completed" and conclusion in {"success", "skipped"}:
+            if run.get("status") != "completed" and conclusion == "skipped":
+                raise NotEligible("Skipped dispatch cannot notify")
+        elif not (allow_handoff and status in {"queued", "in_progress"} and conclusion is None):
+            raise NotEligible("Dispatch job is not successful or active")
+    if any(
+        job.get("run_id") != run["id"] or job.get("run_attempt") != run["run_attempt"]
+        or job.get("status") != "completed" or job.get("conclusion") != "success"
+        for job in tests
+    ):
+        raise NotEligible("Expected exact successful test job set")
+    return tests
+
+
+def software_route(repo, run, *, allow_handoff=False):
     """Read the exact attempt and distinguish the legacy and new contracts."""
     pages = api(
         repo, f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100",
@@ -56,17 +97,18 @@ def software_route(repo, run):
         if step.get("conclusion") == "success"
     }
     if RESOLVED_SIGNAL in signals:
-        if SIGNAL in signals or len(jobs) != 1:
+        if SIGNAL in signals:
             raise NotEligible("Mixed software workflow contracts")
+        test_jobs(run, jobs, {"qualify-read-only"}, allow_handoff=allow_handoff)
         return "resolved"
     if SIGNAL in signals:
         return "legacy"
     return None
 
 
-def successful_software_job(repo, run):
+def successful_software_job(repo, run, *, allow_handoff=False):
     """Require the exact successful software job and an explicit route."""
-    route = software_route(repo, run)
+    route = software_route(repo, run, allow_handoff=allow_handoff)
     if route is None:
         raise NotEligible("No follow-up signal: old route or no software changes")
     return route
@@ -251,7 +293,7 @@ def plan_digest(plan):
     return digest(plan)
 
 
-def parent_context(repo, parent):
+def parent_context(repo, parent, *, allow_handoff=False):
     """Resolve the successful product run against current service identities."""
     if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", parent):
         raise NotEligible("Invalid parent run ID and attempt")
@@ -259,8 +301,8 @@ def parent_context(repo, parent):
     run = api(repo, f"actions/runs/{run_id}")
     if (
         run.get("id") != run_id or run.get("run_attempt") != attempt
-        or run.get("path") != CI_PATH or run.get("status") != "completed"
-        or run.get("conclusion") != "success"
+        or run.get("path") != CI_PATH
+        or not successful_run(run, allow_handoff=allow_handoff and run.get("event") != "pull_request")
         or (run.get("repository") or {}).get("full_name") != repo
         or (
             (run.get("head_repository") or {}).get("full_name") != repo
@@ -290,7 +332,7 @@ def parent_context(repo, parent):
         current = api(repo, f"git/ref/heads/{ref}")
         if current.get("object", {}).get("sha") != source:
             raise NotEligible("Permanent source moved")
-        if successful_software_job(repo, run) != "resolved":
+        if successful_software_job(repo, run, allow_handoff=allow_handoff) != "resolved":
             raise NotEligible("Parent does not use the resolved workflow contract")
         commit = api(repo, f"git/commits/{source}")
         parents = commit.get("parents", [])
@@ -360,12 +402,12 @@ def validate_parent_plan(plan, context):
     return plan
 
 
-def load_parent_plan(repo, parent):
+def load_parent_plan(repo, parent, *, allow_handoff=False):
     """Download only the exact attempt's bounded, service-bound plan."""
     # The old standalone listener stays dependency-free until activation.
     from forge_dev_tools.evidence_archive import read_json_artifact, run_artifact
 
-    run, context = parent_context(repo, parent)
+    run, context = parent_context(repo, parent, allow_handoff=allow_handoff)
     name = f"test-plan-a{context['run_attempt']}"
     pages = api(
         repo, f"actions/runs/{run['id']}/artifacts?per_page=100", paginate=True
@@ -455,17 +497,21 @@ def verify_owner_report(name, data):
 
 
 def package_target(plan):
-    """Return the receiver branch and, for internal dispatch, its exact SHA."""
-    if plan["head_repository"] != plan["repository"]:
-        if plan["event"] != "pull_request":
-            raise NotEligible("Only a fork PR may use the trusted receiver ref")
-        # The accepted development branch hosts the read-only fork receiver
-        # while MAIN still contains the registration-only workflow.
+    """Use a reviewed receiver definition, never an ordinary PR workflow."""
+    if plan["event"] == "pull_request":
+        if (
+            BOOTSTRAP_PACKAGE_SHA
+            and plan["head_repository"] == plan["repository"]
+            and plan["head_sha"] == BOOTSTRAP_PACKAGE_SHA
+        ):
+            return plan["ref"], plan["head_sha"]
         return "dev", None
+    if plan["head_repository"] != plan["repository"]:
+        raise NotEligible("Only a PR may use another source repository")
     return plan["ref"], plan["head_sha"]
 
 
-def verify_module_results(repo, parent_plan, module_run):
+def verify_module_results(repo, parent_plan, module_run, *, allow_handoff=False):
     """Bind all selected owner results to the successful exact parent attempt."""
     if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", module_run):
         raise NotEligible("Invalid package run ID and attempt")
@@ -476,7 +522,7 @@ def verify_module_results(repo, parent_plan, module_run):
         run.get("id") != run_id or run.get("run_attempt") != attempt
         or run.get("path") != MODULE_PATH
         or run.get("event") != "workflow_dispatch"
-        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or not successful_run(run, allow_handoff=allow_handoff)
         or (run.get("repository") or {}).get("full_name") != repo
         or (run.get("head_repository") or {}).get("full_name") != repo
         or run.get("head_branch") != ref
@@ -494,16 +540,9 @@ def verify_module_results(repo, parent_plan, module_run):
         paginate=True,
     )
     jobs = [job for page in pages for job in page["jobs"]]
-    if (
-        len(jobs) != len(owners) + 1
-        or {job.get("name") for job in jobs} != {"Select affected modules", *owners}
-        or any(
-            job.get("run_id") != run_id or job.get("run_attempt") != attempt
-            or job.get("status") != "completed" or job.get("conclusion") != "success"
-            for job in jobs
-        )
-    ):
-        raise NotEligible("Expected exact successful package job set")
+    test_jobs(
+        run, jobs, {"Select affected modules", *owners}, allow_handoff=allow_handoff,
+    )
     pages = api(repo, f"actions/runs/{run_id}/artifacts?per_page=100", paginate=True)
     artifacts = [artifact for page in pages for artifact in page["artifacts"]]
     digest = plan_digest(parent_plan)
@@ -604,7 +643,7 @@ def request_once(repo, plan, workflow, ref, title, **inputs):
             ):
                 print(f"{workflow} already requested: {run['id']}", flush=True)
                 return
-    if load_parent_plan(repo, parent_identity(plan)) != plan:
+    if load_parent_plan(repo, parent_identity(plan), allow_handoff=True) != plan:
         raise NotEligible("Software parent changed before dispatch")
     require_implementation(repo, workflow, ref, plan["head_sha"] if bound_head else None)
     request_workflow(workflow, ref, repository=repo, strict=True, **inputs)
@@ -644,7 +683,7 @@ def deliver(repo, plan, module_run=""):
         # No product evidence was produced; only the existing stable Pages lane.
         from forge_dev_ci.workflow import request_workflow
 
-        if load_parent_plan(repo, parent) != plan:
+        if load_parent_plan(repo, parent, allow_handoff=True) != plan:
             raise NotEligible("Documentation source changed before dispatch")
         request_workflow("pages.yml", "main", repository=repo, strict=True, lane="main")
 
@@ -661,7 +700,7 @@ def dispatch_resolved(repo, plan):
         deliver(repo, plan)
 
 
-def complete_modules(repo, module_run):
+def complete_modules(repo, module_run, *, source=None):
     """Recover the verified parent from the completed independent matrix."""
     if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", module_run):
         raise NotEligible("Invalid package run ID and attempt")
@@ -670,7 +709,7 @@ def complete_modules(repo, module_run):
     if (
         run.get("id") != run_id or run.get("run_attempt") != attempt
         or run.get("path") != MODULE_PATH or run.get("event") != "workflow_dispatch"
-        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or not successful_run(run, allow_handoff=source is not None)
         or (run.get("repository") or {}).get("full_name") != repo
         or (run.get("head_repository") or {}).get("full_name") != repo
     ):
@@ -686,12 +725,14 @@ def complete_modules(repo, module_run):
     if parent == "":
         print("Manual package result has no dependent delivery", flush=True)
         return
-    plan = load_parent_plan(repo, parent)
-    verify_module_results(repo, plan, module_run)
+    plan = load_parent_plan(repo, parent, allow_handoff=True)
+    if source is not None and exact_sha(source) != plan["source_sha"]:
+        raise NotEligible("Notification source differs from package plan")
+    verify_module_results(repo, plan, module_run, allow_handoff=source is not None)
     deliver(repo, plan, module_run)
 
 
-def complete(repo, parent):
+def complete(repo, parent, *, source=None):
     """Handle a completed event using trusted service metadata, not candidate code."""
     if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", parent):
         raise NotEligible("Invalid completion run ID and attempt")
@@ -699,16 +740,18 @@ def complete(repo, parent):
     run = api(repo, f"actions/runs/{run_id}")
     if (
         run.get("id") != run_id or run.get("run_attempt") != attempt
-        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or not successful_run(run, allow_handoff=source is not None)
         or (run.get("repository") or {}).get("full_name") != repo
         or ((run.get("head_repository") or {}).get("full_name") != repo
             and not (run.get("path") == CI_PATH and run.get("event") == "pull_request"))
     ):
         raise NotEligible("Not a successful current repository run")
     if run.get("path") == MODULE_PATH:
-        complete_modules(repo, parent)
+        complete_modules(repo, parent, source=source)
     elif run.get("path") == CI_PATH:
-        route = software_route(repo, run)
+        if source is not None and run.get("event") == "pull_request":
+            raise NotEligible("PR software may only use the trusted completion event")
+        route = software_route(repo, run, allow_handoff=source is not None)
         if route is None:
             # Historical combined publication, manual package runs and
             # Markdown-only legacy PRs have no work for this listener.
@@ -723,18 +766,30 @@ def complete(repo, parent):
             except NotEligible as error:
                 print(f"No legacy follow-up: {error}", flush=True)
             return
-        dispatch_resolved(repo, load_parent_plan(repo, parent))
+        plan = load_parent_plan(repo, parent, allow_handoff=source is not None)
+        if source is not None and exact_sha(source) != plan["source_sha"]:
+            raise NotEligible("Notification source differs from software plan")
+        dispatch_resolved(repo, plan)
     else:
         raise NotEligible("Unsupported completion workflow")
 
 
 def write_plan_context(repo, parent):
     """Retain verified plan data before checking out the exact tested source."""
-    plan = load_parent_plan(repo, parent)
+    plan = load_parent_plan(repo, parent, allow_handoff=True)
     ref, expected = package_target(plan)
+    dispatched = exact_sha(os.environ.get("GITHUB_SHA"))
+    # During activation the trusted MAIN caller may use the reviewed exact
+    # PR head. Its result is accepted only against MAIN's explicit SHA pin.
+    if (
+        plan["event"] == "pull_request"
+        and plan["head_repository"] == repo
+        and os.environ.get("GITHUB_REF_NAME") == plan["ref"]
+        and dispatched == plan["head_sha"]
+    ):
+        ref, expected = plan["ref"], plan["head_sha"]
     if os.environ.get("GITHUB_REF_NAME") != ref:
         raise NotEligible("Package workflow dispatched on the wrong branch")
-    dispatched = exact_sha(os.environ.get("GITHUB_SHA"))
     if expected is not None and dispatched != expected:
         raise NotEligible("Package workflow source branch moved")
     output = Path(os.environ["RUNNER_TEMP"]) / "parent-test-plan.json"
@@ -742,6 +797,13 @@ def write_plan_context(repo, parent):
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
         stream.write(f"source={plan['source_sha']}\n")
         stream.write(f"plan_digest={plan_digest(plan)}\n")
+        followup = (
+            (plan["event"] == "pull_request" and plan["head_repository"] == repo
+             and plan["pages_preview"])
+            or (plan["event"] != "pull_request" and plan["ref"] in {"main", "dev"}
+                and plan["module_mode"] == "installed")
+        )
+        stream.write(f"followup={str(followup).lower()}\n")
 
 
 def main():
@@ -749,7 +811,10 @@ def main():
     parent = os.environ["PARENT_RUN"]
     command = sys.argv[1]
     if command == "complete":
-        complete(repo, parent)
+        source = os.environ.get("SOURCE_SHA") or None
+        if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and source is None:
+            raise NotEligible("Explicit notification requires the exact source")
+        complete(repo, parent, source=source)
         return
     if command == "plan-context":
         write_plan_context(repo, parent)
