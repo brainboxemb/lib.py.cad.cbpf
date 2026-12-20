@@ -48,7 +48,7 @@ def resolved_matrix(root: Path) -> None:
         static = tuple(plan["module_static_names"])
         mode = plan["module_mode"]
     else:
-        branch = os.environ["GITHUB_REF_NAME"]
+        branch = os.environ.get("GITHUB_HEAD_REF") or os.environ["GITHUB_REF_NAME"]
         if source != os.environ["GITHUB_SHA"]:
             raise ValueError("Manual package checkout differs from dispatch")
         request = read_build_request(root, branch, allow_modules=True)
