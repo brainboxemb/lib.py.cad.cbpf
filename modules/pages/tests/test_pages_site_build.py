@@ -131,7 +131,8 @@ def test_missing_reference_is_not_advertised(tmp_path):
         ("pr/", True),
     ],
 )
-def test_rendered_googlebot_policy(tmp_path, route, excluded):
+@pytest.mark.parametrize("repository", ["lib.py.cad.cbpf", "cbpf"])
+def test_rendered_googlebot_policy(tmp_path, route, excluded, repository):
     project = tmp_path / "hugo"
     partial = project / "layouts/_partials/custom/head-end.html"
     partial.parent.mkdir(parents=True)
@@ -148,7 +149,7 @@ def test_rendered_googlebot_policy(tmp_path, route, excluded):
     (project / "content/reference.md").write_text(
         "---\ntitle: Reference\n---\nReference"
     )
-    base = "https://brainboxemb.github.io/lib.py.cad.cbpf/" + route
+    base = f"https://brainboxemb.github.io/{repository}/" + route
     (project / "hugo.toml").write_text(f'baseURL = "{base}"\n')
     subprocess.run(["hugo", "--source", str(project)], check=True, capture_output=True)
     directive = '<meta name="googlebot" content="noindex, follow">'
