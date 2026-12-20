@@ -15,8 +15,9 @@ SIGNAL = "Follow-up enabled"
 RESOLVED_SIGNAL = "Resolved follow-up enabled"
 MODULE_PATH = ".github/workflows/module-tests.yml"
 DISPATCH_JOB = "dispatch-next"
-# MAIN binds the first installation to the owner-reviewed exact candidate.
-BOOTSTRAP_PACKAGE_SHA = ""
+# MAIN binds the first installation to one reviewed workflow definition.
+BOOTSTRAP_PACKAGE_REF = ""
+BOOTSTRAP_PACKAGE_BLOB = ""
 ALLOWED_WORKFLOWS = frozenset({
     "ci.yml", "pages.yml", "module-tests.yml", "publish-results.yml", "publish-agent.yml",
 })
@@ -505,9 +506,9 @@ def package_target(plan):
     """Use a reviewed receiver definition, never an ordinary PR workflow."""
     if plan["event"] == "pull_request":
         if (
-            BOOTSTRAP_PACKAGE_SHA
+            BOOTSTRAP_PACKAGE_BLOB
             and plan["head_repository"] == plan["repository"]
-            and plan["head_sha"] == BOOTSTRAP_PACKAGE_SHA
+            and plan["ref"] == BOOTSTRAP_PACKAGE_REF
         ):
             return plan["ref"], plan["head_sha"]
         return "dev", None
@@ -535,6 +536,8 @@ def verify_module_results(repo, parent_plan, module_run, *, allow_handoff=False)
         or (expected_sha is not None and run.get("head_sha") != expected_sha)
     ):
         raise NotEligible("Package workflow result does not match the parent")
+    if BOOTSTRAP_PACKAGE_BLOB and ref == BOOTSTRAP_PACKAGE_REF:
+        require_implementation(repo, "module-tests.yml", ref, run["head_sha"])
     suites = parent_plan["module_names"]
     static = parent_plan["module_static_names"]
     owners = sorted(set(suites) | set(static))
@@ -623,6 +626,11 @@ def require_implementation(repo, workflow, ref, expected=None):
     data = base64.b64decode(entry["content"])
     if len(data) != entry["size"] or data.startswith(b"# STUB"):
         raise NotEligible("Workflow implementation has not been promoted to dispatch ref")
+    if (
+        workflow == "module-tests.yml" and ref == BOOTSTRAP_PACKAGE_REF
+        and entry.get("sha") != BOOTSTRAP_PACKAGE_BLOB
+    ):
+        raise NotEligible("Bootstrap workflow definition differs from reviewed blob")
 
 
 def request_once(repo, plan, workflow, ref, title, **inputs):
@@ -784,8 +792,8 @@ def write_plan_context(repo, parent):
     plan = load_parent_plan(repo, parent, allow_handoff=True)
     ref, expected = package_target(plan)
     dispatched = exact_sha(os.environ.get("GITHUB_SHA"))
-    # During activation the trusted MAIN caller may use the reviewed exact
-    # PR head. Its result is accepted only against MAIN's explicit SHA pin.
+    # During activation the trusted MAIN caller may use the exact PR head.
+    # MAIN verifies the reviewed workflow blob and the exact tested source.
     if (
         plan["event"] == "pull_request"
         and plan["head_repository"] == repo

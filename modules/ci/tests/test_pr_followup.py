@@ -441,22 +441,40 @@ class FollowupTests(unittest.TestCase):
             with self.assertRaisesRegex(followup.NotEligible, "identity differs"):
                 followup.complete(self.repo, "123:1", source=self.source)
 
-    def test_bootstrap_receiver_requires_explicit_exact_approval(self):
+    def test_bootstrap_receiver_requires_reviewed_workflow_blob(self):
         plan = {
             "repository": self.repo, "head_repository": self.repo,
             "event": "pull_request", "ref": "issue/45-test", "head_sha": self.head,
         }
-        with patch.object(followup, "BOOTSTRAP_PACKAGE_SHA", ""):
+        with patch.object(followup, "BOOTSTRAP_PACKAGE_REF", ""), \
+             patch.object(followup, "BOOTSTRAP_PACKAGE_BLOB", ""):
             self.assertEqual(followup.package_target(plan), ("dev", None))
-        with patch.object(followup, "BOOTSTRAP_PACKAGE_SHA", self.head):
+        with patch.object(followup, "BOOTSTRAP_PACKAGE_REF", plan["ref"]), \
+             patch.object(followup, "BOOTSTRAP_PACKAGE_BLOB", self.base):
             self.assertEqual(followup.package_target(plan), (plan["ref"], self.head))
             self.assertEqual(
-                followup.package_target({**plan, "head_sha": self.base}), ("dev", None)
+                followup.package_target({**plan, "head_sha": self.source}),
+                (plan["ref"], self.source),
             )
             self.assertEqual(
                 followup.package_target({**plan, "head_repository": "fork/repo"}),
                 ("dev", None),
             )
+            self.assertEqual(
+                followup.package_target({**plan, "ref": "issue/other"}), ("dev", None)
+            )
+            data = b"name: Module Tests\n"
+            entry = {"type": "file", "encoding": "base64", "size": len(data),
+                     "content": base64.b64encode(data).decode(), "sha": self.base}
+            with patch.object(followup, "api", side_effect=[
+                {"object": {"sha": self.head}}, entry,
+            ]):
+                followup.require_implementation(self.repo, "module-tests.yml", plan["ref"], self.head)
+            with patch.object(followup, "api", side_effect=[
+                {"object": {"sha": self.head}}, {**entry, "sha": self.source},
+            ]):
+                with self.assertRaisesRegex(followup.NotEligible, "reviewed blob"):
+                    followup.require_implementation(self.repo, "module-tests.yml", plan["ref"], self.head)
 
     def test_completion_never_falls_back_when_resolved_plan_is_missing(self):
         self.job["steps"] = [{"name": followup.RESOLVED_SIGNAL, "conclusion": "success"}]

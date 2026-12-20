@@ -376,7 +376,7 @@ def test_history_is_independently_dispatched_from_new_acceptance():
     assert history_request["run"].endswith("workflow.py history dev")
     assert receiver["steps"][-1]["if"] == "inputs.mode == 'automatic'"
     ci = _workflow("ci.yml")["jobs"]
-    assert set(ci) == {"qualify-read-only"}
+    assert set(ci) == {"qualify-read-only", "dispatch-next"}
     publisher = _workflow("publish-results.yml")["jobs"]["publish-results"]
     publish = next(step for step in publisher["steps"] if step.get("id") == "publish")
     assert publish["run"].startswith(
