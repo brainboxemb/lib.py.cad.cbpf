@@ -72,6 +72,68 @@ class FollowupTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(followup.NotEligible):
                 followup.validate_parent_plan({**plan, field: value}, context)
 
+    def test_package_result_requires_exact_jobs_and_receipts(self):
+        plan = {
+            "run_id": 123, "run_attempt": 1, "ref": "issue/45-test",
+            "source_sha": self.source, "tree_sha": "d" * 40,
+            "head_sha": self.head, "module_names": ["ci"],
+            "module_mode": "installed",
+        }
+        digest = followup.plan_digest(plan)
+        run = {
+            "id": 124, "run_attempt": 1, "path": ".github/workflows/module-tests.yml",
+            "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
+            "repository": {"full_name": self.repo}, "head_repository": {"full_name": self.repo},
+            "head_branch": plan["ref"], "head_sha": self.head,
+        }
+        jobs = [
+            {"name": name, "run_id": 124, "run_attempt": 1,
+             "status": "completed", "conclusion": "success"}
+            for name in ("Select affected modules", "ci")
+        ]
+        module_plan = {
+            "schema": 1, "parent_run": "123:1", "plan_digest": digest,
+            "source_sha": self.source, "tree_sha": "d" * 40,
+            "module_run_id": 124, "module_run_attempt": 1,
+            "module_names": ["ci"], "module_mode": "installed",
+        }
+        receipt = {
+            "schema": 1, "parent_run": "123:1", "plan_digest": digest,
+            "source_sha": self.source, "module_run_id": 124, "module_run_attempt": 1,
+            "owner": "ci", "mode": "installed", "result": "passed",
+        }
+
+        def api(repo, path, *, paginate=False):
+            if path == "actions/runs/124":
+                return run
+            if "/jobs?" in path:
+                return [{"jobs": jobs}]
+            if "/artifacts?" in path:
+                return [{"artifacts": []}]
+            raise AssertionError(path)
+
+        import json
+
+        def download(repo, artifacts, run, name, allowed, limit):
+            if name == "module-plan-a1":
+                files = {"module-plan.json": json.dumps(module_plan).encode()}
+            else:
+                files = {"result.json": json.dumps(receipt).encode(),
+                         "ci.log": b"Ran 54 tests in 0.9s\n\nOK\n"}
+            return {"id": 1, "digest": "sha256:" + "f" * 64}, files
+
+        with patch.object(followup, "api", side_effect=api):
+            with patch.object(followup, "download_report", side_effect=download):
+                result = followup.verify_module_results(self.repo, plan, "124:1")
+                self.assertEqual(result["results"]["ci"]["receipt"], receipt)
+                receipt["parent_run"] = "122:1"
+                with self.assertRaises(followup.NotEligible):
+                    followup.verify_module_results(self.repo, plan, "124:1")
+                receipt["parent_run"] = "123:1"
+                jobs[1]["conclusion"] = "failure"
+                with self.assertRaises(followup.NotEligible):
+                    followup.verify_module_results(self.repo, plan, "124:1")
+
     def test_exact_current_pr_source(self):
         with patch.object(followup, "api", side_effect=self.api):
             context = followup.resolve(self.repo, "123:1")

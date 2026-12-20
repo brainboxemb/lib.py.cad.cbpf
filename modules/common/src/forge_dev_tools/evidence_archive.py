@@ -107,22 +107,36 @@ def verify_artifact_bytes(artifact: dict, archive: bytes) -> None:
         raise ValueError("Artifact byte count or digest differs")
 
 
+def read_artifact_files(
+    artifact: dict, archive: bytes, allowed: set[str], *, max_bytes: int
+) -> dict[str, bytes]:
+    """Read only permitted, bounded regular file entries without extraction."""
+    verify_artifact_bytes(artifact, archive)
+    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+        members = bundle.infolist()
+        names = {member.filename for member in members}
+        if (
+            not names
+            or len(names) != len(members)
+            or not names <= allowed
+            or sum(member.file_size for member in members) > max_bytes
+            or any(
+                member.is_dir()
+                or stat.S_ISLNK(member.external_attr >> 16)
+                or member.file_size == 0
+                for member in members
+            )
+        ):
+            raise ValueError("Unexpected report artifact contents")
+        return {member.filename: bundle.read(member) for member in members}
+
+
 def read_json_artifact(
     artifact: dict, archive: bytes, filename: str, *, max_bytes: int
 ) -> dict:
     """Read one bounded JSON file without extracting or executing archive content."""
-    verify_artifact_bytes(artifact, archive)
-    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
-        members = bundle.infolist()
-        if (
-            len(members) != 1
-            or members[0].filename != filename
-            or members[0].is_dir()
-            or stat.S_ISLNK(members[0].external_attr >> 16)
-            or not 0 < members[0].file_size <= max_bytes
-        ):
-            raise ValueError("Unexpected JSON artifact contents")
-        value = json.loads(bundle.read(members[0]))
+    files = read_artifact_files(artifact, archive, {filename}, max_bytes=max_bytes)
+    value = json.loads(files[filename])
     if not isinstance(value, dict):
         raise ValueError("Expected a JSON object")
     return value

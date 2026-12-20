@@ -1,5 +1,6 @@
 """Keep qualification archive download and extraction limits independent."""
 
+import hashlib
 import io
 import json
 import zipfile
@@ -41,3 +42,36 @@ def test_unpacking_has_an_independent_size_limit(
     with pytest.raises(ValueError, match="PR evidence exceeds unpacked size limit"):
         evidence_archive.extract_evidence(archive, rejected, source)
     assert not rejected.exists()
+
+
+def test_bounded_json_report_rejects_extra_files_and_wrong_digest():
+    def archive_for(entries):
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w") as bundle:
+            for name, value in entries.items():
+                bundle.writestr(name, value)
+        archive = output.getvalue()
+        artifact = {
+            "size_in_bytes": len(archive),
+            "digest": "sha256:" + hashlib.sha256(archive).hexdigest(),
+        }
+        return artifact, archive
+
+    artifact, archive = archive_for({"test-plan.json": '{"schema": 1}'})
+    assert evidence_archive.read_json_artifact(
+        artifact, archive, "test-plan.json", max_bytes=1024
+    ) == {"schema": 1}
+    with pytest.raises(ValueError, match="digest differs"):
+        evidence_archive.read_json_artifact(
+            {**artifact, "digest": "sha256:" + "0" * 64},
+            archive,
+            "test-plan.json",
+            max_bytes=1024,
+        )
+    artifact, archive = archive_for(
+        {"test-plan.json": "{}", "../unexpected": "content"}
+    )
+    with pytest.raises(ValueError, match="Unexpected report artifact"):
+        evidence_archive.read_json_artifact(
+            artifact, archive, "test-plan.json", max_bytes=1024
+        )

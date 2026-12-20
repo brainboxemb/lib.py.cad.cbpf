@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -265,6 +266,117 @@ def load_parent_plan(repo, parent):
         artifact, archive, "test-plan.json", max_bytes=64 * 1024
     )
     return validate_parent_plan(plan, context)
+
+
+def download_report(repo, artifacts, run, name, allowed, limit):
+    """Fetch one authenticated artifact and return its bounded report bytes."""
+    from forge_dev_tools.evidence_archive import read_artifact_files, run_artifact
+
+    artifact = run_artifact(artifacts, run, name, max_bytes=limit)
+    archive = subprocess.check_output([
+        "gh", "api", f"repos/{repo}/actions/artifacts/{artifact['id']}/zip",
+    ])
+    files = read_artifact_files(artifact, archive, allowed, max_bytes=limit)
+    return artifact, files
+
+
+def verify_owner_report(name, data):
+    """Require a nonempty successful test report in addition to the job result."""
+    if name.endswith(".xml"):
+        cases = list(ET.fromstring(data).iter("testcase"))
+        if not cases or any(
+            case.find("failure") is not None or case.find("error") is not None
+            for case in cases
+        ):
+            raise NotEligible("Incomplete or failed package JUnit report")
+    elif name.endswith(".log"):
+        log = data.decode("utf-8")
+        if not re.search(r"^Ran [1-9][0-9]* tests? in ", log, re.MULTILINE) or not re.search(
+            r"^OK(?: \([^\n]*\))?\s*$", log, re.MULTILINE
+        ):
+            raise NotEligible("Incomplete or failed package unittest report")
+    else:
+        raise NotEligible("Unknown package report type")
+
+
+def verify_module_results(repo, parent_plan, module_run):
+    """Bind all selected owner results to the successful exact parent attempt."""
+    if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", module_run):
+        raise NotEligible("Invalid package run ID and attempt")
+    run_id, attempt = map(int, module_run.split(":"))
+    run = api(repo, f"actions/runs/{run_id}")
+    if (
+        run.get("id") != run_id or run.get("run_attempt") != attempt
+        or run.get("path") != ".github/workflows/module-tests.yml"
+        or run.get("event") != "workflow_dispatch"
+        or run.get("status") != "completed" or run.get("conclusion") != "success"
+        or (run.get("repository") or {}).get("full_name") != repo
+        or (run.get("head_repository") or {}).get("full_name") != repo
+        or run.get("head_branch") != parent_plan["ref"]
+        or run.get("head_sha") != parent_plan["head_sha"]
+    ):
+        raise NotEligible("Package workflow result does not match the parent")
+    owners = parent_plan["module_names"]
+    if not owners:
+        raise NotEligible("No package work was selected")
+    pages = api(
+        repo, f"actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100",
+        paginate=True,
+    )
+    jobs = [job for page in pages for job in page["jobs"]]
+    if (
+        len(jobs) != len(owners) + 1
+        or {job.get("name") for job in jobs} != {"Select affected modules", *owners}
+        or any(
+            job.get("run_id") != run_id or job.get("run_attempt") != attempt
+            or job.get("status") != "completed" or job.get("conclusion") != "success"
+            for job in jobs
+        )
+    ):
+        raise NotEligible("Expected exact successful package job set")
+    pages = api(repo, f"actions/runs/{run_id}/artifacts?per_page=100", paginate=True)
+    artifacts = [artifact for page in pages for artifact in page["artifacts"]]
+    digest = plan_digest(parent_plan)
+    expected = {
+        "schema": 1,
+        "parent_run": f"{parent_plan['run_id']}:{parent_plan['run_attempt']}",
+        "plan_digest": digest, "source_sha": parent_plan["source_sha"],
+        "tree_sha": parent_plan["tree_sha"], "module_run_id": run_id,
+        "module_run_attempt": attempt, "module_names": owners,
+        "module_mode": parent_plan["module_mode"],
+    }
+    artifact, files = download_report(
+        repo, artifacts, run, f"module-plan-a{attempt}",
+        {"module-plan.json"}, 64 * 1024,
+    )
+    if json.loads(files["module-plan.json"]) != expected:
+        raise NotEligible("Package matrix plan differs from its parent")
+    results = {}
+    for owner in owners:
+        artifact, files = download_report(
+            repo, artifacts, run, f"module-{owner}-a{attempt}",
+            {"result.json", f"{owner}.xml", f"{owner}.log"}, 32 * 1024 * 1024,
+        )
+        receipt = {
+            "schema": 1, "parent_run": expected["parent_run"],
+            "plan_digest": digest, "source_sha": expected["source_sha"],
+            "module_run_id": run_id, "module_run_attempt": attempt,
+            "owner": owner, "mode": expected["module_mode"], "result": "passed",
+        }
+        reports = set(files) - {"result.json"}
+        if (
+            len(reports) != 1 or "result.json" not in files
+            or json.loads(files["result.json"]) != receipt
+        ):
+            raise NotEligible("Package owner receipt differs from the plan")
+        name, = reports
+        verify_owner_report(name, files[name])
+        results[owner] = {
+            "receipt": receipt, "artifact_id": artifact["id"],
+            "digest": artifact["digest"], "report_name": name,
+            "report": files[name],
+        }
+    return {"plan": expected, "results": results}
 
 
 def write_plan_context(repo, parent):
