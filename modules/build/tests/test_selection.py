@@ -677,11 +677,7 @@ def test_module_only_plan_retains_exact_checkout(package_request_root, monkeypat
 
     def git(*args, **kwargs):
         assert kwargs["cwd"] == root
-        return (
-            "b" * 40
-            if args[0][1] == "rev-parse"
-            else f"{'a' * 40} {'c' * 40}"
-        )
+        return "b" * 40 if args[0][1] == "rev-parse" else f"{'a' * 40} {'c' * 40}"
 
     monkeypatch.setattr(subprocess, "check_output", git)
     monkeypatch.setenv("GITHUB_RUN_ID", "123")
