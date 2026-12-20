@@ -9,7 +9,7 @@ from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.ir.shape import Move3DIR, BodyRotateIR, ScaleIR
 
 
 @pytest.mark.parametrize("uniform", [True, False])
@@ -36,7 +36,7 @@ def test_scale_then_move_rotate_replay(
         name="Stock",
     )
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
-    moved = Shape3DIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
+    moved = Shape3DIR(Move3DIR(stock, (position, 0, 0)), name="Stock")
     values = {
         "height_mm": 6,
         "position_mm": 10,
@@ -59,7 +59,7 @@ def test_scale_then_move_rotate_replay(
     factors = fx if uniform else (fx, parameter("fy_n"), parameter("fz_n"))
     scaled = Shape3DIR(ScaleIR(moved, factors, pivot), name="Stock")
     translated = Shape3DIR(
-        BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock"
+        Move3DIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock"
     )
     if repeat_scale:
         translated = Shape3DIR(
@@ -323,9 +323,9 @@ def test_scale_transform_chain_shared_definition(
     angle = ParameterIR("angle_deg", LiteralIR(30), "deg")
     pose = ParameterIR("pose_mm", LiteralIR(100), "mm")
     stock = Shape3DIR(BoxIR(6, 4, 8), position=(0, 3, 0), name="Stock")
-    moved = Shape3DIR(BodyMoveIR(stock, (x, 0, 0)), name="Stock")
+    moved = Shape3DIR(Move3DIR(stock, (x, 0, 0)), name="Stock")
     scaled = Shape3DIR(ScaleIR(moved, (factor, 0.5, 2), (2, -1, 0)), name="Stock")
-    translated = Shape3DIR(BodyMoveIR(scaled, (4, -2, 0)), name="Stock")
+    translated = Shape3DIR(Move3DIR(scaled, (4, -2, 0)), name="Stock")
     root = Shape3DIR(BodyRotateIR(translated, (0, 0, angle)), name="Stock")
     part = ComponentIR("Part", (root,))
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)

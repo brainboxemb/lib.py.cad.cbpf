@@ -7,7 +7,7 @@ from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, SplitIR, SplitSideIR
+from cbpf.ir.shape import Move3DIR, SplitIR, SplitSideIR
 from cbpf.shared.geometry import Keep, Plane
 
 
@@ -28,7 +28,7 @@ def test_move_independent_roles(
     angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
     shift = ParameterIR("stock_x_mm", LiteralIR(1), "mm")
     stock = Shape3DIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
-    stock = Shape3DIR(BodyMoveIR(stock, (shift, 0, 0)), name="Stock")
+    stock = Shape3DIR(Move3DIR(stock, (shift, 0, 0)), name="Stock")
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
     producer = Shape3DIR(SplitIR(stock, plane))

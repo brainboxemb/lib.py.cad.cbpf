@@ -8,7 +8,7 @@ import pytest
 from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.ir.shape import Move3DIR, BodyRotateIR, ScaleIR
 from cbpf.shared.geometry import Anchor
 from cbpf.shared.geometry.scale_pivot import ScalePivot
 
@@ -65,7 +65,7 @@ def test_exact_affine_corner_replay(corner, native_case, native_session, native_
         name="Stock",
     )
     shifted = Shape3DIR(
-        BodyMoveIR(stock, (parameter("position_mm"), 0, 0)), name="Stock"
+        Move3DIR(stock, (parameter("position_mm"), 0, 0)), name="Stock"
     )
     rotated = Shape3DIR(
         BodyRotateIR(shifted, (0, 0, parameter("angle_deg"))), name="Stock"
@@ -74,7 +74,7 @@ def test_exact_affine_corner_replay(corner, native_case, native_session, native_
         ScaleIR(rotated, (parameter("first_n"), 0.5, 2), (2, -1, 1)),
         name="Stock",
     )
-    moved = Shape3DIR(BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock")
+    moved = Shape3DIR(Move3DIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock")
     witness = Shape3DIR(
         BoxIR(2, 2, 2), position=tuple(v + 1 for v in point), name="A_Witness"
     )

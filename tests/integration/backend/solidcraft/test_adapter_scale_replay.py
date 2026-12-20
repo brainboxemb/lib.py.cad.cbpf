@@ -8,7 +8,7 @@ from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, ScaleIR
+from cbpf.ir.shape import Move3DIR, ScaleIR
 
 
 @pytest.mark.parametrize("uniform", [True, False])
@@ -36,7 +36,7 @@ def test_scale_fixed_pivot_replay(
     stock = Shape3DIR(
         BoxIR(6, 4, height), position=(0, 3, 0), anchor="bottom", name="Stock"
     )
-    moved = Shape3DIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
+    moved = Shape3DIR(Move3DIR(stock, (position, 0, 0)), name="Stock")
     scale = Shape3DIR(
         ScaleIR(moved, fx if uniform else (fx, fy, fz), pivot), name="Stock"
     )

@@ -7,7 +7,7 @@ import pytest
 from cbpf.ir import BoxIR, ConeIR, CylinderIR, ModelIR, Shape3DIR, SphereIR, TorusIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.ir.shape import Move3DIR, BodyRotateIR, ScaleIR
 from cbpf.shared.geometry import Axis, Vector
 
 
@@ -34,7 +34,7 @@ def test_curved_scale_saved_replay(
         "torus": TorusIR(size, 1.5),
     }[kind]
     stock = Shape3DIR(geometry, position=(0, 3, 0), name="Stock")
-    moved = Shape3DIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
+    moved = Shape3DIR(Move3DIR(stock, (position, 0, 0)), name="Stock")
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     values = {"size_mm": 6, "position_mm": 10, "factor_n": 1.5}
     pivot = (2, -1, 1)
@@ -153,7 +153,7 @@ def test_curved_scale_with_oblique_rotations(
         "torus": TorusIR(size, 1.5),
     }[kind]
     stock = Shape3DIR(geometry, position=(0, 3, 0), name="Stock")
-    moved = Shape3DIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
+    moved = Shape3DIR(Move3DIR(stock, (position, 0, 0)), name="Stock")
     witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     values = {
         "size_mm": 6,
@@ -324,7 +324,7 @@ def test_oriented_primitive_scale_preserves_bounds_anchor(
     source = Shape3DIR(
         geometry, position=(0, 3, 0), anchor="back_top_left", name="Stock"
     )
-    moved = Shape3DIR(BodyMoveIR(source, (position, 0, 0)), name="Stock")
+    moved = Shape3DIR(Move3DIR(source, (position, 0, 0)), name="Stock")
     pivot = (2, -1, 1)
     result_shape = Shape3DIR(
         ScaleIR(moved, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"

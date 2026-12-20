@@ -8,7 +8,7 @@ from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR, add_scalar, scale_scalar
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR
+from cbpf.ir.shape import Move3DIR, BodyPatternIR, BooleanIR
 from cbpf.shared.geometry import Anchor, Axis
 
 
@@ -57,7 +57,7 @@ def test_symbolic_cylinder_grid(
         anchor=Anchor.BOTTOM,
     )
     moved = Shape3DIR(
-        BodyMoveIR(
+        Move3DIR(
             cylinder,
             (
                 add_scalar(
@@ -228,7 +228,7 @@ def test_symbolic_cylinder_overlap_outside(
     )
     seed_z = 3 if cut else 4
     moved = Shape3DIR(
-        BodyMoveIR(
+        Move3DIR(
             seed,
             (
                 add_scalar(

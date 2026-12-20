@@ -19,7 +19,7 @@ from cbpf.ir import (
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, JointCutIR
+from cbpf.ir.shape import Move3DIR, JointCutIR
 from cbpf.shared.geometry import Plane
 
 
@@ -157,7 +157,7 @@ def test_joint_cut_adapter_without_initial_contact(
     targets = []
     for name, x in (("A", 0), ("B", 10)):
         seed = Shape3DIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
-        targets.append(Shape3DIR(BodyMoveIR(seed, (shift, 0, 0)), name=name))
+        targets.append(Shape3DIR(Move3DIR(seed, (shift, 0, 0)), name=name))
     sentinel = Shape3DIR(BoxIR(2, 2, 4), position=(7.5, 2.5, 2), name="Sentinel")
     depth = ParameterIR("depth_mm", LiteralIR(3), "mm")
     sketch = SketchIR("Cutter", Plane.XY, (Rectangle2DIR(19, 7, (8.5, 2.5)),))

@@ -8,7 +8,7 @@ import pytest
 from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
-from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.ir.shape import Move3DIR, BodyRotateIR, ScaleIR
 from cbpf.shared.geometry import Anchor
 from cbpf.shared.geometry.scale_pivot import ScalePivot
 
@@ -56,7 +56,7 @@ def test_repeated_associated_pivots(
         anchor="front_bottom_left",
         name="Stock",
     )
-    shifted = Shape3DIR(BodyMoveIR(stock, (p["position_mm"], 0, 0)), name="Stock")
+    shifted = Shape3DIR(Move3DIR(stock, (p["position_mm"], 0, 0)), name="Stock")
     angles = (p["rx_deg"], p["ry_deg"], p["rz_deg"])
     rotated = Shape3DIR(BodyRotateIR(shifted, angles), name="Stock")
     fixed = (2, -1, 1)

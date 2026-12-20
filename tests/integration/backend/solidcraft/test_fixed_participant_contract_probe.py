@@ -8,7 +8,7 @@ from cbpf.backend.solidcraft.results import observe_fixed_owner, validate_transi
 from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR
+from cbpf.ir.shape import Move3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -185,7 +185,7 @@ def test_fixed_participants_with_independent_editable_moves(
     targets = []
     for name, x in (("A", 0), ("B", 10)):
         seed = Shape3DIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
-        targets.append(Shape3DIR(BodyMoveIR(seed, (shift, 0, 0)), name=name))
+        targets.append(Shape3DIR(Move3DIR(seed, (shift, 0, 0)), name=name))
     sentinel = Shape3DIR(BoxIR(2, 2, 4), position=(7.5, 2.5, 2), name="Sentinel")
     model = ModelIR((*targets, sentinel))
     values = {"shift_mm": 30, "depth_mm": 3}
