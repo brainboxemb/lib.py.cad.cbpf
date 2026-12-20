@@ -101,9 +101,7 @@ def test_publication_extraction_keeps_adopted_execution_bytes(tmp_path):
     with pytest.raises(evidence_archive.StaleEvidence):
         evidence_archive.extract_evidence(archive, output, source)
     with pytest.raises(evidence_archive.StaleEvidence):
-        evidence_archive.extract_evidence(
-            archive, output, "c" * 40, publication=True
-        )
+        evidence_archive.extract_evidence(archive, output, "c" * 40, publication=True)
     assert not output.exists()
     evidence_archive.extract_evidence(archive, output, source, publication=True)
     for name, value in entries.items():

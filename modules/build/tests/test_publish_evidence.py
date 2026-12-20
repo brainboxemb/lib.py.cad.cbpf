@@ -579,7 +579,10 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
     assert publish(repo, "dev", accepted, accept_step=False, origin=producer) == result
     with pytest.raises(ValueError, match="publication source"):
         publish(
-            repo, "dev", accepted, accept_step=False,
+            repo,
+            "dev",
+            accepted,
+            accept_step=False,
             origin={**producer, "run_id": 401},
         )
     assert _git(origin, "rev-parse", "build/dev") == result
@@ -641,15 +644,17 @@ def test_package_reports_publish_atomically_without_rewriting_step(checkout):
         owner.mkdir(parents=True, exist_ok=True)
         (directory / "test-plan.json").write_text(json.dumps(plan))
         (directory / "module-plan.json").write_text(
-            json.dumps({
-                "parent_run": f"{run_id}:1",
-                "plan_digest": plan_digest(plan),
-                "source_sha": source,
-                "tree_sha": plan["tree_sha"],
-                "module_names": ["common"],
-                "module_static_names": ["common"],
-                "module_mode": "installed",
-            })
+            json.dumps(
+                {
+                    "parent_run": f"{run_id}:1",
+                    "plan_digest": plan_digest(plan),
+                    "source_sha": source,
+                    "tree_sha": plan["tree_sha"],
+                    "module_names": ["common"],
+                    "module_static_names": ["common"],
+                    "module_mode": "installed",
+                }
+            )
         )
         (directory / "artifacts.json").write_text("{}")
         (owner / "result.json").write_text('{"result": "passed"}')
@@ -663,9 +668,12 @@ def test_package_reports_publish_atomically_without_rewriting_step(checkout):
     accepted = publish(repo, "dev", source, accept_step=True, origin=first)
     product = _git(origin, "rev-parse", f"{accepted}:step0002")
     packages = _git(origin, "rev-parse", f"{accepted}:module-evidence/step0002")
-    assert json.loads(_git(
-        origin, "show", f"{accepted}:module-evidence/step0002/test-plan.json"
-    )) == first
+    assert (
+        json.loads(
+            _git(origin, "show", f"{accepted}:module-evidence/step0002/test-plan.json")
+        )
+        == first
+    )
     (seed / "source.txt").write_text("ordinary integration")
     _git(seed, "commit", "-am", "ordinary")
     _git(seed, "push", "origin", "dev")
@@ -674,9 +682,12 @@ def test_package_reports_publish_atomically_without_rewriting_step(checkout):
     current = publish(repo, "dev", source, accept_step=False, origin=second)
     assert _git(origin, "rev-parse", f"{current}:step0002") == product
     assert _git(origin, "rev-parse", f"{current}:module-evidence/step0002") == packages
-    assert json.loads(_git(
-        origin, "show", f"{current}:module-evidence/current/test-plan.json"
-    )) == second
+    assert (
+        json.loads(
+            _git(origin, "show", f"{current}:module-evidence/current/test-plan.json")
+        )
+        == second
+    )
     assert publish(repo, "dev", source, accept_step=False, origin=second) == current
     (repo / "build/module-evidence/owners/common/static.log").unlink()
     with pytest.raises(ValueError, match="file inventory differs"):

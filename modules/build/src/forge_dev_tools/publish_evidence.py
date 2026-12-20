@@ -43,9 +43,7 @@ def main() -> None:
     )
 
 
-def publish_integrated(
-    repo: Path, *, origin: dict[str, Any] | None = None
-) -> None:
+def publish_integrated(repo: Path, *, origin: dict[str, Any] | None = None) -> None:
     """Publish the integrated revision and report its explicit acceptance intent."""
     current = revision_step(repo, "HEAD")
     previous = revision_step(repo, "HEAD^1")
@@ -70,7 +68,8 @@ def publish_integrated(
         source,
         accept_step=accept,
         required_snapshot=required_snapshot,
-        origin=origin,    )
+        origin=origin,
+    )
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
         output.write(f"evidence_sha={evidence}\n")
         output.write(f"accept_step={str(accept).lower()}\n")
@@ -204,7 +203,12 @@ def publish(
                 if previous_tree and previous_tree.split()[2] != module_tree:
                     raise ValueError("Cannot replace accepted package evidence")
             _git(
-                repo, "rm", "-r", "-f", "--cached", "--ignore-unmatch",
+                repo,
+                "rm",
+                "-r",
+                "-f",
+                "--cached",
+                "--ignore-unmatch",
                 *dict.fromkeys(("module-evidence/current", destination)),
                 env=env,
             )
@@ -311,7 +315,9 @@ def _validate_module_evidence(
 ) -> None:
     """Bind the trusted receiver's package reports to the current product plan."""
     if origin is None:
-        raise ValueError("Separate package checks require a verified publication origin")
+        raise ValueError(
+            "Separate package checks require a verified publication origin"
+        )
     root = repo / "build/module-evidence"
     plan = json.loads((root / "test-plan.json").read_text(encoding="utf-8"))
     if (
@@ -355,9 +361,7 @@ def _validate_module_evidence(
                     raise ValueError(f"Missing exact package report: {owner}")
                 expected_files.add(reports[0])
     actual = {
-        path.relative_to(root).as_posix()
-        for path in root.rglob("*")
-        if path.is_file()
+        path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()
     }
     if expected_files != actual:
         raise ValueError("Package publication file inventory differs")
@@ -396,7 +400,9 @@ def _evidence_steps(
             )
             or (
                 origin is not None
-                and (origin["event"] != "workflow_dispatch" or origin["run_attempt"] != 1)
+                and (
+                    origin["event"] != "workflow_dispatch" or origin["run_attempt"] != 1
+                )
             )
         ):
             raise ValueError(
@@ -409,11 +415,17 @@ def _evidence_steps(
         identity = adopted_qualification(manifest, verification, record)
         if (
             identity["source_sha"] != source
-            or record["validation_run_id"] != (
-                origin["run_id"] if origin is not None else int(os.environ["GITHUB_RUN_ID"])
+            or record["validation_run_id"]
+            != (
+                origin["run_id"]
+                if origin is not None
+                else int(os.environ["GITHUB_RUN_ID"])
             )
-            or record["binding"]["repository"] != (
-                origin["repository"] if origin is not None else os.environ["GITHUB_REPOSITORY"]
+            or record["binding"]["repository"]
+            != (
+                origin["repository"]
+                if origin is not None
+                else os.environ["GITHUB_REPOSITORY"]
             )
             or record["binding"]["tree"] != _git(repo, "rev-parse", "HEAD^{tree}")
             or record["binding"]["base_sha"] != _git(repo, "rev-parse", "HEAD^1")
