@@ -68,7 +68,7 @@ class PlannedCommand:
     attachment: AttachmentPlan | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
-    presentation_owner: int | None = None
+    presentation_sources: tuple[int, ...] = ()
     section_feature: SectionFeaturePlan | None = None
     shell: ShellIR | None = None
     edge_owner: Shape3DIR | None = None

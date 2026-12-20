@@ -37,7 +37,10 @@ from cbpf.backend.solidcraft.pattern_sources import (
     moved_cylinder_chain,
     symbolic_cylinder_join_chain,
 )
-from cbpf.backend.solidcraft.presentation import presentation_owners
+from cbpf.backend.solidcraft.presentation import (
+    placement_presentation_sources,
+    presentation_owners,
+)
 from cbpf.backend.solidcraft.translators.booleans import plan_boolean, plan_joint_cut
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from cbpf.backend.solidcraft.translators.modifiers import plan_modifier
@@ -230,6 +233,12 @@ class ShapeTranslator:
                 and (owner.material is not None or owner.appearance is not None)
             )
         )
+        deferred_presentation: set[int] = set()
+        copy_sources = {
+            step.target_index
+            for step in commands
+            if isinstance(step.command, CopyBodyCommand)
+        }
         for index, step in enumerate(commands):
             target_index = step.target_index
             if isinstance(step.tool, ResultRef) or any(
@@ -355,12 +364,21 @@ class ShapeTranslator:
                     raise _copy_error(
                         "Independent lettering is not a single-body operand."
                     )
-                if source.presentation_owner is not None and not isinstance(
+                if source.presentation_sources and not isinstance(
                     step.command, (CopyBodyCommand, RemoveCommand)
                 ):
-                    raise _copy_error(
-                        "Apply material and appearance after geometry operations."
-                    )
+                    if not (
+                        dependency == step.target
+                        and isinstance(step.command, MoveCommand)
+                        and set(source.presentation_sources).issubset(
+                            step.presentation_sources
+                        )
+                    ):
+                        raise _copy_error(
+                            "Apply material and appearance after geometry operations."
+                        )
+                    if result_producer(dependency) not in copy_sources:
+                        deferred_presentation.add(result_producer(dependency))
                 if source.result_role == "terminal_pattern" and not (
                     step.target == dependency
                     and step.tool is None
@@ -417,10 +435,12 @@ class ShapeTranslator:
             for shape in presentation_owners(model)
             if isinstance(shape, Shape3DIR)
         }
+        for index in deferred_presentation:
+            commands[index] = replace(
+                commands[index], material=None, appearance=None, presentation_sources=()
+            )
         assigned = {
-            step.presentation_owner
-            for step in commands
-            if step.presentation_owner is not None
+            source for step in commands for source in step.presentation_sources
         }
         if assigned != expected:
             raise _copy_error(
@@ -1098,8 +1118,6 @@ class _CopyPlan:
                 and id(node) not in self.switches
                 and node.feature_name is None
                 and node.operation_name is None
-                and node.material is None
-                and node.appearance is None
                 and node.name == shape.name
                 for node in shape.operations.snapshots()
                 if node is not shape
@@ -1161,9 +1179,13 @@ class _PlanContext:
 
     def can_apply_primitive(self, shape: Shape3DIR) -> bool:
         """Check the same initial placement rule for a direct primitive tool."""
-        return not self.is_copy_dependency(shape) and (
-            isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
-            or self.copies.can_inline_translation(shape)
+        return (
+            not self.is_copy_dependency(shape)
+            and not placement_presentation_sources(shape)
+            and (
+                isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR))
+                or self.copies.can_inline_translation(shape)
+            )
         )
 
     def record_feature_indices(self, node: Shape3DIR, indices: tuple[int, ...]) -> None:
@@ -1222,7 +1244,8 @@ def _component_presentation(
 
 
 def _presentation(step: PlannedCommand, shape: Shape3DIR) -> PlannedCommand:
-    if shape.material is None and shape.appearance is None:
+    sources = placement_presentation_sources(shape)
+    if not sources:
         return step
     if isinstance(step.command, PatternCommand) and (
         step.command.complete_set or not step.command.feature_sources
@@ -1230,9 +1253,13 @@ def _presentation(step: PlannedCommand, shape: Shape3DIR) -> PlannedCommand:
         raise _copy_error("Presentation requires exactly one final body.")
     return replace(
         step,
-        material=shape.material,
-        appearance=shape.appearance,
-        presentation_owner=id(shape),
+        material=next(
+            (node.material for node in sources if node.material is not None), None
+        ),
+        appearance=next(
+            (node.appearance for node in sources if node.appearance is not None), None
+        ),
+        presentation_sources=tuple(id(node) for node in sources),
     )
 
 

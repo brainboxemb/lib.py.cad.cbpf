@@ -9,7 +9,7 @@ from cbpf.backend.solidcraft.commands.command import Command
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.exploded_view import ExplodedViewIR
 from cbpf.ir.presentation import MaterialIR
-from cbpf.ir.shape import Shape3DIR
+from cbpf.ir.shape import Shape3DIR, Translation3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -44,6 +44,25 @@ def presentation_owners(
     elif is_dataclass(value) and not isinstance(value, type):
         for field in fields(value):
             yield from presentation_owners(getattr(value, field.name), seen)
+
+
+def placement_presentation_sources(shape: Shape3DIR) -> tuple[Shape3DIR, ...]:
+    """Read annotations newest first through an initial literal translation chain."""
+    sources = []
+    current = shape
+    placement = (
+        shape.literal_placement_source()
+        if isinstance(shape.geometry, Translation3DIR)
+        else None
+    )
+    while True:
+        if current.material is not None or current.appearance is not None:
+            sources.append(current)
+        if placement is None or current is placement[0]:
+            return tuple(sources)
+        operation = current.geometry
+        assert isinstance(operation, Translation3DIR)
+        current = operation.source
 
 
 def validate_existing_material(

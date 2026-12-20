@@ -44,6 +44,7 @@ from cbpf.ir.component import (
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.pose import Matrix4, Pose
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import Shape3DIR
@@ -304,8 +305,9 @@ class AssemblyExecutor:
         owner: ComponentIR | None = None,
         *,
         switches: tuple[SuppressionSwitchIR, ...] = (),
-    ) -> None:
-        """Validate every solid/planar group before native edits."""
+    ) -> tuple[MaterialIR, ...]:
+        """Validate each group and return the material assignments it will use."""
+        materials: list[MaterialIR] = []
         if owner is None:
             self._shape_translator.validate_pattern_tool_uses(model)
             if model.configuration is not None:
@@ -355,8 +357,10 @@ class AssemblyExecutor:
                     groups.append(ModelIR.for_local_plan(tuple(roots)))
                     roots = []
                 if isinstance(obj, ComponentIR):
-                    self.validate_plans(
-                        ModelIR.for_local_plan(obj.objects), obj, switches=switches
+                    materials.extend(
+                        self.validate_plans(
+                            ModelIR.for_local_plan(obj.objects), obj, switches=switches
+                        )
                     )
             elif isinstance(obj, (Shape3DIR, SketchIR, Shape2DIR)):
                 roots.append(obj)
@@ -370,7 +374,13 @@ class AssemblyExecutor:
             groups.append(ModelIR.for_local_plan(tuple(roots)))
         self._shape_translator.validate_copy_groups(groups)
         for group in groups:
-            self._shape_translator.plan_model(group, owner=owner, switches=switches)
+            commands, _ = self._shape_translator.plan_model(
+                group, owner=owner, switches=switches
+            )
+            materials.extend(
+                step.material for step in commands if step.material is not None
+            )
+        return tuple(materials)
 
     def _validate_occurrence_patterns(self, model: ModelIR, plan: AssemblyPlan) -> None:
         """Preflight the bounded exact first-root producer before any edits."""

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from abc import abstractmethod
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from typing import ClassVar, Literal
 
 from cbpf.ir.construction_plane import ConstructionPlaneIR
@@ -257,19 +257,7 @@ class Shape3DIR(ShapeIR):
         offset = scalar_coordinates(x, y, z)
         if offset == (0, 0, 0):
             return self
-        if any(isinstance(value, ScalarIR) for value in offset) or (
-            not _uses_legacy_literal_placement(self)
-        ):
-            return Shape3DIR(Move3DIR(self, offset), name=self.name)
-        px, py, pz = self.position
-        return replace(
-            self,
-            position=(
-                px + literal_dimension(offset[0]),
-                py + literal_dimension(offset[1]),
-                pz + literal_dimension(offset[2]),
-            ),
-        )
+        return Shape3DIR(Move3DIR(self, offset), name=self.name)
 
     def rotated(self, x: ScalarValue, y: ScalarValue, z: ScalarValue) -> Shape3DIR:
         """Rotate about the authored origin, preserving an ordered native feature."""
@@ -296,10 +284,6 @@ class Shape3DIR(ShapeIR):
         offset = subtract_xyz(wanted, datum)
         if offset == (0, 0, 0):
             return self
-        if _uses_legacy_literal_placement(self) and not any(
-            isinstance(value, ScalarIR) for value in offset
-        ):
-            return self.translated(*offset)
         return Shape3DIR(Position3DIR(self, target, anchor), name=self.name)
 
     def absolute_placement_coordinates(
@@ -2368,13 +2352,6 @@ def _anchor_offset(geometry: PrimitiveGeometryIR, anchor: Anchor) -> XYZ:
     """Resolve a numeric-only frame offset, not a native placement expression."""
     x, y, z = geometry.anchor_offset(anchor)
     return (literal_dimension(x), literal_dimension(y), literal_dimension(z))
-
-
-def _uses_legacy_literal_placement(shape: Shape3DIR) -> bool:
-    """Keep the pending presentation case unchanged."""
-    return isinstance(shape.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)) and (
-        shape.material is not None or shape.appearance is not None
-    )
 
 
 def _require_move_source(shape: Shape3DIR) -> None:
