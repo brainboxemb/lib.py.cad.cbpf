@@ -236,16 +236,9 @@ symbols:
   cbpf.ir.SphereIR:
     concept: inspection.sphere-ir
     group: IR inspection
-  cbpf.SketchChain:
+  cbpf.PathBuilder:
     concept: sketch.chain
     group: Sketch
-    example: examples/sheet_contour/model.py
-    ir_evidence: ../examples/sheet_contour/ir.json
-    execution_evidence: ../examples/sheet_contour/execution.json
-    verification_evidence: ../examples/sheet_contour/verification.json
-  cbpf.OpenSketchChain:
-    concept: features.contour-flange
-    group: Features
     example: examples/sheet_contour/model.py
     ir_evidence: ../examples/sheet_contour/ir.json
     execution_evidence: ../examples/sheet_contour/execution.json
@@ -412,10 +405,10 @@ symbols:
     execution_evidence: ../examples/polygon/execution.json
     verification_evidence: ../examples/polygon/verification.json
     stub_evidence: ../examples/stub_polygon/execution.json
-  cbpf.ir.ContourIR:
+  cbpf.ir.PathIR:
     concept: inspection.contour-ir
     group: IR inspection
-  cbpf.ir.ContourVertexIR:
+  cbpf.ir.PathVertexIR:
     concept: inspection.contour-vertex-ir
     group: IR inspection
   cbpf.ir.LineSegmentIR:

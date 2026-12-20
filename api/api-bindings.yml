@@ -1,8 +1,8 @@
 explicit_enum_values: true
 effective_method_inventory: true
 shape: cbpf.frontend.shapes.shape3d.Shape3D
-method_owners: [cbpf.OccurrencePattern, cbpf.Plane, cbpf.ConstructionPlane, cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.frontend.primitives2d.contour.Contour2D, cbpf.frontend.shapes.shape2d.Shape2D, cbpf.Sketch, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.Component, cbpf.Assembly, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
-result_types: [cbpf.OccurrencePattern, cbpf.SketchChain, cbpf.OpenSketchChain, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+method_owners: [cbpf.OccurrencePattern, cbpf.Plane, cbpf.ConstructionPlane, cbpf.DrawingDimension, cbpf.OccurrenceDatum, cbpf.Path2D, cbpf.frontend.shapes.shape2d.Shape2D, cbpf.Sketch, cbpf.PathBuilder, cbpf.Component, cbpf.Assembly, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.Hole, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
+result_types: [cbpf.OccurrencePattern, cbpf.PathBuilder, cbpf.Path2D, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.SketchPattern, cbpf.SketchProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
 functions: [cbpf.cut, cbpf.grow, cbpf.shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
@@ -57,7 +57,7 @@ value_aliases:
   cbpf.RIGHT: cbpf.Anchor.RIGHT
   cbpf.FRONT: cbpf.Anchor.FRONT
   cbpf.BACK: cbpf.Anchor.BACK
-properties: [cbpf.frontend.shapes.shape3d.Shape3D.name, cbpf.frontend.primitives2d.contour.Contour2D.vertices, cbpf.frontend.primitives2d.contour.Contour2D.segments, cbpf.frontend.shapes.shape3d.Shape3D.vertices, cbpf.frontend.shapes.shape3d.Shape3D.segments]
+properties: [cbpf.frontend.shapes.shape3d.Shape3D.name, cbpf.Path2D.vertices, cbpf.Path2D.segments, cbpf.frontend.shapes.shape3d.Shape3D.vertices, cbpf.frontend.shapes.shape3d.Shape3D.segments]
 operations:
   primitives3d.tube:
     symbols: [cbpf.Tube]
@@ -242,7 +242,7 @@ operations:
   sketch.line:
     symbols: [cbpf.Sketch.line]
     owner: cbpf.Sketch
-    return_type: cbpf.OpenSketchChain
+    return_type: cbpf.Path2D
     evidence: cbpf.Sketch
     evidence_case: sheet_fold
     stub: not verified
@@ -274,34 +274,34 @@ operations:
   sketch.chain:
     symbols: [cbpf.Sketch.chain]
     owner: cbpf.Sketch
-    return_type: cbpf.SketchChain
+    return_type: cbpf.PathBuilder
     evidence: cbpf.Sketch
     evidence_case: sheet_contour
     stub: not verified
   sketch.chain-line-to:
-    symbols: [cbpf.SketchChain.line_to]
-    owner: cbpf.SketchChain
-    return_type: cbpf.SketchChain
+    symbols: [cbpf.PathBuilder.line_to]
+    owner: cbpf.PathBuilder
+    return_type: cbpf.PathBuilder
     evidence: cbpf.Sketch
     evidence_case: sheet_contour
     stub: not verified
   sketch.chain-tangent-arc-to:
-    symbols: [cbpf.SketchChain.tangent_arc_to]
-    owner: cbpf.SketchChain
-    return_type: cbpf.SketchChain
+    symbols: [cbpf.PathBuilder.tangent_arc_to]
+    owner: cbpf.PathBuilder
+    return_type: cbpf.PathBuilder
     evidence: cbpf.Sketch
     evidence_case: sheet_contour
     stub: not verified
   sketch.chain-finish:
-    symbols: [cbpf.SketchChain.finish]
-    owner: cbpf.SketchChain
-    return_type: cbpf.OpenSketchChain
+    symbols: [cbpf.PathBuilder.finish]
+    owner: cbpf.PathBuilder
+    return_type: cbpf.Path2D
     evidence: cbpf.Sketch
     evidence_case: sheet_contour
     stub: not verified
   features.contour-flange:
-    symbols: [cbpf.OpenSketchChain.contour_flange]
-    owner: cbpf.OpenSketchChain
+    symbols: [cbpf.Path2D.contour_flange]
+    owner: cbpf.Path2D
     evidence: cbpf.Sketch
     evidence_case: sheet_contour
     stub: not verified
@@ -787,29 +787,29 @@ operations:
     evidence_case: chamfer_vertical
     stub: not verified
   shape2d.copy:
-    symbols: [cbpf.frontend.primitives2d.contour.Contour2D.copy]
-    owner: cbpf.frontend.primitives2d.contour.Contour2D
-    return_type: cbpf.frontend.primitives2d.contour.Contour2D
+    symbols: [cbpf.Path2D.copy]
+    owner: cbpf.Path2D
+    return_type: cbpf.Path2D
     evidence: cbpf.Sketch
     evidence_case: contour_copy_mirror
     stub: not verified
   shape2d.mirror:
-    symbols: [cbpf.frontend.primitives2d.contour.Contour2D.mirror]
-    owner: cbpf.frontend.primitives2d.contour.Contour2D
-    return_type: cbpf.frontend.primitives2d.contour.Contour2D
+    symbols: [cbpf.Path2D.mirror]
+    owner: cbpf.Path2D
+    return_type: cbpf.Path2D
     evidence: cbpf.Sketch
     evidence_case: contour_copy_mirror
     stub: not verified
   shape2d.named-geometry.vertices:
-    symbols: [cbpf.frontend.primitives2d.contour.Contour2D.vertices]
-    owner: cbpf.frontend.primitives2d.contour.Contour2D
+    symbols: [cbpf.Path2D.vertices]
+    owner: cbpf.Path2D
     evidence: cbpf.Polygon2D
     evidence_case: polygon
     native: not verified
     stub: not verified
   shape2d.named-geometry.segments:
-    symbols: [cbpf.frontend.primitives2d.contour.Contour2D.segments]
-    owner: cbpf.frontend.primitives2d.contour.Contour2D
+    symbols: [cbpf.Path2D.segments]
+    owner: cbpf.Path2D
     evidence: cbpf.Polygon2D
     evidence_case: polygon
     native: not verified

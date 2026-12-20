@@ -22,7 +22,7 @@ usage:
       model = sheet.path_flange(edge=(40, 0, 2), path=path, radius=radius_mm)
 parameters:
   - {name: edge, type: XYZ, kind: keyword-only, description: "Fixed XYZ edge pick."}
-  - {name: path, type: OpenSketchChain, kind: keyword-only, description: "Completed owned line-only chain."}
+  - {name: path, type: Path2D, kind: keyword-only, description: "Completed owned line-only chain."}
   - {name: radius, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive bend radius."}
 returns: Shape3D
 return_description: The sheet with its added path flange.
