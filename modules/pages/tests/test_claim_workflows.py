@@ -128,6 +128,7 @@ def test_publication_workflow_runs_lane_tools_without_write_authority():
         "dev",
         "test",
         "claim",
+        "preview",
     ]
     jobs = workflow["jobs"]
     for name in ("generate-documents", "render-lane"):

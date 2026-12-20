@@ -49,7 +49,7 @@ class WorkflowTests(unittest.TestCase):
             '--github-env "$GITHUB_ENV" '
         )
         for name, closure in (
-            ("module-select", "modules/ci"),
+            ("module-select", "modules/{common,ci}"),
             ("publish-agent", "modules/{common,documentation,verification}"),
         ):
             with self.subTest(job=name):

@@ -26,6 +26,14 @@ on:
         description: Exact published primary evidence SHA (archive only)
         type: string
         required: false
+      parent_run:
+        description: Exact software parent for development follow-up
+        type: string
+        default: ""
+      integration_source:
+        description: Exact accepted development integration source
+        type: string
+        default: ""
       adoption_artifact_id:
         description: Optional trusted merge-policy binding artifact (ordinary DEV integration)
         type: string
@@ -77,9 +85,14 @@ jobs:
         env:
           PYTHONPATH: modules/merge-policy/src
         run: python3 -m forge_dev_merge_policy.merge validate-pr-branch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare merge policy test dependencies
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,ci,merge-policy}
       - name: Verify repository merge governance
         env:
-          PYTHONPATH: modules/merge-policy/src
+          PYTHONPATH: modules/common/src:modules/ci/src:modules/merge-policy/src
         run: python3 -m unittest discover -s modules/merge-policy/tests -p 'test_*.py'
       - name: Verify live merge-policy metadata for governance changes
         if: github.event_name == 'pull_request'
@@ -302,7 +315,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Prepare CI selection source tooling
-        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/ci
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,ci}
       - id: selection
         run: python -m forge_dev_ci.module_selection
 

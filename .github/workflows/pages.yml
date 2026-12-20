@@ -21,8 +21,12 @@ on:
       lane:
         description: Publish a lane or reconcile the live TEST claim
         type: choice
-        options: [main, dev, test, claim]
+        options: [main, dev, test, claim, preview]
         default: dev
+      parent_run:
+        description: Completed PR software run and attempt (id:attempt)
+        type: string
+        default: ""
 
 permissions:
   contents: read

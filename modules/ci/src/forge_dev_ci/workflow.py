@@ -32,7 +32,10 @@ def main() -> None:
         run_module_tests(Path.cwd())
 
 
-def request_workflow(workflow: str, ref: str, **inputs: str) -> None:
+def request_workflow(
+    workflow: str, ref: str, *, repository: str | None = None,
+    strict: bool = False, **inputs: str
+) -> None:
     """Request downstream work without invalidating successful primary evidence."""
     command = [
         "gh",
@@ -42,13 +45,15 @@ def request_workflow(workflow: str, ref: str, **inputs: str) -> None:
         "--ref",
         ref,
         "--repo",
-        os.environ["GITHUB_REPOSITORY"],
+        repository or os.environ["GITHUB_REPOSITORY"],
     ]
     for name, value in inputs.items():
         command.extend(("-f", f"{name}={value}"))
     try:
         subprocess.run(command, check=True)
     except (OSError, subprocess.CalledProcessError) as error:
+        if strict:
+            raise
         print(
             f"::warning::{workflow} dispatch failed for {ref}, "
             f"{inputs!r}; retry the independent workflow: {error}",
