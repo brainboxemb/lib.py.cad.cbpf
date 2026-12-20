@@ -28,9 +28,9 @@ from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     Shape3DIR,
-    split_history,
     SplitSideIR,
     Translation3DIR,
+    split_history,
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError

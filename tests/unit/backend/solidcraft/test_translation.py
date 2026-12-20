@@ -20,12 +20,14 @@ from cbpf.ir import (
 )
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR, Move2DIR
+from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.contour import (
     ArcThroughSegmentIR,
     ContourIR,
     ContourVertexIR,
     LineSegmentIR,
 )
+from cbpf.ir.scalar import LiteralIR, scalar_value
 from cbpf.ir.sketch_pattern import CircularPatternIR, PatternSourceIR, SketchMirrorIR
 from cbpf.shared.geometry import Anchor, Axis, Plane
 
@@ -364,9 +366,8 @@ def test_absolute_primitive_target_uses_the_same_translation_plan() -> None:
         "anchor": "top",
     }
     plan = ShapeTranslator().translate_shape(placed)
-    assert [step.command for step in plan] == [
-        BoxCommand(10, 12, 8, (5, 14, 22), "Box")
-    ]
+    expected = BoxCommand(10, 12, 8, (5, 14, 22), "Box")
+    assert [step.command for step in plan] == [expected]
 
 
 def test_absolute_composite_target_uses_existing_move_command() -> None:
@@ -386,3 +387,25 @@ def test_absolute_composite_target_uses_existing_move_command() -> None:
     assert plan == ShapeTranslator().translate_shape(
         Shape3DIR(Move3DIR(joined, (9, 18, 27)))
     )
+
+
+def test_symbolic_absolute_target_preserves_parameter_and_command() -> None:
+    """Given: A Box with a nonzero origin and an editable absolute X target.
+    When: Translate its absolute placement.
+    Then: Preserve the parameter and derive the existing Move command expression.
+    """
+    target = ParameterIR("target_mm", LiteralIR(15), "mm")
+    seed = Shape3DIR(BoxIR(10, 12, 8), position=(3, 0, 0))
+    operation = Position3DIR(seed, (target, 0, 0))
+    placed = Shape3DIR(operation)
+    model = ModelIR((placed,))
+    assert model.parameters[0] is target
+    assert operation.target[0] is target
+    assert placed.origin_coordinates()[0] is target
+    assert scalar_value(operation.displacement()[0]) == 12
+    plan = ShapeTranslator().translate(model)
+    assert len(plan) == 2
+    translate = plan[1].bind(["Box"]).to_dict()["params"]["translate"]
+    assert isinstance(translate[0], str)
+    assert "target_mm" in translate[0]
+    assert translate[1:] == [0, 0]

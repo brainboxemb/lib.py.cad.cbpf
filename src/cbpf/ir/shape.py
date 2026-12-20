@@ -1129,6 +1129,16 @@ class Position3DIR(Translation3DIR):
         )
         return subtract_xyz(wanted, datum)
 
+    def origin_coordinates(self) -> ScalarXYZ:
+        """Return the requested origin without adding a cancelling displacement."""
+        wanted, datum = self.source.absolute_placement_coordinates(
+            self.target, self.anchor
+        )
+        origin = self.source.origin_coordinates()
+        if datum == origin:
+            return wanted
+        return add_xyz(wanted, subtract_xyz(origin, datum))
+
     def to_dict(self) -> dict[str, object]:
         """Retain the absolute coordinates and selected datum, not a derived offset."""
         result: dict[str, object] = {

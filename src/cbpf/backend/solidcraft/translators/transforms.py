@@ -42,7 +42,9 @@ from cbpf.shared.geometry.rotation import about_point
 
 def plan_transform(
     shape: Shape3DIR,
-    geometry: BodyMirrorIR | Translation3DIR | BodyRenameIR | BodyRotateIR | FeatureMirrorIR,
+    geometry: (
+        BodyMirrorIR | BodyRenameIR | BodyRotateIR | FeatureMirrorIR | Translation3DIR
+    ),
     position: tuple[float, float, float],
     context: PlanContext,
 ) -> int:

@@ -37,12 +37,13 @@ from cbpf.ir.shape import (
     BooleanIR,
     FeatureMirrorIR,
     Move3DIR,
+    Position3DIR,
     Reference,
     Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Anchor, Plane
 
 
 def test_moved_plan_values_preserve_class_identity():
@@ -467,3 +468,24 @@ def test_literal_move_after_relative_placement_preserves_command(operation):
     assert moved.relative_placement() is placed.geometry
     assert moved.geometry.source is first
     assert first.geometry.source is placed
+
+
+@pytest.mark.parametrize("operation", [AttachmentIR, AlignmentIR])
+def test_absolute_target_after_relative_placement_preserves_support(operation):
+    """Given: A Box placed on the top of an independent support.
+    When: Position its bottom at an explicit absolute coordinate.
+    Then: Preserve both references, datum and the equivalent initial command.
+    """
+    support = Shape3DIR(BoxIR(60, 40, 10))
+    child = Shape3DIR(BoxIR(4, 6, 8))
+    placed = Shape3DIR(operation(Reference(support, "top"), Reference(child, "bottom")))
+    absolute = Position3DIR(placed, (3, 1, 7), Anchor.BOTTOM)
+    result = Shape3DIR(absolute)
+    assert absolute.source is placed
+    assert absolute.displacement() == (3, 1, 2)
+    assert result.relative_placement() is placed.geometry
+    assert Reference(result, "bottom").frame().point == (3, 1, 7)
+    assert result.orientation_frame() == placed.orientation_frame()
+    translator = shape.ShapeTranslator()
+    baseline = replace(placed, position=(3, 1, 2))
+    assert translator.translate_shape(result) == translator.translate_shape(baseline)
