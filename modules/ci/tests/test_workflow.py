@@ -68,6 +68,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("always()", agent["steps"][-1]["if"])
         self.assertIn("steps.identity.outcome == 'success'", agent["steps"][-1]["if"])
         self.assertIn("inputs.software || steps.agent.outcome == 'success'", agent["steps"][-1]["if"])
+        self.assertEqual(agent["steps"][-1]["run"], "python3 -m forge_dev_ci.delivery after-agent")
 
     def test_primary_workflow_contains_only_single_command_invocations(self):
         root = Path(__file__).resolve().parents[3]

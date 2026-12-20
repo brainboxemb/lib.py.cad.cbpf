@@ -287,7 +287,7 @@ def request_agent(repo: str, parent: str, source: str, evidence: str) -> None:
 def main() -> None:
     """Execute one trusted receiver operation."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("prepare", "install", "dispatch", "archive", "recovery", "agent", "after-archive"))
+    parser.add_argument("operation", choices=("prepare", "install", "dispatch", "archive", "recovery", "agent", "after-archive", "after-agent"))
     operation = parser.parse_args().operation
     repo = os.environ["GITHUB_REPOSITORY"]
     parent = os.environ["PARENT_RUN"]
@@ -319,6 +319,8 @@ def main() -> None:
         )
         if operation == "after-archive":
             request_agent(repo, parent, source, evidence)
+        elif operation == "after-agent":
+            request_workflow("pages.yml", "main", repository=repo, strict=True, lane="dev")
 
 
 if __name__ == "__main__":

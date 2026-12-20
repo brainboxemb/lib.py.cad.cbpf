@@ -302,12 +302,16 @@ class ModuleAcceptanceTests(unittest.TestCase):
         self.pr = pr_fixture()
         self.run = run_fixture()
         self.commit = {"tree": {"sha": TREE}}
-        self.config = {"schema": 1, "modules": {}}
+        self.config = {
+            "schema": 1, "modules": {}, "active_step": "step0185",
+            "steps": {"step0185": ["static", "unit", "docs", "integration", "backend"]},
+        }
         self.plan = {
             "source_sha": TEST_MERGE, "tree_sha": TREE,
             "draft": False, "module_mode": "installed",
             "request_source": "ci.yml", "module_names": ["build", "ci"],
             "module_static_names": ["build"],
+            "steps": self.config["steps"], "library_tests": [],
         }
 
     def test_legacy_policy_and_removal(self):
@@ -339,7 +343,11 @@ class ModuleAcceptanceTests(unittest.TestCase):
              patch.object(policy, "collection", return_value=runs), \
              patch.object(pr_followup, "load_parent_plan", return_value=self.plan), \
              patch.object(pr_followup, "verify_module_results") as verify:
-            policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
+            from forge_dev_tools.evidence_archive import plan_digest
+            accepted = policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
+            self.assertEqual(accepted, {
+                "run_id": 102, "run_attempt": 2, "plan_digest": plan_digest(self.plan),
+            })
             verify.assert_called_once_with(REPO, self.plan, "102:2")
             verify.side_effect = ValueError("matrix failed")
             with self.assertRaisesRegex(policy.Refused, "matrix failed"):
@@ -348,6 +356,14 @@ class ModuleAcceptanceTests(unittest.TestCase):
             with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
                 policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
             self.plan["module_mode"] = "installed"
+            self.plan["steps"] = {"step0185": ["unit"]}
+            with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
+                policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
+            self.plan["steps"] = self.config["steps"]
+            self.plan["library_tests"] = ["integration/backend/solidcraft/test_box.py"]
+            with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
+                policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)
+            self.plan["library_tests"] = []
             self.plan["module_names"] = ["build"]
             with self.assertRaisesRegex(policy.Refused, "mandatory scope"):
                 policy.require_module_acceptance(REPO, self.pr, self.run, self.commit)

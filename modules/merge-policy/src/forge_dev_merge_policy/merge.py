@@ -359,6 +359,18 @@ def read_adoption_binding(repo, artifact, run, jobs, archive):
         or record.get("policy_sha") != run["head_sha"]
     ):
         raise Refused("Binding metadata differs from its trusted policy run.")
+    if "ready_packages" in record:
+        packages = record["ready_packages"]
+        if (
+            not isinstance(packages, dict)
+            or set(packages) != {"run_id", "run_attempt", "plan_digest"}
+            or any(type(packages[key]) is not int or packages[key] < 1
+                   for key in ("run_id", "run_attempt"))
+            or packages["run_id"] == record["run_id"]
+            or not isinstance(packages["plan_digest"], str)
+            or not re.fullmatch(r"sha256:[a-f0-9]{64}", packages["plan_digest"])
+        ):
+            raise Refused("Invalid Ready package binding.")
     return record
 
 
@@ -630,7 +642,13 @@ def require_module_acceptance(repo, pr, run, commit):
     if paths is not None and all(path.endswith(".md") for path in paths):
         return
     from forge_dev_ci.pr_followup import load_parent_plan, verify_module_results
+    from forge_dev_tools.evidence_archive import plan_digest
 
+    active = candidate_config.get("active_step")
+    configured_steps = candidate_config.get("steps")
+    if not isinstance(configured_steps, dict) or active not in configured_steps:
+        raise Refused("Expected configured active product step.")
+    required_steps = {active: configured_steps[active]}
     parent = f"{run['id']}:{run['run_attempt']}"
     expected, static = expected_module_scope(repo, source, paths, base_config, candidate_config)
     try:
@@ -639,6 +657,7 @@ def require_module_acceptance(repo, pr, run, commit):
             plan["source_sha"] != source or plan["tree_sha"] != exact_sha(commit["tree"]["sha"])
             or plan["draft"] is not False or plan["module_mode"] != "installed"
             or plan["request_source"] != "ci.yml"
+            or plan["steps"] != required_steps or plan["library_tests"]
             or tuple(plan["module_names"]) != expected
             or tuple(plan["module_static_names"]) != static
         ):
@@ -661,6 +680,11 @@ def require_module_acceptance(repo, pr, run, commit):
             raise Refused("Required package tests have not completed for this Ready run.")
         latest = max(matching, key=lambda item: item["run_number"])
         verify_module_results(repo, plan, f"{latest['id']}:{latest['run_attempt']}")
+        return {
+            "run_id": latest["id"],
+            "run_attempt": latest["run_attempt"],
+            "plan_digest": plan_digest(plan),
+        }
     except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
         raise Refused(f"Required package evidence is incomplete or invalid: {error}") from error
 
@@ -676,9 +700,12 @@ def qualify(repo, pr, *, adoption=None):
     ]:
         raise Refused("Current PR test merge commit has different parents.")
     tree = exact_sha(commit["tree"]["sha"])
-    require_module_acceptance(repo, pr, run, commit)
+    ready_packages = require_module_acceptance(repo, pr, run, commit)
     if adoption is not None:
-        adoption.update(capture_adoption_binding(repo, pr, run, jobs, commit))
+        binding = capture_adoption_binding(repo, pr, run, jobs, commit)
+        if binding and ready_packages is not None:
+            binding["ready_packages"] = ready_packages
+        adoption.update(binding)
     return tree
 
 

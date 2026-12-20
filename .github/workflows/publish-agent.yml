@@ -74,4 +74,5 @@ jobs:
         if: always() && steps.identity.outcome == 'success' && (inputs.software || steps.agent.outcome == 'success')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 workflow-source/modules/ci/src/forge_dev_ci/workflow.py pages dev
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python3 -m forge_dev_ci.delivery after-agent
