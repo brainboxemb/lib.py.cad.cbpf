@@ -315,7 +315,8 @@ def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str
             )
         )
         if (
-            metadata.get("id") != int(run_id)
+            not isinstance(metadata, dict)
+            or metadata.get("id") != int(run_id)
             or metadata.get("path") != ".github/workflows/ci.yml"
             or metadata.get("head_sha") != os.environ["PR_HEAD_SHA"]
             or (metadata.get("head_repository") or {}).get("full_name") != repository
@@ -345,7 +346,7 @@ def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str
         )
         if downloaded.returncode:
             return []
-    except (OSError, KeyError, ValueError, subprocess.SubprocessError):
+    except (OSError, KeyError, TypeError, ValueError, subprocess.SubprocessError):
         return []
     return ["--evidence", str(evidence / step_name(root)), "--run-id", run_id]
 
