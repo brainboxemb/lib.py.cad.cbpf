@@ -17,8 +17,12 @@ class StaleEvidence(ValueError):
     """The evidence was produced for a different tested revision."""
 
 
-def extract_evidence(archive: bytes, output: Path, source: str) -> None:
+def extract_evidence(
+    archive: bytes, output: Path, source: str, *, publication: bool = False
+) -> None:
     """Validate archive paths, size and provenance before writing data only."""
+    if publication and output.exists() and any(output.iterdir()):
+        raise ValueError("Publication evidence destination must be empty")
     with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
         members = bundle.infolist()
         if sum(item.file_size for item in members) > MAX_UNPACKED_BYTES:
@@ -46,12 +50,31 @@ def extract_evidence(archive: bytes, output: Path, source: str) -> None:
         if "summary.json" not in names:
             raise StaleEvidence("No qualification summary.")
         summary = json.loads(bundle.read("summary.json"))
-        if summary["source_sha"] != source or summary["mode"] != "qualification":
+        execution = summary["source_sha"]
+        if summary["mode"] != "qualification":
+            raise StaleEvidence("Different tested revision.")
+        if publication:
+            adoption = [name for name in names if name.endswith("/adoption.json")]
+            if execution != source:
+                if len(adoption) != 1 or not re.fullmatch(r"[a-f0-9]{40}", execution):
+                    raise StaleEvidence("No exact adopted execution for publication.")
+                receipt = json.loads(bundle.read(adoption[0]))
+                binding = receipt["binding"]
+                if (
+                    binding["accepted_sha"] != source
+                    or binding["source_sha"] != execution
+                    or receipt["validation"]["accepted_source_sha"] != source
+                    or receipt["validation"]["execution_source_sha"] != execution
+                ):
+                    raise StaleEvidence("Different adopted publication source.")
+            elif adoption:
+                raise StaleEvidence("Unexpected adoption for identical source.")
+        elif execution != source:
             raise StaleEvidence("Different tested revision.")
         for name in names:
             if name.endswith("/manifest.json"):
                 manifest = json.loads(bundle.read(name))
-                if manifest["source_sha"] != source:
+                if manifest["source_sha"] != execution:
                     raise StaleEvidence("Mixed evidence revisions.")
         for item in members:
             if item.is_dir():

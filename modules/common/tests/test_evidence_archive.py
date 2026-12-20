@@ -75,3 +75,38 @@ def test_bounded_json_report_rejects_extra_files_and_wrong_digest():
         evidence_archive.read_json_artifact(
             artifact, archive, "test-plan.json", max_bytes=1024
         )
+
+
+def test_publication_extraction_keeps_adopted_execution_bytes(tmp_path):
+    source, execution = "a" * 40, "b" * 40
+    entries = {
+        "summary.json": json.dumps({"source_sha": execution, "mode": "qualification"}),
+        "step0001/manifest.json": json.dumps({"source_sha": execution}),
+        "step0001/adoption.json": json.dumps(
+            {
+                "binding": {"source_sha": execution, "accepted_sha": source},
+                "validation": {
+                    "execution_source_sha": execution,
+                    "accepted_source_sha": source,
+                },
+            }
+        ),
+    }
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as bundle:
+        for name, value in entries.items():
+            bundle.writestr(name, value)
+    archive = buffer.getvalue()
+    output = tmp_path / "accepted"
+    with pytest.raises(evidence_archive.StaleEvidence):
+        evidence_archive.extract_evidence(archive, output, source)
+    with pytest.raises(evidence_archive.StaleEvidence):
+        evidence_archive.extract_evidence(
+            archive, output, "c" * 40, publication=True
+        )
+    assert not output.exists()
+    evidence_archive.extract_evidence(archive, output, source, publication=True)
+    for name, value in entries.items():
+        assert (output / name).read_text() == value
+    with pytest.raises(ValueError, match="destination must be empty"):
+        evidence_archive.extract_evidence(archive, output, source, publication=True)
