@@ -10,3 +10,12 @@ run_strategy: continue-on-error
 active_step: step0185
 steps:
   step0185: [static, unit, docs, integration, backend]
+modules:
+  draft: auto
+  static: [common, verification, documentation, build, archive, pages]
+  ready:
+    required: [common, verification, documentation, build, merge-policy]
+    affected: true
+  permanent:
+    required: [common, verification, documentation, build]
+    affected: false

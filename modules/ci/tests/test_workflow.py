@@ -70,114 +70,89 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("inputs.software || steps.agent.outcome == 'success'", agent["steps"][-1]["if"])
         self.assertEqual(agent["steps"][-1]["run"], "python3 -m forge_dev_ci.delivery after-agent")
 
-    def test_primary_workflow_contains_only_single_command_invocations(self):
-        root = Path(__file__).resolve().parents[3]
-        source = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        config = yaml.safe_load(source)
-        jobs = config["jobs"]
-        self.assertEqual(set(jobs), {
-            "qualify-read-only", "qualify-and-publish", "archive-accepted",
-            "publish-agent", "request-dev-pages", "module-select", "module-tests",
-        })
-        self.assertEqual(config["permissions"], {"contents": "read"})
-        self.assertEqual(
-            jobs["qualify-read-only"]["permissions"],
-            {"contents": "read", "actions": "read"},
-        )
-        for name, job in jobs.items():
-            for step in job["steps"]:
-                if "run" in step:
-                    with self.subTest(job=name, step=step.get("name")):
-                        self.assertEqual(len(step["run"].splitlines()), 1)
-                        self.assertNotIn("python3 -c ", step["run"])
-                        self.assertNotIn("python -c ", step["run"])
-
-    def test_run_names_distinguish_requests_without_renaming_required_check(self):
+    def test_primary_workflow_contains_only_single_read_only_job(self):
         root = Path(__file__).resolve().parents[3]
         config = yaml.safe_load(
             (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         )
         self.assertEqual(config["name"], "Step qualification")
-        self.assertIn("qualify-read-only", config["jobs"])
-        title = config["run-name"]
-        for label in ("Draft", "Ready", "Manual module test",
-                      "Manual software test", "Archive recovery", "integration"):
-            self.assertIn(label, title)
-        steps = config["jobs"]["module-tests"]["steps"]
-        self.assertTrue(any("tool_test" in step.get("name", "") for step in steps))
-
-    def test_module_tests_keep_ready_and_manual_installed_route(self):
-        root = Path(__file__).resolve().parents[3]
-        jobs = yaml.safe_load(
-            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        )["jobs"]
-        self.assertIn("github.event.pull_request.base.ref != 'dev'", jobs["module-select"]["if"])
-        self.assertIn("ready_for_review", jobs["module-select"]["if"])
-        self.assertIn("workflow_dispatch", jobs["module-select"]["if"])
-        step = next(s for s in jobs["module-tests"]["steps"] if "run" in s)
-        self.assertEqual(step["env"]["MODULE_MODE"], "${{ matrix.mode }}")
-
-    def test_dev_followup_is_a_separate_dispatch_with_exact_source(self):
-        root = Path(__file__).resolve().parents[3]
-        jobs = yaml.safe_load(
-            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        )["jobs"]
-        primary = jobs["qualify-read-only"]
+        self.assertEqual(set(config["jobs"]), {"qualify-read-only"})
+        self.assertEqual(config["permissions"], {"contents": "read"})
+        primary = config["jobs"]["qualify-read-only"]
         self.assertNotIn("needs", primary)
+        self.assertEqual(primary["permissions"], {
+            "contents": "read", "actions": "read", "pull-requests": "read",
+        })
+        self.assertFalse(primary["steps"][0]["with"]["persist-credentials"])
+        for step in primary["steps"]:
+            command = step.get("run", "")
+            self.assertLessEqual(len(command.splitlines()), 1)
+            self.assertNotIn("gh workflow run", command)
+            self.assertNotIn("python3 -c ", command)
+            self.assertNotIn("python -c ", command)
+            self.assertNotIn("unittest discover", command)
         signal = primary["steps"][-1]
-        self.assertEqual(signal["name"], "Follow-up enabled")
+        self.assertEqual(signal["name"], "Resolved follow-up enabled")
         self.assertIn("success()", signal["if"])
-        self.assertIn("steps.changes.outputs.software == 'true'", signal["if"])
-        self.assertNotIn("gh workflow run", signal["run"])
+        self.assertIn("build/test-plan.json", signal["if"])
+        triggers = config[True]
+        self.assertEqual(set(triggers), {"pull_request", "push", "workflow_dispatch"})
+        inputs = triggers["workflow_dispatch"]["inputs"]
+        self.assertEqual(set(inputs), {
+            "mode", "integration_source", "adoption_artifact_id", "step",
+            "layer", "run_strategy",
+        })
+        self.assertEqual(inputs["mode"]["options"], ["focused", "qualification"])
+        for label in ("Draft", "Ready", "Manual software test", "integration"):
+            self.assertIn(label, config["run-name"])
+
+    def test_documentation_only_plan_and_permanent_adoption_stay_in_software_job(self):
+        root = Path(__file__).resolve().parents[3]
+        primary = yaml.safe_load((root / ".github/workflows/ci.yml").read_text())[
+            "jobs"
+        ]["qualify-read-only"]
+        steps = primary["steps"]
+        changes = next(step for step in steps if step.get("id") == "changes")
+        self.assertEqual(changes["with"]["integration-source"], "${{ inputs.integration_source || '' }}")
+        plan = next(step for step in steps if step.get("name") == "Resolve documentation-only plan")
+        self.assertEqual(plan["run"], "python3 -m forge_dev_tools.test_plan")
+        self.assertEqual(plan["if"], "steps.changes.outputs.software == 'false'")
+        upload = next(step for step in steps if step.get("name") == "Retain documentation-only plan")
+        self.assertEqual(upload["with"]["name"], "test-plan-a${{ github.run_attempt }}")
+        qualify = next(step for step in steps if step.get("uses") == "./.github/actions/qualify")
+        self.assertEqual(qualify["if"], "steps.changes.outputs.software == 'true'")
+        self.assertIn("steps.adoption.outcome == 'success'", qualify["with"]["adoption-candidate"])
+        action = yaml.safe_load((root / ".github/actions/software-changes/action.yml").read_text())
+        self.assertEqual(len(action["runs"]["steps"]), 1)
+
+    def test_independent_package_uses_verified_checkout_and_source_tooling(self):
+        root = Path(__file__).resolve().parents[3]
+        jobs = yaml.safe_load((root / ".github/workflows/module-tests.yml").read_text())["jobs"]
         select = jobs["module-select"]
-        self.assertIn("base.ref != 'dev'", select["if"])
-        self.assertIn("workflow_dispatch", select["if"])
-        self.assertEqual(select["outputs"]["source"], "${{ steps.context.outputs.source }}")
         context = next(step for step in select["steps"] if step.get("id") == "context")
-        self.assertEqual(context["run"], "python3 modules/ci/src/forge_dev_ci/pr_followup.py context")
-        self.assertEqual(
-            jobs["module-tests"]["steps"][0]["with"]["ref"],
-            "${{ needs.module-select.outputs.source || github.sha }}",
-        )
-        self.assertEqual(jobs["module-tests"]["needs"], "module-select")
+        self.assertEqual(context["run"], "python3 -m forge_dev_ci.pr_followup plan-context")
+        self.assertEqual(select["outputs"]["source"], "${{ steps.selection.outputs.source }}")
+        matrix = jobs["module-tests"]
+        self.assertEqual(matrix["steps"][0]["with"]["ref"], "${{ needs.module-select.outputs.source }}")
+        self.assertFalse(matrix["steps"][0]["with"]["persist-credentials"])
+        command = next(step for step in matrix["steps"] if "run" in step)
+        self.assertEqual(command["env"]["MODULE_MODE"], "${{ matrix.mode }}")
+        self.assertEqual(command["env"]["MODULE_SUITE"], "${{ matrix.suite }}")
+        self.assertEqual(command["env"]["MODULE_STATIC"], "${{ matrix.static }}")
+        self.assertTrue(any("modules/{common,ci}" in step.get("run", "") for step in select["steps"]))
+        self.assertFalse(any("pip install ./modules" in step.get("run", "") for step in select["steps"]))
 
-    def test_ordinary_ci_tools_use_source_roots_not_local_wheels(self):
+    def test_archive_recovery_passes_exact_inputs_and_verifies_before_checkout(self):
         root = Path(__file__).resolve().parents[3]
-        jobs = yaml.safe_load(
-            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        )["jobs"]
-        prefix = (
-            'python -I modules/common/src/forge_dev_tools/source_setup.py '
-            '--github-env "$GITHUB_ENV" '
-        )
-        for name, closure in (
-            ("module-select", "modules/{common,ci}"),
-            ("publish-agent", "modules/{common,documentation,verification}"),
-        ):
-            with self.subTest(job=name):
-                commands = [s["run"] for s in jobs[name]["steps"] if "run" in s]
-                self.assertIn(prefix + closure, commands)
-                self.assertFalse(any("pip install ./modules" in cmd for cmd in commands))
-        # The separate module gate still installs and verifies the distribution.
-        self.assertIn(
-            "module-test",
-            next(
-                step["run"] for step in jobs["module-tests"]["steps"] if "run" in step
-            ),
-        )
-
-    def test_archive_recovery_passes_only_the_existing_mode(self):
-        root = Path(__file__).resolve().parents[3]
-        jobs = yaml.safe_load(
-            (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        )["jobs"]
-        step = next(
-            step for step in jobs["archive-accepted"]["steps"]
-            if step.get("name") == "Append verified snapshot and tags"
-        )
-        self.assertEqual(step["env"]["MODE"], "${{ inputs.mode }}")
-        self.assertEqual(step["env"]["SOURCE"], "${{ steps.identity.outputs.source }}")
-        self.assertEqual(step["env"]["EVIDENCE"], "${{ steps.identity.outputs.evidence }}")
+        archive = yaml.safe_load((root / ".github/workflows/archive.yml").read_text())["jobs"]["archive-accepted"]
+        self.assertEqual(archive["env"]["MODE"], "${{ inputs.mode }}")
+        self.assertEqual(archive["env"]["SOURCE"], "${{ inputs.source_sha }}")
+        self.assertEqual(archive["env"]["EVIDENCE"], "${{ inputs.evidence_sha }}")
+        steps = archive["steps"]
+        commands = [step.get("run", "") for step in steps]
+        checkout = next(i for i, step in enumerate(steps) if step.get("with", {}).get("path") == "accepted-source")
+        for operation in ("archive", "recovery"):
+            self.assertLess(commands.index(f"python3 -m forge_dev_ci.delivery {operation}"), checkout)
 
     def test_history_dispatch_uses_exact_lane_and_step(self):
         for lane in ("main", "dev"):

@@ -53,7 +53,7 @@ runs:
         if-no-files-found: error
     - name: collect_results — retain test reports
       uses: actions/upload-artifact@v4
-      if: always()
+      if: always() && hashFiles('build/summary.json') != ''
       with:
         name: ${{ github.run_attempt == 1 && 'step-evidence' || format('step-evidence-a{0}', github.run_attempt) }}
         # Only qualification evidence: pip/setuptools may create build/lib.

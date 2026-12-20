@@ -155,6 +155,7 @@ class FollowupTests(unittest.TestCase):
             "source_sha": self.source, "event": "pull_request",
             "steps": {"step0185": ["unit"]}, "module_names": ["build"],
             "module_static_names": [], "pages_preview": True,
+            "module_mode": "source",
         }
         with patch.object(followup, "request_once") as request:
             followup.dispatch_resolved(self.repo, plan)
@@ -172,7 +173,7 @@ class FollowupTests(unittest.TestCase):
             plan.update(module_names=[], pages_preview=False)
             followup.dispatch_resolved(self.repo, plan)
             request.assert_not_called()
-            plan.update(event="push", ref="dev", module_static_names=["archive"])
+            plan.update(event="push", ref="dev", module_static_names=["archive"], module_mode="installed")
             followup.dispatch_resolved(self.repo, plan)
             request.assert_called_once_with(
                 self.repo, plan, "module-tests.yml", "dev",
@@ -184,6 +185,17 @@ class FollowupTests(unittest.TestCase):
                 self.repo, plan, "publish-results.yml", "main",
                 "Publish results after 123:1", parent_run="123:1", module_run="124:1",
             )
+
+    def test_manual_focused_permanent_result_never_publishes(self):
+        plan = {
+            "run_id": 123, "run_attempt": 1, "ref": "dev",
+            "source_sha": self.source, "event": "workflow_dispatch",
+            "steps": {"step0185": ["unit"]}, "module_names": [],
+            "module_static_names": [], "module_mode": "source",
+        }
+        with patch.object(followup, "request_once") as request:
+            followup.dispatch_resolved(self.repo, plan)
+            request.assert_not_called()
 
     def test_duplicate_or_stale_parent_does_not_dispatch(self):
         plan = {

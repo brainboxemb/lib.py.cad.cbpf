@@ -133,15 +133,25 @@ class ModuleSelectionTests(unittest.TestCase):
         modules = load_modules(Path(__file__).resolve().parents[3])
         paths = ("build.yml", "ci.yml", "step.txt", "src/cbpf/model.py",
                  "tests/unit/test_model.py")
-        self.assertEqual(select_modules(modules, paths), ("build",))
+        self.assertEqual(resolve_module_request(modules, "auto", ("build.yml",)), ())
+        self.assertEqual(resolve_module_request(modules, "auto", paths), ("build",))
         self.assertEqual(
-            select_modules(modules, paths + ("api/modeling/body/box.yml",)),
+            resolve_module_request(modules, "auto", paths + ("api/modeling/body/box.yml",)),
             ("build", "documentation", "pages", "verification"),
         )
         self.assertEqual(
-            select_modules(modules, paths + (".github/workflows/ci.yml",)),
+            resolve_module_request(modules, "auto", paths + (".github/workflows/ci.yml",)),
             tuple(sorted(modules)),
         )
+
+    def test_independent_workflow_watches_have_actual_owners(self):
+        modules = load_modules(Path(__file__).resolve().parents[3])
+        self.assertIn(".github/workflows/publish-results.yml", modules["build"].watch)
+        self.assertNotIn("build.yml", modules["build"].watch)
+        self.assertIn(".github/workflows/archive.yml", modules["archive"].watch)
+        self.assertIn(".github/workflows/publish-agent.yml", modules["verification"].watch)
+        self.assertIn(".github/workflows/module-tests.yml", modules["ci"].watch)
+        self.assertIn(".github/workflows/pr-follow-up.yml", modules["ci"].watch)
 
     def test_actual_test_configuration_watches(self):
         modules = load_modules(Path(__file__).resolve().parents[3])
