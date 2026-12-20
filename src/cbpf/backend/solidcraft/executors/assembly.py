@@ -44,8 +44,8 @@ from cbpf.ir.component import (
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
-from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.pose import Matrix4, Pose
+from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sketch import Shape2DIR, SketchIR

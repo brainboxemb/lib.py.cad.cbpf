@@ -1,5 +1,7 @@
 """Backend translation contracts with direct neutral IR inputs."""
 
+from dataclasses import replace
+
 import pytest
 
 from cbpf.backend.solidcraft.commands import BoxCommand, Command
@@ -21,6 +23,7 @@ from cbpf.ir import (
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR, Move2DIR
 from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.primitives2d.contour import (
     ArcThroughSegmentIR,
     ContourIR,
@@ -28,7 +31,9 @@ from cbpf.ir.primitives2d.contour import (
     LineSegmentIR,
 )
 from cbpf.ir.scalar import LiteralIR, scalar_value
+from cbpf.ir.shape import BodyCopyIR
 from cbpf.ir.sketch_pattern import CircularPatternIR, PatternSourceIR, SketchMirrorIR
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Plane
 
 
@@ -409,3 +414,87 @@ def test_symbolic_absolute_target_preserves_parameter_and_command() -> None:
     assert isinstance(translate[0], str)
     assert "target_mm" in translate[0]
     assert translate[1:] == [0, 0]
+
+
+@pytest.mark.parametrize("named", [False, True])
+def test_literal_placement_preserves_effective_presentation(named) -> None:
+    """Given: An annotated Box with optional independently named creation.
+    When: Move, replace one annotation and place the top at an absolute target.
+    Then: Preserve the original material and color history and assign only the
+          effective values to the final result.
+    """
+    original = MaterialIR("PETG", 1.27)
+    updated = MaterialIR("PETG", 1.5)
+    seed = Shape3DIR(
+        BoxIR(20, 10, 4),
+        feature_name="Blank" if named else None,
+        material=original,
+        appearance="#112233",
+    )
+    moved = replace(seed.translated(5, 0, 0), material=updated)
+    result = moved.positioned(15, 0, 20, Anchor.TOP)
+    commands, roots = ShapeTranslator().plan_model(ModelIR((result,)))
+    assert roots == (2 if named else 0,)
+    final = commands[-1]
+    assert final.material is updated
+    assert final.appearance == "#112233"
+    assert final.presentation_sources == (id(moved), id(seed))
+    if named:
+        assert len(commands) == 3
+        assert commands[0].feature_target is seed
+        assert commands[0].named_feature == "Blank"
+        assert all(step.material is None for step in commands[:-1])
+        assert all(step.appearance is None for step in commands[:-1])
+        assert final.bind(["Box", "Box"]).to_dict()["params"]["translate"] == [
+            10,
+            0,
+            18,
+        ]
+    else:
+        assert len(commands) == 1
+        assert final.command == BoxCommand(20, 10, 4, (5, -5, 16), "Box")
+
+
+def test_annotated_translation_preserves_independent_copy_source() -> None:
+    """Given: A colored material source with an earlier independent copy.
+    When: Move the original and change its material.
+    Then: Keep the earlier assignment for the copy and the new final assignment.
+    """
+    original = MaterialIR("PETG", 1.27)
+    updated = MaterialIR("Aluminum", 2.7)
+    seed = Shape3DIR(
+        BoxIR(10, 10, 4), name="Stock", material=original, appearance="#112233"
+    )
+    copy = Shape3DIR(BodyCopyIR(seed), name="Copy")
+    result = replace(seed.translated(25, 0, 0), material=updated)
+    commands, roots = ShapeTranslator().plan_model(ModelIR((result, copy)))
+    assert roots == (2, 1)
+    assert commands[0].material is original
+    assert commands[0].appearance == "#112233"
+    assert commands[1].target == 0
+    assert commands[1].bind(["Stock"]).to_dict()["params"]["copy"] is True
+    assert commands[2].material is updated
+    assert commands[2].appearance == "#112233"
+
+
+@pytest.mark.parametrize("operation", ["receiver", "tool", "symbolic", "composite"])
+def test_annotated_placement_does_not_relax_other_continuation_rules(operation) -> None:
+    """Given: A body annotated before an unsupported geometry continuation.
+    When: Plan a Boolean, symbolic translation or composite translation.
+    Then: Reject the unsupported use rather than dropping the annotation.
+    """
+    seed = Shape3DIR(BoxIR(20, 10, 4), appearance="#112233")
+    moved = seed.translated(5, 0, 0)
+    other = Shape3DIR(BoxIR(5, 5, 8))
+    if operation == "receiver":
+        result = Shape3DIR(BooleanIR(moved, other, "cut"))
+    elif operation == "tool":
+        result = Shape3DIR(BooleanIR(other, moved, "cut"))
+    elif operation == "symbolic":
+        parameter = ParameterIR("offset_mm", LiteralIR(10), "mm")
+        result = moved.translated(parameter, 0, 0)
+    else:
+        composite = Shape3DIR(BooleanIR(other, other), appearance="#112233")
+        result = composite.translated(5, 0, 0)
+    with pytest.raises(ForgeError, match="Apply material and appearance"):
+        ShapeTranslator().plan_model(ModelIR((result,)))

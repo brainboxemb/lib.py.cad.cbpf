@@ -437,11 +437,12 @@ class ShapeTranslator:
         }
         for index in deferred_presentation:
             commands[index] = replace(
-                commands[index], material=None, appearance=None, presentation_sources=()
+                commands[index],
+                material=None,
+                appearance=None,
+                presentation_sources=(),
             )
-        assigned = {
-            source for step in commands for source in step.presentation_sources
-        }
+        assigned = {source for step in commands for source in step.presentation_sources}
         if assigned != expected:
             raise _copy_error(
                 "Presentation must belong to an exact final body or copy source."
