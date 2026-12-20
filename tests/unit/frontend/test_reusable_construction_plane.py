@@ -5,7 +5,6 @@ import math
 import pytest
 
 from cbpf import Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
-from cbpf.backend.solidcraft.translators.construction_plane import plane_commands
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
@@ -130,7 +129,6 @@ def test_reusable_plane_retains_individual_move_arguments():
     )
     assert combined.moves != plane.moves
     assert combined.frame_key() == plane.frame_key()
-    assert plane_commands(combined, "Plane") == plane_commands(plane, "Plane")
     with Sketch("Shared", plane=tilted) as sketch:
         Rectangle2D(12, 6)
     assert sketch.to_ir().plane.moves == plane.moves

@@ -54,7 +54,7 @@ def _verify_repeat(operation, initial_count, native_case, native_session, native
             blank,
             angle,
             (Faces.FRONT, Faces.BACK),
-            ConstructionPlaneIR(Plane.YZ, (2, 0, 0)),
+            ConstructionPlaneIR(Plane.YZ, moves=((2, 0, 0),)),
             (1, 0, 0),
         ),
         name="Tool",

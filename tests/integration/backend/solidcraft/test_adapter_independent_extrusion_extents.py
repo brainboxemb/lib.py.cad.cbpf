@@ -101,8 +101,8 @@ def test_reference_and_start_replay(mode, native_case, native_session, native_qu
     reach = _parameter("reach_mm", 20)
     extra = _parameter("extra_mm", 3)
     distance = _parameter("length_mm", 10)
-    upper = ConstructionPlaneIR(Plane.XY, origin=(0, 0, reach))
-    lower = ConstructionPlaneIR(Plane.XY, origin=(0, 0, scale_scalar(reach, -1)))
+    upper = ConstructionPlaneIR(Plane.XY, moves=((0, 0, reach),))
+    lower = ConstructionPlaneIR(Plane.XY, moves=((0, 0, scale_scalar(reach, -1)),))
     source = _profile()
     if mode == "positive":
         intent = ExtrudeIR(source, (0, ToObjectIR(upper, extra)))
@@ -286,7 +286,7 @@ def test_reference_join_keeps_stop_independent(
     stop = Shape3DIR(BoxIR(20, 20, 2), name="Stop").translated(
         0, 0, add_scalar(reach, 1)
     )
-    plane = ConstructionPlaneIR(Plane.XY, origin=(0, 0, reach))
+    plane = ConstructionPlaneIR(Plane.XY, moves=((0, 0, reach),))
     tool = Shape3DIR(
         ExtrudeIR(_profile("Boss", Face(stock, Faces.TOP)), (0, ToObjectIR(plane)))
     )
@@ -345,7 +345,7 @@ def test_exact_receiver_additional_modes(
     source = _profile("Bore", Face(stock, Faces.TOP))
     stop = ConstructionPlaneIR(
         Plane.XY,
-        origin=(0, 0, add_scalar(scale_scalar(height, 0.5), scale_scalar(depth, -1))),
+        moves=((0, 0, add_scalar(scale_scalar(height, 0.5), scale_scalar(depth, -1))),),
     )
     if mode == "outward_open":
         intent = ExtrudeIR(source, (scale_scalar(depth, -1), None))

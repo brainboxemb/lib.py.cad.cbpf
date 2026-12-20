@@ -26,7 +26,7 @@ def _applied(operation):
             blank,
             3,
             (Faces.FRONT, Faces.BACK),
-            ConstructionPlaneIR(Plane.YZ, (2, 0, 0)),
+            ConstructionPlaneIR(Plane.YZ, moves=((2, 0, 0),)),
             (1, 0, 0),
         )
     )

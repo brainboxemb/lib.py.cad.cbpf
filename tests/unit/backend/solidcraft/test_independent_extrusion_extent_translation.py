@@ -57,7 +57,7 @@ def test_reference_start_and_next_lowering():
     """
     source = SketchIR("Profile", Plane.XY, (Circle2DIR(10),))
     offset = ParameterIR("offset_mm", LiteralIR(3), "mm")
-    upper = ConstructionPlaneIR(Plane.XY, origin=(0, 0, 20))
+    upper = ConstructionPlaneIR(Plane.XY, moves=((0, 0, 20),))
     translator = ExtrudeTranslator()
     plan = translator.translate(ExtrudeIR(source, (0, ToObjectIR(upper, offset))))
     assert plan.to_plane is upper

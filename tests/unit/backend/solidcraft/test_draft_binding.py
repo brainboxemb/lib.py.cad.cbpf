@@ -24,7 +24,7 @@ def test_draft_binds_exact_receiver_faces_and_plane():
     """
     source = Shape3DIR(BoxIR(20, 12, 6), name="Slide")
     angle = ParameterIR("draft_deg", LiteralIR(5), "deg")
-    plane = ConstructionPlaneIR(Plane.YZ, (-10, 0, 0))
+    plane = ConstructionPlaneIR(Plane.YZ, moves=((-10, 0, 0),))
     model = ModelIR(
         (
             Shape3DIR(
