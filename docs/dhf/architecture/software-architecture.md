@@ -494,6 +494,7 @@ Component and occurrence ownership remains distinct.
 | Restricted result metadata | Shape3DIR uses the existing RestrictedMaterial and exact lineage receiver to validate result metadata once. A scaled result preserves its receiver's name; complete and retained partition results remain unnamed. Both reject additional feature/material/appearance and local displacement metadata. |
 | Reference admission | Face and Reference use one Shape3DIR check against the existing restricted material history. Analytic datum calculations and observed face binding retain their separate responsibilities. |
 | Relative Move | Move2DIR and Move3DIR share MoveIR, the original source and displacement contract. Ordinary analytic primitives, retained and composite results, and ordinary Attach/Align placements use the same ordered Move3DIR construction. The original constructor and relative placement are retained; literal_placement_source calculates their position for references and eligible initial CAD commands. Selected-side activation and exact owner accounting remain separate from construction. A named creation feature retains its original result; later moves preserve the feature binding and use ordered SolidCraft commands. Literal movement of an initial placement with existing material or appearance still uses the previous position representation pending the presentation migration. |
+| Absolute position | Position3DIR retains the original shape, absolute target and selected anchor. It shares Translation3DIR with Move3DIR; the relative displacement is calculated from the original datum, not stored as an additional authored move. Exact zero displacement retains the current shape. Literal placement with an earlier material or appearance annotation remains pending the presentation migration. |
 | Applied Pattern and Mirror sources | Both use the same exact receiver offsets and `ShapeOperationCollection.resolve_refs()`. Encoding and decoding walk the original receiver only once per selection. One or more original operations are stored as `operation_refs`; a named Feature handle resolves the same original operation as its applied operand. Backend eligibility is separate from identity. |
 | Source continuity | RETAIN follows an authored source on the continuing receiver; DEFINITION permits definition discovery only when requested; STOP ends source lookup. None asserts evaluated edge survival. |
 | Application | Existing Operand/Application prepares exact ordered receiver snapshots. Validation uses lineage receiver identity and SAME continuity, then commits through existing atomic registration. |
@@ -556,7 +557,9 @@ Shape3DOperationIR <|-- SourceOperationIR
 SourceOperationIR <|-- DatumPreservingOperationIR
 OperationIR <|-- MoveIR
 MoveIR <|-- Move3DIR
-DatumPreservingOperationIR <|-- Move3DIR
+DatumPreservingOperationIR <|-- Translation3DIR
+Translation3DIR <|-- Move3DIR
+Translation3DIR <|-- Position3DIR
 DatumPreservingOperationIR <|-- BodyRotateIR
 DatumPreservingOperationIR <|-- BodyRenameIR
 SourceOperationIR <|-- BodyCopyIR

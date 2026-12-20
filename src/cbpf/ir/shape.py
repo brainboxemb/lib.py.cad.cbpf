@@ -291,20 +291,16 @@ class Shape3DIR(ShapeIR):
         anchor: Anchor | str | None = None,
     ) -> Shape3DIR:
         """Place the selected datum absolutely, retaining the constructor datum."""
-        authored = scalar_coordinates(x, y, z)
-        wanted, datum = self.absolute_placement_coordinates(authored, anchor)
-        if isinstance(self.geometry, PrimitiveGeometryIR) and not any(
-            isinstance(value, ScalarIR) for value in wanted
+        target = scalar_coordinates(x, y, z)
+        wanted, datum = self.absolute_placement_coordinates(target, anchor)
+        offset = subtract_xyz(wanted, datum)
+        if offset == (0, 0, 0):
+            return self
+        if _uses_legacy_literal_placement(self) and not any(
+            isinstance(value, ScalarIR) for value in offset
         ):
-            return replace(
-                self,
-                position=(
-                    literal_dimension(wanted[0]),
-                    literal_dimension(wanted[1]),
-                    literal_dimension(wanted[2]),
-                ),
-            )
-        return self.translated(*subtract_xyz(wanted, datum))
+            return self.translated(*offset)
+        return Shape3DIR(Position3DIR(self, target, anchor), name=self.name)
 
     def absolute_placement_coordinates(
         self, target: ScalarXYZ, anchor: Anchor | str | None

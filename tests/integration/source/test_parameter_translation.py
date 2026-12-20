@@ -140,6 +140,10 @@ def test_symbolic_absolute_position():
     Then: The command compensates for the previous displacement.
     """
     offset = Parameter("offset_mm", 40)
-    model = ModelIR((Box(20, 10, 4).move(x=10).at(x=offset).to_ir(),))
+    source = Box(20, 10, 4).move(x=10)
+    intent = source.at(x=offset).to_ir()
+    assert intent.geometry.source is source.to_ir()
+    assert intent.geometry.target[0] is offset.ir
+    model = ModelIR((intent,))
     command = ShapeTranslator().translate(model)[-1].bind(["Box"]).to_dict()
     assert command["params"]["translate"] == ["(offset_mm + -10 mm)", 0, 0]
