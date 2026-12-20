@@ -140,7 +140,10 @@ from ordinary model-author functions by their top-level package identity,
 not the location of the binding module. Compilation depends only on the
 frontend, neutral IR and shared values; it never imports Forge or a backend.
 
-The file and memory loading routes share the same compiler.
+The file and memory loading routes share the same compiler. Both collect
+the original completed IR objects in `ModelIR`; neither rebuilds the geometry
+or replaces ordered occurrence actions. General geometry selection uses
+`Shape`; final solid-only checks use `Shape3D`.
 [Forge.load_file_model](../../../src/cbpf/forge.py) reads source bytes,
 then delegates to load_model. Model compilation executes trusted Python;
 it is not a security sandbox and does not start a CAD session.
@@ -301,10 +304,12 @@ declarative and incremental path inputs to one PathIR. An unfinished open
 path is temporary builder state; finishing transfers the original path to
 SketchBuilder's entity list. Path2D holds the exact owner and index, not a
 second path definition. The other frontend objects query the active scope
-through the construction module's accessor. The pattern and selection
-handles remain in the Sketch module pending A07 of
-[CR 0455](../changes/0455-sketch-package-ownership.md). The compiler and solid operations consume the completed
-SketchIR, not the builder.
+through the construction module's accessor. `OperationReference` retains an
+exact sketch owner and local operation index. `ProfileSelection` retains the
+same owner and typed selection intent. The compiler and solid operations
+consume the completed `SketchIR`, not the builder. The SolidCraft sketch
+translator iterates `SketchIR.operations` in authored order; the executor
+uses the same collection and the derived open-path role.
 
 ## 3. Model intent, identity and history
 
@@ -883,7 +888,9 @@ Shape3DOperationIR <|-- SourceOperationIR
 SourceOperationIR <|-- DatumPreservingOperationIR
 OperationIR <|-- MoveIR
 MoveIR <|-- Move3DIR
-DatumPreservingOperationIR <|-- Move3DIR
+DatumPreservingOperationIR <|-- Translation3DIR
+Translation3DIR <|-- Move3DIR
+Translation3DIR <|-- Position3DIR
 DatumPreservingOperationIR <|-- BodyRenameIR
 DatumPreservingOperationIR <|-- BodyRotateIR
 DatumPreservingOperationIR --> "1" Shape3DIR : source
@@ -1573,12 +1580,12 @@ These are shared interfaces for inspecting operations, not a shared
 geometry or assembly hierarchy. Only Shape3DOperationIR describes
 solid material receiver lineage.
 
-| Domain | Identity and operation scope | Open consistency work |
+| Domain | Identity and operation scope | Responsibilities and limits |
 | --- | --- | --- |
-| Shape2D | Planar primitives have no operation history. Boolean2DIR, Move2DIR, Copy2DIR and Mirror2DIR retain original operands and expose their operation history through OperationCollection. Copy starts an independent history; Mirror continues its source history. | Open paths remain geometry but are not valid material profiles. Both standalone and sketch-owned contours retain the same operation classes. CAD regression verification remains open. |
+| Shape2D | Planar primitives have no operation history. Boolean2DIR, Move2DIR, Copy2DIR and Mirror2DIR retain original operands and expose their operation history through OperationCollection. Copy starts an independent history; Mirror continues its source history. | Open paths remain geometry but are not valid material profiles. Both standalone and sketch-owned contours retain the same operation classes. |
 | Sketch | Current Shape2DIR expression per local index, ordered SketchOperationIR instances, typed driving dimensions, constraints and projection operands | Relationship validation and observed solver binding remain distinct from the copy-operation history. |
-| Shape3D | Exact immutable result snapshots, Shape3DOperationIR producer, role-aware operands, authored associative support and exact applied-operation references | Remaining frame and placement eligibility, physical topology evidence and multi-result realization. |
-| Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | Review remaining assembly realization dependencies and measured joint and pattern capability restrictions. |
+| Shape3D | Exact immutable result snapshots, Shape3DOperationIR producer, role-aware operands, authored associative support and exact applied-operation references | The IR owns authored frames and lineage; the backend owns observed topology and multi-result realization. |
+| Component | Ordered occurrence operations, exact operands, owner-indexed serialization, shared chronology and pose fold; separate definition identity | The assembly executor realizes physical occurrences and enforces supported joint and pattern capabilities. |
 
 The component material-ownership walk now uses the same declared
 material restriction as the shape history. Its special SplitSideIR
@@ -1586,10 +1593,9 @@ branch remains responsible for paired output-role accounting and exact
 owner identity. It is not a second operation classification system.
 The adapter's supported geometry and command families remain explicit.
 
-The full structural review is still open. Passing geometry tests and
-module dependency checks alone cannot close it. Do not equate fewer
-type checks with correct responsibility ownership: explicit geometry
-dispatch remains valid where the command or datum genuinely differs.
+Explicit geometry dispatch remains valid where the CAD command or datum
+genuinely differs. The shared operation interfaces do not replace the
+concrete geometry and relationship validation.
 
 The sketch operation contract is separate from solid receiver history:
 a sketch operation refers to an owner-local entity or an earlier operation.
@@ -1718,8 +1724,8 @@ modeling API.
 
 Closed sketch entities expose their original solver seed values
 through the existing Entity2DIR contract; the default refuses
-unsupported entities. Circle and Contour provide their original
-coordinates. OpenChain provides the corresponding open-path values.
+unsupported entities. Circle and PathIR provide their original
+coordinates; PathIR provides the corresponding values for open and closed paths.
 Straight and three-point arc segments supply only their own
 additional coordinates. The relationship owner checks that all
 contributed values are numeric, without evaluating away scalar

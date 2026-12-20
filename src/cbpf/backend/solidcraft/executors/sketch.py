@@ -353,7 +353,7 @@ class SketchExecutor:
                     raise invalid_response(
                         "Sketch did not preserve observed normal curve identities."
                     )
-                if sketch.patterns or construction:
+                if sketch.operations or construction:
                     actual_construction = {
                         curve["id"]
                         for curve in inspected["curves"]

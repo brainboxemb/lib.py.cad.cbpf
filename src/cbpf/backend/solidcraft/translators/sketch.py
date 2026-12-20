@@ -165,6 +165,6 @@ class SketchTranslator:
                 else command
                 for command in commands
             ]
-        commands.extend(translate_pattern(pattern) for pattern in sketch.patterns)
+        commands.extend(translate_pattern(pattern) for pattern in sketch.operations)
         commands.append(SketchFinishCommand())
         return commands

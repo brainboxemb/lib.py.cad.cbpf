@@ -151,7 +151,7 @@ class ExtrudeTranslator:
             command = replace(command, points=intent.profiles.points)
         elif isinstance(intent.profiles, PatternProfileSelectionIR):
             pattern_selection = intent.profiles
-        elif sketch.patterns:
+        elif sketch.operations:
             command = replace(command, all_profiles=True)
         datum = None
         if isinstance(sketch.plane, Reference):
