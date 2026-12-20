@@ -476,7 +476,7 @@ def test_future_workflow_registrations_have_no_execution_authority():
         assert (WORKFLOWS / filename).read_text().startswith("# STUB")
         workflow = _workflow(filename)
         assert workflow["run-name"] == (
-            f'{workflow["name"]} (stub) · ${{{{ github.ref_name }}}}'
+            f"{workflow['name']} (stub) · ${{{{ github.ref_name }}}}"
         )
         assert set(workflow["on"]) == {"workflow_dispatch"}
         inputs = workflow["on"]["workflow_dispatch"]["inputs"]
