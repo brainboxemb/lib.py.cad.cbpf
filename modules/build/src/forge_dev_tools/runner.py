@@ -329,7 +329,8 @@ def run_step(
             and modern_root
             and not set(layers) & {"integration", "backend"}
         )
-        aggregate_tooling = not (
+        separate_modules = selection.module_policy and modern_root
+        aggregate_tooling = not separate_modules and not (
             selection.automatic_draft
             and modern_root
             and ("backend" not in layers or bool(models.requested))
@@ -355,6 +356,7 @@ def run_step(
             complete_docs=complete_docs,
             fast_source=fast_source,
             aggregate_tooling=aggregate_tooling,
+            separate_modules=separate_modules,
         )
         workers, worker_reason = primary_worker_count(
             native_scope=native_scope,
@@ -448,6 +450,7 @@ def run_step(
             "native_execution_plan": {"workers": workers, "reason": worker_reason},
             "source_feedback": fast_source,
             "aggregate_tooling": aggregate_tooling,
+            **({"separate_modules": True} if separate_modules else {}),
             "extended_status": (
                 "pending" if native_scope == "primary" else "not_applicable"
             ),
@@ -556,6 +559,7 @@ def _reuse_primary(
                 clean,
                 selection.strategy,
                 workspace / "runtime-cache",
+                separate_modules=selection.module_policy,
             )
             validated = validate_primary_receipt(
                 retained,
@@ -564,6 +568,7 @@ def _reuse_primary(
                 branch,
                 {check.name: check.layer for check in checks},
                 expected_plan=describe_checks(checks),
+                separate_modules=selection.module_policy,
             )
             setup = [
                 check
@@ -750,6 +755,7 @@ def _reuse_permanent(
                 clean,
                 selection.strategy,
                 workspace / "runtime-cache",
+                separate_modules=selection.module_policy,
             )
             setup = [
                 check
@@ -775,6 +781,7 @@ def _reuse_permanent(
                 accepted_commit=provenance["accepted_commit"],
                 expected_checks={check.name: check.layer for check in checks},
                 expected_plan=describe_checks(checks),
+                separate_modules=selection.module_policy,
                 expected_strategy=selection.strategy,
                 current_environment=environment,
                 current_runtime=runtime,

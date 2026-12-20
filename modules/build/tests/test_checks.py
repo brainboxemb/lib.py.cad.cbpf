@@ -760,3 +760,31 @@ def test_backend_only_validates_composition_before_runtime(tmp_path, monkeypatch
     assert results["composition_contract"].status == "failed"
     assert results["runtime_health"].status == "blocked"
     assert results["backend"].status == "blocked"
+
+
+def test_product_plan_excludes_independent_package_suites(tmp_path):
+    (tmp_path / "modules/build").mkdir(parents=True)
+    (tmp_path / "api/modeling").mkdir(parents=True)
+    checks = build_checks(
+        tmp_path,
+        tmp_path,
+        tmp_path / "output",
+        ["static", "unit", "integration", "docs", "backend"],
+        tmp_path / "dev",
+        tmp_path / "clean",
+        "continue-on-error",
+        tmp_path / "runtime",
+        separate_modules=True,
+    )
+    plan = {check.name: check for check in checks}
+    assert "tooling_tests" not in plan
+    assert "tooling_tests" not in plan["runtime_health"].needs
+    assert {"active_api_contract", "architecture", "unit"} <= set(
+        plan["runtime_health"].needs
+    )
+    for name in ("lint", "format", "types"):
+        assert not any(
+            str(tmp_path / "modules") in argument for argument in plan[name].command
+        )
+    assert str(tmp_path / "src") in plan["types"].command
+    assert "dev_install" in plan
