@@ -2,7 +2,17 @@
 
 import pytest
 
-from cbpf import Anchor, Axis, Box, Component, Cone, Cylinder, ForgeError, Sphere, Torus
+from cbpf import (
+    Anchor,
+    Axis,
+    Box,
+    Component,
+    Cone,
+    Cylinder,
+    ForgeError,
+    Sphere,
+    Torus,
+)
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir import BodyRotateIR, ModelIR, PlacementIR
 from cbpf.ir.shape import Move3DIR
@@ -139,7 +149,7 @@ def test_invalid_placement_rotation_angles(kind, args, kwargs):
         lambda: Cylinder(d=6, h=10, name="Part"),
         lambda: Cone(d=6, h=10, name="Part"),
         lambda: Sphere(5, name="Part"),
-        lambda: Torus(10, 2, name="Part"),
+        lambda: Torus(major=10, minor=2, name="Part"),
     ],
 )
 def test_public_primitive_moves_keep_exact_source(factory):
