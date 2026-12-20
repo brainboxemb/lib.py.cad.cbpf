@@ -92,7 +92,8 @@ from cbpf.shared.geometry.scale_pivot import ScalePivot
 if TYPE_CHECKING:
     from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
     from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
-    from cbpf.frontend.sketches.sketch import OpenSketchChain, Sketch
+    from cbpf.frontend.primitives2d.path import Path2D
+    from cbpf.frontend.sketches.sketch import Sketch
 
 
 __all__ = ["Shape3D"]
@@ -1015,7 +1016,7 @@ class Shape3D(Shape):
     def fold(
         self,
         *,
-        line: OpenSketchChain | tuple[FixedPoint, FixedPoint] | list[FixedPoint],
+        line: Path2D | tuple[FixedPoint, FixedPoint] | list[FixedPoint],
         angle: Scalar = 90,
         fixed: FixedPoint | None = None,
         position: str = "centerline",
@@ -1033,15 +1034,15 @@ class Shape3D(Shape):
         Returns:
             The same sheet body with its authored fold history.
         """
-        from cbpf.frontend.sketches.sketch import OpenSketchChain
+        from cbpf.frontend.primitives2d.path import Path2D
 
         self._require_scalar_result()
         require_application(self)
-        if isinstance(line, OpenSketchChain):
-            owner = line._owner
+        if isinstance(line, Path2D):
+            owner = line._open_owner()
             require_application(owner)
             sketch = owner.to_ir()
-            if sketch.open_chain is not line._intent:
+            if sketch.open_path is not line.to_ir():
                 raise ForgeError(
                     "INVALID_SHEET_METAL",
                     "Expected the exact completed fold line.",
@@ -1147,7 +1148,7 @@ class Shape3D(Shape):
         self,
         *,
         edge: XYZ,
-        path: OpenSketchChain,
+        path: Path2D,
         radius: Scalar | None = None,
     ) -> Shape3D:
         """Add a native flange along a completed straight-segment path.
@@ -1160,20 +1161,20 @@ class Shape3D(Shape):
         Returns:
             The same sheet body with its authored path flange history.
         """
-        from cbpf.frontend.sketches.sketch import OpenSketchChain
+        from cbpf.frontend.primitives2d.path import Path2D
 
         self._require_scalar_result()
         require_application(self)
-        if not isinstance(path, OpenSketchChain):
+        if not isinstance(path, Path2D):
             raise ForgeError(
                 "INVALID_SHEET_METAL",
                 "Sheet path flange requires a finished line-only chain.",
                 "model_definition",
             )
-        owner = path._owner
+        owner = path._open_owner()
         require_application(owner)
         sketch = owner.to_ir()
-        if sketch.open_chain is not path._intent:
+        if sketch.open_path is not path.to_ir():
             raise ForgeError(
                 "INVALID_SHEET_METAL",
                 "Expected the exact completed path flange chain.",

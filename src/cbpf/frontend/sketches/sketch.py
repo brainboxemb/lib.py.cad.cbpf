@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 
 from cbpf.frontend.authoring import atomic_registration, register, require_owned
 from cbpf.frontend.axis_line import AxisLine
+from cbpf.frontend.construction.path import PathBuilder
 from cbpf.frontend.construction.sketch import SketchBuilder, _scope_error, active_sketch
-from cbpf.frontend.coordinates import Point, point2d
 from cbpf.frontend.operations.extrusion import (
     ExtentSide,
     create_extrusion,
@@ -19,9 +19,6 @@ from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.pattern_inputs import rectangular_inputs
 from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.primitives2d.contour import LineSegmentIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
-from cbpf.ir.primitives2d.profile import numeric_point
 from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
     PointProfileSelectionIR,
@@ -30,7 +27,7 @@ from cbpf.ir.profile_selection import (
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import Face, Reference
-from cbpf.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
+from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
@@ -46,6 +43,7 @@ from cbpf.shared.geometry.plane import ConstructionPlane, Plane
 from cbpf.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
+    from cbpf.frontend.primitives2d.path import Path2D
     from cbpf.frontend.shapes.shape2d import Shape2D
 
 
@@ -113,19 +111,19 @@ class Sketch:
             raise _scope_error("Complete the Sketch context first.")
         return self._intent
 
-    def chain(self, *, start: tuple[Scalar, Scalar]) -> SketchChain:
+    def chain(self, *, start: tuple[Scalar, Scalar]) -> PathBuilder:
         """Start one connected open chain within this standalone sketch."""
         if active_sketch() is not self:
             raise _scope_error("Chain requires an active empty standalone Sketch.")
         builder = self._active_builder()
         builder.require_empty_chain()
-        chain = SketchChain(self, start)
+        chain = PathBuilder(self, start)
         builder.chain = chain
         return chain
 
     def line(
         self, *, start: tuple[Scalar, Scalar], end: tuple[Scalar, Scalar]
-    ) -> OpenSketchChain:
+    ) -> Path2D:
         """Author one straight line using the existing open-chain lifecycle.
 
         Args:
@@ -477,96 +475,6 @@ class Sketch:
         if active_sketch() is not self or self._builder is None:
             raise _scope_error("Sketch requires its active owner.")
         return self._builder
-
-
-class SketchChain:
-    """Owner-local builder for one connected open sketch chain."""
-
-    def __init__(self, owner: Sketch, start: tuple[Scalar, Scalar]) -> None:
-        """Start the chain at an authored sketch-local point."""
-        self._owner = owner
-        self._points: list[Point] = [point2d(start)]
-        self._segments: list[LineSegmentIR | TangentArcSegmentIR] = []
-        self._intent: OpenChainIR | None = None
-
-    def line_to(self, end: tuple[Scalar, Scalar]) -> SketchChain:
-        """Append a straight segment to an absolute sketch-local point."""
-        self._require_active()
-        point = point2d(end)
-        if numeric_point(point) == numeric_point(self._points[-1]):
-            raise _scope_error("Open chain line must have nonzero length.")
-        self._segments.append(LineSegmentIR(f"line{len(self._segments) + 1}"))
-        self._points.append(point)
-        return self
-
-    def tangent_arc_to(self, end: tuple[Scalar, Scalar]) -> SketchChain:
-        """Append a tangent arc after a line, with a fixed numeric endpoint."""
-        self._require_active()
-        point = point2d(end)
-        if (
-            not self._segments
-            or not isinstance(self._segments[-1], LineSegmentIR)
-            or any(isinstance(value, ScalarIR) for value in point)
-        ):
-            raise _scope_error(
-                "Tangent arc requires a preceding line and fixed endpoint."
-            )
-        if numeric_point(point) == numeric_point(self._points[-1]):
-            raise _scope_error("Open chain arc must have nonzero length.")
-        self._segments.append(TangentArcSegmentIR(f"arc{len(self._segments) + 1}"))
-        self._points.append(point)
-        return self
-
-    def finish(self) -> OpenSketchChain:
-        """Freeze this chain without inventing a closing segment."""
-        self._require_active()
-        self._intent = OpenChainIR(tuple(self._points), tuple(self._segments))
-        return OpenSketchChain(self._owner, self._intent)
-
-    def _require_active(self) -> None:
-        if (
-            active_sketch() is not self._owner
-            or self._owner._active_builder().chain is not self
-            or self._intent is not None
-        ):
-            raise _scope_error("Chain editing requires its active unfinished Sketch.")
-
-
-@dataclass(frozen=True, eq=False)
-class OpenSketchChain:
-    """An exact completed chain owned by one standalone sketch."""
-
-    _owner: Sketch
-    _intent: OpenChainIR
-
-    def contour_flange(
-        self,
-        *,
-        distance: Scalar,
-        thickness: Scalar,
-        bend_radius: Scalar,
-        k_factor: Scalar = 0.5,
-        rule_name: str = "Forge Sheet",
-        flip: bool = False,
-        reverse: bool = False,
-    ) -> Shape3D:
-        """Create a native sheet along the open chain."""
-        require_owned(self._owner)
-        sketch = self._owner.to_ir()
-        if sketch.open_chain is not self._intent:
-            raise _scope_error("Contour flange requires the exact completed chain.")
-        rule = SheetRuleIR(
-            rule_name,
-            dimension_value(thickness),
-            dimension_value(bend_radius),
-            dimension_value(k_factor),
-        )
-        return create_solid(
-            SheetContourFlangeIR(
-                sketch, rule, dimension_value(distance), flip, reverse
-            ),
-            self._owner,
-        )
 
 
 @dataclass(frozen=True, eq=False)

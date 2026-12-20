@@ -41,10 +41,9 @@ from cbpf.frontend.primitives3d import (
     Torus,
     Tube,
 )
+from cbpf.frontend.construction.path import PathBuilder
 from cbpf.frontend.sketches.sketch import (
-    OpenSketchChain,
     Sketch,
-    SketchChain,
     SketchPattern,
     SketchProfileSelection,
 )
@@ -83,8 +82,7 @@ __all__ = [
     "SlotOverall2D",
     "Text2D",
     "Sketch",
-    "SketchChain",
-    "OpenSketchChain",
+    "PathBuilder",
     "SketchPattern",
     "SketchProfileSelection",
     "Sphere",

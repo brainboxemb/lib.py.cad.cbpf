@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from cbpf.frontend.authoring import require_owned
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.parameters import Scalar, dimension_value
+from cbpf.ir.primitives2d.path import PathIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import Face, Reference
 from cbpf.ir.sketch import Move2DIR, Shape2DIR, SketchIR
@@ -16,7 +17,8 @@ from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.plane import ConstructionPlane, Plane
 
 if TYPE_CHECKING:
-    from cbpf.frontend.sketches.sketch import Sketch, SketchChain
+    from cbpf.frontend.construction.path import PathBuilder
+    from cbpf.frontend.sketches.sketch import Sketch
 
 
 _ACTIVE: ContextVar[Sketch | None] = ContextVar("active_sketch", default=None)
@@ -62,7 +64,7 @@ class SketchBuilder:
         self._plane = support
         self._entities: list[Shape2DIR] = []
         self._operations: list[SketchOperationIR] = []
-        self.chain: SketchChain | None = None
+        self.chain: PathBuilder | None = None
         self._token: Token[Sketch | None] | None = None
 
     def enter(self, owner: Sketch) -> None:
@@ -97,6 +99,13 @@ class SketchBuilder:
             raise _scope_error("Cannot mix an open chain with closed entities.")
         self._entities.append(entity)
         return len(self._entities) - 1
+
+    def finish_path(self, builder: PathBuilder, path: PathIR) -> int:
+        """Transfer one finished open path to the original entity collection."""
+        if self.chain is not builder or self._entities or path.closed:
+            raise _scope_error("Expected the active unfinished open chain.")
+        self._entities.append(path)
+        return 0
 
     def resolve_entity(self, index: int) -> Shape2DIR:
         """Read the current authored expression at its original index."""
@@ -133,11 +142,8 @@ class SketchBuilder:
 
     def finish(self) -> SketchIR:
         """Validate one immutable sketch before publishing any result."""
-        chain = None
-        if self.chain is not None:
-            chain = self.chain._intent
-            if chain is None:
-                raise _scope_error("Finish the open chain before leaving Sketch.")
+        if self.chain is not None and not self.chain.finished:
+            raise _scope_error("Finish the open chain before leaving Sketch.")
         return SketchIR(
             self._name,
             self._plane,
@@ -146,7 +152,6 @@ class SketchBuilder:
             self._offset,
             self._origin,
             self._rotation,
-            open_chain=chain,
         )
 
 
