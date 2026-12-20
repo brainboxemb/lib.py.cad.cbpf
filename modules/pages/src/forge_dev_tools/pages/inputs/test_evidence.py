@@ -5,7 +5,12 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from forge_dev_tools.evidence_archive import MAX_BYTES, StaleEvidence, extract_evidence
+from forge_dev_tools.evidence_archive import (
+    MAX_BYTES,
+    StaleEvidence,
+    extract_evidence,
+    step_evidence_name,
+)
 
 LABEL = "pr-output"
 
@@ -58,13 +63,16 @@ class ClaimEvidenceSource:
             artifacts = self._api(
                 f"repos/{self.repository}/actions/runs/{run['id']}/artifacts"
             )["artifacts"]
+            artifact_name = step_evidence_name(run["run_attempt"])
             candidates = [
                 artifact
                 for artifact in artifacts
-                if artifact["name"] == "step-evidence" and not artifact["expired"]
+                if artifact["name"] == artifact_name and not artifact["expired"]
             ]
             if len(candidates) != 1:
-                continue
+                # No product evidence for this attempt (e.g. a package-only
+                # request). An older result must not substitute for it.
+                return {"status": "waiting", "conclusion": "unavailable"}
             artifact = candidates[0]
             if artifact["size_in_bytes"] > MAX_BYTES:
                 raise ValueError("PR evidence exceeds size limit.")

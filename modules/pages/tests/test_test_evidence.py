@@ -56,6 +56,7 @@ def test_collect_uses_matching_completed_evidence(monkeypatch, tmp_path: Path) -
     def run(number, conclusion="success"):
         return {
             "id": number,
+            "run_attempt": 1,
             "status": "completed",
             "conclusion": conclusion,
             "head_repository": {"full_name": REPO},
@@ -134,3 +135,45 @@ def test_collect_returns_waiting_without_matching_run(
         "conclusion": "unavailable",
     }
     assert not list(tmp_path.iterdir())
+
+
+def test_collect_uses_only_exact_attempt_or_no_product_evidence(
+    monkeypatch, tmp_path: Path
+) -> None:
+    claim = {"pr": 7, "head_sha": SHA, "merge_sha": SHA}
+    source = ClaimEvidenceSource(REPO, tmp_path)
+    run = {
+        "id": 8,
+        "run_attempt": 2,
+        "status": "completed",
+        "conclusion": "success",
+        "head_repository": {"full_name": REPO},
+        "pull_requests": [{"number": 7}],
+    }
+    artifacts = [
+        {"id": 10, "name": "step-evidence", "expired": False, "size_in_bytes": 100}
+    ]
+    def api(path, **kwargs):
+        if "/workflows/ci.yml/runs?" in path:
+            return {"workflow_runs": [run, {**run, "id": 7, "run_attempt": 1}]}
+        assert path.endswith("/runs/8/artifacts")
+        return {"artifacts": artifacts}
+
+    downloads = []
+    def download(command, *, cwd):
+        downloads.append(command[-1])
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as archive:
+            archive.writestr(
+                "summary.json",
+                json.dumps({"source_sha": SHA, "mode": "qualification"}),
+            )
+        return stream.getvalue()
+
+    monkeypatch.setattr(source, "_api", api)
+    monkeypatch.setattr(subprocess, "check_output", download)
+    assert source.collect(claim, tmp_path)["status"] == "waiting"
+    assert not downloads
+    artifacts.append({**artifacts[0], "id": 11, "name": "step-evidence-a2"})
+    assert source.collect(claim, tmp_path)["run_id"] == 8
+    assert downloads == [f"repos/{REPO}/actions/artifacts/11/zip"]

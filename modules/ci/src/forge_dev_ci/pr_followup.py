@@ -123,7 +123,7 @@ def resolve(repo, parent):
         raise NotEligible("Test merge parents differ")
     return {
         "source": source, "base_sha": base, "head_sha": head,
-        "head_ref": pr["head"]["ref"], "pr": str(number),
+        "head_ref": pr["head"]["ref"], "pr": str(number), "base_ref": pr["base"]["ref"],
         "draft": str(bool(pr["draft"])).lower(), "parent": parent, "route": route,
     }
 

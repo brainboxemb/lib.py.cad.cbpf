@@ -180,7 +180,7 @@ def test_pages_prs_keep_current_checks_without_history():
         if step.get("name") == "Verify the target lane and candidate separately"
     )
     assert proof["env"]["BASE_LANE"] == (
-        "${{ github.event.pull_request.base.ref || 'dev' }}"
+        "${{ needs.preview-context.outputs.base_ref || github.event.pull_request.base.ref || 'dev' }}"
     )
     assert proof["run"] == "python -m forge_dev_tools.pages.preview_workflow target"
     assert render["permissions"] == {"contents": "read", "actions": "read"}
