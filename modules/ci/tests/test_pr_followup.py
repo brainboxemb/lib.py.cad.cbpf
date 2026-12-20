@@ -89,7 +89,7 @@ class FollowupTests(unittest.TestCase):
             "repository": self.repo, "head_repository": self.repo,
             "run_id": 123, "run_attempt": 1, "ref": "issue/45-test",
             "source_sha": self.source, "tree_sha": "d" * 40,
-            "head_sha": self.head, "module_names": ["ci"], "module_static_names": [],
+            "event": "pull_request", "head_sha": self.head, "module_names": ["ci"], "module_static_names": [],
             "module_mode": "installed",
         }
         digest = followup.plan_digest(plan)
@@ -144,6 +144,19 @@ class FollowupTests(unittest.TestCase):
                 jobs[1]["conclusion"] = "failure"
                 with self.assertRaises(followup.NotEligible):
                     followup.verify_module_results(self.repo, plan, "124:1")
+                jobs[1]["conclusion"] = "success"
+                fork = {**plan, "head_repository": "contributor/repo"}
+                module_plan["plan_digest"] = receipt["plan_digest"] = followup.plan_digest(fork)
+                with self.assertRaisesRegex(followup.NotEligible, "does not match"):
+                    followup.verify_module_results(self.repo, fork, "124:1")
+                run.update(head_branch="main", head_sha="e" * 40)
+                self.assertEqual(
+                    followup.verify_module_results(self.repo, fork, "124:1")["results"]["ci"]["receipt"],
+                    receipt,
+                )
+                module_plan["source_sha"] = "f" * 40
+                with self.assertRaisesRegex(followup.NotEligible, "plan differs"):
+                    followup.verify_module_results(self.repo, fork, "124:1")
 
     def fork_source(self):
         self.pr["head"]["repo"] = {"full_name": "contributor/repo", "id": 8}
@@ -273,6 +286,7 @@ class FollowupTests(unittest.TestCase):
 
     def test_resolved_request_routes_only_selected_work(self):
         plan = {
+            "repository": self.repo, "head_repository": self.repo,
             "run_id": 123, "run_attempt": 1, "ref": "issue/45-test",
             "source_sha": self.source, "event": "pull_request", "head_sha": self.head,
             "steps": {"step0185": ["unit"]}, "module_names": ["build"],
