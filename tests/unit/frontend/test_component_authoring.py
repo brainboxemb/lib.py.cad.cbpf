@@ -3,7 +3,6 @@
 import pytest
 
 import cbpf.frontend.construction.component as construction
-
 from cbpf import Box, Component, ForgeError, Rectangle2D, component
 from cbpf.frontend.authoring import collect_roots, register
 from cbpf.ir import ComponentIR
@@ -219,7 +218,10 @@ def test_failed_scope_restores_root():
 
 
 def test_invalid_component_completion_releases_temporary_roots():
-    """Reject an invalid definition without publishing it or keeping roots."""
+    """Given: A component containing an unsupported planar root.
+    When: Validate the definition on context exit.
+    Then: Reject publication, release temporary roots and preserve parent roots.
+    """
     with collect_roots() as roots:
         witness = Box(1, 2, 3)
         with pytest.raises(ForgeError, match="Only solid or component roots"):
@@ -235,7 +237,10 @@ def test_invalid_component_completion_releases_temporary_roots():
 
 
 def test_component_registration_failure_does_not_publish_definition(monkeypatch):
-    """Restore the parent roots if completed component registration fails."""
+    """Given: A completed local definition and an unrelated parent root.
+    When: Registration of the definition fails after changing the parent.
+    Then: Restore parent roots and discard the failed completed definition.
+    """
     with collect_roots() as roots:
         witness = Box(1, 2, 3)
 
