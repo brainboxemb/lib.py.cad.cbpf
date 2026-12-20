@@ -31,7 +31,6 @@ jobs:
     env:
       PARENT_RUN: ${{ inputs.parent_run }}
       MODULE_RUN: ${{ inputs.module_run }}
-      STAGING: ${{ runner.temp }}/publication-evidence
     steps:
       - name: Checkout trusted delivery code
         uses: actions/checkout@v4
@@ -45,6 +44,7 @@ jobs:
       - name: Validate producer and stage exact evidence
         id: identity
         env:
+          STAGING: ${{ runner.temp }}/publication-evidence
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
         run: python3 -m forge_dev_ci.delivery prepare
@@ -60,6 +60,7 @@ jobs:
           python-version: "3.12"
       - name: Bind retained evidence to accepted checkout
         env:
+          STAGING: ${{ runner.temp }}/publication-evidence
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
         run: python -m forge_dev_ci.delivery install

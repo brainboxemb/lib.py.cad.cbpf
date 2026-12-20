@@ -159,15 +159,25 @@ def require_published(repo: str, plan: dict, evidence: str) -> str:
     ]
     if root.get("truncated") or len(folders) != 1:
         raise pr_followup.NotEligible("Missing package publication tree")
-    tree = pr_followup.api(repo, f"git/trees/{folders[0]}?recursive=1")
+    tree = pr_followup.api(repo, f"git/trees/{folders[0]}")
     if tree.get("truncated"):
         raise pr_followup.NotEligible("Incomplete package publication tree")
-    paths = {"module-evidence/" + row["path"] for row in tree["tree"]}
-    matches = [
-        folder for folder in ("current", step)
-        if (path := f"module-evidence/{folder}/test-plan.json") in paths
-        and read_published_plan(repo, evidence, path) == plan
-    ]
+    candidates = {
+        row["path"]: row["sha"] for row in tree["tree"]
+        if row["type"] == "tree" and row["path"] in {"current", step}
+    }
+    matches = []
+    for folder, sha in candidates.items():
+        inventory = pr_followup.api(repo, f"git/trees/{sha}")
+        if inventory.get("truncated"):
+            raise pr_followup.NotEligible("Incomplete published owner inventory")
+        if any(
+            row["path"] == "test-plan.json" and row["type"] == "blob"
+            for row in inventory["tree"]
+        ) and read_published_plan(
+            repo, evidence, f"module-evidence/{folder}/test-plan.json"
+        ) == plan:
+            matches.append(folder)
     if len(matches) != 1:
         raise pr_followup.NotEligible("Published evidence does not bind this parent")
     return matches[0]

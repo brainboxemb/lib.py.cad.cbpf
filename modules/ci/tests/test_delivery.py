@@ -78,6 +78,37 @@ class DeliveryTests(unittest.TestCase):
                 verify.assert_not_called()
             return result
 
+    def test_published_evidence_requires_exact_parent_and_build_ancestry(self):
+        evidence, tip = "d" * 40, "e" * 40
+        published = dict(self.plan)
+        responses = {
+            "git/ref/heads/build/dev": {"object": {"sha": tip}},
+            f"compare/{evidence}...{tip}": {"status": "ahead"},
+            f"git/commits/{evidence}": {"tree": {"sha": "a" * 40}},
+            f"git/trees/{'a' * 40}": {
+                "tree": [{"path": "module-evidence", "type": "tree", "sha": "b" * 40}]
+            },
+            f"git/trees/{'b' * 40}": {
+                "tree": [{"path": "current", "type": "tree", "sha": "c" * 40}]
+            },
+            f"git/trees/{'c' * 40}": {
+                "tree": [{"path": "test-plan.json", "type": "blob"}]
+            },
+        }
+        def api(repo, path):
+            return responses[path]
+        with patch.object(pr_followup, "api", side_effect=api), \
+             patch.object(delivery, "read_published_plan", return_value=published):
+            self.assertEqual(
+                delivery.require_published(self.repo, self.plan, evidence), "current"
+            )
+            published["run_attempt"] = 1
+            with self.assertRaisesRegex(pr_followup.NotEligible, "does not bind"):
+                delivery.require_published(self.repo, self.plan, evidence)
+            responses[f"compare/{evidence}...{tip}"]["status"] = "diverged"
+            with self.assertRaisesRegex(pr_followup.NotEligible, "not retained"):
+                delivery.require_published(self.repo, self.plan, evidence)
+
     def test_archive_and_agent_use_verified_published_plan(self):
         evidence = "d" * 40
         self.plan["tree_sha"] = "c" * 40

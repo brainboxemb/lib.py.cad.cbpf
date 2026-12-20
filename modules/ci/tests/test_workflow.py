@@ -33,6 +33,42 @@ class WorkflowTests(unittest.TestCase):
             "module-${{ matrix.module }}-a${{ github.run_attempt }}",
         )
 
+    def test_delivery_receivers_are_independent_and_guarded(self):
+        root = Path(__file__).resolve().parents[3] / ".github/workflows"
+        for filename, job_name in (
+            ("publish-results.yml", "publish-results"),
+            ("archive.yml", "archive-accepted"),
+            ("publish-agent.yml", "publish-agent"),
+        ):
+            with self.subTest(workflow=filename):
+                config = yaml.safe_load((root / filename).read_text())
+                self.assertEqual(set(config["jobs"]), {job_name})
+                job = config["jobs"][job_name]
+                self.assertEqual(config["permissions"], {"contents": "read"})
+                self.assertIn("github.ref_name == 'main'", job["if"])
+                self.assertNotIn("needs", job)
+                self.assertEqual(job["permissions"]["contents"], "write")
+                steps = job["steps"]
+                self.assertFalse(steps[0]["with"]["persist-credentials"])
+                self.assertEqual(steps[0]["with"]["ref"], "${{ github.sha }}")
+                source = next(
+                    i for i, step in enumerate(steps)
+                    if step.get("with", {}).get("path") == "accepted-source"
+                )
+                self.assertTrue(any("identity" == step.get("id") for step in steps[:source]))
+                for step in steps:
+                    if "run" in step:
+                        self.assertEqual(len(step["run"].splitlines()), 1)
+        archive = yaml.safe_load((root / "archive.yml").read_text())["jobs"]["archive-accepted"]
+        self.assertEqual(archive["concurrency"], {
+            "group": "archive-steps", "cancel-in-progress": False,
+        })
+        self.assertEqual(archive["steps"][-1]["if"], "inputs.mode == 'automatic'")
+        agent = yaml.safe_load((root / "publish-agent.yml").read_text())["jobs"]["publish-agent"]
+        self.assertIn("always()", agent["steps"][-1]["if"])
+        self.assertIn("steps.identity.outcome == 'success'", agent["steps"][-1]["if"])
+        self.assertIn("inputs.software || steps.agent.outcome == 'success'", agent["steps"][-1]["if"])
+
     def test_primary_workflow_contains_only_single_command_invocations(self):
         root = Path(__file__).resolve().parents[3]
         source = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
