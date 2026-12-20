@@ -693,6 +693,12 @@ bringing the primitive Move example count to 31. Request the existing
 source integration layer in the branch-owned build.yml to check recorded
 SolidCraft requests and the clean-install examples before starting CAD
 execution. This does not change the required Ready or permanent checks.
+Draft 50593584543 passed the 2,740 unit tests but source integration
+collection found an obsolete BodyMoveIR import in test_split_source.py.
+The clean-install API examples also found obsolete body_move tags in
+Split Move and scale composition. Update the old import and serialization
+tags without changing the existing assertions about partition identities,
+parameters and relative displacement.
 Do not enable those paths by dropping annotations or relaxing SolidCraft
 ownership checks. Absolute at() remains a separate checkpoint; after a
 retained primitive Move it still computes a relative displacement from the

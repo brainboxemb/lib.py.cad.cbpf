@@ -4,7 +4,7 @@ import pytest
 
 from cbpf.forge import Forge
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
-from cbpf.ir.shape import BodyMoveIR, Shape3DIR, SplitIR
+from cbpf.ir.shape import Move3DIR, Shape3DIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep
 
@@ -132,9 +132,9 @@ def test_retained_move_file_and_memory(tmp_path, keep):
     model = forge.load_model(source)
     assert forge.load_file_model(path).to_dict() == model.to_dict()
     (root,) = model.objects
-    assert isinstance(root, Shape3DIR) and isinstance(root.geometry, BodyMoveIR)
+    assert isinstance(root, Shape3DIR) and isinstance(root.geometry, Move3DIR)
     first = root.geometry.source
-    assert isinstance(first.geometry, BodyMoveIR)
+    assert isinstance(first.geometry, Move3DIR)
     partition = first.geometry.source
     assert isinstance(partition.geometry, SplitIR)
     assert partition.geometry.keep is keep
