@@ -2,7 +2,7 @@ name: PR follow-up trigger
 
 on:
   workflow_run:
-    workflows: ["Step qualification", "Package tests"]
+    workflows: ["Step qualification", "Module Tests"]
     types: [completed]
 
 permissions:

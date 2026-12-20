@@ -22,7 +22,7 @@ class WorkflowTests(unittest.TestCase):
         config = yaml.safe_load(
             (root / ".github/workflows/module-tests.yml").read_text(encoding="utf-8")
         )
-        self.assertEqual(config["name"], "Package tests")
+        self.assertEqual(config["name"], "Module Tests")
         self.assertEqual(set(config["jobs"]), {"module-select", "module-tests"})
         matrix = config["jobs"]["module-tests"]
         self.assertEqual(matrix["needs"], "module-select")
