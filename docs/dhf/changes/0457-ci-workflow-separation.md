@@ -297,6 +297,16 @@ The completion listener exits after dispatch. It does not poll a downstream run.
 
 Same-repository PRs targeting MAIN or DEV use the same resolved plan and independent preview dispatch regardless of temporary branch name. The new Pages workflow must not also render a direct preview for these PRs. During migration, the old MAIN Pages workflow retains its existing direct route until the new product contract is promoted there. The external-fork direct Pages checks remain read-only during migration; external-fork package dispatch and merge evidence must be resolved before DEV adoption.
 
+### 5.4 External fork PR compatibility
+
+A fork's head branch cannot be used as a workflow_dispatch ref in this repository. Do not copy the fork branch into the repository, grant write permission to candidate jobs or run candidate source in the completion listener. Preserve the existing owner-reviewed temporary-branch merge roles.
+
+For a successful fork software PR, the trusted listener may request the existing module-tests.yml on MAIN with the exact parent_run. The workflow definition comes from MAIN; its selector reads the verified plan before checking out the exact PR merge SHA. Selection and matrix jobs remain read-only, with checkout credentials disabled and no repository secrets passed to the candidate commands. No new workflow or selector is required. The dispatch ref is MAIN, not a claim that the product was tested on MAIN.
+
+Bind the plan to the source repository as well as head SHA and ref. Read the current PR and the parent run through the repository API. A fork run may omit its PR association; in that case require a unique open PR for the authenticated head repository, branch and SHA, a current supported base, the exact ordered merge parents and matching plan/tree. Refuse ambiguous, closed or moved PRs, stale run attempts and conflicting service PR associations. The parent-plan artifact may have a different head repository ID only for this verified PR route; its base repository and origin metadata must still match. The permanent artifact, adoption and publication paths retain their same-repository requirement.
+
+The trusted merge gate searches for the package run on the receiver ref and verifies its exact parent, selected owners, report identities and tested merge SHA; it never substitutes a MAIN product result. A fork result never starts permanent publication. Preserve the existing direct read-only Pages preview for external forks during migration; do not dispatch another preview on a nonexistent fork ref. Moving that preview behind software completion requires a separately reviewed MAIN Pages receiver. Before DEV adoption, prove the package route with a live external-fork PR or retain the old accepted workflow and report the unverified route. Required negative tests: ambiguous PR identity, mismatched source repository or SHA, stale base/head, wrong receiver ref, rejected artifact origin, missing owner report and attempts to publish a fork result.
+
 ## 6. Run and evidence interfaces
 
 ### 6.1 Test plan
@@ -312,6 +322,7 @@ Add build/test-plan.json to the software run, uploaded separately as test-plan-a
   "event": "pull_request",
   "source_sha": "<tested merge SHA>",
   "tree_sha": "<tested tree SHA>",
+  "head_repository": "brainboxemb/lib.py.cad.cbpf",
   "head_sha": "<PR head SHA>",
   "base_sha": "<PR base SHA>",
   "ref": "issue/1140-ci-workflow-separation",
