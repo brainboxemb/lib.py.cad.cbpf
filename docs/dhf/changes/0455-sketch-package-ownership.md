@@ -659,7 +659,7 @@ Second consumer checkpoint: inspect the original analytic primitive through lite
 
 #### A03.12 — Solid geometry operations
 
-**Status:** public analytic primitive Move passed Draft; relative placement Move implemented, verification open.
+**Status:** public analytic primitive Move passed Draft; relative placement Move passed Draft; source integration open.
 
 Draft 50538637585 passed with 2,733 unit and 12 architecture tests before
 the public authoring change. For an ordinary analytic primitive, translated()
@@ -685,6 +685,14 @@ cannot use this shortcut. Existing symbolic displacement behavior is not
 expanded. A literal placement with existing feature, material or
 appearance annotations still uses the previous representation until
 presentation ownership and feature capture are migrated.
+Draft 50593479083 passed 2,740 unit and 12 architecture tests; this
+includes the exact Attach/Align source and command comparison tests.
+The preceding two Draft runs stopped on formatting, corrected in f0872120
+and b0206ff3. Four additional example contracts were migrated in b0206ff3,
+bringing the primitive Move example count to 31. Request the existing
+source integration layer in the branch-owned build.yml to check recorded
+SolidCraft requests and the clean-install examples before starting CAD
+execution. This does not change the required Ready or permanent checks.
 Do not enable those paths by dropping annotations or relaxing SolidCraft
 ownership checks. Absolute at() remains a separate checkpoint; after a
 retained primitive Move it still computes a relative displacement from the
