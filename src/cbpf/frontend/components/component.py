@@ -33,13 +33,13 @@ from cbpf.frontend.components.parameters import (
     take_root_binding,
 )
 from cbpf.frontend.components.properties import ComponentProperties
+from cbpf.frontend.construction.sketch import active_sketch
 from cbpf.frontend.configuration import configuration
 from cbpf.frontend.features.feature import Feature, feature_reference
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.compensation import Compensation
 from cbpf.frontend.parameters.edits import parameter_edit
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.frontend.sketch import active_sketch
 from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.component import (
     ComponentIR,

@@ -1,9 +1,9 @@
 """Editable sketch lettering."""
 
 from cbpf.frontend.construction.primitives2d import text_entity
+from cbpf.frontend.construction.sketch import active_sketch
 from cbpf.frontend.parameters import Scalar
 from cbpf.frontend.shapes.shape2d import Shape2D
-from cbpf.frontend.sketch import active_sketch
 from cbpf.shared.diagnostics import ForgeError
 
 

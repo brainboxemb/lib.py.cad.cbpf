@@ -97,7 +97,7 @@ def OvalTube(
         Exact ellipse, signed or symmetric extrusion and native shell.
     """
     from cbpf.frontend.primitives2d.ellipse import Ellipse2D
-    from cbpf.frontend.sketch import Sketch
+    from cbpf.frontend.sketches.sketch import Sketch
 
     w = _positive(width, "width")
     d = _positive(depth, "depth")

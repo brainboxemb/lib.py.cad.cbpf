@@ -41,7 +41,7 @@ from cbpf.frontend.primitives3d import (
     Torus,
     Tube,
 )
-from cbpf.frontend.sketch import (
+from cbpf.frontend.sketches.sketch import (
     OpenSketchChain,
     Sketch,
     SketchChain,

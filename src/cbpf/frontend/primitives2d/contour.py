@@ -5,6 +5,7 @@ from copy import copy
 from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
+from cbpf.frontend.construction.sketch import _scope_error, active_sketch
 from cbpf.frontend.named_references import (
     NamedReferences,
     SegmentReference,
@@ -13,7 +14,6 @@ from cbpf.frontend.named_references import (
     vertices,
 )
 from cbpf.frontend.shapes.shape2d import Shape2D
-from cbpf.frontend.sketch import _scope_error, active_sketch
 from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
@@ -25,11 +25,12 @@ class Contour2D(Shape2D):
     def copy(self) -> Self:
         """Create an independent authored contour, preserving scalar dependencies."""
         self._require_transform_scope()
+        entity = Copy2DIR(self._current_entity())
         result = copy(self)
-        result._entity = Copy2DIR(self._entity)
         if self._owner is not None:
-            result._index = self._owner._append(result._entity)
+            result._index = self._owner._append(entity)
         else:
+            result._entity = entity
             register(result)
         return result
 
@@ -45,11 +46,10 @@ class Contour2D(Shape2D):
         self._require_transform_scope()
         if axis not in (Axis.X, Axis.Y):
             raise _invalid("Contour mirror requires Axis.X or Axis.Y.")
-        entity = Mirror2DIR(self._entity, axis)
+        entity = Mirror2DIR(self._current_entity(), axis)
         if self._owner is not None:
             assert self._index is not None
             self._owner._replace_entity(self._index, entity)
-            self._entity = entity
             return self
         result = copy(self)
         result._entity = entity
@@ -59,12 +59,12 @@ class Contour2D(Shape2D):
     @property
     def vertices(self) -> NamedReferences[VertexReference]:
         """Return named theoretical profile vertices."""
-        return vertices((self._entity,))
+        return vertices((self._current_entity(),))
 
     @property
     def segments(self) -> NamedReferences[SegmentReference]:
         """Return named authored profile segments."""
-        return segments((self._entity,))
+        return segments((self._current_entity(),))
 
     def _require_transform_scope(self) -> None:
         if active_sketch() is not self._owner:

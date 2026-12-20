@@ -143,7 +143,7 @@ def test_layer_dependencies() -> None:
         "frontend/operations/loft.py": {
             "cbpf.frontend.authoring",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.sketches.sketch",
             "cbpf.ir.loft",
             "cbpf.shared.diagnostics",
         },
@@ -445,7 +445,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.authoring",
             "cbpf.frontend.components.component",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.sketches.sketch",
             "cbpf.ir.component",
             "cbpf.ir.model",
             "cbpf.compilation.loader",
@@ -621,7 +621,6 @@ def test_layer_dependencies() -> None:
             "traceback",
             "types",
             "pathlib",
-            "cbpf.frontend.sketch",
             "cbpf.frontend.shapes.shape2d",
             "cbpf.backend",
             "cbpf.ir.model",
@@ -641,7 +640,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.components.component",
             "cbpf.frontend.primitives2d",
             "cbpf.frontend.primitives3d",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.sketches.sketch",
         },
         "frontend/operations/__init__.py": {"cbpf.frontend.operations.application"},
         "frontend/operations/application.py": {
@@ -727,7 +726,7 @@ def test_layer_dependencies() -> None:
             "types",
             "cbpf.frontend.authoring",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.construction.sketch",
             "cbpf.ir.component",
             "cbpf.shared.diagnostics",
         },
@@ -853,9 +852,9 @@ def test_layer_dependencies() -> None:
             "dataclasses",
             "cbpf.backend.solidcraft.commands.command",
         },
-        "frontend/sketch.py": {
+        "frontend/sketches/sketch.py": {
             "cbpf.frontend.pattern_inputs",
-            "cbpf.frontend.construction_plane",
+            "cbpf.frontend.construction.sketch",
             "cbpf.ir.construction_plane",
             "cbpf.frontend.axis_line",
             "cbpf.ir.revolve",
@@ -873,7 +872,6 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
             "__future__",
-            "contextvars",
             "dataclasses",
             "types",
             "cbpf.shared.diagnostics",
@@ -912,7 +910,7 @@ def test_layer_dependencies() -> None:
             "typing",
             "cbpf.frontend.authoring",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.construction.sketch",
             "cbpf.ir.extrude",
             "cbpf.ir.shape",
             "cbpf.ir.sketch",
@@ -924,7 +922,7 @@ def test_layer_dependencies() -> None:
             "copy",
             "typing",
             "cbpf.frontend.authoring",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.construction.sketch",
             "cbpf.ir.operations.profile",
             "cbpf.shared.geometry.axis",
             "cbpf.frontend.named_references",
@@ -1053,7 +1051,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.provenance",
             "dataclasses",
             "fnmatch",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.sketches.sketch",
             "cbpf.frontend.features.feature",
             "cbpf.frontend.parameters",
             "cbpf.frontend.transformations.rotation",
@@ -1075,7 +1073,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.parameters",
             "cbpf.frontend.primitives2d.rectangle",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.sketches.sketch",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
@@ -1087,7 +1085,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.primitives3d.box",
             "cbpf.frontend.primitives3d.cylinder",
             "cbpf.frontend.shapes.shape3d",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.sketches.sketch",
             "cbpf.ir.dimensions",
             "cbpf.ir.scalar",
             "cbpf.shared.diagnostics",
@@ -1410,7 +1408,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.construction.primitives2d",
             "cbpf.frontend.parameters",
             "cbpf.frontend.shapes.shape2d",
-            "cbpf.frontend.sketch",
+            "cbpf.frontend.construction.sketch",
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/primitives2d/text.py": {
@@ -1539,6 +1537,22 @@ def test_layer_dependencies() -> None:
             "typing",
             "cbpf.ir.shape",
             "cbpf.ir.operations.history",
+        },
+        "frontend/sketches/__init__.py": set(),
+        "frontend/construction/sketch.py": {
+            "__future__",
+            "contextvars",
+            "typing",
+            "cbpf.frontend.authoring",
+            "cbpf.frontend.construction_plane",
+            "cbpf.frontend.parameters",
+            "cbpf.frontend.sketches.sketch",
+            "cbpf.ir.scalar",
+            "cbpf.ir.shape",
+            "cbpf.ir.sketch",
+            "cbpf.ir.sketch_pattern",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.plane",
         },
         "frontend/construction/__init__.py": set(),
         "frontend/construction/primitives2d.py": {
@@ -2340,6 +2354,31 @@ def test_body_facade_has_no_runtime_primitive_imports() -> None:
                 )
 
 
+def test_sketch_builder_has_no_runtime_reverse_import() -> None:
+    """The construction scope must not initialize its public Sketch owner."""
+    tree = ast.parse(
+        (SOURCE / "frontend/construction/sketch.py").read_text(encoding="utf-8")
+    )
+    for statement in tree.body:
+        if (
+            isinstance(statement, ast.If)
+            and isinstance(statement.test, ast.Name)
+            and statement.test.id == "TYPE_CHECKING"
+        ):
+            roots = statement.orelse
+        else:
+            roots = [statement]
+        for root in roots:
+            for node in ast.walk(root):
+                if isinstance(node, ast.ImportFrom):
+                    assert not (node.module or "").startswith("cbpf.frontend.sketches")
+                elif isinstance(node, ast.Import):
+                    assert all(
+                        not alias.name.startswith("cbpf.frontend.sketches")
+                        for alias in node.names
+                    )
+
+
 def test_public_definitions_precede_private_helpers() -> None:
     def violations(scope: ast.Module | ast.ClassDef) -> list[str]:
         # A required base is a high-level prerequisite, not a trailing helper.
@@ -2585,6 +2624,7 @@ def test_retired_frontend_shape_modules_are_absent() -> None:
     assert not (SOURCE / "frontend/bodies").exists()
     assert not (SOURCE / "frontend/primitives2d/shape.py").exists()
     assert not (SOURCE / "frontend/operations/creation.py").exists()
+    assert not (SOURCE / "frontend/sketch.py").exists()
     retired = (
         "cbpf.frontend." + "bodies.shape",
         "cbpf.frontend." + "primitives2d.shape",

@@ -92,7 +92,7 @@ from cbpf.shared.geometry.scale_pivot import ScalePivot
 if TYPE_CHECKING:
     from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
     from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
-    from cbpf.frontend.sketch import OpenSketchChain, Sketch
+    from cbpf.frontend.sketches.sketch import OpenSketchChain, Sketch
 
 
 __all__ = ["Shape3D"]
@@ -832,7 +832,7 @@ class Shape3D(Shape):
         The initial contract retains identical orientation and uses a
         principal-plane, unrounded, closed Polygon2D/Path2D contour.
         """
-        from cbpf.frontend.sketch import Sketch
+        from cbpf.frontend.sketches.sketch import Sketch
 
         if not isinstance(path, Sketch):
             raise ForgeError(
@@ -1033,7 +1033,7 @@ class Shape3D(Shape):
         Returns:
             The same sheet body with its authored fold history.
         """
-        from cbpf.frontend.sketch import OpenSketchChain
+        from cbpf.frontend.sketches.sketch import OpenSketchChain
 
         self._require_scalar_result()
         require_application(self)
@@ -1160,7 +1160,7 @@ class Shape3D(Shape):
         Returns:
             The same sheet body with its authored path flange history.
         """
-        from cbpf.frontend.sketch import OpenSketchChain
+        from cbpf.frontend.sketches.sketch import OpenSketchChain
 
         self._require_scalar_result()
         require_application(self)

@@ -3,6 +3,8 @@ from pathlib import Path
 import pytest
 
 from cbpf import Circle2D, ForgeError, Plane, Rectangle2D, Sketch
+from cbpf.frontend.authoring import collect_roots
+from cbpf.frontend.construction.sketch import active_sketch
 from cbpf.forge import Forge
 from cbpf.ir import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.ir.operations.profile import Move2DIR
@@ -14,6 +16,9 @@ def test_sketch_collects_each_entity_once() -> None:
         circle = Circle2D(d=8)
         assert circle.move(x=-20) is circle
         circle.move(y=3)
+        assert "_entity" not in vars(circle)
+    assert sketch._builder is None
+    assert "_entity" not in vars(circle)
     intent = sketch.to_ir()
     moved = intent.entity_source(1)
     assert isinstance(moved, Move2DIR)
@@ -40,6 +45,7 @@ def test_context_restored_on_error() -> None:
         with Sketch() as broken:
             Circle2D(d=2)
             raise RuntimeError("abort")
+    assert broken._builder is None
     with pytest.raises(ForgeError, match="Complete"):
         broken.to_ir()
     assert Circle2D(d=2).to_ir() == Circle2DIR(2)
@@ -64,3 +70,45 @@ def test_invalid_entity_does_not_register() -> None:
 def test_loader_accepts_sketch() -> None:
     path = Path(__file__).resolve().parents[2] / "examples/sketch_plate/model.py"
     assert isinstance(Forge().load_file_model(path).objects[0], SketchIR)
+
+
+def test_failed_sketch_registration_restores_owner_and_scope(monkeypatch) -> None:
+    """A failed root write must not leave a completed sketch or active builder."""
+    import cbpf.frontend.sketches.sketch as sketch_module
+
+    original = sketch_module.register
+
+    def fail_after_register(*args, **kwargs):
+        original(*args, **kwargs)
+        raise ForgeError("INVALID_SKETCH", "Injected failure.", "model_definition")
+
+    with collect_roots() as roots:
+        existing = Circle2D(d=4)
+        failed = Sketch("Failed")
+        with monkeypatch.context() as patch:
+            patch.setattr(sketch_module, "register", fail_after_register)
+            with pytest.raises(ForgeError, match="Injected failure"):
+                with failed:
+                    entity = Rectangle2D(10, 5)
+        assert tuple(roots.values()) == (existing,)
+        assert active_sketch() is None
+        assert failed._builder is None
+        with pytest.raises(ForgeError, match="Complete"):
+            failed.to_ir()
+        with pytest.raises(ForgeError, match="Complete"):
+            entity.to_ir()
+        with Sketch("Recovered") as recovered:
+            Rectangle2D(10, 5)
+        assert tuple(roots.values()) == (existing, recovered)
+
+
+def test_unfinished_chain_releases_builder() -> None:
+    with collect_roots() as roots:
+        with pytest.raises(ForgeError, match="Finish the open chain"):
+            with Sketch() as unfinished:
+                unfinished.chain(start=(0, 0)).line_to((10, 0))
+        assert not roots
+        assert unfinished._builder is None
+        assert active_sketch() is None
+        with pytest.raises(ForgeError, match="Complete"):
+            unfinished.to_ir()

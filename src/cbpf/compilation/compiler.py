@@ -16,7 +16,7 @@ from cbpf.frontend.components.component import (
 from cbpf.frontend.parameters import Parameter
 from cbpf.frontend.shapes.shape import Shape
 from cbpf.frontend.shapes.shape3d import Shape3D
-from cbpf.frontend.sketch import Sketch
+from cbpf.frontend.sketches.sketch import Sketch
 from cbpf.ir.component import JointIR, PlacementIR, validate_owner
 from cbpf.ir.drawing import DrawingIR
 from cbpf.ir.exploded_view import invalid_exploded

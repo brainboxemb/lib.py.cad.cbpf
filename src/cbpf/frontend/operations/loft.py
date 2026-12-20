@@ -2,7 +2,7 @@
 
 from cbpf.frontend.authoring import require_owned
 from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
-from cbpf.frontend.sketch import Sketch
+from cbpf.frontend.sketches.sketch import Sketch
 from cbpf.ir.loft import LoftIR
 from cbpf.shared.diagnostics import ForgeError
 

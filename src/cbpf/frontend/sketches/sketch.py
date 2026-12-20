@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-from contextvars import ContextVar, Token
 from dataclasses import dataclass
 from types import TracebackType
 from typing import TYPE_CHECKING
 
-from cbpf.frontend.authoring import register, require_owned
+from cbpf.frontend.authoring import atomic_registration, register, require_owned
 from cbpf.frontend.axis_line import AxisLine
-from cbpf.frontend.construction_plane import plane_intent
+from cbpf.frontend.construction.sketch import SketchBuilder, _scope_error, active_sketch
 from cbpf.frontend.coordinates import Point, point2d
 from cbpf.frontend.operations.extrusion import (
     ExtentSide,
@@ -32,7 +31,7 @@ from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import Face, Reference
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetContourFlangeIR, SheetRuleIR
-from cbpf.ir.sketch import Move2DIR, Shape2DIR, SketchIR
+from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.ir.sketch_pattern import (
     CircularPatternIR,
     PatternSourceIR,
@@ -48,9 +47,6 @@ from cbpf.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
     from cbpf.frontend.shapes.shape2d import Shape2D
-
-
-_ACTIVE: ContextVar[Sketch | None] = ContextVar("active_sketch", default=None)
 
 
 class Sketch:
@@ -74,46 +70,16 @@ class Sketch:
             origin: Explicit owner-local XYZ coordinates in mm.
             rotation: Fixed owner-axis XYZ rotation in degrees, applied X, Y, Z.
         """
-        self._offset = dimension_value(offset)
-        self._origin: (
-            tuple[float | ScalarIR, float | ScalarIR, float | ScalarIR] | None
-        ) = None
-        if origin is not None:
-            if not isinstance(origin, tuple) or len(origin) != 3:
-                raise ForgeError(
-                    "INVALID_SKETCH", "Expected an XYZ origin.", "model_definition"
-                )
-            x, y, z = origin
-            self._origin = (dimension_value(x), dimension_value(y), dimension_value(z))
-        self._rotation = rotation
-        support = plane_intent(plane) if isinstance(plane, ConstructionPlane) else plane
-        SketchIR(
-            name,
-            support,
-            (),
-            offset=self._offset,
-            origin=self._origin,
-            rotation=rotation,
+        self._builder: SketchBuilder | None = SketchBuilder(
+            name, plane, offset=offset, origin=origin, rotation=rotation
         )
-        if isinstance(plane, (Reference, Face)):
-            require_owned(plane.owner)
-        self._name = name
-        self._plane = support
-        self._entities: list[Shape2DIR] = []
-        self._patterns: list[SketchOperationIR] = []
         self._intent: SketchIR | None = None
-        self._chain: SketchChain | None = None
-        self._token: Token[Sketch | None] | None = None
-        self._used = False
 
     def __enter__(self) -> Sketch:
         """Start the single authoring scope."""
-        if self._used or _ACTIVE.get() is not None:
+        if self._builder is None:
             raise _scope_error("Nested or reused Sketch context.")
-        if isinstance(self._plane, (Reference, Face)):
-            require_owned(self._plane.owner)
-        self._used = True
-        self._token = _ACTIVE.set(self)
+        self._builder.enter(self)
         return self
 
     def __exit__(
@@ -122,31 +88,20 @@ class Sketch:
         exc: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        """Freeze only a successfully completed sketch; restore scope."""
-        assert self._token is not None
+        """Commit only a successfully completed sketch; restore scope."""
+        builder = self._active_builder()
         try:
             if exc_type is None:
-                chain = None
-                if self._chain is not None:
-                    chain = self._chain._intent
-                    if chain is None:
-                        raise _scope_error(
-                            "Finish the open chain before leaving Sketch."
-                        )
-                self._intent = SketchIR(
-                    self._name,
-                    self._plane,
-                    tuple(self._entities),
-                    tuple(self._patterns),
-                    self._offset,
-                    self._origin,
-                    self._rotation,
-                    open_chain=chain,
-                )
-                register(self)
+                completed = builder.finish()
+                with atomic_registration():
+                    self._intent = completed
+                    register(self)
+        except BaseException:
+            self._intent = None
+            raise
         finally:
-            _ACTIVE.reset(self._token)
-            self._token = None
+            builder.leave()
+            self._builder = None
 
     def to_ir(self) -> SketchIR:
         """Return the completed immutable sketch.
@@ -160,18 +115,13 @@ class Sketch:
 
     def chain(self, *, start: tuple[Scalar, Scalar]) -> SketchChain:
         """Start one connected open chain within this standalone sketch."""
-        if (
-            _ACTIVE.get() is not self
-            or self._chain is not None
-            or self._entities
-            or self._patterns
-            or not isinstance(self._plane, Plane)
-            or self._origin is not None
-            or self._rotation is not None
-        ):
+        if active_sketch() is not self:
             raise _scope_error("Chain requires an active empty standalone Sketch.")
-        self._chain = SketchChain(self, start)
-        return self._chain
+        builder = self._active_builder()
+        builder.require_empty_chain()
+        chain = SketchChain(self, start)
+        builder.chain = chain
+        return chain
 
     def line(
         self, *, start: tuple[Scalar, Scalar], end: tuple[Scalar, Scalar]
@@ -490,10 +440,11 @@ class Sketch:
     def _pattern_source(self, source: Shape2D | SketchPattern) -> PatternSourceIR:
         from cbpf.frontend.shapes.shape2d import Shape2D
 
-        if _ACTIVE.get() is not self:
+        if active_sketch() is not self:
             raise _scope_error("Patterns must be authored inside the owning Sketch.")
+        builder = self._active_builder()
         if isinstance(source, SketchPattern):
-            if source._owner is self and 0 <= source._index < len(self._patterns):
+            if source._owner is self and 0 <= source._index < builder.operation_count:
                 return PatternSourceIR(source._index, True)
         elif isinstance(source, Shape2D) and source._owner is self:
             assert source._index is not None
@@ -501,37 +452,31 @@ class Sketch:
         raise _scope_error("Pattern source must belong to this Sketch.")
 
     def _add_pattern(self, operation: SketchOperationIR) -> SketchPattern:
-        self._patterns.append(operation)
-        return SketchPattern(self, len(self._patterns) - 1)
+        index = self._active_builder().append_operation(operation)
+        return SketchPattern(self, index)
 
     def _append(self, entity: Shape2DIR) -> int:
-        if self._chain is not None:
-            raise _scope_error("Cannot mix an open chain with closed entities.")
-        self._entities.append(entity)
-        return len(self._entities) - 1
+        return self._active_builder().append_entity(entity)
+
+    def _resolve_entity(self, index: int) -> Shape2DIR:
+        if self._intent is not None:
+            return self._intent.entity_source(index)
+        return self._active_builder().resolve_entity(index)
 
     def _replace_entity(self, index: int, entity: Shape2DIR) -> None:
-        if _ACTIVE.get() is not self:
+        if active_sketch() is not self:
             raise _scope_error("Entity can only change in its active owner Sketch.")
-        self._entities[index] = entity
+        self._active_builder().replace_entity(index, entity)
 
-    def _move(self, index: int, x: float | ScalarIR, y: float | ScalarIR) -> Shape2DIR:
-        if _ACTIVE.get() is not self:
+    def _move(self, index: int, x: float | ScalarIR, y: float | ScalarIR) -> None:
+        if active_sketch() is not self:
             raise _scope_error("Entity can only move in its active owner Sketch.")
-        if (
-            isinstance(x, bool)
-            or isinstance(y, bool)
-            or not isinstance(x, (int, float, ScalarIR))
-            or not isinstance(y, (int, float, ScalarIR))
-        ):
-            raise ForgeError(
-                "INVALID_TRANSLATION",
-                "Expected numeric XY offsets.",
-                "model_definition",
-            )
-        entity = Move2DIR(self._entities[index], (x, y))
-        self._entities[index] = entity
-        return entity
+        self._active_builder().move_entity(index, x, y)
+
+    def _active_builder(self) -> SketchBuilder:
+        if active_sketch() is not self or self._builder is None:
+            raise _scope_error("Sketch requires its active owner.")
+        return self._builder
 
 
 class SketchChain:
@@ -580,8 +525,8 @@ class SketchChain:
 
     def _require_active(self) -> None:
         if (
-            _ACTIVE.get() is not self._owner
-            or self._owner._chain is not self
+            active_sketch() is not self._owner
+            or self._owner._active_builder().chain is not self
             or self._intent is not None
         ):
             raise _scope_error("Chain editing requires its active unfinished Sketch.")
@@ -652,11 +597,6 @@ class SketchProfileSelection:
     _intent: PatternProfileSelectionIR
 
 
-def active_sketch() -> Sketch | None:
-    """Return the current sketch scope, if any."""
-    return _ACTIVE.get()
-
-
 def _pattern_direction(direction: Axis | Vector) -> tuple[float, float]:
     if direction is Axis.X:
         return (1, 0)
@@ -666,7 +606,3 @@ def _pattern_direction(direction: Axis | Vector) -> tuple[float, float]:
         x, y, _ = direction.unit_vector()
         return (x, y)
     raise _scope_error("Pattern direction must lie in the sketch plane.")
-
-
-def _scope_error(message: str) -> ForgeError:
-    return ForgeError("INVALID_SKETCH_CONTEXT", message, "model_definition")

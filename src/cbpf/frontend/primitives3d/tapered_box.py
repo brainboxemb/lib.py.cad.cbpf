@@ -34,7 +34,7 @@ def TaperedBox(
     """
     from cbpf.frontend.parameters.cadmath import atan
     from cbpf.frontend.primitives2d.rectangle import Rectangle2D
-    from cbpf.frontend.sketch import Sketch
+    from cbpf.frontend.sketches.sketch import Sketch
 
     x_size = _positive(length, "length")
     w = _positive(width, "width")
