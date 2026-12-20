@@ -10,7 +10,7 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, FeatureMirrorIR
-from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
 from cbpf.shared.geometry import Edges, Plane
 
 
@@ -44,8 +44,8 @@ def _repeat(seed, mode, refs):
             "Guide",
             Plane.XY,
             (
-                ContourIR(
-                    tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                PathIR(
+                    tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
                     tuple(LineSegmentIR(f"s{i}") for i in range(4)),
                 ),
             ),

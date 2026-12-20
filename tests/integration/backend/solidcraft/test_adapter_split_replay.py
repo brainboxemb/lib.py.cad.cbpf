@@ -6,11 +6,11 @@ import pytest
 
 from cbpf.ir import (
     BoxIR,
-    ContourIR,
-    ContourVertexIR,
     ExtrudeIR,
     LineSegmentIR,
     ModelIR,
+    PathIR,
+    PathVertexIR,
     Shape3DIR,
     SketchIR,
 )
@@ -128,8 +128,8 @@ def test_partition_concave_changes_cardinality(
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(8), "mm")
     points = ((0, -6), (20, -6), (20, -2), (5, -2), (5, 2), (20, 2), (20, 6), (0, 6))
-    contour = ContourIR(
-        tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+    contour = PathIR(
+        tuple(PathVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(f"s{i}") for i in range(len(points))),
     )
     stock = Shape3DIR(

@@ -62,9 +62,7 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
                 Plane.XY,
                 (
                     PathIR(
-                        tuple(
-                            PathVertexIR(p, f"v{i}") for i, p in enumerate(points)
-                        ),
+                        tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
                         tuple(LineSegmentIR(f"s{i}") for i in range(4)),
                     ),
                 ),

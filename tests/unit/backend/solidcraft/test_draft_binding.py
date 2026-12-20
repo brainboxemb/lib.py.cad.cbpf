@@ -67,9 +67,7 @@ def test_named_draft_plans_exact_cap_observations():
         Plane.YZ,
         (
             PathIR(
-                tuple(
-                    PathVertexIR(point, f"v{i}") for i, point in enumerate(points)
-                ),
+                tuple(PathVertexIR(point, f"v{i}") for i, point in enumerate(points)),
                 tuple(LineSegmentIR(f"s{i}") for i in range(4)),
             ),
         ),

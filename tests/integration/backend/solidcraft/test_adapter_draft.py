@@ -8,7 +8,7 @@ from cbpf.ir import BoxIR, DraftIR, ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.sketch import ContourIR, ContourVertexIR, LineSegmentIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Direction, Faces, Plane
 
@@ -135,9 +135,9 @@ def test_draft_refuses_absent_cardinal_face(native_case, native_session):
         "Trapezoid",
         Plane.YZ,
         (
-            ContourIR(
+            PathIR(
                 tuple(
-                    ContourVertexIR(point, f"v{i}")
+                    PathVertexIR(point, f"v{i}")
                     for i, point in enumerate(((-6, 0), (6, 0), (9, 6), (-9, 6)))
                 ),
                 tuple(LineSegmentIR(f"s{i}") for i in range(4)),
@@ -194,8 +194,8 @@ def test_draft_named_negative_profile(native_case, native_session, native_query)
         "Section",
         Plane.YZ,
         (
-            ContourIR(
-                tuple(ContourVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+            PathIR(
+                tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
                 tuple(LineSegmentIR(f"s{i}") for i in range(4)),
             ),
         ),
@@ -315,8 +315,8 @@ def test_named_and_cardinal_draft(duplicate, native_case, native_session):
     """
     output, command = native_case(f"draft_named_cardinal_{duplicate}")
     points = ((-10, -6), (10, -6), (10, 6), (-10, 6))
-    profile = ContourIR(
-        tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+    profile = PathIR(
+        tuple(PathVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(name) for name in ("front", "right", "back", "left")),
     )
     source = Shape3DIR(ExtrudeIR(profile, 6), name="Slide")
@@ -366,8 +366,8 @@ def test_draft_four_named_key_faces(native_case, native_session, native_query):
         (center - neck, top),
         (center - neck, shoulder),
     )
-    profile = ContourIR(
-        tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+    profile = PathIR(
+        tuple(PathVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(f"s{i}") for i in range(6)),
     )
     source = Shape3DIR(
