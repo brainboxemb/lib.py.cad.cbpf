@@ -857,7 +857,15 @@ classDiagram
 
 A closed path has as many segments as vertices; an open path has one more vertex than segment. Preserve connectivity, symbolic endpoint equality, permitted corner radii, tangent-arc predecessor rules and zero-length rejection. Public Path2D(elements) still requires Close. Do not enable standalone open paths or mixed open/closed sketches. An open path is not a closed extrusion profile.
 
-Review the contour/open_chain JSON tags when implementing the common class; the previous proposal retained them as connectivity descriptions. No duplicate geometry format is required.
+Keep the existing `contour` and `open_chain` JSON tags as connectivity descriptions of one PathIR. Serialize each path exactly once, in SketchIR.entities; remove the separate sketch open_chain field. Closed paths retain the existing named-vertex format. Open paths retain their point list format (derived from the vertices), without inventing public vertex names or a second set of coordinates. Open sketch references and related-seed addresses use entity index 0 rather than the previous None sentinel; update the affected direct-IR cases and example contracts. No change to public line(), chain(), finish(), contour_flange(), fold() or path_flange() call syntax.
+
+Implementation boundaries:
+
+- PathIR owns one ordered vertex tuple, one segment tuple, one position and a boolean closed. PathVertexIR permits unnamed vertices for open connectivity; retain the existing absence of open-vertex names and radii. PathIR validates segment cardinality and endpoint connectivity once, retaining the existing closed-only radii and open-only tangent-arc conditions. Closed paths support symbolic translation, copy and mirror as before; open paths remain unmoved and cannot become material operands or pattern sources.
+- SketchBuilder registers a completed open path into the same local entity list as other geometry, and never registers an unfinished path. SketchIR.open_path is a derived role, not an additional field. Preserve the existing single-open-path/standard-plane restrictions, and reject open three-point arcs without related seeds.
+- Sketch reference and dimension resolution must use the same local entity index and member connectivity. Closed endpoints wrap; open endpoints do not. Related seed enumeration and CAD binding must visit the open path once.
+- SolidCraft uses one PathIR translator, with closed/open command branches. Keep the existing command order, curve IDs and arc/fillet behavior. The sketch and sheet-metal executors derive whether zero or one native profile is required from the open_path role. Fold and path-flange retain their existing curve-type restrictions.
+- Migrate the actual API concept/binding declarations and all direct-IR tests together with the frontend type change. Delete replaced modules and identifiers rather than leave forwarding classes or aliases.
 
 **Verification:** test_path.py (equivalent absolute/relative/polygon paths and symbolic closure); test_sketch_reference.py; test_sketch_dimensions.py; test_sheet_metal_frontend.py (open chain, owned chain consumption, arc rejection). Check exact path identity and that unfinished paths do not register roots.
 
