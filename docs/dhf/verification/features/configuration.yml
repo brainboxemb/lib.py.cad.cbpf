@@ -1,7 +1,7 @@
 verifications:
   - id: VER-CONFIG-FRONTEND-IDENTITY
     title: Retain authored parameter and feature identities
-    verifies: [SPEC-CONFIG-FINAL-OWNER, body.configure]
+    verifies: [SPEC-CONFIG-FINAL-OWNER, shape3d.configure]
     owner: unit.frontend
     method: Construct a final body with a parameter and named cut directly.
     criteria:
@@ -25,7 +25,7 @@ verifications:
       - "The neutral history retains and serializes the suppression flag."
   - id: VER-CONFIG-SOURCE-INTENT
     title: Compile configuration rows and drive intent
-    verifies: [SPEC-CONFIG-ROWS, SPEC-CONFIG-DRIVE, body.configure]
+    verifies: [SPEC-CONFIG-ROWS, SPEC-CONFIG-DRIVE, shape3d.configure]
     owner: integration.source
     method: Compile the public table and drive example without a CAD runtime.
     criteria:
@@ -118,7 +118,7 @@ verifications:
       - "The measurement may report one definition body or two occurrence bodies; no separate placement proof is claimed."
   - id: VER-CONFIG-PUBLIC-SIZE-EXAMPLE
     title: Execute the documented size example
-    verifies: [body.configure, SPEC-CONFIG-ROWS, BKS-SC-CONFIG-TABLE]
+    verifies: [shape3d.configure, SPEC-CONFIG-ROWS, BKS-SC-CONFIG-TABLE]
     owner: integration.forge
     method: Execute the canonical configured body example and activate Small then restore Medium.
     criteria:

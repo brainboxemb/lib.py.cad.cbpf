@@ -16,8 +16,8 @@ RESOLVED_SIGNAL = "Resolved follow-up enabled"
 MODULE_PATH = ".github/workflows/module-tests.yml"
 DISPATCH_JOB = "dispatch-next"
 # MAIN binds the first installation to one reviewed workflow definition.
-BOOTSTRAP_PACKAGE_REF = "issue/1140-ci-workflow-separation"
-BOOTSTRAP_PACKAGE_BLOB = "b2a2207de169f84955dacb0dce79cca05424195e"
+BOOTSTRAP_PACKAGE_REF = ""
+BOOTSTRAP_PACKAGE_BLOB = ""
 ALLOWED_WORKFLOWS = frozenset({
     "ci.yml", "pages.yml", "module-tests.yml", "publish-results.yml", "publish-agent.yml",
 })

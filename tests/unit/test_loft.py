@@ -27,9 +27,16 @@ def test_loft_consumes_both_roots_and_preserves_symbolic_sections():
     assert [p.name for p in ir.parameters] == ["height_mm"]
     plan = ShapeTranslator().translate(ir)
     assert len(plan) == 1
-    assert plan[0].loft is not None
+    feature = plan[0].section_feature
+    assert feature is not None
+    assert all(
+        actual is expected
+        for actual, expected in zip(
+            feature.sketch_dependencies(), intent.sections, strict=True
+        )
+    )
     assert isinstance(plan[0].command, LoftCommand)
-    assert plan[0].command.bind_sections((1, 2)).to_dict() == {
+    assert feature.bind_sketches(plan[0].command, (1, 2)).to_dict() == {
         "command": "solid.loft",
         "params": {
             "sections": [{"sketch": 1}, {"sketch": 2}],
@@ -51,7 +58,14 @@ def test_direct_loft_binds_exact_receiver(operation):
     model = body + tool if operation == "join" else body - tool
     plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     assert len(plan) == 2
-    assert plan[1].loft is not None
+    feature = plan[1].section_feature
+    assert feature is not None
+    assert all(
+        actual is expected
+        for actual, expected in zip(
+            feature.sketch_dependencies(), tool.to_ir().geometry.sections, strict=True
+        )
+    )
     assert plan[1].target == 0
     assert isinstance(plan[1].command, LoftCommand)
     assert plan[1].command.operation == operation

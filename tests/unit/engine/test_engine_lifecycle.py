@@ -6,7 +6,7 @@ import pytest
 
 from cbpf.backend import Backend, ExecutionResult
 from cbpf.forge import Forge
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -18,7 +18,7 @@ def test_lifecycle_and_reopen():
     Then: Invalid transitions fail, the adapter opens/closes once per session
           and the same neutral model/result crosses the boundary unchanged.
     """
-    model = ModelIR((ShapeIR(BoxIR(60, 40, 10)),))
+    model = ModelIR((Shape3DIR(BoxIR(60, 40, 10)),))
     backend = Mock(spec=Backend)
     expected = ExecutionResult("test-execution", "fixture", ("FixtureBody",), True)
     backend.execute.return_value = expected
@@ -54,7 +54,7 @@ def test_original_error_survives_cleanup_failure():
     When: The engine's context manager releases the failed session.
     Then: The execution error is propagated with cleanup retained as a note.
     """
-    model = ModelIR((ShapeIR(BoxIR(60, 40, 10)),))
+    model = ModelIR((Shape3DIR(BoxIR(60, 40, 10)),))
     backend = Mock(spec=Backend)
     failure = ForgeError("BACKEND_COMMAND_FAILED", "command", "backend_execution")
     backend.execute.side_effect = failure

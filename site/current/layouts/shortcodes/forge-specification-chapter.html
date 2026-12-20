@@ -34,11 +34,38 @@ The <a href="../verification-matrix/">verification matrix</a> lists all obligati
   {{ $relations := partial "forge/family-relations.html" (dict "family" $family "data" $data) }}
   {{ $backends := $relations.backends }}
   {{ $verifications := $relations.verifications }}
+  {{/* The same canonical backend or verification may cover several families. */}}
+  {{ $local := newScratch }}
+  {{ $local.Set "ids" (slice) }}
   {{ range (slice $family.specifications $backends $verifications) }}
     {{ range . }}
-      {{ if in ($seen.Get "ids") .id }}{{ errorf "Duplicate chapter record %s" .id }}{{ end }}
-      {{ $seen.Add "ids" (slice .id) }}
+      {{ if in ($local.Get "ids") .id }}{{ errorf "Duplicate source record %s" .id }}{{ end }}
+      {{ $local.Add "ids" (slice .id) }}
     {{ end }}
   {{ end }}
-  {{ partial "forge/specification-family.html" (dict "data" $data "family" $family "backends" $backends "verifications" $verifications) }}
+  {{ range $family.specifications }}
+    {{ if in ($seen.Get "ids") .id }}{{ errorf "Duplicate specification %s" .id }}{{ end }}
+    {{ $seen.Add "ids" (slice .id) }}
+  {{ end }}
+  {{ $newBackends := slice }}
+  {{ $sharedBackends := slice }}
+  {{ range $backends }}
+    {{ if in ($seen.Get "ids") .id }}
+      {{ $sharedBackends = $sharedBackends | append . }}
+    {{ else }}
+      {{ $seen.Add "ids" (slice .id) }}
+      {{ $newBackends = $newBackends | append . }}
+    {{ end }}
+  {{ end }}
+  {{ $newVerifications := slice }}
+  {{ $sharedVerifications := slice }}
+  {{ range $verifications }}
+    {{ if in ($seen.Get "ids") .id }}
+      {{ $sharedVerifications = $sharedVerifications | append . }}
+    {{ else }}
+      {{ $seen.Add "ids" (slice .id) }}
+      {{ $newVerifications = $newVerifications | append . }}
+    {{ end }}
+  {{ end }}
+  {{ partial "forge/specification-family.html" (dict "data" $data "family" $family "backends" $newBackends "verifications" $newVerifications "sharedBackends" $sharedBackends "sharedVerifications" $sharedVerifications) }}
 {{ end }}

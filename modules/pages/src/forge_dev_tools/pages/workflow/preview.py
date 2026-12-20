@@ -3,11 +3,13 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+from forge_dev_tools.evidence_archive import step_evidence_name
 from forge_dev_tools.layout import step_name
 from forge_dev_tools.pages.chapter_audit import audit_chapters
 from forge_dev_tools.pages.content.generator import SiteGenerator
@@ -265,37 +267,66 @@ def verify_target(root: Path, repository: str, lane: str) -> None:
 
 
 def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str]:
-    """Resolve optional evidence; the preview renderer validates its applicability."""
+    """Resolve the exact producer attempt; missing product evidence is source-only."""
     try:
-        run = subprocess.run(
-            [
-                "gh",
-                "run",
-                "list",
-                "--repo",
-                repository,
-                "--workflow",
-                "ci.yml",
-                "--commit",
-                os.environ["PR_HEAD_SHA"],
-                "--event",
-                "pull_request",
-                "--status",
-                "completed",
-                "--json",
-                "databaseId",
-                "--jq",
-                ".[0].databaseId // empty",
-                "--limit",
-                "5",
-            ],
-            cwd=root,
-            stdout=subprocess.PIPE,
-            text=True,
-            check=False,
+        parent = os.environ.get("PARENT_RUN", "")
+        expected_attempt = None
+        if parent:
+            if not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", parent):
+                return []
+            run_id, attempt = parent.split(":")
+            expected_attempt = int(attempt)
+        else:
+            run = subprocess.run(
+                [
+                    "gh",
+                    "run",
+                    "list",
+                    "--repo",
+                    repository,
+                    "--workflow",
+                    "ci.yml",
+                    "--commit",
+                    os.environ["PR_HEAD_SHA"],
+                    "--event",
+                    "pull_request",
+                    "--status",
+                    "completed",
+                    "--json",
+                    "databaseId",
+                    "--jq",
+                    ".[0].databaseId // empty",
+                    "--limit",
+                    "5",
+                ],
+                cwd=root,
+                stdout=subprocess.PIPE,
+                text=True,
+                check=False,
+            )
+            run_id = run.stdout.strip()
+            if run.returncode or not run_id.isdecimal():
+                return []
+        metadata = json.loads(
+            subprocess.check_output(
+                ["gh", "api", f"repos/{repository}/actions/runs/{run_id}"],
+                cwd=root,
+                text=True,
+            )
         )
-        run_id = run.stdout.strip()
-        if run.returncode or not run_id.isdecimal():
+        if (
+            not isinstance(metadata, dict)
+            or metadata.get("id") != int(run_id)
+            or metadata.get("path") != ".github/workflows/ci.yml"
+            or metadata.get("head_sha") != os.environ["PR_HEAD_SHA"]
+            or (metadata.get("head_repository") or {}).get("full_name") != repository
+            or metadata.get("event") != "pull_request"
+            or metadata.get("status") != "completed"
+            or (
+                expected_attempt is not None
+                and metadata["run_attempt"] != expected_attempt
+            )
+        ):
             return []
         downloaded = subprocess.run(
             [
@@ -306,7 +337,7 @@ def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str
                 "--repo",
                 repository,
                 "--name",
-                "step-evidence",
+                step_evidence_name(metadata["run_attempt"]),
                 "--dir",
                 str(evidence),
             ],
@@ -315,7 +346,7 @@ def _candidate_evidence(root: Path, repository: str, evidence: Path) -> list[str
         )
         if downloaded.returncode:
             return []
-    except OSError:
+    except (OSError, KeyError, TypeError, ValueError, subprocess.SubprocessError):
         return []
     return ["--evidence", str(evidence / step_name(root)), "--run-id", run_id]
 

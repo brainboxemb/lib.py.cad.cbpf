@@ -9,16 +9,22 @@ from cbpf.backend.solidcraft.commands import Command, MoveCommand
 from cbpf.backend.solidcraft.commands.align import AlignCommand
 from cbpf.backend.solidcraft.commands.cone import ConeCommand
 from cbpf.backend.solidcraft.commands.cylinder import CylinderCommand
+from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
 from cbpf.backend.solidcraft.commands.loft import LoftCommand
-from cbpf.backend.solidcraft.commands.mirror import MirrorCommand, RemoveCommand
+from cbpf.backend.solidcraft.commands.mirror import (
+    FeatureMirrorCommand,
+    MirrorCommand,
+    RemoveCommand,
+)
 from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
+from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetFlangeCommand,
@@ -29,7 +35,9 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetRuleCommand,
 )
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
+from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Keep
 
 
 @dataclass(frozen=True)
@@ -41,6 +49,10 @@ class BodyResponse:
     changed: tuple[str, ...]
     removed: tuple[str, ...]
 
+    def changes_only(self, *bodies: str | None) -> bool:
+        """Check exact ordered changes without creating or removing bodies."""
+        return self.changed == bodies and not self.created and not self.removed
+
 
 @dataclass(frozen=True)
 class ValidatedTransition:
@@ -50,6 +62,15 @@ class ValidatedTransition:
     consumed: tuple[str, ...]
     feature: int | None
     owner_check: str | None
+
+
+def requires_owner_observation(command: Command) -> bool:
+    """Identify bound operations requiring complete before/after ownership."""
+    return (
+        (isinstance(command, ExtrudeCommand) and bool(command.targets))
+        or isinstance(command, (SplitCommand, ScaleCommand))
+        or (isinstance(command, MoveCommand) and command.retained_split)
+    )
 
 
 def validate_transition(
@@ -66,8 +87,84 @@ def validate_transition(
     named_feature: bool = False,
     join_required: bool = False,
     sheet_history: bool = False,
+    expected_new_bodies: int = 1,
+    fixed_owner_before: dict[int, frozenset[str]] | None = None,
+    fixed_owner_after: dict[str, Any] | None = None,
 ) -> ValidatedTransition:
     """Validate native body/feature effects without queries or ledger mutation."""
+    if requires_owner_observation(command):
+        incompatible_scope = (
+            tool is not None
+            or expected_name is not None
+            or dependent is not None
+            or named_feature
+            or join_required
+            or sheet_history
+            or expected_new_bodies != 1
+        )
+        transition = None
+        if isinstance(command, ExtrudeCommand):
+            if target is not None or incompatible_scope:
+                raise _invalid("Invalid fixed participant cut scope.")
+            transition = _fixed_participant_cut(command, response, live, completed)
+            if fixed_owner_before is None or fixed_owner_after is None:
+                raise _invalid("Missing fixed participant ownership observations.")
+            owner_error = "Invalid fixed participant component owner."
+        else:
+            assert isinstance(command, (SplitCommand, ScaleCommand, MoveCommand))
+            if isinstance(command, SplitCommand):
+                scope_error = "Invalid material partition scope."
+                owner_error = "Invalid partition component owner."
+            elif isinstance(command, ScaleCommand):
+                scope_error = "Invalid scale material scope."
+                owner_error = "Invalid scale component owner."
+            else:
+                scope_error = "Invalid retained Split Move scope."
+                owner_error = "Invalid retained Split Move component owner."
+            if (
+                target is None
+                or command.body_name != target
+                or incompatible_scope
+                or fixed_owner_before is None
+                or fixed_owner_after is None
+            ):
+                raise _invalid(scope_error)
+        if native_owner is not None and (
+            type(native_owner) is not int or native_owner <= 0
+        ):
+            raise _invalid(owner_error)
+        if transition is None:
+            assert target is not None
+            if isinstance(command, SplitCommand):
+                transition = _split_transition(response, target, live, completed)
+            else:
+                assert isinstance(command, (ScaleCommand, MoveCommand))
+                transition = _managed_transform_transition(
+                    command, response, target, live, completed
+                )
+        _verify_fixed_owner_transition(
+            0 if native_owner is None else native_owner,
+            live,
+            completed,
+            transition,
+            fixed_owner_before,
+            fixed_owner_after,
+        )
+        return transition
+    if fixed_owner_before is not None or fixed_owner_after is not None:
+        raise _invalid("Unexpected fixed participant ownership observations.")
+    if isinstance(command, PatternCommand) and command.complete_set:
+        if target is not None or tool is not None or native_owner is not None:
+            raise _invalid("Invalid complete-set pattern scope.")
+        return _complete_set_repeat(command, response, live, completed)
+    if expected_new_bodies != 1 and (
+        expected_new_bodies < 1
+        or not isinstance(command, ExtrudeCommand)
+        or command.operation != "new"
+        or target is not None
+        or tool is not None
+    ):
+        raise _invalid("Multiple new bodies require an independent extrusion.")
     observed: BodyResponse | None = None
     identities: tuple[str, ...]
     if isinstance(command, RenameBodyCommand):
@@ -79,7 +176,7 @@ def validate_transition(
         ):
             raise _invalid("Invalid body rename identity.")
         identities = (command.name,)
-    elif isinstance(command, (MirrorCommand, CopyBodyCommand)):
+    elif command.preserves_target_result:
         observed = normalize_response(response)
         identities = _body_result(observed, None, None, live, False)
         if isinstance(command, CopyBodyCommand) and (
@@ -97,6 +194,7 @@ def validate_transition(
             live,
             isinstance(command, (AlignCommand, MoveCommand, RotateCommand)),
             dependent=dependent,
+            expected_new_bodies=expected_new_bodies,
         )
 
     feature: int | None = None
@@ -112,20 +210,13 @@ def validate_transition(
             or target is None
             or tool is not None
             or identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Physical sheet cut must change only its exact receiver.")
         feature_identity(response, "Missing native sheet cut feature identity.")
     if isinstance(command, AlignCommand):
         assert observed is not None
-        if (
-            identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
-        ):
+        if identities != (target,) or not observed.changes_only(target):
             raise _invalid("Alignment must preserve both live bodies.")
         feature = feature_identity(
             response, "Missing native alignment feature identity."
@@ -137,6 +228,17 @@ def validate_transition(
         identity = feature_identity(response, "Missing native hole feature identity.")
         if not named_feature:
             feature = identity
+    if isinstance(command, DraftCommand):
+        assert observed is not None
+        if (
+            target is None
+            or tool is not None
+            or command.body != target
+            or identities != (target,)
+            or not observed.changes_only(target)
+        ):
+            raise _invalid("Draft must change only its exact receiver.")
+        feature = feature_identity(response, "Missing Draft feature identity.")
     if isinstance(command, (EdgeModifierCommand, PlasticCommand, ShellCommand)):
         assert observed is not None
         if identities != (target,) or observed.changed != (target,):
@@ -162,9 +264,7 @@ def validate_transition(
             target is None
             or tool is not None
             or identities != (target,)
-            or observed.changed != (target,)
-            or observed.created
-            or observed.removed
+            or not observed.changes_only(target)
         ):
             raise _invalid("Sheet continuation must change only its exact receiver.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
@@ -176,13 +276,27 @@ def validate_transition(
             or target not in live
             or tool is not None
             or identities != (target,)
-            or observed.changed
-            or observed.created
-            or observed.removed
+            or not observed.changes_only()
             or set(observed.bodies) != live | completed
         ):
             raise _invalid("Perforation must preserve the exact body inventory.")
         feature = feature_identity(response, "Missing native sheet feature identity.")
+    if isinstance(command, FeatureMirrorCommand):
+        assert observed is not None
+        changed = () if command.empty_source else (target,)
+        if (
+            target is None
+            or command.body != target
+            or target not in live
+            or tool is not None
+            or identities != (target,)
+            or not observed.changes_only(*changed)
+            or set(observed.bodies) != live | completed
+        ):
+            raise _invalid(
+                "Feature mirror must preserve its exact receiver and expected effect."
+            )
+        feature = feature_identity(response, "Missing mirror feature identity.")
     if isinstance(command, PatternCommand):
         if (
             len(identities) != (1 if command.feature_sources else command.count)
@@ -206,7 +320,7 @@ def validate_transition(
     if expected is not None and identities != (expected,):
         if native_owner is None:
             raise _invalid("Native body did not preserve requested name.")
-        if isinstance(command, (MirrorCommand, CopyBodyCommand)) or target is None:
+        if command.preserves_target_result or target is None:
             if len(identities) != 1:
                 raise _invalid("Expected one observed named body.")
             owner_check = identities[0]
@@ -227,7 +341,7 @@ def validate_transition(
     consumed = tuple(
         handle
         for handle in (
-            None if isinstance(command, (MirrorCommand, CopyBodyCommand)) else target,
+            None if command.preserves_target_result else target,
             tool,
         )
         if handle is not None
@@ -342,6 +456,8 @@ def validate_sheet_rule(command: SheetRuleCommand, response: dict[str, Any]) -> 
 
 def has_direct_pattern_feature_result(command: Command) -> bool:
     """Identify applied features with a schema-backed feature/name reply."""
+    if isinstance(command, (PatternCommand, FeatureMirrorCommand)):
+        return bool(command.feature_sources)
     return isinstance(
         command, (CylinderCommand, ConeCommand, ExtrudeCommand, RevolveCommand)
     ) and command.operation in ("cut", "join")
@@ -409,6 +525,130 @@ def verify_body_owner(result: dict[str, Any], owner: int, body: str) -> None:
         raise _invalid("Observed body does not belong to its component.")
 
 
+def observe_fixed_owner(
+    snapshot: dict[str, Any], owner: int, live: Set[str], completed: Set[str]
+) -> dict[int, frozenset[str]]:
+    """Require the exact document inventory and the current local material owner."""
+    entries = snapshot.get("components")
+    if not isinstance(entries, list):
+        raise _invalid("Missing fixed participant ownership inventory.")
+    definitions: dict[int, frozenset[str]] = {}
+    seen: set[str] = set()
+    for entry in entries:
+        if (
+            not isinstance(entry, dict)
+            or type(entry.get("id")) is not int
+            or entry["id"] < 0
+            or entry["id"] in definitions
+            or not isinstance(entry.get("bodies"), list)
+        ):
+            raise _invalid("Invalid fixed participant ownership inventory.")
+        members: set[str] = set()
+        for body in entry["bodies"]:
+            if not isinstance(body, str) or not body or body in seen:
+                raise _invalid("Invalid fixed participant body membership.")
+            seen.add(body)
+            members.add(body)
+        definitions[entry["id"]] = frozenset(members)
+    if (
+        type(owner) is not int
+        or owner < 0
+        or not {0, owner} <= definitions.keys()
+        or live & completed
+        or seen != live | completed
+        or not live <= definitions[owner]
+    ):
+        raise _invalid("Fixed participant owner or inventory mismatch.")
+    return definitions
+
+
+def split_retention_members(
+    command: SplitCommand, split: ValidatedTransition
+) -> tuple[str, str]:
+    """Bind retained and discarded sides only in the proven two-piece scope."""
+    if command.keep not in (Keep.POSITIVE, Keep.NEGATIVE) or command.role_outputs:
+        raise _invalid("Invalid two-piece retention transition.")
+    positive, negative = _oriented_partition_members(command, split)
+    return (
+        (positive, negative) if command.keep is Keep.POSITIVE else (negative, positive)
+    )
+
+
+def split_role_members(
+    command: SplitCommand, split: ValidatedTransition
+) -> tuple[str, str]:
+    """Bind the positive and negative roles of an explicitly demanded partition."""
+    if not command.role_outputs or command.keep is not Keep.BOTH:
+        raise _invalid("Expected both explicit Split roles.")
+    return _oriented_partition_members(command, split)
+
+
+def validate_split_retention(
+    command: SplitCommand,
+    split: ValidatedTransition,
+    response: dict[str, Any],
+    *,
+    owner: int,
+    live: Set[str],
+    completed: Set[str],
+    before: dict[str, Any],
+    after: dict[str, Any],
+) -> tuple[ValidatedTransition, int]:
+    """Validate managed removal and return only the final retained transition."""
+    retained, discarded = split_retention_members(command, split)
+    intermediate = (live - set(split.consumed)) | set(split.identities)
+    inventory = observe_fixed_owner(before, owner, intermediate, completed)
+    observed = normalize_response(response)
+    if (
+        observed.removed != (discarded,)
+        or observed.created
+        or observed.changed
+        or set(observed.bodies) != (intermediate | completed) - {discarded}
+    ):
+        raise _invalid("Invalid oriented retention removal effects.")
+    removal = feature_identity(response, "Missing managed retention feature identity.")
+    if removal == split.feature:
+        raise _invalid("Repeated partition feature identity.")
+    _verify_fixed_owner_transition(
+        owner,
+        intermediate,
+        completed,
+        ValidatedTransition((), (discarded,), removal, None),
+        inventory,
+        after,
+    )
+    return ValidatedTransition(
+        (retained,), split.consumed, split.feature, None
+    ), removal
+
+
+def _verify_fixed_owner_transition(
+    owner: int,
+    live: Set[str],
+    completed: Set[str],
+    transition: ValidatedTransition,
+    before: dict[int, frozenset[str]],
+    after: dict[str, Any],
+) -> None:
+    """Check all retained and generated ownership before the ledger commits."""
+    prior = set().union(*before.values())
+    if (
+        not {0, owner} <= before.keys()
+        or prior != live | completed
+        or sum(map(len, before.values())) != len(prior)
+        or not live <= before[owner]
+    ):
+        raise _invalid("Invalid prior fixed participant ownership.")
+    local = (live - set(transition.consumed)) | set(transition.identities)
+    observed = observe_fixed_owner(after, owner, local, completed)
+    expected = dict(before)
+    expected[owner] = (before[owner] - frozenset(transition.consumed)) | frozenset(
+        transition.identities
+    )
+    if observed != expected:
+        raise _invalid("Fixed participant ownership changed outside its result.")
+
+
 def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
     """Read the actual case-insensitive document rule namespace."""
     rules = response.get("rules")
@@ -424,6 +664,145 @@ def _sheet_rule_names(response: dict[str, Any]) -> set[str]:
     return names
 
 
+def _managed_transform_transition(
+    command: ScaleCommand | MoveCommand,
+    response: dict[str, Any],
+    target: str,
+    live: Set[str],
+    completed: Set[str],
+) -> ValidatedTransition:
+    """Validate an exact receiver, unchanged inventory and managed feature."""
+    scale = isinstance(command, ScaleCommand)
+    observed = normalize_response(response)
+    if (
+        target not in live
+        or live & completed
+        or not (
+            observed.changes_only(target)
+            or (
+                isinstance(command, ScaleCommand)
+                and command.identity
+                and observed.changes_only()
+            )
+        )
+        or set(observed.bodies) != live | completed
+    ):
+        raise _invalid(
+            "Invalid material scale effects."
+            if scale
+            else "Invalid retained Split Move effects."
+        )
+    identity = feature_identity(
+        response,
+        "Missing managed scale feature identity."
+        if scale
+        else "Missing managed retained Move identity.",
+    )
+    return ValidatedTransition((target,), (target,), identity, None)
+
+
+def _oriented_partition_members(
+    command: SplitCommand, split: ValidatedTransition
+) -> tuple[str, str]:
+    """Require the original positive and unique additional negative body."""
+    if (
+        len(split.identities) != 2
+        or split.identities[0] != command.body_name
+        or len(set(split.identities)) != 2
+        or split.consumed != (command.body_name,)
+        or split.feature is None
+    ):
+        raise _invalid("Invalid two-piece oriented partition transition.")
+    positive, negative = split.identities
+    return positive, negative
+
+
+def _split_transition(
+    response: dict[str, Any], target: str, live: Set[str], completed: Set[str]
+) -> ValidatedTransition:
+    """Require one retained source and every additional partition identity."""
+    observed = normalize_response(response)
+    created = set(observed.created)
+    if (
+        target not in live
+        or live & completed
+        or not created
+        or created.intersection(live | completed)
+        or set(observed.changed) != {target}
+        or observed.removed
+        or set(observed.bodies) != (live | completed) | created
+    ):
+        raise _invalid("Invalid material partition effects.")
+    identity = feature_identity(response, "Missing managed split feature identity.")
+    return ValidatedTransition((target, *observed.created), (target,), identity, None)
+
+
+def _fixed_participant_cut(
+    command: ExtrudeCommand,
+    response: dict[str, Any],
+    live: Set[str],
+    completed: Set[str],
+) -> ValidatedTransition:
+    """Validate one joint material effect on explicitly selected bodies."""
+    observed = normalize_response(response)
+    members = command.targets
+    selected = set(members)
+    created = set(observed.created)
+    changed = set(observed.changed)
+    removed = set(observed.removed)
+    if (
+        command.operation != "cut"
+        or command.target is not None
+        or command.body_name is not None
+        or command.through_all
+        or command.distance is None
+        or len(members) < 2
+        or len(selected) != len(members)
+        or not selected <= live
+        or live & completed
+        or not changed <= selected
+        or not removed <= selected
+        or changed.intersection(removed)
+        or created.intersection(live | completed)
+        or set(observed.bodies) != ((live | completed) - removed) | created
+    ):
+        raise _invalid("Invalid fixed participant cut effects.")
+    identity = feature_identity(response, "Missing fixed participant feature identity.")
+    retained = tuple(member for member in members if member not in removed)
+    return ValidatedTransition((*retained, *observed.created), members, identity, None)
+
+
+def _complete_set_repeat(
+    command: PatternCommand,
+    response: dict[str, Any],
+    live: Set[str],
+    completed: Set[str],
+) -> ValidatedTransition:
+    """Validate all retained set members and exactly the additional copies."""
+    observed = normalize_response(response)
+    members = command.members
+    source = set(members)
+    created = set(observed.created)
+    result = (*members, *observed.created)
+    if (
+        not members
+        or len(source) != len(members)
+        or not source <= live
+        or source.intersection(completed)
+        or len(command.feature_sources) != 1
+        or len(command.features) != 1
+        or command.count < 2
+        or len(created) != len(members) * (command.count - 1)
+        or observed.removed
+        or not set(observed.changed) <= source
+        or created.intersection(live | completed)
+        or set(observed.bodies) != live | completed | created
+    ):
+        raise _invalid("Invalid complete-set pattern effects.")
+    identity = feature_identity(response, "Missing complete-set feature identity.")
+    return ValidatedTransition(result, members, identity, None)
+
+
 def _body_result(
     response: BodyResponse,
     target: str | None,
@@ -432,6 +811,7 @@ def _body_result(
     move: bool,
     *,
     dependent: str | None = None,
+    expected_new_bodies: int = 1,
 ) -> tuple[str, ...]:
     created, changed, removed, bodies = (
         response.created,
@@ -440,8 +820,10 @@ def _body_result(
         response.bodies,
     )
     if target is None:
-        if len(created) != 1 or changed or removed:
-            raise _invalid("Expected exactly one new body.")
+        if len(created) != expected_new_bodies or changed or removed:
+            if expected_new_bodies == 1:
+                raise _invalid("Expected exactly one new body.")
+            raise _invalid("New body count differs from selected text regions.")
         result = created
     else:
         allowed = {target} if tool is None else {target, tool}

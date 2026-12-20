@@ -231,6 +231,15 @@ def expected_records(specs: dict[str, Any], keys: list[str]) -> set[str] | None:
     families = {family["key"]: family for family in specs["families"]}
     if not set(keys).issubset(families):
         return None
+    declarations = [
+        record["id"]
+        for family in specs["families"]
+        for record in family["specifications"]
+    ]
+    declarations.extend(record["id"] for record in specs["backends"])
+    declarations.extend(record["id"] for record in specs["verifications"])
+    if len(declarations) != len(set(declarations)):
+        raise ValueError("Duplicate controlled source record")
     ids: set[str] = set()
     for key in keys:
         family = families[key]
@@ -246,10 +255,7 @@ def expected_records(specs: dict[str, Any], keys: list[str]) -> set[str] | None:
             for record in specs["verifications"]
             if targets.intersection(record["verifies"])
         }
-        selected = clauses | backends | verification
-        if ids.intersection(selected):
-            raise ValueError(f"Duplicate controlled records in chapter: {key}")
-        ids.update(selected)
+        ids.update(clauses | backends | verification)
     return ids
 
 

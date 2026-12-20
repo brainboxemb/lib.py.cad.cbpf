@@ -1,0 +1,16 @@
+id: geometry.keep
+symbol: cbpf.Keep
+group: Geometric values
+value_type: enum
+description: |
+  Select the material retained by an oriented plane partition. POSITIVE follows the plane normal; NEGATIVE retains the opposite half-space. BOTH retains the complete partition.
+values:
+  - {name: POSITIVE, value: positive, description: Retain the positive half-space.}
+  - {name: NEGATIVE, value: negative, description: Retain the negative half-space.}
+  - {name: BOTH, value: both, description: Retain both half-spaces.}
+usage:
+  - description: Retain the positive side of a rectangular solid.
+    code: |
+      from cbpf import Box, Keep, Plane
+
+      model = Box(20, 8, 6).split(Plane.YZ, keep=Keep.POSITIVE)

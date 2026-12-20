@@ -5,15 +5,27 @@ summary: Repeat a body or applied feature in a rectangular grid.
 description: |
   **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. An eligible applied additive tool may also be selected.
 
-  **Grid.** Count is a pair of positive integers for the two named axes of plane, with at most 500 total instances including the original. A count of one on an axis introduces no additional copies along that axis. Use one positive pitch in millimeters for both axes or supply a pair of pitches.
+  **Ordinary Boolean tool.** Repeat an unnamed, unannotated and unshared cylinder without a source argument, then use the pattern as the right operand of a join or cut. Literal placement and parameter-dependent relative moves are supported with start alignment, no reversal and no omissions. Symbolic placement requires the default XY directions. A positive one-sided extrusion of a literal rectangle or concentric annulus on the exact receiver face may likewise be joined using the default XY grid; attached cutting patterns and other profile types are excluded. Other ordinary body sets are not Boolean operands. See circular_pattern for the supported complete-set repeat.
+
+  **Grid.** The two directions follow the named axes of plane. A count of one introduces no additional copies along that axis.
+
+  **Distance choices.** Each direction independently accepts count and signed nonzero spacing, count and positive extent, count and a cyclic list of positive gaps, or positive spacing and extent without count. Use None in a pair for an input that does not apply to that axis. A scalar spacing broadcasts to both axes. With spacing and extent, copy_at_end adds the exact endpoint if the pitch does not divide the span. Centered directions use half the span on each side for spacing and extent, and restart cyclic gaps at the original on both sides. Negative spacing reverses travel independently of reversal in the count and spacing form. All distances are in millimeters and may be expressions. Each count includes the original and the initial product must not exceed 500.
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can be set independently for the two axes.
 
-  **Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. Other intervening operations are not covered by this support.
+  **Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. A complete explicitly selected cylinder join followed by cut(s) and optional modifiers can also be repeated; unrelated intervening operations remain excluded.
+
+  An immediate join of an exclusive unnamed and unannotated cylinder placed by parameter-dependent relative moves may be repeated by selecting that exact applied tool. This case requires a singular source, default XY grid, start alignment, no reversal and no omissions. Count one remains editable. Grouped or named selection of the moved tool is outside this applied-feature extension.
 
   **Supported cutting features.** In addition to holes and direct cuts, an unnamed union of relatively moved Cylinder and Cone cutters can be applied as ordered cuts and repeated together, retaining parameter-dependent placement, dimensions, counts and pitches. Other compound tools have not been verified. A direct cut of multiple profiles in one sketch can be repeated on the original flat sheet before folding; use separate closed regions in that sketch for disjoint openings.
 
-  **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+  **Applied modifiers and groups.** An immediate fillet or chamfer result can be repeated on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command. The additive restrictions above also apply to groups.
+
+  **Omitting instances.** Use suppress with a list of zero-based (i, j) indices in the initial grid, increasing along the authored axes regardless of pitch sign or reversal. The original seed cannot be omitted. Exclusions retain their logical offsets from the original across saved count edits; an inactive excluded slot remains omitted when restored. The indices are not a dynamic complement of a changing grid.
+
+  **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+
+  **Limitations.** Instance omission requires a feature pattern on an ordinary solid. Body and sheet omissions, arbitrary histories, copied bodies and unsupported composite tool types are not qualified. Boss patterns are not supported; no substitute geometry is created.
 usage:
   - description: Repeat an applied hole directly without a feature context.
     code: |
@@ -23,6 +35,21 @@ usage:
       hole = Hole(d=8, through_all=True).on(plate.top, x=-35, y=-15)
       plate = plate + hole
       plate = plate.rectangular_pattern(hole, count=(2, 2), spacing=(70, 30))
+  - description: Repeat a hole and its entry bevel together, omitting one grid position.
+    code: |
+      from cbpf import Box, Edges, Faces, Hole, feature
+
+      plate = Box(100, 80, 10)
+      hole = Hole(d=8).on(plate.top)
+      with feature("Bore"):
+          plate = plate + hole
+      beveled = plate.chamfer(
+          0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+      )
+      model = beveled.rectangular_pattern(
+          [hole, beveled], count=(3, 3), spacing=20,
+          alignment="center", suppress=[(0, 0)],
+      )
   - description: Repeat a reusable composed tapered blind cutter.
     code: |
       from cbpf import Anchor, Axis, Box, Cone, Cylinder, Plane
@@ -58,15 +85,28 @@ usage:
       seed = seed.rectangular_pattern(
           count=(count_count, 2), spacing=(pitch_mm, 20), plane=Plane.XY
       )
+  - description: Use different distance choices in two directions.
+    code: |
+      from cbpf import Box
+
+      model = Box(4, 3, 2).rectangular_pattern(
+          count=(5, None), spacing=(None, 30),
+          spacing_list=([10, 20, 30], None),
+          extent=(None, 80), copy_at_end=(False, True),
+      )
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
-  - {name: count, type: "tuple[Scalar, Scalar]", kind: keyword-only, description: Instance counts along the two plane axes.}
-  - {name: spacing, type: "Scalar | tuple[Scalar, Scalar]", kind: keyword-only, description: Shared pitch or two pitches in mm.}
+  - {name: source, type: "Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
+  - {name: count, type: "tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: "Original-inclusive counts; None for a derived-count direction."}
+  - {name: spacing, type: "Scalar | tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: Shared pitch or independent pitches in mm.}
+  - {name: extent, type: "tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: Independent total spans in mm.}
+  - {name: spacing_list, type: "tuple[list[Scalar] | None, list[Scalar] | None] | None", kind: keyword-only, default: null, description: Independent cyclic gap lists in mm.}
+  - {name: copy_at_end, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Add exact endpoints to spacing and extent directions.}
   - {name: plane, type: Plane, kind: keyword-only, default: Plane.XY, default_kind: symbol, description: Grid plane in the owning component.}
   - {name: alignment, type: "str | tuple[str, str]", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Reverse direction.}
-  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
-returns: Shape
+  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional completed named Feature reference; mutually exclusive with source.}
+  - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial physical grid positions to omit.}
+returns: Shape3D
 return_description: Pattern result.
 examples:
   - name: rectangular pattern

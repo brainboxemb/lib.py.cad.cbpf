@@ -105,6 +105,35 @@ def select_face(
     return NativeFace(body, index, _xyz(entry["point"]), actual, exact, name)
 
 
+def select_named_planar_face(
+    name: str, body: str, response: dict[str, Any]
+) -> NativeFace:
+    """Require one exact planar face with the observed source name on this body."""
+    if response.get("body") != body or not isinstance(response.get("faces"), list):
+        raise _invalid("Face query did not identify the requested body.")
+    matches = [
+        entry
+        for entry in response["faces"]
+        if isinstance(entry, dict) and entry.get("name") == name
+    ]
+    if len(matches) != 1:
+        raise _invalid("Expected one surviving exact named planar face.")
+    entry = matches[0]
+    index = entry.get("index")
+    if (
+        type(index) is not int
+        or index < 0
+        or entry.get("exact") is not True
+        or entry.get("plane_normal") is None
+        or entry.get("point") is None
+    ):
+        raise _invalid("Expected an exact named planar face.")
+    normal = _xyz(entry["plane_normal"])
+    if not math.isclose(math.hypot(*normal), 1.0, abs_tol=1e-6):
+        raise _invalid("Invalid planar face normal.")
+    return NativeFace(body, index, _xyz(entry["point"]), normal, True, name)
+
+
 def shell_descendants(
     reference: Face, body: str, response: dict[str, Any], exact_name: str
 ) -> tuple[NativeFace, ...]:

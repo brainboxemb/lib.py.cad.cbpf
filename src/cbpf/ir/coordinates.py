@@ -2,7 +2,14 @@
 
 import math
 
-from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value, scale_scalar
+from cbpf.ir.scalar import (
+    FunctionIR,
+    ScalarIR,
+    add_scalar,
+    scalar_value,
+    scale_length_by,
+    scale_scalar,
+)
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ
 from cbpf.shared.geometry.rotation import Matrix3
@@ -101,6 +108,29 @@ def rotate_xyz(matrix: Matrix3, point: ScalarXYZ, *, snap: bool = True) -> Scala
         project_xyz(point, matrix[1], snap=snap),
         project_xyz(point, matrix[2], snap=snap),
     )
+
+
+def rotate_relative_point(point: ScalarXYZ, angles: ScalarXYZ) -> ScalarXYZ:
+    """Apply ordered XYZ rotations to a symbolic relative length vector."""
+    result = point
+    for axis, angle in enumerate(angles):
+        if angle == 0:
+            continue
+        if isinstance(angle, ScalarIR):
+            cosine: ScalarValue = FunctionIR("cos", (angle,))
+            sine: ScalarValue = FunctionIR("sin", (angle,))
+        else:
+            cosine = _factor(math.cos(math.radians(angle)))
+            sine = _factor(math.sin(math.radians(angle)))
+        i, j = (axis + 1) % 3, (axis + 2) % 3
+        a, b = result[i], result[j]
+        row = list(result)
+        row[i] = add_scalar(
+            scale_length_by(a, cosine), scale_scalar(scale_length_by(b, sine), -1)
+        )
+        row[j] = add_scalar(scale_length_by(a, sine), scale_length_by(b, cosine))
+        result = (row[0], row[1], row[2])
+    return result
 
 
 def rotate_vector(matrix: Matrix3, vector: XYZ, *, snap: bool = True) -> XYZ:

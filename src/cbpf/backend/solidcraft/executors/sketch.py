@@ -7,11 +7,13 @@ from dataclasses import replace
 
 from cbpf.backend.solidcraft.commands.hole import HoleCommand, HolePointCommand
 from cbpf.backend.solidcraft.commands.sketch import (
+    SketchArcCommand,
     SketchCreateCommand,
     SketchEntityCommand,
     SketchFinishCommand,
     SketchFixPointsCommand,
-    SketchSlotAngleCommand,
+    SketchPairConstraintCommand,
+    SketchProjectCommand,
     SketchTextCommand,
 )
 from cbpf.backend.solidcraft.commands.sketch_pattern import (
@@ -24,6 +26,19 @@ from cbpf.backend.solidcraft.executors.context import (
     native_payload,
 )
 from cbpf.backend.solidcraft.faces import NativeFace
+from cbpf.backend.solidcraft.sketch_dimensions import (
+    bind_relationships,
+    bind_seed_topology,
+    observe_arc_order,
+    verify_arc_constraints,
+    verify_constraint,
+    verify_coordinate_positions,
+    verify_dimension,
+)
+from cbpf.backend.solidcraft.sketch_projection import (
+    observe_projection,
+    verify_projections,
+)
 from cbpf.backend.solidcraft.text import observe_text, text_regions
 from cbpf.backend.solidcraft.translators import SketchTranslator
 from cbpf.backend.solidcraft.translators.datum import (
@@ -55,16 +70,22 @@ class SketchExecutor:
         *,
         datum: CardinalDatumPlan | None = None,
         require_single_profile: bool = False,
+        allow_independent_text: bool = False,
+        projected_sources: tuple[SketchProjectCommand, ...] = (),
     ) -> tuple[int, tuple[tuple[str, ...], ...], float, tuple[tuple[str, ...], ...]]:
         """Realize and validate the native sketch and selected profile identities."""
         session = self._context.session
+        if len(projected_sources) != len(sketch.projections):
+            raise invalid_response("Missing exact bound projection sources.")
         if (
             datum is None
             and isinstance(sketch.plane, Reference)
             and sketch.plane.is_extrusion_datum
         ):
             datum = plan_extrusion_datum(sketch.plane)
-        commands = self._sketch_translator.translate(sketch, face, datum)
+        commands = self._sketch_translator.translate(
+            sketch, face, datum, allow_independent_text=allow_independent_text
+        )
         create, finish = commands[0], commands[-1]
         if not isinstance(create, SketchCreateCommand):
             raise invalid_response("Expected a sketch creation command.")
@@ -88,7 +109,8 @@ class SketchExecutor:
         curves: set[str] = set()
         boundaries: list[list[str]] = []
         bindings: dict[str, str] = {}
-        verify_curves = sketch.open_chain is not None
+        reversed_arcs: set[str] = set()
+        verify_curves = sketch.open_path is not None
         patterns: list[tuple[str, ...]] = []
         construction: set[str] = set()
         constrained_curves: set[str] = set()
@@ -113,6 +135,10 @@ class SketchExecutor:
                 verify_curves = True
             try:
                 command = command.bind_curves(bindings)
+                if sketch.dimensions is not None:
+                    command = bind_seed_topology(
+                        sketch, command, boundaries, reversed_arcs
+                    )
             except KeyError as error:
                 raise invalid_response("Missing observed sketch curve.") from error
             self._context.record(command)
@@ -163,6 +189,15 @@ class SketchExecutor:
                 construction.update(added_construction)
                 verify_curves = verify_curves or bool(added_construction)
             curves.update(ids)
+            if sketch.dimensions is not None and isinstance(command, SketchArcCommand):
+                inspected = native_payload(
+                    session.call(
+                        "execute",
+                        {"command": "sketch.inspect", "params": {"sketch": identity}},
+                    )
+                )
+                if observe_arc_order(command, ids[0], inspected):
+                    reversed_arcs.add(ids[0])
             fixed = command.fixed_points(ids)
             if fixed:
                 constraint = SketchFixPointsCommand(fixed)
@@ -187,39 +222,7 @@ class SketchExecutor:
                     raise invalid_response(
                         "Native profile dimension constraint did not solve."
                     )
-                if isinstance(finishing, SketchSlotAngleCommand):
-                    # An angular dimension against the sketch X axis creates
-                    # native construction geometry. Observe its identity now,
-                    # before patterns consume the authored boundary.
-                    inspected = native_payload(
-                        session.call(
-                            "execute",
-                            {
-                                "command": "sketch.inspect",
-                                "params": {"sketch": identity},
-                            },
-                        )
-                    )
-                    observed_normal = {
-                        curve["id"]
-                        for curve in inspected["curves"]
-                        if not curve.get("construction", False)
-                    }
-                    observed_auxiliary = {
-                        curve["id"]
-                        for curve in inspected["curves"]
-                        if curve.get("construction", False)
-                    }
-                    if (
-                        observed_normal != curves - construction
-                        or not construction <= observed_auxiliary
-                        or len(observed_auxiliary - construction) != 1
-                    ):
-                        raise invalid_response(
-                            "Unexpected angular dimension construction geometry."
-                        )
-                    construction.update(observed_auxiliary)
-            if constraints:
+            if constraints or command.requires_constrained_boundary:
                 constrained_curves.update(ids)
                 verify_curves = True
             boundary = boundaries[-1]
@@ -244,6 +247,56 @@ class SketchExecutor:
                     len(boundaries) - 1,
                     bindings,
                 )
+        observed_projections = tuple(
+            observe_projection(command, self._context.execute(command))
+            for command in projected_sources
+        )
+        projected_curves = tuple(item.curve for item in observed_projections)
+        if observed_projections:
+            if (
+                len(set(projected_curves)) != len(projected_curves)
+                or len({item.link for item in observed_projections})
+                != len(projected_curves)
+                or (curves | construction).intersection(projected_curves)
+            ):
+                raise invalid_response("Reused projected link or curve identity.")
+            construction.update(projected_curves)
+            verify_curves = True
+        if sketch.dimensions is not None:
+            anchors, dimensions, bound_constraints = bind_relationships(
+                sketch, boundaries, reversed_arcs, projected_curves
+            )
+            if anchors.points:
+                anchored = self._context.execute(anchors)
+                if anchored.get("sketch", {}).get("solved") is not True:
+                    raise invalid_response("Authored sketch anchors did not solve.")
+            constraint_ids: set[str] = set()
+            arc_constraints: dict[str, SketchPairConstraintCommand] = {}
+            for authored, bound_constraint in zip(
+                sketch.dimensions.constraints, bound_constraints, strict=True
+            ):
+                constraint_id = verify_constraint(
+                    self._context.execute(bound_constraint)
+                )
+                if constraint_id in constraint_ids:
+                    raise invalid_response("Reused geometric constraint identity.")
+                constraint_ids.add(constraint_id)
+                if authored.kind in ("tangent", "point_on_curve"):
+                    if not isinstance(bound_constraint, SketchPairConstraintCommand):
+                        raise invalid_response("Expected a bound arc constraint pair.")
+                    arc_constraints[constraint_id] = bound_constraint
+            dimension_names: set[str] = set()
+            for dimension, bound_dimension in zip(
+                sketch.dimensions.dimensions, dimensions, strict=True
+            ):
+                name = verify_dimension(
+                    dimension, bound_dimension, self._context.execute(bound_dimension)
+                )
+                if name in dimension_names:
+                    raise invalid_response("Reused driving dimension identity.")
+                dimension_names.add(name)
+            constrained_curves.update(curves)
+            verify_curves = True
         self._context.record(finish)
         finished = native_payload(session.call("execute", finish.to_dict()))
         profiles = finished.get("profiles")
@@ -253,7 +306,7 @@ class SketchExecutor:
             or profiles < 0
         ):
             raise invalid_response("Invalid finished sketch identity or profiles.")
-        if sketch.open_chain is not None and profiles != 0:
+        if sketch.open_path is not None and profiles != 0:
             raise invalid_response("Open chain unexpectedly produced a closed profile.")
         if require_single_profile and profiles != 1:
             raise invalid_response("Expected exactly one native closed profile.")
@@ -265,6 +318,18 @@ class SketchExecutor:
                     {"command": "sketch.inspect", "params": {"sketch": identity}},
                 )
             )
+            if sketch.dimensions is not None and (
+                inspected.get("dof") != 0
+                or inspected.get("fully_constrained") is not True
+                or inspected.get("failing") != []
+            ):
+                raise invalid_response("Related sketch must be fully constrained.")
+            if sketch.dimensions is not None:
+                verify_arc_constraints(arc_constraints, inspected)
+                verify_coordinate_positions(
+                    sketch.dimensions.dimensions, dimensions, inspected
+                )
+            verify_projections(observed_projections, inspected)
             if datum is not None:
                 datum.validate_frame(inspected.get("plane"))
             if verify_curves:
@@ -283,12 +348,12 @@ class SketchExecutor:
                     if not curve.get("construction", False)
                 }
                 if observed != curves - construction or (
-                    not profiles and sketch.open_chain is None
+                    not profiles and sketch.open_path is None
                 ):
                     raise invalid_response(
                         "Sketch did not preserve observed normal curve identities."
                     )
-                if sketch.patterns or construction:
+                if sketch.operations or construction:
                     actual_construction = {
                         curve["id"]
                         for curve in inspected["curves"]

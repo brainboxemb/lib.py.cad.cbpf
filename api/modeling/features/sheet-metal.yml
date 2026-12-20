@@ -25,7 +25,7 @@ parameters:
   - {name: bend_radius, type: Scalar, kind: keyword-only, unit: mm, description: Positive default inside bend radius.}
   - {name: k_factor, type: Scalar, kind: keyword-only, default: 0.5, description: Unitless neutral-axis ratio.}
   - {name: rule_name, type: str, kind: keyword-only, default: Forge Sheet, description: Explicit sheet rule name.}
-returns: Shape
+returns: Shape3D
 return_description: The flat sheet body with its sheet rule.
 examples:
   - name: Editable sheet blank

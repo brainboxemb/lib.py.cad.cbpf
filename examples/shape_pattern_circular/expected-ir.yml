@@ -6,13 +6,28 @@
         "type": "body_pattern",
         "source": {
           "geometry": {
-            "type": "box",
-            "length": 10,
-            "width": 6,
-            "height": 4
+            "type": "move3d",
+            "source": {
+              "geometry": {
+                "type": "box",
+                "length": 10,
+                "width": 6,
+                "height": 4
+              },
+              "position": [
+                0,
+                0,
+                0
+              ]
+            },
+            "offset": [
+              30,
+              0,
+              0
+            ]
           },
           "position": [
-            30,
+            0,
             0,
             0
           ]
@@ -50,8 +65,7 @@
         ],
         "reversed": [
           false
-        ],
-        "feature": null
+        ]
       },
       "position": [
         0,

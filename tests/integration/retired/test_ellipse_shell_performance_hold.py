@@ -8,7 +8,7 @@ import math
 
 import pytest
 
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR, ShellIR
+from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR, ShellIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.ellipse import Ellipse2DIR
 from cbpf.ir.scalar import LiteralIR
@@ -30,9 +30,9 @@ def test_adapter_ellipse_shell_true_offset_and_saved_edits(
     major = ParameterIR("major_mm", LiteralIR(60), "mm")
     height = ParameterIR("height_mm", LiteralIR(30), "mm")
     wall = ParameterIR("wall_mm", LiteralIR(2), "mm")
-    source = ShapeIR(ExtrudeIR(Ellipse2DIR(major, 40), height), name="Oval")
+    source = Shape3DIR(ExtrudeIR(Ellipse2DIR(major, 40), height), name="Oval")
     model = ModelIR(
-        (ShapeIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Oval"),)
+        (Shape3DIR(ShellIR(source, wall, (Faces.TOP, Faces.BOTTOM)), name="Oval"),)
     )
 
     # Capture independent observations from the three required lifecycle phases.

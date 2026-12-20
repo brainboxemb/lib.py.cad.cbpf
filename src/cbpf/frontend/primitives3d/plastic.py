@@ -17,7 +17,7 @@ from cbpf.ir.primitives3d.plastic import (
     RestIR,
     SnapFitIR,
 )
-from cbpf.ir.shape import Face, ShapeIR
+from cbpf.ir.shape import Face, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ
 
@@ -126,7 +126,7 @@ class PlasticFeature:
             )
         return False
 
-    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+    def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
         raise ForgeError(
             "INVALID_PLASTIC_FEATURE", "Place the feature first.", "model_definition"
         )
@@ -146,7 +146,7 @@ class PlacedPlasticFeature:
     face: Face | None = None
     _identity: object = field(default_factory=object, compare=False, repr=False)
 
-    def to_ir(self, source: ShapeIR) -> PlasticIR:
+    def to_ir(self, source: Shape3DIR) -> PlasticIR:
         """Retain the exact source body and native feature intent."""
         return PlasticIR(source, self.feature, self.position, self.face, self._identity)
 
@@ -156,9 +156,9 @@ class PlacedPlasticFeature:
     def _source_key(self) -> object:
         return self._identity
 
-    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+    def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
         assert relation is Relation.JOIN
         require_owned(self._identity)
         if self.face is not None:
             require_owned(self.face.owner)
-        return Application((ShapeIR(self.to_ir(receiver), name=receiver.name),))
+        return Application((Shape3DIR(self.to_ir(receiver), name=receiver.name),))

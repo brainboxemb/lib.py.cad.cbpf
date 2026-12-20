@@ -57,21 +57,6 @@ def resolve_parameter_edits(
     return parameters, tuple(expectations)
 
 
-def parameter_references(value: ScalarIR) -> tuple[ParameterIR, ...]:
-    """Collect actual named identities, including dependencies of declarations."""
-    if isinstance(value, ParameterIR):
-        return (value, *parameter_references(value.expression))
-    if isinstance(value, BinaryIR):
-        return (*parameter_references(value.left), *parameter_references(value.right))
-    if isinstance(value, FunctionIR):
-        return tuple(
-            item for arg in value.arguments for item in parameter_references(arg)
-        )
-    if isinstance(value, NegateIR):
-        return parameter_references(value.operand)
-    return ()
-
-
 def invalid_edit(message: str) -> ForgeError:
     """Return a structured model-definition diagnostic."""
     return ForgeError("INVALID_PARAMETER_EDIT", message, "model_definition")

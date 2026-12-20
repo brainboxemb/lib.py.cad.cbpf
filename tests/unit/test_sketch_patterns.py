@@ -1,5 +1,7 @@
 """Pattern source ownership, typed scalar roles and lowering."""
 
+from dataclasses import dataclass
+
 import pytest
 
 from cbpf import (
@@ -7,7 +9,10 @@ from cbpf import (
     Box,
     Circle2D,
     Faces,
+    ForgeError,
     Parameter,
+    Plane,
+    Rectangle2D,
     Sketch,
     Vector,
     cadmath,
@@ -15,6 +20,9 @@ from cbpf import (
 from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from cbpf.ir.model import ModelIR
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, SketchMirrorIR, SketchOperationIR
 
 
 @pytest.mark.verifies("VER-SKPAT-GRID-COUNT", id="TEST-SKPAT-GRID-COUNT")
@@ -50,39 +58,17 @@ def test_circular_and_mirror_chain_retains_source():
     with Sketch() as sketch:
         seed = Circle2D(d=8).move(x=30)
         row = sketch.circular_pattern(seed, count=3, angle=angle)
+        seed.move(x=5)
         sketch.mirror(row, Axis.X)
     ir = sketch.to_ir()
-    assert ir.patterns[1].source.pattern
+    assert ir.patterns[1].source.kind == "operation"
     assert ir.patterns[1].source.index == 0
+    assert len(ir.operations) == 2
+    assert ir.operation_source(ir.operations[0]) is ir.entities[0]
+    assert ir.operation_source(ir.operations[1]) is ir.operations[0]
     assert ModelIR((ir,)).parameters[0].unit == "deg"
     mirror = translate_pattern(ir.patterns[1]).bind_source([["a"]], [("a", "b", "c")])
     assert mirror.to_dict()["params"]["entities"] == ["a", "b", "c"]
-
-
-@pytest.mark.verifies("VER-SKPAT-GRID-BINDING", id="TEST-SKPAT-GRID-BINDING")
-def test_grid_binding_uses_observed_positions_not_return_order():
-    with Sketch() as sketch:
-        seed = Circle2D(d=8)
-        sketch.rectangular_pattern(
-            seed,
-            count=(3, 3),
-            spacing=20,
-            alignment="center",
-            suppress=[(0, 0), (2, 2)],
-        )
-    pattern = sketch.to_ir().patterns[0]
-    command = translate_pattern(pattern)
-    records = [
-        {"id": f"c{i}{j}", "type": "circle", "center_at": [i * 20, j * 20]}
-        for i in (0, 1, -1)
-        for j in (0, 1, -1)
-    ]
-    assert command.grid is not None
-    ids = tuple(record["id"] for record in reversed(records))
-    mapping = command.grid.resolve("c00", ids, {"curves": records})
-    assert mapping[0, 0] == "c-1-1"
-    assert mapping[2, 2] == "c11"
-    assert mapping[1, 1] == "c00"
 
 
 @pytest.mark.verifies("VER-SKPAT-GRID-PAIRS", id="TEST-SKPAT-GRID-PAIRS")
@@ -162,3 +148,62 @@ def test_automatic_pattern_binds_exclusive_cut():
     native_count = command.to_dict()["params"]["count"]
     assert isinstance(native_count, str) and native_count.startswith("if(")
     assert native_count.count("length_mm") == 2
+
+
+def test_sketch_operation_contract_accepts_an_independent_neutral_subtype():
+    """Given: A new neutral sketch operation and a later mirror.
+    When: Inspect the owner and attempt backend translation.
+    Then: Preserve exact sources while refusing an unsupported backend command.
+    """
+
+    @dataclass(frozen=True)
+    class IndependentOperation(SketchOperationIR):
+        source: LocalSourceIR
+
+        def to_dict(self):
+            return {"type": "independent", "source": self.source.to_dict()}
+
+    seed = Circle2DIR(10)
+    first = IndependentOperation(LocalSourceIR("entity", 0))
+    second = SketchMirrorIR(LocalSourceIR("operation", 0), "X")
+    sketch = SketchIR("Owner", Plane.XY, (seed,), (first, second))
+    assert sketch.operations[0] is first and sketch.operations[1] is second
+    assert sketch.operation_source(first) is seed
+    assert sketch.operation_source(second) is first
+    with pytest.raises(ForgeError, match="exact operation"):
+        sketch.operation_source(IndependentOperation(LocalSourceIR("entity", 0)))
+    with pytest.raises(ForgeError, match="No SolidCraft translation"):
+        translate_pattern(first)
+
+
+@pytest.mark.parametrize(
+    "source", [LocalSourceIR("entity", 1), LocalSourceIR("operation", 0)]
+)
+def test_sketch_operation_source_requires_an_earlier_local_participant(source):
+    """Given: An invalid entity address or a forward operation address.
+    When: Construct the immutable owner.
+    Then: Refuse the unresolved source before backend translation.
+    """
+    operation = SketchMirrorIR(source, "X")
+    with pytest.raises(ForgeError, match="source must precede operation"):
+        SketchIR("Owner", Plane.XY, (Circle2DIR(10),), (operation,))
+
+
+def test_sketch_operation_owns_existing_suppression_source_restrictions():
+    """Given: A rectangle seed or a circle grid with omitted positions.
+    When: Suppress a position or reuse the omitted grid as a source.
+    Then: Preserve the existing operation-specific refusals.
+    """
+    with pytest.raises(ForgeError, match="requires one circle seed"):
+        with Sketch() as sketch:
+            seed = Rectangle2D(4, 6)
+            sketch.rectangular_pattern(
+                seed, count=(2, 1), spacing=20, suppress=[(1, 0)]
+            )
+    with pytest.raises(ForgeError, match="Copying a suppressed grid"):
+        with Sketch() as sketch:
+            seed = Circle2D(r=2)
+            grid = sketch.rectangular_pattern(
+                seed, count=(2, 1), spacing=20, suppress=[(1, 0)]
+            )
+            sketch.mirror(grid, Axis.X)

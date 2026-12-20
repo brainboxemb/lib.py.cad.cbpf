@@ -1,0 +1,145 @@
+verifications:
+  - id: VER-SKDIM-INTENT
+    verifies: [SPEC-SKDIM-INTENT]
+    owner: unit.ir
+    method: Compare neutral wire data and parameter discovery for line, circular and angular dimensions.
+    criteria:
+      - Existing serialization, signed values, source identity and unit roles are preserved.
+  - id: VER-SKDIM-INVALID
+    verifies: [SPEC-SKDIM-INVALID]
+    owner: unit.ir
+    method: Construct invalid size, sweep, duplicate and incompatible dimensions.
+    criteria:
+      - Invalid authored dimensions are refused before solver execution.
+  - id: VER-SKDIM-SEEDS
+    verifies: [SPEC-SKDIM-SEEDS]
+    owner: unit.ir
+    method: Attempt to use symbolic geometry or malformed source indices as numeric seeds.
+    criteria:
+      - No implicit seed conversion or source selection is accepted.
+  - id: VER-SKDIM-BIND
+    verifies: [SPEC-SKDIM-BIND]
+    owner: unit.backend
+    method: Bind controlled opaque curve identities and validate typed driving responses.
+    criteria:
+      - Exact observed identities, value, kind and units are required; invalid replies are refused.
+  - id: VER-SKDIM-EDIT
+    verifies: [SPEC-SKDIM-EDIT]
+    owner: integration.backend
+    method: Measure related sketches and a closed extrusion after parameter edits and reopen.
+    criteria:
+      - Independent measured geometry, driving parameters, exact identities and solved degrees of freedom agree.
+  - id: VER-SKREL-INTENT
+    verifies: [SPEC-SKREL-INTENT]
+    owner: unit.ir
+    method: Compare neutral wire data for explicit geometric relationships.
+    criteria:
+      - Ordered authored references and the origin are preserved.
+  - id: VER-SKREL-INVALID
+    verifies: [SPEC-SKREL-INVALID]
+    owner: unit.ir
+    method: Construct incompatible operands and duplicate relationships.
+    criteria:
+      - Invalid geometric relationships are refused before solver execution.
+  - id: VER-SKREL-BIND
+    verifies: [SPEC-SKREL-BIND]
+    owner: unit.backend
+    method: Bind controlled opaque identities and validate constraint responses.
+    criteria:
+      - Exact observed identities and new solved constraint evidence are required.
+  - id: VER-SKREL-EDIT
+    verifies: [SPEC-SKREL-EDIT]
+    owner: integration.backend
+    method: Measure geometric relationships before and after parameter changes and reopen.
+    criteria:
+      - Independent coordinates, sizes, curve identities and solved degrees of freedom agree.
+  - id: VER-SKCOORD-INTENT
+    verifies: [SPEC-SKCOORD-INTENT]
+    owner: unit.ir
+    method: Compare coordinate wire data and parameter unit discovery.
+    criteria:
+      - Exact original vertex, axis and expression are retained.
+  - id: VER-SKCOORD-INVALID
+    verifies: [SPEC-SKCOORD-INVALID]
+    owner: unit.ir
+    method: Construct invalid coordinate values, operands and duplicate axes.
+    criteria:
+      - Unsupported coordinate intent is refused before execution.
+  - id: VER-SKCOORD-BIND
+    verifies: [SPEC-SKCOORD-BIND]
+    owner: unit.backend
+    method: Bind opaque curve members and validate local point observations.
+    criteria:
+      - Missing, ambiguous, malformed or wrong-side point evidence is refused.
+  - id: VER-SKCOORD-EDIT
+    verifies: [SPEC-SKCOORD-EDIT]
+    owner: integration.backend
+    method: Measure line coordinates and the closed revolved crown after edits and reopen.
+    criteria:
+      - Independent coordinates, dimensions, curve identities and solid volume agree.
+      - Independent related extrusion and revolution roots retain their separate geometry and parameters through saved edits.
+  - id: VER-SKARC-INVALID
+    verifies: [SPEC-SKARC-INVALID]
+    owner: unit.ir
+    method: Construct unsupported arc relationship operands.
+    criteria:
+      - Invalid operand roles and disconnected tangent pairs are refused.
+  - id: VER-SKARC-BIND
+    verifies: [SPEC-SKARC-BIND]
+    owner: unit.backend
+    method: Bind arc relationships and compare inspected constraint kind and operand identities.
+    criteria:
+      - Point coincidence cannot substitute for point-on-curve.
+      - The stored point and curve indices resolve to the exact bound identities.
+  - id: VER-SKARC-EDIT
+    verifies: [SPEC-SKARC-EDIT]
+    owner: integration.backend
+    method: Measure connected tangent arcs and point-on-curve geometry after edits.
+    criteria:
+      - Shared points, tangent direction, independent dimensions and identities agree.
+  - id: VER-SKPATH-INTENT
+    verifies: [SPEC-SKPATH-INTENT]
+    owner: unit.ir
+    method: Compare open and closed segment validity, references and seed intent.
+    criteria:
+      - Original members and terminal vertex remain exact; invalid and unqualified seeds are refused.
+  - id: VER-SKPATH-BIND
+    verifies: [SPEC-SKPATH-BIND]
+    owner: unit.backend
+    method: Compare controlled opaque curve binding for mixed open paths.
+    criteria:
+      - Only the authored adjacent endpoint is bound, including reversed observed arcs.
+  - id: VER-SKPATH-EDIT
+    verifies: [SPEC-SKPATH-EDIT]
+    owner: integration.backend
+    method: Independently measure open line and arc geometry before and after parameter edits and reopen.
+    criteria:
+      - Exact tangent, center, endpoints, dimensions and curve identities agree; no solid is created.
+  - id: VER-SKPATH-SHEET
+    verifies: [SPEC-SKPATH-SHEET]
+    owner: integration.backend
+    method: Compare exact contour joints, sheet commands and developed geometry through saved edits.
+    criteria:
+      - The roll angles, inner radii, developed dimensions and material volume agree with independent formulas.
+      - Exact observed curves are used by the sheet feature without an extrusion substitute.
+
+  - id: VER-SKPROJ-INTENT
+    verifies: [SPEC-SKPROJ-INTENT]
+    owner: unit.ir
+    method: Compare neutral wire data and reject invalid projection roles and sources.
+    criteria:
+      - Original source identity, target-local address and parameter discovery agree.
+  - id: VER-SKPROJ-BIND
+    verifies: [SPEC-SKPROJ-BIND]
+    owner: unit.backend
+    method: Translate exact earlier roots and inspect controlled linked curve evidence.
+    criteria:
+      - Missing, ambiguous, lost, frozen or material projections are refused.
+  - id: VER-SKPROJ-EDIT
+    verifies: [SPEC-SKPROJ-EDIT]
+    owner: integration.backend
+    method: Measure independent source and target solids and inspect links through edits and reopen.
+    criteria:
+      - Exact original curve and linked construction identities remain associated.
+      - Target center, independent radius and both volumes agree with geometric formulas.
+      - Two distinct original linked members retain exact constraint operands, construction membership and solved center through independent edits.

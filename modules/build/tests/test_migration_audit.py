@@ -943,3 +943,22 @@ def test_receipt_requires_exact_ordered_plan_and_source_report(receipt, defect):
             expected_checks,
             expected_plan=expected,
         )
+
+
+def test_product_receipt_requires_explicit_separate_module_contract(receipt):
+    root, output = receipt
+    manifest = _read(output, "manifest.json")
+    manifest["aggregate_tooling"] = False
+    manifest["separate_modules"] = True
+    manifest["artifacts"].remove("tests/tooling.xml")
+    (output / "tests/tooling.xml").unlink()
+    _write(output, "manifest.json", manifest)
+    summary = _read(root, "summary.json")
+    summary["steps"] = [manifest]
+    _write(root, "summary.json", summary)
+    with pytest.raises(ValueError, match="complete active-step"):
+        validate_primary_receipt(root, "step0089", OTHER, "candidate", CHECKS)
+    result = validate_primary_receipt(
+        root, "step0089", OTHER, "candidate", CHECKS, separate_modules=True
+    )
+    assert "tooling.xml" not in result["test_counts"]

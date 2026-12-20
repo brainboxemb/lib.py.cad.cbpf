@@ -6,23 +6,25 @@ import re
 
 from cbpf.compilation.loader import LoadedSource, WarningSink, load_source_bytes
 from cbpf.frontend.authoring import collect_roots
-from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.components.component import (
     Assembly,
     Component,
     Occurrence,
+    OccurrencePattern,
     ordered_occurrence_roots,
 )
 from cbpf.frontend.parameters import Parameter
-from cbpf.frontend.primitives2d.shape import Shape2D
-from cbpf.frontend.sketch import Sketch
-from cbpf.ir.component import JointIR, PlacementIR
+from cbpf.frontend.shapes.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
+from cbpf.frontend.sketches.sketch import Sketch
+from cbpf.ir.component import JointIR, PlacementIR, validate_owner
 from cbpf.ir.drawing import DrawingIR
 from cbpf.ir.exploded_view import invalid_exploded
 from cbpf.ir.model import ModelIR
-from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.parameter_edits import invalid_edit, parameter_references
+from cbpf.ir.parameter import ParameterIR, parameter_references
+from cbpf.ir.parameter_edits import invalid_edit
 from cbpf.ir.parameter_units import resolve_parameters
+from cbpf.ir.shape import SplitIR, SplitSideIR, split_history
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -55,7 +57,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     configured = [
         obj
         for obj in roots.values()
-        if isinstance(obj, (Shape, Component)) and obj._configuration is not None
+        if isinstance(obj, (Shape3D, Component)) and obj._configuration is not None
     ]
     if configured and (
         len(configured) != 1
@@ -72,7 +74,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     edited = [
         obj
         for obj in roots.values()
-        if isinstance(obj, (Shape, Component)) and obj._parameter_edits
+        if isinstance(obj, (Shape3D, Component)) and obj._parameter_edits
     ]
     if edited and (
         len(edited) != 1
@@ -94,6 +96,18 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         raise invalid_exploded("Select the final view-bearing assembly as model.")
     views = selected._exploded_views if isinstance(selected, Assembly) else ()
     active = selected._active_exploded_view if isinstance(selected, Assembly) else None
+    patterns = tuple(
+        obj.to_ir() for obj in roots.values() if isinstance(obj, OccurrencePattern)
+    )
+    if patterns:
+        ordered = tuple(
+            obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
+            for obj in roots.values()
+            if isinstance(
+                obj, (Component, Occurrence, OccurrencePattern, PlacementIR, JointIR)
+            )
+        )
+        validate_owner(ordered)
     if "model" not in namespace and roots:
         result = ModelIR(
             tuple(
@@ -103,10 +117,10 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
                     obj,
                     (
                         Shape,
-                        Shape2D,
                         Sketch,
                         Component,
                         Occurrence,
+                        OccurrencePattern,
                         PlacementIR,
                         JointIR,
                     ),
@@ -123,7 +137,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     if "model" not in namespace:
         raise ForgeError(
             "MODEL_MISSING",
-            "Create a Shape, Shape2D or Sketch object in the model script.",
+            "Create a 2D shape, 3D shape, Sketch or Component object in the model script.",
             "model_load",
         )
     model = namespace["model"]
@@ -140,16 +154,55 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
         if logger is not None:
             loaded.report_parameters(result, logger)
         return result
+    if isinstance(model, OccurrencePattern):
+        if roots.get(id(model)) is not model:
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "Select a current pattern root.",
+                "model_load",
+            )
+        pattern_intent = model.to_ir()
+        if any(
+            isinstance(obj, JointIR)
+            and (
+                obj.parent is pattern_intent.source
+                or obj.child is pattern_intent.source
+            )
+            for obj in roots.values()
+        ):
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "An attached occurrence cannot be a terminal pattern source.",
+                "model_load",
+            )
+        pattern_actions = tuple(
+            obj
+            for obj in roots.values()
+            if isinstance(obj, PlacementIR) and obj.target is pattern_intent.source
+        )
+        sources = tuple(
+            obj
+            for obj in roots.values()
+            if isinstance(obj, Component) and obj.to_ir() is pattern_intent.source
+        )
+        result = ModelIR(
+            (pattern_intent.source, *pattern_actions, pattern_intent),
+            drawings=_drawings(sources),
+        )
+        _validate_edit_scope(result, loaded)
+        if logger is not None:
+            loaded.report_parameters(result, logger)
+        return result
     if isinstance(model, Occurrence):
         raise ForgeError(
             "INVALID_OCCURRENCE_SOURCE",
             "Select the component or use implicit roots for linked copies.",
             "model_load",
         )
-    if not isinstance(model, (Shape, Shape2D, Sketch, Component)):
+    if not isinstance(model, (Shape, Sketch, Component)):
         raise ForgeError(
             "MODEL_INVALID_TYPE",
-            "The variable model must contain a Shape, Shape2D or Sketch object.",
+            "The variable model must contain a 2D shape, 3D shape, Sketch or Component object.",
             "model_load",
             details={"actual_type": type(model).__name__},
         )
@@ -160,6 +213,16 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             "model_load",
         )
     intent = model.to_ir()
+    if isinstance(model, Shape3D) and isinstance(model.to_ir().geometry, SplitIR):
+        for root in roots.values():
+            if isinstance(root, Shape3D):
+                side = split_history(root.to_ir())
+                if isinstance(side, SplitSideIR) and side.producer is intent:
+                    raise ForgeError(
+                        "INVALID_SPLIT",
+                        "Select current Split roles, not the consumed partition.",
+                        "model_load",
+                    )
     if any(
         isinstance(obj, JointIR) and (obj.parent is intent or obj.child is intent)
         for obj in roots.values()

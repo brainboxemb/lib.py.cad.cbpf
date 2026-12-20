@@ -33,17 +33,40 @@ live issues/PRs; resume only the assigned workstream.
 
 ## Non-negotiable rules
 
-- Document the intended change and design impact before implementation;
-  obtain approval for new behavior, contract or architecture changes.
+- A Change (CR) is a Change Request: define the intended change and design
+  impact before implementation, including acceptance criteria. Record progress,
+  CI results and repairs in the existing PR, not the CR; record the final
+  outcome in the completion review. Follow the
+  [Change Request rules](docs/dhf/architecture/development-policy.md#change-requests-and-implementation-records).
+  Obtain approval for new behavior, contract or architecture changes.
   Routine parity and internal implementation within approved scope follow
   the detailed policy without repeated approval.
+- Apply the [architecture acceptance rule](docs/dhf/architecture/development-policy.md#architecture-quality-and-composition)
+  before implementation and Ready. Review actual code reuse, result ownership,
+  duplicate paths and backend capability boundaries; green functional tests
+  alone do not prove an architecture improvement. Resolve material design
+  debt within the active work package rather than starting a parallel roadmap.
+- While the object-model audit findings remain open, use the
+  [current audit closure table](docs/notes/plan.md#object-model-audit-closure)
+  as the active scope. Before allocating a step, record the finding,
+  concrete code defect, intended shared owner and exit evidence.
+  Do not promote feature coverage ahead of unresolved architecture
+  findings without an explicit maintainer roadmap decision. At Ready,
+  reconcile the exact source diff and executable regression evidence
+  with that finding; qualification alone does not close it.
+- Keep MitCAD at its experimental initial scope. Do not add feature-specific support solely for MitCAD; preserve the existing supported paths and general capability refusal. Expand only by explicit maintainer decision.
 - Keep frontend and IR backend-independent. Use independent expected
   behavior and the cheapest reliable test layer; backend integration tests
   consume neutral IR, not public frontend constructors.
 - Preserve one active root package, immutable accepted snapshots, test
   assertions and exact qualification gates. Never change production Forge.
 - Use issue branches/PRs and the owner-authorized merge policy; no direct
-  API merge. Do not race another track's accepted step publication.
+  API merge. Approval of a bounded DEV change includes the controlled DEV
+  integration, using the existing `/merge` command through the authenticated
+  repository-owner account after exact acceptance. Do not ask for a second
+  approval or stop a batch solely for this routine action. MAIN promotion
+  remains a separate explicit maintainer decision. Do not race another
+  track's accepted step publication.
 - Write clear, ordinary engineering English in all new and revised prose.
   Do not use the word `native` as a descriptive term. Name the actual
   system and the object or operation being described: SolidCraft model for

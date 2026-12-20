@@ -1,12 +1,12 @@
 """Public CAD primitives."""
 
-from cbpf.frontend.bodies.shape import Shape
-from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.ir import BoxIR, ShapeIR
+from cbpf.frontend.construction.primitives3d import box
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.shared.geometry import Anchor
 
 
-class Box(Shape):
+class Box(Shape3D):
     """A rectangular solid intent, centered by default.
 
     Dimensions are in millimeters. Construction does not execute geometry.
@@ -33,14 +33,4 @@ class Box(Shape):
         Raises:
             ForgeError: A dimension is not a finite positive number.
         """
-        super().__init__(
-            ShapeIR(
-                BoxIR(
-                    dimension_value(length),
-                    dimension_value(width),
-                    dimension_value(height),
-                ),
-                anchor=anchor,
-                name=name,
-            )
-        )
+        super().__init__(box(length, width, height, anchor=anchor, name=name))

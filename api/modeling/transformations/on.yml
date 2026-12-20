@@ -30,7 +30,7 @@ parameters:
   - {name: target, type: Reference, description: Cardinal reference on the target body.}
   - {name: x, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local X offset.}
   - {name: y, type: Scalar, kind: keyword-only, default: 0, unit: mm, description: Local Y offset.}
-returns: Shape
+returns: Shape3D
 return_description: A positioned body without an implicit Boolean operation.
 examples:
   - name: on top

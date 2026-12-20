@@ -1,12 +1,6 @@
 {
-  "schema": 1,
-  "backends": {
-    "solidcraft": {
-      "version": "solidcraft-cli 0.57.0",
-      "runtime": "runtime.json",
-      "digest": "ghcr.io/brainboxemb/cad-solidcraft@sha256:2c4335dd7124c03237e48006608fbdbc591e1a37636e9e37dd05bab011344849"
-    }
-  },
+  "schema": 2,
+  "backends": ["solidcraft"],
   "cases": [
     {
       "id": "plate-fillet-hole-pattern",
@@ -127,7 +121,7 @@
         "primitives3d.box",
         "primitives3d.cylinder",
         "booleans.cut",
-        "body.face"
+        "shape3d.face"
       ],
       "selector": "component-cardinal",
       "scope": "same-owner",
@@ -151,7 +145,7 @@
       "operations": [
         "primitives3d.box",
         "transformations.rotate",
-        "body.face"
+        "shape3d.face"
       ],
       "selector": "component-cardinal",
       "scope": "same-owner",
@@ -174,7 +168,7 @@
       "id": "missing-sphere-plane",
       "operations": [
         "primitives3d.sphere",
-        "body.face"
+        "shape3d.face"
       ],
       "selector": "component-cardinal",
       "scope": "same-owner",
@@ -198,7 +192,7 @@
         "primitives3d.box",
         "transformations.move",
         "booleans.add",
-        "body.face"
+        "shape3d.face"
       ],
       "selector": "component-cardinal",
       "scope": "same-owner",
@@ -243,7 +237,7 @@
       }
     },
     {
-      "id": "absolute-hole-edge-reject",
+      "id": "absolute-hole-edge",
       "operations": [
         "primitives3d.box",
         "primitives3d.hole-at",
@@ -251,22 +245,23 @@
       ],
       "selector": "absolute-entry",
       "scope": "same-owner",
-      "result": "rejected",
+      "result": "one-solid",
       "dimensions": "literal",
       "evidence": {
         "solidcraft": {
-          "kind": "expected_rejection",
+          "kind": "native_geometry",
           "tests": [
-            "tests.integration.forge.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry1]"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_boundary_entry[edge]"
           ],
           "checks": [
-            "backend execution refusal at edge; not later native edits"
+            "closed plate with independently calculated half bore",
+            "direction omitted; exact receiver retained"
           ]
         }
       }
     },
     {
-      "id": "absolute-hole-corner-reject",
+      "id": "absolute-hole-corner",
       "operations": [
         "primitives3d.box",
         "primitives3d.hole-at",
@@ -274,16 +269,17 @@
       ],
       "selector": "absolute-entry",
       "scope": "same-owner",
-      "result": "rejected",
+      "result": "one-solid",
       "dimensions": "literal",
       "evidence": {
         "solidcraft": {
-          "kind": "expected_rejection",
+          "kind": "native_geometry",
           "tests": [
-            "tests.integration.forge.test_hole_inferred_direction_native::test_undefined_or_ambiguous_native_normal_fails_closed[entry2]"
+            "tests.integration.forge.test_hole_inferred_direction_native::test_boundary_entry[corner]"
           ],
           "checks": [
-            "backend execution refusal at corner"
+            "closed plate with independently calculated quarter bore",
+            "direction omitted; exact receiver retained"
           ]
         }
       }
@@ -339,7 +335,7 @@
       "id": "linked-copy",
       "operations": [
         "primitives3d.box",
-        "body.copy"
+        "shape3d.copy"
       ],
       "selector": "source-identity",
       "scope": "same-owner",
@@ -497,7 +493,7 @@
         "sketch.sketch",
         "primitives2d.rectangle",
         "features.extrude-sketch",
-        "body.face",
+        "shape3d.face",
         "primitives2d.circle",
         "booleans.cut"
       ],
@@ -553,7 +549,7 @@
       "operations": [
         "primitives3d.box",
         "features.fillet",
-        "body.face",
+        "shape3d.face",
         "sketch.sketch",
         "primitives2d.rectangle",
         "transformations.move2d",

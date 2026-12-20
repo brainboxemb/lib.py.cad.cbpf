@@ -382,7 +382,7 @@ def test_public_configured_body_example(
                 (output / "preview.png").write_bytes(preview)
         (body,) = backend.measure()
         backend.save(output / "restored.sc")
-        write_model_evidence(output, model, execution, body, backend)
+        write_model_evidence(output, model, execution, (body,), backend)
 
 
 def _verify_size_table(backend, size):
@@ -435,7 +435,7 @@ def test_public_optional_cut_set(
         assert identity in result.created_features
         body = _verify_optional_cut(backend, native_query, identity, 50, True)
         forge.save(output / "model.sc")
-        write_model_evidence(output, model, result, body, backend)
+        write_model_evidence(output, model, result, (body,), backend)
     with native_session(output, command, "reopen-session.json") as backend:
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         for size, suppressed in ((80, False), (50, True)):

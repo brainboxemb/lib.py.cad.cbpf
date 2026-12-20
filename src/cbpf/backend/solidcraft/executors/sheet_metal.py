@@ -61,7 +61,7 @@ class SheetMetalExecutor:
         validate_new_sheet_rule(rule, existing)
         response = self._context.execute(rule)
         validate_sheet_rule(rule, response)
-        chain = plan.sketch.open_chain
+        chain = plan.sketch.open_path
         sketch_id, boundaries, _, _ = self._sketches.create(
             plan.sketch,
             named_bindings=named_bindings,
@@ -81,13 +81,11 @@ class SheetMetalExecutor:
         if (
             not isinstance(command, (SheetFoldCommand, SheetPathFlangeCommand))
             or target is None
-            or sketch.open_chain is None
+            or sketch.open_path is None
         ):
             raise invalid_response("Expected one observed sheet continuation.")
         sketch_id, boundaries, _, _ = self._sketches.create(sketch)
-        if len(boundaries) != 1 or len(boundaries[0]) != len(
-            sketch.open_chain.segments
-        ):
+        if len(boundaries) != 1 or len(boundaries[0]) != len(sketch.open_path.segments):
             raise invalid_response("Invalid observed sheet continuation curves.")
         if isinstance(command, SheetFoldCommand):
             if len(boundaries[0]) != 1:

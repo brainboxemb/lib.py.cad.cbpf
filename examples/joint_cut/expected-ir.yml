@@ -1,0 +1,103 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "joint_cut",
+        "targets": [
+          {
+            "geometry": {
+              "type": "move3d",
+              "source": {
+                "geometry": {
+                  "type": "box",
+                  "length": 5,
+                  "width": 5,
+                  "height": 10
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "bottom"
+              },
+              "offset": [
+                -10,
+                0,
+                0
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "geometry": {
+              "type": "move3d",
+              "source": {
+                "geometry": {
+                  "type": "box",
+                  "length": 5,
+                  "width": 5,
+                  "height": 10
+                },
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": "bottom"
+              },
+              "offset": [
+                10,
+                0,
+                0
+              ]
+            },
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "tool": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Cutters",
+              "plane": "XY",
+              "entities": [
+                {
+                  "type": "rectangle2d",
+                  "length": 30,
+                  "width": 7,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "distance": 2,
+            "direction": null
+          },
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

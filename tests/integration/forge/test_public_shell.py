@@ -30,4 +30,4 @@ def test_documented_shell_box(native_case, snapshot_examples, write_model_eviden
         assert body.volume_mm3 == pytest.approx(80 * 50 * 30 - 76 * 46 * 28)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    write_model_evidence(output, model, result, body, backend)
+    write_model_evidence(output, model, result, (body,), backend)

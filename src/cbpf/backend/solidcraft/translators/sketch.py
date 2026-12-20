@@ -1,22 +1,22 @@
 """Compose native commands for a standalone sketch."""
 
+from dataclasses import replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands import Command
 from cbpf.backend.solidcraft.commands.sketch import (
+    SketchArcCommand,
+    SketchCircleCommand,
     SketchCreateCommand,
     SketchFinishCommand,
     SketchPolylineCommand,
-    SketchTangentArcCommand,
 )
 from cbpf.backend.solidcraft.faces import NativeFace
 from cbpf.backend.solidcraft.translators.datum import CardinalDatumPlan
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.circle import CircleTranslator
-from cbpf.backend.solidcraft.translators.primitives2d.contour import (
-    ContourTranslator,
-)
 from cbpf.backend.solidcraft.translators.primitives2d.ellipse import EllipseTranslator
+from cbpf.backend.solidcraft.translators.primitives2d.path import PathTranslator
 from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
 from cbpf.backend.solidcraft.translators.primitives2d.rectangle import (
     RectangleTranslator,
@@ -37,8 +37,6 @@ from cbpf.backend.solidcraft.translators.primitives2d.text import (
 )
 from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
-from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import Face, Reference
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -53,7 +51,7 @@ class SketchTranslator:
         translators: list[EntityTranslator[Any]] = [
             RectangleTranslator(),
             CircleTranslator(),
-            ContourTranslator(),
+            PathTranslator(),
             RoundedRectangleTranslator(),
             EllipseTranslator(),
             RegularPolygonTranslator(),
@@ -68,6 +66,8 @@ class SketchTranslator:
         sketch: SketchIR,
         face: NativeFace | None = None,
         datum: CardinalDatumPlan | None = None,
+        *,
+        allow_independent_text: bool = False,
     ) -> list[Command]:
         """Create, populate and finish a sketch without executing CAD.
 
@@ -75,6 +75,7 @@ class SketchTranslator:
             sketch: The immutable sketch owner and its local entities.
             face: Observed native support for an attached face sketch.
             datum: Qualified associative datum frame, when present.
+            allow_independent_text: Permit text on a standard extrusion plane.
 
         Returns:
             Ordered native commands, with one create and one finish.
@@ -83,7 +84,9 @@ class SketchTranslator:
             ForgeError: An entity has no supported native translator.
         """
         require_text_sketch(
-            sketch, "Text requires one entity in an attached face sketch."
+            sketch,
+            "Text requires one entity in a supported text sketch.",
+            allow_independent=allow_independent_text,
         )
         if datum is not None and face is None:
             create = datum.sketch_command(sketch.name)
@@ -140,9 +143,7 @@ class SketchTranslator:
         else:
             create = SketchCreateCommand(sketch.name, sketch.plane.value)
         commands: list[Command] = [create]
-        if sketch.open_chain is not None:
-            commands.extend(_translate_open_chain(sketch.open_chain))
-        for entity in sketch.entities:
+        for entity in sketch.entity_geometries():
             translator = self._translators.get(type(entity))
             if translator is None:
                 raise ForgeError(
@@ -155,34 +156,15 @@ class SketchTranslator:
                 commands.extend(entity_commands)
             else:
                 commands.append(entity_commands)
-        commands.extend(translate_pattern(pattern) for pattern in sketch.patterns)
+        if sketch.dimensions is not None:
+            commands = [
+                replace(command, infer=False, connect=False)
+                if isinstance(command, SketchPolylineCommand)
+                else replace(command, connect=False)
+                if isinstance(command, (SketchArcCommand, SketchCircleCommand))
+                else command
+                for command in commands
+            ]
+        commands.extend(translate_pattern(pattern) for pattern in sketch.operations)
         commands.append(SketchFinishCommand())
         return commands
-
-
-def _translate_open_chain(chain: OpenChainIR) -> list[Command]:
-    commands: list[Command] = []
-    for i, segment in enumerate(chain.segments):
-        start, end = chain.points[i : i + 2]
-        if isinstance(segment, TangentArcSegmentIR):
-            commands.append(
-                SketchTangentArcCommand(
-                    chain.segments[i - 1].name,
-                    (scalar_value(end[0]), scalar_value(end[1])),
-                    segment.name,
-                )
-            )
-        else:
-            points = tuple(
-                (native_scalar(p[0]), native_scalar(p[1])) for p in (start, end)
-            )
-            commands.append(
-                SketchPolylineCommand(
-                    points,
-                    (segment.name,),
-                    closed=False,
-                    continuation=bool(commands),
-                    connect=True,
-                )
-            )
-    return commands

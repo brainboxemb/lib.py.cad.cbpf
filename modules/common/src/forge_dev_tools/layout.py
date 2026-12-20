@@ -2,6 +2,7 @@
 
 import re
 import subprocess
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +55,13 @@ def runtime_config(step: Path) -> dict[str, dict[str, Any]]:
                 for key in ("image", "version")
             ):
                 raise ValueError("Missing SolidCraft runtime image or version")
+            if "digest" in solidcraft:
+                digest = solidcraft["digest"]
+                repository = solidcraft["image"].rsplit(":", 1)[0]
+                if not isinstance(digest, str) or not re.fullmatch(
+                    re.escape(repository) + r"@sha256:[0-9a-f]{64}", digest
+                ):
+                    raise ValueError("Invalid SolidCraft runtime digest")
             return runtimes
     legacy = yaml.safe_load(legacy_path.read_text(encoding="utf-8"))
     if not isinstance(legacy, dict):
@@ -69,6 +77,16 @@ def runtime_config(step: Path) -> dict[str, dict[str, Any]]:
     if "mitcad" in legacy:
         result["mitcad"] = legacy["mitcad"]
     return result
+
+
+def runtime_digest_matches(
+    expected: Mapping[str, Any], observed: Mapping[str, Any]
+) -> bool:
+    """Check a configured digest; historical configurations may omit it."""
+    if "digest" not in expected:
+        return True
+    digests = observed.get("repo_digests")
+    return isinstance(digests, list) and expected["digest"] in digests
 
 
 def active_step_from_config(content: str) -> str:

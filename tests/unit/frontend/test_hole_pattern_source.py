@@ -35,7 +35,7 @@ def test_composed_hole_is_not_a_native_pattern_source(kind):
     # An otherwise invalid request could make the negative test pass for the
     # wrong reason; the same options must work with a valid applied source.
     accepted = getattr(receiver, f"{kind}_pattern")(single, **options)
-    assert accepted.to_ir().geometry.source_step == 0
+    assert accepted.to_ir().geometry.operation_refs == (0,)
     with pytest.raises(ForgeError) as caught:
         getattr(plate, f"{kind}_pattern")(seat, **options)
     assert caught.value.code == "INVALID_FEATURE"

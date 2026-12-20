@@ -7,17 +7,32 @@
         "operation": "join",
         "left": {
           "geometry": {
-            "type": "box",
-            "length": 60,
-            "width": 40,
-            "height": 10
+            "type": "position3d",
+            "source": {
+              "geometry": {
+                "type": "box",
+                "length": 60,
+                "width": 40,
+                "height": 10
+              },
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "anchor": "bottom"
+            },
+            "target": [
+              3,
+              4,
+              0
+            ]
           },
           "position": [
-            3,
-            4,
+            0,
+            0,
             0
-          ],
-          "anchor": "bottom"
+          ]
         },
         "right": {
           "geometry": {
@@ -25,17 +40,32 @@
             "target": {
               "owner": {
                 "geometry": {
-                  "type": "box",
-                  "length": 60,
-                  "width": 40,
-                  "height": 10
+                  "type": "position3d",
+                  "source": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60,
+                      "width": 40,
+                      "height": 10
+                    },
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "anchor": "bottom"
+                  },
+                  "target": [
+                    3,
+                    4,
+                    0
+                  ]
                 },
                 "position": [
-                  3,
-                  4,
+                  0,
+                  0,
                   0
-                ],
-                "anchor": "bottom"
+                ]
               },
               "name": "top"
             },

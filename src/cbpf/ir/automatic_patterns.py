@@ -10,9 +10,9 @@ from cbpf.ir.configuration import (
 )
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import receiver_history
-from cbpf.ir.parameter_edits import parameter_references
+from cbpf.ir.parameter import parameter_references
 from cbpf.ir.scalar import LiteralIR, ScalarIR
-from cbpf.ir.shape import BooleanIR, ShapeIR
+from cbpf.ir.shape import BooleanIR, Shape3DIR
 from cbpf.ir.sheet_metal import is_optional_sheet_cut, valid_sheet_history
 from cbpf.ir.sketch import SketchIR
 from cbpf.ir.sketch_pattern import RectangularPatternIR
@@ -22,13 +22,13 @@ def automatic_pattern_configuration(
     objects: tuple[object, ...], config: ConfigurationIR | None
 ) -> ConfigurationIR | None:
     """Bind all opt-ins at the final owner; never split authored geometry."""
-    targets: dict[int, list[ShapeIR]] = {}
+    targets: dict[int, list[Shape3DIR]] = {}
 
     def collect(roots: tuple[object, ...]) -> None:
         for root in roots:
             if isinstance(root, ComponentIR):
                 collect(root.objects)
-            elif isinstance(root, ShapeIR):
+            elif isinstance(root, Shape3DIR):
                 for target in receiver_history(root):
                     geometry = target.geometry
                     if (
@@ -38,7 +38,7 @@ def automatic_pattern_configuration(
                         and isinstance(geometry.right.geometry.source, SketchIR)
                         and any(
                             isinstance(p, RectangularPatternIR) and p.auto_suppress
-                            for p in geometry.right.geometry.source.patterns
+                            for p in geometry.right.geometry.source.operations
                         )
                         and (
                             target is root
@@ -61,7 +61,7 @@ def automatic_pattern_configuration(
         if isinstance(value, SketchIR):
             opted = [
                 p
-                for p in value.patterns
+                for p in value.operations
                 if isinstance(p, RectangularPatternIR) and p.auto_suppress
             ]
             if opted:
@@ -71,7 +71,7 @@ def automatic_pattern_configuration(
                     or len(candidates) != 1
                     or parent.profiles is not None
                     or len(value.entities) != 1
-                    or len(value.patterns) != 1
+                    or len(value.operations) != 1
                     or opted[0].source.index != 0
                 ):
                     raise invalid_configuration(

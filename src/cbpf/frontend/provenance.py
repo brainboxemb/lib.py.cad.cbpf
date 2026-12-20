@@ -1,41 +1,21 @@
-"""Resolve the bounded authored contour provenance of an extrusion."""
+"""Read authored contour definitions through the shared operation history."""
 
-from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.operations.history import Relation, lineage_of
-from cbpf.ir.shape import EdgeModifierIR, ShapeIR
-from cbpf.ir.sheet_metal import SheetBaseIR, SheetEdgeFlangeIR, SheetFoldIR, SheetHemIR
-from cbpf.ir.sketch import ContourIR, ProfileMoveIR, SketchIR
+from cbpf.ir.operations.profile import contour_definition
+from cbpf.ir.shape import Shape3DIR
+from cbpf.ir.sketch import Shape2DIR, SketchIR
 
 
-def contours(shape: ShapeIR) -> tuple[ContourIR, ...]:
-    """Read authored material contours through wrappers and cuts."""
-    current = shape
-    while True:
-        lineage = lineage_of(current)
-        if lineage is None:
-            break
-        # Authored contour provenance may cross copies/reflections, but not
-        # shell, pattern, join or intersection operations.
-        if lineage.relation in (
-            Relation.CUT,
-            Relation.COPY,
-            Relation.MIRROR,
-            Relation.TRANSFORM,
-        ) or isinstance(
-            current.geometry,
-            (EdgeModifierIR, SheetEdgeFlangeIR, SheetFoldIR, SheetHemIR),
-        ):
-            current = lineage.receiver
-        else:
-            break
-    geometry = current.geometry
-    if isinstance(geometry, SheetBaseIR):
-        return tuple(c for c in geometry.blank.entities if isinstance(c, ContourIR))
-    if not isinstance(geometry, ExtrudeIR):
+def contours(shape: Shape3DIR) -> tuple[Shape2DIR, ...]:
+    """Resolve all original profile sources without guessing their identities."""
+    path = shape.operations.source_path("profile", include_definition=True)
+    if not path:
         return ()
-    source = geometry.source
-    if isinstance(source, SketchIR):
-        return tuple(c for c in source.entities if isinstance(c, ContourIR))
-    while isinstance(source, ProfileMoveIR):
-        source = source.source
-    return (source,) if isinstance(source, ContourIR) else ()
+    result: list[Shape2DIR] = []
+    for source in path[-1].producer.operands().by_role("profile"):
+        if isinstance(source, SketchIR):
+            result.extend(
+                item for item in source.entities if contour_definition(item) is not None
+            )
+        elif isinstance(source, Shape2DIR) and contour_definition(source) is not None:
+            result.append(source)
+    return tuple(result)

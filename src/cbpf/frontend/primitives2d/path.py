@@ -1,101 +1,132 @@
-"""Normalize declarative path elements to the shared contour IR."""
+"""Public closed contour or exact sketch-owned open path."""
+
+from __future__ import annotations
 
 from collections.abc import Sequence
+from copy import copy
+from typing import TYPE_CHECKING, Self
 
-from cbpf.frontend.coordinates import point2d
-from cbpf.frontend.parameters import dimension_value
-from cbpf.frontend.primitives2d.contour import Contour2D, allocate_names
-from cbpf.frontend.primitives2d.path_elements import (
-    ArcBy,
-    ArcTo,
-    Close,
-    LineBy,
-    LineTo,
-    NormalizedSegment,
-    Start,
+from cbpf.frontend.authoring import register, require_owned
+from cbpf.frontend.construction.path import PathBuilder, PathElement
+from cbpf.frontend.construction.sketch import _scope_error, active_sketch
+from cbpf.frontend.named_references import (
+    NamedReferences,
+    SegmentReference,
+    VertexReference,
+    segments,
+    vertices,
 )
-from cbpf.ir.parameter import same_scalar_expression
-from cbpf.ir.primitives2d.profile import invalid_contour, numeric_point
-from cbpf.ir.scalar import ScalarIR
-from cbpf.ir.sketch import (
-    ArcThroughSegmentIR,
-    ContourIR,
-    ContourVertexIR,
-    LineSegmentIR,
-)
+from cbpf.frontend.operations.sheet_metal import sheet_from_path
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape2d import Shape2D
+from cbpf.frontend.shapes.shape3d import Shape3D
+from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
+from cbpf.ir.primitives2d.path import PathIR
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.axis import Axis
 
-PathElement = Start | LineTo | LineBy | ArcTo | ArcBy | Close
+if TYPE_CHECKING:
+    from cbpf.frontend.sketches.sketch import Sketch
 
 
-class Path2D(Contour2D):
-    """Create one closed contour from declarative connected elements."""
+class Path2D(Shape2D):
+    """A closed authored contour or a completed owner-local open path."""
 
     def __init__(self, elements: Sequence[PathElement]) -> None:
-        """Create a closed path.
+        """Create a closed path from Start, line/arc elements and Close."""
+        super().__init__(PathBuilder._closed_path(elements))
+
+    def copy(self) -> Self:
+        """Create an independent authored contour, preserving scalar dependencies."""
+        self._require_transform_scope()
+        entity = Copy2DIR(self._current_entity())
+        result = copy(self)
+        if self._owner is not None:
+            result._index = self._owner._append(entity)
+        else:
+            result._entity = entity
+            register(result)
+        return result
+
+    def mirror(self, axis: Axis) -> Self:
+        """Reflect across a local sketch axis through the origin.
 
         Args:
-            elements: Ordered Start, line/arc elements and final Close.
+            axis: Axis.X reflects Y; Axis.Y reflects X.
+
+        Returns:
+            The same active sketch handle, or a new standalone value.
         """
-        super().__init__(_normalize(elements))
+        self._require_transform_scope()
+        if axis not in (Axis.X, Axis.Y):
+            raise _invalid("Contour mirror requires Axis.X or Axis.Y.")
+        entity = Mirror2DIR(self._current_entity(), axis)
+        if self._owner is not None:
+            assert self._index is not None
+            self._owner._replace_entity(self._index, entity)
+            return self
+        result = copy(self)
+        result._entity = entity
+        register(result, self)
+        return result
+
+    @property
+    def vertices(self) -> NamedReferences[VertexReference]:
+        """Return named theoretical profile vertices."""
+        return vertices((self._current_entity(),))
+
+    @property
+    def segments(self) -> NamedReferences[SegmentReference]:
+        """Return named authored profile segments."""
+        return segments((self._current_entity(),))
+
+    def contour_flange(
+        self,
+        *,
+        distance: Scalar,
+        thickness: Scalar,
+        bend_radius: Scalar,
+        k_factor: Scalar = 0.5,
+        rule_name: str = "Forge Sheet",
+        flip: bool = False,
+        reverse: bool = False,
+    ) -> Shape3D:
+        """Create a native sheet along the open chain."""
+        return sheet_from_path(
+            self,
+            distance=distance,
+            thickness=thickness,
+            bend_radius=bend_radius,
+            k_factor=k_factor,
+            rule_name=rule_name,
+            flip=flip,
+            reverse=reverse,
+        )
+
+    @classmethod
+    def _from_open(cls, owner: Sketch, builder: PathBuilder, intent: PathIR) -> Path2D:
+        """Bind one finished open path to the exact original sketch index."""
+        result = cls.__new__(cls)
+        result._owner = owner
+        result._index = owner._active_builder().finish_path(builder, intent)
+        return result
+
+    def _open_owner(self) -> Sketch:
+        """Resolve the completed exact open path for solid operations."""
+        owner = self._owner
+        if owner is None:
+            raise _scope_error("Expected a sketch-owned open path.")
+        sketch = owner.to_ir()
+        if sketch.open_path is None or sketch.open_path is not self.to_ir():
+            raise _scope_error("Expected the exact completed chain.")
+        return owner
+
+    def _require_transform_scope(self) -> None:
+        if active_sketch() is not self._owner:
+            raise _scope_error("Transform a contour only in its owning Sketch.")
+        if self._owner is None:
+            require_owned(self)
 
 
-def _normalize(elements: Sequence[PathElement]) -> ContourIR:
-    if len(elements) < 3:
-        raise invalid_contour("Path requires Start, segments and Close.")
-    start, close = elements[0], elements[-1]
-    if not isinstance(start, Start) or not isinstance(close, Close):
-        raise invalid_contour("Path requires Start, segments and Close.")
-    points = [point2d((start.x, start.y))]
-    radii: list[float | ScalarIR | None] = [
-        dimension_value(start.radius) if start.radius is not None else None
-    ]
-    segments: list[NormalizedSegment] = []
-    for element in elements[1:-1]:
-        if not isinstance(element, (LineTo, LineBy, ArcTo, ArcBy)):
-            raise invalid_contour("Only line and arc elements may occur inside a path.")
-        if (
-            isinstance(element, (LineTo, LineBy))
-            and element.radius is not None
-            and radii[-1] is not None
-        ):
-            raise invalid_contour("Corner radius is already specified.")
-        segment = element._normalize_from(points[-1])
-        if segment.radius is not None:
-            radii[-1] = segment.radius
-        segments.append(segment)
-        points.append(segment.end)
-        radii.append(None)
-    if numeric_point(points[-1]) == numeric_point(points[0]):
-        if not all(
-            same_scalar_expression(a, b)
-            for a, b in zip(points[-1], points[0], strict=True)
-        ):
-            raise invalid_contour(
-                "Symbolic coincident endpoints require identical expressions."
-            )
-        if close.name is not None or close.radius is not None:
-            raise invalid_contour("An already closed path has no closing line.")
-        points.pop()
-        radii.pop()
-    else:
-        radii[-1] = dimension_value(close.radius) if close.radius is not None else None
-        segments.append(NormalizedSegment(points[0], close.name))
-    vertex_names = allocate_names(
-        ("vertex",) * len(points), (start.name, *((None,) * (len(points) - 1)))
-    )
-    segment_names = allocate_names(
-        tuple("arc" if segment.through is not None else "line" for segment in segments),
-        tuple(segment.name for segment in segments),
-    )
-    return ContourIR(
-        tuple(
-            ContourVertexIR(point, name, radius)
-            for point, name, radius in zip(points, vertex_names, radii, strict=True)
-        ),
-        tuple(
-            LineSegmentIR(name)
-            if segment.through is None
-            else ArcThroughSegmentIR(name, segment.through)
-            for name, segment in zip(segment_names, segments, strict=True)
-        ),
-    )
+def _invalid(message: str) -> ForgeError:
+    return ForgeError("INVALID_CONTOUR", message, "model_definition")

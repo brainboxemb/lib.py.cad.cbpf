@@ -2,7 +2,13 @@
 
 Accepted on DEV on 2026-12-09. Issues #723, #726, #728; integration [PR #724](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/724), independent witnesses #727 and #729. Changes 0336–0339, parent #374 T09. No modeling step advancement.
 
-## Delivered
+## Result and engineering significance
+
+Three disjoint migrations were combined into one full acceptance cycle, retaining the existing cases and their contracts. The 228.27 s Ready and 34.18 s validation prove evidence reuse, not acceleration of a fresh test suite. No counterfactual duration for the two avoided cycles was measured.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 | Change | Functions moved | Existing cases moved | VER owner corrections |
 | --- | ---: | ---: | ---: |
@@ -15,7 +21,7 @@ All original function blocks, decorators, parameter values and assertions compar
 
 The independent payloads were 10, 8 and 7 physical paths, plus Change 0339. Their whole-tree union was verified (1776 entries, zero unexpected changes). After permanent S131 acceptance and its retrospective, exact DEV 1ea797df was refreshed: 26 candidate paths disjoint from all 64 intervening S131 paths; all retained, final tree 850e472b3d21ef5b45240644d572ab75fdd52761, 1781 entries. S131's new 12 unit cases and one new primary CAD case are part of the accepted comparison, not treated as migration differences.
 
-## Qualification
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

@@ -2,8 +2,18 @@
 
 import pytest
 
-from cbpf import Box, Faces, ForgeError, Hole, Plane, Rectangle2D, Sketch
-from cbpf.backend.references import ObservedFace, select_planar_face
+from cbpf import (
+    Axis,
+    Box,
+    Cylinder,
+    Faces,
+    ForgeError,
+    Hole,
+    Plane,
+    Rectangle2D,
+    Sketch,
+)
+from cbpf.backend.core.references import ObservedFace, select_planar_face
 
 
 def test_planar_policy_has_no_native_handle_assumptions():
@@ -104,3 +114,43 @@ def test_non_xy_local_extrusion_remains_unqualified():
     explicit = body.face(Faces.FRONT)
     candidates = [ObservedFace("front", (0, -1, 0))]
     assert select_planar_face(explicit, "body", candidates) is candidates[0]
+
+
+@pytest.mark.verifies("VER-SHAPE-TOP-PROJECTION", id="TEST-SHAPE-TOP-PROJECTION")
+def test_local_top_projects_actual_plane_points_and_explicit_face_stays_strict():
+    """Given: A rotated owner and two matching observed plane normals.
+    When: Resolve its local top and an explicit right face.
+    Then: Local top selects the highest plane; explicit right is ambiguous.
+    """
+    owner = Cylinder(d=20, h=10, axis=Axis.X) + Box(5, 5, 5)
+    reference = Hole(d=3).on(owner.top).face
+    candidates = [
+        ObservedFace("low", (1, 0, 0), (5, 0, 100)),
+        ObservedFace("high", (1, 0, 0), (12, 0, -100)),
+        ObservedFace("other", (0, 0, 1), (100, 0, 50)),
+    ]
+    assert select_planar_face(reference, "body", candidates).handle == "high"
+    explicit = owner.face(Faces.RIGHT)
+    with pytest.raises(ForgeError) as caught:
+        select_planar_face(explicit, "body", candidates)
+    assert caught.value.code == "AMBIGUOUS_FACE"
+
+
+@pytest.mark.parametrize(
+    ("point", "code"),
+    [(None, "FACE_PICK_UNAVAILABLE"), ((0, 0, 10), "AMBIGUOUS_FACE")],
+)
+def test_composite_top_fails_closed(point, code):
+    """Given: Two candidate top faces with missing or tied projected heights.
+    When: Resolve the composite local top against the observations.
+    Then: Raise the exact unavailable or ambiguity diagnostic.
+    """
+    owner = Box(30, 30, 10) + Box(10, 10, 5)
+    reference = Hole(d=3).on(owner.top).face
+    candidates = [
+        ObservedFace(1, (0, 0, 1), (0, 0, 10)),
+        ObservedFace(2, (0, 0, 1), point),
+    ]
+    with pytest.raises(ForgeError) as caught:
+        select_planar_face(reference, "body", candidates)
+    assert caught.value.code == code

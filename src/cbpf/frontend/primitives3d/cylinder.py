@@ -1,12 +1,12 @@
 """Public cylinder primitive."""
 
-from cbpf.frontend.bodies.shape import Shape
-from cbpf.frontend.parameters import Scalar, dimension_value, round_dimension
-from cbpf.ir import CylinderIR, ShapeIR
+from cbpf.frontend.construction.primitives3d import cylinder
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.shared.geometry import Anchor, Axis, Vector
 
 
-class Cylinder(Shape):
+class Cylinder(Shape3D):
     """A cylinder centered by default, with an oriented bounds anchor."""
 
     def __init__(
@@ -29,10 +29,4 @@ class Cylinder(Shape):
             anchor: Bounds datum selected after orientation.
             name: Optional authored body name.
         """
-        super().__init__(
-            ShapeIR(
-                CylinderIR(round_dimension(r, d), dimension_value(h), axis),
-                anchor=anchor,
-                name=name,
-            )
-        )
+        super().__init__(cylinder(d=d, r=r, h=h, axis=axis, anchor=anchor, name=name))

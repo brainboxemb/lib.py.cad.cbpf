@@ -5,7 +5,9 @@ specifications:
     realizes: [SPEC-DRAWING-FINAL-TARGET, SPEC-DRAWING-EXPLICIT]
     statement: >-
       Bind observed native component, occurrence, sheet and view identities
-      in the current persistent session. Reject mismatched or stale handles.
+      in the current persistent session. Assign the selected occurrence to the
+      front view; derived standard views inherit that occurrence. Reject
+      mismatched or stale handles.
   - id: BKS-SC-DRAWING-DIMENSIONS
     title: Preserve native sheet and dimensions
     realizes: [SPEC-DRAWING-ASSOCIATIVE, SPEC-DRAWING-EXPLICIT]

@@ -2,8 +2,10 @@
 
 import pytest
 
-from cbpf import Axis, Box, Circle2D, ForgeError, Parameter, Sketch, Vector
+from cbpf import Axis, Box, Circle2D, ForgeError, Hole, Parameter, Sketch, Vector
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.profile import Move2DIR
+from cbpf.ir.primitives2d.circle import Circle2DIR
 
 
 @pytest.mark.parametrize("count", [0, -1, 2.5, True, 501])
@@ -164,3 +166,149 @@ def test_automatic_pattern_rejects_unsupported_context(kind):
     )
     with pytest.raises(ForgeError, match="exclusive"):
         ModelIR((root.to_ir(),))
+
+
+@pytest.mark.parametrize(
+    "count, alignment, reverse, seed",
+    [
+        ((4, 3), "start", False, (0, 0)),
+        ((4, 3), "start", True, (3, 2)),
+        ((4, 3), "end", False, (3, 2)),
+        ((4, 3), "end", True, (0, 0)),
+        ((4, 3), "center", False, (1, 1)),
+        ((4, 3), "center", True, (2, 1)),
+        ((4, 3), ("center", "end"), (True, False), (2, 2)),
+        ((3, 3), "center", False, (1, 1)),
+    ],
+)
+def test_original_is_refused_at_authoring(count, alignment, reverse, seed):
+    """Given: The original physical grid position of a sketch pattern.
+    When: Author suppression of that original position.
+    Then: Reject during model definition, before adding a pattern.
+    """
+    kwargs = {
+        "count": count,
+        "spacing": 12,
+        "alignment": alignment,
+        "reversed": reverse,
+        "suppress": [seed],
+    }
+    with pytest.raises(ForgeError, match="original seed") as caught:
+        with Sketch() as sketch:
+            circle = Circle2D(d=6)
+            sketch.rectangular_pattern(circle, **kwargs)
+    assert caught.value.code == "INVALID_SKETCH_PATTERN"
+    assert caught.value.phase == "model_definition"
+
+
+@pytest.mark.parametrize("domain", ["applied", "sketch"])
+@pytest.mark.parametrize("symbolic", [False, True])
+@pytest.mark.parametrize(
+    "alignment, reverse, seed",
+    [
+        ("start", False, (3, 2)),
+        ("end", False, (0, 0)),
+        ("center", False, (2, 1)),
+        ("center", True, (1, 1)),
+    ],
+)
+def test_signed_original_is_refused_at_authoring(
+    domain, symbolic, alignment, reverse, seed
+):
+    """Given: A signed literal or expression and the initial original position.
+    When: Suppress that position in an existing applied or sketch grid.
+    Then: Reject both domains at the same boundary as for positive pitch.
+    """
+    pitch = Parameter("pitch_mm", -12) if symbolic else -12
+    kwargs = {
+        "count": (4, 3),
+        "spacing": pitch,
+        "alignment": alignment,
+        "reversed": reverse,
+        "suppress": [seed],
+    }
+    with pytest.raises(ForgeError, match="original seed") as caught:
+        if domain == "applied":
+            base = Box(120, 100, 8)
+            hole = Hole(d=6).on(base.top)
+            (base + hole).rectangular_pattern(hole, **kwargs)
+        else:
+            with Sketch() as sketch:
+                circle = Circle2D(d=6)
+                sketch.rectangular_pattern(circle, **kwargs)
+    assert caught.value.phase == "model_definition"
+    assert caught.value.code == (
+        "INVALID_SHAPE_PATTERN" if domain == "applied" else "INVALID_SKETCH_PATTERN"
+    )
+
+
+@pytest.mark.parametrize("domain", ["applied", "sketch"])
+def test_generated_position_remains_authorable(domain):
+    """Given: A centered even grid whose original is at (1, 1).
+    When: Suppress a different initial position, (2, 1).
+    Then: Preserve the existing valid omission.
+    """
+    if domain == "applied":
+        base = Box(120, 100, 8)
+        hole = Hole(d=6).on(base.top)
+        pattern = (base + hole).rectangular_pattern(
+            hole, count=(4, 3), spacing=12, alignment="center", suppress=[(2, 1)]
+        )
+        assert pattern.to_ir().geometry.suppress == ((2, 1),)
+    else:
+        with Sketch() as sketch:
+            circle = Circle2D(d=6)
+            sketch.rectangular_pattern(
+                circle, count=(4, 3), spacing=12, alignment="center", suppress=[(2, 1)]
+            )
+        assert sketch.to_ir().patterns[0].suppress == ((2, 1),)
+
+
+def test_pattern_retains_local_address_after_source_move():
+    """Given: A circle and an associative grid with one omitted position.
+    When: Move the circle after authoring the grid.
+    Then: The grid resolves the current expression and its evaluated circle.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=8)
+        sketch.rectangular_pattern(seed, count=(3, 3), spacing=20, suppress=[(1, 1)])
+        seed.move(x=5)
+        seed.move(y=3)
+    intent = sketch.to_ir()
+    (pattern,) = intent.operations
+    moved = intent.entity_source(0)
+    assert isinstance(moved, Move2DIR)
+    assert isinstance(moved.source, Move2DIR)
+    assert intent.operation_source(pattern) is moved
+    assert pattern.source.index == 0
+    assert pattern.source.kind == "entity"
+    assert intent.entity_geometry(0) == Circle2DIR(8, (5, 3))
+
+
+def test_chained_pattern_keeps_operation_indices_after_entity_moves():
+    """Given: A circle and an associative circular pattern followed by a mirror.
+    When: Move the seed again and append another independent entity.
+    Then: Preserve the entity address, pattern address and exact history.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=8).move(x=30)
+        row = sketch.circular_pattern(seed, count=3, angle=180)
+        sketch.mirror(row, Axis.X)
+        seed.move(y=5)
+        Circle2D(d=4).move(x=-20)
+    intent = sketch.to_ir()
+    pattern, mirror = intent.operations
+    moved = intent.entity_source(0)
+    assert isinstance(moved, Move2DIR)
+    assert isinstance(moved.source, Move2DIR)
+    assert moved.source.offset == (30, 0)
+    assert moved.offset == (0, 5)
+    assert moved.operations[0] is moved.source
+    assert moved.operations[1] is moved
+    assert seed.to_ir() is moved
+    assert intent.entity_source(1) is not moved
+    assert intent.operation_source(pattern) is moved
+    assert intent.operation_source(mirror) is pattern
+    assert pattern.source.to_dict() == {"kind": "entity", "index": 0}
+    assert mirror.source.to_dict() == {"kind": "operation", "index": 0}
+    assert intent.entity_geometry(0) == Circle2DIR(8, (30, 5))

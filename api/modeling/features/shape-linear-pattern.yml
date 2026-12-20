@@ -5,12 +5,37 @@ summary: Repeat a body or applied feature along a straight line.
 description: |
   **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
 
-  **Count and pitch.** Count includes the original and must evaluate to an integer from 1 to 500. A count of one retains an editable pattern with no additional copies. Spacing is a positive center-to-center pitch in millimeters. Direction is relative to the owning component.
+  **Distance choices.** Count includes the original and must evaluate to an integer from 1 to 500. A count of one keeps the editable original. Choose one of these forms:
+
+  - count and spacing: a signed nonzero center-to-center pitch.
+  - count and extent: a positive total first-to-last distance.
+  - count and spacing_list: a cyclic list of positive gaps, starting again from the original on each side.
+  - spacing and extent: a positive pitch and positive total span, with the count derived from them. Set copy_at_end=True to add the exact end position when the span is not divisible by the pitch.
+
+  Distances are in millimeters and may be parameter expressions. Negative spacing is supported only with ordinary count and spacing. In centered alignment, derived spacing uses half the total span on each side. The pitch must fit within the available span; the resulting count includes any end copies.
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-  **Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+  **Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command.
+
+  **Omitting instances.** Use suppress to omit zero-based initial positions in ascending order along the authored direction. Alignment, reversal and the initial spacing sign determine the original's index. For a centered five-instance row, suppress=[0, 4] leaves the middle three positions. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Distance edits can move the omitted logical position; a newly created endpoint is not automatically omitted. Duplicate and out-of-range indices are invalid.
+
+  **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+
+  **Drafted joins.** Immediately after joining a separately drafted box or a supported straight-contour extrusion, supply that drafted tool as source. Repeat its applied join on the same body, not the independent tool. This case supports a start-aligned, unreversed row without omissions, including an editable count of one.
+
+  **Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types and body or sheet omission are not supported. Other direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
 usage:
+  - description: Repeat a hole along a row, leaving two empty positions.
+    code: |
+      from cbpf import Box, Hole
+
+      plate = Box(100, 80, 10)
+      hole = Hole(d=8).on(plate.top)
+      plate = plate + hole
+      model = plate.linear_pattern(
+          hole, count=5, spacing=18, alignment="center", suppress=[0, 4]
+      )
   - description: Repeat a previously applied cutter directly.
     code: |
       from cbpf import Box, Cylinder
@@ -19,6 +44,18 @@ usage:
       cutter = Cylinder(d=8, h=20).move(x=-60)
       plate = plate - cutter
       plate = plate.linear_pattern(cutter, count=4, spacing=30)
+  - description: Repeat a drafted additive tool on the same stock.
+    code: |
+      from cbpf import Axis, Box, Faces, Plane
+
+      stock = Box(44, 60, 12).move(z=6)
+      key = Box(20, 8, 6).move(x=12, y=-15, z=14)
+      key = key.draft(
+          3, faces=(Faces.FRONT, Faces.BACK),
+          neutral_plane=Plane.YZ.move(x=2), pull=Axis.X,
+      )
+      stock = stock + key
+      model = stock.linear_pattern(key, count=3, spacing=15, direction=Axis.Y)
   - description: Pattern a body.
     code: |
       from cbpf import Axis, Box
@@ -28,20 +65,44 @@ usage:
       
       seed = Box(10, 6, 4)
       seed = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
+  - description: Distribute four bodies over a fixed span of 90 mm.
+    code: |
+      from cbpf import Box
+
+      model = Box(10, 6, 4).linear_pattern(count=4, extent=90)
+  - description: Repeat five bodies with a cyclic list of gaps.
+    code: |
+      from cbpf import Box
+
+      model = Box(4, 3, 2).linear_pattern(count=5, spacing_list=[10, 20, 30])
+  - description: Fit copies in 80 mm, including a final copy at 80 mm.
+    code: |
+      from cbpf import Box
+
+      model = Box(4, 3, 2).linear_pattern(
+          spacing=30, extent=80, copy_at_end=True
+      )
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | None", default: null, description: Previously applied tool or operation result; omit to repeat the whole body.}
-  - {name: count, type: "Scalar", kind: keyword-only, description: Number of instances including the original.}
-  - {name: spacing, type: "Scalar", kind: keyword-only, description: Positive center-to-center pitch in mm.}
+  - {name: source, type: "Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
+  - {name: count, type: "Scalar | None", kind: keyword-only, default: null, description: "Number including the original; omit only with spacing and extent."}
+  - {name: spacing, type: "Scalar | None", kind: keyword-only, default: null, description: "Signed nonzero pitch with count; positive pitch with extent, in mm."}
+  - {name: extent, type: "Scalar | None", kind: keyword-only, default: null, description: Positive total first-to-last distance in mm.}
+  - {name: spacing_list, type: "list[Scalar] | None", kind: keyword-only, default: null, description: Positive cyclic gaps in mm with count.}
+  - {name: copy_at_end, type: bool, kind: keyword-only, default: false, description: Add the exact end position with spacing and extent.}
   - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Direction in the owning component.}
   - {name: alignment, type: "str", kind: keyword-only, default: start, description: "Start (default), center or end position of the original."}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
-  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional legacy named context reference; mutually exclusive with source.}
-returns: Shape
+  - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional completed named Feature reference; mutually exclusive with source.}
+  - {name: suppress, type: "list[int] | None", kind: keyword-only, default: null, description: Initial zero-based feature positions to omit.}
+returns: Shape3D
 return_description: Pattern result.
 examples:
   - name: linear pattern
     file: examples/shape_pattern_linear/model.py
     expected_file: examples/shape_pattern_linear/expected-ir.yml
-  - name: Legacy explicitly named cut pattern
+  - name: Named cut pattern
     file: examples/shape_pattern_feature/model.py
     expected_file: examples/shape_pattern_feature/expected-ir.yml
+  - name: Linear pattern with fixed extent
+    file: examples/shape_pattern_extent/model.py
+    expected_file: examples/shape_pattern_extent/expected-ir.yml

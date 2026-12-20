@@ -15,19 +15,18 @@ from cbpf.frontend import (
     Left,
     LineBy,
     LineTo,
-    OpenSketchChain,
+    OperationReference,
     OvalTube,
     Path2D,
+    PathBuilder,
     Polygon2D,
+    ProfileSelection,
     Rectangle2D,
     RectTube,
     RegularPolygon2D,
     Right,
     RoundedRectangle2D,
     Sketch,
-    SketchChain,
-    SketchPattern,
-    SketchProfileSelection,
     SlotArcCenter2D,
     SlotArcThreePoint2D,
     SlotCenterPoint2D,
@@ -45,12 +44,14 @@ from cbpf.frontend.axis_line import AxisLine
 from cbpf.frontend.components.component import (
     ChildReference,
     Occurrence,
+    OccurrencePattern,
     assembly,
     component,
 )
 from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.features.feature import Feature, feature
-from cbpf.frontend.loft import Loft
+from cbpf.frontend.operations.extrusion import ToObject
+from cbpf.frontend.operations.loft import Loft
 from cbpf.frontend.parameters import Parameter, cadmath, half, midpoint, num
 from cbpf.frontend.parameters.compensation import Compensation, grow, shrink
 from cbpf.frontend.presentation import Material
@@ -69,13 +70,24 @@ from cbpf.frontend.primitives3d.plastic import (
     Rest,
     SnapFit,
 )
+from cbpf.frontend.shapes.shape3d import cut
 from cbpf.ir.component import OccurrenceDatum
 from cbpf.ir.drawing import DrawingDimension, DrawingNote, DrawingRevision, DrawingView
 from cbpf.ir.shape import Face, Reference
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Anchor, Axis, Direction, Edges, Faces, Plane, Vector
+from cbpf.shared.geometry import (
+    Anchor,
+    Axis,
+    Direction,
+    Edges,
+    Faces,
+    Keep,
+    Plane,
+    Vector,
+)
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
 from cbpf.shared.geometry.plane import ConstructionPlane
+from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 # Cardinal selectors share the existing Anchor composition vocabulary.
 TOP: Anchor = Anchor.TOP
@@ -148,11 +160,13 @@ __all__ = [
     "Face",
     "Edges",
     "Faces",
+    "Keep",
     "ForgeError",
     "Feature",
     "Material",
     "Parameter",
     "Occurrence",
+    "OccurrencePattern",
     "OccurrenceDatum",
     "Plane",
     "Polygon2D",
@@ -167,14 +181,15 @@ __all__ = [
     "SlotOverall2D",
     "Text2D",
     "Reference",
+    "ScalePivot",
     "Sketch",
-    "SketchChain",
-    "OpenSketchChain",
-    "SketchPattern",
-    "SketchProfileSelection",
+    "PathBuilder",
+    "OperationReference",
+    "ProfileSelection",
     "Sphere",
     "TaperedBox",
     "Torus",
+    "ToObject",
     "Tube",
     "RectTube",
     "OvalTube",
@@ -184,6 +199,7 @@ __all__ = [
     "cadmath",
     "assembly",
     "component",
+    "cut",
     "feature",
     "half",
     "midpoint",

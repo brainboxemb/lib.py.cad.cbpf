@@ -103,7 +103,9 @@ def write_job_summary(
             )
         if step.get("source_feedback"):
             lines.append("Source feedback uses the prepared tooling interpreter.")
-        if step.get("aggregate_tooling") is False:
+        if step.get("separate_modules"):
+            lines.append("Product result only; package checks are recorded separately.")
+        elif step.get("aggregate_tooling") is False:
             lines.append(
                 "Aggregate tooling deferred; affected modules run independently."
             )

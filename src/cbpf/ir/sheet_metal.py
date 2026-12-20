@@ -7,8 +7,13 @@ from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarValue, coordinate
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
+from cbpf.ir.operations.history import (
+    OperandReference,
+    Shape3DOperationIR,
+    SourceContinuity,
+)
 from cbpf.ir.operations.origin import SourceOperationIR
-from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.path import LineSegmentIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.ir.sketch_pattern import RectangularPatternIR
@@ -20,7 +25,7 @@ from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
     from cbpf.ir.extrude import ExtrudeIR
-    from cbpf.ir.shape import BooleanIR, ShapeIR
+    from cbpf.ir.shape import BooleanIR, Shape3DIR
 
 FixedPoint = tuple[float, float] | XYZ
 FoldPoints = tuple[FixedPoint, FixedPoint]
@@ -62,8 +67,15 @@ class SheetRuleIR:
 
 
 @dataclass(frozen=True)
-class SheetBaseIR:
+class SheetBaseIR(Shape3DOperationIR):
     """One closed sketch blank and its native sheet rule intent."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored profile and rule without duplicating them."""
+        return (
+            OperandReference("profile", self.blank),
+            OperandReference("rule", self.rule),
+        )
 
     blank: SketchIR
     rule: SheetRuleIR
@@ -77,8 +89,9 @@ class SheetBaseIR:
             or self.blank.origin is not None
             or self.blank.rotation is not None
             or self.blank.patterns
+            or self.blank.open_path is not None
             or len(self.blank.entities) != 1
-            or isinstance(self.blank.entities[0], Text2DIR)
+            or isinstance(self.blank.entity_geometry(0), Text2DIR)
         ):
             raise _invalid("Sheet base requires one standalone closed XY profile.")
         if not isinstance(self.rule, SheetRuleIR):
@@ -94,8 +107,15 @@ class SheetBaseIR:
 
 
 @dataclass(frozen=True)
-class SheetContourFlangeIR:
+class SheetContourFlangeIR(Shape3DOperationIR):
     """Native sheet swept along a connected open sketch chain."""
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored guide and rule without duplicating them."""
+        return (
+            OperandReference("guide", self.contour),
+            OperandReference("rule", self.rule),
+        )
 
     contour: SketchIR
     rule: SheetRuleIR
@@ -105,7 +125,7 @@ class SheetContourFlangeIR:
 
     def __post_init__(self) -> None:
         """Validate the exact open contour and positive sweep distance."""
-        if not isinstance(self.contour, SketchIR) or self.contour.open_chain is None:
+        if not isinstance(self.contour, SketchIR) or self.contour.open_path is None:
             raise _invalid("Contour flange requires one open sketch chain.")
         if not isinstance(self.rule, SheetRuleIR):
             raise _invalid("Expected a typed sheet rule.")
@@ -131,7 +151,13 @@ class SheetContourFlangeIR:
 class SheetFoldIR(SourceOperationIR):
     """Fold one existing sheet along an exact sketch line or fixed point pair."""
 
-    source: ShapeIR
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact authored guide."""
+        return (OperandReference("guide", self.line),)
+
+    _source_continuity = SourceContinuity.RETAIN
+
+    source: Shape3DIR
     line: SketchIR | FoldPoints
     angle: ScalarValue = field(default=90, metadata={"unit_role": "deg"})
     fixed: FixedPoint | None = None
@@ -142,7 +168,7 @@ class SheetFoldIR(SourceOperationIR):
         """Validate one straight line, signed angle and persistent side intent."""
         _require_sheet(self.source)
         if isinstance(self.line, SketchIR):
-            chain = self.line.open_chain
+            chain = self.line.open_path
             if (
                 chain is None
                 or len(chain.segments) != 1
@@ -186,7 +212,13 @@ class SheetFoldIR(SourceOperationIR):
 class SheetEdgeFlangeIR(SourceOperationIR):
     """Add native flanges on authored edge picks of an existing sheet."""
 
-    source: ShapeIR
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact authored selection."""
+        return (OperandReference("selection", self.edges),)
+
+    _source_continuity = SourceContinuity.RETAIN
+
+    source: Shape3DIR
     edges: tuple[XYZ, ...] | Edges
     height: ScalarValue
     angle: ScalarValue = field(default=90, metadata={"unit_role": "deg"})
@@ -238,7 +270,13 @@ class SheetEdgeFlangeIR(SourceOperationIR):
 class SheetHemIR(SourceOperationIR):
     """Fold existing sheet edges back through 180 degrees."""
 
-    source: ShapeIR
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact authored selection."""
+        return (OperandReference("selection", self.edges),)
+
+    _source_continuity = SourceContinuity.RETAIN
+
+    source: Shape3DIR
     edges: tuple[XYZ, ...] | Edges
     length: ScalarValue
     gap: ScalarValue | None = None
@@ -276,7 +314,13 @@ class SheetHemIR(SourceOperationIR):
 class SheetPathFlangeIR(SourceOperationIR):
     """A native flange along one completed line-only sketch chain."""
 
-    source: ShapeIR
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact authored guide."""
+        return (OperandReference("guide", self.path),)
+
+    _source_continuity = SourceContinuity.RETAIN
+
+    source: Shape3DIR
     edge: XYZ
     path: SketchIR
     radius: ScalarValue | None = None
@@ -287,11 +331,11 @@ class SheetPathFlangeIR(SourceOperationIR):
         object.__setattr__(self, "edge", _fixed_point(self.edge, xyz=True))
         if (
             not isinstance(self.path, SketchIR)
-            or self.path.open_chain is None
-            or not self.path.open_chain.segments
+            or self.path.open_path is None
+            or not self.path.open_path.segments
             or any(
                 not isinstance(segment, LineSegmentIR)
-                for segment in self.path.open_chain.segments
+                for segment in self.path.open_path.segments
             )
         ):
             raise _invalid("Sheet path flange requires a finished line-only chain.")
@@ -315,7 +359,9 @@ class SheetPathFlangeIR(SourceOperationIR):
 class SheetPerforateIR(SourceOperationIR):
     """Native manufacturing perforation intent, not physical Boolean holes."""
 
-    source: ShapeIR
+    _source_continuity = SourceContinuity.RETAIN
+
+    source: Shape3DIR
     diameter: ScalarValue
     pitch: ScalarValue
     margin: ScalarValue | None = None
@@ -347,12 +393,12 @@ class SheetPerforateIR(SourceOperationIR):
         }
 
 
-def valid_sheet_history(root: ShapeIR) -> bool:
+def valid_sheet_history(root: Shape3DIR) -> bool:
     """Recognize one unshifted sheet and qualified receiver-preserving history."""
     from cbpf.ir.primitives3d.hole import CounterboreIR, HoleIR
-    from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
+    from cbpf.ir.shape import BodyPatternIR, BooleanIR, Shape3DIR
 
-    if not isinstance(root, ShapeIR):
+    if not isinstance(root, Shape3DIR):
         return False
     current = root
     seen: set[int] = set()
@@ -367,6 +413,8 @@ def valid_sheet_history(root: ShapeIR) -> bool:
             if (
                 geometry.kind != "rectangular"
                 or not geometry.has_feature_source
+                or len(geometry.operation_refs or ()) != 1
+                or geometry.suppress
                 or geometry.feature_source() is not geometry.source
                 or not isinstance(geometry.source.geometry, BooleanIR)
                 or not _is_flat_sheet_cut(geometry.source.geometry)
@@ -421,6 +469,7 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         tool.position != (0, 0, 0)
         or not isinstance(cut, ExtrudeIR)
         or cut.through_all
+        or cut.has_extended_extent
         or cut.taper_deg != 0
         or cut.profiles is not None
         or not isinstance(cut.source, SketchIR)
@@ -431,8 +480,11 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         isinstance(sketch.plane, Plane)
         and sketch.origin is None
         and sketch.rotation is None
+        and sketch.open_path is None
         and bool(sketch.entities)
-        and not any(isinstance(entity, Text2DIR) for entity in sketch.entities)
+        and not any(
+            isinstance(entity, Text2DIR) for entity in sketch.entity_geometries()
+        )
     ):
         return False
     if not sketch.patterns:
@@ -446,7 +498,7 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
         or not all(
             isinstance(pattern, RectangularPatternIR)
             and pattern.count2 == 1
-            and not pattern.source.pattern
+            and pattern.source.kind == "entity"
             and not pattern.suppress
             for pattern in sketch.patterns
         )
@@ -455,7 +507,7 @@ def is_direct_sheet_cut(geometry: BooleanIR) -> bool:
     return _full_depth_cut(cut, sketch, blank)
 
 
-def is_optional_sheet_cut(root: ShapeIR) -> bool:
+def is_optional_sheet_cut(root: Shape3DIR) -> bool:
     """Bound a switch to an ordinary full-depth cut before forming the sheet."""
     from cbpf.ir.extrude import ExtrudeIR
     from cbpf.ir.shape import BooleanIR
@@ -475,7 +527,7 @@ def is_optional_sheet_cut(root: ShapeIR) -> bool:
     )
 
 
-def _flat_sheet_base(root: ShapeIR) -> SheetBaseIR | None:
+def _flat_sheet_base(root: Shape3DIR) -> SheetBaseIR | None:
     """Find the original blank through flat cuts, never through forming."""
     from cbpf.ir.shape import BooleanIR
 
@@ -518,6 +570,7 @@ def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
         or tool.appearance is not None
         or not isinstance(cut, ExtrudeIR)
         or cut.through_all
+        or cut.has_extended_extent
         or cut.taper_deg != 0
         or cut.profiles is not None
         or not isinstance(cut.source, SketchIR)
@@ -530,7 +583,7 @@ def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
         or sketch.rotation is not None
         or sketch.patterns
         or len(sketch.entities) < 2
-        or any(isinstance(entity, Text2DIR) for entity in sketch.entities)
+        or any(isinstance(entity, Text2DIR) for entity in sketch.entity_geometries())
     ):
         return False
     lower, upper = cut.authored_interval()
@@ -542,7 +595,7 @@ def _is_flat_sheet_cut(geometry: BooleanIR) -> bool:
     )
 
 
-def _require_sheet(source: ShapeIR) -> None:
+def _require_sheet(source: Shape3DIR) -> None:
     if not valid_sheet_history(source):
         raise _invalid("Sheet continuation requires existing sheet material.")
 

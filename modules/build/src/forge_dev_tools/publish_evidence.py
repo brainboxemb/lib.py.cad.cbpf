@@ -7,10 +7,12 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+from typing import Any
 
 from forge_dev_tools.evidence import adopted_qualification
+from forge_dev_tools.evidence_archive import plan_digest
 from forge_dev_tools.layout import active_step_name, revision_step
-from forge_dev_tools.selection import select
+from forge_dev_tools.selection import RunSelection, select
 
 
 def main() -> None:
@@ -19,9 +21,17 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--accept-step", action="store_true")
     mode.add_argument("--integrated", action="store_true")
+    parser.add_argument("--publication-context", type=Path)
     args = parser.parse_args()
+    if args.publication_context and not args.integrated:
+        parser.error("Publication context requires --integrated")
     if args.integrated:
-        publish_integrated(Path.cwd())
+        origin = (
+            json.loads(args.publication_context.read_text(encoding="utf-8"))
+            if args.publication_context
+            else None
+        )
+        publish_integrated(Path.cwd(), origin=origin)
         return
     print(
         publish(
@@ -33,18 +43,32 @@ def main() -> None:
     )
 
 
-def publish_integrated(repo: Path) -> None:
+def publish_integrated(repo: Path, *, origin: dict[str, Any] | None = None) -> None:
     """Publish the integrated revision and report its explicit acceptance intent."""
     current = revision_step(repo, "HEAD")
     previous = revision_step(repo, "HEAD^1")
     if current is None:
         raise ValueError("Integrated revision has no active milestone")
+    branch = origin["ref"] if origin is not None else os.environ["GITHUB_REF_NAME"]
+    source = origin["source_sha"] if origin is not None else os.environ["GITHUB_SHA"]
     accept = current != previous
+    required_snapshot = None
+    if accept and branch == "dev":
+        parents = _git(repo, "show", "-s", "--format=%P", "HEAD").split()
+        if len(parents) == 2 and revision_step(repo, parents[1]) == current:
+            # A synchronized promotion has the old MAIN step as first parent
+            # and the already accepted DEV step as second parent.
+            required_snapshot = _snapshot_ref(repo, f"refs/tags/snapshot/{current}")
+            if required_snapshot is None:
+                raise ValueError("Synchronized DEV milestone has no archived snapshot")
+            accept = False
     evidence = publish(
         repo,
-        os.environ["GITHUB_REF_NAME"],
-        os.environ["GITHUB_SHA"],
+        branch,
+        source,
         accept_step=accept,
+        required_snapshot=required_snapshot,
+        origin=origin,
     )
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
         output.write(f"evidence_sha={evidence}\n")
@@ -53,13 +77,21 @@ def publish_integrated(repo: Path) -> None:
 
 
 def publish(
-    repo: Path, branch: str, source: str, *, accept_step: bool | None = None
+    repo: Path,
+    branch: str,
+    source: str,
+    *,
+    accept_step: bool | None = None,
+    required_snapshot: str | None = None,
+    origin: dict[str, Any] | None = None,
 ) -> str:
     """Extend the observed build branch without rewriting any historical step."""
     repo = repo.resolve()
     if branch not in {"main", "dev"} or not re.fullmatch(r"[0-9a-f]{40}", source):
         raise ValueError("Invalid publication source")
-    names = _evidence_steps(repo, branch, source, accept_step=accept_step)
+    names, separate_modules = _evidence_steps(
+        repo, branch, source, accept_step=accept_step, origin=origin
+    )
     source_ref = f"refs/heads/{branch}"
     target_ref = f"refs/heads/build/{branch}"
     refs = (source_ref, target_ref)
@@ -77,6 +109,10 @@ def publish(
         else None
     )
     frozen = _snapshot_ref(repo, tag_ref) if tag_ref else None
+    if required_snapshot is not None and (not ordinary or frozen != required_snapshot):
+        raise ValueError(
+            "Required archived snapshot differs during current publication"
+        )
     if parent:
         _git(repo, "fetch", "--depth=1", "--no-tags", "origin", target_ref)
         if _git(repo, "rev-parse", "FETCH_HEAD") != parent:
@@ -117,6 +153,22 @@ def publish(
             env=run_env,
         )
         run_tree = _git(repo, "write-tree", env=run_env)
+        module_tree = None
+        if separate_modules:
+            _git(repo, "read-tree", "--empty", env=run_env)
+            _git(
+                build,
+                f"--git-dir={git_dir}",
+                f"--work-tree={build}",
+                "add",
+                "-f",
+                "-A",
+                "--",
+                "module-evidence",
+                env=run_env,
+            )
+            combined = _git(repo, "write-tree", env=run_env)
+            module_tree = _git(repo, "rev-parse", f"{combined}:module-evidence")
         _git(repo, "read-tree", parent or "--empty", env=env)
         _git(
             repo,
@@ -144,6 +196,23 @@ def publish(
                 )
                 step_tree = _git(repo, "rev-parse", f"{run_tree}:{name}")
                 _git(repo, "read-tree", f"--prefix={name}/", step_tree, env=env)
+        if module_tree is not None:
+            destination = f"module-evidence/{'current' if ordinary else names[0]}"
+            if not ordinary and parent:
+                previous_tree = _git(repo, "ls-tree", parent, "--", destination)
+                if previous_tree and previous_tree.split()[2] != module_tree:
+                    raise ValueError("Cannot replace accepted package evidence")
+            _git(
+                repo,
+                "rm",
+                "-r",
+                "-f",
+                "--cached",
+                "--ignore-unmatch",
+                *dict.fromkeys(("module-evidence/current", destination)),
+                env=env,
+            )
+            _git(repo, "read-tree", f"--prefix={destination}/", module_tree, env=env)
         tree = _git(repo, "write-tree", env=env)
         unchanged = parent and tree == _git(repo, "rev-parse", f"{parent}^{{tree}}")
         if unchanged:
@@ -217,9 +286,97 @@ def _verify_frozen_evidence(
     return accepted
 
 
+def _validate_origin(
+    repo: Path, branch: str, source: str, origin: dict[str, Any]
+) -> None:
+    """Check the verified producer identity against the accepted checkout."""
+    if (
+        origin.get("schema") != 1
+        or origin.get("ref") != branch
+        or origin.get("source_sha") != source
+        or origin.get("head_sha") != source
+        or origin.get("event") not in {"push", "workflow_dispatch"}
+        or origin.get("pr") is not None
+        or origin.get("draft") is not False
+        or not isinstance(origin.get("repository"), str)
+        or not origin["repository"]
+        or any(
+            type(origin.get(key)) is not int or origin[key] < 1
+            for key in ("run_id", "run_attempt")
+        )
+        or origin.get("tree_sha") != _git(repo, "rev-parse", "HEAD^{tree}")
+        or origin.get("base_sha") != _git(repo, "rev-parse", "HEAD^1")
+    ):
+        raise ValueError("Publication origin differs from accepted source")
+
+
+def _validate_module_evidence(
+    repo: Path, selection: RunSelection, origin: dict[str, Any] | None
+) -> None:
+    """Bind the trusted receiver's package reports to the current product plan."""
+    if origin is None:
+        raise ValueError(
+            "Separate package checks require a verified publication origin"
+        )
+    root = repo / "build/module-evidence"
+    plan = json.loads((root / "test-plan.json").read_text(encoding="utf-8"))
+    if (
+        plan != origin
+        or plan["steps"] != selection.steps
+        or plan["module_names"] != list(selection.module_names)
+        or plan["module_static_names"] != list(selection.module_static_names)
+        or plan["module_mode"] != "installed"
+        or plan["request_source"] != "ci.yml"
+        or plan["library_tests"]
+        or any(path.is_symlink() for path in (root, *root.rglob("*")))
+    ):
+        raise ValueError("Publication package scope differs from permanent policy")
+    owners = set(selection.module_names) | set(selection.module_static_names)
+    expected_files = {"test-plan.json"}
+    if owners:
+        matrix = json.loads((root / "module-plan.json").read_text(encoding="utf-8"))
+        if (
+            matrix["parent_run"] != f"{plan['run_id']}:{plan['run_attempt']}"
+            or matrix["plan_digest"] != plan_digest(plan)
+            or matrix["source_sha"] != plan["source_sha"]
+            or matrix["tree_sha"] != plan["tree_sha"]
+            or matrix["module_names"] != plan["module_names"]
+            or matrix["module_static_names"] != plan["module_static_names"]
+            or matrix["module_mode"] != "installed"
+        ):
+            raise ValueError("Published package matrix differs from the verified plan")
+        expected_files.update(("module-plan.json", "artifacts.json"))
+        for owner in owners:
+            prefix = f"owners/{owner}/"
+            expected_files.add(prefix + "result.json")
+            if owner in selection.module_static_names:
+                expected_files.add(prefix + "static.log")
+            if owner in selection.module_names:
+                reports = [
+                    prefix + owner + extension
+                    for extension in (".xml", ".log")
+                    if (root / (prefix + owner + extension)).is_file()
+                ]
+                if len(reports) != 1:
+                    raise ValueError(f"Missing exact package report: {owner}")
+                expected_files.add(reports[0])
+    actual = {
+        path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()
+    }
+    if expected_files != actual:
+        raise ValueError("Package publication file inventory differs")
+
+
 def _evidence_steps(
-    repo: Path, branch: str, source: str, *, accept_step: bool | None = None
-) -> list[str]:
+    repo: Path,
+    branch: str,
+    source: str,
+    *,
+    accept_step: bool | None = None,
+    origin: dict[str, Any] | None = None,
+) -> tuple[list[str], bool]:
+    if origin is not None:
+        _validate_origin(repo, branch, source, origin)
     build = repo / "build"
     summary = json.loads((build / "summary.json").read_text(encoding="utf-8"))
     adoption_paths = list(build.glob("step*/adoption.json"))
@@ -231,11 +388,22 @@ def _evidence_steps(
             or accept_step is not False
             or len(adoption_paths) != 1
             or summary.get("scope") != "active-step"
-            or os.environ.get("GITHUB_ACTIONS") != "true"
-            or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
-            or os.environ.get("GITHUB_RUN_ATTEMPT") != "1"
-            or os.environ.get("GITHUB_REF_NAME") != "dev"
-            or os.environ.get("GITHUB_SHA") != source
+            or (
+                origin is None
+                and (
+                    os.environ.get("GITHUB_ACTIONS") != "true"
+                    or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+                    or os.environ.get("GITHUB_RUN_ATTEMPT") != "1"
+                    or os.environ.get("GITHUB_REF_NAME") != "dev"
+                    or os.environ.get("GITHUB_SHA") != source
+                )
+            )
+            or (
+                origin is not None
+                and (
+                    origin["event"] != "workflow_dispatch" or origin["run_attempt"] != 1
+                )
+            )
         ):
             raise ValueError(
                 "Adoption is restricted to ordinary current DEV publication"
@@ -247,8 +415,18 @@ def _evidence_steps(
         identity = adopted_qualification(manifest, verification, record)
         if (
             identity["source_sha"] != source
-            or record["validation_run_id"] != int(os.environ["GITHUB_RUN_ID"])
-            or record["binding"]["repository"] != os.environ["GITHUB_REPOSITORY"]
+            or record["validation_run_id"]
+            != (
+                origin["run_id"]
+                if origin is not None
+                else int(os.environ["GITHUB_RUN_ID"])
+            )
+            or record["binding"]["repository"]
+            != (
+                origin["repository"]
+                if origin is not None
+                else os.environ["GITHUB_REPOSITORY"]
+            )
             or record["binding"]["tree"] != _git(repo, "rev-parse", "HEAD^{tree}")
             or record["binding"]["base_sha"] != _git(repo, "rev-parse", "HEAD^1")
             or revision_step(repo, "HEAD^1") != path.parent.name
@@ -286,6 +464,8 @@ def _evidence_steps(
     selection = select(
         repo, branch, False, active_step=summary["scope"] == "active-step"
     )
+    if selection.module_policy:
+        _validate_module_evidence(repo, selection, origin)
     names = sorted(selection.steps)
     rows = summary["steps"]
     if (
@@ -307,7 +487,7 @@ def _evidence_steps(
             or manifest["gates"] != dict.fromkeys(selection.steps[name], "passed")
         ):
             raise ValueError(f"Unqualified evidence: {name}")
-    return names
+    return names, selection.module_policy
 
 
 def _remote_refs(repo: Path, refs: tuple[str, str]) -> dict[str, str]:

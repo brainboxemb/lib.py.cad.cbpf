@@ -1,14 +1,14 @@
-"""Editable native sketch lettering."""
+"""Editable sketch lettering."""
 
-from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives2d.shape import Shape2D
-from cbpf.frontend.sketch import active_sketch
-from cbpf.ir.sketch import Text2DIR
+from cbpf.frontend.construction.primitives2d import text_entity
+from cbpf.frontend.construction.sketch import active_sketch
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape2d import Shape2D
 from cbpf.shared.diagnostics import ForgeError
 
 
 class Text2D(Shape2D):
-    """Author text in an explicit face sketch for engraving or raised letters."""
+    """Author editable text in an explicit sketch for extruded lettering."""
 
     def __init__(
         self, text: str, *, height: Scalar = 6.0, font: str = "DejaVu Sans Bold"
@@ -17,7 +17,7 @@ class Text2D(Shape2D):
         if active_sketch() is None:
             raise ForgeError(
                 "INVALID_TEXT",
-                "Text2D requires an explicit Sketch; standalone extrusion is deferred.",
+                "Text2D requires an explicit Sketch.",
                 "model_definition",
             )
-        super().__init__(Text2DIR(text, dimension_value(height), font))
+        super().__init__(text_entity(text, height, font))

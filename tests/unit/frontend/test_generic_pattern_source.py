@@ -15,7 +15,7 @@ from cbpf.ir.shape import BodyPatternIR
 def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):
     """Given: An applied material operation or an earlier edge modifier.
     When: Select that exact source using each public pattern mode.
-    Then: Store the same neutral operation offset, not a legacy cut index.
+    Then: Store the same exact receiver offset for every pattern mode.
     """
     base = Box(80, 60, 10)
     if source_kind == "additive":
@@ -53,20 +53,20 @@ def test_new_source_selection_keeps_exact_receiver_operation(kind, source_kind):
     pattern = result.to_ir().geometry
     assert isinstance(pattern, BodyPatternIR)
     assert pattern.feature_source() is applied.to_ir()
-    assert pattern.operation_ref == offset
-    assert pattern.source_step is None
-    assert pattern.feature is None
-    assert pattern.to_dict()["operation_ref"] == offset
-    assert "source_step" not in pattern.to_dict()
+    assert pattern.operation_refs == (offset,)
+    assert pattern.to_dict()["operation_refs"] == [offset]
 
 
-def test_legacy_named_direct_and_body_selectors_keep_wire_format():
+@pytest.mark.parametrize("composed", [False, True])
+def test_named_and_direct_sources_share_one_serialized_reference(composed):
     """Given: A named cut and a body-pattern receiver.
     When: Select the cut by handle or source or omit the source.
-    Then: Retain the exact preexisting serialization and identity.
+    Then: Both handles serialize identically and body patterns have no references.
     """
     base = Box(60, 40, 8)
     tool = Cylinder(d=5, h=20)
+    if composed:
+        tool = tool + Cylinder(d=3, h=20).move(x=2)
     with feature("Bore") as named:
         applied = base - tool
     direct = applied.linear_pattern(tool, count=2, spacing=12).to_ir().geometry
@@ -77,13 +77,11 @@ def test_legacy_named_direct_and_body_selectors_keep_wire_format():
 
     assert direct.feature_source() is applied.to_ir()
     assert labeled.feature_source() is applied.to_ir()
-    assert direct.to_dict()["source_step"] == 0
-    assert labeled.to_dict()["feature"] == "Bore"
-    assert body.to_dict()["feature"] is None
-    for pattern in (direct, labeled, body):
-        assert "operation_ref" not in pattern.to_dict()
-    assert "source_step" not in labeled.to_dict()
-    assert "source_step" not in body.to_dict()
+    assert direct.to_dict() == labeled.to_dict()
+    assert direct.to_dict()["operation_refs"] == [0]
+    assert direct.feature_source().feature_name == "Bore"
+    assert body.operation_refs is None
+    assert "operation_refs" not in body.to_dict()
 
 
 def test_exact_applied_result_selects_repeated_placed_source():
@@ -99,7 +97,7 @@ def test_exact_applied_result_selects_repeated_placed_source():
         second.linear_pattern(boss, count=2, spacing=12)
     pattern = second.linear_pattern(first, count=2, spacing=12).to_ir().geometry
     assert pattern.feature_source() is first.to_ir()
-    assert pattern.operation_ref == 1
+    assert pattern.operation_refs == (1,)
 
 
 def test_foreign_placed_operand_rejected_before_registration():
@@ -170,3 +168,95 @@ def test_modifier_source_rejects_foreign_component(kind):
                 applied.linear_pattern(foreign, count=2, spacing=20)
             assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
             assert tuple(roots.values()) == (applied,)
+
+
+@pytest.mark.parametrize("kind", ["linear", "rectangular", "circular", "path"])
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.verifies("VER-SOLPAT-GROUP-IDENTITY", id="TEST-SOLPAT-GROUP-IDENTITY")
+def test_grouped_sources_keep_exact_timeline_order(kind, reverse):
+    """Given: A hole and its two dependent chamfers.
+    When: Select the three sources in either order using each public mode.
+    Then: Store the same exact timeline-ordered operation references.
+    """
+    base = Box(80, 60, 10)
+    hole = Hole(d=6).on(base.top, x=-20, y=-15)
+    cut = base + hole
+    top = cut.chamfer(0.5, edges=[(-17, -15, 5)])
+    bottom = top.chamfer(0.5, edges=[(-17, -15, -5)])
+    sources = (bottom, top, hole) if reverse else [hole, top, bottom]
+    if kind == "linear":
+        result = bottom.linear_pattern(sources, count=2, spacing=20)
+    elif kind == "rectangular":
+        result = bottom.rectangular_pattern(sources, count=(2, 2), spacing=20)
+    elif kind == "circular":
+        result = bottom.circular_pattern(sources, count=3)
+    else:
+        with Sketch("Path") as path:
+            Polygon2D([(0, 0), (100, 0), (100, 60), (0, 60)])
+        result = bottom.path_pattern(sources, path=path, count=2, spacing=20)
+
+    pattern = result.to_ir().geometry
+    assert isinstance(pattern, BodyPatternIR)
+    assert pattern.operation_refs == (2, 1, 0)
+    assert tuple(map(id, pattern.feature_sources())) == tuple(
+        id(item.to_ir()) for item in (cut, top, bottom)
+    )
+    assert pattern.to_dict()["operation_refs"] == [2, 1, 0]
+
+
+@pytest.mark.parametrize("case", ["empty", "duplicate", "alias", "unapplied"])
+@pytest.mark.verifies("VER-SOLPAT-GROUP-INVALID", id="TEST-SOLPAT-GROUP-INVALID")
+def test_invalid_group_rejected_before_registration(case):
+    """Given: One applied cut and an exact modifier result.
+    When: Select an empty, repeated or unrelated source sequence.
+    Then: Reject the group without registering a new root.
+    """
+    with collect_roots() as roots:
+        base = Box(80, 60, 10)
+        hole = Hole(d=6).on(base.top, x=-20, y=-15)
+        cut = base + hole
+        top = cut.chamfer(0.5, edges=[(-17, -15, 5)])
+        other = Hole(d=6).at(-20, -15, 5)
+        sources = {
+            "empty": [],
+            "duplicate": [hole, hole],
+            "alias": [hole, cut],
+            "unapplied": [top, other],
+        }[case]
+        before = tuple(roots.values())
+        with pytest.raises(ForgeError) as caught:
+            top.rectangular_pattern(sources, count=(2, 2), spacing=20)
+        assert caught.value.code == "INVALID_FEATURE"
+        assert tuple(roots.values()) == before
+
+
+def test_single_item_sequence_preserves_existing_wire_format():
+    """Given: One applied hole.
+    When: Select it directly and in a one-item sequence.
+    Then: Preserve the existing single-source wire format exactly.
+    """
+    base = Box(60, 40, 8)
+    hole = Hole(d=6).on(base.top)
+    cut = base + hole
+    direct = cut.linear_pattern(hole, count=2, spacing=12).to_ir()
+    sequence = cut.linear_pattern([hole], count=2, spacing=12).to_ir()
+    assert sequence.to_dict() == direct.to_dict()
+
+
+def test_group_rejects_foreign_source_before_registration():
+    """Given: A local applied hole and an operand from a different component.
+    When: Request a group containing both operands.
+    Then: Reject cross-component ownership without registering a new root.
+    """
+    with collect_roots():
+        with collect_component():
+            foreign = Hole(d=5).at(0, 0, 4)
+        with collect_component() as roots:
+            base = Box(60, 40, 8)
+            local = Hole(d=5).on(base.top)
+            cut = base + local
+            before = tuple(roots.values())
+            with pytest.raises(ForgeError) as caught:
+                cut.rectangular_pattern([local, foreign], count=(2, 2), spacing=12)
+            assert caught.value.code == "CROSS_COMPONENT_REFERENCE"
+            assert tuple(roots.values()) == before

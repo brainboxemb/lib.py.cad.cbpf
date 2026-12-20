@@ -1,18 +1,50 @@
 """Neutral planar profile interface and shared coordinate invariants."""
 
 import math
-from abc import ABC, abstractmethod
+from abc import abstractmethod
+from typing import Literal, Self
 
-from cbpf.ir.scalar import ScalarIR, scalar_value
+from cbpf.ir.geometry import Shape2DIR
+from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 
-class ProfileIR(ABC):
-    """Base for immutable planar material expressions."""
+class Entity2DIR(Shape2DIR):
+    """Positioned planar entity with immutable local geometry."""
+
+    def entity_geometry(self) -> Self:
+        """Return this already positioned entity without copying it."""
+        return self
+
+    def is_profile_expression(self) -> bool:
+        """Ordinary planar entities define material; paths may override this role."""
+        return True
+
+    @property
+    @abstractmethod
+    def position(self) -> tuple[float | ScalarIR, float | ScalarIR]:
+        """Expose the concrete entity's authored local coordinates."""
+        ...
 
     @abstractmethod
-    def to_dict(self) -> dict[str, object]:
-        """Serialize the authored expression."""
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this concrete immutable entity at an absolute XY position."""
+        ...
+
+    def solver_curve_kind(self) -> Literal["line", "circle", "arc", "unsupported"]:
+        """Classify a curve for the existing sketch relationship scope."""
+        return "unsupported"
+
+    def solver_seed_values(self) -> tuple[float | ScalarIR, ...]:
+        """Refuse entities outside the existing related-sketch seed scope."""
+        raise invalid_solver_seed("Unsupported related sketch seed.")
+
+    def translated(self, x: float | ScalarIR, y: float | ScalarIR) -> Self:
+        """Translate symbolically through the common immutable entity contract."""
+        px, py = self.position
+        return self.with_position((add_scalar(px, x), add_scalar(py, y)))
 
 
 def numeric_point(
@@ -41,6 +73,22 @@ def validate_position(
         )
 
 
+def validate_arc_points(
+    start: tuple[float | ScalarIR, float | ScalarIR],
+    end: tuple[float | ScalarIR, float | ScalarIR],
+    through: tuple[float | ScalarIR, float | ScalarIR],
+) -> None:
+    """Check the three defining points of an authored circular arc."""
+    a, b, t = numeric_point(start), numeric_point(end), numeric_point(through)
+    if t in (a, b):
+        raise invalid_contour("Arc through point must differ from its endpoints.")
+    x, y = a
+    ex, ey = b
+    tx, ty = t
+    if (ex - x) * (ty - y) == (ey - y) * (tx - x):
+        raise invalid_contour("Arc points must not be collinear.")
+
+
 def validate_label(name: str) -> None:
     """Require a nonempty semantic label."""
     if not isinstance(name, str) or not name.strip():
@@ -50,3 +98,8 @@ def validate_label(name: str) -> None:
 def invalid_contour(message: str) -> ForgeError:
     """Construct the common contour invariant diagnostic."""
     return ForgeError("INVALID_CONTOUR", message, "model_definition")
+
+
+def invalid_solver_seed(message: str) -> ForgeError:
+    """Report unsupported authored geometry for a related sketch seed."""
+    return ForgeError("INVALID_SKETCH_DIMENSION", message, "model_definition")

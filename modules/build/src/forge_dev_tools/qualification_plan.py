@@ -25,12 +25,17 @@ def build_checks(
     complete_docs: bool = True,
     fast_source: bool = False,
     aggregate_tooling: bool = True,
+    separate_modules: bool = False,
 ) -> list[Check]:
     """Construct the ordered checks for the selected layers and source layout."""
     host = sys.executable
     ordered = step == root and (root / "modules/build").is_dir()
     if ordered:
         validate_layer_order(layers)
+    if separate_modules:
+        if not ordered:
+            raise ValueError("Separate module checks require the active source root")
+        aggregate_tooling = False
     if fast_source and set(layers) & {"integration", "backend"}:
         raise ValueError("Source feedback cannot run integration or native tests")
     python = host if fast_source else python_executable(dev)
@@ -47,7 +52,8 @@ def build_checks(
             str(step / "tests"),
             str(step / "examples"),
         )
-        paths += tuple(map(str, (*tool_sources(root), *_tool_tests(root))))
+        if not separate_modules:
+            paths += tuple(map(str, (*tool_sources(root), *_tool_tests(root))))
         checks.extend(
             [
                 Check("lint", "static", (host, "-m", "ruff", "check", *paths)),
@@ -160,7 +166,7 @@ def build_checks(
                             else ()
                         ),
                         str(step / "src"),
-                        *map(str, tool_sources(root)),
+                        *(() if separate_modules else map(str, tool_sources(root))),
                     ),
                     dev_needs,
                 ),
@@ -198,11 +204,13 @@ def build_checks(
                 )
             )
         checks.extend(_api_checks(root, step, tests, stop))
-    if "static" in layers and test_config_path(step, "composition.yml").is_file():
+    if {"static", "backend"} & set(layers) and test_config_path(
+        step, "composition.yml"
+    ).is_file():
         checks.append(
             Check(
                 "composition_contract",
-                "static",
+                "static" if "static" in layers else "backend",
                 (
                     host,
                     "-m",

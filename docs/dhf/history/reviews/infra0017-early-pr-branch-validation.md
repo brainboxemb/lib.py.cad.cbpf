@@ -2,13 +2,19 @@
 
 Accepted on DEV on 2026-12-09. [Issue #745](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/745), [PR #748](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/748), Change 0345, parent #374. No modeling milestone advancement.
 
-## Delivered
+## Result and engineering significance
+
+The earlier invalid-branch incident consumed 429 runner-seconds across jobs, including 120.7 s of CAD. The correction moves an existing rejection before costly execution. This is a prevented-work mechanism; no deliberately rejected live CAD run or measured counterfactual elapsed saving is claimed.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 The original incident #738 used a review/ branch contrary to AGENTS.md. The merge refusal was correct. It occurred after software qualification had already run. Move the existing branch-role check to the first step after checkout in both qualify-read-only and module selection. The same merge policy function decides ordinary branch roles. The existing read-only resolution review route remains available only for its existing valid same-repository reference pattern; ordinary merge authorization remains unchanged. Manual dispatch and permanent push behavior are unchanged. No new allowed branch prefix, workflow, configuration file, product behavior or test scope.
 
 The tests cover the actual incident and replacement branch names, permitted permanent lane pairs, resolution-review restrictions, missing/invalid resolution references, and non-PR dispatch. Draft and Ready events are exercised. Existing merge tests still reject review/ and resolve/ as ordinary merge candidates. The two workflow steps passed before installation in the valid PR. No deliberately invalid live CAD run was launched; rejection is established by the actual preflight code and offline tests, not by an observed rejected GitHub job.
 
-## Accepted qualification
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |
