@@ -150,7 +150,9 @@ def require_published(repo: str, plan: dict, evidence: str) -> str:
     step = next(iter(plan["steps"]))
     if not plan["steps"][step]:
         raise pr_followup.NotEligible("No product checks in publication")
-    root = pr_followup.api(repo, f"git/trees/{evidence}")
+    commit = pr_followup.api(repo, f"git/commits/{evidence}")
+    tree_sha = pr_followup.exact_sha(commit["tree"]["sha"])
+    root = pr_followup.api(repo, f"git/trees/{tree_sha}")
     folders = [
         row["sha"] for row in root["tree"]
         if row["path"] == "module-evidence" and row["type"] == "tree"
