@@ -1789,7 +1789,10 @@ The prepared Shape3DOperationIR remains the operation object; there is no
 second mutable frontend operation graph. Public Sketch.extrude(),
 Shape2D.extrude(), Sketch.revolve() and Loft() retain their signatures.
 Sketch sheet creation and contour flange also use the existing material
-commit path. The operation-specific code resolves authored inputs;
+commit path. The public methods delegate authored-input conversion and source validation
+to the operation modules. Sheet creation and contour flange share one sheet-rule
+constructor; fold, edge flange, hem, path flange and perforate share the receiver
+check. Edge flange and hem use the same edge selection conversion.
 create_solid() in frontend/shapes/shape3d.py wraps the original operation
 in Shape3DIR and delegates to the atomic material application commit. That commit
 owns root consumption, exact owner identity and feature capture.
@@ -1802,8 +1805,8 @@ sequenceDiagram
     participant O as ExtrudeIR
     participant C as shape3d.create_solid
     participant A as shape3d._commit_application
-    F->>F: Check exact authored owner and public selection
-    F->>E: Prepared source and normalized extent
+    F->>E: Authored owner, extent and public selection
+    E->>E: Check owner and normalize inputs
     E->>O: Construct and validate operation
     E->>C: Original operation and participant
     C->>A: Shape3DIR and exact consumed roots
@@ -1813,10 +1816,12 @@ sequenceDiagram
 
 | Module | Responsibility |
 | --- | --- |
-| operations/application.py | Existing Operand protocol and prepared Application contract |
+| operations/application.py | Operand protocol, prepared Application contract, Boolean and joint-cut preparation, and exact receiver-chain validation |
 | shapes/shape3d.py | Adapt a prepared solid operation to the existing atomic material commit |
-| operations/extrusion.py | Shared creation of ExtrudeIR and public extent/reference conversion |
+| operations/extrusion.py | Planar and sketch extrusion authoring, shared extent/reference conversion and exact profile selection |
+| operations/revolve.py | Completed sketch, axis and sweep conversion |
 | operations/loft.py | Existing public Loft factory and exact ordered section validation |
+| operations/sheet_metal.py | Sheet creation, shared rule and receiver validation, and typed sheet operation construction |
 
 The root exports retain Loft and ToObject. The existing
 cbpf.frontend.operations imports retain the original protocol and

@@ -16,12 +16,12 @@ from cbpf.frontend.named_references import (
     segments,
     vertices,
 )
-from cbpf.frontend.parameters import Scalar, dimension_value
+from cbpf.frontend.operations.sheet_metal import sheet_from_path
+from cbpf.frontend.parameters import Scalar
 from cbpf.frontend.shapes.shape2d import Shape2D
-from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
 from cbpf.ir.primitives2d.path import PathIR
-from cbpf.ir.sheet_metal import SheetContourFlangeIR, SheetRuleIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 
@@ -92,20 +92,15 @@ class Path2D(Shape2D):
         reverse: bool = False,
     ) -> Shape3D:
         """Create a native sheet along the open chain."""
-        owner = self._open_owner()
-        require_owned(owner)
-        sketch = owner.to_ir()
-        rule = SheetRuleIR(
-            rule_name,
-            dimension_value(thickness),
-            dimension_value(bend_radius),
-            dimension_value(k_factor),
-        )
-        return create_solid(
-            SheetContourFlangeIR(
-                sketch, rule, dimension_value(distance), flip, reverse
-            ),
-            owner,
+        return sheet_from_path(
+            self,
+            distance=distance,
+            thickness=thickness,
+            bend_radius=bend_radius,
+            k_factor=k_factor,
+            rule_name=rule_name,
+            flip=flip,
+            reverse=reverse,
         )
 
     @classmethod

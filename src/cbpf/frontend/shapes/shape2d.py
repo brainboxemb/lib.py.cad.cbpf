@@ -7,7 +7,7 @@ from typing import Self
 
 from cbpf.frontend.authoring import register, require_owned
 from cbpf.frontend.construction.sketch import _scope_error, active_sketch
-from cbpf.frontend.operations.extrusion import create_extrusion, extrusion_distance
+from cbpf.frontend.operations.extrusion import extrude_planar
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.shapes.shape import Shape
 from cbpf.frontend.shapes.shape3d import Shape3D
@@ -99,11 +99,7 @@ class Shape2D(Shape):
         Returns:
             A new solid preserving the authored extrusion intent.
         """
-        require_owned(self)
-        extent = extrusion_distance(distance)
-        return create_extrusion(
-            self.to_ir(), self, extent, dir=dir, name=name, taper_deg=taper_deg
-        )
+        return extrude_planar(self, distance, dir=dir, name=name, taper_deg=taper_deg)
 
     def _current_entity(self) -> Shape2DIR:
         """Resolve the current authored expression without keeping a second copy."""

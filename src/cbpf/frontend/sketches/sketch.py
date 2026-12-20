@@ -6,37 +6,30 @@ from dataclasses import dataclass
 from types import TracebackType
 from typing import TYPE_CHECKING
 
-from cbpf.frontend.authoring import atomic_registration, register, require_owned
+from cbpf.frontend.authoring import atomic_registration, register
 from cbpf.frontend.axis_line import AxisLine
 from cbpf.frontend.construction.path import PathBuilder
 from cbpf.frontend.construction.sketch import SketchBuilder, _scope_error, active_sketch
-from cbpf.frontend.operations.extrusion import (
-    ExtentSide,
-    create_extrusion,
-    extrusion_distance,
-)
+from cbpf.frontend.operations.extrusion import ExtentSide, extrude_sketch
 from cbpf.frontend.operations.pattern import (
     sketch_circular_pattern,
     sketch_linear_pattern,
     sketch_mirror,
     sketch_rectangular_pattern,
 )
-from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
-from cbpf.ir.construction_plane import ConstructionPlaneIR
+from cbpf.frontend.operations.revolve import revolve_sketch
+from cbpf.frontend.operations.sheet_metal import sheet_from_sketch
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir.profile_selection import (
     PatternProfileSelectionIR,
-    PointProfileSelectionIR,
     ProfileSelectionIR,
     selectable_grid,
 )
-from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import Face, Reference
-from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
 from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.ir.sketch_pattern import LocalSourceIR, SketchOperationIR
-from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.axis import Axis
 from cbpf.shared.geometry.direction import Direction
 from cbpf.shared.geometry.plane import ConstructionPlane, Plane
@@ -154,15 +147,13 @@ class Sketch:
         Returns:
             The authored native sheet body.
         """
-        require_owned(self)
-        blank = self.to_ir()
-        rule = SheetRuleIR(
-            rule_name,
-            dimension_value(thickness),
-            dimension_value(bend_radius),
-            dimension_value(k_factor),
+        return sheet_from_sketch(
+            self,
+            thickness=thickness,
+            bend_radius=bend_radius,
+            k_factor=k_factor,
+            rule_name=rule_name,
         )
-        return create_solid(SheetBaseIR(blank, rule), self)
 
     def extrude(
         self,
@@ -197,36 +188,13 @@ class Sketch:
             An extrusion Shape3D, including separate independent text solids,
             or a deferred through-all tool for subtraction.
         """
-        require_owned(self)
-        if (
-            through_all
-            or (isinstance(distance, tuple) and any(side is None for side in distance))
-        ) and name is not None:
-            raise ForgeError(
-                "INVALID_EXTRUDE",
-                "A through-all tool cannot have a name.",
-                "model_definition",
-            )
-        extent = extrusion_distance(distance)
-        selection: ProfileSelectionIR | None = None
-        if isinstance(profiles, ProfileSelection):
-            if profiles._owner is not self:
-                raise _scope_error("Profile selection belongs to another Sketch.")
-            selection = profiles._intent
-        elif profiles is not None:
-            if not isinstance(profiles, list):
-                raise _scope_error(
-                    "Expected a list of profile points or grid selection."
-                )
-            selection = PointProfileSelectionIR(tuple(profiles))
-        return create_extrusion(
-            self.to_ir(),
+        return extrude_sketch(
             self,
-            extent,
+            distance,
+            through_all=through_all,
             dir=dir,
             name=name,
-            through_all=through_all,
-            selection=selection,
+            profiles=profiles,
             taper_deg=taper_deg,
             start_offset=start_offset,
             from_object=from_object,
@@ -253,25 +221,7 @@ class Sketch:
         Returns:
             A Shape3D, usable directly in an explicit join or cut.
         """
-        require_owned(self)
-        source = self.to_ir()
-        if isinstance(axis, Axis):
-            positioned = (
-                isinstance(source.plane, ConstructionPlaneIR)
-                or source.origin is not None
-                or source.rotation is not None
-            )
-            origin = source.standard_origin() if positioned else (0, 0, 0)
-            line = AxisLineIR(origin, axis.unit_vector())
-        elif isinstance(axis, AxisLine):
-            line = axis._intent
-        else:
-            raise ForgeError(
-                "INVALID_REVOLVE", "Expected Axis or AxisLine.", "model_definition"
-            )
-        return create_solid(
-            RevolveIR(source, line, dimension_value(angle), sym), self, name=name
-        )
+        return revolve_sketch(self, axis=axis, angle=angle, sym=sym, name=name)
 
     def linear_pattern(
         self,

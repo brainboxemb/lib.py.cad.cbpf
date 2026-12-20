@@ -1,7 +1,12 @@
 """Author one solid extrusion from a completed planar source."""
 
-from dataclasses import dataclass
+from __future__ import annotations
 
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+from cbpf.frontend.authoring import require_owned
+from cbpf.frontend.construction.sketch import _scope_error
 from cbpf.frontend.construction_plane import plane_intent
 from cbpf.frontend.parameters import Scalar, dimension_value
 from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
@@ -9,11 +14,15 @@ from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue
 from cbpf.ir.extrude import ExtentSideIR, ExtrudeIR, ToObjectIR
 from cbpf.ir.geometry import Shape2DIR
-from cbpf.ir.profile_selection import ProfileSelectionIR
+from cbpf.ir.profile_selection import PointProfileSelectionIR, ProfileSelectionIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.direction import Direction
 from cbpf.shared.geometry.plane import ConstructionPlane, Plane
+
+if TYPE_CHECKING:
+    from cbpf.frontend.shapes.shape2d import Shape2D
+    from cbpf.frontend.sketches.sketch import ProfileSelection, Sketch
 
 
 @dataclass(frozen=True)
@@ -84,6 +93,80 @@ def create_extrusion(
         to_next=to_next,
     )
     return create_solid(operation, participant, name=name)
+
+
+def extrude_planar(
+    owner: Shape2D,
+    distance: Scalar | tuple[Scalar, Scalar],
+    *,
+    dir: Direction | None = None,
+    name: str | None = None,
+    taper_deg: Scalar = 0,
+) -> Shape3D:
+    """Author a solid extrusion from an independent planar source."""
+    require_owned(owner)
+    extent = extrusion_distance(distance)
+    return create_extrusion(
+        owner.to_ir(),
+        owner,
+        extent,
+        dir=dir,
+        name=name,
+        taper_deg=taper_deg,
+    )
+
+
+def extrude_sketch(
+    owner: Sketch,
+    distance: Scalar | tuple[ExtentSide, ExtentSide] | None = None,
+    *,
+    through_all: bool = False,
+    dir: Direction | None = None,
+    name: str | None = None,
+    profiles: list[tuple[float, float]] | ProfileSelection | None = None,
+    taper_deg: Scalar = 0,
+    start_offset: Scalar = 0,
+    from_object: Plane | ConstructionPlane | None = None,
+    to_next: bool = False,
+) -> Shape3D:
+    """Author a solid extrusion with the exact sketch and region selection."""
+    from cbpf.frontend.sketches.sketch import ProfileSelection
+
+    require_owned(owner)
+    if (
+        through_all
+        or (isinstance(distance, tuple) and any(side is None for side in distance))
+    ) and name is not None:
+        raise ForgeError(
+            "INVALID_EXTRUDE",
+            "A through-all tool cannot have a name.",
+            "model_definition",
+        )
+    extent = extrusion_distance(distance)
+    selection: ProfileSelectionIR | None = None
+    if isinstance(profiles, ProfileSelection):
+        if profiles._owner is not owner:
+            raise _scope_error("Profile selection belongs to another Sketch.")
+        selection = profiles._intent
+    elif profiles is not None:
+        if not isinstance(profiles, list):
+            raise _scope_error(
+                "Expected a list of profile points or grid selection."
+            )
+        selection = PointProfileSelectionIR(tuple(profiles))
+    return create_extrusion(
+        owner.to_ir(),
+        owner,
+        extent,
+        dir=dir,
+        name=name,
+        through_all=through_all,
+        selection=selection,
+        taper_deg=taper_deg,
+        start_offset=start_offset,
+        from_object=from_object,
+        to_next=to_next,
+    )
 
 
 def _side(value: ExtentSide) -> ExtentSideIR:

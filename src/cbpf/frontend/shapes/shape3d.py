@@ -10,7 +10,6 @@ from cbpf.frontend.authoring import (
     active_owner_roots,
     atomic_registration,
     register,
-    require_application,
     require_body_copy_source,
     require_final_configuration,
     require_material_roots,
@@ -28,6 +27,11 @@ from cbpf.frontend.named_references import (
     vertices,
 )
 from cbpf.frontend.operations import Application, Operand
+from cbpf.frontend.operations.application import (
+    apply_operand,
+    joint_cut,
+    prepare_boolean,
+)
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.edits import parameter_edit
 from cbpf.frontend.pattern_inputs import rectangular_inputs
@@ -37,13 +41,11 @@ from cbpf.frontend.transformations.rotation import rotation_arguments
 from cbpf.ir.component import validate_owner
 from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
 from cbpf.ir.operations.history import (
-    Continuity,
     MaterialUse,
     Relation,
     RestrictedMaterial,
     Shape3DOperationIR,
     is_pattern_source,
-    lineage_of,
     resolve_applied,
     restricted_material,
 )
@@ -56,12 +58,10 @@ from cbpf.ir.shape import (
     BodyMirrorIR,
     BodyPatternIR,
     BodyRenameIR,
-    BooleanIR,
     DraftIR,
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
-    JointCutIR,
     Reference,
     ScalarValue,
     ScalarXYZ,
@@ -75,11 +75,6 @@ from cbpf.ir.shape import (
 )
 from cbpf.ir.sheet_metal import (
     FixedPoint,
-    SheetEdgeFlangeIR,
-    SheetFoldIR,
-    SheetHemIR,
-    SheetPathFlangeIR,
-    SheetPerforateIR,
     is_optional_sheet_cut,
     valid_sheet_history,
 )
@@ -112,29 +107,7 @@ def cut(*, targets: tuple[Shape3D, ...], tool: Shape3D) -> Shape3D:
     Raises:
         ForgeError: Invalid ownership, operand identity or final metadata.
     """
-    if (
-        not isinstance(targets, tuple)
-        or len(targets) < 2
-        or not all(isinstance(target, Shape3D) for target in targets)
-        or not isinstance(tool, Shape3D)
-        or len({id(target) for target in targets}) != len(targets)
-        or any(target is tool for target in targets)
-    ):
-        raise ForgeError(
-            "INVALID_BOOLEAN",
-            "Joint cut requires distinct authored targets and a separate tool.",
-            "model_definition",
-        )
-    operands = (*targets, tool)
-    for operand in operands:
-        operand._require_scalar_result()
-    remaining = _require_exclusive_roots(
-        *operands, operation="Joint cut", code="INVALID_BOOLEAN"
-    )
-    intent = Shape3DIR(
-        JointCutIR(tuple(target.to_ir() for target in targets), tool.to_ir())
-    )
-    return _commit_exclusive(intent, remaining, *operands)
+    return joint_cut(targets=targets, tool=tool)
 
 
 class Shape3D(Shape):
@@ -1034,41 +1007,16 @@ class Shape3D(Shape):
         Returns:
             The same sheet body with its authored fold history.
         """
-        from cbpf.frontend.primitives2d.path import Path2D
+        from cbpf.frontend.operations.sheet_metal import fold_sheet
 
-        self._require_scalar_result()
-        require_application(self)
-        if isinstance(line, Path2D):
-            owner = line._open_owner()
-            require_application(owner)
-            sketch = owner.to_ir()
-            if sketch.open_path is not line.to_ir():
-                raise ForgeError(
-                    "INVALID_SHEET_METAL",
-                    "Expected the exact completed fold line.",
-                    "model_definition",
-                )
-            intent = SheetFoldIR(
-                self._intent, sketch, dimension_value(angle), fixed, position, flip
-            )
-            prepared = Shape3DIR(intent, name=self.name)
-            return _commit_application((prepared,), self, owner)
-        if not isinstance(line, (list, tuple)) or len(line) != 2:
-            raise ForgeError(
-                "INVALID_SHEET_METAL",
-                "Fold requires a sketch line or two fixed points.",
-                "model_definition",
-            )
-        intent = SheetFoldIR(
-            self._intent,
-            (line[0], line[1]),
-            dimension_value(angle),
-            fixed,
-            position,
-            flip,
+        return fold_sheet(
+            self,
+            line=line,
+            angle=angle,
+            fixed=fixed,
+            position=position,
+            flip=flip,
         )
-        prepared = Shape3DIR(intent, name=self.name)
-        return _commit_application((prepared,), self)
 
     def flange(
         self,
@@ -1093,22 +1041,17 @@ class Shape3D(Shape):
         Returns:
             The same sheet body with its authored flange history.
         """
-        self._require_scalar_result()
-        require_application(self)
-        selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
-        if isinstance(selection, Edges):
-            selection = self._normalize_edges(selection)
-        intent = SheetEdgeFlangeIR(
-            self._intent,
-            tuple(selection) if isinstance(selection, (tuple, list)) else selection,
-            dimension_value(height),
-            dimension_value(angle),
-            height_from,
-            position,
-            flip,
+        from cbpf.frontend.operations.sheet_metal import flange_sheet
+
+        return flange_sheet(
+            self,
+            edges=edges,
+            height=height,
+            angle=angle,
+            height_from=height_from,
+            position=position,
+            flip=flip,
         )
-        prepared = Shape3DIR(intent, name=self.name)
-        return _commit_application((prepared,), self)
 
     def hem(
         self,
@@ -1129,20 +1072,9 @@ class Shape3D(Shape):
         Returns:
             The same sheet body with its authored hem history.
         """
-        self._require_scalar_result()
-        require_application(self)
-        selection = Edges.from_anchor(edges) if isinstance(edges, Anchor) else edges
-        if isinstance(selection, Edges):
-            selection = self._normalize_edges(selection)
-        intent = SheetHemIR(
-            self._intent,
-            tuple(selection) if isinstance(selection, (tuple, list)) else selection,
-            dimension_value(length),
-            None if gap is None else dimension_value(gap),
-            flip,
-        )
-        prepared = Shape3DIR(intent, name=self.name)
-        return _commit_application((prepared,), self)
+        from cbpf.frontend.operations.sheet_metal import hem_sheet
+
+        return hem_sheet(self, edges=edges, length=length, gap=gap, flip=flip)
 
     def path_flange(
         self,
@@ -1161,33 +1093,9 @@ class Shape3D(Shape):
         Returns:
             The same sheet body with its authored path flange history.
         """
-        from cbpf.frontend.primitives2d.path import Path2D
+        from cbpf.frontend.operations.sheet_metal import path_flange_sheet
 
-        self._require_scalar_result()
-        require_application(self)
-        if not isinstance(path, Path2D):
-            raise ForgeError(
-                "INVALID_SHEET_METAL",
-                "Sheet path flange requires a finished line-only chain.",
-                "model_definition",
-            )
-        owner = path._open_owner()
-        require_application(owner)
-        sketch = owner.to_ir()
-        if sketch.open_path is not path.to_ir():
-            raise ForgeError(
-                "INVALID_SHEET_METAL",
-                "Expected the exact completed path flange chain.",
-                "model_definition",
-            )
-        intent = SheetPathFlangeIR(
-            self._intent,
-            edge,
-            sketch,
-            None if radius is None else dimension_value(radius),
-        )
-        prepared = Shape3DIR(intent, name=self.name)
-        return _commit_application((prepared,), self, owner)
+        return path_flange_sheet(self, edge=edge, path=path, radius=radius)
 
     def perforate(
         self,
@@ -1209,17 +1117,11 @@ class Shape3D(Shape):
             The same sheet body with authored manufacturing intent, not
             physical holes in its 3D boundary representation.
         """
-        self._require_scalar_result()
-        require_application(self)
-        intent = SheetPerforateIR(
-            self._intent,
-            dimension_value(diameter),
-            dimension_value(pitch),
-            None if margin is None else dimension_value(margin),
-            pattern,
+        from cbpf.frontend.operations.sheet_metal import perforate_sheet
+
+        return perforate_sheet(
+            self, diameter=diameter, pitch=pitch, margin=margin, pattern=pattern
         )
-        prepared = Shape3DIR(intent, name=self.name)
-        return _commit_application((prepared,), self)
 
     def to_ir(self) -> Shape3DIR:
         """Return the immutable intent; no second tree is built."""
@@ -1371,54 +1273,10 @@ class Shape3D(Shape):
         return self.to_ir()
 
     def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
-        self._require_scalar_result()
-        require_application(self)
-        operation: Literal["join", "cut", "intersect"]
-        if relation is Relation.JOIN:
-            operation = "join"
-        elif relation is Relation.CUT:
-            operation = "cut"
-        else:
-            assert relation is Relation.INTERSECT
-            operation = "intersect"
-        intent = Shape3DIR(
-            BooleanIR(receiver, self.to_ir(), operation), name=receiver.name
-        )
-        return Application((intent,), (self,))
+        return prepare_boolean(self, receiver, relation)
 
     def _apply_operand(self, other: object, relation: Relation) -> Shape3D:
-        if not isinstance(other, Operand) or not other._accepts_relation(relation):
-            return NotImplemented
-        self._require_scalar_result()
-        require_application(self)
-        application = other._apply_to(self.to_ir(), relation)
-        if (
-            not isinstance(application, Application)
-            or not isinstance(application.steps, tuple)
-            or not application.steps
-            or not all(isinstance(step, Shape3DIR) for step in application.steps)
-            or not isinstance(application.consumed, tuple)
-            or not all(isinstance(root, Shape3D) for root in application.consumed)
-        ):
-            raise ForgeError(
-                "INVALID_FEATURE", "Invalid prepared application.", "model_definition"
-            )
-        require_application(*application.consumed)
-        previous = self.to_ir()
-        for intent in application.steps:
-            lineage = lineage_of(intent)
-            if (
-                lineage is None
-                or lineage.receiver is not previous
-                or lineage.continuity is not Continuity.SAME
-            ):
-                raise ForgeError(
-                    "INVALID_FEATURE",
-                    "Invalid applied receiver chain.",
-                    "model_definition",
-                )
-            previous = intent
-        return _commit_application(application.steps, self, *application.consumed)
+        return apply_operand(self, other, relation)
 
     def _pattern_source(
         self,
