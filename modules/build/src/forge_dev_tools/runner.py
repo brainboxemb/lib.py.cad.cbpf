@@ -307,6 +307,8 @@ def run_step(
             and modern_root
             and ("backend" not in layers or bool(models.requested))
         )
+        if os.environ.get("CR0457_INVENTORY_AUDIT") == "1":
+            aggregate_tooling = True
         if fast_source:
             # Source feedback is not an installed-package qualification.
             env["PYTHONPATH"] = os.pathsep.join(
