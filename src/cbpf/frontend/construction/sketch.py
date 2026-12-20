@@ -34,6 +34,7 @@ class SketchBuilder:
         origin: tuple[Scalar, Scalar, Scalar] | None,
         rotation: tuple[float, float, float] | None,
     ) -> None:
+        """Validate the workplane and initialize empty owner-local construction."""
         self._offset = dimension_value(offset)
         self._origin: (
             tuple[float | ScalarIR, float | ScalarIR, float | ScalarIR] | None
