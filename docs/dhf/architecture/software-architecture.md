@@ -69,6 +69,7 @@ implementation: it exports the frontend module itself.
 | --- | --- | --- |
 | Public modeling | [frontend/](../../../src/cbpf/frontend/) | Public objects, operation authoring, exact ownership and root registration |
 | Common body facade | [frontend/shapes/shape3d.py](../../../src/cbpf/frontend/shapes/shape3d.py) | Authored body identity, composition, placement and operation entry points; primitive constructors depend on this common class |
+| Construction | [frontend/construction/](../../../src/cbpf/frontend/construction/) | Typed primitive input conversion and temporary sketch builder; no separate model or root registry |
 | Scalar authoring | [frontend/parameters/](../../../src/cbpf/frontend/parameters/) | Public symbolic expressions, declaration tracking, CAD math, compensation and conversion of authored edits |
 | Neutral model | [ir/](../../../src/cbpf/ir/) | Immutable geometry and operation descriptions, parameters, references and component relations |
 | Shared values | [shared/](../../../src/cbpf/shared/) | Geometry vocabulary, frames and diagnostics |
@@ -185,7 +186,9 @@ exports refer directly to the same Shape3D class.
 
 ```mermaid
 flowchart LR
-    Primitive["Primitive constructors"] --> Body["shapes/shape3d.py: Shape3D"]
+    Primitive["Primitive constructors"] --> Construction["construction/primitives3d.py: typed IR"]
+    Primitive --> Body["shapes/shape3d.py: Shape3D"]
+    Construction --> IR
     Sketch["Sketch / loft"] --> Body
     Components["Component authoring"] --> Body
     Body --> Operand["Operand / Application"]
@@ -193,10 +196,11 @@ flowchart LR
     Body --> IR["Neutral Shape3DIR"]
 ```
 
-The shared application commit in Shape3D registers the result
-and any intermediate authored identities atomically. Boolean applications,
-Move, Scale, Split and joint cut use this commit; exclusive operations
-add their existing current-root and metadata preflight. Selecting a
+Typed construction functions convert dimensions and return IR without
+registering a model object. The public primitive keeps its original class.
+The shared application commit in Shape3D registers primitives, single-result
+operations and any intermediate authored identities atomically. Exclusive
+operations add their existing current-root and metadata preflight. Selecting a
 Split role activates both sibling roots in an enclosing atomic scope.
 A failed authoring commit restores root/owner registration and feature
 capture. This is a Python authoring guarantee, not a CAD transaction.
@@ -214,12 +218,12 @@ classDiagram
 
 ### 2.4 Sketch ownership (current implementation)
 
-[Sketch](../../../src/cbpf/frontend/sketch.py) collects planar geometry and
-operations in one local coordinate system. Entering a Sketch sets the active
-context; on successful exit the sketch creates an immutable SketchIR and
-registers it with the current model owner. The context is restored in a
-finally block, including on an exception or an unfinished chain. A completed
-sketch can supply a profile or guide to a solid operation.
+[Sketch](../../../src/cbpf/frontend/sketches/sketch.py) collects planar geometry and
+sketch-level operations in one local coordinate system. Its
+[SketchBuilder](../../../src/cbpf/frontend/construction/sketch.py) owns the
+temporary workplane, entity expressions, pattern list and unfinished chain.
+The builder also owns the single active context. A completed sketch supplies
+a profile or guide to a solid operation; it no longer retains its builder.
 
 ```mermaid
 classDiagram
@@ -228,67 +232,72 @@ class Sketch {
     +chain()
     +extrude()
     +revolve()
-    +sheet_metal()
     +to_ir()
 }
-class SketchChain {
-    +line_to()
-    +tangent_arc_to()
+class SketchBuilder {
+    +append_entity()
+    +resolve_entity()
+    +append_operation()
     +finish()
 }
-class OpenSketchChain {
-    +contour_flange()
-}
-class SketchPattern {
-    +select()
-    +exclude()
-}
-class SketchProfileSelection
 class Shape2D {
     +move()
     +extrude()
     +to_ir()
 }
 class SketchIR
+class SketchChain
+class OpenSketchChain
 class OpenChainIR
-class PatternProfileSelectionIR
+class SketchPattern
+class SketchProfileSelection
 class Shape2DIR
 class SketchOperationIR
-Sketch --> "0..1" SketchChain : current builder
-SketchChain --> "1" Sketch : exact owner
-SketchChain --> "0..1" OpenChainIR : completed chain
-SketchChain ..> OpenSketchChain : finish creates
-OpenSketchChain --> "1" Sketch : exact owner
-OpenSketchChain --> "1" OpenChainIR : same completed chain
-Sketch ..> SketchPattern : creates handle
-SketchPattern --> "1" Sketch : exact owner
-SketchPattern ..> SketchProfileSelection : select or exclude
-SketchProfileSelection --> "1" Sketch : exact owner
-SketchProfileSelection --> "1" PatternProfileSelectionIR
-Shape2D --> "0..1" Sketch : optional owner
-Sketch --> "0..*" Shape2DIR : ordered entity expressions
-Sketch --> "0..*" SketchOperationIR : ordered patterns
+Sketch --> "0..1" SketchBuilder : during construction
 Sketch --> "0..1" SketchIR : completed value
+SketchBuilder --> "0..*" Shape2DIR : current expressions
+SketchBuilder --> "0..*" SketchOperationIR : ordered patterns
+SketchBuilder --> "0..1" SketchChain : unfinished or completed chain
+SketchChain --> Sketch : exact owner
+SketchChain ..> OpenSketchChain : finish creates
+OpenSketchChain --> Sketch : exact owner
+OpenSketchChain --> OpenChainIR : completed chain
+Shape2D --> "0..1" Sketch : owner and index
+SketchPattern --> Sketch : owner and operation index
+SketchPattern ..> SketchProfileSelection : select or exclude
+SketchProfileSelection --> Sketch : exact owner
+SketchIR --> "0..*" Shape2DIR : immutable expressions
+SketchIR --> "0..*" SketchOperationIR : immutable patterns
 ```
 
-All five Sketch-domain classes currently reside in frontend/sketch.py.
-[Shape2D](../../../src/cbpf/frontend/shapes/shape2d.py) represents either
-an independent planar value or an entity owned by an active sketch.
-A sketch-owned entity moves in place; independent planar transformations
-return a new value. The pattern and selection handles refer to their
-original sketch, rather than a second geometry object. See
-[Geometry and assembly operation ownership](#geometry-and-assembly-operation-ownership)
-for the neutral SketchIR and operation classes.
+[Shape2D](../../../src/cbpf/frontend/shapes/shape2d.py) holds its own IR
+outside a sketch. Inside a sketch it holds the owner and local index only.
+Move and in-place mirror update that index with an operation that retains
+its original source; an independent copy receives a new index. Named
+contour reads resolve the current expression during construction or in the
+completed IR. Pattern handles use a separate operation index.
 
-The scope is one module-level ContextVar. Shape2D currently imports that
-private variable and the private context diagnostic; Sketch in turn uses
-a deferred Shape2D import to check pattern source identity. These module
-dependencies are distinct from the intentional object ownership links
-above. The current module combines scope, chain, pattern and selection
-responsibilities. This is an open source-organization defect tracked by
-[#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842) and
-[Change 0455](../changes/0455-sketch-package-ownership.md); the proposed
-common frontend Shape base is implemented by A01. Sketch remains a separate work area. A02 defines the common IR geometry and operation contracts. The remaining ownership and construction changes are proposed in A03–A10.
+```mermaid
+flowchart TD
+    E["Enter Sketch"] --> B["Activate builder"]
+    B --> A["Append entity or sketch operation"]
+    A --> F["Finish immutable SketchIR"]
+    F --> R["Register root in owner transaction"]
+    R --> S["Release builder and restore scope"]
+    B -. "Exception / incomplete chain" .-> X["No completed IR or root"]
+    F -. "Validation failure" .-> X
+    R -. "Registration failure: rollback" .-> X
+    X --> S
+```
+
+All public sketch-domain classes remain together in
+`frontend/sketches/sketch.py` until the separate path and selection
+changes in [CR 0455](../changes/0455-sketch-package-ownership.md).
+Other frontend objects query the active scope through the construction
+module's accessor. The construction module imports its public owner types
+only for type checking; there is no runtime reverse dependency or old
+forwarding module. The compiler and solid operations consume the completed
+SketchIR, not the builder.
 
 ## 3. Model intent, identity and history
 
@@ -1263,8 +1272,12 @@ Relative placement and backend assembly scheduling fold the same
 original owner entries through OwnerPoses. The state is transient;
 it stores immutable pose values keyed by exact occurrence identity,
 not another history. OccurrenceIR owns copy-time or fresh identity
-inheritance and PlacementIR applies its original action through Pose.
-Joint and pattern actions do not alter this authored pre-joint state.
+inheritance. PlacementIR retains authored XYZ for move, rotate and at;
+align and on retain only their exact support/child datums and authored
+offset. The IR calculates the pose from the preceding owner state, and the
+SolidCraft planner consumes that result. No second relative XYZ or rotation
+snapshot is stored. Joint and pattern actions do not alter this authored
+pre-joint state.
 Native placement suppression, scheduling and joint realization remain
 backend responsibilities. No new public modeling behavior is added.
 
@@ -1806,8 +1819,9 @@ placement, sketch, component and backend work is open.
 The current architecture separates the major layers, but physical module
 ownership is not yet consistent within them. The frontend Shape3D
 implementation in shapes/shape3d.py still has multiple responsibilities. The Sketch
-module also combines distinct owners and exposes private scope state to
-planar geometry; see [Sketch ownership](#24-sketch-ownership-current-implementation).
+module now separates its construction scope and mutable entity storage;
+path and selection handles remain pending their existing planned changes.
+See [Sketch ownership](#24-sketch-ownership-current-implementation).
 The ir/shape.py module still combines body, operation, placement and
 reference responsibilities. These are known structural debts, not evidence
 that the desired decomposition is already implemented.
