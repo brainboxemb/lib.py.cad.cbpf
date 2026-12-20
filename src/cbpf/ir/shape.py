@@ -305,7 +305,7 @@ class Shape3DIR(ShapeIR):
     def absolute_placement_coordinates(
         self, target: ScalarXYZ, anchor: Anchor | str | None
     ) -> tuple[ScalarXYZ, ScalarXYZ]:
-        """Resolve the requested and current coordinates of the same datum."""
+        """Resolve desired and current coordinates of the authored local origin."""
         restriction = restricted_material(self)
         if restriction is RestrictedMaterial.SCALED:
             raise _scale_result_reference()
@@ -338,9 +338,9 @@ class Shape3DIR(ShapeIR):
                 self.center_position(),
                 _anchor_offset(self.primitive_geometry(), _anchor(anchor)),
             )
-        else:
-            datum = self.origin_coordinates()
-        return target, datum
+            origin = self.origin_coordinates()
+            return add_xyz(target, subtract_xyz(origin, datum)), origin
+        return target, self.origin_coordinates()
 
     def scale_pivot_relative(self, pivot: ScalePivot) -> ScalarXYZ:
         """Ask the exact producer for a point relative to the authored origin."""
@@ -1127,13 +1127,10 @@ class Position3DIR(Translation3DIR):
 
     def origin_coordinates(self) -> ScalarXYZ:
         """Return the requested origin without adding a cancelling displacement."""
-        wanted, datum = self.source.absolute_placement_coordinates(
-            self.target, self.anchor
-        )
-        origin = self.source.origin_coordinates()
-        if datum == origin:
-            return wanted
-        return add_xyz(wanted, subtract_xyz(origin, datum))
+        if self.anchor is None:
+            return self.target
+        wanted, _ = self.source.absolute_placement_coordinates(self.target, self.anchor)
+        return wanted
 
     def to_dict(self) -> dict[str, object]:
         """Retain the absolute coordinates and selected datum, not a derived offset."""
