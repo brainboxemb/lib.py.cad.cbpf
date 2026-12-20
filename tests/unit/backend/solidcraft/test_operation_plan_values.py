@@ -455,9 +455,7 @@ def test_literal_move_after_relative_placement_preserves_command(operation):
     """
     support = Shape3DIR(BoxIR(60, 40, 10))
     child = Shape3DIR(BoxIR(4, 6, 8))
-    placed = Shape3DIR(
-        operation(Reference(support, "top"), Reference(child, "bottom"))
-    )
+    placed = Shape3DIR(operation(Reference(support, "top"), Reference(child, "bottom")))
     first = placed.translated(2, 3, 4)
     moved = first.translated(1, -2, 3)
     old = replace(placed, position=(3, 1, 7))
