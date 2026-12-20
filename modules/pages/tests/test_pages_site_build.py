@@ -120,20 +120,34 @@ def test_missing_reference_is_not_advertised(tmp_path):
 
 
 @pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
-@pytest.mark.parametrize("route,excluded", [("", False), ("history/", False), ("dev/", True), ("dev/history/", True), ("test/", True), ("pr/", True)])
+@pytest.mark.parametrize(
+    "route,excluded",
+    [
+        ("", False),
+        ("history/", False),
+        ("dev/", True),
+        ("dev/history/", True),
+        ("test/", True),
+        ("pr/", True),
+    ],
+)
 def test_rendered_googlebot_policy(tmp_path, route, excluded):
     project = tmp_path / "hugo"
     partial = project / "layouts/_partials/custom/head-end.html"
     partial.parent.mkdir(parents=True)
     shutil.copyfile(ROOT / "site/shared/layouts/_partials/custom/head-end.html", partial)
-    template = '<html><head>{{ partial "custom/head-end.html" . }}</head><body>Page</body></html>'
+    template = (
+        '<html><head>{{ partial "custom/head-end.html" . }}</head><body>Page</body></html>'
+    )
     for name in ("home.html", "page.html"):
         (project / "layouts" / name).write_text(template)
     (project / "content").mkdir()
     (project / "content/reference.md").write_text("---\ntitle: Reference\n---\nReference")
     base = "https://brainboxemb.github.io/lib.py.cad.cbpf/" + route
     (project / "hugo.toml").write_text(f'baseURL = "{base}"\n')
-    subprocess.run(["hugo", "--source", str(project)], check=True, capture_output=True)
+    subprocess.run(
+        ["hugo", "--source", str(project)], check=True, capture_output=True
+    )
     for name in ("index.html", "reference/index.html"):
         page = (project / "public" / name).read_text()
         assert page.count('<meta name="googlebot" content="noindex, follow">') == int(excluded)
