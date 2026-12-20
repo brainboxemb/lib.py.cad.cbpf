@@ -61,7 +61,7 @@ def test_circular_and_mirror_chain_retains_source():
         seed.move(x=5)
         sketch.mirror(row, Axis.X)
     ir = sketch.to_ir()
-    assert ir.patterns[1].source.pattern
+    assert ir.patterns[1].source.kind == "operation"
     assert ir.patterns[1].source.index == 0
     assert len(ir.operations) == 2
     assert ir.operation_source(ir.operations[0]) is ir.entities[0]
