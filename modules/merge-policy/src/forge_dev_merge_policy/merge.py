@@ -579,7 +579,9 @@ def pr_paths(repo, pr):
 
 def expected_module_owners(repo, source, paths, base_config, candidate_config):
     """Resolve required scope from metadata only, preserving the accepted minimum."""
-    from forge_dev_tools.module_selection import load_modules, resolve_policy_modules
+    from forge_dev_tools.module_selection import (
+        load_modules, resolve_module_request, resolve_policy_modules,
+    )
 
     folders = request(repo, f"contents/modules?ref={exact_sha(source)}")
     if not isinstance(folders, list) or not 0 < len(folders) < 1000:
@@ -606,13 +608,7 @@ def expected_module_owners(repo, source, paths, base_config, candidate_config):
         else:
             # First activation must not weaken the existing Ready gate.
             selected.update(("common", "verification", "documentation", "build", "merge-policy"))
-            selected.update(resolve_policy_modules(
-                modules,
-                {"modules": {"draft": "auto",
-                             "ready": {"required": [], "affected": True},
-                             "permanent": {"required": [], "affected": False}}},
-                "ready", paths,
-            ))
+            selected.update(resolve_module_request(modules, "auto", paths))
         if not selected <= modules.keys():
             raise Refused("An accepted required package owner is missing.")
         return tuple(sorted(selected))

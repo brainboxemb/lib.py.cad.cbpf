@@ -262,7 +262,10 @@ def select(
             )
         elif not (focus or explicit or all_steps):
             module_names = resolve_policy_modules(
-                modules, config, "ready" if event_name == "pull_request" else "permanent", paths
+                modules,
+                config,
+                "ready" if event_name == "pull_request" else "permanent",
+                paths,
             )
             module_mode = "installed"
             pages_preview = event_name == "pull_request" and preview_paths_changed(

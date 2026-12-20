@@ -194,5 +194,7 @@ def resolve_policy_modules(
     """Resolve mandatory and affected owners with the common selection rules."""
     policy = read_module_policy(config, mode)
     required = resolve_module_request(modules, policy["required"])
-    affected = resolve_module_request(modules, "auto", paths) if policy["affected"] else ()
+    affected = (
+        resolve_module_request(modules, "auto", paths) if policy["affected"] else ()
+    )
     return tuple(sorted(set(required) | set(affected)))
