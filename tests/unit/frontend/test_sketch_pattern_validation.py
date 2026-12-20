@@ -283,3 +283,28 @@ def test_pattern_retains_local_address_after_source_move():
     assert pattern.source.index == 0
     assert not pattern.source.pattern
     assert intent.entity_geometry(0) == Circle2DIR(8, (5, 3))
+
+
+def test_chained_pattern_keeps_operation_indices_after_entity_moves():
+    """Given: A circle and an associative circular pattern followed by a mirror.
+    When: Move the seed again and append another independent entity.
+    Then: Preserve the entity address, pattern address and exact history.
+    """
+    with Sketch() as sketch:
+        seed = Circle2D(d=8).move(x=30)
+        initial = seed.to_ir()
+        row = sketch.circular_pattern(seed, count=3, angle=180)
+        sketch.mirror(row, Axis.X)
+        seed.move(y=5)
+        Circle2D(d=4).move(x=-20)
+    intent = sketch.to_ir()
+    pattern, mirror = intent.operations
+    moved = intent.entity_source(0)
+    assert isinstance(moved, Move2DIR)
+    assert moved.source is initial
+    assert intent.entity_source(1) is not moved
+    assert intent.operation_source(pattern) is moved
+    assert intent.operation_source(mirror) is pattern
+    assert pattern.source.to_dict() == {"kind": "entity", "index": 0}
+    assert mirror.source.to_dict() == {"kind": "pattern", "index": 0}
+    assert intent.entity_geometry(0) == Circle2DIR(8, (30, 5))

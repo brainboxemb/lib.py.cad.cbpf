@@ -25,6 +25,7 @@ from cbpf.ir.primitives2d.contour import (
     ContourVertexIR,
     LineSegmentIR,
 )
+from cbpf.ir.sketch_pattern import CircularPatternIR, PatternSourceIR, SketchMirrorIR
 from cbpf.shared.geometry import Axis, Plane
 
 
@@ -297,3 +298,25 @@ def test_literal_moved_primitive_tool_keeps_direct_command(operation) -> None:
     assert result.geometry.right is tool
     assert tool.operations[1] is first.geometry
     assert tool.operations[2] is tool.geometry
+
+
+def test_moved_sketch_pattern_chain_keeps_same_command_plan() -> None:
+    """Given: A circle with two retained moves and a chained pattern and mirror.
+    When: Translate the retained and equivalent positioned sketch.
+    Then: Keep the evaluated circle and both original local source addresses.
+    """
+    seed = Circle2DIR(8)
+    moved = Move2DIR(Move2DIR(seed, (30, 0)), (0, 5))
+    pattern = CircularPatternIR(PatternSourceIR(0), 3, (0, 0), 180)
+    mirror = SketchMirrorIR(PatternSourceIR(0, True), "X")
+    sketch = SketchIR("Owner", Plane.XY, (moved,), (pattern, mirror))
+    baseline = SketchIR(
+        "Owner", Plane.XY, (Circle2DIR(8, (30, 5)),), (pattern, mirror)
+    )
+    translator = SketchTranslator()
+    plan = translator.translate(sketch)
+    assert plan == translator.translate(baseline)
+    assert plan[1].to_dict()["params"]["center"] == [30, 5]
+    assert sketch.operation_source(pattern) is moved
+    assert sketch.operation_source(mirror) is pattern
+    assert sketch.entity_source(0) is moved
