@@ -913,7 +913,13 @@ class ShapeTranslator:
             )
         if isinstance(
             geometry,
-            (BodyMirrorIR, Translation3DIR, BodyRenameIR, BodyRotateIR, FeatureMirrorIR),
+            (
+                BodyMirrorIR,
+                Translation3DIR,
+                BodyRenameIR,
+                BodyRotateIR,
+                FeatureMirrorIR,
+            ),
         ):
             return plan_transform(
                 shape, geometry, position, _PlanContext(self, commands, copies)

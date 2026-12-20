@@ -399,7 +399,7 @@ def test_symbolic_absolute_target_preserves_parameter_and_command() -> None:
     operation = Position3DIR(seed, (target, 0, 0))
     placed = Shape3DIR(operation)
     model = ModelIR((placed,))
-    assert model.parameters[0] is target
+    assert model.parameters == (target,)
     assert operation.target[0] is target
     assert placed.origin_coordinates()[0] is target
     assert scalar_value(operation.displacement()[0]) == 12
