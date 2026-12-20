@@ -117,6 +117,10 @@ def test_candidate_produces_its_own_site(slot, tmp_path, monkeypatch, actual_hug
     assert (projection / "source/README.md").read_text() == "Exact candidate source"
     assert "candidate-only-template" in (site / "index.html").read_text()
     assert "trusted-template" not in (site / "index.html").read_text()
+    if actual_hugo:
+        assert '<meta name="googlebot" content="noindex, follow">' in (
+            site / "index.html"
+        ).read_text()
     assert _git(origin, "show-ref") == before
 
     main_blob = _git(origin, "rev-parse", "gh-pages:index.html")
@@ -224,6 +228,8 @@ def test_only_matching_qualification_wakes_test():
 
 def _site(root: Path, marker: str) -> None:
     _write(root / "site/shared/common.toml", "")
+    partial = Path("site/shared/layouts/_partials/custom/head-end.html")
+    _write(root / partial, (Path(__file__).resolve().parents[3] / partial).read_text())
     _write(
         root / "site/current/hugo.toml",
         'baseURL = "https://example.invalid/cbpf/"\n'
@@ -234,7 +240,8 @@ def _site(root: Path, marker: str) -> None:
     )
     _write(
         root / "site/current/layouts/home.html",
-        f"<!doctype html><html><body>{marker} {{{{ .Content }}}}</body></html>",
+        '<!doctype html><html><head>{{ partial "custom/head-end.html" . }}</head>'
+        f"<body>{marker} {{{{ .Content }}}}</body></html>",
     )
     _write(root / "site/current/layouts/section.html", "{{ .Content }}")
     _write(
