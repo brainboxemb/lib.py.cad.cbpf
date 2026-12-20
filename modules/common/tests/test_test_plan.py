@@ -81,14 +81,17 @@ def test_draft_no_work_keeps_pr_head_base_and_draft(checkout: Path, monkeypatch)
     assert plan["ref"] == "issue/7" and plan["module_mode"] == "source"
 
 
-def test_handoff_exposes_exact_source_and_only_required_followup(checkout: Path, monkeypatch):
+def test_handoff_exposes_exact_source_and_only_required_followup(
+    checkout: Path, monkeypatch
+):
     monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
     output = checkout / "output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     plan = no_work_plan(checkout)
     write_handoff(checkout)
     assert output.read_text().splitlines() == [
-        f"source={plan['source_sha']}", "followup=true"
+        f"source={plan['source_sha']}",
+        "followup=true",
     ]
     plan["module_mode"] = "source"
     (checkout / "build/test-plan.json").write_text(json.dumps(plan))
