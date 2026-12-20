@@ -1,5 +1,6 @@
 """Verify the completion trigger without GitHub writes."""
 
+import base64
 import copy
 import json
 import os
@@ -149,7 +150,7 @@ class FollowupTests(unittest.TestCase):
                 module_plan["plan_digest"] = receipt["plan_digest"] = followup.plan_digest(fork)
                 with self.assertRaisesRegex(followup.NotEligible, "does not match"):
                     followup.verify_module_results(self.repo, fork, "124:1")
-                run.update(head_branch="main", head_sha="e" * 40)
+                run.update(head_branch="dev", head_sha="e" * 40)
                 self.assertEqual(
                     followup.verify_module_results(self.repo, fork, "124:1")["results"]["ci"]["receipt"],
                     receipt,
@@ -210,7 +211,7 @@ class FollowupTests(unittest.TestCase):
             with self.assertRaisesRegex(followup.NotEligible, "newer"):
                 followup.resolve(self.repo, "123:1", allow_fork=True)
 
-    def test_fork_receiver_uses_main_definition_without_fork_publication(self):
+    def test_fork_receiver_uses_dev_definition_without_fork_publication(self):
         self.fork_source()
         with patch.object(followup, "api", side_effect=self.api):
             _, plan = followup.parent_context(self.repo, "123:1")
@@ -218,7 +219,7 @@ class FollowupTests(unittest.TestCase):
         with patch.object(followup, "request_once") as request:
             followup.dispatch_resolved(self.repo, plan)
             request.assert_called_once_with(
-                self.repo, plan, "module-tests.yml", "main",
+                self.repo, plan, "module-tests.yml", "dev",
                 "Packages after 123:1", parent_run="123:1",
             )
             request.reset_mock()
@@ -227,7 +228,7 @@ class FollowupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "output"
             env = {"RUNNER_TEMP": directory, "GITHUB_OUTPUT": str(output),
-                   "GITHUB_SHA": "f" * 40, "GITHUB_REF_NAME": "main"}
+                   "GITHUB_SHA": "f" * 40, "GITHUB_REF_NAME": "dev"}
             with patch.dict(os.environ, env), \
                  patch.object(followup, "load_parent_plan", return_value=plan):
                 followup.write_plan_context(self.repo, "123:1")
@@ -318,7 +319,7 @@ class FollowupTests(unittest.TestCase):
             request.reset_mock()
             followup.deliver(self.repo, plan, "124:1")
             request.assert_called_once_with(
-                self.repo, plan, "publish-results.yml", "main",
+                self.repo, plan, "publish-results.yml", "dev",
                 "Publish results after 123:1", parent_run="123:1", module_run="124:1",
             )
 
@@ -356,13 +357,37 @@ class FollowupTests(unittest.TestCase):
                                           plan["ref"], "Packages after 123:1", parent_run="123:1")
             request.assert_not_called()
             with patch.object(followup, "api", return_value=[{"workflow_runs": []}]), \
-                 patch.object(followup, "load_parent_plan", return_value=plan):
+                 patch.object(followup, "load_parent_plan", return_value=plan), \
+                 patch.object(followup, "require_implementation") as implementation:
                 followup.request_once(self.repo, plan, "module-tests.yml",
                                       plan["ref"], "Packages after 123:1", parent_run="123:1")
+            implementation.assert_called_once_with(self.repo, "module-tests.yml", plan["ref"], self.head)
             request.assert_called_once_with(
                 "module-tests.yml", plan["ref"], repository=self.repo,
                 strict=True, parent_run="123:1",
             )
+
+    def test_registration_only_and_unlisted_workflows_are_not_dispatched(self):
+        def entry(data):
+            return {"type": "file", "encoding": "base64", "size": len(data),
+                    "content": base64.b64encode(data).decode()}
+
+        for data in (b"# STUB\nname: Module Tests\n", b"name: Module Tests\n"):
+            with patch.object(followup, "api", side_effect=[
+                {"object": {"sha": self.head}}, entry(data),
+            ]):
+                if data.startswith(b"# STUB"):
+                    with self.assertRaisesRegex(followup.NotEligible, "not been promoted"):
+                        followup.require_implementation(self.repo, "module-tests.yml", "dev")
+                else:
+                    followup.require_implementation(self.repo, "module-tests.yml", "dev")
+        with patch.object(followup, "api") as api:
+            with self.assertRaisesRegex(followup.NotEligible, "not allowed"):
+                followup.require_implementation(self.repo, "unknown.yml", "dev")
+            api.assert_not_called()
+        with patch.object(followup, "api", return_value={"object": {"sha": self.head}}):
+            with self.assertRaisesRegex(followup.NotEligible, "moved"):
+                followup.require_implementation(self.repo, "module-tests.yml", "dev", self.base)
 
     def test_completion_never_falls_back_when_resolved_plan_is_missing(self):
         self.job["steps"] = [{"name": followup.RESOLVED_SIGNAL, "conclusion": "success"}]

@@ -387,7 +387,7 @@ class ModuleAcceptanceTests(unittest.TestCase):
         matrix = {
             "id": 103, "run_number": 3, "run_attempt": 1,
             "display_title": "Packages after 100:1",
-            "head_branch": "main", "head_sha": "f" * 40,
+            "head_branch": "dev", "head_sha": "f" * 40,
         }
         with patch.object(policy, "ci_config", return_value=self.config), \
              patch.object(policy, "pr_paths", return_value=("modules/ci/src/a.py",)), \
@@ -401,7 +401,7 @@ class ModuleAcceptanceTests(unittest.TestCase):
             result = policy.require_module_acceptance(REPO, self.pr, run, self.commit)
             self.assertEqual(result["run_id"], 103)
             verify.assert_called_once_with(REPO, self.plan, "103:1")
-            self.assertIn("branch=main", collect.call_args.args[1])
+            self.assertIn("branch=dev", collect.call_args.args[1])
             self.assertNotIn("head_sha=", collect.call_args.args[1])
 
 

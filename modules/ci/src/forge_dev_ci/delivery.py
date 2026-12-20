@@ -256,7 +256,7 @@ def request_delivery(repo: str, plan: dict, evidence: str, accept: bool, checkou
             raise pr_followup.NotEligible("Publication acceptance intent differs")
         if accept:
             request_workflow(
-                "archive.yml", "main", repository=repo, strict=True,
+                "archive.yml", "dev", repository=repo, strict=True,
                 mode="automatic", parent_run=parent,
                 source_sha=plan["source_sha"], evidence_sha=evidence,
             )
@@ -279,7 +279,7 @@ def request_delivery(repo: str, plan: dict, evidence: str, accept: bool, checkou
 def request_agent(repo: str, parent: str, source: str, evidence: str) -> None:
     """Request agent delivery only after the applicable archive barrier."""
     request_workflow(
-        "publish-agent.yml", "main", repository=repo, strict=True,
+        "publish-agent.yml", "dev", repository=repo, strict=True,
         parent_run=parent, source_sha=source, evidence_sha=evidence, software="true",
     )
 
@@ -295,6 +295,9 @@ def main() -> None:
         plan = prepare_publication(
             repo, parent, os.environ["MODULE_RUN"], Path(os.environ["STAGING"])
         )
+        if (os.environ["GITHUB_REF_NAME"] != plan["ref"]
+                or os.environ["GITHUB_SHA"] != plan["source_sha"]):
+            raise pr_followup.NotEligible("Receiver differs from the accepted producer ref")
         with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as out:
             out.write(f"source={plan['source_sha']}\n")
     elif operation == "install":
@@ -317,6 +320,8 @@ def main() -> None:
             repo, parent, source, evidence,
             archive=operation == "archive", software=software == "true",
         )
+        if os.environ["GITHUB_REF_NAME"] != "dev" or os.environ["GITHUB_SHA"] != source:
+            raise pr_followup.NotEligible("Receiver differs from the accepted DEV source")
         if operation == "after-archive":
             request_agent(repo, parent, source, evidence)
         elif operation == "after-agent":

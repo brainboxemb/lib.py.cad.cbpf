@@ -45,7 +45,8 @@ class WorkflowTests(unittest.TestCase):
                 self.assertEqual(set(config["jobs"]), {job_name})
                 job = config["jobs"][job_name]
                 self.assertEqual(config["permissions"], {"contents": "read"})
-                self.assertIn("github.ref_name == 'main'", job["if"])
+                self.assertIn("github.ref_name == 'dev'", job["if"])
+                self.assertEqual("github.ref_name == 'main'" in job["if"], filename == "publish-results.yml")
                 self.assertNotIn("needs", job)
                 self.assertEqual(job["permissions"]["contents"], "write")
                 steps = job["steps"]

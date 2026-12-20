@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   publish-agent:
-    if: github.ref_name == 'main' && github.ref_type == 'branch'
+    if: github.ref_name == 'dev' && github.ref_type == 'branch'
     runs-on: ubuntu-latest
     permissions:
       contents: write

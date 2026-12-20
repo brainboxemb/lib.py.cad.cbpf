@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   publish-results:
-    if: github.ref_name == 'main' && github.ref_type == 'branch'
+    if: (github.ref_name == 'main' || github.ref_name == 'dev') && github.ref_type == 'branch'
     runs-on: ubuntu-latest
     permissions:
       contents: write

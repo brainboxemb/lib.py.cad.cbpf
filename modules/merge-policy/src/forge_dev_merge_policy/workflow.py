@@ -174,7 +174,7 @@ def archive_receiver(repository: str, command: Dispatch) -> Dispatch:
     if not re.search(r"(?m)^  archive-accepted:", archive):
         raise ValueError("No accepted archive receiver")
     require_ref(repository, "dev", sha)
-    return Dispatch("archive.yml", "main", command.inputs, command.summary)
+    return Dispatch("archive.yml", "dev", command.inputs, command.summary)
 
 
 def parse_owner_request(body: str) -> Dispatch:

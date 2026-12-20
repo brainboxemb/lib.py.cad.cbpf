@@ -88,7 +88,7 @@ class DispatchGrammarTests(unittest.TestCase):
                  "jobs:\n  qualify-read-only:\n", "jobs:\n  archive-accepted:\n",
              ]) as read, patch.object(workflow, "require_ref") as fresh:
             command = workflow.parse_dispatch_event(REPO, "owner", "issue_comment", event)
-            self.assertEqual((command.workflow, command.ref), ("archive.yml", "main"))
+            self.assertEqual((command.workflow, command.ref), ("archive.yml", "dev"))
             self.assertEqual(command.inputs, original.inputs)
             self.assertEqual(read.call_args_list, [
                 call(REPO, ".github/workflows/ci.yml", SHA),

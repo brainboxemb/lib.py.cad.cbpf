@@ -1,5 +1,6 @@
 """Resolve a completed software PR run and request read-only follow-up runs."""
 
+import base64
 import json
 import os
 import re
@@ -13,6 +14,9 @@ CI_PATH = ".github/workflows/ci.yml"
 SIGNAL = "Follow-up enabled"
 RESOLVED_SIGNAL = "Resolved follow-up enabled"
 MODULE_PATH = ".github/workflows/module-tests.yml"
+ALLOWED_WORKFLOWS = frozenset({
+    "ci.yml", "pages.yml", "module-tests.yml", "publish-results.yml", "publish-agent.yml",
+})
 PAGE_PATHS = (
     "site/", "modules/pages/", "modules/common/", "modules/verification/",
     "modules/documentation/", "modules/archive/", ".github/actions/render-pages/",
@@ -455,7 +459,9 @@ def package_target(plan):
     if plan["head_repository"] != plan["repository"]:
         if plan["event"] != "pull_request":
             raise NotEligible("Only a fork PR may use the trusted receiver ref")
-        return "main", None
+        # The accepted development branch hosts the read-only fork receiver
+        # while MAIN still contains the registration-only workflow.
+        return "dev", None
     return plan["ref"], plan["head_sha"]
 
 
@@ -557,10 +563,30 @@ def parent_identity(plan):
     return f"{plan['run_id']}:{plan['run_attempt']}"
 
 
+def require_implementation(repo, workflow, ref, expected=None):
+    """Refuse dispatch to a registration-only file or a moved source ref."""
+    if workflow not in ALLOWED_WORKFLOWS:
+        raise NotEligible("Workflow is not allowed for completion dispatch")
+    source = exact_sha(api(repo, f"git/ref/heads/{ref}")["object"]["sha"])
+    if expected is not None and source != expected:
+        raise NotEligible("Dispatch source moved")
+    entry = api(repo, f"contents/.github/workflows/{workflow}?ref={source}")
+    if (
+        entry.get("type") != "file" or entry.get("encoding") != "base64"
+        or type(entry.get("size")) is not int or not 0 < entry["size"] <= 256 * 1024
+    ):
+        raise NotEligible("Invalid dispatch workflow file")
+    data = base64.b64decode(entry["content"])
+    if len(data) != entry["size"] or data.startswith(b"# STUB"):
+        raise NotEligible("Workflow implementation has not been promoted to dispatch ref")
+
+
 def request_once(repo, plan, workflow, ref, title, **inputs):
     """Do not automatically repeat an already requested exact parent attempt."""
     from forge_dev_ci.workflow import request_workflow
 
+    if workflow not in ALLOWED_WORKFLOWS:
+        raise NotEligible("Workflow is not allowed for completion dispatch")
     query = {"event": "workflow_dispatch", "branch": ref, "per_page": 100}
     bound_head = ref == plan["ref"] and plan.get("head_repository", repo) == repo
     if bound_head:
@@ -580,6 +606,7 @@ def request_once(repo, plan, workflow, ref, title, **inputs):
                 return
     if load_parent_plan(repo, parent_identity(plan)) != plan:
         raise NotEligible("Software parent changed before dispatch")
+    require_implementation(repo, workflow, ref, plan["head_sha"] if bound_head else None)
     request_workflow(workflow, ref, repository=repo, strict=True, **inputs)
 
 
@@ -602,14 +629,14 @@ def deliver(repo, plan, module_run=""):
         return
     if plan["steps"]:
         request_once(
-            repo, plan, "publish-results.yml", "main",
+            repo, plan, "publish-results.yml", plan["ref"],
             f"Publish results after {parent}", parent_run=parent, module_run=module_run,
         )
     elif has_packages(plan):
         raise NotEligible("Permanent publication requires product evidence")
     elif plan["ref"] == "dev":
         request_once(
-            repo, plan, "publish-agent.yml", "main",
+            repo, plan, "publish-agent.yml", "dev",
             f"Publish agent after {parent}", parent_run=parent,
             source_sha=plan["source_sha"], evidence_sha="", software="false",
         )
