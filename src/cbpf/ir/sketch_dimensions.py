@@ -306,7 +306,7 @@ class SketchDimensionsIR:
     explicitly anchored points.
     """
 
-    seed_sources: tuple[int | None, ...]
+    seed_sources: tuple[int, ...]
     anchors: tuple[SketchReferenceIR, ...]
     dimensions: tuple[SketchDimensionIR, ...]
     constraints: tuple[SketchGeometricConstraintIR, ...] = ()
@@ -326,7 +326,7 @@ class SketchDimensionsIR:
             not isinstance(self.seed_sources, tuple)
             or not expected
             or self.seed_sources != expected
-            or any(i is not None and type(i) is not int for i in self.seed_sources)
+            or any(type(i) is not int for i in self.seed_sources)
         ):
             raise _invalid("Explicitly declare every initial source as a numeric seed.")
         for entity in sketch.entity_geometries():

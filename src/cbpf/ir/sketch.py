@@ -129,12 +129,9 @@ class SketchIR:
                 "INVALID_SKETCH", "Expected typed entities.", "model_definition"
             )
 
-        open_paths = tuple(
-            entity
-            for entity in self.entities
-            if isinstance(entity, PathIR) and not entity.closed
-        )
-        if open_paths and (
+        if any(
+            isinstance(entity, PathIR) and not entity.closed for entity in self.entities
+        ) and (
             len(self.entities) != 1
             or self.patterns
             or not isinstance(self.plane, Plane)

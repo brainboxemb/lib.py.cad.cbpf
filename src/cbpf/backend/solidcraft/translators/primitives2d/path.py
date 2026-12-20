@@ -9,13 +9,13 @@ from cbpf.backend.solidcraft.commands.sketch import (
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.primitives2d.primitive import EntityTranslator
-from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
 from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,
     LineSegmentIR,
     PathIR,
     TangentArcSegmentIR,
 )
+from cbpf.ir.scalar import ScalarIR, add_scalar, scalar_value
 from cbpf.shared.diagnostics import ForgeError
 
 

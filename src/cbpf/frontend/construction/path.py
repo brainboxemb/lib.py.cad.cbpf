@@ -5,9 +5,6 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-from cbpf.frontend.construction.sketch import _scope_error, active_sketch
-from cbpf.frontend.coordinates import Point, point2d
-from cbpf.frontend.parameters import Expression, Scalar, dimension_value
 from cbpf.frontend.construction.path_elements import (
     ArcBy,
     ArcTo,
@@ -17,6 +14,9 @@ from cbpf.frontend.construction.path_elements import (
     NormalizedSegment,
     Start,
 )
+from cbpf.frontend.construction.sketch import _scope_error, active_sketch
+from cbpf.frontend.coordinates import Point, point2d
+from cbpf.frontend.parameters import Expression, Scalar, dimension_value
 from cbpf.ir.parameter import same_scalar_expression
 from cbpf.ir.primitives2d.path import (
     ArcThroughSegmentIR,

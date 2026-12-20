@@ -1,8 +1,5 @@
 """Frontend planar primitives and their common contract."""
 
-from cbpf.frontend.primitives2d.circle import Circle2D
-from cbpf.frontend.primitives2d.ellipse import Ellipse2D
-from cbpf.frontend.primitives2d.path import Path2D
 from cbpf.frontend.construction.path_elements import (
     ArcBy,
     ArcTo,
@@ -15,6 +12,9 @@ from cbpf.frontend.construction.path_elements import (
     Start,
     Up,
 )
+from cbpf.frontend.primitives2d.circle import Circle2D
+from cbpf.frontend.primitives2d.ellipse import Ellipse2D
+from cbpf.frontend.primitives2d.path import Path2D
 from cbpf.frontend.primitives2d.polygon import Polygon2D
 from cbpf.frontend.primitives2d.rectangle import Rectangle2D
 from cbpf.frontend.primitives2d.regular_polygon import RegularPolygon2D

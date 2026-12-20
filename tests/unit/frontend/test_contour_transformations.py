@@ -16,7 +16,7 @@ from cbpf import (
 )
 from cbpf.ir.operations.profile import Copy2DIR, Mirror2DIR
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.sketch import ArcThroughSegmentIR, PathIR, Move2DIR
+from cbpf.ir.sketch import ArcThroughSegmentIR, Move2DIR, PathIR
 
 
 @pytest.mark.verifies("VER-CMIRROR-OWNED-COPY", id="TEST-CMIRROR-OWNED-COPY")

@@ -90,9 +90,9 @@ from cbpf.shared.geometry.plane import ConstructionPlane
 from cbpf.shared.geometry.scale_pivot import ScalePivot
 
 if TYPE_CHECKING:
+    from cbpf.frontend.primitives2d.path import Path2D
     from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
     from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
-    from cbpf.frontend.primitives2d.path import Path2D
     from cbpf.frontend.sketches.sketch import Sketch
 
 

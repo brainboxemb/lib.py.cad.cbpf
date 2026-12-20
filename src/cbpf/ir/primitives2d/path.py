@@ -147,7 +147,11 @@ class PathIR(Entity2DIR):
                 for s in self.segments
             )
         ):
-            raise invalid_contour("Expected one connected path.")
+            raise invalid_contour(
+                "Expected a closed contour with sufficient ordered vertices."
+                if self.closed
+                else "Expected one connected open chain."
+            )
         validate_position(self.position)
         if self.closed:
             if (
@@ -167,18 +171,26 @@ class PathIR(Entity2DIR):
             or numeric_point(self.vertices[0].point)
             == numeric_point(self.vertices[-1].point)
         ):
-            raise invalid_contour("Open chain must remain open and unpositioned.")
+            raise invalid_contour("Open chain must remain open.")
         names = [v.name for v in self.vertices if v.name is not None]
         if (
             len(set(names)) != len(names)
             or len({s.name for s in self.segments}) != len(self.segments)
         ):
-            raise invalid_contour("Duplicate contour name.")
+            raise invalid_contour(
+                "Duplicate contour name."
+                if self.closed
+                else "Duplicate open chain segment name."
+            )
         for i, segment in enumerate(self.segments):
             vertex = self.vertices[i]
             end = self.vertices[(i + 1) % len(self.vertices)]
             if numeric_point(vertex.point) == numeric_point(end.point):
-                raise invalid_contour("Zero-length contour edge.")
+                raise invalid_contour(
+                    "Zero-length contour edge."
+                    if self.closed
+                    else "Zero-length open chain segment."
+                )
             if vertex.radius is not None and not (
                 isinstance(self.segments[i - 1], LineSegmentIR)
                 and isinstance(segment, LineSegmentIR)
